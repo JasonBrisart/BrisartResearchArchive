@@ -1,37 +1,35 @@
-# Lesson 21 Homework: Sampling External Feedback - Audit
+# Lesson 21 Homework — The Choir Concert Scores
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Harbourside Youth Choir gave a concert in a school hall. Two expectations were written before it started; two records were made afterwards.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+| Pair | Expectation (written before) | Record (written after) |
+|---|---|---|
+| A | Ms Vale, conductor: *audience warmth 4 on the 1–5 warmth scale as people leave.* | A parent's card: *applause rating 9/10.* |
+| B | Clem, secretary: *at least 30 people will buy a programme.* | Door helper, using the warmth anchors as people left: *warmth 3.* |
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Is 9 − 4 = 5 meaningful? (2 points)
 
-## 2. The task *(2 points)*
+Answer yes or no for pair A, and give the reason using the checklist (same dimension, same steps, same direction).
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+_______________________________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+_______________________________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Making pair A comparable (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Write two different things the choir could do so that next time pair A *can* be compared. Then say which one is better, and why.
 
-## 4. Carry forward *(1 point)*
+_______________________________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+_______________________________________________________________
 
-## How this is marked
+## Task 3 — The comparison column for pair B (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Write exactly what should go in the comparison column of the choir's ledger for pair B.
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+_______________________________________________________________

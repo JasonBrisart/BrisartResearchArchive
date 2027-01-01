@@ -1,214 +1,63 @@
-# Lesson 8 Student Printout — The Carry Forward Review
+# Lesson 8 Printout — Two Traces, One Story
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Sandcastle and the Tide**
 
----
+Lark built a sandcastle on Fernhill Bay, halfway between the dry sand and the sea. She dug a moat round it, as deep as her hand, and patted the walls flat with her spade.
 
-## Today's question
+The first wave stopped short of the moat. The second wave reached the edge and slid back. Lark remembered that at Fernhill Bay the waves creep further up the sand every few minutes in the afternoon. She expected the next wave to reach the moat.
 
-**The Carry Forward Review: students consolidate the quarter's inheritance work?**
+The third wave rushed in and filled the moat to the brim with foamy water. The castle walls were still standing. Lark thought: "If the water has somewhere to go, the walls won't go soft."
 
-## What I think before the lesson
+She dug a channel from the moat down towards the sea, as wide as her spade. The water in the moat began to drain away down the channel. Lark expected the castle to last a few more waves.
 
-Answer this **before** your teacher explains anything.
+Then she saw that the wet line on the sand was now higher than her castle's front wall. The tide was coming in.
 
-My first answer to today's question:
+Row 3's Handed on — Pat: "the moat is full of water" · Dev: "Lark was upset". How could we decide, without voting? ______________________
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+- **supported:** an entry is supported when you can point to the words in the story that show it.
+- The better Handed on entry passes **two** checks: (1) it is supported; (2) it passes our class link test — it is specific, and you can find it in the Right now of the row above.
+- In the story but not in the row above? It is not the Handed on entry. It may belong in Notices.
+- The story is silent? "? (the story does not say)" is the supported entry.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+**The two traces** (Pat and Dev are fictional pupils). Rows 1 and 2 are the same in both.
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the second wave reaches the edge of the moat and slides back | in the afternoon the waves at Fernhill Bay creep further up the sand every few minutes | the next wave will reach the moat | The second wave got to the edge of the moat — the next one will reach it. |
+| 2 | the second wave got to the edge of the moat | the third wave fills the moat to the brim; the walls are still standing | ? (the story does not say) | the walls won't go soft if the water has somewhere to go | The moat is full of water and the walls are standing — give the water somewhere to go. |
+| 3 | **Pat:** the moat is full of water · **Dev:** Lark was upset | she digs a channel towards the sea and the moat drains down it | **Pat:** ? (the story does not say) · **Dev:** last summer her castle was washed away | the castle will last a few more waves | The channel is draining the moat — the castle will last a few more waves. |
+| 4 | **Pat:** the channel · **Dev:** the tide is coming in | the wet line on the sand is higher than the castle's front wall | ? (the story does not say) | ? (the story does not say) | The wet line is past my front wall — the tide is coming in. |
 
-## Words I need today
+**Row 3 Handed on — judge's note:** "Pat's entry is better. The story says the third wave 'filled the moat to the brim with foamy water', and 'the moat is full of water' is in row 2's Right now. The story never says Lark was upset."
 
-**carry forward** — the moment you just had becomes the start of the next.
+**Not this:** "Dev wins row 4 because the story says 'The tide was coming in.'" It is supported, but it is not in row 3's Right now. Lark only sees it in moment 4.
 
-My own example: ____________________________________________________________
+## Practice
 
-**inherit** — what the new moment receives from the one before it.
+**Row 4 Handed on.** Pat: "the channel" · Dev: "the tide is coming in"
 
-My own example: ____________________________________________________________
+Judge's note: "___'s entry is better. The story says '_______________', and '_______' is in row ___'s Right now. ___'s entry ______________________________."
 
-**chain** — a run of moments each beginning from the one before.
+## On your own
 
-My own example: ____________________________________________________________
+**Row 3 Remembers.** Pat: "? (the story does not say)" · Dev: "last summer her castle was washed away"
 
+Judge's note: ______________________________________________________________
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "A chain that starts from nothing is impossible, not just badly written."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A generic entry correctly rejected.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A specific entry correctly accepted.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Accepting the previous moment as an inheritance entry.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six traces audited for inheritance only.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+A story says: *"The farmer saw that the gate was open and the goat was gone."* Two traces give the next row's Handed on as (a) "the gate was open" and (b) "the farmer was worried".
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: following it further than four rows."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 8 | Student Printout
+1. Which entry is supported? ______ Quote the words: ______________________
+2. One reason the other entry is weaker: ______________________________

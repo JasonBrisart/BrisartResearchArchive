@@ -1,79 +1,35 @@
-# Session 11 Homework — Persistence And Sampling
+# Session 11 Homework — The Larchmont Probe Records
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
-**Follows:** Session 11 — Persistence And Sampling · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Larchmont study**: participants seal an expectation about which platform a goods train will be switched to, then answer 8 probes, one every 20 seconds (a study convention). A blind coder marks each probe M, P or N.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules (classroom conventions; Core 2.5 names a persistence threshold but gives no value):
+- C1 (strict): count consecutive probes coded M from probe 1, stopping at the first P or N.
+- C2 (lenient): count consecutive probes coded M or P from probe 1, stopping at the first N.
+- Persistent = run of 3 or more. A run that starts with N (or, under C1, with P) is 0.
 
----
+| Record | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 |
+|---|---|---|---|---|---|---|---|---|
+| L1 | M | M | P | M | N | N | N | N |
+| L2 | N | M | M | M | M | N | N | N |
+| L3 | M | M | M | M | M | M | P | N |
+| L4 | P | M | M | N | N | N | N | N |
+| L5 | M | M | M | N | M | M | M | M |
 
-## 1. Recall *(1 point)*
+## Task 1 — Score (4 points)
 
-Write the sentence Session 11 ended on, from memory:
+Give the C1 and C2 run for each record.
 
-> "Naming how it could be gamed is what stops you gaming it."
+## Task 2 — Count (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Which records are persistent under C1, and which under C2?
 
-____________________________________________________________
+## Task 3 — Conventions (2 points)
 
-____________________________________________________________
+Name two numbers or rules in this scoring that are conventions rather than manuscript values, and say why each needs a label.
 
-## 2. The task *(2 points)*
+## Task 4 — Why first? (2 points)
 
-Complete both specifications and identify a post-hoc vulnerability.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies a vulnerability in their own criterion
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 12 is **The Measurement Map**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Using your answers, explain why the Larchmont team must fix its criterion before coding, and why it cannot simply take the criterion from the Core.

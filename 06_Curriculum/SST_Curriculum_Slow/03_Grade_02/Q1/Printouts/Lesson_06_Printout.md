@@ -1,82 +1,64 @@
-# Lesson 6 Student Printout: Before the Reveal - Repair
+# Lesson 6 Printout — Guess, Clue, Next Guess Strip
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. You fill the table, cut, order and glue panels, and tell the strip.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+[Pip: "a drum"]   [Pip: "a bell"]   🟦 "It rings."
 
-## Words I need today
+Which guess did Pip say first, before he heard "It rings"?
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+When panels are shuffled, the clues tell us the order.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A guess comes **after** every clue it fits and **before** the clue that rules it out. The reveal 🟩 goes after the strip.
 
-## Worked example : we do this together
+Class rule (guess frame): First ___ guessed ___. Then the clue said ___. So next ___ guessed ___. (For a second clue: Then the clue said ___. So next ___ guessed ___.)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Moss's parcel
 
-## Guided practice
+| Guess | Fits "It jingles"? | Fits "round and flat, with a skin you tap"? | Goes… |
+|---|---|---|---|
+| a book | no | no | first |
+| a bell | yes | no | between the clues |
+| a tambourine | yes | yes | last |
 
+Strip: 🟨 a book → 🟦 "It jingles when you shake it." → 🟨 a bell → 🟦 "It is round and flat, with a skin you tap." → 🟨 a tambourine. Then 🟩 a tambourine.
 
+## Practice — Hazel's long box
 
-### Example one
+| Guess | Fits "You blow into it"? | Fits "long, with holes along it"? | Goes… |
+|---|---|---|---|
+| a ruler | | | |
+| a whistle | | | |
+| a recorder | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Cut out and glue in order: [Hazel: "a whistle"] [Hazel: "a ruler"] [🟦 "You blow into it."] [Hazel: "a recorder"] [🟦 "It is long and has holes along it."]
 
-### Example two : this one is different
+| 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| | | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Say it: "___ goes before the clue ___ because it does not fit it."
 
-## My own work
+## On your own — Pip's paper bag
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Cut out and glue in order: [Pip: "a sponge"] [🟦 "It is squishy."] [Pip: "a beanbag"] [Pip: "an apple"] [🟦 "It is full of dried beans and you can throw it."]
 
-### My work is complete when
+| 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+🟩 Reveal (after the strip): a beanbag
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tell the adult your strip with the frame.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Pip guessed "a cup" and "a jug". The clue "It has a spout for pouring" came between them. Circle the guess that came first: cup · jug
+2. Whisper the frame to the adult.

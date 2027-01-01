@@ -1,82 +1,62 @@
-# Lesson 11 Student Printout: What the Story Says - Compare
+# Lesson 11 Printout — Same Thing, Different Clues
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+## Opening problem
 
-## What I think before the lesson
+| Adult reads | Child does |
+|---|---|
+| (Holds up a wrapped parcel.) "Pip says, 'I think it's a pillow.' Hazel says, 'I think it's an apple.' Same parcel. Why might they guess such different things?" | Says an idea. |
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+Different clues can give different guesses. A **sensible guess** fits the clues the character had at that time — check each character with **their own** clue.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Card colours (class rule): guess cards are yellow, clue cards are blue, reveal cards are green.
 
-## Follow-along notes
+## Worked example — the red parcel
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| | Pip | Hazel |
+|---|---|---|
+| 🟦 Clue heard | "It is soft." | "It is red." |
+| 🟨 Guess | a pillow | an apple |
+| Fits the clue? | Yes — a pillow is soft. | Yes — an apple is red. |
 
-## Worked example : we do this together
+🟩 Reveal: a red scarf.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice (together) — what if Hazel heard both clues?
 
-## Guided practice
+| | Pip | Hazel | Hazel with both clues |
+|---|---|---|---|
+| 🟦 Clues heard | "It is soft." | "It is red." | "It is soft." "It is red." |
+| 🟨 Guess | a pillow | an apple | ______________ |
 
+Frame: "With both clues, Hazel could guess ___, because it is soft and red."
 
+## On your own — the ticking parcel
 
-### Example one
+| Adult reads / does | Child does |
+|---|---|
+| Acts the parcel with the screen: Moss alone hears "It ticks." and says "a watch". Pip alone hears "It is round." and says "a ball". Unwraps a round clock. | Fills the table by saying, drawing or pointing; adult may scribe. |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | Moss | Pip |
+|---|---|---|
+| 🟦 Clue heard | | |
+| 🟨 Guess | | |
+| Fits the clue? (yes / no and why) | | |
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+"They guessed differently because ______________________________."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "A box. Hazel heard only 'it has wheels' and guessed 'a car'. Moss heard only 'you can sit on it' and guessed 'a chair'. 1. Which clue did Hazel hear? 2. Why did they guess different things?" | Says the answers. |
 
-## Carry forward
+## Cards to cut out
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+🟦 Clue cards: "It is soft." · "It is red." · "It ticks." · "It is round."
+🟨 Guess cards: a pillow · an apple · a watch · a ball
+🟩 Reveal cards: a red scarf · a round clock

@@ -1,83 +1,66 @@
-# Lesson 22 Student Printout: Affectively Weighted Feedback - Repair
+# Lesson 22 Printout — What the Manuscript Says It Lacks
+**Grade 9** · The SST Proposal · **Quarter 3** · **50 minutes**
 
-**10_Grade_09** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+A sign at an invented footbridge: "Load-tested to 10 tonnes." A 12-tonne truck needs to cross. Does the sign say the bridge will collapse? What does it say?
 
-## What I think before the lesson
+______________________________________________________________
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**scope limit** — A condition the manuscript itself names under which its account is untested, incomplete or may not apply.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+A scope limit blocks a conclusion. It does not show SST is wrong.
 
-## Follow-along notes
+| Section | Key | Limiting sentence |
+|---|---|---|
+| 5.2 | clock | "Identity simulations unfold rapidly, often below conscious awareness." "SST relies on fast timescale affective processing, which current neuroimaging methods (e.g., fMRI) may not adequately capture." |
+| 5.3 | different reactions to the same feedback | "Emotional responses to feedback are context-dependent and idiosyncratic." SST "does not predict the valence or intensity of emotional responses in a universal way." |
+| 5.4 | old album | "SST currently emphasizes real-time feedback synchronization but underrepresents the role of autobiographical memory in simulation persistence." |
+| 5.6 | map | "Current SST formulations are based on predominantly Western psychological models and affective assumptions." "Social feedback structures vary significantly across cultures". |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Record summaries (all invented)
 
-## Worked example : we do this together
+1. A fictional study of Larch Hill Choir rehearsals has the librarian code the altos' response once per minute during a 20-minute rehearsal and compute ε for each minute. It concludes: "Dov's simulation was updated 20 times, once per minute, and between codings no prediction error occurred."
+2. Two Radio Kestrel archivists code the same caller's laugh: one codes +2 ("warm"), the other −1 ("mocking"). A blog post says: "SST tells us this laugh was warm feedback."
+3. Ilse expects her crew to want quiet starts. A fictional study explains this using only the five outings in the current season. The coach's file shows Ilse rowed for ten years in a club where captains never shouted.
+4. At the invented Hollin Valley fiddle festival, by long local custom, audiences show approval by staying silent and leaving quietly. Pell compères the festival; the coder, using the station's usual scale, codes every audience response 0 or −1. A study concludes: "Pell's errors were negative all weekend, so the audience disapproved."
+5. A fictional study tracks Teodor's prediction error during tournament games using a questionnaire he fills in once a week.
+6. Nadia's expectation that visitors will want short tours is explained in a museum report using her first month of tours only; her notebook records years of leading walking tours before she joined.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+(Codes use the feedback scale −3 to +3, a classroom convention, not a manuscript value.)
 
-## Guided practice
+## Worked example — summary 1
 
+| Section | Sentence | Conclusion blocked | Bounded rewrite |
+|---|---|---|---|
+| 5.2 | "Identity simulations unfold rapidly, often below conscious awareness." | That there were exactly 20 updates, and that no error occurred between codings. | "Coded once per minute, the altos' response differed from Dov's stated expectation in __ of 20 minutes. The record says nothing about what happened between codings; SST 5.2 places identity simulations on a faster timescale than this coding captures." |
 
+**Not a bounded reading:** "SST 5.6 says its models are predominantly Western, so SST is wrong about everyone else." Untested is not false.
 
-### Example one
+## Practice — summaries 2 and 3
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Summary | Section | Sentence | Conclusion blocked | Bounded rewrite |
+|---|---|---|---|---|
+| 2 | | | | |
+| 3 | | | | |
 
-### Example two : this one is different
+Stem: "Without this limit, someone might conclude … ."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — summaries 4, 5 and 6
 
-## My own work
-
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Summary | Section | Sentence | Conclusion blocked | Bounded rewrite |
+|---|---|---|---|---|
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. "A coder rates a single cheer as +3; the host says he took it as sarcasm." Which section? ______
+2. Rewrite as a bounded statement: "Because of SST 5.2, SST is false about fast reactions."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

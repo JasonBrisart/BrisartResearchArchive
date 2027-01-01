@@ -1,79 +1,26 @@
-# Lesson 32 Homework — Final Assessment
+# Lesson 32 Homework — Final Assessment (optional bridge task)
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · optional, not scored
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 32 — Final Assessment · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+This task is optional and not scored. Nothing is collected. It practises the record you will build on in Grade 7.
 
-Name: ______________________   Date set: ________   Due: ________
+Sol is a lifeguard at Harbourtown beach. Use 200 ms windows and the E(t) scale low / medium / high (both classroom conventions, not manuscript values).
 
----
+> **Window 1.** A swimmer beyond the yellow flag slows beside the orange marker buoy. Sol remembers that this swimmer rested at the same buoy yesterday. He expects the swimmer to hold the buoy and then swim on. He feels calm. He keeps watching the buoy.
+> **Window 2.** The swimmer holds the buoy. Sol still expects the swimmer to hold the buoy and then swim on. He is still calm. He keeps watching.
+> **Window 3.** The swimmer lets go and swims on toward the beach. Sol is still calm. He scans the rest of the water.
 
-## 1. Recall *(1 point)*
+## Task 1 — Build the trace
 
-Write the sentence Lesson 32 ended on, from memory:
+Write the belief-prior line (or "not given"), then a three-window five-column trace.
 
-> "Next year is the most important year in this sequence."
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — What it shows
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-The final: name five variables, state the gating constraint, give the window, apply identifiability.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** all four outcomes are demonstrated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last lesson of the year, so this prepares you for the final rather than for a new lesson.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one sentence saying what your trace shows about the simulation's persistence run, and what it does not show.

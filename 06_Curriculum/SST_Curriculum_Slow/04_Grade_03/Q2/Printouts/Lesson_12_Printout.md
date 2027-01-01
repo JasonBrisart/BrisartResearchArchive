@@ -1,83 +1,82 @@
-# Lesson 12 Student Printout: Match, Mismatch, or Insufficient Information - Transfer
+# Lesson 12 Printout — Counting Over Several Tries
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+**Saturday 1.** At 8:50 Juniper's card said: "Mrs Plum will buy a cup of lemonade before 10:30."
+Record: "10:25 Mrs Plum bought a cup."
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+That afternoon Juniper wrote: "Mrs Plum always buys before 10:30."
 
-## Words I need today
+Is Juniper's afternoon sentence what the record shows? ______________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Tally**: a count of the ✓, ✗ and ? marks across tries; "tries that could be checked" means the ✓ and ✗ marks only.
+- **Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Juniper's card each Saturday: "Mrs Plum will buy a cup of lemonade before 10:30."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Saturday | Record | Mark |
+|---|---|---|
+| 1 | 10:25 Mrs Plum bought a cup. | ✓ |
+| 2 | 10:40 Mrs Plum walked past without stopping. | ✗ |
+| 3 | 10:15 Mrs Plum bought a cup. | ✓ |
 
-## Guided practice
+✓ 2 · ✗ 1 · ? 0 · could be checked 2 + 1 = 3
 
+"Mrs Plum matched 2 out of the 3 tries that could be checked; 0 tries can't tell."
 
+A two-part card counts as two tries: Marisol's noon card ✓ ✗ → "1 out of the 2 tries that could be checked; 0 tries can't tell."
 
-### Example one
+Not fair: "4 out of 6" for the six Saturdays below. The wet page is ?, not a try that could be checked.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Saturday | Record | Mark |
+|---|---|---|
+| 1 | 10:25 Mrs Plum bought a cup. | ✓ |
+| 2 | 10:40 Mrs Plum walked past without stopping. | ✗ |
+| 3 | 10:15 Mrs Plum bought a cup. | ✓ |
+| 4 | The notebook page for the morning got wet and cannot be read. | |
+| 5 | 10:05 Mrs Plum bought a cup. | |
+| 6 | 10:28 Mrs Plum bought a cup. | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| ✓ | ✗ | ? | Tries that could be checked (✓ + ✗) |
+|---|---|---|---|
+| | | | |
 
-## My own work
+Mrs Plum matched ___ out of the ___ tries that could be checked; ___ try can't tell.
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Marisol's card each Saturday: "When I ring the noon bell, the pigeons will fly up."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Saturday | Record | Mark |
+|---|---|---|
+| 2 | 12:00 The pigeons flew up. | |
+| 3 | 12:00 The pigeons flew up. | |
+| 4 | 12:00 The pigeons stayed on the roof. | |
+| 5 | 12:00 The pigeons flew up. | |
+| 6 | 12:00 Bell rang. (Nothing is written about the pigeons.) | |
+| 7 | The noon part of the page is torn. | |
 
-## Compare with a partner
+| ✓ | ✗ | ? | Tries that could be checked (✓ + ✗) |
+|---|---|---|---|
+| | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The pigeons matched ___ out of the ___ tries that could be checked; ___ tries can't tell.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Dot's card each Saturday: "Old Fennick will blow the tidy-up whistle at 12:15."
+Marks: Saturday 2 ✗ · Saturday 3 ✓ · Saturday 4 ✗ · Saturday 5 ? · Saturday 6 ✗
 
-## Carry forward
+1. Count: ✓ ___  ✗ ___  ? ___
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Fennick matched ___ out of the ___ tries that could be checked; ___ try can't tell.

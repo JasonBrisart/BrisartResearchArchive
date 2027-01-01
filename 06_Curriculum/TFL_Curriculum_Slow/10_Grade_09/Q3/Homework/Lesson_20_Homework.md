@@ -1,79 +1,38 @@
-# Lesson 20 Homework — What The Relation Does Not Say
+# Lesson 20 Homework — Three More Players
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 20 — What The Relation Does Not Say · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Three more invented players from the Fog Signal card game (Lesson 19). Same end question: ‘Did you keep expecting departure through the ambiguous cards?’ The wristband reading is coded 0–10 by the invented study team.
 
-Name: ______________________   Date set: ________   Due: ________
+| Player | Report | Ambiguous cards tapped ‘departure’ (out of 10) | Wristband reading (coded 0–10) |
+|---|---|---|---|
+| P5 | yes | 9 | 3 |
+| P6 | no | 2 | 8 |
+| P7 | yes | 6 | 6 |
 
----
+## Task 1 — Which channels agree? (2 points)
 
-## 1. Recall *(1 point)*
+For each player, say which channels point the same way and which, if any, points the other way.
 
-Write the sentence Lesson 20 ended on, from memory:
+| Player | Channels that agree | Channel that points the other way (or "none") |
+|---|---|---|
+| P5 | | |
+| P6 | | |
+| P7 | | |
 
-> "Knowing what a relation is silent about is half of knowing what it says."
+## Task 2 — A bounded conclusion for P6 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write three or four sentences on what P6's record shows and what it does not. Use Core 5.1 and Core 5.2.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-List five questions the relation cannot answer and route each correctly.
+## Task 3 — One more column (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Name one column the study could add that would make simulation strength, as Core 5.1 describes it, more visible. Say which part of Core 5.1 it serves.
 
-**Your teacher is looking for:** every student routes five questions correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Silence Is Not Denial**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

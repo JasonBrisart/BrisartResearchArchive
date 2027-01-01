@@ -1,82 +1,64 @@
-# Lesson 5 Student Printout: Before the Reveal - Audit
+# Lesson 5 Printout — Which Clue Changed It?
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. You place marks, stick a star or say.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+[Picture: Hazel the hedgehog holding a closed lunch box.]
 
-## Words I need today
+Adult reads: Hazel says "I think it's a sandwich." Clue 1: "It is food." Clue 2: "You can eat it at lunch." Clue 3: "It is yellow and you peel it." Hazel says "Then it's a banana!" Which clue made Hazel change her guess?
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The **deciding clue** is the clue that made the guess change.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Check every clue in order. Ask: *Is the guess still possible?* Yes → **=**. No → **→**. The clue with **→** is the deciding clue. ⭐
 
-## Worked example : we do this together
+## Worked example — Hazel's lunch box
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| 🟦 Clue | Is "sandwich" still possible? | Mark | Guess after |
+|---|---|---|---|
+| — | — | — | sandwich |
+| 1 "It is food." | yes | = | sandwich |
+| 2 "You can eat it at lunch." | yes | = | sandwich |
+| 3 "It is yellow and you peel it." ⭐ | no | → | banana |
+| 🟩 reveal | | | a banana |
 
-## Guided practice
+## Practice — Moss's coat pocket
 
+| 🟦 Clue | Is the guess still possible? | Mark | Guess after |
+|---|---|---|---|
+| — | — | — | tissue |
+| 1 "It jingles." | | | |
+| 2 "It is small." | | | |
+| 3 "It is shiny." | | | |
+| 🟩 reveal | | | a small bell |
 
+At the end Moss is guessing a bell. Fill in Moss's guess after each clue, then put a ⭐ on the deciding clue.
 
-### Example one
+Say it: "Clue ___ was the deciding clue because ___. Clue ___ did not change it because ___."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Pip's sock drawer
 
-### Example two : this one is different
+Adult reads: Pip's first guess is a sock. Clue 1: it is warm. Clue 2: it has a place for each finger. Clue 3: it is woolly. At the end Pip is guessing a glove.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| 🟦 Clue | Mark | Guess after |
+|---|---|---|
+| — | — | sock |
+| 1 "It is warm." | | |
+| 2 "It has a place for each finger." | | |
+| 3 "It is woolly." | | |
+| 🟩 reveal | | a woolly glove |
 
-## My own work
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Put a ⭐ on the deciding clue. Tell the adult why one = clue did not change Pip's guess.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Moss guesses "a puppy". Clue 1: "It is an animal." Clue 2: "It has four legs." Clue 3: "It says moo." Moss now guesses "a cow".
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Hold up 1, 2 or 3 fingers: which is the deciding clue?
+2. Did clue 2 change Moss's guess?  yes / no

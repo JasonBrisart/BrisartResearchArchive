@@ -1,32 +1,16 @@
-# Lesson 25 Home Activity — Guess Again
+# Lesson 25 Home Play — The Rolling Ball Circle
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "Next time we put all of it into a circle."
+You need: a soft toy (the guesser), a small ball, and a tray or a big book propped on a cushion to make a slope.
 
-## 2. Do this together
+1. The soft toy guesses where the ball will stop: "It will roll all the way to the door!"
+2. Let the ball roll down the slope and watch where it stops (perhaps at the rug). Say what happened: "Teddy thought the door, but it stopped at the rug."
+3. Ask the child: "What does Teddy guess for the next roll?" Help the toy say its new guess ("The rug!"). Roll again and find out.
+4. Go round two or three more times: guess, find out, guess again.
 
-Today in class: two rounds.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "The guessing does not stop. It keeps going round."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guesses. There is nothing to write down.

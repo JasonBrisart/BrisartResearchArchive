@@ -1,79 +1,24 @@
-# Lesson 22 Homework — The Boundary List
+# Lesson 22 Homework — Where The Model Stops
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 22 — The Boundary List · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 3.4's three boundary conditions, in plain words: (1) there is a particular expectation that can be told apart from others; (2) how intense the window is can sensibly decide whether the expectation carries on; (3) news that clashes with the expectation can change what happens next. Core 3.4's examples of where they fall away: chaotic input, absent simulation content, extreme physiological disruption.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Applies or limited? (3 points)
 
----
+For each scenario write **Applies** or **Limited**. If limited, name the Core 3.4 example and the condition that falls away. If it applies, give one reason.
 
-## 1. Recall *(1 point)*
+| | Scenario | Applies / Limited | Example and condition, or reason |
+|---|---|---|---|
+| (a) | In a diving novel, the diver Bryn blacks out from lack of air at the bottom of a wreck. | | |
+| (b) | Sol is alarmed as a swimmer drifts toward the rocks; he expects the swimmer to reach the rocks within a minute. | | |
+| (c) | The account of Dale's morning gives his barometer reading and his walk to the office, but nothing he expected. | | |
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 2 — Two kinds of "no Sim(t)" (2 points)
 
-> "Knowing what is excluded is knowing the model."
+Explain the difference between writing **not given** for Sim(t) and a case of **absent simulation content**.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Build a list of five categories the identifiability rule excludes.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists five excluded categories
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **Auditing For Identifiability**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

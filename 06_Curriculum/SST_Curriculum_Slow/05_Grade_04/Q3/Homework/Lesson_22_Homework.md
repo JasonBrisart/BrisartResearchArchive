@@ -1,37 +1,33 @@
-# Lesson 22 Homework: Sampling External Feedback - Repair
+# Lesson 22 Homework — The Bake-and-Share Morning
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Kinds of mismatch (classroom convention):** *more than expected* · *fewer than expected* · *a different kind of response*. Never "good", "bad", "failed".
 
-## 1. Recall *(1 point)*
+**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n"; a match has no gap; a not-enough-information row has no gap. No plus or minus signs.
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Polly and Dan ran a bake-and-share morning at their community centre. The evening before, they wrote cards.
 
-## 2. The task *(2 points)*
+| | Card | Record |
+|---|---|---|
+| (a) | Polly: "Eight people will try my banana bread." | 12 people tried it. |
+| (b) | Dan: "People will ask for the recipe." | A visitor asked, "Can you make a gluten-free one?" |
+| (c) | Dan: "We'll share all 30 cookies." | 22 cookies were shared. |
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 1 — What kind of mismatch? (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| | Kind of mismatch |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) | |
+| (b) | |
+| (c) | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Rewrite (2 points)
 
+Someone wrote: **"Dan's cookies flopped."**
+
+Rewrite it so it says only what the record shows. Give the kind and the gap.
+
+______________________________________________

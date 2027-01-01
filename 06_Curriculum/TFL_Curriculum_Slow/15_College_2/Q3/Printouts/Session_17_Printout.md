@@ -1,228 +1,93 @@
-# Session 17 Student Printout — What The Study Could Legitimately Claim
+# Session 17 Printout — What the Study Can Claim
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 6.1 describes TFL as "a constrained, falsifiable component within a broader cognitive framework".
 
----
+Preparation question: rewrite "proves" in one Sarnow claim as the strongest honest verb.
 
-## Today's question
+______________________________________________________________
 
-**What The Study Could Legitimately Claim: students state the weaker claim a flawed design supports?**
+## The Sarnow abstract claims (from the Session 16 report)
 
-## What I think before the session
+(a) These results prove that affective intensity gates the persistence of simulations.
+(b) The study confirms the Temporal Feedback Loop.
+(c) Participants' expectations were accurate on 73.0% of races, showing that simulations track real outcomes.
+(d) Coded probe data independently confirm the effect (r = .34).
+(e) Because intensity predicted persistence, arousal cannot explain the result.
 
-Answer this **before** your teacher explains anything.
+**Methods in one box (from the report).** 30 participants; 20 rowing-race clips. ¶3: expectation told to the experimenter *after* each finish was shown. ¶4: 8 probes, one every 30 s; coded Match/No match by the experimenter who ran the session and could see the ratings. ¶5: one end-of-session sheet with intensity (1–7) and recurrence (0–8) per race. ¶6: total matches out of 8, chosen after inspecting the data. ¶7: only race content tracked. ¶8: 438 of 600 expectations matched the winner (73.0%); intensity–self-rated recurrence r = .58; intensity–coded matches r = .34.
 
-My first answer to today's question:
+## Opening problem
 
-____________________________________________________________
+Place each claim on the ladder *as written* (the rung its verb claims).
 
-____________________________________________________________
+| Claim | (a) | (b) | (c) | (d) | (e) |
+|---|---|---|---|---|---|
+| Rung | | | | | |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Key idea
 
-Why:
+**Licensed claim:** the strongest claim that a study's design and data support.
 
-____________________________________________________________
+It has four parts: **sample** · **operations as recorded** · **relation found** · **what it cannot be attributed to** (where a threat remains).
 
-## Words I need today
+| Rung | Typical verbs | What the design must have |
+|---|---|---|
+| 4 | shows, proves, demonstrates, establishes | Construct-level causal evidence; rivals excluded; replicated |
+| 3 | supports | A design that could have produced the opposite result, valid operations for the construct, the main rival checked |
+| 2 | is consistent with | A result in the predicted direction, from operations that measure the construct, with rivals still open |
+| 1 | was associated with / was observed (in this sample, under these operations) | Accurate description of what was recorded |
+| 0 | cannot be interpreted as evidence about … | The operation does not reach the construct, or the result was produced by construction |
 
-**confabulation** — constructing the expectation after the outcome.
+Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior."
 
-My own example: ____________________________________________________________
+**Softening the verb does not repair a claim about the wrong construct.**
 
-**prespecification** — recording what will be measured before the data exist.
+## Worked example — claim (a)
 
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Critique the measurement, not the framework. Different jobs."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A flawed study licensing a claim about this sample only.
-
-| Step | What I write |
+| Part | Claim (a) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Sample | 30 invented participants, one rowing-race task |
+| Operations as recorded | End-of-session intensity rating (1–7) and recurrence rating (0–8), same sheet |
+| Relation found | r = .58 |
+| Cannot be attributed to | Intensity gating persistence: both scores came from one judgement |
 
-Why this is a valid example:
+**Licensed:** *In 30 invented participants, end-of-session intensity ratings and self-reported recurrence were positively associated (r = .58); because both came from one judgement, the association cannot be attributed to intensity.*
 
-____________________________________________________________
+**Not a repair:** *"These results suggest that affective intensity may play a role in the persistence of simulations."* Why not? ______________________________________________
 
-## Guided practice
+## Practice — claims (b) and (c), together
 
-### Example one
+| Part | (b) | (c) |
+|---|---|---|
+| Sample | | |
+| Operations as recorded | | |
+| Relation found | | |
+| Cannot be attributed to | | |
+| Licensed claim | | |
 
-The case: A weaker claim stated for a design with no blinding.
+Frame: "In [sample], [operation A] and [operation B] were [relation]; because [threat], this cannot be attributed to [construct]."
 
-What was there before: ____________________________________________________________
+## On your own — claims (d) and (e)
 
-What happened: ____________________________________________________________
+(d) Licensed claim: ______________________________________________
 
-How they relate: ____________________________________________________________
+(e) Licensed claim: ______________________________________________
 
-### Example two — this one is different
+One sentence the authors could publish as their abstract's result:
 
-The case: A conclusion that the flawed study is uninformative.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** State the legitimate claim for three flawed designs.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A design with 20 participants records only an end-of-session vividness rating (1–7); ratings ranged from 2 to 7. Its report says: *Participants with higher vividness ratings had stronger simulations.* Write the licensed claim.
 
-____________________________________________________________
+   ______________________________________________
 
-2. Give one example of your own.
+2. Order from the lowest rung to the highest: *supports*, *was associated with*, *demonstrates*, *is consistent with*.
 
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The legitimate claim is usually much weaker than the one made."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 17 | Student Printout
+   ______________________________________________

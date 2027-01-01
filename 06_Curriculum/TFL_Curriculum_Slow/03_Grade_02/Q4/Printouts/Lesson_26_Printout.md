@@ -1,214 +1,98 @@
-# Lesson 26 Student Printout — Checking A Table
+# Lesson 26 Printout — Checking A Chart
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** "Pip sees that Biscuit's water bottle is empty. Pip thinks, 'Biscuit will be thirsty.' He fetches the jug. Dot sees a full bottle by the sink, ready to go on. Dot thinks, 'Biscuit will get water soon.' She goes back to her book."
 
-## Today's question
+Kit's chart. Kit's helper wrote **WRONG!** across it.
 
-**Checking A Table: students audit somebody else's table?**
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the water bottle is empty | ? | "Biscuit will be thirsty." | he fetches the jug |
+| **Dot** | Biscuit will get water soon | ? | "Biscuit will get water soon." | she goes back to her book |
 
-## What I think before the lesson
+**Child does:** Say which box Kit should change, and why.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+A **checking note** is a note that names the row and the column and says what is wrong there.
 
-____________________________________________________________
+Our class rule: **Row ___, column ___: ___ is wrong because ___.**
 
-____________________________________________________________
+If the problem is in a line under the chart, name the line: **Cause line: it is missing.**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+A **?** where the story does not tell us is right. It needs no note.
 
-Why:
+Ask each box its question:
+- Noticed — did the story say they noticed it?
+- Remembered — did the story say they remembered it?
+- Expected — is it what they think will happen?
+- Evidence — can I point at it in the story?
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+> **Story card D — The School Trip Coach.**
+> It is the morning of the class trip. Pip looks out of the window. He sees the coach turning into the car park. Pip thinks, "We are leaving now!" He puts his coat on. Dot looks at the front of the classroom. She sees Mr Reyes still holding the register. Dot thinks, "We will wait for the register first." She leaves her packed lunch in her tray.
 
-**compare** — put two things side by side and say how they differ.
+Bea's chart:
 
-My own example: ____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the coach turning into the car park | ? | he saw the coach | he puts his coat on |
+| **Dot** | Mr Reyes still holding the register | she remembered her old school trip | "We will wait for the register first." | Dot is sure |
 
-**evidence** — the thing you point at to show your answer is right.
+Difference: Pip expects we are leaving now, but Dot expects we will wait for the register first.
 
-My own example: ____________________________________________________________
+Cause: (blank)
 
-**change** — when an expectation is different the second time.
+Notes the teacher wrote:
+- Row Pip, column Expected: "he saw the coach" is wrong because it is a clue Pip noticed, not what he expects.
+- Row Dot, column Remembered: "she remembered her old school trip" is wrong because the story does not say what Dot remembered.
 
-My own example: ____________________________________________________________
+## Practice
 
+**Adult reads:** "Check Dot's Evidence box and the lines under the chart."
 
-## Follow-along notes
+**Child does:** Finish the notes.
 
-Last lesson ended on this sentence: "The table is the tool."
+Row ______, column ______: ______________________ is wrong because ______________________.
 
-Today's idea, in my teacher's words:
+______ line: ______________________.
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+**Adult reads:** Story card E twice, then Kit's chart. "There are three faults."
 
-Today's idea, in my own words:
+> **Story card E — The Pencil Sharpener.**
+> At writing time, Pip hears a whirring noise from the corner. It could be the pencil sharpener, or it could be the fish-tank pump. Pip has thought many times, "A whirring in that corner is the sharpener working." Pip thinks, "I can sharpen my pencil now." He walks to the sharpener. Dot sees the teacher taping a note to the sharpener that says "Broken". Dot thinks, "Nobody can use it today." She takes a sharp pencil from the pencil pot.
 
-____________________________________________________________
+Kit's chart:
 
-____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | a whirring in that corner is the sharpener working | ? | "I can sharpen my pencil now." | he walks to the sharpener |
+| **Dot** | Nobody can use it today | ? | "Nobody can use it today." | she takes a sharp pencil from the pencil pot |
 
-One thing this idea does **not** cover:
+Difference: Pip expects he can sharpen his pencil now, but Dot expects nobody can use the sharpener today.
 
-____________________________________________________________
+Cause: They expect different things because Pip heard a whirring and his usually idea tipped it towards the sharpener, and Dot noticed the Broken note.
 
-## Worked example — we do this together
+**Child does:** Write a checking note for each fault.
 
-The case: A note reading row three, evidence column empty.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A note reading row one, evidence cannot be pointed at.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A note reading this table is fine.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Swap tables and mark every row missing a column or with unpointable evidence.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Row ______, column ______: ______________________ is wrong because ______________________.
+2. Row ______, column ______: ______________________ is wrong because ______________________.
+3. Row ______, column ______: ______________________ is wrong because ______________________.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Read the columns. Find the gaps."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 26 | Student Printout
+1. Pip's Evidence box says "Pip is clever". Write the checking note.
+   Row ______, column ______: ______________________ is wrong because ______________________.
+2. Circle the checking note:
+   (a) "Fix it!"
+   (b) "Row Dot, column Expected: 'the bell is ringing' is wrong because that is what she heard, not what she expects."

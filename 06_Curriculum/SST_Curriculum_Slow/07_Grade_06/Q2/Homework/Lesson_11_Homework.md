@@ -1,37 +1,33 @@
-# Lesson 11 Homework: Match, Mismatch, or Insufficient Information - Compare
+# Lesson 11 Homework — The Garden Gate Sign
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Rowan Street Community Garden put up a new sign on Monday: "Please close the gate behind you." Below are records from that week.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Sort each record: positive, negative or not recorded. Give a short reason for (e).
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| # | Record | Column |
+|---|---|---|
+| a | The garden's message board: 0 replies to the photo of the sign. | |
+| b | A gardener wrote on the board: "Good idea, the rabbits got in last week." | |
+| c | The gardener on the next plot did not mention the sign. | |
+| d | A visitor said to the warden: "The sign is too high to read." | |
+| e | On Wednesday the sign was found on the ground. Nobody saw how it got there. | |
+| f | The school next door asked for a copy of the sign for its own gate. | |
 
-## 2. The task *(2 points)*
+Reason for (e): ______________________________________________
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The garden also has a suggestion box. When it was opened on Friday it held 0 slips. The warden then found that the slot had been taped shut by mistake from Monday to Thursday.
 
-## 3. Explain it *(1 point)*
+The warden's first entry was: "Suggestions: 0, so nobody has complaints about the sign."
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Write a correct ledger entry for the suggestion box.
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

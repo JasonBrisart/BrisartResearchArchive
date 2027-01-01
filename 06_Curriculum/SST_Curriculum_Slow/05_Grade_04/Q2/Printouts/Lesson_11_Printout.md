@@ -1,83 +1,91 @@
-# Lesson 11 Student Printout: Avoid Reconstructing the Prediction Afterward - Compare
+# Lesson 11 Printout — The Clue That Would Decide
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+> **Friday.** Issue 3 came out. Felix's photo of ducks on the pond was not in it. Felix had given the photo to Rosa on Monday.
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+Why might Rosa have left the photo out? Write two possible meanings.
 
-## Words I need today
+Meaning A: ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Meaning B: ______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **deciding clue** is a clue that would come out one way if one meaning is right and another way if the other meaning is right.
 
-## Worked example : we do this together
+**Deciding-clue test (classroom convention):** "Ask: If meaning A is right, what would this clue show? If meaning B is right, what would it show? If the two answers are different, the clue decides. If it could show the same thing either way, it does not decide."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Meaning A:** Rosa didn't like the photo. **Meaning B:** There was no room for it.
 
+The candidate clues:
+1. Whether the photo is blurry.
+2. How Felix feels about it.
+3. What Rosa wrote on her planning sheet next to "Felix — pond photo". (Her sheet has a column headed "Where it goes and why".)
+4. Whether page 4 had any space left after the Winter Fair advert was added on Wednesday.
+5. Whether Rosa has left out a photo before.
 
+**Candidate 3**
 
-### Example one
+| If A is right | If B is right |
+|---|---|
+| The "why" column would say something about the photo. | The "why" column would say something about space. |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Different → **it decides.**
 
-### Example two : this one is different
+**Candidate 1**
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| If A is right | If B is right |
+|---|---|
+| The photo could be blurry or sharp. | The photo could be blurry or sharp. |
 
-## My own work
+The same either way → **it does not decide.**
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Not right:** "If Felix is sad, Rosa didn't like the photo." Felix's feelings are about Felix. He could be sad either way.
 
-### My work is complete when
+## Practice
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Candidate | If A is right, it would show… | If B is right, it would show… | Decides? |
+|---|---|---|---|
+| 2 Felix's feelings | | | |
+| 4 space on page 4 | | | |
+| 5 photos left out before | | | |
 
-## Compare with a partner
+What Rosa's planning sheet says (your teacher will read it): ______________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Which meaning does it support? ______ Whose words are they? ______
 
-## What my work showed
+## On your own
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+> **Issue 3.** All four pages of Issue 3 were printed together on Thursday, on the school printer. Amara had coloured her cartoon in. In Issue 3, the cartoon came out in black and white.
 
-## Check myself
+**Meaning A:** The colour ink had run out.
+**Meaning B:** Rosa chose to print only the cartoon in black and white.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+- (a) Whether Amara likes colour better than black and white.
+- (b) Whether the front page of Issue 3, printed at the same time, came out in colour.
+- (c) How many panels the cartoon has.
+- (d) What Amara said to Felix about it.
+
+1. The deciding clue is ______.
+2. If A is right, it would show ______________________________________________
+3. If B is right, it would show ______________________________________________
+4. Candidate ______ does not decide, because ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Juniper wrote 11 clues for her Issue 3 crossword. Rosa cut one, so Issue 3 printed 10 clues.
+> **Meaning A:** The cut clue had a mistake. **Meaning B:** The cut clue's answer did not fit in the 8 × 8 grid.
 
-## Carry forward
+Circle the candidate that decides:
+1. Whether Juniper is upset.
+2. Whether the cut clue's answer fits in the 8 × 8 grid.
+3. The colour of Juniper's pen.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+If B is right, it would show: ______________________________________________

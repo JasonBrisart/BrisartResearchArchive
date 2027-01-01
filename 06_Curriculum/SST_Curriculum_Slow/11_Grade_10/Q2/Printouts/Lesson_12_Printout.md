@@ -1,83 +1,79 @@
-# Lesson 12 Student Printout: Affectively Weighted Feedback - Transfer
+# Lesson 12 Printout — Bigger Change or Bigger Weight?
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+| Round | What happened | ε_t | ΔS_t |
+|---|---|---|---|
+| A | The conductor says 'a bit warmer than I expected' | 1 | 0.3 |
+| B | The whole section thanks Tavi for the new seating plan; Tavi expected grumbling | 4 | 1.2 |
 
-## What I think before the lesson
+A player comments: *Round B was unexpected and moved Tavi four times as far. That is SST 3.2's greater weight in action.*
+Is the comment right? What would you check?
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- A bigger error under one fixed α already gives a bigger change: ΔS_t = α·ε_t.
+- **update ratio** = ΔS_t ÷ ε_t for one round: the weight the round actually received (classroom convention C8, not a manuscript value).
+- Fixed-α rule: every ratio equals α. If surprise adds weight, the ratio rises with |ε_t|.
+- Use signed values: same sign → positive ratio.
+- ε_t = 0 → ratio 0 ÷ 0 is undefined: the round says nothing about weight.
+- SST 3.2's two effects: "carries greater weight" (ratio) and "leads to stronger recalibration" (change). Under a fixed α, unexpected feedback gets the second automatically, not the first.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Fixed-α rule, α = 0.3 (classroom convention):
 
-## Worked example : we do this together
+| ε_t | ΔS_t | update ratio |
+|---|---|---|
+| 1 | 0.3 | 0.3 |
+| 4 | 1.2 | 0.3 |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Invented surprise-weighted rule α_t = 0.1·|ε_t| (classroom model, not a manuscript rule):
 
-## Guided practice
+| ε_t | α_t | ΔS_t | update ratio |
+|---|---|---|---|
+| 1 | 0.1 | 0.1 | 0.1 |
+| 4 | 0.4 | 1.6 | 0.4 |
 
+Only the second rule gives the surprising round more weight. The opening record matches the first.
 
+## Practice
 
-### Example one
+Record G. *Ratio = ΔS ÷ ε = __ ÷ __ = __.*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Round | ε_t | ΔS_t | update ratio |
+|---|---|---|---|
+| 1 | 2 | 0.8 | |
+| 2 | −1 | −0.4 | |
+| 3 | 5 | 2.0 | |
+| 4 | −3 | −1.2 | |
+| 5 | 0 | 0 | |
 
-### Example two : this one is different
+(a) Which round changed Tavi most? ______ (b) Which round received most weight? ______
+(c) What does round 5 tell us about weight? ______ (d) Which rule fits? ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+Record I.
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Round | ε_t | ΔS_t | update ratio |
+|---|---|---|---|
+| 1 | 1 | 0.15 | |
+| 2 | −2 | −0.6 | |
+| 3 | 4 | 2.4 | |
+| 4 | −5 | −3.75 | |
 
-### My work is complete when
+In two sentences: does surprise appear to add weight in this record? What is the pattern?
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Rounds (ε, ΔS) = (2, 1.0) and (−6, −3.0). Ratios: ______, ______. Bigger weight, or only bigger change? ______
+2. Rounds (3, 0.6) and (3, 1.8). Ratios: ______, ______. What does the pair show? ______________________

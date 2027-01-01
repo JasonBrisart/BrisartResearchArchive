@@ -1,214 +1,77 @@
-# Lesson 23 Student Printout — The Parameter Audit
+# Lesson 23 Printout — Parameters Elsewhere
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented Harbour Town café serves tea in two different mugs. The cooling law says hot drinks cool at a rate proportional to the difference from room temperature. Does the law tell the café how many degrees mug 1 will lose in its first minute? What else would the café need?
 
----
+______________________________________________________________________
 
-## Today's question
+## 2. Key idea
 
-**The Parameter Audit: students audit the framework's full parameter set?**
+**Newton's law of cooling** (published physics): the rate at which a hot object cools is proportional to the difference between its temperature and the temperature of its surroundings. The constant is **not** given by the law; it is found from measurements for each object.
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Every serious model has this problem. Some solve it better."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The window ranked weakest with a stated reason.
-
-| Step | What I write |
+| Code | Rule (classroom convention; not part of TFL) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C7 | Each minute, the difference D = temperature − room temperature shrinks by the same fraction k: D(next) = (1 − k)·D(now) |
 
-Why this is a valid example:
+**estimate** — A parameter value worked out from records under a stated model.
 
-____________________________________________________________
+Work in **differences**, not temperatures.
 
-## Guided practice
+## 3. Worked example — mug 1 (invented record), room 20 °C
 
-### Example one
+| Minute | Temperature (°C) | D = temperature − 20 |
+|---|---|---|
+| 0 | 80 | 60 |
+| 1 | 74 | 54 |
+| 2 | 68.6 | 48.6 |
+| 3 | 63.74 | 43.74 |
 
-The case: The persistence threshold ranked by available evidence.
+Estimate: 60 → 54, a fall of 6 out of 60, so **k = 0.1**. Check: 54 × 0.9 = 48.6 ✓; 48.6 × 0.9 = 43.74 ✓.
 
-What was there before: ____________________________________________________________
+**Non-example:** (80 − 74)/80 = 0.075 uses temperatures, not differences; it predicts about 68.45 °C for minute 2 and misses the record.
 
-What happened: ____________________________________________________________
+## 4. Practice — mug 2 (invented record), room 20 °C
 
-How they relate: ____________________________________________________________
+| Minute | Temperature (°C) | D = temperature − 20 |
+|---|---|---|
+| 0 | 90 | |
+| 1 | 80 | |
+| 2 (predict) | | |
 
-### Example two — this one is different
+Frame: ‘D(now) = ___ − room = ___. D fell by ___, which is ___ out of ___, so k = ___.’
 
-The case: A ranking by how central each parameter seems.
+k (three decimal places) = ______  Predicted minute-2 temperature = ______ °C
 
-Is this an example of today's idea?    YES  /  NO
+## 5. On your own — the soup tin (invented record), room 21 °C
 
-What is missing:
+| Minute | Temperature (°C) | D = temperature − 21 |
+|---|---|---|
+| 0 | 81 | |
+| 1 | 66 | |
+| 2 | recorded: 55.0 | predicted: |
 
-____________________________________________________________
+(a) k = ______ (b) predicted minute-2 temperature = ______ °C
 
-What would have to change for it to count:
+(c) Compare with the recorded 55.0 °C. What does the comparison test?
 
-____________________________________________________________
+______________________________________________________________________
 
-## My own work
+**Comparison table**
 
-**Instructions.** Rank all four parameters by observational support with justification.
+| | Cooling (C7) | TFL (Core) |
+|---|---|---|
+| Does the source give the parameter's value? | | |
+| Is the form stated? | | |
+| Is the quantity measured directly? | | |
+| Can the value differ case to case? | | |
 
-Use your own material. Do not use my examples or your teacher's.
+## 6. Exit ticket
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+1. Room 20 °C; a jug of cocoa reads 60 °C, then 56 °C one minute later. k = ______ Next minute: ______ °C
+2. One thing the cooling case had that the Core does not supply for TFL:
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The window is the weakest. Say so if that is what you find."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 23 | Student Printout
+______________________________________________________________________

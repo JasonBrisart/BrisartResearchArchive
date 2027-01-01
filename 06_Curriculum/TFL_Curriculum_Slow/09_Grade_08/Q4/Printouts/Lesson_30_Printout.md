@@ -1,214 +1,97 @@
-# Lesson 30 Student Printout — The Year In Limits
+# Lesson 30 Printout — Writing a Limits Notice
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two notices for the Larkfield swing bridge.
 
----
+> **A.** This bridge has limits. Please take care.
+>
+> **B.** This bridge does not carry vehicles over 3 tonnes: a car may cross; a loaded coal lorry may not.
 
-## Today's question
+Which notice tells the public more? What exactly does it do that the other does not?
 
-**The Year In Limits: students review the year through what they learned they could not do?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **limits notice** — A short public statement of what an account does not do, with each limit tied to a concrete case.
 
-My first answer to today's question:
+**Three moves:** (1) keep what is true, with its section; (2) cut or rewrite what is not, with the section or course rule; (3) tie each limit to a concrete invented case.
 
-____________________________________________________________
+**Wynne Harte's draft panel for the Larkfield Library "Ideas Corner"**
 
-____________________________________________________________
+1. ‘TFL explains how your personality forms.’
+2. ‘TFL can tell if someone's worry is dangerous.’
+3. ‘Scientists have proven TFL.’
+4. ‘A thought-window lasts 200 milliseconds.’
+5. ‘TFL says feelings are one of the ingredients mixed into what we perceive.’
+6. ‘TFL describes how expectations can persist, recur and be revised.’
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Source box**
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most people find the limits more surprising than the content."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A limitation about sampling rate, tied to a specific log.
-
-| Step | What I write |
+| Source | Words |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Core Abstract | "Cognitive continuity corresponds to the persistence, recurrence, and resolution of content-identifiable simulations within this closed-loop structure." |
+| Core 2.1 | TFL "operates across discrete temporal windows that may be understood as bounded cycles of updating". No length is given in either edition. |
+| Core 2.1 (second table, Integrated current state row) | "The current state reflects the best available integration of input, memory, simulation, and affect." |
+| Core 2.3 | Affective intensity "does not contribute representational content to the integrated state". |
+| Core 2.5 | "Affective state is deliberately absent from this relation." (the relation that forms the current state from input, memory and simulation) |
+| Core 3.4 | "Mismatch can trigger revision or release of the active simulation." |
+| Core 4.4 | "Any later empirical translation of TFL would need some way of making visible three broad functional tendencies" |
+| Core 5.4 | "nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience."; "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." |
+| Core 6.1 | "TFL is therefore best understood as a constrained, falsifiable component within a broader cognitive framework." |
+| Person rule (course rule) | We never apply TFL to a real person — not a student, a family member or a public figure — and never use it to diagnose, explain or treat anyone. Regime words describe records, not people. |
 
-Why this is a valid example:
+Two Core passages read differently about affect: the 2.1 table above, and Core 2.3 and 2.5. The stated relation is in 2.5; a notice says what it says and nothing more.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+**Fully worked**
 
-### Example one
-
-The case: A limitation about sample size, tied to the class dataset.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A limitation stating more data would be helpful.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the year's honest limitations list with an example for each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Sentence | Decision | Source | Line for the notice, tied to a case |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | cut | Core 5.4: TFL does not "on its own explain ... identity formation, narrative construction, developmental trajectories" | ‘TFL can describe how a lock keeper's expectation that a boat will come round the bend persists through one morning; it does not, on its own, explain how anyone's personality forms (Core 5.4).’ |
+| 4 | cut | Neither edition gives a window length (Core 2.1 says only "discrete temporal windows that may be understood as bounded cycles of updating") | ‘TFL describes thinking in windows, but neither edition says how long a window lasts: the records in this display simply number them 1, 2, 3 ….’ |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not a limits notice:** ‘TFL has limits and is not perfect. Please use it carefully.’ — it keeps nothing TFL describes, names no limit, ties nothing to a case, and ‘use it carefully’ hints that TFL may be used on people.
 
-____________________________________________________________
+**Partly completed**
 
-____________________________________________________________
+| Sentence | Decision | Source | Line for the notice, tied to a case |
+|---|---|---|---|
+| 2 | cut | ______ | ______ |
+| 3 | ______ | Core 6.1: "a constrained, falsifiable component within a broader cognitive framework" | ______ |
+| 5 | ______ | ______ | ‘In TFL's stated rule, feelings decide whether an expectation is carried forward; they are not one of the things combined into the current state — a rising E(t) can keep a clock keeper's expectation that the chime will stick going, but adds nothing to what she hears (Core 2.3, 2.5).’ |
+| 6 | ______ | ______ | ______ |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice
 
-____________________________________________________________
+Line frame:
 
-### My work is complete when
+> TFL describes ______ (Core ______).
+> It does not ______: for example, ______ (Core ______ / person rule).
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Check each line: does it name a limit? Is there a concrete invented case? Is the source beside it? Does it add any new overclaim?
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+Write Wynne's finished notice (about 100 words): a title; one line keeping what TFL does describe; at least four limits, each tied to a concrete invented case and carrying its section or rule. No sentence may add a new overclaim, name a real person, or invite readers to apply TFL to themselves.
 
-____________________________________________________________
+______________________________________________________________________
 
-The strongest difference between our answers:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-One question we still have:
+______________________________________________________________________
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: the equations, and why one variable is missing from them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 30 | Student Printout
+1. Which of Wynne's six sentences is kept, and which section supports it? ______________________
+2. Rewrite ‘Scientists have proven TFL’ as a true sentence, with a section. ______________________
+3. What makes a limit ‘tied to a case’? ______________________

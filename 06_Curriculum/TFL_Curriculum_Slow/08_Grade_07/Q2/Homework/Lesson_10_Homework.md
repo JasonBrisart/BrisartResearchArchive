@@ -1,79 +1,32 @@
-# Lesson 10 Homework — The Four Box Study
+# Lesson 10 Homework — Bertram Shaw's Desk Log
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 10 — The Four Box Study · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bertram Shaw, librarian at Fernmouth Library, kept a desk log one Wednesday. Each entry has the time he wrote it and the time the outcome was known.
 
-Name: ______________________   Date set: ________   Due: ________
+| Entry | Written at | `Sim(t)` | Outcome known at | Outcome |
+|---|---|---|---|---|
+| B1 | 09:05 | the reserved bird guide will be collected before 12:00 | 12:00 | collected at 11:20 |
+| B2 | 10:40 | the school class will arrive at 10:15 | 10:15 | arrived at 10:15 |
+| B3 | 09:30 | more than 30 books will be returned by 13:00 | 13:00 | 24 returned |
+| B4 | 11:00 | the mobile library van will be back by 15:00 | 15:00 | back at 15:20 |
+| B5 | 14:10 | the power cut will last less than 10 minutes | 14:10 | power back at 14:10, after 6 minutes |
+| B6 | 12:30 | the poetry reading will fill all 40 chairs | 18:00 | all 40 chairs filled |
+| B7 | 13:15 | the lost umbrella will be claimed today | 17:00 | not claimed by closing |
 
----
+**Prospective rule** (classroom convention, not a manuscript value): an entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted.
 
-## 1. Recall *(1 point)*
+**Accuracy rule** (classroom convention, not a manuscript value): accurate if everything the entry said happened; inaccurate if at least one part did not happen.
 
-Write the sentence Lesson 10 ended on, from memory:
+## Task 1 (2 points)
 
-> "Being right does not make it stick. Mattering does."
+Which entries are back-filled? Give the time comparison for each.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Give the share of accurate entries (a) using prospective entries only and (b) if the back-filled entries were wrongly included. Write each as a fraction and a percent rounded to the nearest whole percent.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Sort at least eight logged predictions into the matrix and answer three questions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has all four cells populated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **The Strongest Cell**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Why should Bertram keep the back-filled entries in his log but leave them out of the count?

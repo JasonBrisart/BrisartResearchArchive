@@ -1,81 +1,53 @@
-# Lesson 16 Activity Sheet — The Surprise Chart
+# Lesson 16 Printout — A Surprise For Dot
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Have the picnic box (any lidded box), crayons, a small doll's hat, a basket, a drawer (or a box with a drawer picture), a ball, the toy key and the feely sock ready.
+2. Cut out two thought-bubble cards (one for each puppet) and the guess pictures. The thought-bubble card is our classroom way of showing a puppet's guess.
+3. Cut out the three scene cards for Play. Act each one with the puppets before the child answers.
 
-## Today's question
+## Opening problem
 
-The Surprise Chart?
+"Bumble guessed rain and put his boots on. It rained. Was it a surprise?" (no).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Surprises happen everywhere, not only here.)
+The same thing can surprise one puppet and not another. It depends on what each one guessed, and that depends on what each one saw.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+[Bumble's picnic box with crayons] → [Dot at the pond, facing away; Bumble putting a small hat in the box; Pip watching] → thought-bubble cards: Dot [crayons], Pip [hat] → [box open: a hat].
+"Dot thought crayons, but it was a hat." Pip: no surprise.
 
-## Our word today
+Non-example: both puppets watch the change; both guess [hat]; no surprise for either.
 
-**guess** — saying what you think happens next.
+## Practice
 
-Ask for one example. Draw it:
+[Pip asleep, eyes covered; Bumble moving a ball from a basket to a drawer; Dot watching] → thought-bubble cards: Pip [basket], Dot [drawer] → [drawer open: the ball].
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own
 
-## Do this together
+| Scene card | Picture |
+|---|---|
+| Banana | Pip outside the Little House; Bumble moving a banana from Pip's blue snack basket to the shelf; Dot watching |
+| Bow | Dot at the pond; Bumble moving Dot's blue bow from its box to the Little House windowsill; Pip watching |
+| Feely sock | Pip asleep; Bumble putting the toy key into the feely sock; Dot watching |
 
-Today in class: build the class surprise tally.
+Pointing space: [Pip] [Dot] — the child points to the puppet who is surprised.
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. [Dot facing away; Bumble moving Dot's ball from the Pond cloth to under the Little House; Pip watching]. "Who is surprised?"
+2. "Why is Pip not surprised?"
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Every surprise means a guess was there first."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 16 | Activity Sheet
+| Child | Scene card | Named the surprised puppet | Linked it to not seeing the move (or to that puppet's guess) | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |

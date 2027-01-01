@@ -1,37 +1,24 @@
-# Lesson 13 Homework: Changing a Guess - Audit
+# Lesson 13 Homework — Sprout and the Flowerpot
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child circles. **Told** means the story says it. **Not told** means the story stops before it, or it changes what was said.
 
-## 1. Recall *(1 point)*
+**Story.** [Picture: Sprout the Snail at the bottom of a big flowerpot; Mrs Loam, the gardener puppet, holding a watering can; a red stop sign] Sprout the Snail asks Mrs Loam, "Can I sit on the big flowerpot?" Mrs Loam says, "After I water it." The story stops.
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (4 points)
 
-## 2. The task *(2 points)*
-
-Draw the first guess, the new clue, and the next guess in order. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child circles |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a. "Sprout asked to sit on the flowerpot." | told / not told |
+| b. "Mrs Loam said 'After I water it.'" | told / not told |
+| c. "Sprout sat on the flowerpot all afternoon." | told / not told |
+| d. "Mrs Loam said no." | told / not told |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (1 point)
 
+| Adult reads | Child circles |
+|---|---|
+| "Which sentence fits the story?" | "We don't know yet if Sprout sits on the flowerpot." / "Sprout never sits on the flowerpot." |

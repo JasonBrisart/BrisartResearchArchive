@@ -1,228 +1,117 @@
-# Session 22 Student Printout — Final Revision
+# Session 22 Printout — Which Edition Did It Test?
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Exploratory 4.3–4.7 and 5.0; Core 5.4. List each Exploratory prediction and the Core 5.4 phrase that excludes its topic, if any.
 
----
-
-## Today's question
-
-**Final Revision: students make the last revision before submission?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The unanswered questions are your revision list."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A change log with one entry per unanswered question.
-
-| Step | What I write |
+| Exploratory section | Core 5.4 phrase that excludes the topic (or "none") |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 4.3 identity convergence | |
+| 4.4 observational resolution | |
+| 4.5 escalating and intrusive loops | |
+| 4.6 social synchronization | |
+| 4.7 altered states | |
 
-Why this is a valid example:
+Which of the five is missing from Exploratory 5.0's "primary empirical program"? ______
 
-____________________________________________________________
+## Passages for today (check each against your clean copy)
 
-## Guided practice
+- Exploratory 4.4: "This predicts that vicarious exposure to an equivalent event measurably reduces recurrence of a matched simulation, in a manner distinguishable from mere forgetting or distraction."
+- Exploratory 4.6: "This predicts measurable convergence of expectation or affect within groups exposed to a shared ambiguous situation, beyond what independent, uncoupled loops would produce."
+- Exploratory 5.0 (third paragraph): "The predictions stated in Section 4 — identity convergence under repeated self-referential confirmation, recurrence reduction through observational closure, group-level synchronization of expectation and affect, and simulation dominance under reduced contradiction input — define the framework's primary empirical program."
+- Core 3.1: "System behavior may take the form of rapid resolution, sustained recurrence, or escalation under unresolved contradiction."
 
-### Example one
+## Key idea
 
-The case: A revision addressing the scope challenger's question.
+- **edition-indexed claim** — a claim tagged with the edition (Core or Exploratory, section) that makes it; evidence on it bears only on that edition's claim.
+- **evidential reach** — the set of claims a result can bear on, after edition, scope (Core 5.4) and design limits.
 
-What was there before: ____________________________________________________________
+**The reach procedure (classroom procedure).**
+1. **Tag.** The claim the study tests, with edition and section, in the manuscript's words.
+2. **Core check.** *Excluded* (a Core 5.4 phrase excludes the topic) → no Core claim. *Silent* (the Core neither makes the claim nor excludes the topic) → no Core claim. *Overlapping* (a Core passage addresses the topic) → bears on it only where the design meets that passage's own condition.
+3. **Design limits.** What restricts reach even for the tagged claim.
+4. **Symmetry.** Reach of a positive and of a negative result. Whatever a negative result cannot count against, a positive result cannot count for.
 
-What happened: ____________________________________________________________
+## Worked example — FB-X (Five Harbours Replication Network; Dr Jonah Westerley, coordinator; invented)
 
-How they relate: ____________________________________________________________
+Ferry Board Task, two days, 900 participants.
 
-### Example two — this one is different
+- **Day 1.** A departures board with a smudged destination and the line 'Departure delayed — destination announced tomorrow'. Sealed prediction (Alder, Brack, Cray or Dunmore). The announcement never comes. Ten minutes later, random assignment (300 each) to a 2-minute condition:
+  - **N** — no observation (a neutral card sort);
+  - **U** — unmatched observation (a film of a different ferry leaving for a harbour *other than* the one predicted);
+  - **M** — matched observation (a film of a different ferry leaving for the harbour the participant *did* predict).
+  The same four harbour films serve as M for some participants and U for others.
+- **Day 2.** Six thought probes during a 10-minute filler task (*probes every 100 seconds — a study convention*); recurrence = the day-1 prediction named in at least one probe (blind coding, strict rule).
 
-The case: A portfolio submitted with rehearsal questions unaddressed.
+| Condition | Recurrence |
+|---|---|
+| N | 114/300 = 38.0% |
+| U | 93/300 = 31.0% |
+| M | 66/300 = 22.0% |
 
-Is this an example of today's idea?    YES  /  NO
+Reported: N − U = 7.0 points (95% CI [−0.6, 14.6]); U − M = 9.0 points (95% CI [2.0, 16.0]).
 
-What is missing:
+| Step | FB-X |
+|---|---|
+| 1. Tag | Exploratory 4.4: "This predicts that vicarious exposure to an equivalent event measurably reduces recurrence of a matched simulation, in a manner distinguishable from mere forgetting or distraction." |
+| 2. Core check | Silent: no Core 5.4 exclusion, no Core claim. The Core's routes out of an active simulation are contradiction (Core 3.4) and loss of affective support (Core 2.3). |
+| 3. Design limits | (i) "affectively recognized as equivalent" never checked; (ii) M may settle uncertainty more than U (uncertainty-only account not separated). |
+| 4. Symmetry | Positive (found): consistent with Exploratory 4.4 in this rendering; no Core claim. Negative: would count against Exploratory 4.4 here; against no Core claim. |
 
-____________________________________________________________
+**Non-example.** *'FB-X shows that seeing an equivalent event closes TFL loops, confirming both the Core's contradiction-driven release (Core 3.4) and Exploratory 4.4.'* What exactly is wrong?
 
-What would have to change for it to count:
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-## My own work
+## Practice
 
-**Instructions.** Final revision with a complete change log.
+**Part A — FB-X's first draft** had only N (38.0%) and M (22.0%): a 16-point difference. What does 16 points mix together? Design the condition that separates them, and say what each difference then estimates.
 
-Use your own material. Do not use my examples or your teacher's.
+______________________________________________________________
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+______________________________________________________________
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Part B — the edition table.**
 
-____________________________________________________________
+| Exploratory section | Core 5.4 phrase excluding the topic | Core passage on the same topic, and its condition | Comparison the prediction's own wording demands | In the "primary empirical program"? |
+|---|---|---|---|---|
+| 4.3 | | | | |
+| 4.4 | none | none (Core routes: contradiction, fading) | "mere forgetting or distraction": no-observation and unmatched-observation conditions | yes |
+| 4.5 | | | | |
+| 4.6 | | | | |
+| 4.7 | | | | |
 
-____________________________________________________________
+## On your own — FB-X2 (the network's second study; invented)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+480 participants. **Real groups** (60 groups of four): members sit facing one another, watch the same delayed, smudged board on a shared screen, and are asked not to speak. **Nominal groups** (60 groups of four): four participants watch the same board at the same time, alone in separate booths, grouped afterwards by the analyst. After 5 minutes each writes a sealed prediction and rates 'how uneasy the delay feels' (1–7).
 
-____________________________________________________________
+| Measure | Real groups | Nominal groups |
+|---|---|---|
+| Share of within-group pairs naming the same harbour | .61 | .47 |
+| Within-group SD of the unease rating | 0.9 | 1.4 |
 
-### My work is complete when
+Reported: difference in agreement 14 points (95% CI [6, 22]).
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+(a) Tag: ______________________________________________________________
 
-## Compare with a partner
+(b) Core check (excluded / silent / overlapping, with the phrase): ______________________________
 
-My partner's idea:
+(c) The comparison the prediction demands — does FB-X2 have it? ______________________________
 
-____________________________________________________________
+(d) One design limit: ______________________________________________________________
 
-The strongest difference between our answers:
+(e) Reach of the positive result found, and of a negative one:
 
-____________________________________________________________
+______________________________________________________________
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is the portfolio."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 22 | Student Printout
+1. Tag with edition and section: 'Repeatedly supported and confirmed self-referential simulation comes to recur far more reliably than an ordinary simulation.'
+2. Which Core 5.4 phrase excludes the topic of Exploratory 4.6?
+3. Complete: *Whatever a negative result cannot count against, ______.*

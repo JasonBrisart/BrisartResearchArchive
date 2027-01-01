@@ -1,83 +1,113 @@
-# Lesson 32 Student Printout: Possible Role Revision - Review
+# Lesson 32 Printout — Final Assessment: Cover Sheet and Adult Plan
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+*Print page 1 for each student and clip it on top of their Final paper, face down. Print page 2 for each adult in the room; it is never handed to students.*
 
-## What I think before the lesson
+## Page 1 — Cover sheet
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+### Opening problem
 
-## Words I need today
+Do not turn your paper over yet. Follow this sheet while your teacher reads it.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+1. Write your name and the date at the top of this sheet now.
+2. When your teacher says "Turn over and begin", write your name on the first page of the Final too.
 
-## Follow-along notes
+### Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- The Final is about one new story: **Lantern Night at Puddleby Park**. You have not read it before.
+- It has **13 items** and is worth **50 points**. The points for each item are printed beside it.
+- Every rule you need is printed on the paper.
+- You have **30 minutes** to write.
 
-## Worked example : we do this together
+### Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+This is what an item looks like. It is not on the Final.
 
-## Guided practice
+> **0.** Dilly the snail says, "I hope the sun comes out." Write **Expect**, **Hope** or **Neither**. *(1 point)*
+>
+> Answer: **Hope**
 
+Each item has a number, the question, and the points in brackets. Write your answer on the lines or in the boxes.
 
+### Practice
 
-### Example one
+A time plan for your 30 minutes. It is a guide, not a rule.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Items | Points | About |
+|---|---|---|
+| 1–5 | 17 | 10 minutes |
+| 6–9 | 15 | 9 minutes |
+| 10–11 | 8 | 5 minutes |
+| 12–13 | 10 | 6 minutes |
+| **All 13** | **50** | **30 minutes** |
 
-### Example two : this one is different
+Your teacher will hold up a card when **15 minutes** are left and again when **5 minutes** are left.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+### On your own
 
-## My own work
+- Work on your own. Keep your eyes on your own paper.
+- Put your hand up if you want an item, a story line or a rule read aloud. Your teacher will read it word for word, as many times as you ask.
+- Your teacher cannot tell you whether an answer is right, and cannot explain a word in a way that gives the answer.
+- If you finish early, check that every item has an answer. Then turn your paper face down and take a picture book.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+### Exit ticket
 
-### My work is complete when
+There is no exit ticket today. When you hear "Pencils down", stop writing and leave your paper face down. Your teacher will collect it with this sheet.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+---
 
-## Compare with a partner
+## Page 2 — For the adults (not for students)
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+### Before the lesson
 
-## What my work showed
+| Check | Done |
+|---|---|
+| Name cards set out in rows, with space between desks | ☐ |
+| Final papers counted against the class list, plus three spares; a cover sheet clipped on top of each, face down | ☐ |
+| Students with a read-aloud or scribe plan seated near an adult | ☐ |
+| Sharpened pencils; a clock everyone can see; the cards "15 minutes left" and "5 minutes left" | ☐ |
+| Picture books for early finishers; the key kept out of the room | ☐ |
+| Home notes (one per student) ready by the door | ☐ |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+### The period, minute by minute
 
-## Check myself
+| Minute | What happens | Lesson segment |
+|---|---|---|
+| 0–2 | Students sit at their name cards. Read the cover sheet aloud and show item 0. Say "Turn over, write your name on the first page, and begin." | Opening Problem |
+| 2–5 | Writing. | Opening Problem |
+| 5–13 | Writing. Walk the rows; read aloud on request. | Mini-Lesson |
+| 13–27 | Writing. At minute 17, hold up "15 minutes left". | Workshop |
+| 27–32 | Writing. At minute 27, hold up "5 minutes left". | Discussion |
+| 32–35 | Say "Finish the sentence you are writing. Pencils down." Collect papers and cover sheets row by row; count them against the class list; hand out the home notes. | Exit and Close |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+### What adults may and may not say
 
-## Exit ticket
+- **May** read any item, story line or printed rule aloud, word for word, as many times as a student asks.
+- **May** say "Read the rule printed above the item again."
+- **May not** explain a word in a way that gives the answer, point at a line, or say whether an answer is right. If asked "Is this one a cross or a question mark?", say: "Read the marking rule printed on your paper again. I can read it aloud for you."
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+### Accommodations record
 
-## Carry forward
+Reading aloud on request needs no entry. Record every scribed paper, extra-time plan, reading-plan support and movement break.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Student | Plan (scribe · extra time · reading plan · movement break) | What was done | Time stopped |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
-## After this lesson, I can
+A scribed paper is marked "scribed" at the top. Students with extra time continue in the next period in a quiet room.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+### Collection count
+
+| | Number |
+|---|---|
+| Papers handed out | |
+| Papers collected at minute 35 | |
+| Absent (to sit the same paper later, under the same conditions) | |
+| Continuing with extra time | |
+| Counted by (initials) | |

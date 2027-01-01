@@ -1,79 +1,23 @@
-# Lesson 13 Homework — The Generalisation Problem
+# Lesson 13 Homework — The Rare Cell
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 13 — The Generalisation Problem · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Pellow Counter Game log (invented).** In 30 rounds of open play, players chose a stake of 1 or 4 counters for each round, and the program set a haze level (0–10) through which the next counter was first seen. Haze 5 or more counts as high (Convention 5). A 4-counter stake counts as high intensity.
 
-Name: ______________________   Date set: ________   Due: ________
+| | High haze | Low haze |
+|---|---|---|
+| High stake | 14 | 1 |
+| Low stake | 2 | 13 |
 
----
+## Task 1 — The separating cells (2 points)
 
-## 1. Recall *(1 point)*
+What fraction and percentage of rounds fall in the TFL-versus-uncertainty cell? In the mirror cell? (Use the cell names from your Lesson 13 printout.)
 
-Write the sentence Lesson 13 ended on, from memory:
+## Task 2 — How much open play? (1 point)
 
-> "Laboratory results in a rare cell tell you about mechanism, not typical operation."
+At this log's rate, how many open-play rounds would a study need to collect 20 rounds in the TFL-versus-uncertainty cell?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Why so few (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write the generalisation limit for their own design.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student addresses the limit rather than ignoring it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Redesigning To Discriminate**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Explain, using the term *natural covariation*, why this log contains so few rounds that separate TFL from the uncertainty-only account, and state one consequence for what the log can show.

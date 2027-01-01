@@ -1,79 +1,34 @@
-# Lesson 25 Homework — What The Model Refuses
+# Lesson 25 Homework — Where TFL Stops
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 25 — What The Model Refuses · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Odette Prinz is a glassblower at the invented Hurst Lane Glassworks. Everything below is invented.
 
-Name: ______________________   Date set: ________   Due: ________
+Core 3.4: "TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop." and "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited."
 
----
+Core 3.4's five defining conditions: "bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release." Its closing sentence: "If these conditions are removed, the resulting account no longer preserves TFL as described here."
 
-## 1. Recall *(1 point)*
+## Task 1 — Three cases (3 points)
 
-Write the sentence Lesson 25 ended on, from memory:
+For each case write "applies" or the condition that falls away, and give one reason.
 
-> "Saying what it is not for is understanding it better, not less."
+(a) Odette lifts a blue vase into the cooling oven. She expects: ‘the blue vase will crack as it cools’. Window by window: the oven ticks; she checks the glass; a faint line appears near the rim. E(t) 7.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+(b) A power cut hits the glassworks. Odette expects: ‘the furnace door will stay shut’. In every window the furnace alarm, the extractor's emergency siren and the fire bell sound together while emergency lights flash and the radio crackles.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+(c) On her break Odette waters the plants in the yard. The account of this break states no expectation of any kind.
 
-Write formal rejections for three invalid proposals with the boundary named.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 2 — An altered version (2 points)
 
-**Your teacher is looking for:** every rejection names a specific boundary
+A version of TFL writes E(t) as words — low, middle or high — instead of the classroom numbers 0 to 10. Which defining condition, if any, does it remove? Is it still TFL as described? Give your reason.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **The Clinical Boundary**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

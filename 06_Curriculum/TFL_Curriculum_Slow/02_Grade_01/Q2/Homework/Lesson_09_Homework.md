@@ -1,79 +1,25 @@
-# Lesson 9 Homework — The Word Because
+# Lesson 9 Homework — Freya And The Creaky Gate
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 9 — The Word Because · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read each part aloud. The child points, circles, says (you write the words down exactly) or writes a word. Drawing or saying earns the same marks as writing.
 
-Name: ______________________   Date set: ________   Due: ________
+Freya the fox lives at Bramble Farm. Olive the otter is her neighbour.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 9 ended on, from memory:
-
-> "An expectation is not finished until you say because."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Five of their own expectations, each completed with because.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has five complete because-sentences
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Because Everywhere**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya hears the farm gate creak. Every morning the gate creaks when Olive comes in to visit. Freya expects Olive to come round the corner. Which because joins?" | Circles A or B. |
 
-You may revise and resubmit this once.
+**A** Freya expects Olive because the gate creaked, and it creaks when Olive comes in.
+
+**B** Freya expects Olive because the gate is made of wood.
+
+## Task 2 (3 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Later the wind blows. Freya sees the gate swinging. She remembers the gate bangs shut when the wind blows. Freya expects a bang. Finish: Freya expects a bang because ___." | Says or writes the end of the sentence. |
+
+Adult writes the child's words: ______________________________________

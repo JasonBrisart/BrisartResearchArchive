@@ -1,83 +1,72 @@
-# Lesson 22 Student Printout: What Was Actually Communicated? - Repair
+# Lesson 22 Printout — Words Said and the Reaction
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+**Sunday Kestrels practice, Sunday 2**
+1. The score was 2–2.
+2. Dot, the scorekeeper, wrote 2–1 on the scoreboard.
+3. Mr Bramble said, "Check the score again, please, Dot."
+4. Dot turned to Juniper and said, "He's cross with me."
+5. Dot changed the board to 2–2.
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+Why did Mr Bramble say line 3? ______________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Words said:** the exact words the speaker said.
+- **Reaction:** what the listener says or does about those words.
+- **Speaker's reason:** told only if a line says why the speaker spoke (copy the line). Otherwise write **not told**.
+- The listener's reaction never goes in the reason column.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Words said (Mr Bramble, line 3) | Reaction (Dot, lines 4–5) | Speaker's reason |
+|---|---|---|
+| "Check the score again, please, Dot." | Dot said to Juniper, "He's cross with me." She changed the board to 2–2. | Not told. |
 
-## Worked example : we do this together
+Not right: "Speaker's reason: He's cross with Dot (line 4)." (Line 4 is Dot's words → reaction.)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice — drum class
 
-## Guided practice
+**Thursday Drum Class, Week 2**
+1. At 3:55, Tobias set the big drum on the right of the circle.
+2. Ms Quill said, "The big drum goes on the left."
+3. Tobias moved it to the left.
+4. Tobias said, "I always get it wrong."
+5. At 4:00, the beginners came in.
 
+| Words said (Ms Quill) | Reaction (Tobias) | Speaker's reason |
+|---|---|---|
+| | | |
 
+The speaker said ______. The listener ______. The reason is told / not told: ______.
 
-### Example one
+## On your own — the market path
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Saturday Market, Week 2**
+1. At 11:50, Juniper's lemonade sign stood on the path beside stall 4.
+2. Old Fennick said, "Move your sign back from the path, please, Juniper."
+3. Juniper said to Dot, "Fennick doesn't want my stall here."
+4. Juniper moved the sign behind the table.
+5. At 11:55, Old Fennick told Marisol, "The fire cart drives down the path at noon, so the path must be clear."
+6. At 12:00, the fire cart drove down the path.
 
-### Example two : this one is different
+| Words said (Old Fennick) | Reaction (Juniper) | Speaker's reason (told with line, or not told) |
+|---|---|---|
+| | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Is Juniper's line 3 the reason? How do you know?
 
-## My own work
-
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Mr Lark said, "Hold the book a little higher, Tobias." Tobias said to a duckling, "Mr Lark thinks I'm bad at reading." No other line about it.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Words said: ______________________________
+2. Reaction: ______________________________
+3. Speaker's reason: ______________________________

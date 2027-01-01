@@ -1,82 +1,83 @@
-# Lesson 30 Student Printout: A Careful Story Ending - Repair
+# Lesson 30 Printout — Test the Ending Against the Record
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+*The adult reads every line aloud. You place problem cards, circle and tell.*
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+Narrator: "Pip's team always scores, and Pip is the best player." How many problems?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Test each part of an ending: **did the record show that?**
 
-## Follow-along notes
+| Card | Means |
+|---|---|
+| ✓ shown | the record shows it — it may stay |
+| 🎈 too big | always, never, everyone, every, forever or best ever — and the record does not show it |
+| 🔢 wrong number | the record gives a different number |
+| 🏷 judging word | calls someone or something good, bad or the best |
+| ➡ added past the end | tells what happens after the story stops |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Class rule (careful-ending frame): This matched: ___. This did not match: ___. We still don't know: ___.
 
-## Worked example : we do this together
+## Worked example — Hazel's book swap
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Friends who brought a book | Books swapped | Swapped books stamped |
+|---|---|---|
+| 4 of the 6 | 3 of the 4 books | 3 |
 
-## Guided practice
+Narrator: "Everybody brought a book to Hazel's swap, it was the best swap ever, and every book got swapped!"
 
+| Part | Record | Card |
+|---|---|---|
+| "Everybody brought a book" | 4 of 6 | 🎈 too big |
+| "the best swap ever" | — | 🏷 judging word |
+| "every book got swapped" | 3 of 4 | 🔢 wrong number |
 
+Careful ending: This matched: Mr Finch stamped every swapped book. This did not match: Hazel expected 6 friends to bring a book; 4 did. We still don't know: whether Hazel holds another swap.
 
-### Example one
+## Practice — Moss's sandcastle
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Record: 3 towers built · finished at 10:30 · the tide knocked it down at 11:00 · lunch at 12:00.
 
-### Example two : this one is different
+Narrator: "Moss built the best castle ever. It had 4 towers and it never fell down."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Part | Record | Card |
+|---|---|---|
+| "the best castle ever" | | |
+| "It had 4 towers" | | |
+| "it never fell down" | | |
 
-## My own work
+Say it: "The part ___ is (shown / too big / a wrong number / a judging word / added past the end), because the record shows ___."
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Pip's paper-plane contest
 
-### My work is complete when
+Pip expected: "My plane will fly past the rug" and "My plane will win the contest."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Throw 1 | Throw 2 | Throw 3 | Contest |
+|---|---|---|---|
+| past the rug | landed on the rug | past the rug | Pip's plane came 3rd of 5 |
 
-## Compare with a partner
+Narrator: "Pip's plane always flew past the rug, but Pip is no good at contests, and he will never win one."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Part | Card (circle) |
+|---|---|
+| "always flew past the rug" | ✓ · 🎈 · 🔢 · 🏷 · ➡ |
+| "Pip is no good at contests" | ✓ · 🎈 · 🔢 · 🏷 · ➡ |
+| "he will never win one" | ✓ · 🎈 · 🔢 · 🏷 · ➡ |
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tell the adult your careful ending. (The adult may write it.)
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Hazel expected 5 friends at her puppet-making table; 3 came.
 
-## Carry forward
+(A) "This matched: Hazel's table was open. This did not match: Hazel expected 5 friends; 3 came. We still don't know: whether she opens the table again."
+(B) "This matched: Hazel's table was great. This did not match: Hazel expected 5 friends; 3 came. We still don't know: whether she opens the table again."
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Tick the careful one: ☐ A ☐ B
+2. Circle the word in the other one that still needs fixing.

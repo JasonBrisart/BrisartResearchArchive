@@ -1,79 +1,50 @@
-# Lesson 16 Homework — The Dynamics Review
+# Lesson 16 Homework — A Pattern, Not a Person
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
-**Follows:** Lesson 16 — The Dynamics Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Poppy Strand flies hot-air balloons from Ashgrove Airfield. Before one dawn flight she expects: ‘the wind will let the balloon launch at 6 am’ (Sim A). Here is an invented record of that morning, and the headline the invented *Ashgrove Gazette* printed about it.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | at 05:00 the windsock stands out stiffly | A | contradicts | 5 |
+| 2 | the windsock flutters, then droops | A | unclear | 6 |
+| 3 | the airfield forecast: ‘gusts to 25 knots until 9 am’ | A | contradicts | 6 |
+| 4 | the treetops along the field edge sway | A | unclear | 7 |
+| 5 | a second weather check: ‘launch not advised’ | A | contradicts | 7 |
 
----
+> **BALLOON PILOT'S NERVES BLOW UP — record proves Poppy Strand is a born worrier**
 
-## 1. Recall *(1 point)*
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
-Write the sentence Lesson 16 ended on, from memory:
+**Person rule** (course rule): We never apply TFL to a real person — not a student, a family member or a public figure — and never use it to diagnose, explain or treat anyone. Regime words describe records, not people.
 
-> "Next time: what your claims are standing on."
+From Core 5.4: TFL on its own does not explain "identity formation"; "Affective intensity is modeled here only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology."
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — Check the label (1 point)
 
-____________________________________________________________
+Classify the record with the card. Show the after-count, the rise and any later contradiction.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 2 — Two overclaims (2 points)
 
-Review with nine scenarios classified with conditions.
+The headline makes two overclaims. Name each, and give the reason it fails.
 
-Use material nobody chose for you. Not the example worked through in class.
+1. ______________________________________________________________________
 
-**Your teacher is looking for:** the class classifies at least seven correctly
+2. ______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — A bounded version (2 points)
 
-____________________________________________________________
+Write a bounded version of the headline's claim, in one or two sentences, that keeps to the record.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Stating An Assumption**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

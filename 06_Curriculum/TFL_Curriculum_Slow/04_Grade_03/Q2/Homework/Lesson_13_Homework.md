@@ -1,79 +1,33 @@
-# Lesson 13 Homework — The Wrong Part
+# Lesson 13 Homework — Cosmo's Ice Lolly
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 13 — The Wrong Part · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two different decompositions can both pass the forward check. To choose, find a sentence in the story that fits one build and not the other.
 
-Name: ______________________   Date set: ________   Due: ________
+> On a hot afternoon Cosmo sat on the beach wall with an orange ice lolly. A cold drip ran down onto his fingers. The top of the lolly was bending over to one side. Cosmo remembered that last summer a drip on his fingers had meant his lolly was going soft. He also remembered that last summer his lolly had bent over just before it slid off the stick. He was sure the lolly would slide off any second. "My ice lolly's melting!"
 
----
+| Line | Build 1 | Build 2 |
+|---|---|---|
+| 2 Noticed | a cold drip on his fingers | |
+| 3 Remembered | last summer a drip on his fingers meant his lolly was going soft | |
+| 4 Expected | the lolly will slide off any second | the lolly will slide off any second |
+| 5 Right now | "My ice lolly's melting!" | "My ice lolly's melting!" |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 13 ended on, from memory:
+Fill lines 2 and 3 of Build 2 from the story.
 
-> "One wrong part breaks the whole thing."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? Do both builds pass?
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
+The story goes on: *Cosmo licked his fingers. He had not looked at the lolly yet.*
 
-Six decompositions, each with one planted error, located and corrected.
+Which build does this sentence choose, and why?
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student locates at least four planted errors
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Decomposing Your Own**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

@@ -1,210 +1,65 @@
-# Lesson 11 Student Printout — Finding The Source
+# Lesson 11 Printout — Noticed Now Or Remembered
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line. The child points, draws a line, says or writes a word. Print the source cards on **white** card (not yellow or blue) so the colour does not give the answer.
 
----
+## Opening problem
 
-## Today's question
-
-**Finding The Source: students identify what a stated expectation came from?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It works in every lesson, not only this one."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Expected the gate locked because it is locked after four.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Bruno says: "My kite will fly high today!" [picture: trees bending in the wind] "Is Bruno seeing this right now, or remembering it?" | Says "now" or "remembering". |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+Ask: **Is it happening while the character expects?**
+Yes → **NOW** (noticing). No, it happened earlier → **BEFORE** (remembering). Last week, yesterday, this morning: all before.
 
-## Guided practice
+Sorting mats (cut out):
 
-### Example one
+| NOW | BEFORE |
+|---|---|
+| [picture: a sun and an open eye] | [picture: a clock with an arrow turning back] |
 
-The case: Expected the gate locked because a sign said so.
+## Worked example — Bruno expects his kite to fly high
 
-What was there before: ____________________________________________________________
+| Card | Mat |
+|---|---|
+| [picture] The trees are bending in the wind | NOW |
+| [picture] The flag on the pole is flapping | NOW |
+| [picture] Bruno's kite flew high on the last windy day | BEFORE |
+| [picture] Mr Fennel said last week that wind is good for kites | BEFORE |
 
-What happened: ____________________________________________________________
+Bruno heard Mr Fennel **last week**, so it is BEFORE.
 
-How they relate: ____________________________________________________________
+## Practice — Pip expects rain
 
-### Example two — this one is different
+| Adult reads | Child does |
+|---|---|
+| "A big dark cloud is over the park." | Holds up NOW or BEFORE. |
+| "Pip hears thunder rumble." | Holds up NOW or BEFORE. |
+| "Pip's paper hat got soaked under a dark cloud." | Holds up NOW or BEFORE. |
+| "At breakfast, Lulu said, 'Take an umbrella today.'" | Holds up NOW or BEFORE. |
 
-The case: An expectation with no plausible source anybody can supply.
+Sentence starter: "It is ___ because ___."
 
-Is this an example of today's idea?    YES  /  NO
+## On your own — Mr Fennel expects a busy morning
 
-What is missing:
+Draw a line from each card to NOW or BEFORE, or say the word.
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Six sourceless expectations, each given a plausible memory.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Adult reads | Child does |
+|---|---|
+| 1. "Three customers are waiting outside the window." | NOW / BEFORE |
+| 2. "Mr Fennel remembers Saturdays are always busy." | NOW / BEFORE |
+| 3. "The shop door bell rings as the first customer comes in." | NOW / BEFORE |
+| 4. "Yesterday Mr Fennel sold all his rolls by 9 o'clock." | NOW / BEFORE |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can walk backwards from an expectation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 11 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Pip hears thunder rumble." | Points: NOW / BEFORE |
+| 2. "Last week Mr Fennel told Bruno that wind is good for kites." | Points: NOW / BEFORE |
+| 3. "At breakfast, Lulu said, 'Take an umbrella today.'" | Points: NOW / BEFORE |

@@ -1,79 +1,43 @@
-# Lesson 16 Homework — The Closure Review
+# Lesson 16 Homework — What a Trace Can Show
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 16 — The Closure Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Yara is at the Harbour Town cable-car station, expecting the car to arrive. Scale: 0 = "the car is certainly not arriving now", 10 = "the car is certainly arriving now". Weights (0.3, 0.5, 0.2), threshold 5, `Sim(1)` = 7. All are classroom conventions, not manuscript values. The trace below is correct.
 
-Name: ______________________   Date set: ________   Due: ________
+| Cycle | Input | Minfo | Sim | Contributions | F(t) | E(t) | Sim(t+1) |
+|---|---|---|---|---|---|---|---|
+| 1 | 3 | 8 | 7 | 0.9 + 4.0 + 1.4 | 6.3 | 8 | 7 |
+| 2 | 2 | 8 | 7 | 0.6 + 4.0 + 1.4 | 6.0 | 6 | 7 |
+| 3 | 2 | 6 | 7 | 0.6 + 3.0 + 1.4 | 5.0 | 3 | 5 |
+| 4 | 1 | 6 | 5 | 0.3 + 3.0 + 1.0 | 4.3 | 2 | — |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Classify each statement as **overclaim**, **too weak** or **bounded**, with a one-line reason.
 
-Write the sentence Lesson 16 ended on, from memory:
+- (a) *Yara gave up expecting the cable car.*
+- (b) *Nothing follows from a made-up trace.*
+- (c) *In this run (weights 0.3, 0.5, 0.2; threshold 5; release with rounding; classroom conventions) on an invented record, F fell from 6.3 to 4.3; the run does not show what any person expects.*
 
-> "Next time: the sealed prediction comes back."
+_______________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+_______________________________________________________________
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+From cycle 1 to cycle 4, by how much did each contribution change? Which contribution fell most?
 
-Review with six traces audited and four proposals costed.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+_______________________________________________________________
 
-**Your teacher is looking for:** the class handles at least seven of ten correctly
+## Task 3 (1 point)
 
-____________________________________________________________
+Write your own bounded conclusion about this run, including the main cause of the fall inside the model.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Opening The Prediction**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

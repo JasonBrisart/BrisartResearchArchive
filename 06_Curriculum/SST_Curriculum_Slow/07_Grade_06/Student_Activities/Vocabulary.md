@@ -1,0 +1,59 @@
+# Grade 6 Vocabulary
+
+**Grade 6** · Expectations Meet Feedback · **Quarters 1–4** · **32 lessons of 45 minutes**
+
+Each term is written exactly as it is defined in the lesson that teaches it. The example and the non-example come from the year's invented cases. Terms marked *classroom convention* are our record-keeping choices, not values from the manuscript. Terms marked *(SST)* are the manuscript's words; they name proposals, not findings.
+
+## Quarter 1 — Before: stating an expectation
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| expectation | a statement, made before something happens, of what someone thinks will happen | 1 | Nell, the week before opening: *We'll sell about 30 of the 40 tickets; last term we sold 28.* | Bea: *I wish the poster were bigger* — a wish, with no claim about what will happen. |
+| hope | what someone wants to happen; it can differ from what they expect | 1 | Oskar: *I hope nobody notices if I forget a line.* | Nell: *We'll sell about 30 of the 40 tickets* — what she thinks, not what she wants. |
+| checkable expectation | an expectation that says who, what, when, and what would count as it happening, so a later record can show whether it did | 2 | *On Friday, when Act 1 ends, at least 20 of the people in the 40 seats will clap.* | *At least 25 people will buy programmes* — a number, but no *when*. |
+| before-record | an expectation written down, with its time, before the outcome was known | 3 | Ines at 7:20 pm on Friday: *In Act 2, the front row will gasp when the lighthouse goes dark.* Act 2 had not happened yet. | A 9:05 pm entry beginning *I expected…* — written after the 8:10 pm end. |
+| hindsight version | an expectation written or changed after the outcome was known | 3 | Kofi at 9:05 pm: *I expected the crowd to be small.* | Nell at 4:15 pm: *About 30 tickets will be sold by curtain up* — written before the 7:00 pm count. |
+| confidence label | a word (sure, likely, unsure) written beside an expectation to show how strongly it was held; a classroom convention | 4 | Dev's lighting-cue card marked *unsure* when he wrote it. | *sure!!* added beside a card at 8:20 pm, after the outcome — a hindsight version of the label. |
+| context | the setting, audience and time an expectation is about | 5 | *At Saturday's 2:00 pm matinee, when I say the candle line, at least 10 of the children in the 40 seats will laugh out loud.* | *People will laugh at my line* — which people, at which show? |
+| simulation (SST) | SST's word for a forward-looking expectation of how others will respond emotionally (SST 2.1: "a forward-facing simulation of expected emotional outcomes based on context") | 6 | Kofi: *The front row will groan at the pun* — an expectation about others' response to his own action. | Nell: *The curtain rope will stick* — an expectation about a thing, not about how others will respond. |
+| stakes rating | a 1–3 number recording how much the outcome matters to the character, kept separate from what is expected; a classroom convention | 7 | Ines's audition card: *matters a lot (3) — only one narrator part*, written in its own field beside *Ms Okafor will nod but not smile*. | A reader giving Dev's fuse card a 3 "because a blown fuse would ruin the show" — the story never states it. |
+| stated expectation / inferred expectation | stated: one the character's own words or writing give; inferred: one a reader works out from other clues — the character never said it | 8 | Stated: Bea tells Dev *I bet nobody reads the small print.* | The narrator's line *She seemed to think someone would tear the poster down* entered as Bea's stated expectation — Bea never said it; it is **inferred — by the narrator**, so it goes in the notes, not in Bea's expectation column. |
+
+## Quarter 2 — After: recording feedback
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| feedback | the responses that actually happen after an action | 9 | Clapping after Act 1 on Friday. | Nell's card saying the audience will clap — an expectation, written before. |
+| observation / interpretation | observation: what was seen or heard, recorded so another observer could check it; interpretation: what someone thinks the observation means | 9 | Observation: *3 people in row B left at the interval.* | *Row B hated Act 1* — an interpretation; a camera could not record it. |
+| available / sampled / interpreted feedback | available: present in the situation; sampled: actually noticed (SST 2.2's word); interpreted: given a meaning | 10 | 14 cards in the Saturday feedback box (available); the 5 Oskar read (sampled); the 1 he took as about his acting (interpreted). | Card 11, never read by Oskar, treated as the reason he spoke louder on Sunday with no record of another route. |
+| missing information | something the record does not contain; it is written "not recorded", never as a score | 11 | Bea's second post: one comment deleted before anyone copied it → *not recorded (deleted before it was copied)*. | Writing *negative* for a post with 0 comments, or a score of 1 for a moment nobody saw. |
+| cue | one piece of feedback in one channel: tone, expression, timing or behaviour (SST 2.2) | 12 | Ms Okafor checks her watch after Ines's audition (behaviour). | *Ms Okafor was lukewarm* — an overall verdict, not one channel. |
+| scale / anchor | scale: numbered steps for recording one kind of response; anchor: the description that fixes what a step means | 13 | The warmth scale, step 5 with its anchor *laughs, asks a question and stays over a minute*. | A score of 4.5 for *a teenager seemed to really like Mesa* — no anchor matches and there is no 4.5. |
+| observer agreement | how often two observers give the same score to the same moment | 14 | Mesa's first five groups after the anchor repair: observers A and B agree on 4 of 5. | *Observer B is wrong* — a judgement about an observer, not a count of agreement. |
+| ledger / correction | ledger: a table with one row per round and separate columns for expectation, observation and notes; correction: a change shown by a line through the old value, the new value, the date and the reason | 15 | Mesa's row 3: ~~2~~ 4, with the date and *score did not match the description "smiles and chats"*. | Rubbing out the 2 and writing 4; or changing an expected score after the visit, which is never a correction. |
+
+**Warmth scale** (classroom convention, not a value from the manuscript; anchors as repaired in Lesson 14): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
+
+## Quarter 3 — Comparing: match, mismatch, cannot tell
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| same dimension | expectation and observation are about the same kind of response (for example both about warmth, not one about warmth and one about clapping) | 17 | Kofi's *the front row will groan at the pun* and the record *the front row laughed*: both about the front row's reaction to the pun. | *20 of 40 will clap* against a warmth score of 4. |
+| match / mismatch / cannot tell | match: same score on the same scale; mismatch: different scores on the same scale; cannot tell: an observation is missing or the two are on different dimensions or scales | 18 | Mesa: expected 3, observed 3 → match; expected 4, observed 3 → mismatch. | Mesa's row with observation *stayed 3 minutes* called a match because of the 3 — it is cannot tell (time, not warmth). |
+| difference | observed score minus expected score | 19 | Mesa Week 1, round 1: observed 2, expected 4 → 2 − 4 = −2. | Writing 4 − 2 = +2 (expected minus observed). |
+| sign | whether a difference is positive (observed higher on this scale), negative (observed lower) or zero; it does not mean good or bad | 20 | Warmth expected 3, observed 5 → +2; on Tilde's coolness scale the same row is −2. | *Coolness −2, so the visitors were 2 steps colder than expected* — on coolness, minus means warmer. |
+| compatible scales | scales with the same steps and the same direction, so their scores can be subtracted | 21 | Mesa's warmth and Tilde's coolness after converting (coolness = 6 − warmth). | Kofi's *warmth 4* and Oskar's *7 out of 10*: 7 − 4 = 3 means nothing. |
+| size of mismatch / average size | size: the difference without its sign; average size: total size ÷ number of comparable rows | 22 | Mesa Week 2: total size 7 over 10 comparable rows → average size 0.7. | Adding signed differences (+2 and −2 make 0) and calling the ledger "nearly always right". |
+| affective prediction error (SST) | SST Appendix A: "The discrepancy between predicted and observed emotional responses during social interaction." — a proposed inner signal, not our paper difference | 23 | What SST 2.3 says is "generated" when "the observed emotional feedback deviates from the predicted simulation" (SST 2.3). | Mesa's −2 — a subtraction on paper; Mesa is a robot with no feelings. |
+| fair comparison | comparing ledgers using proportions, the same scale and similar contexts | 24 | Oskar 6 of 10 (60%) at public shows; Kofi 4 of 5 (80%) at dress rehearsals — with the different contexts named. | *Oskar matched more: 6 against Kofi's 4* (raw counts). |
+
+## Quarter 4 — The loop SST proposes, and what is not known
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| loop (SST) | SST's proposed repeating cycle: expect, sample feedback, detect mismatch, recalibrate, stabilise (SST 2.1–2.5) | 25 | Oskar's ledger columns placed beside SST 2.1–2.5 as stand-ins: expected, observed, difference, next expected, run of matches. | *Oskar's ledger shows the loop happening inside him* — a column is a stand-in, not the part. |
+| recalibration (SST) | SST's word for updating the simulation after feedback (SST 2.4) | 26 | What SST 2.4 proposes: "The simulation engine adapts by updating the internal model of self-in-context." | Oskar's next card moving from 4 to 2 — the ledger shows a changed card, not why (Ms Okafor may simply have told him). |
+| synchronization (SST) / bounded conclusion | synchronization: SST's name for the state when "simulations and feedback reach high congruence" (SST 2.5); bounded conclusion: a conclusion that says exactly which records it rests on and goes no further | 27 | Bounded: *In Mesa's Week 3, the average size fell from 1.5 (rounds 1–4) to 0.25 (rounds 5–8); eight rounds do not show what round 9 will do.* | *Three zeros in a row, so Mesa is synchronized* — no finite record shows "over successive iterations" (SST Appendix B.3). |
+| rival explanation / discriminating observation | rival: a different reason that would produce the same record; discriminating observation: a new record that would come out differently under the two explanations | 28 | Rival for Tilde's 8 of 10 matches: almost every visitor at the quiet side door gives a 3. Discriminating observation: Tilde at the busy main door on a Saturday. | Ten more weekday mornings at the same door — both explanations predict the same. |
+| proposal / finding / validated | proposal: an idea put forward to be tested; finding: a reported result of a test; validated: shown by tests to work as claimed | 29 | Proposal: "Once simulations and feedback reach high congruence, the identity simulation becomes synchronized." (SST 2.5) | Appendix C sorted as a finding — it "outlines experimental designs to empirically test the predictions" (SST Appendix C) and reports no results. |
+| overclaim | a statement that says more than its records or sources support | 30 | *Science has proved SST* — SST 5.1 says "it has not yet been validated through direct neural tracing studies" (SST 5.1). | *SST is a proposal; its own manuscript says it "has not yet been validated through direct neural tracing studies" (SST 5.1)* — a bounded claim. |

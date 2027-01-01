@@ -1,79 +1,31 @@
-# Lesson 14 Homework — Changing Your Mind
+# Lesson 14 Homework — Pudding And The Mat
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
-**Follows:** Lesson 14 — Changing Your Mind · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read the words to you. Our class rule: "The chart shows ___. It does not show ___."
 
----
+Abe looks after Pudding, the cat at the bookshop on Station Road. Abe says: "Pudding sits on the mat when it is sunny." Here is the bookshop's chart.
 
-## 1. Recall *(1 point)*
+| Day | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Weather | sunny | sunny | cloudy | cloudy | sunny | cloudy |
+| Pudding sat on the mat? | yes | no | yes | no | yes | yes |
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 1 (2 points)
 
-> "Changing a claim when the evidence fails is correct, not weak."
+Child does: count.
+Sunny days: Pudding sat on the mat on ____ of 3.
+Cloudy days: Pudding sat on the mat on ____ of 3.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+Adult reads: "Does the chart support Abe's claim?"
+Child does: circle. **yes** / **no**
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
-
-Each student revises one claim in light of a failed evidence check.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student revises at least one claim
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Evidence In Other Lessons**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Child does: finish the pair.
+The chart shows ______________________________________.
+It does not show ______________________________________.

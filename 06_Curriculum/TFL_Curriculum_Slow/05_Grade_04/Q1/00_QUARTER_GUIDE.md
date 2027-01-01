@@ -1,108 +1,69 @@
-# Quarter 1 — Establish
+# Quarter 1 — Handed On
+**Grade 4** · Carry Forward · **Quarter 1** · **8 lessons of 40 minutes**
 
-**Grade 4** · Carry Forward
-**Lessons 1–8** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+The year opens the class question chart sealed at the end of Grade 3 ("What happens to a moment when it ends?") and starts collecting evidence. Twin stories show that the same thing noticed is read differently depending on what came just before: in TFL's idea, the moment before hands something on, and the class says this as "nothing starts from zero". Pupils then meet the trace table and its Handed on column, learn to write specific entries (and why a feeling word alone is not one), see in a game the difference between passing something on purpose and the not-chosen carrying of TFL's idea, separate what is handed on from what is brought back from longer ago, build their first trace from a story with the link test, tell a wrong expectation from a broken row, and settle a disagreement between two traces with the story's own words. All cases are invented characters in the invented village of Fernhill; nothing asks about pupils' own days, thoughts or feelings.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_Opening_The_Envelope.md` | Lesson 1 — Opening The Envelope |
-| `Lesson_02_The_Purple_Elephant.md` | Lesson 2 — The Purple Elephant |
-| `Lesson_03_The_Inheritance_Column.md` | Lesson 3 — The Inheritance Column |
-| `Lesson_04_The_Chain.md` | Lesson 4 — The Chain |
-| `Lesson_05_Inheritance_In_A_Story.md` | Lesson 5 — Inheritance In A Story |
-| `Lesson_06_Inheritance_In_A_Day.md` | Lesson 6 — Inheritance In A Day |
-| `Lesson_07_The_Broken_Chain.md` | Lesson 7 — The Broken Chain |
-| `Lesson_08_The_Carry_Forward_Review.md` | Lesson 8 — The Carry Forward Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| # | Lesson | Question | What is new in this lesson |
+|---|---|---|---|
+| 1 | [Same Now, Different Before](Lesson_01_Same_Now_Different_Before.md) | Why does the same moment turn out differently after a different moment before it? | Opening the Grade 3 class chart; twin stories (moment 2 fixed, moment 1 changed); TFL, moment, carry forward |
+| 2 | [The Handed On Column](Lesson_02_The_Handed_On_Column.md) | What does one moment pass to the next, and where do we write it? | The trace table; a Handed on entry comes from the Right now of the row above |
+| 3 | [Specific, Not General](Lesson_03_Specific_Not_General.md) | What makes a Handed on entry count? | The specific test; generic entries and feeling words alone; rewriting from the row above |
+| 4 | [The Story Circle](Lesson_04_The_Story_Circle.md) | What happens to a chain when one link starts from zero? | A chain game with a planted break; where the game is unlike TFL's idea (chosen versus not chosen) |
+| 5 | [Handed On Or Brought Back](Lesson_05_Handed_On_Or_Brought_Back.md) | Did this come from the moment just before, or from much longer ago? | Sorting by time clue, not topic; brought back goes in Remembers |
+| 6 | [A Chain In A Story](Lesson_06_A_Chain_In_A_Story.md) | How do we build a trace from a story when nobody has split it up for us? | First trace from continuous text; the link test; linked row |
+| 7 | [Wrong Is Not Broken](Lesson_07_Wrong_Is_Not_Broken.md) | Is a row with a wrong expectation a broken row? | Two separate checks; wrong-but-linked and right-but-broken rows |
+| 8 | [Two Traces, One Story](Lesson_08_Two_Traces_One_Story.md) | When two traces of one story disagree, which Handed on entry is better supported? | Judging with story quotations and the link test; supported entries |
 
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 1 | `Lesson_01_Opening_The_Envelope.md` | Opening The Envelope | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_The_Purple_Elephant.md` | The Purple Elephant | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_The_Inheritance_Column.md` | The Inheritance Column | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_The_Chain.md` | The Chain | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Inheritance_In_A_Story.md` | Inheritance In A Story | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Inheritance_In_A_Day.md` | Inheritance In A Day | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_The_Broken_Chain.md` | The Broken Chain | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Carry_Forward_Review.md` | The Carry Forward Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+## Assessments
 
-## Run it in this order
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quarter 1 Quiz (Lessons 1–4) | its own short period after Lesson 4 | 15 minutes | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Q1 Quiz Key](Quiz/Q1_Quiz_KEY.md) |
+| Quarter 1 Test (Lessons 1–8) | its own period after Lesson 8 | 40 minutes | 46 | [Q1 Test](Test/Q1_Test.md) | [Q1 Test Key](Test/Q1_Test_KEY.md) |
+| Quarter 1 Project — The Coconut Shy Trace | set in Lesson 1, due at the Quarter 1 test | worked on across the quarter | 25 | [Q1 Project](Project/Q1_Project.md) | [Q1 Project Rubric](Project/Q1_Project_RUBRIC.md) |
 
-| Step | Do this | Open |
+Homework follows every lesson: about 15 minutes, 5 points, a new invented case each time. Answers are in each lesson's Homework notes.
+
+## Reading
+
+Pupils do not read the manuscripts at this grade. The teacher reads these parts of the *Temporal Feedback Loop — Core Edition* (in the package's Sources folder) before the lessons named; every quotation in the lessons is word for word.
+
+| Section | Lessons | What is used |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: Opening The Envelope | `Lesson_01_Opening_The_Envelope.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: The Purple Elephant | `Lesson_02_The_Purple_Elephant.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: The Inheritance Column | `Lesson_03_The_Inheritance_Column.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: The Chain | `Lesson_04_The_Chain.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Inheritance In A Story | `Lesson_05_Inheritance_In_A_Story.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Inheritance In A Day | `Lesson_06_Inheritance_In_A_Day.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: The Broken Chain | `Lesson_07_The_Broken_Chain.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Carry Forward Review | `Lesson_08_The_Carry_Forward_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Abstract | 1 | each cycle's state is "carried forward as a prior" (Core Abstract) |
+| 2.1 Core Variables | 1, 2, 3, 5, 6, 8 | the integrated current state, "the system's current best state, carried forward to influence what happens next"; retrieved memory content, "previously stored context that becomes relevant again in the present cycle"; the predictive simulation's "prior condition" |
+| 2.2 Loop Structure | 1, 2, 4, 5, 6, 7 | "The resulting state is then propagated forward as a prior that conditions subsequent simulation and updating." (Core 2.2); memory "is brought forward" — the reason the class says *brought back* and never calls memory handed on |
+| 2.3 Affective Salience as Gain Control | 2, 3 (teacher only) | why the trace has no feelings column |
+| 3.4 Variable Closure and Boundary Conditions | 3, 7 (teacher only) | the Simulation coding row (why entries must name something); the Contradiction handling row (what Grade 5 builds on) |
 
+Classroom conventions introduced this quarter, each labelled where it is used as a classroom convention, not a manuscript rule: the trace table (Lesson 2), the specific test (Lesson 3), the link test (Lesson 6), wrong vs broken (Lesson 7). The Story Circle (Lesson 4) is a classroom model. No source tension is taught at this grade; Grade 4 keeps feelings out of the trace and gives no moment a length.
 
-## The pivot lesson of this quarter
+## Materials to prepare
 
-**Lesson 5 — Inheritance In A Story.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+- **Lesson 1:** the sealed Grade 3 class question chart (the printout prints its question and the two answers if the chart is not available); MOMENT 1 and MOMENT 2 cards; Q1 Project sheets to hand out at the end.
+- **Lesson 2:** the six trace column headings written large on the board.
+- **Lesson 3:** SPECIFIC and GENERIC cards for the board.
+- **Lesson 4:** one paper strip (about 10 cm × 40 cm) per group of six; one secret slip per group for round 2 ("When the paper comes to you, do not read it. Start a new story: write 'Once upon a time…'").
+- **Lesson 5:** the card page cut into sets of eight, one set per pair; a two-zone timeline strip on the board (JUST BEFORE / LONG BEFORE).
+- **Lesson 6:** "The Lantern Parade" displayed large for underlining.
+- **Lesson 7:** WRONG and BROKEN stamps or two coloured pens.
+- **Lesson 8:** "The Sandcastle and the Tide" displayed large; the Lesson 6 link-test box for pupils who need it.
 
-## Do not move on until
+## Printing
 
-- **Lesson 1:** every student has compared their sealed answer with the stated one
-- **Lesson 2:** every student has attempted a reset and reported the result
-- **Lesson 3:** rows two to four inherit specific content from the row above
-- **Lesson 4:** the class can say even a wrong expectation came from somewhere
-- **Lesson 5:** every student's trace has specific inheritance in three rows
-- **Lesson 6:** every student names specific inheritance at three steps
-- **Lesson 7:** every student locates the broken row in at least three of four
-- **Lesson 8:** the class audits at least four correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Lesson | Print per pupil | Print per pair or group |
 |---|---|---|
-| 1 | treat a wrong sealed answer as failure | Reframe publicly: a year ago you had no way to know. You checked it. |
-| 2 | claim they cleared it completely | Ask for the mechanism: what replaced it? Where did that come from? |
-| 3 | write the last moment in the inheritance column | Refuse the generic answer: which part? Name the actual thing. |
-| 4 | rescue a breaking chain too early | Let it break. The difficulty is the lesson. |
-| 5 | summarise the plot | Only the inheritance column is read. Say so before they start. |
-| 6 | list events rather than inheritance | Ask what each moment handed to the next. |
-| 7 | mark the row with the wrong expectation as broken | Separate the two: wrong is fine. Broken means it came from nowhere. |
-| 8 | accept generic inheritance | Re-run the naming test on every generic entry. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 1 | [Lesson 1 Printout](Printouts/Lesson_01_Printout.md), [Lesson 1 Homework](Homework/Lesson_01_Homework.md), [Q1 Project](Project/Q1_Project.md) | — |
+| 2 | [Lesson 2 Printout](Printouts/Lesson_02_Printout.md), [Lesson 2 Homework](Homework/Lesson_02_Homework.md) | — |
+| 3 | [Lesson 3 Printout](Printouts/Lesson_03_Printout.md), [Lesson 3 Homework](Homework/Lesson_03_Homework.md) | — |
+| 4 | [Lesson 4 Printout](Printouts/Lesson_04_Printout.md), [Lesson 4 Homework](Homework/Lesson_04_Homework.md) | one paper strip and one secret slip per group of six |
+| Quiz | [Q1 Quiz](Quiz/Q1_Quiz.md) | — |
+| 5 | [Lesson 5 Printout](Printouts/Lesson_05_Printout.md), [Lesson 5 Homework](Homework/Lesson_05_Homework.md) | the card page, one per pair, cut up |
+| 6 | [Lesson 6 Printout](Printouts/Lesson_06_Printout.md), [Lesson 6 Homework](Homework/Lesson_06_Homework.md) | — |
+| 7 | [Lesson 7 Printout](Printouts/Lesson_07_Printout.md), [Lesson 7 Homework](Homework/Lesson_07_Homework.md) | — |
+| 8 | [Lesson 8 Printout](Printouts/Lesson_08_Printout.md), [Lesson 8 Homework](Homework/Lesson_08_Homework.md) | — |
+| Test | [Q1 Test](Test/Q1_Test.md) | — |

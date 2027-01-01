@@ -1,228 +1,101 @@
-# Lesson 28 Student Printout — The Honest Write-Up
+# Lesson 28 Printout — The Honest Write-Up
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dr Kofi Mensah's draft abstract (Ashcombe Lab, invented):
 
----
+> ‘Lantern-B confirms TFL's affective gate.’
 
-## Today's question
+Before you believed this sentence, what would you need to know? Write three questions and answer each from the tables below.
 
-**The Honest Write-Up: students write a result with limits, confounds, and alternatives stated?**
+1. ________________________________________________
+2. ________________________________________________
+3. ________________________________________________
 
-## What I think before the lesson
+## The study — Lantern-B (Ashcombe Lab, invented)
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Observing at one scale and concluding at another is the commonest error in this area."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A write-up containing all four elements.
-
-| Step | What I write |
+| Design fact | Lantern-B |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Participants | 20 (A01–A20), 40 rounds each |
+| Stake | 1 or 5 points, set by the program from a schedule fixed in advance, shown before each prediction |
+| Ambiguity | blur 2 or 8 (Convention 5) |
+| Session order | the same for all 20: low stake at blur 2, low stake at blur 8, high stake at blur 2, high stake at blur 8 (10 rounds per block) |
+| Cards | fresh deck in every block (every prediction novel) |
+| Side card | shown, but its recurrence was not recorded |
+| Coding | two coders, both blind to condition; agreement 88% |
+| Persistence | course rule (Convention 7), written before the study |
+| Manipulation check | pre-card rating of "how much this round matters": high stake 6.9, low stake 3.0 |
 
-Why this is a valid example:
+| Mean persistence run | Blur 2 | Blur 8 |
+|---|---|---|
+| High stake | 1.9 | 2.2 |
+| Low stake | 1.2 | 1.6 |
+| Stake gap | 0.7 | 0.6 |
 
-____________________________________________________________
+Conventions 6 and 10 (classroom conventions, not manuscript values): coders must agree on at least 80%; a gap under 0.5 rounds is "little or no difference".
 
-## Guided practice
+## Key idea
 
-### Example one
+**Limitation:** a feature of a study's design or data that restricts what it can show, stated together with its consequence.
 
-The case: A write-up naming two genuine alternatives.
+Four paragraphs: **Results** (recorded values, conditions, conventions — no explaining words) · **Limitations** (feature + consequence) · **Confounds addressed** (what the design controlled) · **Alternatives** (fairest other accounts the data leave open, and what would separate them). Headline on the highest licensed rung (Lesson 27).
 
-What was there before: ____________________________________________________________
+Core 4.6: the account "does not fix a single observational scheme, exclusion logic, or comparison procedure" — so every scheme in a write-up is the researchers' own and must be stated.
 
-What happened: ____________________________________________________________
+## Worked example — Results paragraph
 
-How they relate: ____________________________________________________________
+> ‘Twenty participants (A01–A20) completed 40 rounds each. Persistence runs were counted by the course rule (Convention 7), fixed before the study. At blur 2, mean runs were 1.9 after high-stake rounds and 1.2 after low-stake rounds (gap 0.7); at blur 8, 2.2 and 1.6 (gap 0.6). Both gaps meet the 0.5-round reporting threshold (Convention 10, a classroom convention). Pre-card ratings of how much the round mattered averaged 6.9 for high-stake and 3.0 for low-stake rounds. Two coders blind to condition agreed on 88% of responses (Convention 6 requires at least 80%).’
 
-### Example two — this one is different
+**Non-example:** ‘Limitations: the sample was small, only one task was used, and more research is needed.’ No consequences; the worst problem is missing.
 
-The case: A write-up with results and limits but no alternatives.
+## Practice — Limitations
 
-Is this an example of today's idea?    YES  /  NO
+| Feature | Consequence | What it restricts |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
-What is missing:
+Limitations paragraph:
 
-____________________________________________________________
+________________________________________________
 
-What would have to change for it to count:
+________________________________________________
 
-____________________________________________________________
+## On your own
 
-## My own work
+**Rushmere Lab, the Signal Lamp Study (invented).** Sixteen participants (RM01–RM16) predict which lamp on a panel of six will light next; a lamp is coded colour + position (for example "amber 3"). Each round is worth 1 or 3 points, set by the program from a schedule fixed before the session; participants never choose it. The lamp is first seen through a smoked screen (smoke 2 or smoke 7, the screen maker's labels; no control trials were run), then lights fully. Stake is crossed with smoke; the four block orders are counterbalanced so each block type comes in each position equally often. Every block uses a fresh panel of lamp colours, so every prediction starts unwritten. A small white lamp in the corner flashes every round and is never the target; whether it is written as a prediction is recorded every round. Two coders, blind to condition, agree on 91% of responses; the persistence rule (Convention 7) was written before the study. Manipulation check (0–10, after the points are shown and before the lamp is seen): 5.8 in 3-point rounds, 3.6 in 1-point rounds.
 
-**Instructions.** A complete write-up with results, limits, confounds, and alternatives.
+| Mean persistence run | Smoke 2 | Smoke 7 |
+|---|---|---|
+| 3-point rounds | 1.5 | 2.3 |
+| 1-point rounds | 0.9 | 1.5 |
 
-Use your own material. Do not use my examples or your teacher's.
+The white lamp was written as a prediction in 0.1 rounds on average after 3-point rounds, and the same after 1-point rounds, at both smoke levels.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+The lab's draft abstract: *‘Rushmere confirms that higher stakes make everyone's predictions persist.’*
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Confounds addressed**
 
-____________________________________________________________
+________________________________________________
 
-____________________________________________________________
+**Alternatives** (each: the account, how it would produce the result, what in the study checks it)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+________________________________________________
 
-____________________________________________________________
+**Revised abstract** (highest licensed rung)
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Turn this feature into a limitation, or say why it is not one: ‘Lantern-B coders reached 88% agreement.’
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Which rung does Lantern-B license for its stake result, and why not higher?
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is what an honest result looks like."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 28 | Student Printout
+   ________________________________________________

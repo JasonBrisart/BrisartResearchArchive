@@ -1,214 +1,92 @@
-# Lesson 15 Student Printout — Repairing A Trace
+# Lesson 15 Printout — Repair and Re-run
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two single-row slips, weights (0.5, 0.3, 0.2), threshold 5 (classroom conventions). In both, a student wrote F 0.6 too high in cycle 1 by adding 0.1·E(1) with E(1) = 6.
 
----
+- Slip A: `E(1)` = 6, so the simulation persisted.
+- Slip B: the same, except the student also misread `E(1)` as 4 and released the simulation.
 
-## Today's question
+In which slip can the wrong F reach cycle 2? Why?
 
-**Repairing A Trace: students repair an architecturally broken trace?**
+_______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Tracing rules card**
 
-My first answer to today's question:
+- **T1 — Integration.** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)` (classroom model; classroom convention). `E(t)` never appears in this line (Core 2.5).
+- **T2 — Persistence and release.** If `E(t)` ≥ 5, `Sim(t+1)` = `Sim(t)`. If `E(t)` < 5, `Sim(t+1)` = F(t) rounded to the nearest whole number, halves rounding up. (Classroom conventions, not manuscript values.)
+- **T3 — Closure.** No other term may be added to any line (Core 3.4).
 
-____________________________________________________________
+**Carried error:** A mistake in one cycle that changes values in later cycles.
 
-____________________________________________________________
+- An error travels only through `Sim(t+1)`. Persist: the next `Sim` ignores F, so a wrong F stays put. Release: the next `Sim` is F rounded, so a wrong F moves on (unless rounding hides it).
+- Repair = start at the first broken row and re-run **every** row after it.
+- A final value alone cannot show that a trace is right.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+Orla's trace (invented student) of an invented record: Ianto waits at the Harbour Town dry dock for the dock gate to open (0 = "the gate is certainly not opening now", 10 = "the gate is certainly opening now"). Weights (0.5, 0.2, 0.3), threshold 5, `Sim(1)` = 4 (classroom conventions). Rows (Input, Minfo, E): (5, 8, 8), (3, 8, 4), (9, 5, 5), (7, 5, 3). Breaks: row 2 T1 (+0.1·E), row 3 T2 (released at E = 5), row 4 T3 (+0.5 for the swell).
 
-____________________________________________________________
+| Cycle | Orla's Sim | Orla's F | Correct Sim | Correct F | What happened |
+|---|---|---|---|---|---|
+| 1 | 4 | 5.3 | 4 | 5.3 | no break |
+| 2 | 4 | 4.7 | 4 | 4.3 | T1 break; released, so the wrong F becomes the next Sim |
+| 3 | 5 | 7.0 | 4 | 6.7 | carried error (Sim 5 instead of 4) plus T2 break: E = 5 is at the threshold, so persist |
+| 4 | 7 | 7.1 | 4 | 5.7 | carried error (Sim 7 instead of 4: 0.3·3 = 0.9) plus T3 break (+0.5) |
 
-## Words I need today
+Check: 5.7 + 0.9 + 0.5 = 7.1.
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+Not a repair: correcting row 2's F to 4.3 and deleting the 0.5 in row 4, but leaving row 3 as Orla wrote it (final 6.6). Row 3 was never re-run.
 
-My own example: ____________________________________________________________
+## Practice
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
+Partial repairs of Orla's trace. Re-run from row 2: "Row 2: F = …, so `Sim(3)` = …; row 3: F = …, decision …, so `Sim(4)` = …; row 4: F = …".
 
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Cite the rule, not the gap."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A repair inserting a missing cycle.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A repair naming previously unstated propagation.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A trace rewritten cleanly with the break invisible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Repair four audited traces and classify each repair type.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Breaks fixed | Row 2 F → Sim(3) | Row 3 F → Sim(4) | Final F(4) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| none | 4.7 → 5 | 7.0 → 7 (released) | 7.1 |
+| T3 only | | | |
+| T1 only | | | |
+| T2 only | | | |
+| T1 and T2 | | | |
+| T1 and T3 | | | |
+| T2 and T3 | | | |
+| all three | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Which partial repair leaves the final value unchanged? Why?
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+## On your own
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Jory's trace (invented student) of an invented record: Seren waits at the Harbour Town weighbridge for the barrier to lift (0 = "the barrier is certainly not lifting now", 10 = "the barrier is certainly lifting now"). Weights (0.3, 0.3, 0.4), threshold 5, `Sim(1)` = 2 (classroom conventions). Rows (Input, Minfo, E): (3, 4, 9), (7, 7, 8), (9, 9, 2), (7, 9, 3). Jory's breaks: row 1 T1 (+0.1·E), row 3 T2 (kept the simulation although E = 2). Jory's values: F 3.8, 5.0, 6.2, 5.6; `Sim(t+1)` 2, 2, 2.
 
-____________________________________________________________
+| Cycle | Jory's Sim | Jory's F | Correct Sim | Correct F | Note (break / carried error / none) |
+|---|---|---|---|---|---|
+| 1 | 2 | 3.8 | | | |
+| 2 | 2 | 5.0 | | | |
+| 3 | 2 | 6.2 | | | |
+| 4 | 2 | 5.6 | | | |
 
-### My work is complete when
+Final F if only the T1 break is fixed: ______ If only the T2 break is fixed: ______
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Which break travelled, and which did not? Why? _______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define *carried error*.
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. A row has a T1 break and `E(t)` = 7. Can the error reach the next row's `Sim`? Why?
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
+3. Orla's trace: fixing only the T2 break gives 6.5. Fixing only the swell term gives 6.6. Which single fix moves the final value more, and by how much?
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A break is sometimes a missing cycle, not an error."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 15 | Student Printout
+   _______________________________________________________________

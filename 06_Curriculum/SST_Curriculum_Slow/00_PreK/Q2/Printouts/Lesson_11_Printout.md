@@ -1,39 +1,57 @@
-# Lesson 11 Activity Sheet: Two Different Guesses - Compare
+# Lesson 11 Printout — Same Again: The Guess Stays
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+## For the adult
 
-## Before we start : ask this
+1. Use the try-again mat from Lesson 10, rows one to four suns.
+2. Cut out the cards below. For the pairs, set up rows one to three of Bo's swing before Play; keep the two Thursday clouds aside.
+3. The four-sun AFTER box stays empty: Thursday has not happened yet.
+4. The child points, places and shows hand signals. Nothing is read or written by the child.
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+The Lesson 10 Rumi mat. Question: "What could Pip guess on Wednesday?"
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "When what happened was the same, the guess can stay the same."
 
-## Do this together
+## Worked example — Dot's buns
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses.
+| Row | BEFORE (cloud) | AFTER (frame) | Hands |
+|---|---|---|---|
+| One sun (Monday) | [Picture: Dot the duck holding out a bun] | [Picture: Pip the penguin taking a bun from Dot] | together |
+| Two suns (Tuesday) | [Picture: Dot holding out a bun] | [Picture: Pip taking a bun from Dot] | together |
+| Three suns (Wednesday) | [Picture: Dot holding out a bun] | [Picture: Pip taking a bun from Dot] | together |
+| Four suns (Thursday) | [Picture: Dot holding out a bun] | (empty — not happened yet) | — |
 
-Before card: __________________  After card: __________________
+Non-example cloud (Gus): [Picture: Dot holding out a carrot]
 
-## Was it what you thought?
+## Practice — Moss's gate
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+Rows one to three: cloud [Picture: Moss at the garden gate, mouth open, "Hello, Pip"] · frame [Picture: Moss at the gate saying "Hello, Pip"] · hands together.
 
-## Tell somebody
+Four-sun choice clouds: [Picture: Moss saying "Hello, Pip"] · [Picture: Moss hiding inside his shell]
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — Bo's swing
 
-## Say it back
+Rows one to three (set up): cloud [Picture: Bo the bear pushing Pip on the swing] · frame [Picture: Bo pushing Pip on the swing].
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Four-sun choice clouds: [Picture: Bo pushing the swing] · [Picture: Bo walking away from the swing]
+
+## Exit ticket
+
+1. Point to Pip's Thursday guess: bun cloud or carrot cloud.
+2. Hands together or apart for Wednesday's row.
+
+## Adult notes
+
+| Child | Chose the guess that stays | Touched earlier frames or said "same" as the reason | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

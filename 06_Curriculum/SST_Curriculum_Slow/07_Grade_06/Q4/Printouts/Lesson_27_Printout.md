@@ -1,83 +1,89 @@
-# Lesson 27 Student Printout: Predicted Versus Observed Feedback - Compare
+# Lesson 27 Printout — Settling Down? What a Short Record Shows
 
-**07_Grade_06** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **45 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does an error score mean?
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## What I think before the lesson
+## Opening problem
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+Mesa's sizes of mismatch, Week 3, rounds 1–8: **2, 2, 1, 1, 1, 0, 0, 0**
 
-## Words I need today
+A volunteer writes: *Mesa has synchronized.* Does the record support this? (yes / partly / no) ______
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+What does the record really show? ______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- SST 2.5: "Once simulations and feedback reach high congruence, the identity simulation becomes synchronized."
+- SST Appendix B.3, in words: "When the prediction error approaches zero over successive iterations"
 
-## Worked example : we do this together
+**Synchronization (SST):** SST's name for the state when "simulations and feedback reach high congruence" (SST 2.5).
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Bounded conclusion:** a conclusion that says exactly which records it rests on and goes no further.
 
-## Guided practice
+Every ledger has a last row. B.3's words name no last iteration. So a ledger can show ‘smaller so far’, never "synchronized".
 
+Frame: *In [which records], [what the numbers were]. These records do not show [what lies beyond them].*
 
+## Worked example
 
-### Example one
+**Fully worked — Mesa, Week 3** (size = difference without its sign; average size = total size ÷ number of comparable rows — classroom conventions, not values from the manuscript)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Expected | 3 | 3 | 4 | 3 | 4 | 3 | 4 | 3 |
+| Observed | 5 | 1 | 3 | 4 | 3 | 3 | 4 | 3 |
+| Difference | +2 | −2 | −1 | +1 | −1 | 0 | 0 | 0 |
+| Size | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
 
-### Example two : this one is different
+| Half | Sizes | Total | Average size |
+|---|---|---|---|
+| Rounds 1–4 | 2, 2, 1, 1 | 6 | 6 ÷ 4 = 1.5 |
+| Rounds 5–8 | 1, 0, 0, 0 | 1 | 1 ÷ 4 = 0.25 |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Bounded conclusion: *In Mesa's Week 3 ledger, the average size of mismatch was 1.5 in rounds 1–4 and 0.25 in rounds 5–8, and rounds 6–8 were matches. These eight rows do not show what happens after round 8, and they do not show synchronization in SST's sense.*
 
-## My own work
+**Partly completed — Oskar's foyer ledger** (sizes 2, 1, 0, 1, 0, 0)
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Half | Sizes | Total | Average size |
+|---|---|---|---|
+| Rounds 1–3 | 2, 1, 0 | 3 | ________ |
+| Rounds 4–6 | 1, 0, 0 | ____ | ________ |
 
-### My work is complete when
+Bounded conclusion: *In Oskar's six foyer rounds, ______________________. These records do not show ______________________.*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Practice
 
-## Compare with a partner
+Rewrite *Mesa has synchronized* as a bounded conclusion.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Part | What we write |
+|---|---|
+| Which records | |
+| What the numbers were | |
+| What these records do not show | |
 
-## What my work showed
+Joined: ______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## On your own
 
-## Check myself
+**Round 9** — wait for your teacher to turn over the round 9 slip, then copy it here: expected ______, observed ______
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Difference: ______ Size: ______
+2. Average size of rounds 6–9: ______
+3. Rewrite the bounded conclusion so it includes round 9:
+
+______________________________________________
+
+4. Did round 9 make the records for rounds 1–8 wrong? Explain.
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A four-round ledger has sizes **3, 1, 1, 0**.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Average size of rounds 1–2: ______ Rounds 3–4: ______
+2. Which is a bounded conclusion? (A) *The loop has synchronized.* (B) *In these four rounds the average size fell from 2 to 0.5; the record does not show later rounds.* ______
+3. Why can four rows not show what B.3's words describe? ______________________

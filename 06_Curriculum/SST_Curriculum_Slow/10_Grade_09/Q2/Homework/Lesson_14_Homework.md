@@ -1,37 +1,23 @@
-# Lesson 14 Homework: What Remains Unknown? - Repair
+# Lesson 14 Homework — Running the Loop for Five Steps
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Ashby Puppet Theatre** (invented). Juno is the new narrator for the Saturday matinee. After each matinee the stage manager codes the audience's response to the narration. Each matinee is one time step. Going into matinee 1, the record gives Juno's simulation as S_1 = −1. The stage manager's codes for matinees 1–4 are F = 1, 1, 1, 0.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Conventions box (each a classroom convention, not a manuscript value): feedback scale −3 (strongly disapproving) to +3 (strongly approving); f(S) = S; α = 0.5.
 
-## 1. Recall *(1 point)*
+## Task 1 — Iterate (3 points)
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Copy and complete the table. Remember: each row's S_{t+1} is the next row's S_t.
 
-## 2. The task *(2 points)*
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | −1 | | 1 | | | |
+| 2 | | | 1 | | | |
+| 3 | | | 1 | | | |
+| 4 | | | 0 | | | |
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 2 — Bounded description (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write one or two sentences describing what the error column does across the four matinees. Say only what this run, with these conventions, shows.

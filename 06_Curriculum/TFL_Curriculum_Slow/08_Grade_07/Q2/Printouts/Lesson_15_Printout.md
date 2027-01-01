@@ -1,214 +1,63 @@
-# Lesson 15 Student Printout — Intensity Is Not Confidence
+# Lesson 15 Printout — Short Lived And Right
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **C2.** Arlo Penn, tram driver, approaching Mill Junction. `Sim(t)`: 'the points at Mill Junction will be set to the left track'. E(t) while active: 3. Run: 1 window. Outcome record: the points were set left — known about 40 seconds later, when the tram reached them.
 
----
+Timeline: | window 1 (simulation ends) | … about 200 windows (at 200 ms per window) … | outcome known |
 
-## Today's question
+Arlo was right. Did being right make the simulation stop so quickly?
 
-**Intensity Is Not Confidence: students separate how much it mattered from how sure they were?**
+____________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Run-counting rule** (classroom convention, not a manuscript value): a simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different `Sim(t)` replaces it.
+- θ = 5 (classroom convention, not a manuscript value). One window = 200 ms, seconds = windows × 0.2 (classroom convention, not a manuscript value).
+- Core 2.3 names three ways out: "released, replaced, or allowed to decay".
+- **Discriminating record:** a record that would come out differently depending on which explanation is right.
+- Something that happens later cannot be what ended a simulation earlier.
 
-My first answer to today's question:
+## Worked example (C2)
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Say what would change your mind before you say what you found."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An entry rated high intensity and low confidence.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An entry rated low intensity and high confidence.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Ten entries where both scales received identical ratings.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Re-rate ten log entries on both scales and compare the two columns.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Explanation | What it needs | What the record shows | Verdict |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A. Being right ended it. | the outcome known by window 1 | outcome known ≈ 40 s (≈ 200 windows) later | impossible |
+| B. E(1) was below θ. | E(1) < 5 | E(1) = 3 | fits |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Not this: "C2 was short because it was right, and C12 was long because it was wrong." Neither run was caused by accuracy.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+> **Y1.** Marisol Reyes at Beacon Hill, watching the anemometer. `Sim(t)`: 'the next gust will spin the anemometer above 30 km/h'. E(t): window 1 = 6, window 2 = 6, window 3 = 6. Window 3: a 34 km/h gust is recorded. Window 4: the simulation is not active; no other `Sim(t)` is recorded.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Explanation | What it needs | What the record shows | Verdict |
+|---|---|---|---|
+| 1. It fell below θ. | E(3) < 5 | | |
+| 2. It ended because it was confirmed. | a closure rule for confirmation | | |
 
-____________________________________________________________
+The Exploratory Edition (not the Core) lists among its resolution conditions that a loop closes "when it is externally confirmed through matched sensory input or an affectively recognized equivalent event" (Exploratory 3.4).
 
-### My work is complete when
+Which record would discriminate between "ended because confirmed" and "a different simulation took over in window 4 and wasn't written down"? ______________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Finish: 'The Core alone does not say why Y1 ended; ________________________________________________'
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+> **Y2.** Priya Desai at her stall. `Sim(t)`: 'the next customer will pay with exact coins'. E(1) = 7. E(2): not recorded (the record-keeper's pen ran out). Window 3: the simulation is not active. Outcome record: the customer paid with exact coins (accurate).
 
-____________________________________________________________
+Explanation **R**: E(t) fell below θ in window 2 in one big drop (released). Explanation **P**: a different `Sim(t)` replaced it in window 3.
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. One discriminating record, and how it would come out under R and under P: ______________________
+2. One record that would not discriminate, and why: ______________________
+3. Does Y2 being accurate help decide between R and P? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Two different things. The model uses one of them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 15 | Student Printout
+Felix: 'she will resign before move 40'. E(1) = 4. Run 1. Outcome: she resigned at move 38, about six minutes later (accurate).
+1. Why did the simulation not carry into window 2? ______________________
+2. Could its being right have ended it? Why? ______________________
+3. One record that would not help decide why it ended: ______________________

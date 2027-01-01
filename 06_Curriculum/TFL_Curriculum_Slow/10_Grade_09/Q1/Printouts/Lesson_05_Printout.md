@@ -1,214 +1,73 @@
-# Lesson 5 Student Printout — Conditional Determinism
+# Lesson 5 Printout — Same Inputs, Same Output
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Two invented groups ran Tamsin's Pier 3 cycle: `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 6 (classroom convention, not a manuscript value).
 
-## Today's question
-
-**Conditional Determinism: students state what the framework guarantees about repeatability?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Extremes tell you what each term is doing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Same input and same weights producing the same F(t).
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Same input with different weights producing different F(t).
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that the same input always produces the same output.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Explain what conditionally is doing and name a violating observation.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Run | Group | Weights | `F(t)` |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | North | (0.5, 0.3, 0.2) | 4.6 |
+| 2 | North, again next day | (0.5, 0.3, 0.2) | 4.6 |
+| 3 | South | (0.2, 0.3, 0.5) | 5.8 |
+| 4 | South, after switching to North's weights | (0.5, 0.3, 0.2) | 4.6 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+North plans a third run tomorrow with the same numbers. Could they get a different answer without making a mistake? Why or why not?
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Key idea
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+- **conditional determinism**: the property of the fixed-weight classroom model that the same inputs with the same weights and conventions always give the same `F(t)`; neither edition makes this claim.
+- **model-added assumption**: something true of the classroom model only because the course built it that way.
 
-____________________________________________________________
+| Column | Test |
+|---|---|
+| **The Core says** | A Core passage states it (give the section). |
+| **The classroom model adds** | True of our model because the course built it that way (conventions C1, C2 or what follows from them). |
+| **Neither says** | No Core passage states it and the model does not build it in. |
 
-### My work is complete when
+Core 2.5 says its compact form "commits the framework to nothing beyond what has already been described". Core 4.6 says any public rendering is "one illustrative expression of the framework rather than as the framework itself".
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## Worked example
 
-## Compare with a partner
+| Statement | Column | Reason |
+|---|---|---|
+| S1. `F(t)` is formed from `Input(t)`, `Minfo(t)` and `Sim(t)`. | The Core says | Core 2.5 integration relation |
+| S2. Running the same inputs with the same weights always gives the same `F(t)`. | The classroom model adds | conditional determinism; fixed weights and formula are conventions |
+| S3. A window lasts a fixed number of milliseconds. | Neither says | the Core gives no length; the model has none either |
 
-My partner's idea:
+**Non-example:** *"Because the classroom model always gives 4.6, TFL predicts that Tamsin will be in the same state every time she waits for the 8:05."* Wrong column (a model property moved into TFL) and it turns a calculation into a prediction about a person.
 
-____________________________________________________________
+## Practice — strips S4 to S8 (with a partner)
 
-The strongest difference between our answers:
+Starter: *"I put this in ___ because ___ (section or convention code)."*
 
-____________________________________________________________
+| Statement | The Core says | The classroom model adds | Neither says | Reason |
+|---|---|---|---|---|
+| S4. `E(t)` is not an argument of integration. | | | | |
+| S5. The weights are 0.5, 0.3 and 0.2. | | | | |
+| S6. Relative integration weights are one of the controllable dimensions. | | | | |
+| S7. Every variable is coded on a 0–10 scale. | | | | |
+| S8. Tamsin will be in the same state every time she waits for the 8:05. | | | | |
 
-One question we still have:
+## On your own — Odile at Platform 2
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Statement | Column | One-line reason |
+|---|---|---|
+| I1. The weights stay fixed from one cycle to the next. | | |
+| I2. The belief prior operates across cycles rather than within one. | | |
+| I3. If two groups use the same codes and weights and get different `F(t)`, at least one has made an error. | | |
+| I4. Odile's expectation is more accurate when `F(t)` is higher. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define conditional determinism in one sentence and say whose property it is.
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Same inputs and parameters give the same output. That is checkable."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 5 | Student Printout
+2. Column for: *Relative integration weights determine how strongly the three inputs contribute.* ______________
+3. Column for: *The weight on `Sim(t)` is 0.2.* ______________

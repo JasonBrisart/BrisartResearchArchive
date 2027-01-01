@@ -2,7 +2,7 @@
 
 ## Start here
 
-[Read the teaching and scope guidance](00_START_HERE/README.md)
+[Read the teaching and scope guidance](00_Teaching_Guide/README.md)
 
 ## Levels
 

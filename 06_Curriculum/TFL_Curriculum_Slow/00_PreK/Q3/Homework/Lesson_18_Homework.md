@@ -1,32 +1,16 @@
-# Lesson 18 Home Activity — The Song You Cannot Stop
+# Lesson 18 Home Play — The Pasta Shell Tower
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "Some things stick and some go. Both happened to you."
+You need: a soft toy (the guesser) and a handful of dry pasta shells.
 
-## 2. Do this together
+1. The soft toy guesses what is for tea: "Fish pie!"
+2. Play three short turns of anything (roll a ball, stack two cups, sing one line of a song). At the end of each turn, the grown-up decides whether the toy says "fish pie" again.
+3. Each time the toy says its guess again, the child puts one pasta shell in a line. If the toy says nothing about tea, no shell.
+4. Count the shells together: "The toy said its guess on … turns."
 
-Today in class: children report whether the song kept going in their head, and for how long.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "That is sticking. It kept going without you playing it."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+Try a second round where the toy says its guess only once. One shell: that guess faded.

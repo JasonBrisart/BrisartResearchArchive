@@ -1,83 +1,86 @@
-# Lesson 17 Student Printout: More Than One Interpretation - Record
+# Lesson 17 Printout — What Did the Character Expect?
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+> On Friday afternoon, the day before the Winter Fair, Rosa wrote on a card: "We'll give out 30 copies at the fair." On Saturday at 1:30 pm, after the Fair, Rosa said: "I knew we'd only give out about 24."
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+Which line tells us what Rosa expected **before** the Fair? How do you know?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Expectation:** what a character thinks will happen, said or written before it happens.
+- **Stated expectation:** an expectation the character says or writes in the story.
+- **Hope:** what a character wants to happen. It is not the same as what they expect.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Expectation labels (classroom convention):** *stated expectation* · *hope or wish* · *reader's guess* · *said afterwards*. Only stated expectations, said before, are compared.
 
-## Worked example : we do this together
+Ask three questions about each line:
+1. **Who says it?** The character, or the narrator?
+2. **When?** Before the event, or after?
+3. **What kind of words?** "will happen" words, or "I hope", "I wish", "I want"?
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+On Friday at 3:00 pm the Post team wrote cards for the Winter Fair on Saturday.
 
+| Line | Who? | When? | What kind of words? | Label |
+|---|---|---|---|---|
+| Rosa's card: "We'll give out 30 copies at the fair." | Rosa | Friday, before | will happen | **stated expectation** |
+| Theo: "I hope Ms Varga takes a copy." | Theo | Friday, before | "I hope" | **hope or wish** |
+| Narrator: "Rosa probably expected a quiet stall." | the narrator | — | a guess about Rosa | **reader's guess** |
 
+**Not right:** Saturday 1:30 pm, Rosa: "I knew we'd only give out about 24." It is Rosa's own words. But she said it **after** the Fair. Label: **said afterwards**.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Write the label and the clue.
 
-### Example two : this one is different
+| # | Line | Label | Clue |
+|---|---|---|---|
+| 1 | Felix's card: "Four people will stop at the photo wall every half hour." | | |
+| 2 | Juniper: "I wish we had a bigger table." | | |
+| 3 | Theo's card: "Ms Varga will read my interview and say it's funny." | | |
+| 4 | Narrator: "Felix looked at the grey sky. He must have expected rain." | | |
+| 5 | Juniper's card: "The puzzle will go well." | | |
+| 6 | Mr Lindqvist's card: "The hall will be busy by eleven and Rosa will run out of copies." | | |
+| 7 | Juniper's card: "We'll get 12 answers in the fair puzzle box." | | |
+| 8 | Theo's card: "Eight people will ask me about the lunchbox story." | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+These lines come from the Thursday before Issue 4.
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> Thursday 3:15 pm, in the newsroom:
+> - (a) Amara: "Mr Pike will take a copy before the bell."
+> - (b) Felix: "I hope the photo comes out sharp when it's printed."
+> - (c) Narrator: "Theo seemed sure his interview would be popular."
+> - (d) Rosa: "We'll run out of staples before we finish folding."
+> - (e) Juniper: "I wish the crossword had a picture clue."
+>
+> Friday 9:30 am, after the hand-out:
+> - (f) Rosa: "I just knew Mr Pike would be first in the queue."
 
-### My work is complete when
+| Line | Label | Clue |
+|---|---|---|
+| (a) | | |
+| (b) | | |
+| (c) | | |
+| (d) | | |
+| (e) | | |
+| (f) | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which lines could we check later against what happened? ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Label each line.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Felix, Friday: "I want the photo wall to look neat." ______________________
+2. Narrator: "Amara probably thought nobody would ask for a copy." ______________________
+3. Saturday 1:00 pm, Theo: "I could tell exactly eight people would ask me." ______________________

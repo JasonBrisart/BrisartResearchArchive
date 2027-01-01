@@ -1,600 +1,119 @@
 # Lesson 32 — Final Assessment
-
 **Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Final Assessment: students demonstrate the year's outcomes? |
-| **Core concept** | The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced. |
-| **Student outcome** | Students demonstrate the year's outcomes. |
-| **Previous lesson** | Lesson 31 — Practice Final |
-| **Next lesson** | The final examination. |
-| **Materials** | Notebooks; index cards in contrasting shapes |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_32_Printout.md` |
-| **Homework** | `Homework/Lesson_32_Homework.md` |
+| **Question** | What can each student do, on new invented cases, with the year's records, rules and limits? |
+| **By the end** | Students have sat the 50-point Final Exam, with the whole 45-minute period given to the paper and the five lesson segments used as pacing checkpoints. |
+| **Source** | All year (see the alignment table in the [Final Exam KEY](../Final/Final_Exam_KEY.md)) |
+| **Before** | [Lesson 31 — Practice Final](Lesson_31_Practice_Final.md) |
+| **After** | [Grade 9 — The Formal System (overview)](../../10_Grade_09/00_GRADE_OVERVIEW.md) |
+| **Student material** | [Printout](Printouts/Lesson_32_Printout.md) (the final's cover sheet, handed out in Lesson 31 and placed on desks today) · [Homework](Homework/Lesson_32_Homework.md) (none; not scored) · the paper: [Final Exam](../Final/Final_Exam.md) |
+| **Materials** | One Final Exam paper per student, face down, with a fresh copy of the cover sheet on top; a clock the whole room can see; the checkpoint times written on the board (13 · 25 · 41 · 45); spare pens and pencils; access-arrangement rooms and papers prepared in advance |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced.
+This lesson file is the administration plan for the final. The paper and its key are in the Final folder; this file says how to run the period. Setup happened at the end of Lesson 31: students have read the cover sheet, the pacing checkpoints, the sample item and its non-example. Today the paper starts at minute 0 and ends at minute 45. Nothing is taught.
 
-**Why students need it now.** This grade owns one idea: recurrence, Belief(t), sampling limits, and the assumption audit.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The final samples the whole year on new invented cases that appear nowhere else in the level. It has ten items in three sections, in the year's order. Pacing: one minute to read the cover sheet, 40 working minutes for 50 points (0.8 of a minute a point), four minutes to check.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that contradiction deletes the simulation. That belief is corrected here and nowhere else in the
-quarter.
+| Section | Items | Points | Lessons sampled | Working minutes | Checkpoint |
+|---|---|---|---|---|---|
+| A | 1–3 | 15 | 1–7 (contradiction and outcomes; runs, gaps and delayed reentry; sampled logs) | 12 | by minute 13 |
+| B | 4–6 | 15 | 9–16 (the belief prior under ambiguity; a regime by the rule card; a bounded rewrite of an overclaim) | 12 | by minute 25 |
+| C | 7–10 | 20 | 17–28 (assumptions and the weakest; an assumption that fails; scope; a borderline case) | 16 | by minute 41 |
+| Check | — | — | — | 4 | minutes 41–45 |
 
-**Where it sits in the curve.** An assumption audit is required on every major task. A student states what their claim depends on, not only what it asserts.
+Total: 15 + 15 + 20 = 50 points; 1 + 12 + 12 + 16 + 4 = 45 minutes.
 
-**What depends on it.** The final examination assesses this directly.
+The five lesson segments below are the pacing frame for the period; the checkpoints fall inside them.
 
-## Teacher concept guide
+Two things to know before the day:
+- **Every rule an item needs is printed on the paper** (for example the next-window outcome rule, the sampling rules, the regime rule card, the two-column ranking and the scope rule). If a student asks for a rule, point to the box on the paper; do not restate it.
+- **Section B contains an invented newspaper sentence that turns a record into a statement about a person.** Students must rewrite it under the person rule. Do not comment on it during the paper.
 
-### Plain-language explanation
+**The misunderstanding this lesson prevents.** ‘The final rewards agreeing with TFL.’ Every item is on a new invented case; what earns points is the reasoning the element tables name. A well-argued answer that disagrees with a section, using the records and sections correctly, can earn full marks; no point is ever given for a record coming out one way.
 
-The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced.
+### Worked example
 
-### How this is stated at this grade
+How to read an item's points, from the cover sheet (read with the class at the end of Lesson 31; not discussed again today):
 
-An assumption audit is required on every major task. A student states what their claim depends on, not only what it asserts.
+> **Sample (not scored, 2 points).** To catch every gap of at least 4 windows in a 20-window record, what is the largest sampling interval you can use (1), and how many samples does it take, starting at window 4 (1)?
+> **Model answer.** Interval 4 (sampling rule i: a gap of k or more windows is always caught). Samples at windows 4, 8, 12, 16 and 20: 5 samples.
+> **Reading the points.** "(1)" after each part means one element. The second point is earned by a count that is right for your own interval, even if the interval is wrong.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, w1/w2/w3, the three rival accounts by name.
+### Non-example
 
-### Why the concept matters
+Printed beside the sample on the cover sheet:
 
-The whole grade rests on recurrence, Belief(t), sampling limits, and the assumption audit. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+> *The interval has to be small enough to catch the gaps that matter, so you need enough samples.*
 
-### Two concrete examples
+Every word is true, and it earns nothing: it restates the question. No interval, no count. The cover sheet says: answer with the numbers, labels, sections and reasons the item asks for.
 
-1. A student completes all four items.
-2. A student produces a genuine assumption audit with ranking.
+## Opening Problem (6 minutes)
 
-### One non-example
+**Minute 0–1: the cover sheet.** Students sit at desks with the paper face down and the cover sheet on top. At minute 0 say only: ‘Read the cover sheet. Do not turn the paper over yet.’ At minute 1 say: ‘Turn over your paper. Begin Section A.’
 
-A student whose assumptions are restatements of the claim.
+**Minutes 1–6: Section A begins** (items 1–3, 15 points). The teacher walks the room and gives no content help.
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+## Mini-Lesson (10 minutes)
 
-### What this activity is intended to show
+**Minutes 6–16: Section A continues, then Section B.** Questions about instructions are answered by pointing to the printed instruction. At minute 13 say: ‘Checkpoint: Section A should be done. Begin Section B.’ Write *13 ✓* on the board.
 
-Whether all four exit outcomes are present.
+## Workshop (18 minutes)
 
-### What this activity does not establish
+**Minutes 16–34: Section B, then Section C.**
 
-Quality of any single item.
+### Guided practice
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+What the teacher does during this segment (no content help is given):
+- At minute 16, read aloud the one-line instruction printed above Section B. Reading it aloud supports students with reading difficulties; it adds nothing that is not on the paper.
+- Walk the room. If a student has stopped on one item for more than five minutes, say quietly: ‘Check the clock; move on and come back.’
+- At minute 25 say: ‘Checkpoint: Section B should be done. Begin Section C — it is worth 20 points.’ Write *25 ✓* on the board.
 
-### Scope boundary for this lesson
+### Independent application
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+What students do alone: finish Section B (the belief prior under unclear input; a record classified with the printed rule card; an overclaim rewritten under the person rule), then begin Section C (the falsity test and the weakest assumption; what happens to two claims when an assumption fails).
 
-### Epistemic status reminder
+## Discussion (7 minutes)
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+**Minutes 34–41: Section C continues** (a scope sort with sections; a borderline case with S1–S3), written, in silence. There is no class discussion during the final. The prompts below are for the review lesson when the marked papers are returned; they use what two of the items reward.
 
-### Framework doctrine versus teaching inference
+1. ‘The classify-by-rule item in Section B showed a record contradicted again and again. Why was it not escalation?’
+   *Expected reasoning:* Escalation under the rule card needs both parts of R5: a rise in E(t) of 2 or more from the first contradiction window to the last window, *and* a later contradiction. Repeated contradiction meets only the second part; with a rise of less than 2 the card gives sustained recurrence.
+   *Common wrong answer:* ‘It kept being contradicted, so it escalated.’
+   *Response (when returning the paper):* Ask the student to write R5's two parts as two tick boxes beside their answer and tick each one from the record. Route to the Quarter 2 practice set if the after-count itself was wrong.
+2. ‘The borderline case in Section C came back after a long interval. Why was it still inside?’
+   *Expected reasoning:* The scope rule says how long ago something happened does not by itself decide scope, and Core 3.2 describes reappearance "after an interval in which it was not active" with no longest interval. S1, S2 and S3 were met; the long interval was the doubtful part, argued from the rule.
+   *Common wrong answer:* ‘A month is too long for TFL.’
+   *Response (when returning the paper):* Point to the rule's last sentence on the paper, then ask which question about the same interval *would* fail S3 ("long-term memory consolidation"). Route to the "A map's edge" routine (M8) if the answer treated the limit as TFL being wrong.
 
-| Statement | Status |
-|---|---|
-| The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced. | Framework-derived, appropriate at this grade |
-| Whether all four exit outcomes are present. | What this specific activity can show |
-| Quality of any single item. | Explicitly outside what this activity establishes |
+At minute 41 say: ‘Checkpoint: stop starting new work. Use the last four minutes to check.’ Write *41 ✓* on the board.
 
-## What students should already know
+## Exit and Close (4 minutes)
 
-**Prerequisite.** The content of Lesson 31 — Practice Final — specifically: students rehearse the final under conditions.
+**Minutes 41–45: checking.** Students check their answers against the end-of-paper check list printed on the cover sheet. At minute 45, collect the papers and the cover sheets. The period ends.
 
-**How it was taught.** Through the activity: a full practice final, self-marked
+**Exit ticket**
+The end-of-paper check list on the cover sheet (students tick it themselves; it is not collected separately and not scored):
+1. Name and date on the paper.
+2. Every item attempted (write ‘not attempted’ rather than leave a blank).
+3. Every rule-card step shown where an item asks for steps.
+4. Every number that is a classroom convention (E(t) codes, cut-offs, intervals) labelled as one.
+5. Every quotation exact, with its section beside it.
+6. No sentence describes a person: regime words describe records.
 
-**Quick check.** Ask for the closing sentence of Lesson 31. An adequate response carries the idea in any wording.
+**Answers**
+Not applicable: the check list is a set of reminders, not questions. The paper is marked with the [Final Exam KEY](../Final/Final_Exam_KEY.md), item by item, with its element tables.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 31: a full practice final, self-marked, in miniature, using one example only. Then ask for the sentence again.
+Close: thank the class as they leave. Results are used, with the key's "Use of results" section, to write the Grade 9 entry notes.
 
-## Vocabulary and notation
+## Support and extension
 
-### revision
+- **Access arrangements.** Students with extra time keep the same order and the same checkpoints scaled by their allowance (for 25% extra time: Section A by minute 16¼, Section B by minute 31¼, Section C by minute 51¼, paper collected at minute 56¼), in a separate room if possible so that checkpoint calls do not disturb others. Students with a reader have every item, table and rule box read exactly as printed; readers do not paraphrase "contradicts", "classroom convention" or the scope-rule labels. Students with a scribe dictate tables cell by cell; the scribe writes exactly what is said. Large-print papers keep each record table on one page.
+- **Extension.** Not applicable during the final. Students who finish early work through the check list, then recheck every rule-card step against the box printed on the paper.
 
-| | |
-|---|---|
-| **Teacher definition** | a simulation being modified after contradiction. |
-| **Student wording** | A simulation being modified after contradiction. |
-| **Correct example** | A student completes all four items. |
-| **Non-example** | A student whose assumptions are restatements of the claim. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation being modified after contradiction." |
+## Homework notes
 
-### suppression
-
-| | |
-|---|---|
-| **Teacher definition** | a simulation being pushed aside rather than deleted. |
-| **Student wording** | A simulation being pushed aside rather than deleted. |
-| **Correct example** | A student completes all four items. |
-| **Non-example** | A student whose assumptions are restatements of the claim. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation being pushed aside rather than deleted." |
-
-### recurrence
-
-| | |
-|---|---|
-| **Teacher definition** | previously identified content reappearing after absence. |
-| **Student wording** | Previously identified content reappearing after absence. |
-| **Correct example** | A student completes all four items. |
-| **Non-example** | A student whose assumptions are restatements of the claim. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for previously identified content reappearing after absence." |
-
-
-Do not introduce terminology from later grades. The integration function, w1/w2/w3, the three rival accounts by name.
-
-## Materials and preparation
-
-**Teacher materials.** Notebooks; Index cards in contrasting shapes; Printed sampling logs; An ambiguous image or sound; A timer.
-
-**Student materials.** One copy of `Printouts/Lesson_32_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 31, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_32_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Now you know what to review."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: everything you know, on your own."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Whether all four exit outcomes are present.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced. You just saw that when say: everything you know, on your own.
-> Last time we said: Now you know what to review. This is the next part of that.
-> It matters because a model that explains everything predicts nothing"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** revision, suppression, recurrence.
-
-**What students must not infer.** Quality of any single item.
-
-### 4. Worked example
-
-**The example.** A student completes all four items.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student completes all four items. — which demonstrates whether all four exit outcomes are present.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Quality of any single item.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student produces a genuine assumption audit with ranking. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A student whose assumptions are restatements of the claim. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** The final: contradiction effects, persistence versus recurrence with the measurement, an assumption audit, a scope rejection.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Whether all four exit outcomes are present.
-- *Not licensed.* Quality of any single item.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Whether all four exit outcomes are present.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Whether all four exit outcomes are present.
-- *Not licensed.* Quality of any single item.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The four exit outcomes together constitute readiness for Grade 9, where the formal relations are introduced`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: It drives revision or suppression, not instant deletion.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Next year: the two relations, written down properly."
-
-**Why this sentence matters.** It closes the year's argument.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Contradiction deletes the simulation"
-
-**What the student says or does.** Contradiction deletes the simulation — usually while otherwise engaging well.
-
-**Why it is understandable.** Students assume mismatch acts like an eraser.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The multi-break trial with recorded percentages.
-
-**Say this.** "It drives revision or suppression, not instant deletion."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Recurrence is just persistence I did not notice"
-
-**What the student says or does.** Recurrence is just persistence I did not notice — usually while otherwise engaging well.
-
-**Why it is understandable.** A legitimate objection, not an error.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Credit it, then show that distinguishing them is a measurement problem.
-
-**Say this.** "You are right that you cannot tell from here."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Belief(t) replaces the input"
-
-**What the student says or does.** Belief(t) replaces the input — usually while otherwise engaging well.
-
-**Why it is understandable.** Students overextend the idea of a prior.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show a case with unambiguous input where belief does not override it.
-
-**Say this.** "It biases which memories come back. It does not replace what you see."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the sampling log as a five-checkpoint sheet with fixed times.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to design a schedule that could detect a two-minute absence.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, w1/w2/w3, the three rival accounts by name.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_32_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 31 — Practice Final |
-| **Leads to** | The final examination. |
-
-**Transition in.** Lesson 31 established students rehearse the final under conditions. This lesson uses that as the starting point.
-
-**Transition out.** The year's argument closes here and is assessed in the final.
+No homework is set after the final (not scored). The Lesson 32 homework file says so, so that the year's homework set is complete.

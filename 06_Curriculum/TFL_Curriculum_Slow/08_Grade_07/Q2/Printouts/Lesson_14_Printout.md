@@ -1,214 +1,55 @@
-# Lesson 14 Student Printout — What Would Have Changed My Mind
+# Lesson 14 Printout — Long Running And Wrong
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **C4.** Otto Lind, deckhand, approaching the Gull Island pontoon in thick fog. `Sim(t)`: 'the ferry will dock on the east side of the pontoon'. E(t) while active: 10, 8, 6, 4. In each of windows 1–4 the input is a blurred light that could be the east or the west berth lamp; the record notes Otto's reading each time as 'east lamp'. Outcome record: docked at the west berth.
 
----
+Otto read 'east lamp' four times. Doesn't that show he was right?
 
-## Today's question
+____________________________________________________________________
 
-**What Would Have Changed My Mind: students state in advance what result would count against the claim?**
+## Key idea
 
-## What I think before the lesson
+Three questions, three colours:
+1. **Why did it last?** "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5). Threshold θ = 5: a simulation is carried into the next window when E(t) is at or above θ (classroom convention, not a manuscript value).
+2. **What did it do while it lasted?** **Bias under ambiguity:** Core 4.1's expectation that as a simulation persists, unclear input is read more and more in its favour. Core 4.1: "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
+3. **Was it right?** Only the outcome record answers.
 
-Answer this **before** your teacher explains anything.
+A reading made while the simulation is active is **not** an outcome record.
 
-My first answer to today's question:
+Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior."
 
-____________________________________________________________
+## Worked example (C4)
 
-____________________________________________________________
+- *Lasted:* E(t) was 10, 8 and 6 in windows 1–3, at or above θ = 5, so the simulation was carried forward three times; E(4) = 4 was below θ, so the run was 4 windows.
+- *Shaped the reading:* in every window the lamp could have been either berth, and Otto read it as east each time — what Core 4.1 expects as persistence increases.
+- *Right?:* the outcome record says the ferry docked west, so the simulation was inaccurate.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Not this: "Otto read the east lamp four times, so the record supports his simulation." Those readings were shaped while the simulation was active.
 
-Why:
+## Practice (partly completed)
 
-____________________________________________________________
+> **C9.** Priya Desai at her cheese stall. `Sim(t)`: 'the customer in the green coat will buy the smoked cheddar'. E(t) while active: 9, 8, 7, 6, 5, 4. The customer is standing at the stall, pointing at the cheeses; nothing unclear is recorded. Outcome record: she bought brie.
 
-## Words I need today
+- *Lasted:* E(t) was at or above θ = 5 in windows ___ to ___, so the run was ___ windows.
+- *Shaped the reading:* The card records ______ unclear input, so ______________________.
+- *Right?:* The outcome record says ______, so ______________________.
 
-**theta_persistence** — the persistence threshold required for carry-over.
+## On your own
 
-My own example: ____________________________________________________________
+> **C1.** Nell Ashby at Fernmouth Lock, morning haze over the canal bend. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. E(t) while active: 9, 7, 5, 3. In windows 1–4 a dark hull shape at the bend could be Kittiwake or one of the moored barges; the record notes Nell's reading each time as 'Kittiwake'. Outcome record: Kittiwake entered the lock at 10:25.
 
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The pooled numbers are harder to argue with than yours alone."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A condition stating one diagonal would have been empty.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A condition stating E(t) would not have differed across cells.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A condition stating the data would have been different somehow.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** For three claims, write what result would have counted against each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+- *Lasted:* ____________________________________________
+- *Shaped the reading:* ____________________________________________
+- *Right?:* ____________________________________________
+- Why are Nell's 'Kittiwake' readings not evidence that she was right? ____________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Say what would change your mind before you say what you found."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 14 | Student Printout
+Write L (why it lasted), S (how it shaped a reading) or R (whether it was right):
+1. 'E(3) was 6, which is at or above θ = 5.' ___
+2. 'The ferry docked at the west berth.' ___
+3. 'Each blurred light was taken as the east lamp.' ___

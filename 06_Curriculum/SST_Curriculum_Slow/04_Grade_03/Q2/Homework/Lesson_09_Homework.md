@@ -1,37 +1,28 @@
-# Lesson 9 Homework: Match, Mismatch, or Insufficient Information - Record
+# Lesson 9 Homework — The Sunflower and the Judge
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Same thing:** the expectation and the record are about the same kind of action (for example, both about clapping).
 
-## 1. Recall *(1 point)*
+It is the Meadowbrook Flower Show. Mrs Honey the bee has grown a tall sunflower. Mr Thistle the stoat is the judge.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+At 1:45 Mrs Honey said: **"When Mr Thistle reaches my sunflower at 2:00, he will measure it."**
 
-## 2. The task *(2 points)*
+## Task 1 — Same thing or different thing? (4 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Preserve a first response before discussion; mark the exact story statements used.
+Underline the action in Mrs Honey's card. Then write **same thing** or **different thing** for each record line (1 point each).
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Record line | Same thing or different thing? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1. 2:00 Mr Thistle looked at the sunflower and did not measure it. | |
+| 2. 2:05 Mr Thistle sneezed. | |
+| 3. 2:10 Mr Thistle put a blue ribbon on the rose next to it. | |
+| 4. 2:15 Mr Thistle came back and measured the sunflower with his tape. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Explain one (1 point)
 
+Line 1 says Mr Thistle did **not** measure the sunflower. Is it still about the same thing as Mrs Honey's card? Say why.
+
+____________________________________________________________________

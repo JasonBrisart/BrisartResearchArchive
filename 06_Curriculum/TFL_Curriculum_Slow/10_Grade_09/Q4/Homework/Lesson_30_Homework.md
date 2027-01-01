@@ -1,79 +1,30 @@
-# Lesson 30 Homework — The Year In Arguments
+# Lesson 30 Homework — A New Harbour
+**Grade 9** · The Formal System · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 4**
-**Follows:** Lesson 30 — The Year In Arguments · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The **Brackenridge orchard** is invented. Invented keeper **Agnes** watches for frost (0 = "no frost tonight", 10 = "frost certain"). Weights (0.4, 0.4, 0.2), Sim(1) = 3, θ = 5, release rule with halves rounding up — all classroom conventions, not manuscript values. Use rules T1–T3.
 
-Name: ______________________   Date set: ________   Due: ________
+| Cycle | Input(t) | Minfo(t) | E(t) |
+|---|---|---|---|
+| 1 | 5 | 3 | 8 |
+| 2 | 7 | 6 | 4 |
+| 3 | 8 | 6 | 2 |
 
----
+## Task 1 — Variables (1 point)
 
-## 1. Recall *(1 point)*
+Which declared variable does each card belong to?
+(a) The thermometer at the orchard gate reads near freezing now.
+(b) Last winter's frost dates in the orchard book.
 
-Write the sentence Lesson 30 ended on, from memory:
+## Task 2 — Trace (2 points)
 
-> "Next year: the guarantees, and what they refuse to promise."
+For each cycle give the three contributions, F(t), the persist/release decision, and Sim(t+1).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Does the starting simulation matter? (1 point)
 
-____________________________________________________________
+Re-run the same three cycles with Sim(1) = 6 instead of 3, changing nothing else. Give F(1), F(2) and F(3). Then explain, using rule T2, why F(3) comes out the way it does in both runs.
 
-____________________________________________________________
+## Task 4 — Bounded conclusion (1 point)
 
-## 2. The task *(2 points)*
-
-Compare an early and a late argument and write what improved.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares an early and a late argument
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one sentence saying what your two traces show, under which conventions, and what they do not show.

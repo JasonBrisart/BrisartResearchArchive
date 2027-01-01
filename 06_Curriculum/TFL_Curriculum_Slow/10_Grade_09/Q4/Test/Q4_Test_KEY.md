@@ -1,46 +1,157 @@
-# ANSWER KEY — Quarter 4 Test
+# Quarter 4 Test — Key
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes** · **46 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Grade 9** · **Total: 46 points**
+## Alignment and source
 
----
+| Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
+|---|---|---|---|
+| 1 | 25 (and 10, 11, 30) | Core 2.1, 2.5, 3.4, 4.6; weights are classroom conventions | Writing a full five-part structural argument with a bounded conclusion |
+| 2 | 26 | Core 2.5, 4.6, 5.3; θ is a classroom convention | Writing a steelman a supporter would sign |
+| 3 | 27 | Core 2.3, 3.4, 4.6; release rule C4 is a classroom convention | Criteria-based judging with conclusions hidden |
+| 4 | 28 | Core 2.1, 3.4, 4.6 | Writing a reply that answers the specific point of a challenge no lesson card uses |
+| 5 | 29 | Core 2.1, 2.4, 2.5, 5.4; Exploratory 4.3; θ = 5 is classroom convention C3 | Placing sources and conventions correctly; tension 1 |
+| 6 | 30 | Core 2.1; weighted sum C2 is a classroom convention | Transfer: roles and one cycle on a new case |
 
-**1.** *(4 points)* Looking for: every student's testability section names what the change would absorb
+## Marking rules
 
-**2.** *(4 points)* Looking for: every student produces a genuine argument for the other side
+- Points are awarded element by element as in the tables; each element is earned or not.
+- **Error carried forward** in item 6(b): if a contribution is wrong, F(t) computed correctly from the student's contributions earns its point.
+- The paper prints the Core's relation and a strip of six passages, so no element requires recall of exact wording. Where an element asks for a passage, choosing one that supports the point (by its letter, or by quoting it) and applying it to the point earns the element; a faithful paraphrase with the right section earns it too. A passage cited for a point it does not support earns 0 for that element — D (Core 3.1) and E (Core 3.2) support nothing on this paper. A quote attributed to the wrong edition or section earns 0 for that element.
+- Nothing is awarded for agreeing with TFL, and nothing is lost for disagreeing with the key's verdict where the student's reasoning is correct and sourced: in item 1, a well-argued verdict that attention should be represented through classroom weight values, or coded into Input(t), can earn full marks.
+- In item 5, if more than four boxes are marked wrong, mark the first four listed.
 
-**3.** *(4 points)* Looking for: every student ranks six arguments with criteria cited
+## Item-by-item key
 
-**4.** *(4 points)* Looking for: every student answers three challenges specifically
+### Item 1 (12 points)
 
-**5.** *(4 points)* Looking for: every student writes the structure unaided and defends a claim
+**Answer (model).**
+1. *Change:* a fourth argument, attention A(t), inside the bracket with weight w4, so that F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) + w4·A(t) in the classroom model (classroom convention).
+2. *Position:* Core 2.5 gives `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` — three arguments. Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint". Core 2.5 does name "Relative integration weights", which "determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window".
+3. *Permitted?* As a fourth argument: not permitted — it adds an undeclared variable; Core 3.4: "It does not extend beyond the declared variables". Absorbed instead: what is attended can be coded into Input(t) ("feature mappings", Core 4.6), or a case can be given weight values chosen before the run ("parameter values", Core 4.6) — though the Core never says that weights represent attention.
+4. *Testability:* as a fourth argument, w4 is one more unknown, so even more weight sets fit any record (Lessons 8, 24); if A(t) were coded after seeing the record, any record would fit (Lesson 11). Absorbed, nothing new is fitted and a record can contradict a run as before.
+5. *Bounded conclusion:* under the classroom conventions (0–10 coding, fixed weights adding to 1), attention should not be a fourth argument; it can be absorbed through Input(t) coding or fixed weight values. This shows where the factor can sit in the model, not how attention works in anyone.
 
-**6.** *(4 points)* Looking for: every student compares an early and a late argument
-
-**7.** *(4 points)* Looking for: every student identifies one area to review
-
-**8.** *(4 points)* Looking for: all four outcomes are demonstrated
-
-**9.** *(2 points)* F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-**10.** *(2 points)* w1, w2, w3; relative contribution of the three inputs.
-
-**11.** *(2 points)* fixed inputs and parameters yield a unique F(t).
-
-**12.** *(8 points)* Score on completeness and reasoning, not outcome. Reference: all four outcomes are demonstrated
-
----
-
-## Re-teach triggers
-
-| If many students miss | Reteach |
+| Element | Points |
 |---|---|
-| Item 1 | Lesson 25 — The Structural Argument |
-| Item 2 | Lesson 26 — Arguing The Other Side |
-| Item 3 | Lesson 27 — Judging Arguments |
-| Item 4 | Lesson 28 — Defending Under Challenge |
-| Item 5 | Lesson 29 — The Whole Structure |
-| Item 6 | Lesson 30 — The Year In Arguments |
-| Item 7 | Lesson 31 — Practice Final |
-| Item 8 | Lesson 32 — Final Assessment |
+| Change: fourth argument named, with its weight, located inside the bracket | 2 |
+| Position: the relation's three arguments (Core 2.5) set against the proposal — attention would be a new, fourth argument | 1 |
+| Position: closure passage selected and applied (B, or Core 3.4 "It does not extend beyond the declared variables") | 1 |
+| Position: notes Core 2.1's `Input(t)` definition (A) or Core 2.5's "Relative integration weights" (C) as a possible home | 1 |
+| Permitted: as a fourth argument, not permitted, with the closure reason | 1 |
+| Permitted: absorption route with a Core 4.6 phrase ("feature mappings" or "parameter values") | 1 |
+| Testability: extra unknown weight → more weight sets fit the records | 1 |
+| Testability: a value coded after the record would let any record fit | 1 |
+| Testability: absorbed version can still be contradicted by a record | 1 |
+| Bounded conclusion: names the conventions | 1 |
+| Bounded conclusion: says what is not shown (nothing about anyone's attention) | 1 |
+
+Acceptable alternatives: the change element earns 1 (not 2) if the student says "add attention" without saying where or with what weight. A conclusion that attention is better represented by fixed weight values earns full marks if it says the Core does not state that link. Common errors: putting attention into E(t) (Core 2.3: E "does not alter integration weighting" — 0 for the absorption element); "attention is a latent stage, so TFL forbids it" without quoting (1 of the 2 closure-related elements at most).
+
+### Item 2 (6 points)
+
+**Answer (model).** *Form:* θ is fixed within each run, chosen and recorded before the run, and labelled a classroom convention; different runs (different invented cases) may use different values. *Reasons:* Core 2.5 names "A persistence threshold" and gives no value; Core 4.6 permits adaptations at the level of "parameter values"; Core 5.3: "Between-person variation may be understood as differences in how readily simulations persist". *Objection and reply:* ‘Then θ can be chosen to fit any record.’ — ‘Not if it is fixed before the run; a record can still contradict that run.’
+
+| Element | Points |
+|---|---|
+| Defensible form: fixed within a run and set before it | 1 |
+| Defensible form: labelled as a classroom convention, not attributed to the Core | 1 |
+| Best reasons: at least one passage that supports the case selected and applied (C's persistence threshold named without a value, or F's "parameter values"; Core 5.3 from memory is also accepted) | 1 |
+| Best reasons: a second sourced or clearly argued reason (e.g. Core 5.3, or Core 4.6 "parameter values") | 1 |
+| Obvious objection (fitting any record) stated and answered | 1 |
+| Partner test: no sentence a supporter would refuse (no strawman, no overclaim) | 1 |
+
+Acceptable alternatives: "Conditions of fading" or Core 3.3's "the point at which affective support is sufficient to carry a simulation forward" as a sourced reason. Common errors: arguing against the proposal instead of for it (0 for the partner-test element); claiming the Core says θ differs between people (it says between-person variation "may be understood as" differences in persistence; it gives no θ).
+
+### Item 3 (8 points)
+
+**Answer.** Scores (classroom judging scale):
+
+| | 1 Change | 2 Position | 3 Permitted | 4 Testability | 5 Conclusion | Total |
+|---|---|---|---|---|---|---|
+| A | 2 — "Sim(t+1) is never replaced" is exact | 1 — real quote, misapplied: Core 2.3 itself goes on to say content may be "released, replaced, or allowed to decay" | 0 — removing a rule is not a "parameter value"; it eliminates affective persistence and release | 0 — "easier to check" is not testability, and it misses that E(t) can no longer be contradicted | 0 — "TFL would be simpler" does not follow and overclaims | **3** |
+| B | 2 | 2 | 2 | 2 | 2 | **10** |
+
+Ranking: B above A, because B's quotes support the exact points they are attached to and its testability and permitted steps are correct, whatever one thinks of either conclusion.
+
+| Element | Points |
+|---|---|
+| A: scores within one point of the key on at least four criteria | 1 |
+| A: at least three scores justified with a line from A | 2 |
+| B: scores within one point of the key on at least four criteria | 1 |
+| B: at least three scores justified with a line from B | 2 |
+| Ranking B above A | 1 |
+| Ranking reason drawn from the criteria, not from agreeing with the conclusion | 1 |
+
+Acceptable alternatives: A criterion 4 scored 1 ("mentions checking"). One justification line for two or three scores earns 1 of the 2 justification points. Common errors: scoring A low "because removing it is wrong" (reason not from the criteria — 0 for that justification); giving A's criterion 2 a 2 because the quote is exact.
+
+### Item 4 (6 points)
+
+**Answer (model).** Point: *attention is not an environmental feature, so Core 2.1's definition of Input(t) does not cover it*. Reply type: engaging. Reply: ‘Core 2.1 defines sensory evidence as "the information available from the environment during the current cycle" — "what the system is currently taking in". Attention does not add a new kind of information; it changes which of the available information is taken in this cycle, so coding Input(t) from what is attended (the horn rather than the board) changes the value of an existing variable, not the list of variables. That is a "feature mapping" (Core 4.6) on the course's reading; the Core itself does not say where attention goes. Either way the challenge leaves the first step untouched: a fourth argument is still ruled out by closure (Core 3.4).’ A conceding-and-bounding reply is also acceptable: ‘Agreed: the Core does not say that attention belongs to Input(t). I withdraw that step as a Core claim and keep it only as a labelled classroom coding choice; my conclusion is narrowed to what closure settles — attention cannot be a fourth argument.’
+
+| Element | Points |
+|---|---|
+| Point of the challenge identified (the Input(t) step, not the closure step) | 1 |
+| Reply type named and the reply matches it | 1 |
+| Engages with Core 2.1's definition of Input(t) (sensory information available in the cycle; what is currently taken in) to say how attention would or would not be coded there | 2 |
+| Keeps the closure verdict separate from the coding step, and labels the Input(t) mapping as the course's reading or a classroom choice, not a Core statement (or bounds the conclusion to closure) | 2 |
+
+Common errors: restating the original argument ("attention is not a declared variable"), which answers a point the challenger did not make — 0 for the last two elements; claiming the Core says attention is part of Input(t) — 0 for the last element; answering by putting attention into E(t) (Core 2.3: E(t) "does not alter integration weighting" and carries no content) — 0 for the third element.
+
+### Item 5 (8 points)
+
+**Answer.** Errors in (b), (c), (e), (f); (a), (d), (g) are correct.
+
+| Element | Points |
+|---|---|
+| (b) Breaks Core 2.5 "Affective state is deliberately absent from this relation." (or the first Core 2.1 table: E(t) "Persistence control only — not an integration input"); the second-table sentence is one side of source tension 1, not the course's rule | 1 |
+| (b) Correction: F(t) = Integration[Input(t), Minfo(t), Sim(t)]; affect governs persistence only (Core 2.5 persistence rule or Core 2.3) | 1 |
+| (c) Breaks Core 2.4 "It does not function as an independent stage within each cycle" (or the Core 2.1 role "Cross-cycle constraint, not a momentary variable"); Core 2.2's cycle has no belief stage | 1 |
+| (c) Correction: the belief prior operates across cycles as a constraint on retrieval and simulation under ambiguity, not as a step inside a cycle | 1 |
+| (e) The sentence is Exploratory 4.3, not Core; Core 5.4 says TFL does not on its own explain "identity formation" | 1 |
+| (e) Correction: attribute to the Exploratory Edition ("the Exploratory Edition claims…") or move off the Core map | 1 |
+| (f) Core 2.5 names "A persistence threshold" but gives no value | 1 |
+| (f) Correction: θ = 5 is classroom convention C3, not a manuscript value | 1 |
+
+Acceptable alternatives: for (b), quoting Core 2.3 "Affective intensity functions exclusively as a persistence condition." with the persistence point. For (c), citing Core 2.1 "operating across cycles rather than within any single one". Common errors: marking (d) wrong because the belief prior is missing from the cycle order (that omission is correct: Core 2.2 lists no belief stage); marking (g) wrong because "closure is in Core 3.4" (Core 2.1 states it too, in these words); marking (b) correct because the second table "does say affect" (it does, which is why the box must name the tension rather than adopt one side).
+
+### Item 6 (6 points)
+
+**Answer.** (a) (i) Input(t), integration input; (ii) Minfo(t), integration input; (iii) Sim(t), integration input; (iv) E(t), persistence control; (v) belief prior, cross-cycle constraint. (b) 0.5·6 = 3.0; 0.25·4 = 1.0; 0.25·8 = 2.0; F(t) = **6.0**.
+
+| Element | Points |
+|---|---|
+| Roles: all five correct = 3; four = 2; three = 1 | 3 |
+| Contributions: all three correct = 2; two = 1 | 2 |
+| F(t) = 6.0 (error carried forward from the student's contributions) | 1 |
+
+Acceptable alternatives: none needed for (ii) — Lin recalls one remembered morning, brought forward now, so it is `Minfo(t)`. Common errors: card (ii) given as the belief prior because it is about drizzle turning to rain (one remembered morning is not a constraint built across many cycles); card (v) coded as Minfo(t) (it is a stabilized expectation across cycles, not a stored record brought forward this cycle); adding E(t) to F.
+
+## Illustrative responses
+
+*Illustrative, not real student work.*
+
+**Item 1 (12 points)**
+- **Strong (12/12).** All five parts as in the model answer, with the closure passage B applied, the `Input(t)` definition (A) named as a possible home, absorption through `Input(t)` coding as "feature mappings", a separate sentence on w4 making the weights harder to pin down and on after-the-record coding letting any record fit, and the conclusion ‘Under 0–10 coding and fixed weights (classroom conventions), attention belongs inside `Input(t)`, not beside it — that is the course's reading; the Core does not say where attention goes — and this says nothing about how attention works in anyone.’
+- **Partial (7/12).** ‘(1) Add attention A(t) to the bracket with weight w4. (2) Core 2.5 has three arguments: F(t) = Integration[Input(t), Minfo(t), Sim(t)]; Core 3.4: "It does not extend beyond the declared variables". (3) Not permitted: it adds an undeclared variable. (4) It adds another weight, so more weight sets fit the records. (5) So, under the classroom conventions, attention should not be added.’ Change 2; relation set against the proposal 1; closure passage applied 1; possible home 0; verdict 1; absorption route 0; extra unknown 1; after-the-record point 0; still contradicted 0; conventions 1; what is not shown 0. Total 7.
+- **Misconception (1/12).** ‘Attention is a feeling of focus, so it is part of E(t). Core 2.5's relation has only Input, Minfo and Sim, and "Affective state is deliberately absent from this relation." So adding A(t) to the bracket is not allowed. TFL proves attention does not affect thinking.’ Change 1 (bracket named, no weight). Relation 0: the three inputs are named, but attention is compared with affect, not set against them as a proposed fourth argument, which is what the element requires. Every other element 0: the verdict rests on treating attention as affect, not on closure; there is no testability step; the conclusion overclaims. The core error — absorbing attention into E(t) — is ruled out by Core 2.3 (E(t) "does not alter integration weighting" and contributes no content).
+- **Revised after feedback (11/12).** The same student rewrites part 1 as ‘A(t) inside the bracket, with its own weight w4’ (2), sets attention against the relation's three arguments, `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, as a proposed fourth (1), applies the closure passage B (1), names the Core 2.1 definition of `Input(t)` (A) as a possible home (1), gives the not-permitted verdict on closure grounds (1), moves attention from E(t) to Input(t) coding as "feature mappings" (Core 4.6) (1), writes both testability points — extra unknown w4 (1) and after-the-record coding fits anything (1) — and bounds the conclusion with the conventions (1) and ‘nothing about anyone's attention’ (1). Only the "absorbed version can still be contradicted" element is missing: 11/12.
+
+**Item 3 (8 points)**
+- **Strong (8/8).** Scores as in the key, each with a quoted line (e.g. A criterion 3: ‘"Removing a rule is a change of parameter values" — a parameter value is a number for a run, not the removal of a rule'); ranking B above A ‘because B's quotes support the exact points they are attached to and its testability step is right’.
+- **Partial (5/8).** Scores within one on four criteria for both (2); justifications for only two scores each (1 + 1); ranking B above A (1); reason ‘B is more convincing’ (0). Total 5.
+- **Misconception (3/8).** ‘A: 0 on everything, because removing the release rule is obviously wrong. B: 10, it agrees with the Core.’ A's scores are within one of the key on criteria 2–5 (1); no line from A justifies any score (0); B's scores match (1); no lines from B (0); ranking B above A (1); reason based on agreement, not criteria (0). Total 3.
+- **Revised after feedback (8/8).** The same student rescores A with the criteria card: criterion 1 → 2 (‘"Sim(t+1) is never replaced by F(t)" is precise’), criterion 2 → 1 (‘the quote is real but Core 2.3 itself says content may be "released, replaced, or allowed to decay"’), criterion 3 → 0 (‘"Removing a rule is a change of parameter values" — removing a rule is not a value’), so A's scores are within one on all five criteria, with three justifying lines (1 + 2). The student keeps B's scores and now justifies three of them with lines from B: ‘"eliminates affective persistence"’ for criterion 3, ‘"the E(t) values in a record could never contradict a run"’ for criterion 4, and the Core 3.4 quote for criterion 2 (1 + 2). B is ranked above A (1) with a criteria-based reason, ‘B's testability step is right and A's is not’ (1). Total 8.
+
+## Use of results
+
+| Pattern | Send back to |
+|---|---|
+| Item 1: puts attention into E(t), or no closure passage applied | Lesson 25 worked example (Dev); Reteaching M1 (bracket check) and M5 (inside or reach-limited) |
+| Item 1: testability step missing or vague | Lesson 11; Lesson 25 independent card C |
+| Item 2: argues against the proposal, or attributes θ to the Core | Lesson 26 partner test; Reteaching M2 (three-column sort) |
+| Item 3: scores by agreement with the conclusion | Lesson 27 fold procedure; rerun Arguments R and S |
+| Item 4: restates instead of answering the Input(t) point | Lesson 28 two-step check (underline the point) |
+| Item 5: misses the Exploratory attribution or the θ attribution | Lesson 29 Kit's map; Reteaching M8 (three-way sort) for edition scope |
+| Item 6: belief prior coded as Minfo, or E(t) added to F | Lesson 30 opening cards; Reteaching M1 |

@@ -1,79 +1,29 @@
-# Session 15 Homework — Repairing A Protocol
+# Session 15 Homework — Analysis Plans and Forking Paths
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 15 — Repairing A Protocol · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Penhallow analysis paths (invented).** A team at Penhallow studies persistence in a cable-car clip task: participants watch a cable car approach a junction station, the clip stops, and they say which platform it will stop at; their later probe reports are coded against that sealed expectation. The team's draft leaves open:
 
-Name: ______________________   Date set: ________   Due: ________
+- the operational window for scoring a probe response: 2 s, 3 s or 4 s;
+- the persistence criterion: C1, C2, or "total number of probes coded M out of 8".
 
----
+> **Forking-path calculation (classroom convention).** Using α = .05 and treating the analyses as independent — a simplification for this calculation — P(at least one false positive) = 1 − 0.95ⁿ. Give probabilities to two decimal places.
 
-## 1. Recall *(1 point)*
+> **C1 (strict):** count consecutive probes coded M from probe 1, stopping at the first P or N. **C2 (lenient):** count consecutive probes coded M or P from probe 1, stopping at the first N. A participant is "persistent" if the run is 3 or more (classroom conventions; Core 2.5 names a persistence threshold but gives no value).
 
-Write the sentence Session 15 ended on, from memory:
+## Task 1 (3 points)
 
-> "If the second run matches the first, the repair missed."
+How many analysis paths does the draft leave open? Compute P(at least one false positive) and write one sentence comparing it with a single prespecified analysis, naming the simplification.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+The team then adds three possible exclusion rules (no exclusions; exclude participants with more than 2 unscoreable probes; exclude participants with more than 4). How many paths now, and what is the probability?
 
-____________________________________________________________
+## Task 3 (3 points)
 
-## 2. The task *(2 points)*
+Write a Penhallow analysis plan of at most five lines that closes every fork in Tasks 1 and 2. It must name one window (labelled as a study convention), one criterion stated in full, and one exclusion rule with a reason tied to the measurement and the date it is fixed.
 
-Repair the protocol and run a second external test.
+## Task 4 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the second run produces fewer questions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 16 is **The Measurement Critique**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The Penhallow team replies: *"Our windows and criteria score almost the same responses, so the real risk is tiny and a plan is unnecessary."* Write a two-sentence answer that concedes what is right in this and explains why a plan is still required.

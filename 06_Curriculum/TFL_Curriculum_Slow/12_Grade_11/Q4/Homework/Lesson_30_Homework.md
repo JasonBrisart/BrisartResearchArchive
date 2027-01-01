@@ -1,79 +1,27 @@
-# Lesson 30 Homework — The Year In Measurement
+# Lesson 30 Homework — The Tollbridge Shell Game
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 30 — The Year In Measurement · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Tollbridge Shell Game is invented. Players predict which of five shells (A–E) hides a pebble. The shells are first glimpsed through a sheet of rippled glass (ripple level 0–10, set by the game; higher is harder to see), then the glass is lifted. Each round is worth 1 or 4 beads, set by the game from a schedule fixed before play; players never choose it. A sixth shell, F, sits apart every round and never hides the pebble. For the rule cards only, treat a 1-bead round as E = 2 and a 4-bead round as E = 7 (a classroom convention for this homework). Use Conventions 5, 7, 8 and 10 and the Lesson 27 ladder.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Write an executable *affective intensity* line for the Tollbridge measurement map.
 
-## 1. Recall *(1 point)*
+## Task 2 (1 point)
 
-Write the sentence Lesson 30 ended on, from memory:
+Write an executable *persistence* line.
 
-> "Next year: falsification, scope, and a capstone you defend."
+## Task 3 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Give all four rule-card outputs (target, side shell, or none) for each cell.
 
-____________________________________________________________
+| Cell | Beads | Ripple | Prior writes of the target | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|---|---|---|
+| X | 4 | 2 | 0 | | | | |
+| Y | 1 | 9 | 0 | | | | |
 
-____________________________________________________________
+## Task 4 (1 point)
 
-## 2. The task *(2 points)*
-
-Compare the Lesson 2 map with the latest and write what changed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares the first and latest map
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Suppose the result is: longer runs after 4-bead rounds at ripple 2; side-shell recurrence little or no different; every control held; the manipulation check showed a clear difference. What is the highest rung licensed, and what sentence does it allow?

@@ -1,108 +1,69 @@
-# Quarter 1 — Establish
+# Quarter 1 Guide — What Would Count Against It
+**Grade 12** · Falsification and Scope · **Quarter 1** · **8 lessons of 50 minutes**
 
-**Grade 12** · Falsification and Scope
-**Lessons 1–8** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Core 6.1 calls TFL "a constrained, falsifiable component within a broader cognitive framework", yet neither edition says what would falsify it, and neither reports a test. Students first establish that gap in the text (Lesson 1), then learn the course's four tests for a falsification condition on a claim about fog and buses (Lesson 2), and write their first condition for the Core 4.1 *Persistence* bullet, with a held-constant condition, a manipulation check and a declared margin (Lesson 3). The rest of the quarter meets each way a condition can fail or be dodged: circular explanations that read intensity off persistence (Lesson 4), null results mistaken for counter-observations (Lesson 5), escape clauses inside the Core's own predictions (Lesson 6), simpler accounts that do all the work while the prediction survives (Lesson 7), and changes made after the results — rescue by adaptation — which source tension 2 (no numbers in either edition) makes a standing danger (Lesson 8). The quarter's case world is the invented Flare task at Quenby Hall; every number used with it is a labelled classroom convention (C2–C6) and every form a course tool (C1, C7), printed on the printouts that need them.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_The_Two_Gates.md` | Lesson 1 — The Two Gates |
-| `Lesson_02_What_Falsification_Requires.md` | Lesson 2 — What Falsification Requires |
-| `Lesson_03_The_Circularity_Trap.md` | Lesson 3 — The Circularity Trap |
-| `Lesson_04_Absence_Is_Not_Disconfirmation.md` | Lesson 4 — Absence Is Not Disconfirmation |
-| `Lesson_05_Making_A_Condition_Fire.md` | Lesson 5 — Making A Condition Fire |
-| `Lesson_06_Conditions_For_Other_Claims.md` | Lesson 6 — Conditions For Other Claims |
-| `Lesson_07_Auditing_Conditions.md` | Lesson 7 — Auditing Conditions |
-| `Lesson_08_The_Falsification_Review.md` | Lesson 8 — The Falsification Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| # | Lesson | Question | What is new in this lesson |
+|---|---|---|---|
+| 1 | [Falsifiable, Says Who?](Lesson_01_Falsifiable_Says_Who.md) | TFL calls itself falsifiable: what would we need to find to check that, and is it in the text? | Searching the text for something absent; falsifiable / tested / falsified kept apart; sorting Core 4.1–4.3 by kind of sentence; what a falsification condition adds to a counter-observation |
+| 2 | [Four Tests for a Condition](Lesson_02_Four_Tests_For_A_Condition.md) | What makes a falsification condition usable? | The four tests (C1) on a non-TFL claim; the logical form of "whenever"; repairing failed candidates; pinning down a claim's terms before writing a condition |
+| 3 | [Conditions for the Persistence Prediction](Lesson_03_Conditions_For_Persistence.md) | What exactly would count against Core 4.1's persistence prediction? | The first TFL condition: held-constant condition, manipulation check (C5), declared margin (C6), outcome words (C7); a design that can produce no relevant outcome |
+| 4 | [The Circularity Trap](Lesson_04_The_Circularity_Trap.md) | When does "E(t) was high" explain persistence, and when does it explain nothing? | Circular explanations and independent traces; why circularity leaves the *Persistence* bullet forbidding nothing (Core 2.3, 3.3) |
+| 5 | [Absence Is Not Disconfirmation](Lesson_05_Absence_Is_Not_Disconfirmation.md) | When does "no difference" count against the prediction, and when does it count for nothing? | Calculation with a fixed order of operations; null result versus counter-observation; results on the declared boundaries |
+| 6 | [Escape Clauses](Lesson_06_Escape_Clauses.md) | Do "unless" and "depending on" make a prediction untestable? | Two-branch readings; the outcome every branch forbids; the course's reading kept apart from the Core's wording; the Exploratory 3.3 contrast |
+| 7 | [Falsifying Against Rivals](Lesson_07_Falsifying_Against_Rivals.md) | What pattern would show that a simpler account does all the work? | Effects in a two-by-two table; distinctiveness conditions against uncertainty-only and arousal-only; a prediction that survives while TFL fails to be distinguishable |
+| 8 | [Rescue by Adaptation](Lesson_08_Rescue_By_Adaptation.md) | Core 4.6 permits changing parameter values — so when does changing them become cheating? | Auditing post-results changes by Core 4.6 category; the declared convention sheet; source tension 2 |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 1 | `Lesson_01_The_Two_Gates.md` | The Two Gates | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_What_Falsification_Requires.md` | What Falsification Requires | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_The_Circularity_Trap.md` | The Circularity Trap | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_Absence_Is_Not_Disconfirmation.md` | Absence Is Not Disconfirmation | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Making_A_Condition_Fire.md` | Making A Condition Fire | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Conditions_For_Other_Claims.md` | Conditions For Other Claims | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Auditing_Conditions.md` | Auditing Conditions | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Falsification_Review.md` | The Falsification Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+| Quiz (Lessons 1–4) | own short period after Lesson 4 | 15 minutes | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) · [key](Quiz/Q1_Quiz_KEY.md) |
+| Test (Lessons 1–8) | own period after Lesson 8 | 50 minutes | 46 | [Q1 Test](Test/Q1_Test.md) · [key](Test/Q1_Test_KEY.md) |
+| Project: A Falsification Dossier | set in Lesson 1; due at the end of Lesson 8 | outside class | 25 | [Q1 Project](Project/Q1_Project.md) · [rubric](Project/Q1_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework: one sheet per lesson, about 25 minutes, 5 points; the answers are in each lesson's *Homework notes*.
 
-| Step | Do this | Open |
+## Reading
+
+Teachers read these sections in full before the quarter. Students meet them as printed on the printouts; Lessons 1, 7 and 8 print whole sections.
+
+| Section | Used in | Why |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: The Two Gates | `Lesson_01_The_Two_Gates.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: What Falsification Requires | `Lesson_02_What_Falsification_Requires.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: The Circularity Trap | `Lesson_03_The_Circularity_Trap.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: Absence Is Not Disconfirmation | `Lesson_04_Absence_Is_Not_Disconfirmation.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Making A Condition Fire | `Lesson_05_Making_A_Condition_Fire.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Conditions For Other Claims | `Lesson_06_Conditions_For_Other_Claims.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Auditing Conditions | `Lesson_07_Auditing_Conditions.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Falsification Review | `Lesson_08_The_Falsification_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 6.1 Closing Statement; Exploratory 6.0 Final Synthesis | 1, 2 | "falsifiable" in both editions; no conditions listed |
+| Exploratory 5.0 Limitations and Future Development (first sentence) | 1 | "not yet reducible to a single number or a single experiment" — a claim about measurement, not untestability |
+| Core 4.1 Affective Salience and Persistent Thought; Core 4.2 Belief-Congruent Perception; Core 4.3 Delayed Reentry | 1, 3–7 | the predictions a condition can start from; the *Persistence* bullet; the two escape clauses; "content-specific recurrence" |
+| Core 4.4 Minimal Empirical Outline | 1 | "interpretive contours rather than as a fixed observational scheme" |
+| Core 2.3 Affective Salience as Gain Control; Core 3.3 Conditions of Discernibility | 1, 3, 4 | E(t) has one role, so persistence cannot be its record; tracing intensity "in principle" |
+| Core 5.2 Limits of Introspective Report | 3–5 | the trace stands in for "some correlate of affective intensity"; report cannot carry the weight alone |
+| Exploratory 3.3 Contradiction: Revision Versus Suppression (one sentence) | 6 | the Exploratory Edition's mild-contradiction claim, contrasted with Core 4.2 (Exploratory-only) |
+| Core 4.5 Distinguishing Criteria; Exploratory 3.7 Distinguishing the Loop from Simpler Accounts | 7 | the three simpler accounts; "not the operative explanation in that instance" |
+| Core 4.6 Scope of Empirical Specification; Core 2.5 Core Integration and Persistence Structure | 8 | permitted and forbidden adaptations; parameters named without values (source tension 2) |
+| Core 3.4 Variable Closure and Boundary Conditions (one table row) | 6 (homework) | "revised or let go" — a disjunction, not an escape clause |
 
+## Materials to prepare
 
-## The pivot lesson of this quarter
+- **Before Lesson 1:** run the entry check printed in the level overview (about 10 minutes, unscored) if it has not been run; copies of the Q1 Project brief; teacher copies of both editions open at their last sections.
+- **Lesson 2:** board space for the A / not-A × B / not-B grid.
+- **Lesson 3:** students bring their project option choice; the conventions card (C1–C7) is on the printout.
+- **Lesson 4:** book the quiz period that follows; print the quiz and key.
+- **Lessons 5 and 7:** calculators.
+- **Lesson 6:** nothing beyond the printout.
+- **Lesson 8:** calculators; collect the Q1 Project at the end; book the test period that follows; print the test and key.
 
-**Lesson 5 — Making A Condition Fire.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Printing
 
-## Do not move on until
-
-- **Lesson 1:** every student has recorded both gates
-- **Lesson 2:** every condition names an observation rather than an absence
-- **Lesson 3:** every student names all three escape features
-- **Lesson 4:** every student distinguishes at least three correctly
-- **Lesson 5:** every student demonstrates a pathway for at least three
-- **Lesson 6:** every student writes three outside conditions
-- **Lesson 7:** every student traces pathways rather than accepting assertions
-- **Lesson 8:** the class judges at least six correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Lesson | Print per student | Teacher copy |
 |---|---|---|
-| 1 | assume the gates are a formality | Show the distribution: gates fail more often than the rest of the paper. |
-| 2 | write if we find no support | Reject it by name every time: absence of support is not falsification. |
-| 3 | name the features without explaining their function | Remove one at a time and ask what becomes unfalsifiable. |
-| 4 | treat every null as disconfirming | Ask what else could produce it: measurement, power, or a broken design. |
-| 5 | assert a condition could fire without showing how | Require the result: write the numbers that would trigger it. |
-| 6 | assume every claim has one | Find one that does not and name why. |
-| 7 | accept the author's claim | Require the trace: show me the result that triggers it. |
-| 8 | write conditions naming absences | Reject them by name, every time. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 1 | [Printout](Printouts/Lesson_01_Printout.md), [Homework](Homework/Lesson_01_Homework.md), [Q1 Project](Project/Q1_Project.md) | [Project rubric](Project/Q1_Project_RUBRIC.md) |
+| 2 | [Printout](Printouts/Lesson_02_Printout.md), [Homework](Homework/Lesson_02_Homework.md) | — |
+| 3 | [Printout](Printouts/Lesson_03_Printout.md), [Homework](Homework/Lesson_03_Homework.md) | — |
+| 4 | [Printout](Printouts/Lesson_04_Printout.md), [Homework](Homework/Lesson_04_Homework.md); [Q1 Quiz](Quiz/Q1_Quiz.md) for the following period | [Quiz key](Quiz/Q1_Quiz_KEY.md) |
+| 5 | [Printout](Printouts/Lesson_05_Printout.md), [Homework](Homework/Lesson_05_Homework.md) | — |
+| 6 | [Printout](Printouts/Lesson_06_Printout.md), [Homework](Homework/Lesson_06_Homework.md) | — |
+| 7 | [Printout](Printouts/Lesson_07_Printout.md), [Homework](Homework/Lesson_07_Homework.md) | — |
+| 8 | [Printout](Printouts/Lesson_08_Printout.md), [Homework](Homework/Lesson_08_Homework.md); [Q1 Test](Test/Q1_Test.md) for the following period | [Test key](Test/Q1_Test_KEY.md) |

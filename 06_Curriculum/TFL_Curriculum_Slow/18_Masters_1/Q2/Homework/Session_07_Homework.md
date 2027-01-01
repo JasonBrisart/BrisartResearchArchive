@@ -1,79 +1,33 @@
-# Session 7 Homework — The Map Assembled
+# Session 7 Homework — The Postal Sorter Correlation (PS-7)
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
-**Follows:** Session 7 — The Map Assembled · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Postal Sorter Task** (invented; used in every Quarter 2 homework). A parcel rides a conveyor toward four chutes, A, B, C and D. The participant types a sealed prediction of the chute it will drop into. The address label is either sharp or blurred; stakes are 1 or 10 tokens for a correct prediction. After each parcel, a filler task carries five probes asking what is on the participant's mind. Probes every 15 seconds — a study convention. A probe naming the predicted chute counts as a match (strict rule; a study convention). Recurrence count = the number of the five probes that name the predicted chute.
 
-Name: ______________________   Date set: ________   Due: ________
+**Dataset PS-7** (a study team; invented). Observational: nothing is manipulated. N = 90 participants each sort the same 10 parcels (5 sharp, 5 blurred labels), all at 10 tokens. After typing each prediction, and before the parcel drops, the participant rates the intensity of the prediction from 1 to 7. Across participants, mean rated intensity and mean recurrence count correlate **r = .26** (95% CI [.06, .44]).
 
----
+The team also splits the sample by sorting experience:
 
-## 1. Recall *(1 point)*
+| Group | n | r (rated intensity × recurrence count) |
+|---|---|---|
+| First-time sorters (no previous sorting sessions) | 40 | .25 |
+| Experienced sorters (three or more previous sessions) | 50 | .27 |
 
-Write the sentence Session 7 ended on, from memory:
+Their summary: *Intensity predicts recurrence, as TFL expects. Since the correlation is just as strong in first-time sorters, the habit-based account is ruled out.*
 
-> "That is what executable means."
+## Task 1 — Four accounts, one design (4 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For TFL and for each of the uncertainty-only, arousal-only and habit-based accounts, write a one-line mechanism and the sign it predicts for the PS-7 correlation. Give each rival its strongest reasonable mechanism (Exploratory 3.7 describes the three rival systems; Core 4.5 names them).
 
-____________________________________________________________
+## Task 2 — Why the design cannot choose (2 points)
 
-____________________________________________________________
+Explain why the PS-7 result is observationally equivalent across the four accounts. Then say what a version of PS-7 with 900 participants would and would not change.
 
-## 2. The task *(2 points)*
+## Task 3 — An identifying assumption (2 points)
 
-Rebuild the map and have two people mark it independently.
+Choose the uncertainty-only or the arousal-only account. Write an identifying assumption that would make it predict different data from TFL, and the change to the Postal Sorter design that would put the assumption to work.
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 4 — The experience split (2 points)
 
-**Your teacher is looking for:** at least one marker returns zero questions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 8 is **Designing To Adjudicate**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which account is the experience split aimed at, and under what assumption would that account predict r ≈ 0 among first-time sorters? Judge the team's claim that the habit-based account is ruled out, and write the sentence the split does license.

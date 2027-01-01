@@ -1,214 +1,80 @@
-# Lesson 13 Student Printout — Tracing With The Relation
+# Lesson 13 Printout — Tracing Five Cycles
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Pier 3, cycle 1. Tamsin's coded values: `Input(1)` = 2, `Minfo(1)` = 8, `Sim(1)` = 6, `E(1)` = 7. Weights (0.5, 0.3, 0.2), a classroom convention. So F(1) = 4.6.
 
----
+What should `Sim(2)`, the simulation in cycle 2, be? Circle one and give a reason.
 
-## Today's question
+**4.6 · 5 · 6 · we can't know**
 
-**Tracing With The Relation: students hand-trace F(t) across multiple cycles?**
+Reason: ________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Tracing rules card**
 
-My first answer to today's question:
+- **T1 — Integration.** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)` (classroom model; classroom convention). `E(t)` never appears in this line (Core 2.5: "Affective state is deliberately absent from this relation.").
+- **T2 — Persistence and release.** If `E(t)` ≥ 5, the simulation persists: `Sim(t+1)` = `Sim(t)`. If `E(t)` < 5, it is released and replaced: `Sim(t+1)` = `F(t)` rounded to the nearest whole number, halves rounding up. (Threshold 5, release rule and rounding: classroom conventions, not manuscript values.)
+- **T3 — Closure.** No other term may be added to any line (Core 3.4).
 
-____________________________________________________________
+Show F to one decimal place. The 0–10 scale is a classroom convention; its meaning is given for each case.
 
-____________________________________________________________
+**Trace:** A cycle-by-cycle table that computes F(t) and decides what Sim(t+1) is, using rules T1–T3.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Propagation:** Carrying the cycle's integrated state forward as the prior for the next cycle (Core 2.2).
 
-Why:
+**Persistence threshold:** The level of E(t) at or above which a simulation is carried into the next cycle; the Core names it (Core 2.5); the value 5 is a classroom convention.
 
-____________________________________________________________
+Order inside a cycle: first T1 (compute F), then T2 (use `E(t)` to decide the next `Sim`).
 
-## Words I need today
+## Worked example
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+Tamsin's record (invented). Scale: 0 = "the ferry is certainly not leaving now", 10 = "the ferry is certainly leaving now". Weights (0.5, 0.3, 0.2), threshold 5, `Sim(1)` = 6: classroom conventions.
 
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Check whether the excluded ones are the threatening ones."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A five-cycle trace with named propagation throughout.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A cycle whose carried-in content is the prior F(t).
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Five well-written cycles with no propagation named.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-cycle trace with carried-in content named in every cycle after the first.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Cycle | Input(t) | Minfo(t) | E(t) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 2 | 8 | 7 |
+| 2 | 3 | 8 | 6 |
+| 3 | 9 | 7 | 3 |
+| 4 | 9 | 7 | 2 |
+| 5 | 10 | 7 | 2 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+- **Cycle 1.** T1: F(1) = 0.5·2 + 0.3·8 + 0.2·6 = 1.0 + 2.4 + 1.2 = 4.6. T2: `E(1)` = 7 ≥ 5, persist, so `Sim(2)` = 6.
+- **Cycle 2.** T1: F(2) = 0.5·3 + 0.3·8 + 0.2·6 = 1.5 + 2.4 + 1.2 = 5.1. T2: `E(2)` = 6 ≥ 5, persist, so `Sim(3)` = 6.
 
-____________________________________________________________
+Not a correct trace: setting `Sim(t+1)` = rounded F(t) every cycle, ignoring `E(t)`. It writes `Sim(2)` = 5 and `Sim(3)` = 5, which breaks T2, even though its final F happens to come out at 8.7.
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Complete cycles 3–5 of Tamsin's trace. Say each row aloud: "T1 gives F = …; `E(t)` is …, which is (at least / below) 5, so T2 says …".
 
-____________________________________________________________
+| Cycle | Input | Minfo | Sim | 0.5·Input | 0.3·Minfo | 0.2·Sim | F(t) | E(t) | ≥ 5? | Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 8 | 6 | 1.0 | 2.4 | 1.2 | 4.6 | 7 | yes | 6 |
+| 2 | 3 | 8 | 6 | 1.5 | 2.4 | 1.2 | 5.1 | 6 | yes | 6 |
+| 3 | 9 | 7 | | | | | | 3 | | |
+| 4 | 9 | 7 | | | | | | 2 | | |
+| 5 | 10 | 7 | | | | | | 2 | | — |
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Tamsin, a second foggy morning (invented). Weights (0.3, 0.4, 0.3), threshold 5, `Sim(1)` = 4 (classroom conventions).
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Cycle | Input | Minfo | Sim | 0.3·Input | 0.4·Minfo | 0.3·Sim | F(t) | E(t) | ≥ 5? | Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 5 | 6 | 4 | | | | | 6 | | |
+| 2 | 6 | 6 | | | | | | 4 | | |
+| 3 | 8 | 7 | | | | | | 5 | | |
+| 4 | 8 | 7 | | | | | | 1 | | — |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. `Sim(t)` = 6, F(t) = 7.3, `E(t)` = 4. What is `Sim(t+1)`? ______
+2. Same, but `E(t)` = 5. What is `Sim(t+1)`? ______
+3. Which parts of rule T2 are classroom conventions?
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Propagation is explicit. Nothing arrives from outside the cycle."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 13 | Student Printout
+   _______________________________________________________________

@@ -1,214 +1,89 @@
-# Lesson 21 Student Printout — The Chain With A Gap
+# Lesson 21 Printout — What A Trace Can Show
+**Grade 4** · Carry Forward · **Quarter 3** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The story.** Mina is counting goldfish in the Fernhill park pond. (1) She counts 7 goldfish near the lily pads. (2) A cloud passes over the sun, and the glare on the water disappears. (3) Now she can see further down, and she counts 9 goldfish. (4) A heron lands on the far bank. (5) The goldfish dart under the lily pads, and she can count only 4.
 
----
+**Mina's trace**
 
-## Today's question
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | 7 goldfish near the lily pads | ? (the story does not say) | ? (the story does not say) | I can count 7 goldfish by the lily pads. |
+| 2 | 7 goldfish by the lily pads | a cloud passes; the glare on the water disappears | ? (the story does not say) | she will see more fish now | The glare's gone — I might see more than 7 now. |
+| 3 | the glare has gone | she can see further down: 9 goldfish | ? (the story does not say) | ? (the story does not say) | There are 9, not 7 — the glare was hiding two. |
+| 4 | 9 goldfish | a heron lands on the far bank | ? (the story does not say) | ? (the story does not say) | A heron on the bank, and 9 goldfish out in the open. |
+| 5 | a heron on the far bank | the goldfish dart under the lily pads; only 4 to count | ? (the story does not say) | ? (the story does not say) | Only 4 now — the others are under the lily pads. |
 
-**The Chain With A Gap: students handle a chain interrupted by sleep or absence?**
+"Mina's trace has no breaks. So it proves TFL is right." Agree, not sure, or disagree? One reason:
 
-## What I think before the lesson
+______________________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- **bounded statement:** a statement that says what a trace shows and what it does not show.
+- **Our class rule (the frame):** "The trace shows … It does not show …"
+- Every trace of a story character does **not** show:
+  1. what goes on inside a real person's head;
+  2. that TFL is right;
+  3. how long a moment lasts.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+| Claim | Pile | Reason |
+|---|---|---|
+| S1. "The trace shows Mina's count changed after the heron landed." | shows | Row 4 has 9 goldfish and the heron; row 5 has only 4. |
+| S2. "The trace proves this is how a real brain works." | does not show | Mina is invented and we wrote the trace. |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Bounded statement:** "The trace shows that Mina's count went from 9 to 4 after the heron landed, and that each row starts from something in the row above. It does not show what goes on inside a real person's head when they count fish."
 
-Why:
+**Not bounded:** "The trace shows Mina's count changed after the heron landed, so it shows that TFL is right."
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+Frames: "It shows this because row ___ says ___." · "It does not show this because a trace of a story character cannot show ___."
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Claim | Shows / does not show | Reason |
+|---|---|---|
+| S3. "The trace shows TFL is right." | | |
+| S4. "The trace shows how Mina's story can be written as a chain." | | |
+| S5. "The trace shows that row 3 starts from 'the glare has gone'." | | |
+| S6. "The trace shows how long Mina's moments lasted." | | |
 
-My own example: ____________________________________________________________
+## On your own
 
-**inherit** — what the new moment receives from the one before it.
+**Part 1.** Two more claims about Mina's goldfish trace.
 
-My own example: ____________________________________________________________
+| Claim | Shows / does not show | Reason |
+|---|---|---|
+| S7. "The trace shows that Mina's count went from 7 to 9 when the glare went." | | |
+| S8. "The trace shows what a real person would count at a real pond." | | |
 
-**chain** — a run of moments each beginning from the one before.
+**Part 2.** The next day Mina feeds the ducks at the same pond.
 
-My own example: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | Mina throws a crust of bread onto the pond; 3 ducks swim over | ? (the story does not say) | ? (the story does not say) | Three ducks are coming for my bread. |
+| 2 | three ducks are coming for the bread | a swan glides out from behind the island | ? (the story does not say) | the swan will take the bread | A swan — it's going to take the bread. |
+| 3 | the swan is going to take the bread | the swan eats the crust; the ducks swim away | ? (the story does not say) | ? (the story does not say) | The swan got it, and the ducks have gone. |
+| 4 | the ducks have gone | Mina throws a second crust, far from the swan; one duck turns back | ? (the story does not say) | ? (the story does not say) | One duck has come back for the far crust. |
 
+| Claim | Shows / does not show | Reason |
+|---|---|---|
+| T1. "The trace shows that row 3 starts from 'the swan is going to take the bread'." | | |
+| T2. "The trace shows what real ducks do when a swan comes." | | |
 
-## Follow-along notes
+Write one bounded statement about this trace.
 
-Last lesson ended on this sentence: "The tool works on anything that happens in order."
+The trace shows ______________________________________________
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A trace where the morning row inherits from the night before.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student reporting what they woke up already holding.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A trace that restarts from nothing after the overnight gap.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A trace spanning an overnight gap, with the gap explicitly handled.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+It does not show ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. "The trace shows that Mina counted 4 goldfish in row 5." Shows or does not show? ______
+2. The three things no trace of a story character can show:
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A gap is not a break. Something still carried across it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 21 | Student Printout
+______________________________________________________________

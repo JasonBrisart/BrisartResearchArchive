@@ -1,79 +1,48 @@
-# Lesson 17 Homework — Stating An Assumption
+# Lesson 17 Homework — What a Claim Rests On
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 17 — Stating An Assumption · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Rufus Kemp drives for the invented Kemble Removals. This morning he is delivering a sofa to a flat on Quarry Road. Sim A: ‘the sofa will not fit through the front door’.
 
-Name: ______________________   Date set: ________   Due: ________
+Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. A = the original simulation; A′ = a changed version that answers the same question differently. (All classroom conventions, not manuscript values.)
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | from the pavement, the front door looks narrow | A | agrees | 4 |
+| 2 | the hall behind the door turns sharply left | A | agrees | 4 |
+| 3 | the tape measure shows the doorway is 3 cm wider than the sofa | A | contradicts | 5 |
+| 4 | the sofa’s padded arms stick out further than its base | A | unclear | 5 |
+| 5 | the customer props the door fully open | A | unclear | 4 |
 
-## 1. Recall *(1 point)*
+**Claim:** ‘Rufus’s sofa simulation was kept after the window-3 contradiction.’
 
-Write the sentence Lesson 17 ended on, from memory:
+Outcome words: **kept** = after a contradiction, the same simulation content is active in the next window; **revised** = a changed version that answers the same question differently is active in the next window; **let go** = no version of the simulation is active in the next window.
 
-> "A claim without its assumptions is unfinished work."
+The two-step check: (1) **Restatement check** — does the sentence say what the claim says? Then it is a restatement. (2) **Falsity test** — imagine the sentence is false: if the claim would then fail or need narrowing, it is an assumption; if the claim is untouched, it is not needed.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — Three sentences (3 points)
 
-____________________________________________________________
+Label each sentence assumption, restatement or not needed, and give a one-line reason. A label with no reason earns nothing.
 
-____________________________________________________________
+(a) ‘In window 4, Rufus still expected the sofa not to fit through the front door.’ ______
 
-## 2. The task *(2 points)*
+(b) ‘The A in window 4 is the same expectation as the A in window 3, not a changed version such as “the sofa will fit once its feet come off”.’ ______
 
-Take four of their own claims and list at least two assumptions under each.
+(c) ‘Kemble Removals has two vans.’ ______
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 2 — The falsity test written out (2 points)
 
-**Your teacher is looking for:** every claim has two genuine assumptions
+For each sentence, write the falsity test in one or two sentences (‘If this were false, …’), then give the label.
 
-____________________________________________________________
+(d) ‘Window 4 is the window that came straight after window 3; no window was left out.’
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+Label: ______
 
-____________________________________________________________
+(e) ‘Rufus’s E(t) rose from 4 to 5 at window 3.’
 
-## 3. Explain it *(1 point)*
+______________________________________________
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Ranking Assumptions**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Label: ______

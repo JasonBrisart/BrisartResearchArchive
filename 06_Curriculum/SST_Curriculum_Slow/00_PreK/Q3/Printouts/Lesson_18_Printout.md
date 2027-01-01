@@ -1,39 +1,76 @@
-# Lesson 18 Activity Sheet: A Job for This Game - Explain
+# Lesson 18 Printout — The Job Helps the Guess
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+## For the adult
 
-## Before we start : ask this
+1. Cut out the cloud cards (guesses) and frame cards (what happened). Cloud cards are guesses. Frame cards are what happened.
+2. Each scene: say the job from the prop → the puppet whispers a guess into the Guess Jar → cloud in BEFORE → act the reply → frame in AFTER → hand signal (same: hands together; different: hands apart) → surprise star if different.
+3. The child points, places or says. No reading or writing.
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Rumi has the driver's cap. Pip is going to climb on the bus. What does Pip guess Rumi will do?
 
-## Our word today
+[Picture: Rumi the rabbit in a driver's cap on the front chair of a row of three chairs.]
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+The job helps us guess. Then we find out.
 
-Assign one fictional character two game jobs. Draw the game label beside each job.
+## Worked example — the Pretend Bus
 
-Before card: __________________  After card: __________________
+| Cloud cards (guess) | Frame card (what happened) |
+|---|---|
+| Rumi says "Tickets, please!" (Rumi with open mouth, a ticket drawn beside him) | Rumi says "Tickets, please!" |
+| Rumi sweeps the floor (Rumi with a broom) | |
+| Rumi hands over a bun (Rumi holding out a bun) | |
 
-## Was it what you thought?
+BEFORE: "Tickets, please!" · AFTER: "Tickets, please!" · Hands together: same.
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## Practice — the Pretend Library
 
-## Tell somebody
+| Cloud cards (guess) | Frame card (what happened) |
+|---|---|
+| Moss stamps the book (Moss pressing a date stamp on a book) | Moss stamps the book |
+| Moss drives the bus (Moss holding a steering wheel) | |
+| Moss sweeps the floor (Moss with a broom) | |
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — the Pretend Shop (pairs, small mats)
 
-## Say it back
+Cloud cards, in this order:
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| Cloud cards (guess) |
+|---|
+| Dot drives the bus (Dot holding a steering wheel) |
+| Dot gives a bun (Dot holding out a round bun) |
+| Dot stamps a book (Dot with a date stamp) |
+
+Frame cards, in this order:
+
+| Frame cards (what happened) |
+|---|
+| Dot gives a bun (round bun in Dot's wing) |
+| Dot gives a pretzel (a twisted pretzel in Dot's wing) |
+
+| BEFORE | AFTER |
+|---|---|
+| [   ] | [   ] |
+
+Surprise star? [   ]
+
+**Then the chain (say or point):** the apron → Dot is the shopkeeper → Pip guesses a bun → Dot gave a pretzel → different. How do you know the guess fitted? Point to the apron.
+
+## Exit ticket
+
+1. Bo holds the broom. Pip drops crumbs. Point to the guess that fits Bo's job: [Bo says "Tickets, please!"] [Bo sweeps up the crumbs] [Bo stamps a book]
+2. Pip guessed a bun; Dot gave a pretzel. Show the hand signal.
+
+## Adult notes
+
+| Pair / child | Chose the guess that fits the job? | Frame card placed? | Signal (same / different) | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |

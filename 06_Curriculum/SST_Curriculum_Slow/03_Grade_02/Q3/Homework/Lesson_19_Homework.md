@@ -1,37 +1,24 @@
-# Lesson 19 Homework: A Reply Is Not an Ending - Compare
+# Lesson 19 Homework — Dex and the Rock Pool
 
-**03_Grade_02** · Quarter 3 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 3** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Dex the deer thought: A — "Cleo will say OK." B — "Cleo will come to the rock pool with me."
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Page 1.** Dex asked, "Cleo, come to the rock pool with me?" Cleo the crab said, "OK!"
+**Page 2.** Cleo went to the beach café for an ice lolly.
 
-## 2. The task *(2 points)*
+## Task 1 — Card A (2 points)
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Which page checks card A? page 1 · page 2    Mark: match · not a match · can't tell yet
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Card B (2 points)
 
-## 3. Explain it *(1 point)*
+Which page checks card B? page 1 · page 2    Mark: match · not a match · can't tell yet
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Why? (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Cleo said "OK!" Why is card B still not a match? Child says; the adult may write it.

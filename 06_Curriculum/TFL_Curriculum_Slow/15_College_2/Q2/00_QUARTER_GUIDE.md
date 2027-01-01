@@ -1,101 +1,70 @@
-# Quarter 2 — Build
+# Quarter 2 — Measuring Intensity, Persistence, Bias and Contradiction
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **7 sessions of 75 minutes**
 
-**College Year 2** · Operationalisation and First Critique
-**Sessions 8–14** · **7 sessions**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 1 made the content of a simulation recordable. Quarter 2 builds records for the other strands Core 4.4 names. Students first build an E(t) indicator that cannot make the persistence prediction true by construction and does not add affect into a state score (source tension 1). Next they check that a recurrence effect belongs to the content rather than to generic arousal (Core 4.1's final paragraph; the arousal-only account of Core 4.5, glossed with Exploratory 3.7), and weigh convergent and discriminant evidence for an indicator. They then prespecify persistence criteria whose windows, intervals and cuts are labelled conventions (tension 2), make belief-congruent bias visible with an induced prior and a clear-trial control, and code what contradiction does to a simulation without importing the Exploratory Edition's mechanism. The quarter ends by assembling every operation into a measurement map and dry-running it on a scripted participant packet. Every study and participant is invented; nobody collects data from anyone, and nothing is scored on whether a result favours TFL.
 
-| File or folder | What it is |
+## Sessions
+
+| Session | Question | What is new in this session |
+|---|---|---|
+| [8 — An E(t) Indicator Without Circularity](Session_08_An_E_Indicator_Without_Circularity.md) | How can intensity be recorded so that the persistence prediction is not true by construction? | Four-question instrument check (timing, source, construction, role) on four Calder Ridge instruments; tension 1 in an instrument that adds intensity into a state score; Q2 Project set |
+| [9 — Content-Specific or Generic Arousal?](Session_09_Content_Specific_Or_Generic_Arousal.md) | Is a recurrence effect tied to the content, or would any arousal produce it? | Reading a 2×2 means table (arousal effect versus target–control gap); the arousal-only account as a measurement threat; specifying a matched control |
+| [10 — Convergent and Discriminant Evidence](Session_10_Convergent_And_Discriminant_Evidence.md) | What evidence would show an indicator tracks intensity of this content rather than something else? | Reading a correlation matrix; the outcome is not a validator; reliability is not validity; arguing an "equivalent measurement channel" |
+| [11 — Windows, Probes and Persistence Criteria](Session_11_Windows_Probes_And_Persistence_Criteria.md) | How does the choice of persistence criterion change who counts as persistent — and why must it be fixed first? | Scoring probe records under C1, C2 and a third criterion; labelling windows, intervals and cuts as conventions (tension 2); writing a prespecification paragraph |
+| [12 — Making Belief-Congruent Bias Visible](Session_12_Making_Belief_Congruent_Bias_Visible.md) | How can a study show bias under ambiguity without asking anyone what they believe? | Induced prior; bias index with a clear-trial control; what a frequency prior cannot show about the Core's belief prior |
+| [13 — Coding Revision and Release](Session_13_Coding_Revision_And_Release.md) | How do we record whether contradiction revised the simulation, released it, or left it unchanged? | Three codes with a borderline rule; a dose table read against Core 4.1; Core and Exploratory wordings kept apart; a coding label as a permitted adaptation |
+| [14 — The Measurement Map and the Dry Run](Session_14_The_Measurement_Map_And_Dry_Run.md) | Can someone else run our measures from the page, without asking us anything? | Seven-column map; dry run on scripted packet C-07; question log turned into repair lines; peer dry runs |
+
+Before: [Session 7 — What Report Cannot Carry](../Q1/Session_07_What_Report_Cannot_Carry.md). After: [Session 15 — Analysis Plans and Forking Paths](../Q3/Session_15_Analysis_Plans_And_Forking_Paths.md).
+
+## Assessments
+
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quiz (Sessions 8–11) — Tarrant Mill | own short period after Session 11 | 20 minutes | 16 | [Q2 Quiz](Quiz/Q2_Quiz.md) | [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test (Sessions 8–14) — Selby Wharf | own period after Session 14 | 75 minutes | 42 | [Q2 Test](Test/Q2_Test.md) | [Key](Test/Q2_Test_KEY.md) |
+| Project: Measurement Map and Pilot Analysis — Corrin Bay | set in Session 8, due after Session 14 | paper, 1,000–1,400 words plus tables | 25 | [Q2 Project](Project/Q2_Project.md) | [Rubric](Project/Q2_Project_RUBRIC.md) |
+| Homework | after every session | about 60 minutes each | 10 each | linked from each session | answers in each session's Homework notes |
+
+Tension 1 is assessed in test item 1 and project criterion 2; tension 2 in quiz item 4 and test item 4. Every rule an item needs (criteria, cut, bias index, contradiction codes, windows) is printed on the paper. Clean copies of the Core and Exploratory Editions are permitted in the test.
+
+## Reading
+
+Students read the manuscripts directly. Each session's Reading Check is assigned at the end of the session before.
+
+| Session | Section(s) | Why | What to notice | Preparation question | Effort |
+|---|---|---|---|---|---|
+| 8 | Core 2.3; Core 2.5; Core 2.1 (both tables) | what E(t) may and may not do | "exclusively"; "deliberately absent"; the word "affect" in the second table | Write the one sentence that forbids an instrument from adding intensity into F(t). | 20 min |
+| 9 | Core 4.1 (final paragraph); Core 4.5; Exploratory 3.7 | the rival a measure must beat | "generic autonomic activation"; the Core names the rivals but does not describe them | What would an arousal-only account predict for a neutral control content? | 20 min |
+| 10 | Core 4.4 (second sentence); Core 3.3; Exploratory 5.0 (first paragraph) | intensity must be kept "in view", not assumed | "conceptually in view"; "a substantial undertaking", not "impossible" | Name one thing besides intensity a pupil index could track. | 15 min |
+| 11 | Core 2.5 (parameters); Core 5.1 | a threshold without a value | the threshold's role is named; no number anywhere | Find where the Core gives a persistence threshold value — record the result. | 15 min |
+| 12 | Core 2.4; Core 4.2 | what bias under ambiguity is | "under ambiguity" in Core 2.4 against Core 4.2's "ambiguous input"; the prior is not a stage within a cycle | Why must a bias test include unambiguous trials? | 20 min |
+| 13 | Core 3.4 (table, last row; final paragraph); Core 1.0; Core 4.2 (third bullet); Exploratory 3.3 | two Core wordings and one Exploratory elaboration | "release" / "let go" against "suppression"; the Exploratory mechanism | List every Core phrase for what contradiction does to a simulation. | 25 min |
+| 14 | Core 4.6 (first paragraph) | the study must supply what the Core leaves open | "exclusion logic" | Bring a draft one-row map for E(t). | 30 min |
+
+## Materials to prepare
+
+- Clean copies of the Core and Exploratory Editions for every session and the test.
+- Session 8: one Q2 Project sheet per student.
+- Session 9: board space for a 2×2 grid; two colours for the arousal-effect and gap arrows.
+- Session 10: highlighters in two colours (convergent and discriminant pairs).
+- Session 11: one coloured pen per student for marking where runs stop.
+- Session 12: calculators.
+- Session 13: optional record cards for F-1 to F-6, one set per pair.
+- Session 14: students bring their one-row E(t) map; question-log sheets are on the printout.
+
+## Printing
+
+| Session | Print per student |
 |---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Session_08_Measuring_Intensity.md` | Session 8 — Measuring Intensity |
-| `Session_09_Arousal_As_A_Rival_In_Disguise.md` | Session 9 — Arousal As A Rival In Disguise |
-| `Session_10_Construct_Validity.md` | Session 10 — Construct Validity |
-| `Session_11_Persistence_And_Sampling.md` | Session 11 — Persistence And Sampling |
-| `Session_12_The_Measurement_Map.md` | Session 12 — The Measurement Map |
-| `Session_13_The_External_Run.md` | Session 13 — The External Run |
-| `Session_14_The_Midterm_Review.md` | Session 14 — The Midterm Review |
-| `Printouts/` | One student printout per session, plus the printout guide |
-| `Homework/` | One homework per session |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
-
-## The sessions
-
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 8 | `Session_08_Measuring_Intensity.md` | Measuring Intensity | `Printouts/Session_08_Printout.md` | `Homework/Session_08_Homework.md` |
-| 9 | `Session_09_Arousal_As_A_Rival_In_Disguise.md` | Arousal As A Rival In Disguise | `Printouts/Session_09_Printout.md` | `Homework/Session_09_Homework.md` |
-| 10 | `Session_10_Construct_Validity.md` | Construct Validity | `Printouts/Session_10_Printout.md` | `Homework/Session_10_Homework.md` |
-| 11 | `Session_11_Persistence_And_Sampling.md` | Persistence And Sampling | `Printouts/Session_11_Printout.md` | `Homework/Session_11_Homework.md` |
-| 12 | `Session_12_The_Measurement_Map.md` | The Measurement Map | `Printouts/Session_12_Printout.md` | `Homework/Session_12_Homework.md` |
-| 13 | `Session_13_The_External_Run.md` | The External Run | `Printouts/Session_13_Printout.md` | `Homework/Session_13_Homework.md` |
-| 14 | `Session_14_The_Midterm_Review.md` | The Midterm Review | `Printouts/Session_14_Printout.md` | `Homework/Session_14_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
-|---|---|---|
-| 1 | Set the quarter project | `Project/Q2_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Session_08_Printout.md` |
-| 3 | Teach Session 8: Measuring Intensity | `Session_08_Measuring_Intensity.md` |
-| 4 | Decide on homework | `Homework/Session_08_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Session_09_Printout.md` |
-| 6 | Teach Session 9: Arousal As A Rival In Disguise | `Session_09_Arousal_As_A_Rival_In_Disguise.md` |
-| 7 | Decide on homework | `Homework/Session_09_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Session_10_Printout.md` |
-| 9 | Teach Session 10: Construct Validity | `Session_10_Construct_Validity.md` |
-| 10 | Decide on homework | `Homework/Session_10_Homework.md` |
-| 11 | **Quiz** | `Quiz/Q2_Quiz.md` |
-| 12 | Print and distribute the printout | `Printouts/Session_11_Printout.md` |
-| 13 | Teach Session 11: Persistence And Sampling | `Session_11_Persistence_And_Sampling.md` |
-| 14 | Decide on homework | `Homework/Session_11_Homework.md` |
-| 15 | Print and distribute the printout | `Printouts/Session_12_Printout.md` |
-| 16 | Teach Session 12: The Measurement Map | `Session_12_The_Measurement_Map.md` |
-| 17 | Decide on homework | `Homework/Session_12_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Session_13_Printout.md` |
-| 19 | Teach Session 13: The External Run | `Session_13_The_External_Run.md` |
-| 20 | Decide on homework | `Homework/Session_13_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Session_14_Printout.md` |
-| 22 | Teach Session 14: The Midterm Review | `Session_14_The_Midterm_Review.md` |
-| 23 | Decide on homework | `Homework/Session_14_Homework.md` |
-| 24 | Collect the project | `Project/Q2_Project.md` |
-| 25 | **Quarter 2 test** | `Test/Q2_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
-
-
-## The pivot session of this quarter
-
-**Session 11 — Persistence And Sampling.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
-
-## Do not move on until
-
-- **Session 8:** every student produces a genuine alternative explanation for a correlation
-- **Session 9:** every instrument has a separate activation index
-- **Session 10:** every student names three plausible alternatives per instrument
-- **Session 11:** every student identifies a vulnerability in their own criterion
-- **Session 12:** at least one marker returns zero questions
-- **Session 13:** every student receives a question list from an external run
-- **Session 14:** the class identifies its own weakest area
-
-## Errors to expect this quarter
-
-| Session | Students will | Correct it by |
-|---|---|---|
-| 8 | assert the instrument is clean | Run the three requirements line by line. |
-| 9 | assume one measure captures both | Ask which of the two a given reading reflects. |
-| 10 | name alternatives that could not plausibly apply | Ask for plausibility: would a reviewer raise that one? |
-| 11 | omit the partial-match rule | Supply a borderline case and ask how it scores. |
-| 12 | assume one clean run is enough | Require two independent markers. |
-| 13 | resolve ambiguities silently | Require the record: if you inferred, that is a question. |
-| 14 | review only recent sessions | Sample from every session. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 8 | [Printout](Printouts/Session_08_Printout.md), [Homework](Homework/Session_08_Homework.md), [Q2 Project](Project/Q2_Project.md) |
+| 9 | [Printout](Printouts/Session_09_Printout.md), [Homework](Homework/Session_09_Homework.md) |
+| 10 | [Printout](Printouts/Session_10_Printout.md), [Homework](Homework/Session_10_Homework.md) |
+| 11 | [Printout](Printouts/Session_11_Printout.md), [Homework](Homework/Session_11_Homework.md) |
+| Quiz period | [Q2 Quiz](Quiz/Q2_Quiz.md) |
+| 12 | [Printout](Printouts/Session_12_Printout.md), [Homework](Homework/Session_12_Homework.md) |
+| 13 | [Printout](Printouts/Session_13_Printout.md), [Homework](Homework/Session_13_Homework.md) |
+| 14 | [Printout](Printouts/Session_14_Printout.md), [Homework](Homework/Session_14_Homework.md) |
+| Test period | [Q2 Test](Test/Q2_Test.md) |

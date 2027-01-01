@@ -1,214 +1,106 @@
-# Lesson 30 Student Printout — The Year In Data
+# Lesson 30 Printout — The Whole Case
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Page 1 — Opening problem (hand in your counter-result before you turn over)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Clara has a prediction for a deck of 12 cards from Fernmouth Lock that nobody has opened yet:
+
+> *In the Lockside Deck, long-running cards will be accurate more often than short-lived ones.*
+
+Write a counter-result: a result that, if the deck showed it, would count against Clara's prediction.
+
+Our counter-result: ________________________________________________
+
+Written at (time): ______  Signed: ______ and ______
 
 ---
 
-## Today's question
+## Page 2 — Key idea and conventions
 
-**The Year In Data: students review the year through their own dataset?**
+The whole method, in order:
+1. Counter-result first (done, sealed).
+2. Check every card is prospective.
+3. Compute every run (read the record notes first).
+4. Four-box table at the cut-off; row rates.
+5. Open the envelope: was the counter-result met?
+6. Bounded conclusion: what the deck shows, and what it does not.
 
-## What I think before the lesson
+Conventions:
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value)
+- With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. (classroom convention, not a manuscript value)
+- An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted. (classroom convention, not a manuscript value)
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
 
-Answer this **before** your teacher explains anything.
+## The Lockside Deck — 12 invented cards from Nell Ashby's week at Fernmouth Lock
 
-My first answer to today's question:
+| Card | Sim(t) | E(1) | Rate | Record notes | Written at | Outcome known at | Outcome | Accuracy |
+|---|---|---|---|---|---|---|---|---|
+| LS1 | the narrowboat Curlew will reach the top gate before 9:00 | 8 | 1 | — | Mon 8:20 | Mon 8:52 | arrived 8:52 | accurate |
+| LS2 | the bottom paddle will stick on the first turn | 6 | 2 | — | Mon 7:40 | Mon 7:45 | stuck on the first turn | accurate |
+| LS3 | the hire boat will bump the lock wall on the way in | 9 | 2 | window 3 reinforced to 9 | Tue 10:05 | Tue 10:12 | came in without touching | inaccurate |
+| LS4 | the lock will fill to the top mark within 6 minutes | 7 | 1 | window 2: E(t) recorded as 1 | Tue 10:30 | Tue 10:35 | filled in 5 minutes | accurate |
+| LS5 | the coal barge Teal will need both bottom gates opened | 5 | 2 | — | Wed 11:00 | Wed 11:15 | one gate was enough | inaccurate |
+| LS6 | the cyclist on the towpath will stop to watch the lock | 4 | 1 | — | Wed 11:40 | Wed 11:42 | rode on | inaccurate |
+| LS7 | the canal inspector will arrive before 11:00 | 10 | 2 | — | Thu 10:15 | Thu 11:20 | arrived 11:20 | inaccurate |
+| LS8 | the upstream gauge will show the river rising by noon | 8 | 3 | — | Thu 9:30 | Thu 12:00 | rising at noon | accurate |
+| LS9 | the Sandpiper will moor below the lock overnight | 9 | 1 | window 4: a different Sim(t), "the Sandpiper will go on to the next lock", is active | Fri 16:30 | Sat 7:00 | moored below the lock overnight | accurate |
+| LS10 | the gate wheel will need oiling before the evening shift | 6 | 1 | — | Fri 13:00 | Fri 18:00 | turned freely; no oil needed | inaccurate |
+| LS11 | the Merlin will be the last boat through before dusk | 7 | 1 | window 2 reinforced to 9 | Sat 17:10 | Sat 19:40 | last boat through at 19:40; dusk 20:05 | accurate |
+| LS12 | the dredger will block the lock mouth at 14:00 | 9 | 1 | — | Sat 12:45 | Sat 14:00 | stayed at the wharf all day | inaccurate |
 
-____________________________________________________________
+## Worked example — LS11
 
-____________________________________________________________
+| Window | E(t) | How we got it | At or above 5? | Active in next window? |
+|---|---|---|---|---|
+| 1 | 7 | E(1) | yes | yes |
+| 2 | 9 | reinforced: the record states 9, no fading | yes | yes |
+| 3 | 8 | 9 − 1 | yes | yes |
+| 4 | 7 | 8 − 1 | yes | yes |
+| 5 | 6 | 7 − 1 | yes | yes |
+| 6 | 5 | 6 − 1 | yes (at θ) | yes |
+| 7 | 4 | 5 − 1 | no | no |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Run = 7 windows → long-running. Written 17:10, known 19:40 → prospective. Accurate.
 
-Why:
+**Not right:** *LS9: E(t) 9, 8, 7, 6, 5, 4 → run 6.* (The record notes say a different Sim(t) is active in window 4. LS9 is active in windows 1–3 only: run 3.)
 
-____________________________________________________________
+## Worked example — partly completed: LS1–LS4 (together)
 
-## Words I need today
+| Card | E(t) while active | Run | Long or short? | Prospective? |
+|---|---|---|---|---|
+| LS1 | 8, 7, 6, 5, 4 | 5 | long-running | yes (8:20 before 8:52) |
+| LS2 | | | | |
+| LS3 | 9, 7, 9, ___ | | | |
+| LS4 | | | | |
 
-**theta_persistence** — the persistence threshold required for carry-over.
+## On your own — LS5 to LS12, then the table
 
-My own example: ____________________________________________________________
+| Card | E(t) while active | Run | Long or short? | Prospective? |
+|---|---|---|---|---|
+| LS5 | | | | |
+| LS6 | | | | |
+| LS7 | | | | |
+| LS8 | | | | |
+| LS9 | | | | |
+| LS10 | | | | |
+| LS11 | 7, 9, 8, 7, 6, 5, 4 | 7 | long-running | yes |
+| LS12 | | | | |
 
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If they got it, you have it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A surprise located to entry fourteen.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student finding a pattern they had not noticed while collecting.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A summary with no specific surprise identified.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a summary of the year's dataset including one surprise in it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Long-running | | | |
+| Short-lived | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Now open your envelope.
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+*In the Lockside Deck (12 invented cards; θ = 5 and cut-off 4, classroom conventions), long-running cards were accurate ___ of ___ times (___%) and short-lived cards ___ of ___ (___%). Our counter-result was ___; it was / was not met. So Clara's prediction ___. This does not show ___. One card that would change the result: ___.*
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You collected that. Nobody handed it to you."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 30 | Student Printout
+1. A card: E(1) = 8, fading rate 2, window 3 reinforced to 7, θ = 5. Give E(t) in each active window and the run.
+2. Was your sealed counter-result for Clara's prediction met? Give the two row rates.
+3. Give one thing the Lockside Deck does not show.

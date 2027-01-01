@@ -1,81 +1,65 @@
-# Lesson 27 Activity Sheet — Walking The Circle
+# Lesson 27 Printout — Walking The Circle
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Set the three floor spots in a ring about two big steps apart, with masking-tape arrows: yellow star (Guess) → door (Find out) → curved arrow (Guess again) → back to the star.
+2. Cut out the pictures below. Each picture clips onto the guess token (a card thought bubble with a bulldog clip).
+3. Show: walk Pip's lap 1 yourself. Play: one child walks lap 2 with the group; then each child walks one story (A–D).
+4. Record in the Adult notes box. The child does not read or write.
 
-## Today's question
+Classroom conventions: the thought-bubble card (here the guess token) shows a puppet's guess; the circle has three stops — three stops is our classroom picture, and the Core's own list has more steps; the next-guess rule — after a match keep the guess, after a surprise change it to fit what was found out.
 
-Walking The Circle?
+## Opening problem
 
-## Before we start — ask this
+The token says "dry" when Pip leaves the star. What will it say when he comes back?
 
-"What did we say at the end last time?" (The answer was: What happened gives you the next guess.)
+## Key idea
 
-Draw what they say:
+Star (guess) → door (find out) → arrow (guess again) → carry the guess back to the star.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Pictures to cut out
 
-## Our word today
+| Picture | Draw or paste |
+|---|---|
+| Dry slide | a slide in sunshine, no drops |
+| Wet slide | a slide with water drops and a small puddle at the bottom |
+| Ball on cloth | Dot's ball on the stepping-cloth |
+| Ball in reeds | Dot's ball among the reeds |
+| Dot at the pond | Dot standing on the blue pond cloth |
+| Light on | the Little House with a yellow lit window |
+| Light off | the Little House with a dark window |
+| Snail on gate | a snail on Dot's pond gate |
 
-**guess** — saying what you think happens next.
+## Worked example — Pip and the slide
 
-Ask for one example. Draw it:
+| Lap | Star (guess) | Door (find out) | Arrow (guess again) | Token back at the star |
+|---|---|---|---|---|
+| 1 | dry | wet | wet | wet |
+| 2 | wet | dry now (the sun came out) | dry | dry |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own — one story per child
 
-## Do this together
+| Story | Star | Door | Arrow |
+|---|---|---|---|
+| A | Dot: ball on the stepping-cloth | ball in the reeds | in the reeds |
+| B | Bumble: Dot is at the pond | Dot is at the pond | at the pond |
+| C | Pip: light on | light off | off |
+| D | Dot: snail on the gate | snail on the gate | snail again |
 
-Today in class: small groups walk the triangle twice, saying a real thing at each spot.
+## Exit ticket
 
-At home, do the same thing once, with something you have at home.
+1. Pip has just found out at the door: where next? (arrow)
+2. End of the lap: where does the token go? (back to the star)
 
-Draw what happened:
+## Adult notes
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You came back to the start. It goes round."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 27 | Activity Sheet
+| Child | Story | Stopped at the door? | Said or pointed at each spot? | Carried token to the star? | Exit 1 | Exit 2 | Notes |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |

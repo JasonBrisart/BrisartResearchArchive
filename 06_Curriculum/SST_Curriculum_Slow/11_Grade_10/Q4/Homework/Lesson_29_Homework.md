@@ -1,37 +1,16 @@
-# Lesson 29 Homework: Operationalize a Claim - Audit
+# Lesson 29 Homework — The Harbour Juniors Coaching Log
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The Harbour Juniors is an invented rowing club. Its invented assistant coach wrote this summary of a training log. Every rower in it is invented.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> *Twelve rowers trained for twelve days. On the six days when the head coach gave feedback through a megaphone from the launch, a delta rule (f(S) = S, fitted by SSE) gave a crew-average α of 0.52. On the six days when feedback was spoken in the boat, the crew-average α was 0.36. I coded every feedback value and every intensity myself. Conclusion: the high-α rowers need gentler coaching because they are emotionally fragile.*
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: What could be measured? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Make a claim ledger with two rows: (a) megaphone days had a higher crew-average α; (b) the high-α rowers need gentler coaching because they are emotionally fragile. For each, say what in the summary supports it, what limits it, and whether to keep, bound or drop it.
 
-## 2. The task *(2 points)*
+## Task 2 (3 points)
 
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write a bounded conclusion of three to five sentences: what the log supports, one limit with the design fact behind it, and the next observation that would separate two explanations you name.

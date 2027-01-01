@@ -1,214 +1,85 @@
-# Lesson 27 Student Printout — Separating Explanations
+# Lesson 27 Printout — Quiet or Gone?
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+R1. Stored E 6. Roll 1 (die 4): E 6 → 4. Roll 2 (die 5): E 4 → 2, released. Quiet steps 3 to 13: no cue given, no reentry.
 
----
+Has this simulation resolved? ______________________________
 
-## Today's question
+Step 14 (revealed by your teacher): ______________________________
 
-**Separating Explanations: students name an observation that separates two explanations?**
+## Key idea
 
-## What I think before the lesson
+- Exploratory 5.0: "distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem."
+- **Dormant simulation:** a simulation not currently active that may still re-enter; the Exploratory Edition calls such a loop "latent" (Exploratory 5.0).
+- With **no cue**, dormant and resolved both predict silence. Silence, however long, does not discriminate.
+- A **reentry** after a cue discriminates: a resolved simulation cannot come back.
+- A **miss** discriminates only if a dormant simulation would certainly have come back. Otherwise it only lowers the chance of "dormant".
 
-Answer this **before** your teacher explains anything.
+## Extended Gate Box card (classroom convention, not a manuscript value)
 
-My first answer to today's question:
+1. Active phase = Q3 Gate Box. Start E 5–9. Each roll: 1–3, E falls by 1; 4–5, E falls by 2; 6, E rises by 1 (never above 10). Active while E ≥ 4. **Released** on the roll where E first falls below 4.
+2. **Stored E** = start E.
+3. Quiet phase: count **quiet steps** with a tally. Nothing happens on a quiet step unless a cue is given.
+4. **Cue** on steps the design chooses; overlap **low = 2** or **high = 5**. At a cue roll one die: **reentry if stored E + overlap + die ≥ 13**.
+5. (This lesson only) A hidden card may mark a run *resolved*: it never re-enters.
 
-____________________________________________________________
+Chance of reentry at one cue, if dormant:
 
-____________________________________________________________
+| Stored E | Low cue (2) | High cue (5) |
+|---|---|---|
+| 5 | 1/6 | 2/3 |
+| 6 | 1/3 | 5/6 |
+| 7 | 1/2 | 1 |
+| 8 | 2/3 | 1 |
+| 9 | 5/6 | 1 |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example — Record R2
 
-Why:
+Stored E 7; released on roll 3; quiet steps 4 to 33 (30 steps); no cue ever given.
 
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Fitting is not supporting."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An observation one explanation predicts and the other forbids.
-
-| Step | What I write |
+| Question | Answer |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| What does *dormant* predict for these 30 steps? | No reentry (nothing can trigger it) |
+| What does *resolved* predict? | No reentry |
+| Does the record discriminate? | No |
+| What probe would discriminate in this model? | One high cue: 7 + 5 + any die ≥ 13. Reentry → dormant; none → resolved |
+| What carries over to minds? | The first three rows only. Row 4's certainty comes from rule 4, which we wrote |
 
-Why this is a valid example:
+**Not a good argument:** *R2 has been silent for 30 steps, so it has surely resolved.* With no cue, the length of a silence is not a test.
 
-____________________________________________________________
+## Practice — probe results
 
-## Guided practice
+The cue dice were rolled behind a screen and not written down: each log shows only the cues given and whether the simulation came back.
 
-### Example one
-
-The case: A separator tested aloud and confirmed.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An observation both explanations would predict.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** For three results, name a separating observation and say which it favours.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Probe | Stored E | Cues given | Reentry? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| P1 | 5 | three low cues (steps 5, 10, 15) | no |
+| P2 | 5 | three high cues (steps 5, 10, 15) | no |
+| P3 | 8 | one high cue (step 5) | no |
+| P4 | 6 | one low cue (step 5) | yes |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Probe | If dormant, I expect … (chance of this result) | If resolved, I expect … | Discriminates? Why? |
+|---|---|---|---|
+| P1 | | | |
+| P2 | | | |
+| P3 | | | |
+| P4 | | | |
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+A run with stored E 5 has been quiet for 20 steps with no cue. You may give at most three cues.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Your probe plan (steps and overlap): ______________________________
+2. Chance that all three cues miss if the simulation is dormant: ______________________________
+3. What would a reentry show? ______________________________
+4. What would three misses show, and not show? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You separate them by finding what they disagree about."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 27 | Student Printout
+1. A record shows 40 quiet steps and no cue. Can it show the simulation resolved? One reason. ______________________
+2. Stored E 6, one high cue, die 1. Total? Reentry? Does the miss prove *resolved*? ______________________
+3. Which result discriminates between dormant and resolved in every case: a reentry or a miss? ______________________

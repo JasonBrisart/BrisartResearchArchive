@@ -1,210 +1,74 @@
-# Lesson 30 Student Printout — The Year In Traces
+# Lesson 30 Printout — The Year In One Story
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**The Year In Traces: students review the year using their own traces?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The question you could not answer is the useful bit."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Lesson 2 trace next to a Lesson 25 trace.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Lulu put her boat on the water and it floated, just as she expected. Which card fits: Surprise or Break test?" | Points to a card. |
 
-Why this is a valid example:
+## Key idea — the eight idea cards
 
-____________________________________________________________
+The cards are in a jumble. Six stops, eight cards: two cards fit no stop.
 
-## Guided practice
+| Card | Use it when the story gives you… | Frame |
+|---|---|---|
+| Surprise (gasping face) | a gasp, a jump, a stare | "___ expected ___. Then ___." |
+| Round (circle arrow) | doing it again | "Last time, ___." |
+| Wish (heart) | wanting something to happen | "___ wishes ___." |
+| Because (arrow) | a reason from before, in the story | "___ expects ___ because ___." |
+| Sticks (boomerang) | thinking about it again and again | "It sticks. The clue is ___." |
+| Reminder (bell) | something noticed now, like something from before, that brings an old expectation back | "___ reminds ___ of ___." |
+| Expect (forward arrow) | a thought about what will happen next | "___ expects ___." |
+| Break test (?) | something that went right and nobody noticed | "If the opposite happened, would ___ be surprised?" |
 
-### Example one
+Choose the card first. Then use it.
 
-The case: A student notices their early traces had no because.
+## The story — "Lulu's Paper Boat" (the adult reads; stop at each number)
 
-What was there before: ____________________________________________________________
+Lulu the duck folded a paper boat all morning. She rubbed it with an old candle so the paper would be waxy. **(1)** Last week a waxy paper boat she made floated on the paddling pool, and it stayed right by the edge. **(2)** Lulu set the boat on the park pond. It floated! The top of the boat stayed dry, and Lulu did not even look at it. **(3)** Lulu expected the boat to bob by the bank, near her feet. Then a puff of wind came, and the boat sailed all the way to the far side of the pond! Lulu gasped and flapped her wings. **(4)** Bruno fetched the boat for her. All through lunch, Lulu kept thinking, "My boat should have stayed by my feet." She looked out at the pond again and again, and she talked about it to Tess and then to Bruno. The boat had mattered a lot to Lulu: she had folded it all morning. **(5)** The next afternoon, Lulu took her boat back to the pond. The wind was puffing again. **(6)** Lulu put the boat in, ran round to the far side, and waited. The boat drifted across, right to her feet.
 
-What happened: ____________________________________________________________
+## Worked example — Stops 1 and 2
 
-How they relate: ____________________________________________________________
+Stop 1 — card **Expect**: "Lulu expects the boat will float."
 
-### Example two — this one is different
+Stop 2 — card **Because**: "Lulu expects the boat will float because last week her waxy paper boat floated on the paddling pool."
 
-The case: Reviewing only the most recent work.
+Not this: at Stop 3, "Surprise! The boat floated!" Lulu did not gasp. The Break test card fits.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice (together) — Stops 3 and 4
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "Stop 3. Which card? Now use it." | Holds up a card. Answers with its frame. |
+| "Stop 4. Which card? Now use it." | Holds up a card. Answers with its frame. |
 
-____________________________________________________________
+## On your own — Stops 5 and 6
 
-What would have to change for it to count:
+| Adult reads | Child does |
+|---|---|
+| "Stop 5. Circle a card. Then tell me your answer." | Circles. Says the answer (adult writes). |
 
-____________________________________________________________
+Surprise · Round · Wish · Because · Sticks · Reminder · Expect · Break test
 
-## My own work
+Adult writes: ______________________________
 
-**Instructions.** Students order their own traces by term and mark how they changed.
+| Adult reads | Child does |
+|---|---|
+| "Stop 6. Circle a card. Then draw or say what goes in Lulu's Remember box and what she expects." | Circles. Draws or says the two boxes. |
 
-Use your own material. Do not use my examples or your teacher's.
+Surprise · Round · Wish · Because · Sticks · Reminder · Expect · Break test
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Round 2 | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| | The wind is puffing again. | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Look at the difference between the first and the last."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 30 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Bruno flips a pancake. It lands in the pan, as always, and Bruno doesn't look twice. Which card helps us show his expectation?" | Holds up a card. |
+| 2. "Tess keeps asking about the paper boat all afternoon. Which card?" | Holds up a card. |

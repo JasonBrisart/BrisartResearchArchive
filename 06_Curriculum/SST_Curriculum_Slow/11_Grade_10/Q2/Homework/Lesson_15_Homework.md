@@ -1,37 +1,29 @@
-# Lesson 15 Homework: Carrying a Revised Expectation Forward - Integrate
+# Lesson 15 Homework — Mei's Competition Days
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+An invented first record of Mei's robotics sessions seemed to show that H feedback received more weight than L feedback. Then a teammate noticed that every H session in that record was a competition day and every L session a practice day.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Name the confound (1 point)
 
-## 1. Recall *(1 point)*
+What is the second difference that travels with intensity in the first record?
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — Cross it (1 point)
 
-## 2. The task *(2 points)*
+List the four cells of a crossed design that separates intensity from this second difference.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 3 — Read the crossed record (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The team built a crossed invented record, two sessions per cell. Complete the ratios (ΔS_t ÷ ε_t, classroom convention C8, not a manuscript value) and the cell means.
 
-## 3. Explain it *(1 point)*
+| Cell | Session (ε_t, ΔS_t) | ratio | Session (ε_t, ΔS_t) | ratio | Cell mean |
+|---|---|---|---|---|---|
+| H-competition | (5, 4.0) | | (−2, −1.6) | | |
+| H-practice | (6, 2.4) | | (−4, −1.6) | | |
+| L-competition | (7, 4.2) | | (−6, −3.6) | | |
+| L-practice | (6, 1.2) | | (−7, −1.4) | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 4 — Conclude (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In two or three sentences: what does the crossed record show about intensity and about type of day? Does the intensity-weighted rule (one α for H, one for L) fit it? If not, describe a rule that would.

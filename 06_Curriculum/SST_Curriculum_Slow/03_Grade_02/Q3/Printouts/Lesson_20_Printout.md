@@ -1,82 +1,60 @@
-# Lesson 20 Student Printout: A Reply Is Not an Ending - Transfer
+# Lesson 20 Printout — Three Tries, One Expectation
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+*The adult reads every line aloud. You fill rows, circle marks and point.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Moss expected Hazel would share her grapes. Try 1: Moss took a grape → Hazel: "Ask first!" Try 2: Moss asked, "Can I have a grape?" → Hazel: "Here, have two." Retelling: "Moss asked nicely and Hazel shared." What did the retelling leave out?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **try** is one way a character does something to get a response.
 
-## Follow-along notes
+The expectation goes **once** at the top. Each try gets a **row**. Every row stays. When the next try is different, look for a clue in the last response.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Class rule (try frame): ___ expected ___. ___ tried ___. The response was ___. That was (a match / not a match / can't tell yet).
 
-## Worked example : we do this together
+## Worked example — the block tower
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+🟨 Expect: "Hazel will let me help with the tower."
 
-## Guided practice
+| Try | What Pip did | 🟩 Response | Match? |
+|---|---|---|---|
+| 1 | took a block from Hazel's pile | "Hey, that's mine!" | not a match |
+| 2 | asked, "Can I add a block?" | "Not now — it might fall!" | not a match |
+| 3 | "I'll hold the bottom so it doesn't fall." | "Yes — hold it here." | match |
 
+## Practice — the swing
 
+🟨 Expect: "Hazel will give me a turn on the swing."
 
-### Example one
+| Try | What Moss did | 🟩 Response | Match? |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Say it: "From try ___ to try ___, the ___ changed. The expectation stayed: ___."
 
-### Example two : this one is different
+## On your own — the yellow boots
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+🟨 Expect: "Moss will lend me the yellow boots."
 
-## My own work
+| Try | What Hazel did | 🟩 Response | Match? |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Circle the words in try 2's response that try 3 answered.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Pip expected Moss would pass him the ball. Try 1: Pip waved his arms → Moss kicked the ball to Hazel. Try 2: Pip shouted, "Moss, to me!" → Moss passed it to Pip.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Try 1: match · not a match · can't tell yet    Try 2: match · not a match · can't tell yet
+2. What was different from try 1 to try 2? the expectation · the try

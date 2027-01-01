@@ -1,79 +1,24 @@
-# Lesson 26 Homework — Arguing The Other Side
+# Lesson 26 Homework — The Strongest Other Side
+**Grade 9** · The Formal System · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 4**
-**Follows:** Lesson 26 — Arguing The Other Side · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The **Cliffside cable car** is invented. Invented operator **Teodor** waits for the signal that the upper station is ready (0 = "certainly not ready now", 10 = "certainly ready now"). The invented Cliffside Model Club proposes:
 
-Name: ______________________   Date set: ________   Due: ________
+> **Proposal.** Release the simulation every 3 cycles, whatever E(t) is.
 
----
+Quotes you may use: Core 3.3 names "the pace at which unsupported continuity diminishes across windows"; Core 2.5 names "Conditions of fading"; Core 2.5 "Persistence of Sim(t) into the next cycle depends on E(t)"; Core 4.6 forbids adaptations that "eliminate … affective persistence".
 
-## 1. Recall *(1 point)*
+## Task 1 — Write the steelman (3 points)
 
-Write the sentence Lesson 26 ended on, from memory:
+Write the strongest case *for* the proposal, in three parts: (a) its most defensible form; (b) the supporters' best reasons, with at least one exact quote and section; (c) the most obvious objection and how a supporter would answer it. You do not have to agree with it.
 
-> "You should be able to argue both. That is the test."
+## Task 2 — Would a supporter sign it? (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Invented student Rhea wrote this steelman of the same proposal:
 
-____________________________________________________________
+> A 3-cycle timer is easy to trace and makes every run the same length. Supporters know E(t) is useless anyway. A timer is a simple way to show that simulations do not last for ever.
 
-____________________________________________________________
+(a) Would a supporter sign it? Name the sentence that fails and say why. *(1 point)*
 
-## 2. The task *(2 points)*
-
-A 250-word argument for the opposite position.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces a genuine argument for the other side
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Judging Arguments**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(b) Rewrite that sentence so a supporter would sign it. *(1 point)*

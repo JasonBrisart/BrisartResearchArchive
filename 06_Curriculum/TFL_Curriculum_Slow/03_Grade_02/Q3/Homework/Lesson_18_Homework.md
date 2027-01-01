@@ -1,79 +1,32 @@
-# Lesson 18 Homework — How Many Breaks
+# Lesson 18 Homework — Mr Dobbs And The Lollipop Sign
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 18 — How Many Breaks · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by marking the chart, circling or writing a number.
 
----
+**The story.** Mr Dobbs is the crossing patrol at the Mill Lane crossing. He holds up his lollipop sign so children can cross. Dot expects him to be there at 3:15 each afternoon. From day 3 a note on the post said "Mr Dobbs now mornings only."
 
-## 1. Recall *(1 point)*
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Dot expected | there | there | there | there | not there | not there | not there | not there |
+| Happened | there | there | not there | not there | not there | not there | not there | not there |
+| Surprise? | | | | | | | | |
 
-Write the sentence Lesson 18 ended on, from memory:
+Our class rules: **A surprise is a time when the Happened box is different from the Expected box.** **The change day is the first day the Expected box is different from the day before. Count the surprises from the start of the chart, or from the last change day, up to the day before the change day.**
 
-> "We counted instead of guessing."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Adult reads:** "Mark every surprise day with an X."
+**Child does:** puts an X in the Surprise row.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+**Adult reads:** "Which day is Dot's change day? How many surprises came before it?"
+**Child does:** writes: change day ______   surprises before it ______
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Three-break trial in pairs, class numbers pooled.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class has a pooled number greater than one
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **The Return**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "Moss says: 'Dot took a long time to change.' Say a better sentence that uses the chart's numbers."
+**Child does:** says or writes: "Dot changed on day ______ after ______ surprises."

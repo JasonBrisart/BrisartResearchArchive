@@ -1,19 +1,17 @@
-# Lesson 24 Home Activity: A Reply Is Not an Ending - Review
+# Lesson 24 Home Play — The One-Minute Toy Shop
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: Was the idea heard? Do we know which game was chosen?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy, a tea towel and three cups.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. Set out the three cups as things to buy. The soft toy wears the tea towel: it is the shopkeeper.
+2. The grown-up at home is the shopper. Before anything happens, the grown-up says the shopper's guess out loud: "I guess the shopkeeper will give me the blue cup."
+3. The child moves the shopkeeper toy and makes it reply any way at all.
+4. The grown-up asks: "Who is the shopkeeper? What did I guess? What did the shopkeeper do? Same or different?"
+5. Swap: the grown-up wears the tea towel. "Who is the shopkeeper now?" Then: "The game is over." Tea towel off.
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+There is no right or wrong reply for the shopkeeper. The questions are only about the toy and the game.

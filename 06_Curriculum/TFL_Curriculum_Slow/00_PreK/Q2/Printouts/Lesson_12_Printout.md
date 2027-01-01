@@ -1,81 +1,52 @@
-# Lesson 12 Activity Sheet — The Clapping Pattern
+# Lesson 12 Printout — The Bead Pattern
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Use real beads, spoons, forks, cups and blocks if you have them; otherwise cut out the pictures below.
+2. Cut out the thought-bubble card and the bead, spoon and block pictures that go on it. The thought-bubble card is our classroom way of showing a puppet's guess.
+3. The surprise frame (a classroom convention): "___ thought ___, but ___." Naming both the guess and what came counts.
 
-## Today's question
+## Opening problem
 
-The Clapping Pattern?
+"When the drum stopped, Pip swayed once more. What was he guessing would come?" (the tap).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: When your guess is right you never notice it.)
+A pattern helps Pip guess. When something else comes, even something ordinary, Pip is surprised. We point to Pip's guess and to what came, and say both. If what came matches the guess, there is no surprise.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Bead lace: [red] [green] [red] [green] [red] → thought-bubble card [green] → Dot adds [red].
+"Pip thought green, but it was red." Red beads are ordinary, but red does not match Pip's guess.
 
-## Our word today
+Non-example: Bumble says "Red beads are normal, so Pip can't be surprised", then "Yellow is a funny colour, so that's a surprise." Neither names Pip's guess.
 
-**guess** — saying what you think happens next.
+## Practice
 
-Ask for one example. Draw it:
+Spoon row: [spoon] [fork] [spoon] [fork] → thought-bubble card [spoon].
+Ending A: Dot adds [fork] — surprise. Ending B: Dot adds [spoon] — no surprise.
+Starter: "The row goes… Pip guessed… Dot put…"
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own
 
-## Do this together
+Block tower (bottom to top): [blue] [white] [blue] [white] → thought-bubble card [blue block].
+Toppers Dot adds, one per child: [white block] [blue block] [small ball].
 
-Today in class: four pattern breaks, children joining in and stopping when it changes.
+Pointing spaces: [Pip's guess] [what came] [surprise? hands up · no surprise? hands flat]
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. Cup row: [cup upright] [cup upside down] [cup upright] [cup upside down] → thought-bubble card [cup upright] → Bumble adds [cup upside down]. Surprise?
+2. Bumble swaps it for [cup upright]. Surprise?
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your hands knew what was coming. That was a guess too."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 12 | Activity Sheet
+| Child | Topper | Said surprise or no surprise correctly | Pointed to Pip's guess and what came | Gave the pattern as the reason | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |

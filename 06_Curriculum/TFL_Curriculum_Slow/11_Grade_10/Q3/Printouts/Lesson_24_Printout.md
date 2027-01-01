@@ -1,214 +1,90 @@
-# Lesson 24 Student Printout — The Design Review
+# Lesson 24 Printout — Defending a Method
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Challenge:** "What if two people read a die differently?"
 
-## Today's question
+**Answer A:** "We were careful, so that didn't happen."
 
-**The Design Review: students consolidate reproducible design?**
+**Answer B:** "It can happen — a tilted die is hard to read. Our protocol says read the top face, and re-roll any die that is not flat. We wrote every face, so anyone can recompute each count: a misread shows up as a face that doesn't match the E value next to it. We checked all 40 runs and found none. So the counts stand."
 
-## What I think before the lesson
+Which answer would convince a doubter? What does B do that A doesn't? ______________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+A three-part answer:
 
-____________________________________________________________
+1. **What is true in the challenge.**
+2. **What the method or record shows** — a protocol line, a number from the record, a check you did.
+3. **What follows for the conclusion** — keep, narrow, or change.
 
-____________________________________________________________
+Avoid **stonewalling** (repeating the claim, no evidence) and **collapsing** (conceding everything without checking).
+If the challenge is about a number we chose: Core 2.5 names a threshold and fading but gives no values — our numbers are conventions, and the conclusion is stated for them.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example — C3 "Does your result depend on the cap?" (Class 10C)
 
-Why:
+Class 10C, start 8, run 8:
 
-____________________________________________________________
+| Roll | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Face | 6 | 6 | 5 | 1 | 4 | 6 | 1 | 4 |
+| E after the roll | 9 | 10 | 8 | 7 | 5 | 6 | 5 | 3 |
 
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: how you would measure any of this properly."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A design audited and the missing outcome definition found.
-
-| Step | What I write |
+| Part | Answer |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| What is true | The cap is a convention and could change a run: on a 6 at E = 10, E stays at 10. |
+| What the record shows | The cap acts only on a 6 at E = 10. One start-8 run in 20 reached 10 (run 8); the next face was 5. The cap never acted in 10C. |
+| What follows | Keep: 10C's counts are the same with or without the cap. Narrow for other starts: start 9 reaches 10 far more often, so check the record there. |
 
-Why this is a valid example:
+Collapsing (not a good answer): "You're right — the cap could change things, so our result might be meaningless."
 
-____________________________________________________________
+## Practice — C2 "Why 20 runs?"
 
-## Guided practice
+| Part | Answer |
+|---|---|
+| What is true | |
+| What the record shows | |
+| What follows | |
 
-### Example one
+## On your own — challenge cards (cut out)
 
-The case: A design confirmed complete on all six elements.
+| Card | Challenge |
+|---|---|
+| C1 | What if two people read a die differently? |
+| C2 | Why 20 runs? |
+| C3 | Does your result depend on the cap? |
+| C4 | What does your result say about people? |
+| C5 | If the die rule were different — say a 4 lowered E by 1 instead of 2 — your numbers would change. So what is the point? |
+| C6 | You chose starts 5 and 8. Wouldn't other starts give a different picture? |
+| C7 | Core 4.6 says the account "does not fix a single observational scheme, exclusion logic, or comparison procedure". So you could have left out whichever runs you liked. |
 
-What was there before: ____________________________________________________________
+**Listener's tick sheet**
 
-What happened: ____________________________________________________________
+| Defender | Card | True part said? | Evidence given? | Consequence stated? |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 
-How they relate: ____________________________________________________________
+**Written answer — card C5** (everyone answers this card in full):
 
-### Example two — this one is different
-
-The case: A design accepted with the outcome undefined.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six designs audited for the missing element.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | My written answer |
+|---|---|
+| What is true | |
+| What the method or record shows | |
+| What follows | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Three-part answer to: "Your record could have been filled in afterwards."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what else explains your result."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 24 | Student Printout
+| Part | |
+|---|---|
+| What is true | |
+| What the record shows | |
+| What follows | |

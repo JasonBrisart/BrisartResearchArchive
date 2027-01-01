@@ -1,79 +1,25 @@
-# Lesson 5 Homework — Measuring E(t)
+# Lesson 5 Homework — Intensity Without the Outcome
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 5 — Measuring E(t) · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Kingsferry Lab (invented) runs the **Seed Packet Task**. Before each turn the program shows a stake of 1 or 4 seeds, taken from a schedule fixed before the session (participants never choose it); the participant writes which seed packet picture they expect next; the picture is shown through a misted window and the participant picks one of two readings; then the packet is shown clearly.
 
-Name: ______________________   Date set: ________   Due: ________
+Bins: **manipulated** (set by the researcher before the outcome) · **contaminated** (collected after the outcome is known) · **circular** (worked out from the outcome it is supposed to predict) · **generic correlate** (rises with general activation, not tied to the expected content).
 
----
+## Task 1 — Sort four measures (2 points)
 
-## 1. Recall *(1 point)*
+| Proposed intensity measure | Bin | Reason |
+|---|---|---|
+| (a) The seeds at stake, set by the program before each turn | | |
+| (b) "Intensity was high on turns where the participant predicted the same packet as the turn before" | | |
+| (c) A step counter worn during the session | | |
+| (d) A 0–10 rating of how much the turn mattered, given after the packet is revealed | | |
 
-Write the sentence Lesson 5 ended on, from memory:
+## Task 2 — Read a manipulation check (2 points)
 
-> "A student who cannot name one has built the circle into the measurement."
+Kingsferry reports: "Our manipulation check worked: the mean rating of how much the turn mattered was 7.2 for 4-seed turns and 2.4 for 1-seed turns." The ratings were collected after each packet was revealed. What can and cannot be concluded from this check, and how should it be collected next time?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Why it cannot fail (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Audit their instrument against three requirements and name an alternative reason for a correlation.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces a genuine alternative reason
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Measuring Persistence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Explain why measure (b) could never count against the Core 4.1 prediction that more affective support, with ambiguity held constant, maintains a simulation across more successive windows.

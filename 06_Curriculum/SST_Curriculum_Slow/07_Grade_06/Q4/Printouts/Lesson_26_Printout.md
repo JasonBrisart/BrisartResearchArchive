@@ -1,83 +1,107 @@
-# Lesson 26 Student Printout: Predicted Versus Observed Feedback - Explain
+# Lesson 26 Printout — After a Mismatch
 
-**07_Grade_06** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **45 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does an error score mean?
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## What I think before the lesson
+## Opening problem
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+Round 1: Oskar expected 4; the observed score was 2. His round 2 card says 2.
 
-## Words I need today
+```
+1 ---- 2 ---- 3 ---- 4 ---- 5
+```
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+(a) Did the round 2 card move closer to the round 1 observation, further from it, or not at all? ______________
 
-## Follow-along notes
+(b) One reason, other than anything inside Oskar, that he might have written 2: ______________________
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+SST says: "When social feedback confirms predicted emotional outcomes, the simulation is reinforced. When it contradicts expectations, the system adapts." (SST 2.5, second paragraph)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Recalibration (SST):** SST's word for updating the simulation after feedback (SST 2.4).
 
-## Guided practice
+A ledger can show whether the next written card changed. Labels (classroom convention, not a value from the manuscript):
 
+| Label | Meaning |
+|---|---|
+| toward | the next card moved in the direction of the last observed score (down if observed was lower, up if observed was higher) |
+| away | the next card moved in the opposite direction |
+| stayed | the next card is the same number |
+| after a match | no direction to move toward: ‘stayed’ if the number is the same |
+| last round | no next card: cannot tell |
 
+Judge each change against the observation **before** the new card was written. The ledger shows *that* a card moved, never *why*.
 
-### Example one
+## Worked example
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Fully worked — Oskar, round 1 → round 2**
 
-### Example two : this one is different
+| Step | Working |
+|---|---|
+| Old expectation and the observation that followed | expected 4, observed 2 |
+| Match? | No: 2 − 4 = −2 |
+| Which way is toward? | observed lower → toward means down |
+| Next card | 2 |
+| Label | 4 → 2 is down: **toward** |
+| What the ledger cannot say | why the card changed |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Partly completed — Oskar, round 2 → round 3**
 
-## My own work
+| Step | Working |
+|---|---|
+| Old expectation and the observation that followed | expected 2, observed 3 |
+| Match? | ____________ |
+| Which way is toward? | observed ________ → toward means ____ |
+| Next card | 3 |
+| Label | ____________ |
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## Practice
 
-### My work is complete when
+Oskar's foyer ledger
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Round | Expected | Observed | Observed minus expected | Next expected | Direction |
+|---|---|---|---|---|---|
+| 1 | 4 | 2 | −2 | 2 | toward |
+| 2 | 2 | 3 | +1 | 3 | |
+| 3 | 3 | 3 | 0 | 3 | |
+| 4 | 3 | 4 | +1 | 4 | |
+| 5 | 4 | 4 | 0 | 4 | |
+| 6 | 4 | 4 | 0 | — | |
 
-## Compare with a partner
+Frame: *After round __ (expected __, observed __), the observed score was [higher / lower / the same]. The next card says __, so the label is [toward / away / stayed / cannot tell].*
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Summary sentence: After the ___ mismatches, Oskar's next card _______________; after the matches it _______________.
 
-## What my work showed
+## On your own
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Nell runs the lunchtime ticket table. Before each session she writes the warmth she expects from the first buyer; Dev scores the response.
 
-## Check myself
+| Session | Expected | Observed | Observed minus expected | Next expected | Direction |
+|---|---|---|---|---|---|
+| 1 | 4 | 2 | | 4 | |
+| 2 | 4 | 2 | | 4 | |
+| 3 | 4 | 3 | | 4 | |
+| 4 | 4 | 2 | | 4 | |
+| 5 | 4 | 2 | | — | |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(a) Fill the two empty columns.
+
+(b) One sentence contrasting Nell's ledger with Oskar's:
+
+______________________________________________
+
+(c) One sentence on what neither ledger can tell us:
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Label each change: toward, away, stayed, or cannot tell.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Expected 3, observed 5; next card 4. ______
+2. Expected 4, observed 4; next card 4. ______
+3. Expected 2, observed 1; next card 3. ______

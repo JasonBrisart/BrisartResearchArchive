@@ -1,39 +1,67 @@
-# Lesson 9 Activity Sheet: Two Different Guesses - Record
+# Lesson 9 Printout — Try Again Tomorrow
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+## For the adult
 
-## Before we start : ask this
+1. Print this page twice for the class mats and once per pair for the small mats. Cut out the cards.
+2. Cloud cards are guesses (picture inside a cloud). Frame cards are what happened (picture inside a square frame).
+3. The sun cards mark the day: one sun = Monday, two suns = Tuesday.
+4. The child points, places and says. Nothing is read or written by the child.
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Rumi and the crown (Gather):
+- Cloud: [Picture: Rumi the rabbit wearing a paper crown]
+- Frame: [Picture: Pip the penguin wearing the paper crown; Rumi's paws just letting go of it]
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "When Pip tries again, his new guess can use what happened last time."
 
-## Do this together
+## Worked example — Bo and the red ball
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses.
+| Day | BEFORE (cloud) | AFTER (frame) | Hands |
+|---|---|---|---|
+| One sun (Monday) | [Picture: Bo the bear rolling the red ball back] | [Picture: Bo kicking the red ball] | apart + surprise star |
+| Two suns (Tuesday) | [Picture: Bo kicking the red ball] | [Picture: Bo kicking the red ball] | together |
 
-Before card: __________________  After card: __________________
+Non-example (Gus): Tuesday cloud [Picture: Bo rolling the red ball back] with Gus beside it — "because I like that one". Gus did not look at Monday.
 
-## Was it what you thought?
+## Practice — Dot's bell
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Day | BEFORE (cloud) | AFTER (frame) |
+|---|---|---|
+| One sun | [Picture: Dot the duck waving a wing] | [Picture: Dot ringing her stall bell] |
+| Two suns | choose: [Picture: Dot waving] or [Picture: Dot ringing her stall bell] | [Picture: Dot ringing her stall bell] |
 
-## Tell somebody
+## On your own — Moss and the flower
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Monday mat (set up before Play):
+- Cloud: [Picture: Moss the tortoise sniffing a paper flower]
+- Frame: [Picture: Moss tucking the flower under the edge of his shell]
+- surprise star
 
-## Say it back
+Tuesday choice clouds (cut apart, mix up):
+- [Picture: Moss sniffing the flower]
+- [Picture: Moss tucking the flower under his shell]
+- [Picture: Moss throwing the flower over his head]
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Tuesday frame (adult places after the guess): [Picture: Moss tucking the flower under his shell]
+
+## Exit ticket — Dot and the sun hat
+
+- Monday cloud: [Picture: Dot wearing a sun hat]
+- Monday frame: [Picture: Dot hanging the sun hat on the hook at her stall]
+- Choice clouds: [Picture: Dot wearing the sun hat] · [Picture: Dot hanging the hat on the hook]
+
+## Adult notes
+
+| Child | Chose the cloud that uses Monday | Touched Monday's frame card as the help | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

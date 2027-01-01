@@ -1,214 +1,104 @@
-# Lesson 25 Student Printout — The Loop Closes
+# Lesson 25 Printout — Line Or Loop?
+**Grade 4** · Carry Forward · **Quarter 4** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A pupil says: "A trace is a line. It starts at row 1 and finishes at the last row. So the chain starts and finishes too."
 
----
+What would you say back? Use something we learned about row 1.
 
-## Today's question
+_______________________________________________________________
 
-**The Loop Closes: students show the chain as a cycle rather than a line?**
+_______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **loop** is the chain drawn as a circle, because each right now is handed on into the next moment.
 
-My first answer to today's question:
+Our class rule for the loop diagram: five stations go clockwise round a circle.
 
-____________________________________________________________
+**Notices → Remembers → Expects next → Right now → Hand on**
 
-____________________________________________________________
+From Hand on, an arrow leaves the circle and goes to the start of the next moment's circle. Write on the arrow the specific thing that is handed on. In the trace table, that thing goes in the next row's Handed on column. Never label the arrow "what happened before".
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Each turn of the loop is a **new** moment. A loop is not the same moment happening again.
 
-Why:
+## Ellis's story
 
-____________________________________________________________
+At morning break Ellis throws a tennis ball against the Fernhill Primary playground wall and catches it, counting his catches in a row. Round 1: three catches; then the ball bounces over his head. "Beat three," he tells himself. Round 2: four catches. "Five next," he says. Round 3: his first throw hits the long crack in the wall, the ball jumps sideways and he misses it. He remembers the caretaker telling the class that the crack makes balls jump. He decides to aim above the crack. Round 4: aiming above the crack, he makes six catches. "Seven next," he says.
 
-## Words I need today
+## Ellis's trace
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | three catches, then the ball goes over his head | ? (the story does not say) | he will beat three | "Three catches — I'll beat three next round." |
+| 2 | three catches | four catches | ? (the story does not say) | five catches next round | "Four — that beats three, and five is next." |
+| 3 | five is next | the first throw hits the crack, the ball jumps sideways, he misses | the caretaker said the crack makes balls jump | aiming above the crack will bring the ball back straight | "No catches — the crack made it jump, so I'll aim above the crack." |
+| 4 | aim above the crack | six catches, aiming above the crack | ? (the story does not say) | seven catches next round | "Six by aiming above the crack — seven next." |
 
-My own example: ____________________________________________________________
+## Worked example — moments 3 and 4 as two turns
 
-**inherit** — what the new moment receives from the one before it.
+```
+          MOMENT 3                                    MOMENT 4
+        [ Notices ]                                 [ Notices ]
+   throw hits the crack,                         six catches, aiming
+   ball jumps, miss                              above the crack
+ [ Hand on ]       [ Remembers ]               [ Hand on ]       [ Remembers ]
+ aim above the     caretaker: the              seven next         ?
+ crack             crack makes balls jump
+   [ Right now ]  [ Expects next ]               [ Right now ]  [ Expects next ]
+   "No catches —   aim above the                 "Six by aiming   seven catches
+   the crack made  crack: ball comes             above the crack  next round
+   it jump, so     back straight                 — seven next."
+   I'll aim above
+   the crack."
+          |                                             |
+          +---- aim above the crack ----> (start of     +---- seven next ----> (the next
+                                           moment 4)                            moment)
+```
 
-My own example: ____________________________________________________________
+The arrow label **aim above the crack** is in moment 3's Right now, and it is in row 4's Handed on.
 
-**chain** — a run of moments each beginning from the one before.
+Not a loop: an arrow from moment 3's Right now back to moment 3's own Notices, labelled "again". That would say the same moment happens over and over.
 
-My own example: ____________________________________________________________
+## Practice — moments 1 and 2 (with a partner)
 
+Fill each box. Go clockwise from Notices.
 
-## Follow-along notes
+```
+          MOMENT 1                                    MOMENT 2
+        [ Notices ]                                 [ Notices ]
+        ___________                                 ___________
+ [ Hand on ]       [ Remembers ]               [ Hand on ]       [ Remembers ]
+ ___________       ___________                 ___________       ___________
+   [ Right now ]  [ Expects next ]               [ Right now ]  [ Expects next ]
+   ___________    ___________                    ___________    ___________
+          |
+          +---- arrow label: ____________________ ----> (start of moment 2)
+```
 
-Last lesson ended on this sentence: "Next time: the shape this has really been all along."
+The arrow carries ______________________ because it is in moment 1's Right now.
 
-Today's idea, in my teacher's words:
+## On your own — round 5
 
-____________________________________________________________
+Round 5: aiming above the crack again, Ellis makes seven catches. Then the bell rings for the end of break. "Seven — that's my best," he says, and puts the ball in his pocket.
 
-____________________________________________________________
+Draw moments 4 and 5 as two turns on the back of this sheet, with both arrows labelled.
 
-Today's idea, in my own words:
+Which of your two arrows carries something that would go in a row of Ellis's table, and which goes to a moment nobody has written?
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A loop drawn with the entry point marked as arbitrary.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A justification stating that row one also inherited something.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A loop drawn with a labelled starting point.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Redraw their own trace as a loop with a written justification.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+_______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Put these stations in loop order, starting at Notices: Right now · Notices · Hand on · Expects next · Remembers.
 
-____________________________________________________________
+   Notices → __________ → __________ → __________ → __________
 
-2. Give one example of your own.
+2. In Ellis's loop, the arrow from moment 2 to moment 3 is labelled with what? Give one label that passes our class rule.
 
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It is a loop you joined partway through."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 25 | Student Printout
+   _______________________________________________

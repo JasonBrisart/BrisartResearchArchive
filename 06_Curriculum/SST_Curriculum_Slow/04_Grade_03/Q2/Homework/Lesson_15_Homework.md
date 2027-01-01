@@ -1,37 +1,36 @@
-# Lesson 15 Homework: A Role Is Not the Whole Person - Integrate
+# Lesson 15 Homework — The Fête Raffle
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Responder**: the character who gives a response.
 
-## 1. Recall *(1 point)*
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Wilf the warthog sells raffle tickets at the village fête. At 2:00 he said: **"Everyone at the fête will buy a raffle ticket."**
 
-## 2. The task *(2 points)*
+The fête notebook says:
+- "2:10 Mrs Higgins the hippo bought two raffle tickets."
+- "2:20 Mr Pockett the possum said, 'Not for me, thanks,' and walked on."
+- "Nell the nightingale came to the fête. Her visit to the raffle table is not written."
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 — One row per responder (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+1 point for each row with the responder, the record and the mark all correct.
 
-## 3. Explain it *(1 point)*
+| Responder | Expectation (Wilf's action) | Record | Mark |
+|---|---|---|---|
+| | will buy a raffle ticket | | |
+| | will buy a raffle ticket | | |
+| | will buy a raffle ticket | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Explain (2 points)
 
-## 4. Carry forward *(1 point)*
+Why is one mark for Wilf's whole card not fair? (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+____________________________________________________________________
 
-## How this is marked
+Is Mr Pockett wrong to say "Not for me, thanks"? Say why. (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________________________________

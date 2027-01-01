@@ -1,79 +1,35 @@
-# Lesson 19 Homework — The Pattern Break
+# Homework 19 — The Hay Bales
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 19 — The Pattern Break · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story twice, then each line in the left column. The child points, circles or says the answer; write spoken answers word for word.
 
----
+**The story.** On Bramble Farm, for weeks the hay bales were stacked in the field. Yesterday they were in the barn. Today Freya the fox pulls her red wagon straight to the barn. Olive the otter walks to the field.
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 19 ended on, from memory:
-
-> "It was wrong one second ago and you went straight back."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Tally the class expectation across nine cards on a printed sheet.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has a completed nine-card tally
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **The Prediction Interrupt**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Card | |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A | For weeks, the bales were in the field. |
+| B | Yesterday, the bales were in the barn. |
+| C | Today, the bales are in the barn again. |
 
-You may revise and resubmit this once.
+## Task 1 — Freya's card (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| Which card is Freya using to expect where the bales are? | Circles **A**, **B** or **C**. |
+
+## Task 2 — The clue (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| What did Freya do that shows it? | Says it. |
+
+## Task 3 — Olive (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| Where does Olive expect the bales? Which card is she using? | Says where; circles **A**, **B** or **C**. |
+
+Adult writes the child's words: ______________________________________

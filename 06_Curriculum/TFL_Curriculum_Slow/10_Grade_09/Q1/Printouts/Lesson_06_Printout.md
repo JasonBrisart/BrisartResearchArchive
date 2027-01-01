@@ -1,214 +1,110 @@
-# Lesson 6 Student Printout — Where Variability Comes From
+# Lesson 6 Printout — Why Two Runs Differ
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Two invented groups ran Tamsin's Pier 3 cycle at 8:04, from the same description of the scene. Group Gull got `F(t)` = 4.6. Group Tern got `F(t)` = 5.1. The scene did not change. List every reason you can think of for the difference.
 
-## Today's question
+______________________________________________________________________
 
-**Where Variability Comes From: students locate the sources of variation across implementations?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **run**: one calculation of the classroom model on one set of inputs, with one set of weights and conventions.
 
-My first answer to today's question:
+Identical runs agree (conditional determinism, Lesson 5). So disagreeing runs differ somewhere. Check in this order: **codes → scale → weights → arithmetic**.
 
-____________________________________________________________
+Core 4.6: "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
 
-____________________________________________________________
+The Core does not define these items. The table below is **the course's reading of Core 4.6**, not the Core's own mapping; another reading can be defended with a reason.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Source | Choice or mistake? | Core 4.6 item (course's reading) |
+|---|---|---|
+| codes | choice | closest item: feature mappings |
+| scale | choice | coding labels (or: equivalent measurement channels) |
+| weights | choice | parameter values |
+| arithmetic | mistake | none: an error is corrected |
 
-Why:
+Permitted does not mean correct.
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+**Pair a**
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+| | Group Gull | Group Tern |
+|---|---|---|
+| Codes (`Input(t)`, `Minfo(t)`, `Sim(t)`) | (2, 8, 6) | (3, 8, 6) |
+| Scale | 0–10 | 0–10 |
+| Weights | (0.5, 0.3, 0.2) | (0.5, 0.3, 0.2) |
+| Working | 1.0 + 2.4 + 1.2 | 1.5 + 2.4 + 1.2 |
+| `F(t)` | 4.6 | 5.1 |
 
-My own example: ____________________________________________________________
+Codes differ (`Input(t)` 2 vs 3); scale, weights and arithmetic match. **Source: input coding.** Both runs are correct calculations.
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
+**Pair d**
 
-My own example: ____________________________________________________________
+| | Group Gull | Group Skua |
+|---|---|---|
+| Codes | (2, 8, 6) | (2, 8, 6) |
+| Scale | 0–10 | 0–10 |
+| Weights | (0.5, 0.3, 0.2) | (0.5, 0.3, 0.2) |
+| Working | 1.0 + 2.4 + 1.2 | 1.0 + 2.0 + 1.2 |
+| `F(t)` | 4.6 | 4.2 |
 
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
+Everything matches except the working: 0.3 × 8 was written as 2.0. **Source: arithmetic slip** (an error). Corrected value 4.6.
 
-My own example: ____________________________________________________________
+**Non-example:** *"Gull and Tern disagree, so the classroom model is not conditionally deterministic."* The inputs were not identical, so the property makes no promise here.
 
+## Practice — pairs b and c (groups of three)
 
-## Follow-along notes
+**Pair b**
 
-Last lesson ended on this sentence: "Same inputs and parameters give the same output. That is checkable."
+| | Group Gull | Group Heron |
+|---|---|---|
+| Codes | (2, 8, 6) | (2, 8, 6) |
+| Scale | 0–10 | 0–10 |
+| Weights | (0.5, 0.3, 0.2) | (0.2, 0.3, 0.5) |
+| Working | 1.0 + 2.4 + 1.2 | 0.4 + 2.4 + 3.0 |
+| `F(t)` | 4.6 | 5.8 |
 
-Today's idea, in my teacher's words:
+**Pair c**
 
-____________________________________________________________
+| | Group Gull | Group Puffin |
+|---|---|---|
+| Codes | (2, 8, 6) | (20, 80, 60) |
+| Scale | 0–10 | 0–100 |
+| Weights | (0.5, 0.3, 0.2) | (0.5, 0.3, 0.2) |
+| Working | 1.0 + 2.4 + 1.2 | 10 + 24 + 12 |
+| `F(t)` | 4.6 | 46 |
 
-____________________________________________________________
+**Diagnosis checklist** (one per pair)
 
-Today's idea, in my own words:
+| Check | Pair b: same or different? Evidence | Pair c: same or different? Evidence |
+|---|---|---|
+| Codes | | |
+| Scale | | |
+| Weights | | |
+| Arithmetic | | |
+| **Source** | | |
+| **Core 4.6 item or "error"** | | |
 
-____________________________________________________________
+## On your own — Odile at Platform 2
 
-____________________________________________________________
+Reference run: codes (9, 4, 3), scale 0–10, weights (0.3, 0.5, 0.2), working 2.7 + 2.0 + 0.6, `F(t)` = 5.3.
 
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two people differing because their inputs differed.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Two implementations differing because of measurement noise.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Variability attributed to randomness inside the architecture.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** List the three sources of variability and give an example of each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Pair | Second group's sheet | Source | Core 4.6 item or error |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| e | codes (9, 4, 5), scale 0–10, weights (0.3, 0.5, 0.2), working 2.7 + 2.0 + 1.0, `F(t)` = 5.7 | | |
+| f | codes (90, 40, 30), scale 0–100, weights (0.3, 0.5, 0.2), working 27 + 20 + 6, `F(t)` = 53 | | |
+| g | codes (9, 4, 3), scale 0–10, weights (0.3, 0.5, 0.2), working 2.7 + 2.0 + 1.2, `F(t)` = 5.9 | | |
+| h | codes (9, 4, 3), scale 0–10, weights (0.5, 0.3, 0.2), working 4.5 + 1.2 + 0.6, `F(t)` = 6.3 | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Variability comes from parameters, measurement, or inputs. Not from randomness."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 6 | Student Printout
+1. Name the four places to check, in order. ______________________________
+2. Two runs: codes (4, 6, 8), weights (0.4, 0.2, 0.4), `F(t)` = 6.0; and codes (4, 6, 8), weights (0.4, 0.2, 0.4), `F(t)` = 5.6. Source of the difference? ______________
+3. Is that source on Core 4.6's permitted list? ______________

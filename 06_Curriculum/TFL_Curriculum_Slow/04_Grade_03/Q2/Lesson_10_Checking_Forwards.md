@@ -1,600 +1,142 @@
 # Lesson 10 — Checking Forwards
-
 **Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Checking Forwards: students verify a decomposition by running it forwards? |
-| **Core concept** | A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded. |
-| **Student outcome** | Students verify a decomposition by running it forwards. |
-| **Previous lesson** | Lesson 9 — Taking A Moment Apart |
-| **Next lesson** | Lesson 11 — Decomposing A Story |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten minutes |
-| **Student printout** | `Printouts/Lesson_10_Printout.md` |
-| **Homework** | `Homework/Lesson_10_Homework.md` |
+| **Question** | How do we know the parts we found really build the moment? |
+| **By the end** | Students run the forward check on a decomposition, say "pass" or "fail", and give the reason for a fail: a line does not match the story, or the lines would not build line 5. They explain why a decomposition whose parts are all true can still fail. |
+| **Source** | Teacher background: Core 2.5 Core Integration and Persistence Structure. |
+| **Before** | [Lesson 9 — Taking A Moment Apart](Lesson_09_Taking_A_Moment_Apart.md) |
+| **After** | [Lesson 11 — Story Moments Out Of Order](Lesson_11_Story_Moments_Out_Of_Order.md) |
+| **Student material** | [Printout](Printouts/Lesson_10_Printout.md) · [Homework](Homework/Lesson_10_Homework.md) |
+| **Materials** | The printout (the Crumb & Co. story; decompositions A and B; Nora's story with two decompositions; Kayla's story with three decompositions; exit ticket). The forward-check sentence written on a strip of card for the board. A pointer or ruler for reading lines 2, 3, 4 in order. |
+| **Timing** | Opening Problem 5 · Mini-Lesson 8 · Workshop 14 · Discussion 5 · Exit and Close 3 = 35 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded.
+In Lesson 9 students found lines 2–4 from the story. They checked each line on its own: is it in the story? That is not enough. Three lines can each be true in the story and still have nothing to do with line 5. The moment card is our classroom recording format; the manuscripts do not give it. Its parts are meant to combine into line 5, so the test of a decomposition is whether the parts, taken together, would build that line.
 
-**Why students need it now.** This grade owns one idea: that experience arrives already combined, and can be decomposed afterwards.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Our classroom rule, the **forward check** (classroom convention, not a manuscript rule): reading lines 2, 3 and 4 in order and asking whether they would build line 5; if they would not, the card or decomposition is wrong. On the board: "Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong." A decomposition passes only if it matches the story **and** builds line 5. A fail has one of two reasons: a line does not match the story, or the lines would not build line 5. (In Lesson 14 a third answer is added for lines the story does not tell.)
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that right now is just what I am seeing. That belief is corrected here and nowhere else in the
-quarter.
+Teacher background. Core 2.5 gives the direction of the relation: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. The current state is the product of its inputs. The forward check simply runs the card in that direction again, from parts to state, which is why it is a fair test of a decomposition that was found by going backwards. The manuscripts say nothing about checking a decomposition; the check is ours.
 
-**Where it sits in the curve.** Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
+The misunderstanding this lesson exists to prevent (M6): "If each part is true, the decomposition is right." Students check the parts one by one and never together.
 
-**What depends on it.** Lesson 11 — Decomposing A Story — opens by assuming this lesson's closing sentence is already held.
+## Opening Problem (5 minutes)
 
-## Teacher concept guide
+Read the Crumb & Co. story aloud (printout):
 
-### Plain-language explanation
+> At 7:15 on Tuesday morning the door of Crumb & Co. on Mill Lane stood open, and the first customers were coming in. Tuesdays were always busy. Mr Okafor was at the counter when he smelt burning. Through the oven glass he could see dark edges on the rolls. The tray had gone in at 7:00, and he knew ordinary rolls take 12 minutes — he had forgotten to set the oven timer. He was sure that if he left them they would come out black. "The rolls are burning — get them out now!"
 
-A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded.
+Show only decomposition B:
 
-### How this is stated at this grade
-
-Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
-
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Carry forward, integrated state, all notation.
-
-### Why the concept matters
-
-The whole grade rests on that experience arrives already combined, and can be decomposed afterwards. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
-
-### Two concrete examples
-
-1. A decomposition that produces the described moment when run forwards.
-2. A decomposition marked because it would produce something else.
-
-### One non-example
-
-Accepting a decomposition because it sounds reasonable.
-
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-That decompositions can be verified rather than merely proposed.
-
-### What this activity does not establish
-
-Which decomposition is the true one.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Line | |
 |---|---|
-| A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded. | Framework-derived, appropriate at this grade |
-| That decompositions can be verified rather than merely proposed. | What this specific activity can show |
-| Which decomposition is the true one. | Explicitly outside what this activity establishes |
+| 2 Noticed | the shop door is open and customers are coming in |
+| 3 Remembered | Tuesdays are always busy |
+| 4 Expected | more customers will come |
 
-## What students should already know
+Ask: "Is each line true in the story?" Students will check: yes, yes, and the story makes it likely. "So is this a good decomposition of 'The rolls are burning — get them out now!'?" Most will hesitate. Leave the question on the board.
 
-**Prerequisite.** The content of Lesson 9 — Taking A Moment Apart — specifically: students decompose a described moment into three parts.
+## Mini-Lesson (8 minutes)
 
-**How it was taught.** Through the activity: decompose six described moments; several answers are plausible for each
+Script: "Every line of B is in the story. But a decomposition is supposed to find the parts that *built* line 5. So we need one more check — the parts together. We call it the **forward check**: reading lines 2, 3 and 4 in order and asking whether they would build line 5; if they would not, the card or decomposition is wrong." Put up the card strip: "Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong."
 
-**Quick check.** Ask for the closing sentence of Lesson 9. An adequate response carries the idea in any wording.
+### Worked example
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 9: decompose six described moments; several answers are plausible for each, in miniature, using one example only. Then ask for the sentence again.
+Decomposition A of Mr Okafor's line:
 
-## Vocabulary and notation
-
-### right now
-
-| | |
+| Line | |
 |---|---|
-| **Teacher definition** | everything combined into the moment you are actually having. |
-| **Student wording** | Everything combined into the moment you are actually having. |
-| **Correct example** | A decomposition that produces the described moment when run forwards. |
-| **Non-example** | Accepting a decomposition because it sounds reasonable. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for everything combined into the moment you are actually having." |
+| 1 Who and when | Mr Okafor at the counter of Crumb & Co., Tuesday, 7:15 |
+| 2 Noticed | a burning smell; dark edges on the rolls through the oven glass; the clock says 7:15 |
+| 3 Remembered | the tray went in at 7:00; ordinary rolls take 12 minutes |
+| 4 Expected | the rolls will come out black if he leaves them |
+| 5 Right now | "The rolls are burning — get them out now!" |
 
-### combine
+Read it forwards with the pointer, aloud: "He smells burning and sees dark edges, it is 7:15 … he remembers they went in at 7:00 and take 12 minutes … so they should have come out at 7:12, three minutes ago … he expects black rolls if he leaves them … so: *the rolls are burning — get them out now.*" Does it build line 5? Yes. Does every line match the story? Yes. **Forward check: pass.**
 
-| | |
-|---|---|
-| **Teacher definition** | three things arriving together as one. |
-| **Student wording** | Three things arriving together as one. |
-| **Correct example** | A decomposition that produces the described moment when run forwards. |
-| **Non-example** | Accepting a decomposition because it sounds reasonable. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for three things arriving together as one." |
+### Non-example
 
-### decompose
+Now read B forwards the same way: "He sees the door open and customers coming … he remembers Tuesdays are busy … he expects more customers … so: *the rolls are burning*?" It does not follow. Nothing in B is about rolls, smell or time. **Forward check: fail — the lines would not build line 5.** Every part is true, and the decomposition is still wrong. True is not enough; the parts must build the line.
 
-| | |
-|---|---|
-| **Teacher definition** | taking a moment apart to see what built it. |
-| **Student wording** | Taking a moment apart to see what built it. |
-| **Correct example** | A decomposition that produces the described moment when run forwards. |
-| **Non-example** | Accepting a decomposition because it sounds reasonable. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for taking a moment apart to see what built it." |
+## Workshop (14 minutes)
 
+### Guided practice
 
-Do not introduce terminology from later grades. Carry forward, integrated state, all notation.
+Nora (printout). Read together:
 
-## Materials and preparation
+> On Monday afternoon Nora was stamping books at the Brookfield Library desk when the returns-chute bell rang, and rang again, and again. Through the little window in the chute box she could see books piled right up to the top. A man was waiting at the desk to ask for a library card. Nora knew the chute box holds about 30 books and spills onto the floor if nobody empties it. She was sure the next book would land on the floor. "The chute box is full — empty it before books fall out!"
 
-**Teacher materials.** Notebooks; Chart paper; A partly obscurable object and cloth; Printed five-line templates; A timer.
+Two decompositions on the printout. Students read each forwards in pairs, using the support line: "Read 2, then 3, then 4. Do they build line 5? Does each line match the story?"
 
-**Student materials.** One copy of `Printouts/Lesson_10_Printout.md` per student.
+| | Decomposition C | Decomposition D |
+|---|---|---|
+| 2 Noticed | the bell ringing again and again; books piled to the top of the chute-box window | a man waiting at the desk |
+| 3 Remembered | the box holds about 30 books and spills over if nobody empties it | library cards need a form |
+| 4 Expected | the next book will land on the floor | he will ask for a library card |
 
-**Prior student data required.** Work produced in Lesson 9, kept in the student's folder.
+Expected results: **C — pass** (matches the story; builds line 5). **D — fail, the lines would not build line 5** (they are about the man, not the chute). Also accept "fail — line 3 does not match the story" for D, because the story never mentions a form; either reason earns credit, and both are right.
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+### Independent application
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+Kayla (printout). Students check three decompositions alone and write "pass" or "fail" with the reason.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+> On a Sunday in June, Kayla walked down to the ice-cream kiosk in Brookfield Park. The kiosk was open, and there were six people in the queue. A dog was drinking from the pond nearby. Kayla remembered that the kiosk lady takes about a minute to serve each person. She was sure she would be waiting about six minutes. "Six people in front — about six minutes' wait."
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+| | E | F | G |
+|---|---|---|---|
+| 2 Noticed | six people in the queue | the kiosk shutters are down | a dog drinking from the pond |
+| 3 Remembered | about a minute to serve each person | about a minute to serve each person | dogs must be kept on leads in the park |
+| 4 Expected | she will wait about six minutes | she will wait about six minutes | the keeper will tell the owner off |
 
-## Student printout
+Expected answers:
 
-**File.** `Printouts/Lesson_10_Printout.md`
+- **E — pass.** Matches the story; six people × about one minute each = about six minutes, which is line 5.
+- **F — fail, line 2 does not match the story.** The story says the kiosk was open.
+- **G — fail, the lines would not build line 5.** The dog is in the story, but nothing about it builds "six minutes' wait". (Line 3 and line 4 are also not in the story; a student who says "does not match the story" for G earns the reason point too.)
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+## Discussion (5 minutes)
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+1. "Decomposition B for Mr Okafor had three true lines. Why did it still fail?"
+   *Expected reasoning:* Because the forward check asks whether the lines build line 5, and B's lines are about customers, not burning rolls. Being true in the story is needed but not enough.
+   *Common wrong answer:* "It failed because Tuesday isn't busy."
+   *Response:* "Find the sentence about Tuesdays." It is there: "Tuesdays were always busy." "So line 3 is true. What is wrong is that it does not lead to burning rolls."
+2. "In decomposition A, Mr Okafor never says 'three minutes too long'. Where does that come from?"
+   *Expected reasoning:* From combining line 2 (the clock says 7:15) with line 3 (in at 7:00, 12 minutes): 7:00 plus 12 minutes is 7:12, and 7:15 is three minutes after that. It is part of the combined right now, not a separate part.
+   *Common wrong answer:* "He noticed it was three minutes too long."
+   *Response:* "Could he see '3 minutes too long' on the clock? What does the clock show?" Only 7:15. The three minutes appears only when noticed and remembered are put together.
+3. "Kayla's F and E have the same lines 3 and 4. Why do they get different results?"
+   *Expected reasoning:* The forward check looks at every line. F's line 2 says the shutters are down, but the story says the kiosk was open, so F does not match the story.
+   *Common wrong answer:* "They should both pass because two lines are right."
+   *Response:* "If the kiosk were shut, would Kayla be in a six-minute queue?" No. One line that does not match is enough to fail.
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+## Exit and Close (3 minutes)
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+**Exit ticket** (on the printout).
 
-**Collected.** Yes, at the end of the session.
+> Ivy's right now: "Wet seat — I'll wipe it with my glove first."
+> Decomposition: Noticed "the slide is tall" · Remembered "she is 7" · Expected "she will go down fast".
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
+1. Read it forwards. Pass or fail?
+2. Give the reason.
 
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
+**Answers**
 
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
+1. Fail.
+2. The lines would not build line 5: nothing in them is about a wet seat or wiping it. (Accept "nothing about water or the seat".)
 
-## Complete teaching sequence
+Close: "From now on every decomposition gets a forward check. Next lesson the story will not tell the parts in card order — we will have to find them where they hide."
 
-### 1. Opening retrieval
+## Support and extension
 
-Ask: "What did we say at the end last time?" The answer was:
+- **Support:** give students a "forward strip": a paper strip with three windows cut out, laid over lines 2, 3 and 4 so only those lines show, with line 5 written on the strip's end. They read the windows aloud and then the end, and ask "does it follow?" For students who mark every true decomposition "pass", ask them to cover line 5 and say what right-now line *these* parts would build; then compare.
+- **Extension:** "Write a decomposition of Mr Okafor's line that fails *only* because of line 3." (For example, line 3 "ordinary rolls take 25 minutes" — the rolls would not yet be done at 7:15, so the lines would no longer build "burning", and the story says 12 minutes.) Students explain which of the two fail-reasons apply (both).
 
-> "You can work backwards to the three things that built it."
+## Homework notes
 
-**Expected response.** Any wording carrying that idea.
+"Hamid and the Washing Machine" (5 points).
 
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Put a wrong decomposition on the board and ask whether it works."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That decompositions can be verified rather than merely proposed.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded. You just saw that when put a wrong decomposition on the board and ask whether it works.
-> Last time we said: You can work backwards to the three things that built it. This is the next part of that.
-> It matters because noticing, remembering, and expecting combine into one moment"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** right now, combine, decompose.
-
-**What students must not infer.** Which decomposition is the true one.
-
-### 4. Worked example
-
-**The example.** A decomposition that produces the described moment when run forwards.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A decomposition that produces the described moment when run forwards. — which demonstrates that decompositions can be verified rather than merely proposed.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Which decomposition is the true one.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A decomposition marked because it would produce something else. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Accepting a decomposition because it sounds reasonable. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Check a partner's six decompositions forwards and mark those that fail.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That decompositions can be verified rather than merely proposed.
-- *Not licensed.* Which decomposition is the true one.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That decompositions can be verified rather than merely proposed.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That decompositions can be verified rather than merely proposed.
-- *Not licensed.* Which decomposition is the true one.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `A decomposition is checked by running it forwards: if the parts would not produce the moment, the decomposition is wrong regardless of how plausible it sounded`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Right now is what you notice, plus what you remember, plus what you expect.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Backwards to find them, forwards to check them."
-
-**Why this sentence matters.** It is the opening question of Lesson 11, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Right now is just what I am seeing"
-
-**What the student says or does.** Right now is just what I am seeing — usually while otherwise engaging well.
-
-**Why it is understandable.** Perception feels direct and unconstructed.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show an ambiguous stimulus and collect differing reports.
-
-**Say this.** "Right now is what you notice, plus what you remember, plus what you expect."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "The combination sentence is a list"
-
-**What the student says or does.** The combination sentence is a list — usually while otherwise engaging well.
-
-**Why it is understandable.** Students rewrite the three parts with commas and call it combined.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Refuse the list and ask what the moment added up to.
-
-**Say this.** "That is three things with commas. Give me the one thing."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Everybody here has the same right now"
-
-**What the student says or does.** Everybody here has the same right now — usually while otherwise engaging well.
-
-**Why it is understandable.** The shared setting implies shared experience.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Put two reconstructions of the same event side by side.
-
-**Say this.** "The event was shared. The moment was not."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the five-line template with the final line pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a reconstruction from somebody else's point of view.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Carry forward, integrated state, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_10_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 9 — Taking A Moment Apart |
-| **Leads to** | Lesson 11 — Decomposing A Story |
-
-**Transition in.** Lesson 9 established students decompose a described moment into three parts. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students verify a decomposition by running it forwards. Lesson 11 assumes it and builds students decompose a character's moment from a text.
+- **Task 1 (2 points).** Decomposition H: pass (1); reason — it matches the story and the lines build line 5: the beep plus "two beeps means finished" plus "the sun will go behind the hill at 4:00" gives "out onto the line before the sun goes" (1).
+- **Task 2 (2 points).** Decomposition J: fail (1); reason — the lines would not build line 5: the cat on the wall and the radio are true but are not about the washing (1). Accept "nothing about the washing or the sun".
+- **Task 3 (1 point).** Being true in the story is not enough; the lines must build line 5 when read in order (any wording that says "true but does not build line 5").

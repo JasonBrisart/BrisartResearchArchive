@@ -1,79 +1,44 @@
-# Lesson 15 Homework — Dynamics Elsewhere
+# Lesson 15 Homework — Regime Words Elsewhere
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
-**Follows:** Lesson 15 — Dynamics Elsewhere · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> The launderette in Tidemoor, the next town along the canal, keeps a tally of how many people are waiting for a free machine. Here are invented tallies for six checks on three days.
 
-Name: ______________________   Date set: ________   Due: ________
+| Check | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Tuesday | 6 | 3 | 1 | 0 | 0 | 0 |
+| Thursday | 4 | 6 | 4 | 5 | 4 | 6 |
+| Saturday | 2 | 4 | 7 | 9 | 12 | 16 |
 
----
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
-## 1. Recall *(1 point)*
+Core 3.4: "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited."
 
-Write the sentence Lesson 15 ended on, from memory:
+## Task 1 — Pattern words (2 points)
 
-> "The shapes are about conditions, not about who."
+Match each day to one everyday pattern word: **clears fast**, **keeps coming back** or **builds up**.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Tuesday: ______________ Thursday: ______________ Saturday: ______________
 
-____________________________________________________________
+## Task 2 — Where the card stops (2 points)
 
-____________________________________________________________
+Name two steps of the rule card that cannot be applied to the launderette tallies, and say what each step would need.
 
-## 2. The task *(2 points)*
+1. ______________________________________________________________________
 
-Three non-personal examples, one per dynamic, with conditions named.
+2. ______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 — What Core 3.4 means here (1 point)
 
-**Your teacher is looking for:** every student produces three non-personal examples
+In one sentence, explain what Core 3.4's sentence above means for the launderette tallies.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Dynamics Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

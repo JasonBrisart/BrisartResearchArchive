@@ -1,37 +1,24 @@
-# Lesson 29 Homework: Repeated Congruence and Proposed Stabilization - Audit
+# Lesson 29 Homework — Saturday Crowds
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Invented case. Marisol announces at three Saturday matches at Eastmoor Cricket Club in her third season. The club scorer codes the crowd's response F = 1, 2, 2. S_1 = 0, α = 0.5, f(S) = S (classroom conventions, not manuscript values). The B.2 table gives ε = 1, 1.5, 0.75 and S_2..S_4 = 0.5, 1.25, 1.625.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+A rival **crowd-size model** uses the same rule and the same numbers, but says S_t is only Marisol's estimate of how a large Saturday crowd responds to announcements.
 
-## 1. Recall *(1 point)*
+## Task 1 — Two meanings (1 point)
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+What does S_t mean under SST's reading, and what does it mean under the crowd-size model?
 
-## 2. The task *(2 points)*
+## Task 2 — Design the observation (2 points)
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+Describe one observation that would discriminate between the two models, and say what each model expects.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 — More of the same (1 point)
 
-## 3. Explain it *(1 point)*
+A club member suggests recording three more Saturday matches. Explain why this would not help.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 4 — Label honestly (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Which side of your Task 2 answer is an inference rather than a stated prediction, and from which section of SST is it drawn?

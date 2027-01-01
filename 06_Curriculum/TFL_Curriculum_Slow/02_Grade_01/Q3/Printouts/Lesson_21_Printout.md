@@ -1,210 +1,78 @@
-# Lesson 21 Student Printout — Interrupts All Day
+# Lesson 21 Printout — Three Questions About One Expectation
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child circles, points, places a puppet picture on the mat or says (the adult writes spoken answers word for word).
 
----
+The because check, the sticks/fades rule and the four-box mat are classroom tools, not part of the manuscripts.
 
-## Today's question
+## Opening problem
 
-**Interrupts All Day: students run interrupts outside the lesson?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can catch one while it is still running."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An interrupt written at 11:15 before entering the hall.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Nia says: "Pip kept talking about the relay race all day. So his team must have won!" Does that follow? | Says yes or no, and why. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+Three questions, each with its own tool:
 
-## Guided practice
+1. **Came true?** Look at what happened.
+2. **Because good?** The four checks: noticed or remembered · the story gives it · came before · connects.
+3. **Sticks or fades?** Story clues only.
 
-### Example one
+One answer never tells you another.
 
-The case: An interrupt written before the bus arrived.
+## The story — Puppet Corner Sports Day
 
-What was there before: ____________________________________________________________
+Before the races, four puppets each expect something.
+Pip expects his team to win the relay, the last race of the day, because his team won the relay last year.
+Lulu reads the programme pinned on the gate: "Egg-and-spoon race after the sack race." Lulu expects the egg-and-spoon race to come after the sack race.
+Bruno expects rain, "because rain is my favourite weather".
+Tess expects a medal for everyone at the end, "because it is Tuesday".
+During the day, Pip keeps looking at the relay baton, and at lunch he asks Nia, "Is it the relay soon?" Pip's team comes third.
+The egg-and-spoon race comes straight after the sack race. Lulu never thinks about the order of the races again.
+It does not rain. Bruno never thinks about the rain again.
+All afternoon Tess asks, "Are the medals here yet?" and looks over at the prize table. At the end, everyone gets a medal.
 
-What happened: ____________________________________________________________
+## Worked example — Pip
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Three interrupts all written at the end of the day.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three interrupts collected from the rest of the school day.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Expectation | Came true? | Because good? | Sticks or fades? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Pip: his team will win the relay | no | good | sticks |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice — Lulu and Bruno
 
-____________________________________________________________
+| Expectation | Came true? | Because good? | Sticks or fades? |
+|---|---|---|---|
+| Lulu: egg-and-spoon after the sack race | yes / no | good / not good | sticks / fades |
+| Bruno: it will rain | yes / no | good / not good | sticks / fades |
 
-____________________________________________________________
+## On your own — Tess, and two claims
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Expectation | Came true? | Because good? | Sticks or fades? |
+|---|---|---|---|
+| Tess: a medal for everyone | yes / no | good / not good | sticks / fades |
 
-____________________________________________________________
+Four-box mat: write P (Pip), L (Lulu), B (Bruno) and T (Tess) in the right boxes.
 
-### My work is complete when
+| | Sticks | Fades |
+|---|---|---|
+| **Came true** | | |
+| **Did not come true** | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Adult reads | Child does |
+|---|---|
+| Nia says: "Pip's expectation stuck, so it must have been right." | Circles **right** / **not right**; says whose row shows it. |
+| Mr Fennel says: "Tess's expectation came true, so her because must have been good." | Circles **right** / **not right**; says whose row shows it. |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can do this anywhere."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 21 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| Mr Fennel expects snow on Friday, because the weather picture on the radio showed snow. It does not snow. He keeps looking out of the window all Friday. 1. Came true? | Circles **yes** / **no** |
+| 2. Good because? | Circles **good** / **not good** |
+| 3. Sticks or fades? | Circles **sticks** / **fades** |

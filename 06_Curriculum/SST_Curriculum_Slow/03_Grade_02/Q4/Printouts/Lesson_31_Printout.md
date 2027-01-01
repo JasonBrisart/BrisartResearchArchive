@@ -1,82 +1,87 @@
-# Lesson 31 Student Printout: A Careful Story Ending - Integrate
+# Lesson 31 Printout — Practice Final: The Beach Day
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+*For the adult: read every item aloud twice at the time shown. The child answers only on this sheet, behind a folder screen; nobody answers aloud. Spelling and drawing skill earn nothing.*
 
-## What I think before the lesson
+## Opening problem — three quick ones (whiteboards)
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+1. Hazel guessed "a hat". The clue said "it goes round your neck". Next she guessed "a scarf". Draw the clue ladder.
+2. The story only has Moss saying "I bet it will rain." Shown, Guessed or Not told: "It will rain."?
+3. Write the careful-ending frame's three starts.
 
-## Words I need today
+## Part A — Key idea: our class rules
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+- **Keep-it rule:** We never rub out a guess. Each new guess goes below the clue that came just before it. **Change marks:** → changed; = stayed the same. A next guess must fit every clue so far.
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us.
+- **Who-saw-it rule:** A character knows something only if the story shows that character seeing it or hearing it.
+- **Too-big word check:** Circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?
+- **Careful ending:** This matched: ___. This did not match: ___. We still don't know: ___.
 
-## Follow-along notes
+## Worked example — the conference table
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The adult reads twice; Pip answers quietly to the adult; the adult writes his words exactly. The only extra words the adult may say are "Tell me again."
 
-## Worked example : we do this together
+## Part B — the practice sheet (12 points, 10 minutes)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Fern the fawn and Bruno the bee go to the beach.
 
-## Guided practice
+**Item 1** *(3 points)* — Fern dug up something in the sand. First guess: "a crab". Clue 1: "It cannot move." Clue 2: "It has a swirl, and you can hear the sea in it."
 
+| Clue | Circle |
+|---|---|
+| (a) "It cannot move." | =  → |
+| (a) "It has a swirl, and you can hear the sea in it." | =  → |
 
+(b) After clue 1, the next guess that fits: [a pebble]  [a fish]
 
-### Example one
+**Item 2** *(3 points)* — Fern and Bruno went to the beach. Bruno flew over the rock pool. Fern said, "I think the tide is coming in." Fern put her towel on the sand.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Shown | Guessed | Not told |
+|---|---|---|---|
+| (a) "Bruno flew over the rock pool." | ☐ | ☐ | ☐ |
+| (b) Fern: "I think the tide is coming in." | ☐ | ☐ | ☐ |
+| (c) "Fern swam in the sea." | ☐ | ☐ | ☐ |
 
-### Example two : this one is different
+**Item 3** *(2 points)* — Fern put a pink shell in her bucket while Bruno watched. Bruno flew to the ice-cream van. Fern moved the shell to her towel.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+(a) Where will Bruno look first? [bucket]  [towel]
 
-## My own work
+(b) ☐ He saw it go in the bucket and did not see or hear it moved.  ☐ That is where the shell is now.
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Item 4** *(4 points)* — Fern said, "I think the sun will shine, and I'll find 5 shells." The sun shone. The story stops as they walk home.
 
-### My work is complete when
+| morning | afternoon |
+|---|---|
+| 1 shell | 1 shell |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(a) ___ + ___ = ___ shells
 
-## Compare with a partner
+(b) This did not match: ☐ Fern found some shells.  ☐ Fern expected 5 shells; she found 2.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+(c) We still don't know: ☐ how many shells she found.  ☐ whether they come back tomorrow.
 
-## What my work showed
+(d) Circle the too-big word: *Fern always finds shells.*
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## Part C — Pip's practice sheet (for the board)
 
-## Check myself
+| Item | Pip's answer |
+|---|---|
+| 1 | (a) →, → (b) a fish |
+| 2 | (a) Shown (b) Guessed (c) Shown |
+| 3 | (a) towel (b) "That is where the shell is now." |
+| 4 | (a) 2 (b) "Fern expected 5 shells; she found 2." (c) "how many shells she found" (d) always |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which class rule did Pip forget in each wrong answer?
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Pip rubbed out a guess. Which rule did he forget? (write its number)
+2. Pip said Bruno would look where the shell is now. Which rule did he forget? (write its number)
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult notes | |
+|---|---|
+| Items 1–2 self-marked (ticks) | |
+| Items 3–4 (adult marks after the lesson) | |

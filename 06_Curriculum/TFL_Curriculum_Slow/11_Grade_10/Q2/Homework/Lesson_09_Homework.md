@@ -1,79 +1,29 @@
-# Lesson 9 Homework — The Guarantee Set
+# Lesson 9 Homework — Four Commitments
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 9 — The Guarantee Set · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The case (invented).** The keeper of the Lantern Hill weather station forms an expectation each morning about whether rain will reach the station by noon. A school group has written a model of the keeper's expectation. All values are invented; the threshold is a classroom convention.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 9 ended on, from memory:
-
-> "Note what is missing. The framework does not promise resolution."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-List the guarantees from the chart, then close it and list from memory.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student recalls at least six
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Convergence Is Not Guaranteed**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | Lantern Hill model specification |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A | The expectation of rain is kept for exactly three cycles and then dropped, whatever its affective intensity. |
+| B | Each cycle combines the sky reading Input(t), the retrieved record of past mornings Minfo(t) and the current expectation Sim(t) into F(t). |
+| C | When the sky reading is unclear, the expectation simply copies yesterday's forecast; no belief prior is used. |
+| D | A simulation is carried into the next cycle if E(t) ≥ 6. |
 
-You may revise and resubmit this once.
+The four central commitments (Core 1.0), in key words: **C1** affective intensity governs persistence across windows · **C2** belief-conditioned retrieval constrains simulation content under ambiguity · **C3** contradiction redirects the loop through revision or suppression · **C4** dynamics come from the declared variables, not unspecified latent stages.
+
+## Task 1 — Find the breaches (2 points)
+
+Two lines break a commitment. Name each line and the commitment it breaks, with one sentence of reason.
+
+## Task 2 — What a commitment forbids (2 points)
+
+Complete each sentence for the Lantern Hill keeper.
+- C3 would be broken by a model in which …
+- C4 would be broken by a model in which …
+
+## Task 3 — A change that is not a breach (1 point)
+
+Line D uses 6 where the classroom model used 4. Explain why this is not a breach of any commitment.

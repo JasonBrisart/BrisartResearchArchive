@@ -1,228 +1,105 @@
-# Lesson 5 Student Printout — Making A Condition Fire
+# Lesson 5 Printout — Absence Is Not Disconfirmation
+**Grade 12** · Falsification and Scope · **Quarter 1** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A Quenby Hall run found the two groups' mean persistence 0.2 windows apart. A visitor says: ‘So the persistence prediction failed.’ Before you agree, what would you want to know?
 
----
+________________________________________________
 
-## Today's question
+________________________________________________
 
-**Making A Condition Fire: students check that a condition could actually be triggered?**
+## The Flare task and the declared condition
 
-## What I think before the lesson
+**The Flare task** (invented; Quenby Hall; designed by Rhea Danvers). Participants predict whether the next flare will be red or green; the flare is bright or dim; each correct prediction earns 1 or 10 tokens, set by the program (the course's stand-in for "affective support attached to an active simulation", Core 4.1); 12 windows after the first prediction.
 
-Answer this **before** your teacher explains anything.
+**Condition P1** (written before Run 1 and used unchanged for every later two-group run): held constant — the flare is the same (dim) for both groups; check (C5); rule (C6); outcome words (C7).
 
-My first answer to today's question:
+Conventions (classroom conventions and course tools, not manuscript values):
 
-____________________________________________________________
+- **C3** Persistence run: from the window of the first prediction, count the immediately following windows with the identical prediction; stop at the first different one (0–12).
+- **C4** Intensity trace: an invented 0–10 index recorded each window and averaged per participant; it stands in for "some correlate of affective intensity" (Core 5.2); it is not a real measure.
+- **C5** The test is entered only if the high-stakes group's mean trace is at least 2.0 above the low-stakes group's. Otherwise the verdict is ‘test not entered’.
+- **C6** The persistence condition is met if the high-stakes mean persistence is no more than 1.0 window above the low-stakes mean (equal to 1.0 counts as met).
+- **C7** condition met — counts against the target claim in this test, under these conventions; condition not met — the target claim survives this test; test not entered — the design did not create the condition the claim is about.
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- **null result** — A study that finds no difference of the size its rule required; on its own it is not a counter-observation.
+- **manipulation check** (Grade 11): a separate record showing that the manipulation actually changed what it was meant to change. In Grade 12 it is written into the condition in advance, with its pass rule (C5).
+- **counter-observation** (Grade 10): an observation that, if found under the prediction's stated conditions, the prediction says should not occur.
 
-Why:
+**Order of operations:** 1 held constant? → 2 check (C5) → 3 rule (C6) → 4 words (C7). A null result is a counter-observation only if steps 1 and 2 pass.
 
-____________________________________________________________
+## Worked example — Flare Run 2 (dim for both groups)
 
-## Words I need today
+| | Persistence runs | Mean | Traces | Mean |
+|---|---|---|---|---|
+| 1 token | 3, 5, 4, 4, 4 | 4.0 | 4, 4, 5, 4, 4 | 4.2 |
+| 10 tokens | 4, 5, 4, 3, 5 | 4.2 | 4, 5, 4, 4, 5 | 4.4 |
 
-**falsification condition** — a result that would be inconsistent with the claim.
+1 held constant: yes. 2 check: 4.4 − 4.2 = 0.2, less than 2.0 → **test not entered**. 3 rule: not applied. 4 words: *the design did not create the condition the claim is about.*
 
-My own example: ____________________________________________________________
+Conclusion: a null result, not a counter-observation.
 
-**circularity** — a claim built so that no result could contradict it.
+**Non-example:** ‘Run 2 found no difference in persistence, so Core 4.1 is falsified.’ — skips step 2 and uses a word C7 never allows.
 
-My own example: ____________________________________________________________
+## Practice — Flare Run 3 (dim for both groups)
 
-**invalid application** — a use of the framework outside what it models.
+| | Persistence runs | Traces |
+|---|---|---|
+| 1 token | 5, 4, 5, 4, 5 | 3, 3, 2, 4, 3 |
+| 10 tokens | 4, 4, 3, 5, 4 | 7, 6, 7, 8, 6 |
 
-My own example: ____________________________________________________________
+| Step | Working | Result |
+|---|---|---|
+| 1 Held constant? | | |
+| 2 Check (C5) | | |
+| 3 Rule (C6) | | |
+| 4 Words (C7) | | |
 
+Bounded conclusion (what it shows, and what it does not):
 
-## Follow-along notes
+________________________________________________
 
-Last lesson ended on this sentence: "A null licenses one sentence: this design did not detect it under these conditions."
+________________________________________________
 
-Today's idea, in my teacher's words:
+## On your own — Flare Run 6 (dim for both groups)
 
-____________________________________________________________
+| | Persistence runs | Traces |
+|---|---|---|
+| 1 token | 3, 4, 2, 5, 3, 4 | 3, 2, 4, 3, 3, 3 |
+| 10 tokens | 5, 4, 4, 6, 4, 4 | 5, 5, 4, 6, 5, 5 |
 
-____________________________________________________________
+(a) The four means.
 
-Today's idea, in my own words:
+________________________________________________
 
-____________________________________________________________
+(b) The outcome, applying the steps in order and quoting the rule at each step.
 
-____________________________________________________________
+________________________________________________
 
-One thing this idea does **not** cover:
+________________________________________________
 
-____________________________________________________________
+(c) A two-sentence bounded conclusion.
 
-## Worked example — we do this together
+________________________________________________
 
-The case: A pathway with the triggering numbers written out.
+________________________________________________
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+(d) An assistant says: ‘It only just passed the check and only just met the condition, so we should call it a tie.’ Your reply:
 
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A condition revised after the pathway could not be demonstrated.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A condition asserted to be checkable with no pathway shown.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Demonstrate a firing pathway for each of their four conditions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Flare dim for both groups; trace means 5.1 (1 token) and 6.9 (10 tokens). Is the test entered? ____________
+2. The check passes; persistence means 3.2 (1 token) and 4.4 (10 tokens). The outcome, in C7 words:
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+3. Why is a null result with a failed check not a counter-observation?
 
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A condition that cannot fire is decoration."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 5 | Student Printout
+   ________________________________________________

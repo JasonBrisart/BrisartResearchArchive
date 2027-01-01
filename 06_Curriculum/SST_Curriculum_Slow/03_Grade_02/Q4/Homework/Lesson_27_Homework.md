@@ -1,37 +1,28 @@
-# Lesson 27 Homework: A Job for This Game - Compare
+# Lesson 27 Homework — The Tea-Party Swap
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult at home: read each part aloud. The child says or draws; you may write the child's words in the table.*
 
-## 1. Recall *(1 point)*
+Dara the dolphin and Milo the mole play a pretend tea party twice.
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+- The **host** pours the pretend tea and hands out the cups. The host expects the guest to say "thank you" when given a cup.
+- The **guest** sits at the table with an empty cup. The guest expects the host to pour some pretend tea.
 
-## 2. The task *(2 points)*
+Round 1: Dara is the host. Milo is the guest.
+Round 2: they swap jobs.
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 1 (4 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Fill in what each one expects.
 
-## 3. Explain it *(1 point)*
+| | Round 1 | Round 2 |
+|---|---|---|
+| **Dara** | | |
+| **Milo** | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+What is different from round 1 to round 2? ______________________________

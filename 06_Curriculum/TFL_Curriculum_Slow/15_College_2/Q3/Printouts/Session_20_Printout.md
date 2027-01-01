@@ -1,228 +1,103 @@
-# Session 20 Student Printout — Complementary Measures
+# Session 20 Printout — Consistency and Individual Differences
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 5.3: "Such differences remain meaningful only if the same underlying content and affective tendencies can still be followed with reasonable consistency."
 
----
+Preparation question: rank from smallest (rank 1) to largest: 14, 6, 22, 9, 17.
 
-## Today's question
+| Value | 14 | 6 | 22 | 9 | 17 |
+|---|---|---|---|---|---|
+| Rank | | | | | |
 
-**Complementary Measures: students propose a non-report measure and its assumptions?**
+## The Wrenfield two-session study (invented)
 
-## What I think before the session
+Participants W11–W16, two sessions a week apart, new clips each week.
+- **X** = persistence run (C1) for one high-intensity clip per session.
+- **Y** = end-of-session vividness rating (1–7).
+- **Z** = per-participant bias index (percentage points).
 
-Answer this **before** your teacher explains anything.
+| Participant | X S1 | X S2 | Y S1 | Y S2 | Z S1 | Z S2 |
+|---|---|---|---|---|---|---|
+| W11 | 7 | 6 | 4 | 6 | 12 | 9 |
+| W12 | 3 | 4 | 6 | 2 | 4 | 13 |
+| W13 | 5 | 3 | 2 | 5 | 20 | 18 |
+| W14 | 8 | 8 | 7 | 3 | 8 | 3 |
+| W15 | 2 | 2 | 3 | 7 | 16 | 6 |
+| W16 | 6 | 7 | 5 | 4 | 1 | 0 |
 
-My first answer to today's question:
+## Opening problem
 
-____________________________________________________________
+Without calculating: on X, do the same people come out high and low in both sessions? On Y?
 
-____________________________________________________________
+______________________________________________________________
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Key idea
 
-Why:
+- **Test–retest consistency:** the degree to which the same people keep the same order on a measure across two sessions.
+- **Spearman's ρ:** rank correlation: ρ = 1 − 6Σd² / (n(n² − 1)), with d the difference in a person's ranks across the two sessions (no ties in this course).
 
-____________________________________________________________
+> **Consistency threshold.** ρ ≥ 0.70 is an instructional convention for "reasonable consistency" in this course; Core 5.3 gives no number.
 
-## Words I need today
+Rank smallest = 1. Check: Σd = 0. Report ρ to two decimal places.
 
-**confabulation** — constructing the expectation after the outcome.
+Consistency is not validity.
 
-My own example: ____________________________________________________________
+## Worked example — X
 
-**prespecification** — recording what will be measured before the data exist.
+| Participant | S1 | S2 | Rank S1 | Rank S2 | d | d² |
+|---|---|---|---|---|---|---|
+| W11 | 7 | 6 | 5 | 4 | 1 | 1 |
+| W12 | 3 | 4 | 2 | 3 | −1 | 1 |
+| W13 | 5 | 3 | 3 | 2 | 1 | 1 |
+| W14 | 8 | 8 | 6 | 6 | 0 | 0 |
+| W15 | 2 | 2 | 1 | 1 | 0 | 0 |
+| W16 | 6 | 7 | 4 | 5 | −1 | 1 |
 
-My own example: ____________________________________________________________
+Σd² = 4; ρ = 1 − 24/210 = 0.89. Meets the convention.
 
-**blind coding** — scoring by somebody who does not know the condition.
+**Not licensed:** *"ρ = 0.89 shows that W14 is a person whose simulations persist more strongly than W15's."* Why not? ______________________________________________
 
-My own example: ____________________________________________________________
+## Practice — Y (together)
 
+| Participant | S1 | S2 | Rank S1 | Rank S2 | d | d² |
+|---|---|---|---|---|---|---|
+| W11 | 4 | 6 | | | | |
+| W12 | 6 | 2 | | | | |
+| W13 | 2 | 5 | | | | |
+| W14 | 7 | 3 | | | | |
+| W15 | 3 | 7 | | | | |
+| W16 | 5 | 4 | | | | |
 
-## Follow-along notes
+Σd² = ______ ρ = ______
 
-Last session ended on this sentence: "It is not modesty. It is what makes your result interpretable."
+## On your own — Z
 
-Today's idea, in my teacher's words:
+| Participant | S1 | S2 | Rank S1 | Rank S2 | d | d² |
+|---|---|---|---|---|---|---|
+| W11 | 12 | 9 | | | | |
+| W12 | 4 | 13 | | | | |
+| W13 | 20 | 18 | | | | |
+| W14 | 8 | 3 | | | | |
+| W15 | 16 | 6 | | | | |
+| W16 | 1 | 0 | | | | |
 
-____________________________________________________________
+Σd² = ______ ρ = ______ Meets the convention? ______
 
-____________________________________________________________
+What a study could say about between-person differences in bias from these data: ______________________________________________
 
-Today's idea, in my own words:
+What it could not say: ______________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A reaction-time measure with its mapping assumption stated.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An autonomic measure with its arousal assumption stated.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A measure proposed as objective with no assumptions named.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Propose two complementary measures and state the assumptions each brings.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Frame: "In [n] invented participants, [measure] kept / did not keep its order across [interval] (ρ = __, convention 0.70); this does / does not meet Core 5.3's condition …; it does not show ___."
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Four invented participants: S1 3, 9, 5, 1; S2 2, 8, 4, 7.
 
-____________________________________________________________
+1. ρ = ______ (show ranks and d)
+2. Does it meet the course convention? What does that let a study say about Core 5.3's condition?
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Any measure you add brings its own assumptions."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 20 | Student Printout
+   ______________________________________________

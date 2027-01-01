@@ -1,79 +1,46 @@
-# Lesson 16 Homework — The Long Chain Review
+# Lesson 16 Homework — The Maze
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 16 — The Long Chain Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An **invented entry** is an entry the story does not support. A whole row for a moment the story never describes is invented too. Our class rule (question mark): when the story does not say, write "? (the story does not say)" — it is honest and earns full credit.
 
-Name: ______________________   Date set: ________   Due: ________
+> Cedric walks into the Fernhill maze through the hedge arch. A sign says, "Find the bell in the middle." "I'll find it," he thinks. At the first fork he turns left and walks straight into a dead end. "Wrong way — go back," he thinks. Back at the fork, he turns right. Somewhere ahead he hears a bell ring. "The middle is that way," he thinks, and follows the sound. He comes out into the middle of the maze, where a girl is ringing the bell.
 
----
+**Trace A**
 
-## 1. Recall *(1 point)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the sign "Find the bell in the middle" | ? (the story does not say) | he'll find it | Find the bell in the middle — I'll find it. |
+| 2 | I'll find it | a dead end after turning left at the first fork | ? (the story does not say) | ? (the story does not say) | A dead end — wrong way, go back. |
+| 3 | wrong way, go back | after turning right, a bell ringing somewhere ahead | ? (the story does not say) | the middle is that way | I can hear the bell — the middle is that way. |
+| 4 | the middle is that way | the middle of the maze; a girl ringing the bell | ? (the story does not say) | ? (the story does not say) | I've found the middle and the bell! |
 
-Write the sentence Lesson 16 ended on, from memory:
+**Trace B**
 
-> "Next time: two chains that touch, and what that does."
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the sign "Find the bell in the middle" | he did this maze last summer | he'll find it | Find the bell in the middle — I'll find it. |
+| 2 | I'll find it | a dead end after turning left at the first fork | the left path was the way last time | he'll go back | A dead end — wrong way, go back. |
+| 3 | wrong way, go back | a rabbit runs into the hedge | rabbits live in the maze | it will come out again | The rabbit ran into the hedge. |
+| 4 | the rabbit ran into the hedge | after turning right, a bell ringing somewhere ahead | ? (the story does not say) | the middle is that way | I can hear the bell — the middle is that way. |
+| 5 | the middle is that way | the middle of the maze; a girl ringing the bell | he saw her at the gate | he'll win a prize | I've found the middle — I'll win a prize! |
+| 6 | I'll win a prize | the girl gives him a sticker | prizes are stickers here | he'll show it to everyone | I got a sticker for finding the bell. |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (1 point)
 
-____________________________________________________________
+Which trace is better?
 
-____________________________________________________________
+______________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Review with the term's longest traces compared for honest fading.
+Give one reason. Name the entry or row, and say what the story does or does not say.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________
 
-**Your teacher is looking for:** the class identifies invented inheritance in at least two traces
+## Task 3 (2 points)
 
-____________________________________________________________
+Give a second, different reason.
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **The Eight Row Trace**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

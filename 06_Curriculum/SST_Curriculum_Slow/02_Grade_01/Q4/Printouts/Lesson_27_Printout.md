@@ -1,82 +1,61 @@
-# Lesson 27 Student Printout: A Reply Is Not an Ending - Compare
+# Lesson 27 Printout — Guessing What the Job Will Do
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+The adult reads every line aloud. The child points, circles or says; the adult scribes anything said.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Adult reads: "In the Toy Vet game, Zara is the vet. Lulu's card says: 'The vet will sell me apples.' Is that something a vet does?"
+Child does: points to thumbs-up or thumbs-down.
 
-## Words I need today
+[Picture: Zara the zebra puppet in a white coat; next to her a guess card showing a red apple and coins]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+Two checks, in order:
+1. **Fits the job?** [Picture: white coat with thumbs-up / thumbs-down] — check before.
+2. **Match?** [Picture: two socks the same / two different socks] — check after. Every part must happen.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Fits the job is **not** the same as match.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Pip brings his toy rabbit. What happened: Zara looks at the rabbit, listens to its tummy and says, "Let me listen to his tummy." No bandage.
 
-## Guided practice
+| Card | Fits the job? | Match? |
+|---|---|---|
+| Pip: "The vet will say 'Let me look at his ear'." [Picture: ear] | yes | not a match — the ear part |
+| Lulu: "The vet will sell me apples." [Picture: apple and coins] | no | not a match |
+| Benny: "The vet will look at the rabbit and give it a bandage." [Picture: eye + bandage] | yes | not a match — the bandage part |
 
+## Practice
 
+Lulu brings a toy giraffe with a sore neck. What happened: Zara measures the neck with a ruler, then wraps a bandage round it.
 
-### Example one
+[Picture: Zara holding a ruler against a toy giraffe's long neck; a white bandage round the neck]
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Fits the job? (circle) | Match? (circle) |
+|---|---|---|
+| Pip: "The vet will put a scarf on its neck." [Picture: striped scarf] | yes · no | match · not a match |
+| Benny: "The vet will say 'Choo choo, all aboard!'" [Picture: train] | yes · no | match · not a match |
+| Lulu: "The vet will measure the giraffe's neck." [Picture: ruler] | yes · no | match · not a match |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Adult reads: "In the Ball Game, Benny is the goalkeeper. Pip is about to kick the ball." Then, after the cards: "What happened: Benny jumps, catches the ball and kicks it back to Pip."
 
-## My own work
+[Picture: Benny the bear in goalkeeper gloves in mid-jump, ball in his paws; Pip the penguin beside a ball line]
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Fits the job? | Match? | If not a match, circle the missing part |
+|---|---|---|---|
+| Lulu: "The goalkeeper will catch the ball and roll it back." [Picture: catching paws + ball rolling] | yes · no | match · not a match | [catch] [roll it back] |
+| Zara: "The goalkeeper will sell tickets." [Picture: tickets] | yes · no | match · not a match | [sell tickets] |
+| Pip: "The goalkeeper will jump." [Picture: jumping bear] | yes · no | match · not a match | [jump] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Adult reads: "Zara is the vet. Card: 'The vet will drive the bus.' Does it fit the job?" Child points: ☐ yes ☐ no
+2. Adult reads: "Card: 'The vet will look at the giraffe and give it a bandage.' The vet looked at the giraffe and gave it a bandage." Child points: ☐ match ☐ not a match

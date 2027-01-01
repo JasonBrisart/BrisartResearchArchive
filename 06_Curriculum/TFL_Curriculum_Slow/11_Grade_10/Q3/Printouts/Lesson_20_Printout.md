@@ -1,214 +1,126 @@
-# Lesson 20 Student Printout — Running The Investigation
-
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-
-Name: ______________________________    Date: ______________________
-
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
----
-
-## Today's question
-
-**Running The Investigation: students execute their repaired design and collect data?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The second run should produce fewer questions. If not, the repair missed."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A dated record with entries made during the run.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A record whose timestamps span the session.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A record written up from memory that evening.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Execute the investigation and produce a contemporaneous record.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+# Lesson 20 Printout — Repair and Record
+
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
+
+Name: ______  Date: ______
+
+## Opening problem — Team Osprey's record (13 March)
+
+Their protocol alternates start 8 and start 5 and counts the crossing roll.
+
+| Run | Time | Start | Faces in order | E after each roll | Count | Note |
+|---|---|---|---|---|---|---|
+| 1 | 10:31 | 8 | 3, 1, 6, 4, 4 | 7, 6, 7, 5, 3 | 5 | |
+| 2 | 10:32 | 5 | 4 | 3 | 1 | |
+| 3 | 10:32 | 8 | 6, 1, 4, 2, 5 | 9, 8, 6, 5, 3 | 5 | |
+| 4 | 10:33 | 5 | 3, 3 | 4, 3 | 2 | |
+| 5 | 10:34 | 8 | 1, 4, 2, 5 | 7, 5, 4, 2 | ~~4~~ 3 (14 March) | |
+| 6 | 10:35 | 5 | 5 | 3 | 1 | |
+| 7 | 10:36 | 8 | 2, 2, 4, 3 | 7, 6, 4, 3 | 4 | |
+| 8 | 10:37 | 5 | 6, 2, 3, 1 | 6, 5, 4, 3 | 4 | |
+| 9 | 10:52 | 5 | 3, 5 | 4, 2 | 2 | |
+| 10 | 10:52 | 5 | 3, 5 | 4, 2 | 2 | |
+| 11 | 10:52 | 5 | 3, 5 | 4, 2 | 2 | |
+| 12 | 10:52 | 5 | 3, 5 | 4, 2 | 2 | |
+
+Which entries would you not trust, and why? ______________________________________________
+
+## Key idea
+
+- **Repair:** each logged gap becomes a line that states a decision, not advice. Rerun the two-reader test. Keep a change list.
+- A **contemporaneous record** is a record written while the work happens, with nothing filled in afterwards.
+  - Faces written as they are rolled; a clock time for each run.
+  - Corrections: strike through once (old value readable), new value beside it, initials, date, reason.
+  - Odd events in the note column at the time. No neat copies.
+
+## Worked example
+
+Log entry: "Die landed leaning on the tray wall. Nothing in the protocol. Re-rolled."
+New line: "If the die leaves the tray or does not land flat, roll again. The re-roll replaces it; it is not an extra roll. Write 're-roll' in the note column."
+Change list: "Line 2a added — die off tray or not flat — from log entry 3."
+
+Not a repair: "Use a high start, such as 8." ("Such as" leaves the choice to the runner.)
+
+## Practice — repair Protocol F
+
+> 1. Conditions: low start and high start. Start at the high value first.
+> 2. Roll in the tray. Move E using the rules card: 1–3 down 1, 4–5 down 2, 6 up 1.
+> 3. Roll until E first falls below 4; count the roll that crosses.
+> 4. Do about 20 runs per condition, alternating conditions.
+> 5. Write every face and the count in the record table, in the column for that condition.
+> 6. Stop any run at 30 rolls (classroom convention).
+
+Use your Lesson 19 classification of Team Linnet's log. Write a repaired line for every gap the worked example has not already closed (a slip needs no line), and the Core 4.6 item the line fixes (O, X, C or N).
+
+| Linnet entry (or entries) | Repaired line | O, X, C or N |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+
+## On your own
+
+**Part 1 — change list for your protocol**
+
+| Line | Change made | Log entry that caused it |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+
+**Part 2 — record sheet** (contemporaneous: write as you roll)
+
+Protocol: ______________________ Date: ______ Recorder: ______ Roller: ______
+
+| Run | Time | Start | Faces in order | E after each roll | Count | Note |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+| 11 | | | | | | |
+| 12 | | | | | | |
+| 13 | | | | | | |
+| 14 | | | | | | |
+| 15 | | | | | | |
+| 16 | | | | | | |
+| 17 | | | | | | |
+| 18 | | | | | | |
+| 19 | | | | | | |
+| 20 | | | | | | |
+| 21 | | | | | | |
+| 22 | | | | | | |
+| 23 | | | | | | |
+| 24 | | | | | | |
+| 25 | | | | | | |
+| 26 | | | | | | |
+| 27 | | | | | | |
+| 28 | | | | | | |
+| 29 | | | | | | |
+| 30 | | | | | | |
+| 31 | | | | | | |
+| 32 | | | | | | |
+| 33 | | | | | | |
+| 34 | | | | | | |
+| 35 | | | | | | |
+| 36 | | | | | | |
+| 37 | | | | | | |
+| 38 | | | | | | |
+| 39 | | | | | | |
+| 40 | | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Which are contemporaneous-record practices? (a) writing each face right after rolling it (b) rewriting the record neatly at home (c) striking through a wrong count and adding initials, date and reason ______
+2. Repair as one protocol line: "Line 2 says 'roll the die'. Can I roll two dice to go faster?"
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Recorded as you go is the only kind that counts."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 20 | Student Printout
+   ______________________________________________

@@ -1,82 +1,64 @@
-# Lesson 29 Student Printout: A Careful Story Ending - Audit
+# Lesson 29 Printout — Trimming an Ending
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What matched? What do we still not know?
+> **For the adult.** Copy each ending onto a paper strip, one part per section, with a dotted line between parts. Read one part at a time with the picture beside it. The child points to parts the story did not show; you cut them off (adult scissors only). Kept parts go on the tray. Then add "We don't know yet ___" together.
 
-## What I think before the lesson
+Classroom convention (trim strip): the adult writes an ending on a paper strip in parts and reads each part; the child points to the parts the story did not show; the adult cuts them off. Parts kept = shown.
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+## Opening problem
 
-## Words I need today
+[Sunflower seed pictures from Lesson 28.] Gus says: "We don't know anything about this story." "Is that careful? What's the first half?"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The adult says: "Keep every part we can point to. Cut every part we can't. Then say what we don't know yet."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — the Garden picnic
 
-## Worked example : we do this together
+[Picture: Rosa and Tavi on a picnic blanket in the Garden; Rosa handing Tavi two carrots; Tavi's face drawn plain.]
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Part | Strip text (adult reads) | Keep or cut |
+|---|---|---|
+| 1 | Rosa shared her carrots with Tavi | keep — point to the carrots being handed over |
+| 2 | and Tavi was so happy | cut — face plain, words don't say it |
+| 3 | he sang all day | cut — no singing shown |
+| 4 | and they will share every day forever | cut — one day shown |
 
-## Guided practice
+Careful ending: "Rosa shared her carrots with Tavi. We don't know yet what they do next."
 
+## Practice — Momo's leaves (together)
 
+[Picture: Momo holding the rake beside one big pile of leaves.]
 
-### Example one
+| Part | Strip text (adult reads) | Keep or cut |
+|---|---|---|
+| 1 | Momo raked the leaves | [ ] |
+| 2 | into one big pile | [ ] |
+| 3 | and a hedgehog will sleep in it tonight | [ ] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+"Can we point to it?" — eye card or question card for each part. Then: "We don't know yet ___."
 
-### Example two : this one is different
+## On your own — Pip's tomatoes
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+[Picture: Pip holding 2 red tomatoes in the Garden; Momo beside him, paws empty.]
 
-## My own work
+| Part | Strip text (adult reads) | Keep or cut |
+|---|---|---|
+| 1 | Pip picked 2 tomatoes | [ ] |
+| 2 | and they were the biggest in the world | [ ] |
+| 3 | and Momo ate them | [ ] |
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Then: "Pip picked 2 tomatoes. We don't know yet ___." Scribe: ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+[Picture: Tavi carrying one sunflower seed packet.] Strip: "Tavi carried a seed packet" / "to plant a hundred sunflowers". "Which part do we keep? Which do we cut, and why?"
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Tomato strip — kept 1 ____ cut 2 ____ cut 3 ____
+> Second half said: ____
+> Cut a shown part, or kept a part because it was "nice"? ____
+> Exit ticket 1 ____ 2 ____

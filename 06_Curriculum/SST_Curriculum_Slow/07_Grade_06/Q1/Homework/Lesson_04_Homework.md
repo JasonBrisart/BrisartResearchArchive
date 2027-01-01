@@ -1,37 +1,36 @@
-# Lesson 4 Homework: State the Prediction - Transfer
+# Lesson 4 Homework — The Ferry Deckhand's Cards
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Mo, an invented deckhand on the Lakeside ferry, wrote five cards at 8:30 am about the day's first five arrivals at the pier, each with a confidence label.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Card | Expectation (written 8:30 am) | Label | Came true? |
+|---|---|---|---|
+| 1 | The 9:00 ferry will tie up by 9:02 | sure | yes |
+| 2 | The 10:00 ferry will tie up by 10:02 | sure | no (10:09) |
+| 3 | The 11:00 ferry will tie up by 11:02 | likely | yes |
+| 4 | The 12:00 ferry will tie up by 12:02 | unsure | yes |
+| 5 | The 1:00 ferry will tie up by 1:02 | unsure | no (1:15) |
 
-## 1. Recall *(1 point)*
+## Task 1 — Build the table (2 points)
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Label | Came true | Did not | Total |
+|---|---|---|---|
+| sure | | | |
+| likely | | | |
+| unsure | | | |
 
-## 2. The task *(2 points)*
+## Task 2 — Find the flaw (2 points)
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Mo's friend says: *Mo's unsure cards came true as often as his sure ones, so his labels are useless and he should stop writing them.*
+Give two reasons this argument goes too far.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+1. ____________________________________________
+2. ____________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 3 — When? (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+When must Mo write the label, and what is a label written later called?
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________

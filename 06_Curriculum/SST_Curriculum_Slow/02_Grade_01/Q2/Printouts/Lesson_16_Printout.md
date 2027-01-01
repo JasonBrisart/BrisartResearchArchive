@@ -1,82 +1,97 @@
-# Lesson 16 Student Printout: Changing a Guess - Review
+# Lesson 16 Printout — Counting With a Tally
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+The adult reads every line and acts the puppets. The child draws tally marks, points, circles or says.
 
-## What I think before the lesson
+## Opening problem — Lulu and Zara play catch
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+[Picture: Lulu the llama puppet and Zara the zebra puppet throwing a soft ball; the Guess Board with Lulu's card "Zara will pass it back."; six throw cards face down in a row]
 
-## Words I need today
+| Adult reads | Child does |
+|---|---|
+| "Before every throw, Lulu's card says 'Zara will pass it back.' After six throws, how could we find out how many of Lulu's guesses matched?" | Says. |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**Tally:** a mark for each one counted, in bundles of five. [Picture: four upright lines with a fifth line across them]
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+One mark per try. The three counts must add to the number of tries.
 
-## Worked example : we do this together
+## Worked example — Lulu's six throws
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Throw | What happened | Mark |
+|---|---|---|
+| 1 | [Picture: Zara passing the ball back to Lulu] | [two socks the same] match |
+| 2 | [Picture: Zara rolling the ball to Benny] | [two different socks] not a match |
+| 3 | [Picture: Zara passing the ball back to Lulu] | [two socks the same] match |
+| 4 | [Picture: Zara passing the ball back to Lulu] | [two socks the same] match |
+| 5 | [Picture: Ms Tully calling Zara away; the ball rolling past her] | [closed box] can't tell yet |
+| 6 | [Picture: Zara kicking the ball to the wall] | [two different socks] not a match |
 
-## Guided practice
+| Row | Tally | Count |
+|---|---|---|
+| match | \|\|\| | 3 |
+| not a match | \|\| | 2 |
+| can't tell yet | \| | 1 |
 
+3 + 2 + 1 = 6 throws. "3 of Lulu's 6 guesses matched."
 
+Not this: "Lulu is a good guesser." The tally does not say that.
 
-### Example one
+## Practice — Zara's beanbag turns
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Zara's card before every turn: "Benny will cheer."
 
-### Example two : this one is different
+| Turn | What happened | Mark |
+|---|---|---|
+| 1 | [Picture: Benny the bear puppet cheering, arms up] Benny cheers | |
+| 2 | [Picture: Benny cheering] Benny cheers | |
+| 3 | [Picture: Benny clapping, mouth closed] Benny claps but does not cheer | |
+| 4 | [Picture: Benny cheering] Benny cheers | |
+| 5 | [Picture: Benny cheering] Benny cheers | |
+| 6 | [Picture: an empty spot where Benny was; a tissue box by the door] Benny is out of the room fetching a tissue | |
+| 7 | [Picture: Benny looking out of the window, mouth closed] Benny says nothing and looks out of the window | |
+| 8 | [Picture: Benny cheering] Benny cheers | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Row | Tally | Count |
+|---|---|---|
+| match | | |
+| not a match | | |
+| can't tell yet | | |
 
-## My own work
+___ + ___ + ___ = ___ tries
 
-Draw the first guess, the new clue, and the next guess in order. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Ms Tully's songs
 
-### My work is complete when
+Benny's card before every song: "Ms Tully will play the drum."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Song | Picture | Adult reads |
+|---|---|---|
+| 1 | [Ms Tully the tortoise puppet beating a toy drum] | "Ms Tully plays the drum." |
+| 2 | [Ms Tully shaking toy bells] | "Ms Tully plays the bells." |
+| 3 | [Ms Tully beating the drum] | "Ms Tully plays the drum." |
+| 4 | [Ms Tully beating the drum] | "Ms Tully plays the drum." |
+| 5 | [a closed music book; the word "The End"] | "The story ends before song 5 starts." |
 
-## Compare with a partner
+| Row | Tally | Count |
+|---|---|---|
+| match | | |
+| not a match | | |
+| can't tell yet | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+___ + ___ + ___ = ___ songs
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: "Pip's card before each of four goes on the slide: 'Lulu will clap.' Lulu claps, claps, does not clap, claps."
 
-## Carry forward
+| Row | Tally | Count |
+|---|---|---|
+| match | | |
+| not a match | | |
+| can't tell yet | | |
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+___ + ___ + ___ = ___ goes

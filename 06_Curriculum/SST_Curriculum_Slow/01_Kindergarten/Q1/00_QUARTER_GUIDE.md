@@ -1,34 +1,79 @@
-# Quarter 1: Establish
+# Quarter 1 Guide — Guess, then See
 
-**01_Kindergarten** · SST: What Happened?
+**Kindergarten** · What Happened? · **Quarter 1** · **8 lessons of 20 minutes**
 
-## What is in this folder
-Teacher lessons, paired homework and printouts, project and rubric, quiz and key, test and key. Each role occupies the same source architecture slot; subject titles are SST-specific.
+## What this quarter teaches
 
-## The meetings
-- [Lesson 1: What the Story Says - Record](Lesson_01_What_the_Story_Says_Record.md)
-- [Lesson 2: What the Story Says - Explain](Lesson_02_What_the_Story_Says_Explain.md)
-- [Lesson 3: What the Story Says - Compare](Lesson_03_What_the_Story_Says_Compare.md)
-- [Lesson 4: What the Story Says - Transfer](Lesson_04_What_the_Story_Says_Transfer.md)
-- [Lesson 5: Before the Reveal - Audit](Lesson_05_Before_the_Reveal_Audit.md)
-- [Lesson 6: Before the Reveal - Repair](Lesson_06_Before_the_Reveal_Repair.md)
-- [Lesson 7: Before the Reveal - Integrate](Lesson_07_Before_the_Reveal_Integrate.md)
-- [Lesson 8: Before the Reveal - Review](Lesson_08_Before_the_Reveal_Review.md)
+Children who came through Pre-Kindergarten already put a guess in a BEFORE box, said "same" or "different" with their hands and held up a grey card when a story stopped. Quarter 1 takes those routines into words and longer stories, with the Puddle Lane puppets — Pip the penguin, Momo the monkey, Tavi the tortoise, Rosa the rabbit, and Gus the goose, who mixes things up and gets helped. Children put four cards in order even when a story is told back to front with "before" and "after" (Lesson 1); tell a guess from what the reveal showed by *when* it was said (Lesson 2); give the eye card only to what they can point to (Lesson 3); find what is unknown when a story stops or a page is missing in the middle, saying "We know ___. We don't know yet ___." (Lesson 4); and compare a guess with what happened exactly — close is not the same (Lesson 5). With all three cards they sort a whole story (Lesson 6), fix Gus's muddled retellings (Lesson 7) and take the cards to the pond (Lesson 8). Children are never scored on a guess of their own, and "same" is never praise.
 
-## Run it in this order
-Teach the numbered units in order. Distribute the matching printout before the hook and assign matching homework after the exit check. Give the quiz after the first half of the quarter, then the project and quarter test after the remaining units. Keep teacher keys separate. A failed prerequisite triggers targeted recovery before advancement.
+## Lessons
 
-## The pivot meeting of this quarter
-Before the Reveal - Audit connects the first strand to the second. Ask learners to preserve the earlier distinction rather than replace it with the new label.
+| # | Lesson | Question | What is new in this lesson |
+|---|---|---|---|
+| 1 | [First and Then](Lesson_01_First_And_Then.md) | Which happened first — even when the story tells it in a different order? | Four-box story strip; "before" and "after" in a back-to-front telling; "First ___, then ___, then ___, last ___." |
+| 2 | [A Guess Comes Before](Lesson_02_A_Guess_Comes_Before.md) | What is a guess, and when is it said? | The word reveal; cloud on the guess, eye on what the reveal showed; a guess is decided by when it is said, not by "I think" |
+| 3 | [Show Me Where](Lesson_03_Show_Me_Where.md) | How do we know something happened in the story? | "Show me where" test; question card for what a picture does not show (plans, feelings) |
+| 4 | [Known and Unknown](Lesson_04_Known_And_Unknown.md) | When a story stops early, or a page is missing in the middle, what do we know and what is unknown? | A missing middle page; the word unknown; the two-part frame "We know ___. We don't know yet ___." |
+| 5 | [Close Is Not the Same](Lesson_05_Close_Is_Not_The_Same.md) | Did what happened match the guess exactly — and is "nearly" the same? | Same / different shape cards; counting; near misses are different; "The guess said ___. The story showed ___." |
+| 6 | [Three Cards, One Story](Lesson_06_Three_Cards_One_Story.md) | Can we sort a whole story with all three cards? | Three questions in order (said it? point to it? otherwise question) across a four-picture story |
+| 7 | [Helping Gus Fix a Mix-Up](Lesson_07_Helping_Gus_Fix_A_Mix_Up.md) | What is wrong with this retelling? | Find-the-flaw in a spoken retelling: what happened told as the guess; an added reason; an eye card on a guess |
+| 8 | [A Guess at the Pond](Lesson_08_A_Guess_At_The_Pond.md) | Do the three cards work in a new place? | Transfer to the pond; three boats and an open ending; a matching guess did not make the boat go |
 
-## Do not move on until
-The learner can apply both strands in a new fictional case, point to the evidence, and name a real limitation. Quarter tests use their stated point totals; require at least 75 percent and correct scope/falsification gates where present. This is an editorial teaching convention, not a validated cut score.
+## Assessments
 
-## Errors to expect this quarter
-- A label substituted for evidence: ask for the exact statement or measurement.
-- An unknown treated as rejection or zero: preserve missingness explicitly.
-- A role treated as the whole person: restore the context.
-- A classroom illustration treated as validation: restate the scientific status.
+Every quiz and test item is given by one adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult. Each paper names its window; the lesson periods are not shortened. Nothing is scored from answers given in a group or in turn.
 
-## Honest data rule
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+| Assessment | When (window) | Length | Points | Paper |
+|---|---|---|---|---|
+| Quiz — Dot and Hopper at the Lily Pond Picnic | play-time blocks of the four days after Lesson 4 | 5 items, about 5 minutes per child, one-to-one | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Tibby and Bram at the Birch Street Bus Stop | play-time blocks of the week after Lesson 8 | two one-to-one sittings on different days (items 1–4, 5–8), about 5 minutes each | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Project — The Guess-and-See Story Strip | shown in Lesson 1; small-group play sessions after Lessons 5 and 7 (not scored); one-to-one sitting in the week after Lesson 8 (scored) | about 5 minutes per child scored | 25 | [Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
+
+Time budget: about 1 minute per item per child. One adult sees about five children in a 25-minute play-time block, so a class of 20 needs four blocks for the quiz and four for each test sitting (half that with two adults at two tables).
+
+Home play after every lesson is optional, about 5 minutes, never scored, with nothing to return.
+
+## Reading
+
+Children read nothing. The adult background in each lesson's "The idea" quotes these sections of *Simulation Synchronization Theory* (Brisart Research Archive, June 2025); no SST word or idea is said to children.
+
+| Section | Used in | What the adult should notice |
+|---|---|---|
+| SST 2.0 Core Mechanism | Lesson 2 | The manuscript's starting claim that expectations are formed before others respond; the lesson uses only the order: something said ahead, then a reveal. |
+| SST 2.1 Affective Simulation Engine | Lesson 2 | "forward-facing": the expectation comes before the outcome. |
+| SST 2.2 Real-Time Feedback Sampling | Lessons 3, 5, 6 | What is "sampled" is what actually happens; children practise "what the picture shows", and exact comparison with what was expected. |
+| SST 2.3 Prediction Error Detection | Lesson 5 | A mismatch between expected and observed; children compare two cards only, about objects and actions. |
+
+Lessons 1, 4, 7 and 8 rest on story-listening practice and teach no SST claim.
+
+## Materials to prepare
+
+- **Puppets:** Pip (penguin), Momo (monkey), Tavi (tortoise), Rosa (rabbit), Gus (goose). Assessment characters are pictures or simple puppets used only in their own paper: Dot the duck and Hopper the frog (quiz); Tibby the kitten and Bram the badger (test); Nell the hen and Otto the otter (project).
+- **Story cards, one set per child, kept all year:** cloud card (Lesson 2 printout), eye card (Lesson 2), question card (Lesson 3), same card and different card (Lesson 5).
+- **Story strips:** a 4-box strip per child (Lesson 1 printout); 2- and 3-box strips (Lessons 2, 5); a 5-box strip for the test; a 6-box strip for the project; one large class strip.
+- **Lesson 1:** picture cards A–M (Tavi's sand castle, Rosa's snack stand, Momo's block tower, Pip's hat and scarf); the play cloth; the Sunny Barn project cards for showing.
+- **Lesson 2:** Momo's toy box with a blue toy truck; a basket with two toy oranges; a box with a toy drum; a cup and a toy duck; picture cards as listed in the printout.
+- **Lesson 3:** the large "Tavi at the red slide" picture and small copies; "Rosa's plate" picture; a cardboard window for support.
+- **Lesson 4:** three picture stories as big cards — "The Sandbox Tower" and "Rosa's Sun Hat" (each with page 2 torn out) and "The Snack Stand Question" (page 4 blank) — and the 2-page "Swing Question"; sentence cards for the adult to read.
+- **Lesson 5:** guess–reveal pairs (ducks, swings, ball and bench, spade, apples, puddle, buckets); 5 counters per child.
+- **Lesson 6:** the four "Rainy Morning at Puddle Lane" pictures; the three "Sandbox Dig" pictures; a three-column sorting mat.
+- **Lesson 7:** swing-story cards, bell-story cards, the pine-cone pair, the juice–water exit pair.
+- **Lesson 8:** a water tray (or a blue cloth) with a paper lily pad and paper reeds; three toy or paper boats; pond picture cards; a towel.
+- **Quiz:** a lidded tin with paper grapes; the picnic cards, Hopper's log picture and the two short books listed on the paper; a standing folder as a screen.
+- **Test:** a box bus with a door flap and seven small figures; the bus-stop pictures, the fruit-cart book, the bus-ride story, Gus's two cards, the two guess–reveal pairs and the fountain pictures listed on the paper; a screen.
+
+## Printing
+
+| Lesson | Print |
+|---|---|
+| 1 | Printout per child (4-box strip and cards A–M); one Home play sheet per child; one set of Sunny Barn project cards for showing |
+| 2 | Printout per child (cloud and eye card templates on card stock; pictures); Home play |
+| 3 | Printout per child (question card on card stock); one large "Tavi at the red slide" picture for the class; Home play |
+| 4 | Printout per child; one big-card copy of each of the three stories; Home play |
+| 5 | Printout per child (same and different cards on card stock; 3-box comparing strip); Home play |
+| 6 | Printout per child (sorting mat); one large set of the "Rainy Morning" pictures; Home play |
+| 7 | Printout per child; Home play |
+| 8 | Printout per child; Home play |
+| Quiz | One paper per child (it is the child's record grid); one set of the quiz pictures per station |
+| Test | One paper per child (it is the child's record grid, with both sittings); one set of the test pictures per station |
+| Project | One project sheet per adult; one rubric per adult; the six Sunny Barn cards and a 6-box strip per station |

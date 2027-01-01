@@ -1,82 +1,73 @@
-# Lesson 28 Student Printout: A Reply Is Not an Ending - Transfer
+# Lesson 28 Printout — When the Game Ends
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+The adult reads every line aloud. The child points or says; the adult scribes anything said.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Adult reads: "The tidy-up bell rings. Lulu hangs up the apron. Pip says, 'Shopkeeper Lulu, give me apples!' Lulu says, 'The game is finished. I'm Lulu.' Is Lulu still the shopkeeper?"
+Child does: says or points.
 
-## Words I need today
+[Picture: a small bell ringing; Lulu the llama with no apron; the apron on a hook; Pip the penguin holding out button money]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+When the game ends, the job is over. We say **was … in the game**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Card | Means |
+|---|---|
+| [Picture: open book] **Right** | the story tells us it is true now |
+| [Picture: apron on a hook] **Not right now** | true in the game, but the game is over |
+| [Picture: closed book] **The story doesn't say** | the story stops before we find out |
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+After the bell:
 
-## Guided practice
+| Sentence | Card |
+|---|---|
+| "Lulu was the shopkeeper in the game." | Right |
+| "Lulu is the shopkeeper." | Not right now |
+| "Lulu is a llama." | Right |
+| "Lulu will be shopkeeper tomorrow." | The story doesn't say |
 
+## Practice
 
+Adult reads: "Benny is the goalkeeper in the Ball Game. Ms Tully calls, 'Snack time!' Benny takes off his gloves. Zara says, 'Goalkeeper, pass the crackers!' Benny says, 'I'm Benny now.'"
 
-### Example one
+[Picture: goalkeeper gloves on the floor; Benny the bear at a snack table with a plate of crackers]
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Sentence (after snack is called) | Right | Not right now | Doesn't say |
+|---|---|---|---|
+| "Benny was the goalkeeper in the Ball Game." | ☐ | ☐ | ☐ |
+| "Benny is the goalkeeper." | ☐ | ☐ | ☐ |
+| "Benny is a bear." | ☐ | ☐ | ☐ |
+| "Benny will be goalkeeper on Friday." | ☐ | ☐ | ☐ |
 
-### Example two : this one is different
+Say together a better way for Zara to ask: "Benny, pass the crackers!"
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+Adult reads: "Zara is the captain in the Pirate game. She calls, 'Sail to the island!' Then Ms Tully rings the tidy-up bell. Zara puts the captain's hat in the dress-up box."
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: a captain's paper hat going into a dress-up box; Zara the zebra beside it]
 
-### My work is complete when
+| Sentence | Right | Not right now | Doesn't say |
+|---|---|---|---|
+| A. "Zara was the captain in the Pirate game." | ☐ | ☐ | ☐ |
+| B. "Zara is a zebra." | ☐ | ☐ | ☐ |
+| C. "Zara will play pirates again next week." | ☐ | ☐ | ☐ |
+| D. "Captain Zara is giving orders at snack time." | ☐ | ☐ | ☐ |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Adult reads: "Which sentence fixes D?" Child points:
+☐ "Zara is still the captain."  ☐ "Zara was the captain in the Pirate game."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads each sentence. "The bell has rung." Child points to a card.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "Lulu is the shopkeeper." ☐ Right ☐ Not right now ☐ Doesn't say
+2. "Lulu was the shopkeeper in the shop game." ☐ Right ☐ Not right now ☐ Doesn't say

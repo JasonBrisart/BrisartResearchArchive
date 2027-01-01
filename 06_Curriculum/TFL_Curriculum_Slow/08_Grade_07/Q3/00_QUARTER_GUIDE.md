@@ -1,108 +1,75 @@
-# Quarter 3 — Apply
+# Quarter 3 Guide — Testing The Distinction Honestly
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **8 lessons of 45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 2 built the year's argument: how long a simulation persisted is not, by itself, evidence that it was accurate. Quarter 3 asks how to test claims about records honestly. Students write counter-results before a deck is opened, learn that pooled tables can hide sets that disagree, open a deck that seems to go against the argument and report it in full with alternative explanations and its selection rule, and keep claims about a pattern apart from claims about one card. They then read where the Core does connect fit with what happens next (mismatch, Core 2.1 and 3.1) so the argument is not overstated, design a record sheet that could support fair judgements, hold outside claims to the Core's scope limits, and finish by auditing a fictional study report. Every record is invented; no data are collected from anyone.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Contradiction_Mechanics.md` | Lesson 17 — Contradiction Mechanics |
-| `Lesson_18_Counting_The_Breaks.md` | Lesson 18 — Counting The Breaks |
-| `Lesson_19_When_My_Data_Disagrees.md` | Lesson 19 — When My Data Disagrees |
-| `Lesson_20_Persistence_Is_Mechanical.md` | Lesson 20 — Persistence Is Mechanical |
-| `Lesson_21_Closing_The_Log.md` | Lesson 21 — Closing The Log |
-| `Lesson_22_Presenting_Your_Data.md` | Lesson 22 — Presenting Your Data |
-| `Lesson_23_Is_That_What_This_Is_For.md` | Lesson 23 — Is That What This Is For |
-| `Lesson_24_The_Mechanism_Review.md` | Lesson 24 — The Mechanism Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
-
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 17 | `Lesson_17_Contradiction_Mechanics.md` | Contradiction Mechanics | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_Counting_The_Breaks.md` | Counting The Breaks | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_When_My_Data_Disagrees.md` | When My Data Disagrees | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_Persistence_Is_Mechanical.md` | Persistence Is Mechanical | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_Closing_The_Log.md` | Closing The Log | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_Presenting_Your_Data.md` | Presenting Your Data | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_Is_That_What_This_Is_For.md` | Is That What This Is For | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Mechanism_Review.md` | The Mechanism Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Contradiction Mechanics | `Lesson_17_Contradiction_Mechanics.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: Counting The Breaks | `Lesson_18_Counting_The_Breaks.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: When My Data Disagrees | `Lesson_19_When_My_Data_Disagrees.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: Persistence Is Mechanical | `Lesson_20_Persistence_Is_Mechanical.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: Closing The Log | `Lesson_21_Closing_The_Log.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: Presenting Your Data | `Lesson_22_Presenting_Your_Data.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: Is That What This Is For | `Lesson_23_Is_That_What_This_Is_For.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Mechanism Review | `Lesson_24_The_Mechanism_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [17 — What Would Count Against It?](Lesson_17_What_Would_Count_Against_It.md) | Before we look, what result would show a claim was wrong? | Counter-results judged genuine, vague or impossible; slips sealed for the Quayside Deck |
+| [18 — Pooling Records](Lesson_18_Pooling_Records.md) | What happens when small records are added together? | Pooled tables by adding counts; why averaging percents fails; a pool can hide sets that disagree |
+| [19 — When The Data Disagrees](Lesson_19_When_The_Data_Disagrees.md) | What do we do with a deck that seems to go against our argument? | Opening the Quayside Deck (90% against 30%); honest reporting, alternative explanation, selection |
+| [20 — A Rate Is Not A Verdict](Lesson_20_A_Rate_Is_Not_A_Verdict.md) | Does a 90% row rate tell us whether this card was right? | Pattern claims and case claims; which record supports each; card Q21 |
+| [21 — Where Mismatch Matters](Lesson_21_Where_Mismatch_Matters.md) | Does the Core say fit with the world never affects a simulation? | Mismatch marked window by window; the Core 2.1 table row; mismatch kept apart from accuracy |
+| [22 — Designing A Fair Record](Lesson_22_Designing_A_Fair_Record.md) | What must a record contain before persistence and accuracy can be judged? | A ten-column record design with a filling rule and a reason for each column |
+| [23 — Claims The Distinction Cannot Carry](Lesson_23_Claims_The_Distinction_Cannot_Carry.md) | Can this year's idea be used to judge real people's thoughts? | Scope limits (Core 5.4, 5.2) applied to an advert, a poster and a headline |
+| [24 — Auditing A Study Report](Lesson_24_Auditing_A_Study_Report.md) | What is wrong with this report, and what should it have said? | A four-fault audit of a report on the Tram Depot Deck; rewriting the conclusion |
 
+Terms introduced: counter-result (17); pooled table (18); alternative explanation, selection (19); pattern claim, case claim (20); mismatch (21); record design (22); scope limit (23). Recalled from Grade 6 in Lesson 19: overclaim, bounded conclusion.
 
-## The pivot lesson of this quarter
+## Assessments
 
-**Lesson 21 — Closing The Log.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+| Assessment | When | Length | Points | Paper | Key / rubric |
+|---|---|---|---|---|---|
+| Quarter 3 Quiz | own short period after Lesson 20 | 15 minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Quiz key](Quiz/Q3_Quiz_KEY.md) |
+| Quarter 3 Test | own period after Lesson 24 | 45 minutes | 46 | [Q3 Test](Test/Q3_Test.md) | [Test key](Test/Q3_Test_KEY.md) |
+| Quarter 3 Project — The Pilot Boat Report | set Lesson 17; Step 1 due at the start of Lesson 19; due after Lesson 24, before the test | about three hours across the quarter | 25 | [Project brief](Project/Q3_Project.md) | [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Do not move on until
+Homework after every lesson: about 20 minutes, 5 points, always on a new invented case from the Fernmouth Allotments and Library; answers are in each lesson's Homework notes.
 
-- **Lesson 17:** every student has a plot showing drop and recovery
-- **Lesson 18:** every student compares the pooled number with their prediction
-- **Lesson 19:** every student describes a poorly fitting case precisely
-- **Lesson 20:** every example is low-stakes and non-clinical
-- **Lesson 21:** every student's final matrix uses at least sixteen entries
-- **Lesson 22:** every student presents all three elements
-- **Lesson 23:** every student sorts at least eight correctly
-- **Lesson 24:** the class handles at least nine of twelve correctly
+## Reading
 
-## Errors to expect this quarter
+All from the Core Edition (Temporal Feedback Loop — Core Edition). Students meet these as short printed quotations; they do not read whole sections.
 
-| Lesson | Students will | Correct it by |
+| Section | Used in | What it is used for |
 |---|---|---|
-| 17 | describe the recovery as stubbornness | Reframe mechanically: suppressed, then re-entered. Not a personality. |
-| 18 | adjust their prediction after seeing the result | Collect predictions in writing before trials begin. |
-| 19 | invent a reason the case does not count | Remove the option: you may describe it, you may not dismiss it. |
-| 20 | offer a personally distressing example | Acknowledge briefly, do not analyse, redirect to a school or game example. |
-| 21 | discover gaps too late to fill | Audit the log at the end of every quarter, not only here. |
-| 22 | present the matrix without the disconfirmer | Ask for it in front of the room, every time. |
-| 23 | put everything inside because the framework feels universal | Offer the reliable outside items: years, identity, groups, brain wiring. |
-| 24 | reintroduce instant deletion | Point at the recovery data every time it appears. |
+| Core 2.1 Core Variables (second table, Predictive simulation row) | 21; Test item 5 | "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely." — the honest boundary of the year's claim |
+| Core 2.3 Affective Salience as Gain Control | 17, 19, 21, 23, 24 | E(t) "functions exclusively as a persistence condition" and adds no content — why a deck gap is not evidence about content |
+| Core 2.5 Core Integration and Persistence Structure | 21 | The persistence rule, recalled |
+| Core 3.1 Stability, Recurrence, and Escalation | 21 | The phrase "the degree of alignment or mismatch between simulation and incoming input" only; the regimes are Grade 8 |
+| Core 3.4 Variable Closure and Boundary Conditions (Simulation coding row) | 22 | Why the Sim(t) column must hold an identifiable entry |
+| Core 4.4 Minimal Empirical Outline; Core 4.6 Scope of Empirical Specification | 22 (background) | The Core fixes no observational scheme; our sheet is a classroom record |
+| Core 5.1 Quantifying Simulation Strength | 19, 20 | Strength "is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior" |
+| Core 5.2 Limits of Introspective Report | 20, 22, 23 | Report "cannot bear the full interpretive weight of the model on its own" |
+| Core 5.4 Scope and Interpretive Limits | 23; Test item 7; project | "local mechanistic framework describing short-timescale recursive integration"; "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." |
 
-## Honest data rule
+Classroom conventions used this quarter (all labelled in every file where they appear): θ = 5; the run-counting rule; the 0–10 coding scale (Lesson 22); the identifiability rule; the accuracy rule; the prospective rule; the 4-window cut-off; row rates to the nearest whole percent.
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+## Materials to prepare
+
+- **Lesson 17:** the Quayside envelope (print the 20 cards from the Lesson 19 printout, seal them in a large envelope marked QUAYSIDE DECK — DO NOT OPEN BEFORE LESSON 19); one small envelope per pair for sealing slips; project briefs (Part A only).
+- **Lesson 18:** calculators.
+- **Lesson 19:** the Quayside envelope and the pairs' sealed envelopes; the project data sheet (Part B), handed out only after Step 1 slips are collected.
+- **Lesson 20:** one copy of card Q21 per pair, outcome box covered with a sticky note (outcome: *left at 16:55 after a fog delay*); scissors.
+- **Lesson 21:** three coloured pencils per student.
+- **Lesson 22:** one A3 copy of the design table per group of four.
+- **Lesson 23:** the three items enlarged on A3.
+- **Lesson 24:** highlighters in two colours.
+
+## Printing
+
+| Lesson | Print per student | Also print |
+|---|---|---|
+| 17 | [Printout 17](Printouts/Lesson_17_Printout.md), [Homework 17](Homework/Lesson_17_Homework.md), project brief Part A | Quayside cards for the sealed envelope (from Printout 19) |
+| 18 | [Printout 18](Printouts/Lesson_18_Printout.md), [Homework 18](Homework/Lesson_18_Homework.md) | — |
+| 19 | [Printout 19](Printouts/Lesson_19_Printout.md), [Homework 19](Homework/Lesson_19_Homework.md), project data sheet (Part B) | — |
+| 20 | [Printout 20](Printouts/Lesson_20_Printout.md), [Homework 20](Homework/Lesson_20_Homework.md) | Q21 cards, one per pair |
+| 21 | [Printout 21](Printouts/Lesson_21_Printout.md), [Homework 21](Homework/Lesson_21_Homework.md) | — |
+| 22 | [Printout 22](Printouts/Lesson_22_Printout.md), [Homework 22](Homework/Lesson_22_Homework.md) | A3 design table, one per group |
+| 23 | [Printout 23](Printouts/Lesson_23_Printout.md), [Homework 23](Homework/Lesson_23_Homework.md) | A3 copies of the three items |
+| 24 | [Printout 24](Printouts/Lesson_24_Printout.md), [Homework 24](Homework/Lesson_24_Homework.md) | — |
+| Quiz | [Q3 Quiz](Quiz/Q3_Quiz.md) | — |
+| Test | [Q3 Test](Test/Q3_Test.md) (print item 1(b) on a new page if possible) | — |

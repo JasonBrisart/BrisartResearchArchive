@@ -1,79 +1,38 @@
-# Lesson 21 Homework — Closing The Log
+# Lesson 21 Homework — Lulu's Swarm Record
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 21 — Closing The Log · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lulu Okafor keeps bees at the Fernmouth Allotments. One of her hives has swarmed. This invented record follows her Sim(t): 'the swarm will settle in the apple tree'.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules (classroom conventions, not manuscript values): θ = 5; a simulation is carried into the next window when E(t) is at or above θ and no different Sim(t) replaces it.
 
----
+**Mismatch** is incoming input that does not fit the active Sim(t) while that simulation is still active. Mark each window **fits**, **mismatch** or **no bearing**.
 
-## 1. Recall *(1 point)*
+| Window | E(t) | Input in this window | Mark |
+|---|---|---|---|
+| 1 | 9 | bees streaming towards the orchard | |
+| 2 | 9 | a cluster forming on an apple branch | |
+| 3 | 8 | a gust of wind; nothing visible | |
+| 4 | 7 | scout bees circling the plum tree by the fence | |
+| 5 | 6 | the cluster on the apple branch growing | |
 
-Write the sentence Lesson 21 ended on, from memory:
+Outcome record: the swarm settled in the plum tree.
 
-> "That is a real dataset that you collected properly."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Mark every window in the table.
+
+## Task 2 (1 point)
+
+Was the simulation still active in window 5? Give the reason from the rule.
+
+____________________________________________________________
+
+## Task 3 (2 points)
+
+Someone writes: *'Because the swarm went to the plum tree, the simulation must have stopped at window 4.'* Explain what is wrong with this, using the record and the outcome.
 
 ____________________________________________________________
 
 ____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Final log audit, totals computed, and the four-box matrix rebuilt on the full set.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's final matrix uses at least sixteen entries
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **Presenting Your Data**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.

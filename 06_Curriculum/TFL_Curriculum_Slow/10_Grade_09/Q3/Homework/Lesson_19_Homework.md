@@ -1,79 +1,31 @@
-# Lesson 19 Homework — Measurable Or Not
+# Lesson 19 Homework — The Tide Clock Puzzle
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 19 — Measurable Or Not · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The invented study.** In an invented puzzle study, adult volunteers watch drawings of a harbour tide-clock. Some faces clearly show high tide, some clearly show low tide, and some are ambiguous. For each face the player presses **high tide** or **not yet**. Some players first read an instruction sheet saying ‘the tide is usually early’; others get no sheet. Part-way through some rounds a notice appears: ‘gauge broken’. All records are invented.
 
-Name: ______________________   Date set: ________   Due: ________
+Bins: **A** observable sign (recordable and makes a Core 4.4 tendency visible) · **B** recordable but tied to something else · **C** not recordable.
 
----
+## Task 1 — Sort four signs (2 points)
 
-## 1. Recall *(1 point)*
+| Sign | Bin | Tendency (i), (ii), (iii) or none | Reason |
+|---|---|---|---|
+| H1 The share of ambiguous faces called ‘high tide’ by players who read the ‘usually early’ sheet, compared with players who got no sheet | | | |
+| H2 The player's height | | | |
+| H3 Whether ‘high tide’ calls on ambiguous faces stop within two faces after the ‘gauge broken’ notice | | | |
+| H4 The player's persistence threshold θ | | | |
 
-Write the sentence Lesson 19 ended on, from memory:
+## Task 2 — The gap (1 point)
 
-> "Obtainable means somebody could actually do it."
+Which of the three Core 4.4 tendencies does none of H1–H4 make visible?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — Fill the gap (2 points)
 
-____________________________________________________________
+Propose one sign for the Tide Clock study that would make that tendency visible. Say what would be recorded and what would be compared.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Judge eight proposed observables and justify four rejections.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student rejects at least three unobtainable proposals
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **What The Relation Does Not Say**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

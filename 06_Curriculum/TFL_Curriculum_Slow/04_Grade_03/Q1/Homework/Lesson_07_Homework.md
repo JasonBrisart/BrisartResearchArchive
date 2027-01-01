@@ -1,79 +1,38 @@
-# Lesson 7 Homework — The Invisible Right Now
+# Lesson 7 Homework — The Picnic
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 7 — The Invisible Right Now · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Instant:** one single point in a story, not a stretch of time. A card's line 1 names one instant ("when …"), never a stretch ("during …").
 
-Name: ______________________   Date set: ________   Due: ________
+Greta has a picnic in a field on Sunday. At 12:00 she opens the jam sandwiches and a wasp lands on the jam. She remembers that wasps love sweet things. She expects more wasps to come. "Wasps — lid on the jam!" she thinks. At 1:00 the first raindrop lands on her arm and she sees a dark cloud overhead. She remembers that the bus home leaves at 1:30. She expects heavy rain soon. "Rain — pack the blanket, quick!" she thinks.
 
----
+A card someone wrote:
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 7 ended on, from memory:
-
-> "Even the boring moments are built out of three things."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three reconstructions of entirely routine moments.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three routine reconstructions with genuine final lines
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Right Now Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Moment card | Greta |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | Greta at the picnic |
+| 2 Noticed | a wasp on the jam and a raindrop on her arm |
+| 3 Remembered | wasps love sweet things; the bus leaves at 1:30 |
+| 4 Expected | more wasps; heavy rain soon |
+| 5 Right now | "Rain — pack the blanket, quick!" |
 
-You may revise and resubmit this once.
+## Task 1 (1 point)
+
+What is wrong with this card?
+
+______________________________________________
+
+## Task 2 (2 points)
+
+Write two "who and when" lines, each naming one instant.
+
+Instant 1: ______________________________________
+
+Instant 2: ______________________________________
+
+## Task 3 (2 points)
+
+Which of your two instants does the line 5 "Rain — pack the blanket, quick!" belong with? Why?
+
+______________________________________________

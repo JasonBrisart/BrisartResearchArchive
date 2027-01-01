@@ -1,19 +1,16 @@
-# Lesson 19 Home Activity: A Job for This Game - Compare
+# Lesson 19 Home Play — Swap the Tea Towel
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Assign one fictional character two game jobs. Draw the game label beside each job. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy, a tea towel and a cup.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. Pretend café: the soft toy wears the tea towel as the waiter's apron. The grown-up at home holds the cup and is the customer. The toy "brings tea" to the grown-up.
+2. Now swap: the grown-up takes the tea towel and the toy holds the cup. "We swapped. Swap means give each other your jobs."
+3. Ask the child: "Who will bring the tea now?" (The grown-up — the tea towel moved.)
+4. Ask: "Who brought the tea before we swapped?" (The toy.)
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Talk only about the toy and the pretend café.

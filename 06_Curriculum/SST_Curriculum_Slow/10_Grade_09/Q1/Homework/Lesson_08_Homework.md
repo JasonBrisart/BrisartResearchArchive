@@ -1,37 +1,31 @@
-# Lesson 8 Homework: Sampling External Feedback - Review
+# Lesson 8 Homework — Grounded or Validated?
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+## Task 1 (2 points)
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Place each quotation on the ladder (no test reported / test proposed / result reported), or write *describes the manuscript itself*.
 
-## 1. Recall *(1 point)*
+| | Quotation | Section | Placement |
+|---|---|---|---|
+| (a) | "Larger deviations from predicted feedback yield higher affective prediction error and stronger neural responses" (a hypothesis) | Appendix C.1 | |
+| (b) | "Future studies using techniques with higher temporal resolution—such as EEG or MEG—may better isolate prediction error signals during social feedback processing" | 5.2 | |
+| (c) | "It also opens empirical pathways" | 6.0 | |
+| (d) | "These applications illustrate SST’s ability to bridge experimental, clinical, and social domains by making testable predictions grounded in affective neuroscience and real-time simulation dynamics." | 4.0 | |
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+An invented community-radio trailer says: *Tonight: the validated science of who you are — SST explained.*
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+Rewrite it as a bounded status statement. Quote SST 5.1 and say what Appendix C is.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________________________________________________________________________
 
-## 3. Explain it *(1 point)*
+______________________________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (1 point)
 
-## 4. Carry forward *(1 point)*
+An invented library poster says: *SST: backed by published studies.* The manuscript does list references. Why is the poster still an overclaim?
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

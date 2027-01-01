@@ -1,79 +1,47 @@
-# Lesson 2 Homework — Counting The Breaks
+# Lesson 2 Homework — Kept, Revised or Let Go
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 2 — Counting The Breaks · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tilda Brask is the council's timetable officer. She is checking the departure board at the Larkfield Green bus stop.
 
-Name: ______________________   Date set: ________   Due: ________
+Sim A: ‘the number 6 will arrive at 16:10’. A′: ‘the number 6 will arrive at 16:18’. B: ‘the number 9 will be the next bus to stop here’.
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the board shows "6 — 16:10" | A | agrees | 3 |
+| 2 | the board changes to "6 — 16:18" | A | contradicts | 5 |
+| 3 | a bus engine somewhere behind the church | A′ | unclear | 5 |
+| 4 | the board changes to "6 — cancelled" | A′ | contradicts | 7 |
+| 5 | the board shows "9 — 16:25" | B | agrees | 5 |
+| 6 | a single-decker turns into the road | B | unclear | 5 |
+| 7 | the board changes to "9 — delayed" | B | contradicts | 6 |
+| 8 | the single-decker parks at the far stop | B | unclear | 6 |
 
-## 1. Recall *(1 point)*
+The rule (classroom convention, not a manuscript value): ‘After a contradiction, look at the next window only: the same content → kept; A′ → revised; no A or A′ → let go.’ If the contradiction is in the last window, the outcome is "not shown".
 
-Write the sentence Lesson 2 ended on, from memory:
+## Task 1 — Three outcomes (3 points)
 
-> "You tested a claim instead of accepting it."
+For each contradiction, give the outcome and the Sim(t) code in the next window that decides it.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Contradiction in window | Sim(t) in the next window | Outcome |
+|---|---|---|
+| 2 | | |
+| 4 | | |
+| 7 | | |
 
-____________________________________________________________
+## Task 2 — Why not "revised"? (1 point)
 
-____________________________________________________________
+A friend says the outcome after window 4 is "revised, because Tilda is still expecting a bus". Explain in one or two sentences why that is not right.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-A three-break trial in pairs, pooled, compared against predictions.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 — The Core's two words (1 point)
 
-**Your teacher is looking for:** the class has a pooled number and each student compared it
+The Core uses two words for letting go. Name both, give a section for each, and say what the Core tells us about whether they differ.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **Persistence Or Recurrence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

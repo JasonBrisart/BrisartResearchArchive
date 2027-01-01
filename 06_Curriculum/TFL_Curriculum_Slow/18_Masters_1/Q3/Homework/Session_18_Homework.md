@@ -1,79 +1,38 @@
-# Session 18 Homework — Human Subjects And Institutional Duty
+# Session 18 Homework — Auditing RS-18
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 3** · **90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 3**
-**Follows:** Session 18 — Human Subjects And Institutional Duty · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+All studies, teams and numbers are invented.
 
-Name: ______________________   Date set: ________   Due: ________
+**Railway Signal Task (study conventions).** A train approaches a junction; the participant types a sealed prediction of which of three routes the signal will set. *The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.* Stakes of 1 or 5 tokens are set by the program from a schedule fixed before the session.
 
----
+**Definitions you need.** A **deviation** is any difference between the preregistration and what was done; classified disclosed/undisclosed and consequential/inconsequential. **Confirmatory status:** a claim keeps it only if the test behind it ran as registered or every deviation is disclosed and inconsequential. In this course, an undisclosed deviation removes confirmatory status from the claims it touches as reported, even if it later proves inconsequential; disclosing it with a reanalysis showing the verdict unchanged restores the status. Convention 11: *Two planned looks, each tested at α = .025 — a conservative classroom convention (an even split of .05).*
 
-## 1. Recall *(1 point)*
+Core 4.6: "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
 
-Write the sentence Session 18 ended on, from memory:
+**RS-18 preregistration (a study team's; excerpt).** H1: higher stakes lengthen persistence runs (Core 4.1, "Persistence"); paired test on participant means. Planned looks at n = 40 and n = 120, each at α = .025; stop at 40 only if p < .025. *Probes every 12 seconds — a study convention.* Mist levels coded '1' and '2'.
 
-> "This is the difference between a design and a study."
+**RS-18 report (excerpt).**
+- 'At the interim look (n = 40) the stakes effect was significant (p = .031), so we stopped and report support for H1.'
+- Mist levels are called 'light' and 'heavy' throughout; a footnote gives the mapping (light = 1, heavy = 2).
+- The abstract gives N = 41; an erratum posted later corrects it to 40.
+- Not mentioned in the report: for the last 8 participants the probe timer was set to 10 seconds instead of 12. The team's own reanalysis without those 8 participants gives the same verdict at the interim look.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Simulation** (200,000 studies with no true effect; z-tests on the cumulative data): the registered scheme (looks at 40 and 120, each at α = .025) has a false-positive rate of .045; the rule the team actually followed (stop at 40 if p < .05, otherwise test at 120 at α = .025) has .068.
 
-____________________________________________________________
+## Task 1 (3 points)
 
-____________________________________________________________
+(a) Did the team stop as its preregistration required? Explain with the numbers. (1 point)
+(b) What do the two simulated rates say about the claim of support? (1 point)
+(c) Classify the early stop on both axes. (1 point)
 
-## 2. The task *(2 points)*
+## Task 2 (4 points)
 
-Complete the compliance checklist and state whether the design is hypothetical.
+(a) Classify the relabelled mist levels, the abstract typo and the probe-timer change on both axes, with a reason each. (3 points)
+(b) State what the course's rule says about the probe-timer change as reported, and what would change that. (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (3 points)
 
-**Your teacher is looking for:** every design is correctly labelled hypothetical or approved
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 19 is **What This Design Cannot See**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(a) Which of the report's claims keep confirmatory status? (1 point)
+(b) What should the team report now, and what are its two options for testing H1 properly? Which is cleaner, and why? (2 points)

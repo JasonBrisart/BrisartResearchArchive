@@ -1,108 +1,81 @@
-# Quarter 2 — Build
+# Quarter 2 — The Commitments
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **8 lessons of 50 minutes**
 
-**Grade 10** · The Gate and the Guarantees
-**Lessons 9–16** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 1 examined one claim, the gate. Quarter 2 reads what the Core as a whole commits to: the four central commitments of Core 1.0 and the five defining conditions of Core 3.4. Students compare the Core's four commitments with the Exploratory Edition's five and meet the edition-scope tension (Core 5.4 against the Exploratory claims about identity, groups and altered states). They use Core 4.6 to rule proposed adaptations in or out, sort statements into commitments, predictions, classroom conventions and Exploratory-only claims, write counter-observations for the Core 4.1 predictions, audit an invented handout that promises more than either edition, and finish by answering critics' objections from the text with honest concessions. The recurring material is invented: the Quayside and Pierhead model specifications, the Northgate bus-timetable proposals, the Tiller Lab tables, the Harbourside club handout and the Fenwick library proposal.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_09_The_Guarantee_Set.md` | Lesson 9 — The Guarantee Set |
-| `Lesson_10_Convergence_Is_Not_Guaranteed.md` | Lesson 10 — Convergence Is Not Guaranteed |
-| `Lesson_11_Violating_A_Guarantee.md` | Lesson 11 — Violating A Guarantee |
-| `Lesson_12_Ranking_The_Guarantees.md` | Lesson 12 — Ranking The Guarantees |
-| `Lesson_13_Guarantees_Versus_Predictions.md` | Lesson 13 — Guarantees Versus Predictions |
-| `Lesson_14_The_Missing_Guarantee.md` | Lesson 14 — The Missing Guarantee |
-| `Lesson_15_Guarantees_Under_Challenge.md` | Lesson 15 — Guarantees Under Challenge |
-| `Lesson_16_The_Guarantee_Review.md` | Lesson 16 — The Guarantee Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
-
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 9 | `Lesson_09_The_Guarantee_Set.md` | The Guarantee Set | `Printouts/Lesson_09_Printout.md` | `Homework/Lesson_09_Homework.md` |
-| 10 | `Lesson_10_Convergence_Is_Not_Guaranteed.md` | Convergence Is Not Guaranteed | `Printouts/Lesson_10_Printout.md` | `Homework/Lesson_10_Homework.md` |
-| 11 | `Lesson_11_Violating_A_Guarantee.md` | Violating A Guarantee | `Printouts/Lesson_11_Printout.md` | `Homework/Lesson_11_Homework.md` |
-| 12 | `Lesson_12_Ranking_The_Guarantees.md` | Ranking The Guarantees | `Printouts/Lesson_12_Printout.md` | `Homework/Lesson_12_Homework.md` |
-| 13 | `Lesson_13_Guarantees_Versus_Predictions.md` | Guarantees Versus Predictions | `Printouts/Lesson_13_Printout.md` | `Homework/Lesson_13_Homework.md` |
-| 14 | `Lesson_14_The_Missing_Guarantee.md` | The Missing Guarantee | `Printouts/Lesson_14_Printout.md` | `Homework/Lesson_14_Homework.md` |
-| 15 | `Lesson_15_Guarantees_Under_Challenge.md` | Guarantees Under Challenge | `Printouts/Lesson_15_Printout.md` | `Homework/Lesson_15_Homework.md` |
-| 16 | `Lesson_16_The_Guarantee_Review.md` | The Guarantee Review | `Printouts/Lesson_16_Printout.md` | `Homework/Lesson_16_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q2_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_09_Printout.md` |
-| 3 | Teach Lesson 9: The Guarantee Set | `Lesson_09_The_Guarantee_Set.md` |
-| 4 | Decide on homework | `Homework/Lesson_09_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_10_Printout.md` |
-| 6 | Teach Lesson 10: Convergence Is Not Guaranteed | `Lesson_10_Convergence_Is_Not_Guaranteed.md` |
-| 7 | Decide on homework | `Homework/Lesson_10_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_11_Printout.md` |
-| 9 | Teach Lesson 11: Violating A Guarantee | `Lesson_11_Violating_A_Guarantee.md` |
-| 10 | Decide on homework | `Homework/Lesson_11_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_12_Printout.md` |
-| 12 | Teach Lesson 12: Ranking The Guarantees | `Lesson_12_Ranking_The_Guarantees.md` |
-| 13 | Decide on homework | `Homework/Lesson_12_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q2_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_13_Printout.md` |
-| 16 | Teach Lesson 13: Guarantees Versus Predictions | `Lesson_13_Guarantees_Versus_Predictions.md` |
-| 17 | Decide on homework | `Homework/Lesson_13_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_14_Printout.md` |
-| 19 | Teach Lesson 14: The Missing Guarantee | `Lesson_14_The_Missing_Guarantee.md` |
-| 20 | Decide on homework | `Homework/Lesson_14_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_15_Printout.md` |
-| 22 | Teach Lesson 15: Guarantees Under Challenge | `Lesson_15_Guarantees_Under_Challenge.md` |
-| 23 | Decide on homework | `Homework/Lesson_15_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_16_Printout.md` |
-| 25 | Teach Lesson 16: The Guarantee Review | `Lesson_16_The_Guarantee_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_16_Homework.md` |
-| 27 | Collect the project | `Project/Q2_Project.md` |
-| 28 | **Quarter 2 test** | `Test/Q2_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [9 — Four Commitments](Lesson_09_Four_Commitments.md) | What does the Core say it is committed to, and what does each commitment rule out? | Close reading of Core 1.0; each commitment paired with the model it forbids; checking the Quayside specification line by line |
+| [10 — Four or Five?](Lesson_10_Four_Or_Five.md) | How do the Core's commitments differ from the Exploratory Edition's, and why does that matter? | Edition crosswalk; first meeting with the scope tension; reporting an Exploratory-only claim |
+| [11 — Five Defining Conditions](Lesson_11_Five_Defining_Conditions.md) | Which changes to the loop would mean it is no longer TFL? | Variants judged against Core 3.4's conditions and structural requirements; a threshold calculation showing a parameter change is not a lost condition |
+| [12 — Permitted Adaptations](Lesson_12_Permitted_Adaptations.md) | Which changes does Core 4.6 allow, and which does it forbid? | Three-step rulings with both Core 4.6 lists; a change in a permitted category that still eliminates a protected element |
+| [13 — Commitment, Prediction or Convention?](Lesson_13_Commitment_Prediction_Or_Convention.md) | What kind of statement is this, and what would bear on it? | Four-bin sort with a decision ladder; *classroom convention* defined formally; what kind of evidence bears on each kind |
+| [14 — What Would Count Against It?](Lesson_14_What_Would_Count_Against.md) | For each Core 4.1 prediction, what observation would count against it? | Writing counter-observations that keep the prediction's conditions; reading an invented results table where one row counts against and one does not bear on the prediction |
+| [15 — Promises Not Made](Lesson_15_Promises_Not_Made.md) | What does a reader expect TFL to promise that neither edition does? | Auditing and rewriting an overclaiming handout; the no-numbers tension as the source of most overclaims |
+| [16 — Answering an Objection](Lesson_16_Answering_An_Objection.md) | How do you answer an objection from the text without just repeating the claim? | Four-part written rebuttals with real concessions; peer scoring as practice |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quiz (Lessons 9–12) | own short period after Lesson 12 | 15 minutes | 20 | [Q2 Quiz](Quiz/Q2_Quiz.md) | [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test (Lessons 9–16) | own period after Lesson 16 | 50 minutes | 46 | [Q2 Test](Test/Q2_Test.md) | [Key](Test/Q2_Test_KEY.md) |
+| Project: The Adaptation Ruling | set Lesson 9, due after Lesson 16 | about three weeks, mostly homework time | 25 | [Q2 Project](Project/Q2_Project.md) | [Rubric](Project/Q2_Project_RUBRIC.md) |
+| Homework | after each lesson | about 25 minutes each | 5 each | linked from each lesson | answers in each lesson's Homework notes |
 
-**Lesson 13 — Guarantees Versus Predictions.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+The edition-scope tension (Core 5.4 against Exploratory 1.0 and 4.3–4.7) is taught in Lesson 10 and assessed in quiz item 2 and test item 2. The no-numbers tension is revisited in Lessons 12, 15 and 16 and assessed in test items 3 and 5(c), 5(f).
 
-## Do not move on until
+## Reading
 
-- **Lesson 9:** every student recalls at least six
-- **Lesson 10:** every student articulates the falsifiability argument
-- **Lesson 11:** every student produces four genuine violating observations
-- **Lesson 12:** every student ranks and justifies two
-- **Lesson 13:** every student sorts at least six correctly
-- **Lesson 14:** every student lists three absent guarantees with reasons
-- **Lesson 15:** every student defends two specifically
-- **Lesson 16:** the class recalls at least six and produces four violations
+Teachers read these before the quarter; students meet the passages on their printouts.
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | What to notice |
 |---|---|---|
-| 9 | recall the guarantees as a list without meaning | Ask for one consequence per guarantee rather than the wording. |
-| 10 | read the absence as a weakness | Run the argument: what would it take to defend universal resolution? |
-| 11 | write a violation that could never be observed | Apply the test: could somebody check that with real measurements? |
-| 12 | rank by importance rather than exposure | Ask which would be easiest to catch out. |
-| 13 | treat every guarantee as an empirical prediction | Ask what kind of evidence would bear on each. |
-| 14 | list guarantees that are actually present | Check each against the list before accepting it. |
-| 15 | defend by restating the guarantee | Require engagement with the challenge. |
-| 16 | recall guarantees without violations | Require the violation for every guarantee named. |
+| Core 1.0 Introduction | 9, 10, 13 | the sentence beginning "Its central commitments are fourfold" |
+| Core 2.1 Core Variables | 9, 15, 16 | the belief prior row ("Cross-cycle constraint, not a momentary variable"); windows as "bounded cycles" with no length |
+| Core 2.4 Belief as Structural Prior | 9, 16 | the belief prior is not a per-cycle stage |
+| Core 2.5 Core Integration and Persistence Structure | 11, 12, 13, 15 | parameters named without values; "only as a notational summary" |
+| Core 3.1 Stability, Recurrence, and Escalation | 15 | three regimes, including escalation |
+| Core 3.3 Conditions of Discernibility | 16 | tracing affective intensity "in principle" |
+| Core 3.4 Variable Closure and Boundary Conditions | 11, 12 | five defining conditions; four structural requirements; no row for the belief condition |
+| Core 4.1 Affective Salience and Persistent Thought | 13, 14, 16 | three predictions, each with "expected to" and a stated condition |
+| Core 4.2 Belief-Congruent Perception | 13, 16 | revision or suppression "depending on the remaining affective support" |
+| Core 4.4 Minimal Empirical Outline | 14, 15, 16 | "interpretive contours rather than as a fixed observational scheme" |
+| Core 4.5 Distinguishing Criteria | 10 | the comparison with simpler accounts is a Core claim |
+| Core 4.6 Scope of Empirical Specification | 12, 15, 16 | the permitted and not-permitted lists; renderings are illustrative |
+| Core 5.4 Scope and Interpretive Limits | 10, 15 | the exclusions, and the words "on its own" |
+| Core 6.1 Closing Statement | 14, 15, 16 | "falsifiable", with no list of conditions |
+| Exploratory 1.0 Introduction | 10 | five founding commitments; the fourth has no Core partner |
+| Exploratory 2.1, 2.2, 2.5 | 15, 16 | hippocampus and Minfo(t); integration placed where "cortical and subcortical signals converge"; the lens image |
+| Exploratory 3.6 | 11 | "no additional undeclared variables are introduced" |
+| Exploratory 4.3, 4.4, 4.5, 4.6, 4.7 | 10, 13, 15 | identity convergence, observational resolution, intrusive loops (and unresolved cycles reinforcing affective support), social synchronization, altered states: Exploratory-only |
 
-## Honest data rule
+## Materials to prepare
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+- Lesson 9: copies of the project sheet; board space for a four-column table.
+- Lesson 10: two highlighter colours per pair.
+- Lesson 11: one set of variant cards (P, Q, R, S, T, U) per group of three, cut from the printout.
+- Lesson 12: optional green and red ruling cards (seven categories, six protected elements) for students who need the support.
+- Lesson 13: one set of the twelve statement cards per pair, cut out; four labelled sorting areas.
+- Lesson 15: one copy of each edition per group of four for searching.
+- Lesson 16: peer-scoring cards (on the printout).
+- Quiz and test: one paper per student; keys kept by the teacher.
+
+## Printing
+
+| Lesson | Print per student | Also print |
+|---|---|---|
+| 9 | [Printout](Printouts/Lesson_09_Printout.md), [Homework](Homework/Lesson_09_Homework.md) | [Project sheet](Project/Q2_Project.md) |
+| 10 | [Printout](Printouts/Lesson_10_Printout.md), [Homework](Homework/Lesson_10_Homework.md) | — |
+| 11 | [Printout](Printouts/Lesson_11_Printout.md), [Homework](Homework/Lesson_11_Homework.md) | variant cards, one set per group |
+| 12 | [Printout](Printouts/Lesson_12_Printout.md), [Homework](Homework/Lesson_12_Homework.md) | — |
+| Quiz | [Q2 Quiz](Quiz/Q2_Quiz.md) | — |
+| 13 | [Printout](Printouts/Lesson_13_Printout.md), [Homework](Homework/Lesson_13_Homework.md) | statement cards, one set per pair |
+| 14 | [Printout](Printouts/Lesson_14_Printout.md), [Homework](Homework/Lesson_14_Homework.md) | — |
+| 15 | [Printout](Printouts/Lesson_15_Printout.md), [Homework](Homework/Lesson_15_Homework.md) | — |
+| 16 | [Printout](Printouts/Lesson_16_Printout.md), [Homework](Homework/Lesson_16_Homework.md) | — |
+| Test | [Q2 Test](Test/Q2_Test.md) | — |

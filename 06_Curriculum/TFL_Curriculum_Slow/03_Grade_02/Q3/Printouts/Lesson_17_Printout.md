@@ -1,214 +1,71 @@
-# Lesson 17 Student Printout — The Pattern Break
+# Lesson 17 Printout — One Surprise
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Picture card A.** A tower of five blocks: four yellow blocks at the bottom, one green block on top. Pip the hedgehog stands beside it with his paws in the air and a speech bubble: "Oh!"
 
-## Today's question
+**Adult reads:** "Pip watched four yellow blocks go on. Then a green one. Why did Pip say 'Oh'?"
+**Child does:** points at the block that made Pip say "Oh".
 
-**The Pattern Break: students record how expectations survive a single contradiction?**
+## Key idea
 
-## What I think before the lesson
+A **surprise** is when what happens is not what someone expected (our Grade 1 word).
 
-Answer this **before** your teacher explains anything.
+Our class rule: **A surprise is a time when the Happened box is different from the Expected box.**
 
-My first answer to today's question:
+| Expected | Happened | Surprise? |
+|---|---|---|
+| yellow | green | yes — the boxes are different |
+| yellow | yellow | no — the boxes are the same |
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+Mr Reyes's after-school music club. Pip has come every week. Dot joined in week 6.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| | First song in the weeks they came | Week 7: Expected | Week 7: Happened | Surprise? |
+|---|---|---|---|---|
+| Pip | weeks 1–6: 👏 👏 👏 👏 👏 👏 (Clapping Song every week) | Clapping Song | Drum Song | yes |
+| Dot | week 6: 👏 (Clapping Song) | Clapping Song | Drum Song | yes |
 
-Why:
+Week 8:
+- Pip remembers 6 Clapping and 1 Drum. Pip expects the **Clapping Song**.
+- Dot remembers 1 Clapping and 1 Drum. Dot expects the **Drum Song**.
 
-____________________________________________________________
+"Pip expects the Clapping Song, but Dot expects the Drum Song." The same one surprise changed Dot's expectation and did not change Pip's. Both are reasonable.
 
-## Words I need today
+## Practice
 
-**compare** — put two things side by side and say how they differ.
+Ms Ama's Thursday story time ends with a sticker. Moss got a star sticker on 9 Thursdays. Dot came on Thursday 9 (star). On Thursday 10 everyone got a moon sticker.
 
-My own example: ____________________________________________________________
+**Adult reads** each box. **Child does:** writes yes or no in the last column.
 
-**evidence** — the thing you point at to show your answer is right.
+| | What they remember before Thursday 10 | Thursday 10: Expected | Thursday 10: Happened | Surprise? |
+|---|---|---|---|---|
+| Moss | ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ (9 stars) | star | moon | ______ |
+| Dot | ⭐ (1 star) | star | moon | ______ |
 
-My own example: ____________________________________________________________
+Sentence starter: "On Thursday 10, ______ expected ______ but ______ happened, so it was a surprise."
 
-**change** — when an expectation is different the second time.
+## On your own
 
-My own example: ____________________________________________________________
+Hollis Bakery puts a cherry on top of every cupcake.
 
+| Cupcake | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Pip's cupcakes | 🍒 | 🍒 | 🍒 | 🍒 | 🍒 | no cherry |
+| Moss's cupcakes | 🍒 | no cherry | | | | |
 
-## Follow-along notes
+**Adult reads:** "Each of them expected a cherry on the last cupcake."
 
-Last lesson ended on this sentence: "Next time: how many times it takes to change an expectation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The count drops at card six and recovers by seven.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Most students expect circle again immediately after the square.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A tally completed from memory after all nine cards.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Nine-card tally showing the drop and the recovery.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. **Child does:** ticks the box under each last cupcake that was a surprise. Pip ☐  Moss ☐
+2. **Child does:** circles who has more reason to still expect a cherry next time. **Pip / Moss**
+3. **Child does:** finishes the sentence (or says it for the adult to write): "Pip has seen ______ cherries and ______ no-cherry."
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One break did not change it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 17 | Student Printout
+1. **Adult reads:** "On Monday Dot expected the hall door to be open. It was shut. Was it a surprise for Dot?" **Child does:** circles **yes / no** and points to the two boxes. Expected: open · Happened: shut
+2. **Adult reads:** "Pip kept expecting the Clapping Song after week 7, so week 7 was not a surprise." **Child does:** circles **true / not true**.

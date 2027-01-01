@@ -1,79 +1,42 @@
-# Lesson 30 Homework — The Whole Comparison
+# Lesson 30 Homework — The Village Hall Clock
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 30 — The Whole Comparison · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+> **Story card — The Village Hall Clock.**
+> Mrs Lark and Mr Penn remember that the clock in the village hall always hangs above the stage. On Saturday morning they both look above the stage for the time, and the wall is empty. It is a surprise for both of them. Mr Penn goes home. Mrs Lark stays, and sees two workers carry the clock to the back wall and hang it there. On Sunday, Mrs Lark looks at the back wall for the time. Mr Penn looks above the stage.
 
-## 1. Recall *(1 point)*
+**Before the surprise**
 
-Write the sentence Lesson 30 ended on, from memory:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Mrs Lark** | ? | the clock always hung above the stage | the clock will be above the stage | she looks above the stage for the time |
+| **Mr Penn** | ? | the clock always hung above the stage | the clock will be above the stage | he looks above the stage for the time |
 
-> "Next year: all of this fits into one single moment."
+**After the surprise**
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Mrs Lark** | the empty wall above the stage, and two workers carrying the clock to the back wall | the clock always hung above the stage | (Task 1) | she looks at the back wall for the time |
+| **Mr Penn** | the empty wall above the stage | the clock always hung above the stage | (Task 1) | he looks above the stage |
 
-____________________________________________________________
+## Task 1 (2 points)
 
-____________________________________________________________
+**Adult reads:** "Fill the two Expected boxes in the After the surprise part."
 
-## 2. The task *(2 points)*
+**Child does:** Write a few words in each box.
 
-Full cycle: build, swap, check, repair, read one finding aloud.
+## Task 2 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+**Adult reads:** "Who updated? What was the new clue?"
 
-**Your teacher is looking for:** every student reads a finding naming a cause
+**Child does:** ______ updated. The new clue was ______________________.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Whose expectation stuck?"
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** ______________________

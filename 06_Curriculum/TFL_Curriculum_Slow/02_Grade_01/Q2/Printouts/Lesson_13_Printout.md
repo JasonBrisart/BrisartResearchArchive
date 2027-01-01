@@ -1,210 +1,71 @@
-# Lesson 13 Student Printout — Two Sources
+# Lesson 13 Printout — The Take-Away Test
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line. The child covers cards, points, circles or says. Cut out the dark cover cards (one per pair).
 
----
+## Opening problem
 
-## Today's question
+Mr Fennel expects a long queue outside Fennel's Bakery.
 
-**Two Sources: students find expectations with more than one source?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Start at the expectation and walk back."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Expected a test because of the calendar and because the teacher hinted.
-
-| Step | What I write |
+| Card | Colour |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| [picture] The "Free Bun Day" sign is in his window | yellow (Notice) |
+| [picture] Last Free Bun Day the queue reached the corner | blue (Remember) |
+| [picture] The shop door is green | yellow (Notice) |
 
-Why this is a valid example:
+| Adult reads | Child does |
+|---|---|
+| "Does Mr Fennel need all three cards?" | Says yes or no. |
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Take-away test**: covering one card to see if the expectation still makes sense without it.
+How: cover one card. Say the expectation again. Still exactly the same sense? Then that card was **not a source**.
+The card the expectation **needs most** is the one whose covering takes away the most.
 
-### Example one
+## Worked example
 
-The case: Expected rain from the sky and from the forecast.
+| Card covered | Still the same sense? | Source? |
+|---|---|---|
+| The "Free Bun Day" sign | No: no reason for a long queue today | Yes |
+| Last Free Bun Day the queue reached the corner | Less: some people, not a long queue | Yes |
+| The shop door is green | Yes, exactly the same | No |
 
-What was there before: ____________________________________________________________
+Needs most: the sign.
 
-What happened: ____________________________________________________________
+## Practice — Lulu at the pond
 
-How they relate: ____________________________________________________________
+Expect (green): Lulu expects the ducks to swim over to her.
 
-### Example two — this one is different
+| Card covered | Still the same sense? | Source? |
+|---|---|---|
+| [yellow] Lulu's hat is yellow | yes / no / less | yes / no |
+| [yellow] Lulu is holding a bag of bread | yes / no / less | yes / no |
+| [blue] The ducks always swim over when someone holds bread | yes / no / less | yes / no |
 
-The case: Inventing a second source to fill the box.
+## On your own — Pip at the Hollyhock Lane stop
 
-Is this an example of today's idea?    YES  /  NO
+Expect (green): Pip expects the bench to be wet.
 
-What is missing:
+| Card covered | Still the same sense? | Source? |
+|---|---|---|
+| [yellow] Pip sees that the rain has just stopped | yes / no / less | yes / no |
+| [yellow] Nia's bus is blue | yes / no / less | yes / no |
+| [blue] The bench stays wet for a long time after rain | yes / no / less | yes / no |
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Circle the card that is not a source." | Circles one card. |
+| "Which card does Pip need most? Why?" | Points and says why. |
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three expectations, each traced to two contributing memories.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Sometimes more than one memory feeds the same expectation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 13 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| Tess expects her ice lolly to melt fast. **A**: the sun is blazing on the bench where she sits. **B**: her lolly stick is made of wood. **C**: last time it was this hot, her lolly melted before she finished it. 1. "Point to the card that is not a source." | Points: **A** / **B** / **C** |
+| 2. "We cover card A. Does Tess still expect her lolly to melt fast in exactly the same way?" | Says yes or no. |

@@ -1,214 +1,77 @@
-# Lesson 12 Student Printout — Collecting Evidence
+# Lesson 12 Printout — Look First, Then Decide
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads: "I pulled two pears out of my bag. My bag is mostly pears!"
+Child does: say what you would want to do before you believe it.
 
-## Today's question
+## Key idea
 
-**Collecting Evidence: students gather evidence deliberately before making a claim?**
+> **Our class rule:** Turn over every card in the record before you say the claim.
 
-## What I think before the lesson
+Say the counting line **before** you turn the cards. "Taller than 4" means more than 4: a 4 does not count.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+Dot's bean pots after two weeks. Dot decided first that "door pots grow best". Counting line: **taller than 4 cm**.
 
-____________________________________________________________
+| Window pots (cm) | 5 ✓ | 6 ✓ | 4 ✗ | 7 ✓ | 6 ✓ | 5 ✓ |
+|---|---|---|---|---|---|---|
+| **Door pots (cm)** | **3 ✗** | **4 ✗** | **2 ✗** | **5 ✓** | **3 ✗** | **4 ✗** |
 
-____________________________________________________________
+Window: **5 of 6** taller than 4 cm. Door: **1 of 6**.
+Claim: **More window pots grew taller than 4 cm.**
+Dot showed only the door pot at 5 cm and the window pot at 4 cm. She did not look at the other ten.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Cut-out cards. Print this page and the next one back to back (or copy the bottom table onto the backs by hand), so each card shows only the place on its front and only the height on its back. Cut along the lines; lay the cards place side up.
 
-Why:
+**Fronts (place only)**
 
-____________________________________________________________
+| Window | Window | Window | Window | Window | Window |
+|---|---|---|---|---|---|
+| **Door** | **Door** | **Door** | **Door** | **Door** | **Door** |
 
-## Words I need today
+**Backs (height only — mirrored, so each height lands behind its own card when printed back to back)**
 
-**compare** — put two things side by side and say how they differ.
+| 5 cm | 6 cm | 7 cm | 4 cm | 6 cm | 5 cm |
+|---|---|---|---|---|---|
+| **4 cm** | **3 cm** | **5 cm** | **2 cm** | **4 cm** | **3 cm** |
 
-My own example: ____________________________________________________________
+## Practice
 
-**evidence** — the thing you point at to show your answer is right.
+Moss's toy cars on the ramp. Moss decided first that "small wheels roll further". He showed only the small-wheel car at 50 cm and the big-wheel car at 35 cm. Counting line: **further than 40 cm**.
 
-My own example: ____________________________________________________________
+Child does: tick (✓) each car that rolled further than 40 cm.
 
-**change** — when an expectation is different the second time.
+| Big wheels (cm) | 40 | 55 | 35 | 50 | 45 |
+|---|---|---|---|---|---|
+| tick | | | | | |
+| **Small wheels (cm)** | **30** | **50** | **25** | **35** | **30** |
+| tick | | | | | |
 
-My own example: ____________________________________________________________
+Big wheels: ____ of 5.  Small wheels: ____ of 5.
+Claim: More ______________ cars rolled further than 40 cm.
+What did Moss do wrong? ______________________________
 
+## On your own
 
-## Follow-along notes
+Pip's bubble wands. Pip decided first that "big wands make more bubbles". He showed only the small-wand blow of 8 and the big-wand blow of 10. Counting line: **more than 8 bubbles**.
 
-Last lesson ended on this sentence: "A question mark is honest. Inventing evidence is not."
+| Small wand (bubbles) | 9 | 12 | 8 | 11 |
+|---|---|---|---|---|
+| tick | | | | |
+| **Big wand (bubbles)** | **3** | **10** | **4** | **2** |
+| tick | | | | |
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Three observations collected, then a claim drawn from them.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A claim narrower than expected because the evidence was thin.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim written first with evidence found afterwards.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Evidence-first task: collect three observations, then write one claim they support.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Small wand: ____ of 4.  Big wand: ____ of 4.
+Claim: More ______________ blows made more than 8 bubbles.
+What did Pip do wrong? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Collecting first stops you deciding first."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 12 | Student Printout
+1. Say our class rule for a record.
+2. Four cards, counting line "taller than 4 cm": **6, 4, 5, 3**. How many are taller than 4 cm? ____

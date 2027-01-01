@@ -1,83 +1,65 @@
-# Lesson 4 Student Printout: State the Prediction - Transfer
+# Lesson 4 Printout — The Character's Words or the Reader's Guess?
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+"Juniper looked up at the grey clouds." What did Juniper expect? Where does the story show her saying it?
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+- **Character's words**: the story shows the character saying or writing it.
+- **Reader's guess**: an idea the reader works out that the story does not show the character saying.
+- **Character's words rule (classroom convention, not from SST):** "Only the character's own words go on the expectation card. A reader's guess goes in the 'My guess' box."
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Story page: Getting Ready (Saturday 1, before the market opens)
 
-## Follow-along notes
+1. Juniper looked up at the grey clouds.
+2. Juniper said, "I think 20 cups will sell before noon."
+3. Tobias lined up his blue stones at the front.
+4. Tobias whispered, "Mrs Plum will smile at these."
+5. Dot opened the notebook at 8:40.
+6. Marisol polished her bell twice.
+7. Fennick said, "The bell will ring at 9:00."
+8. Dot tapped her pencil.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+| Sentence | Which line? | What the line shows | Mark | Where it goes |
+|---|---|---|---|---|
+| Tobias expected Mrs Plum to smile. | 4 | Tobias whispering the words | Character's words | Expectation card |
+| Juniper expected rain. | 1 | Juniper looking at clouds — no words | Reader's guess | My guess box |
+| Marisol expected a big crowd. | 6 | Marisol polishing her bell — no words | Reader's guess | My guess box |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice
 
-## Guided practice
+"Fennick expected the bell at 9:00."
 
+Line __ shows ______ (saying / doing) ______________________.
+So it is the (character's words / a reader's guess).
 
+## On your own
 
-### Example one
+1. "Dot expected a busy day." Character's words or reader's guess? ____________ Line: ___
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+2. Fill in one card and one box.
 
-### Example two : this one is different
+| Expectation card |
+|---|
+| Who said it: ______________ Line: ___ |
+| Their words: "_______________________________________" |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| My guess box |
+|---|
+| I guess that ______________________________________ (from line ___) |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Character's words or reader's guess? Give the line number.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Sentence | Words or guess? | Line |
+|---|---|---|
+| Juniper expected 20 cups to sell before noon. | | |
+| Tobias expected to sell all his blue stones. | | |

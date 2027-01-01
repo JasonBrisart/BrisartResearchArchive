@@ -1,228 +1,83 @@
-# Session 27 Student Printout — Final Preparation
+# Session 27 Printout — Protecting the Defining Conditions
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Copy Core 3.4's five defining conditions.
 
----
+1. ______________________  2. ______________________  3. ______________________
+4. ______________________  5. ______________________
 
-## Today's question
+## Key idea
 
-**Final Preparation: students address the weaknesses the practice final revealed?**
+- **Core 3.4:** "The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release."
+- **Core 4.6, permitted:** "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
+- **Core 4.6, not permitted:** "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
+- A block that is the only rendering of a defining condition may be shortened, not removed. Every permitted cut has a Core 4.6 category and a cost to the claim.
+- **Convention 14:** "Time budgets (Sessions 27, Q4 test, Q4 project) are invented constraints; keys accept any set of cuts that meets the budget and removes no Core 3.4 defining condition or Core 4.6 non-permitted item."
+- **Convention 10 (detection):** "Classroom model: an episode lasting d seconds, probes every k seconds, onset equally likely at any moment. Probability that at least one probe falls inside the episode = d/k if d < k, and 1 if d ≥ k."
 
-## What I think before the session
+## The Quillon Street protocol (invented), 60 minutes
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Now you know what to review."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student working specifically on their two weakest areas.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student who revised construct validity after failing it in practice.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A student re-reading material they already scored well on.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Targeted review of each student's two weakest areas.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Block | Minutes | What it does | Defining condition it renders (fill in) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Instructions | 6 (fixed) | Task explanation and consent wording; cannot be shortened | |
+| Practice block | 8 | 8 practice clips to learn the prompt and the 4-second window; no data kept | |
+| Encoding block | 10 | 5 target–control scene pairs; sealed expectation and encoding rating for each scene | |
+| Probe series | 12 | Probes every 30 seconds — a study convention — during an unrelated filler task (24 probes) | |
+| Ambiguous test trials | 10 | 30 ambiguous clips: does the choice drift toward the active simulation? | |
+| Clear control trials | 6 | 18 clear clips: plain preference for the same response | |
+| Contradiction phase | 8 | 0, 1 or 3 disconfirming cues; next-probe outcome coded Unchanged / Revised / Released | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**The room is booked for 45 minutes. Cut 15.**
 
-____________________________________________________________
+## Worked example — three cuts ruled
 
-____________________________________________________________
+| Cut | Ruling | Category or condition | Cost |
+|---|---|---|---|
+| Practice 8 → 4 | Permitted | task materials | more early unscoreable responses |
+| Probe series 12 → 8 min, interval 30 → 40 s | Permitted | parameter values | coarser scale: a 20-second episode caught with probability 0.67 at 30 s, 0.50 at 40 s |
+| Drop contradiction phase | Not permitted | removes "the possibility of contradiction-driven revision or release" (Core 3.4) | — |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Non-example.** *"Cut the contradiction phase: our analysis focuses on persistence, so contradiction is not needed for our hypothesis."* What is wrong with the reasoning? ____________________
 
-____________________________________________________________
+## Practice — the 45-minute plan
 
-### My work is complete when
+| Block | Old | New | Cut | Core 4.6 category | Condition still rendered? | Cost to the claim |
+|---|---|---|---|---|---|---|
+| Instructions | 6 | | | | | |
+| Practice | 8 | | | | | |
+| Encoding | 10 | | | | | |
+| Probe series | 12 | | | | | |
+| Ambiguous trials | 10 | | | | | |
+| Clear trials | 6 | | | | | |
+| Contradiction | 8 | | | | | |
+| **Total** | **60** | **45** | **−15** | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — the 42-minute site
 
-## Compare with a partner
+Cut 18 minutes from the 60-minute protocol and rule every cut.
 
-My partner's idea:
+| Block | Old | New | Cut | Category | Condition still rendered? |
+|---|---|---|---|---|---|
+| Instructions | 6 | | | | |
+| Practice | 8 | | | | |
+| Encoding | 10 | | | | |
+| Probe series | 12 | | | | |
+| Ambiguous trials | 10 | | | | |
+| Clear trials | 6 | | | | |
+| Contradiction | 8 | | | | |
+| **Total** | **60** | **42** | **−18** | | |
 
-____________________________________________________________
+Rule the second site's two proposals, with the Core wording:
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+- (a) *"Drop the encoding rating: it takes 20 seconds per scene."* ____________________
+- (b) *"Let participants answer in their own time instead of within 4 seconds; it saves the practice block."* ____________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is the last useful thing before the final."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 27 | Student Printout
+1. Name the Core 4.6 category of "encoding block: 5 scene pairs → 3 scene pairs".
+2. Why may the contradiction phase be shortened but not removed?
+3. Which block in the Quillon Street protocol renders no defining condition but still should not be removed without stating a cost?

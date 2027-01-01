@@ -1,83 +1,56 @@
-# Lesson 32 Student Printout: Repeated Congruence and Proposed Stabilization - Review
+# Lesson 32 Printout — Final Assessment: Cover Sheet
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes** · **50 points**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-When might a pattern count as stable?
+There is no opening problem today. These are the instructions you were given at the end of Lesson 31. When the bell goes, write your name here and on the paper, and begin.
 
-## What I think before the lesson
+## Key idea
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+1. You have 50 minutes and the paper has 50 points in nine items. Aim for about a minute a point; the last item is worth 10 points and needs about ten minutes.
+2. Every case is invented. Answer about the manuscript and the case; nothing on the paper asks about you.
+3. On any calculation item, write the conventions box first.
+4. Write "—" for a missing value. Never write 0 for something that was not recorded.
+5. Quote the manuscript only word for word, with the section. If you cannot remember the words, give the section and paraphrase without quotation marks.
+6. You are never marked for agreeing with SST. A reasoned disagreement can earn full marks.
 
-## Words I need today
+Calculators are allowed; write every step.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Worked example
 
-## Follow-along notes
+How to set out answers.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A bounded sentence with sections:
 
-## Worked example : we do this together
+*SST 5.1 says the model "has not yet been validated through direct neural tracing studies", and Appendix C proposes tests but reports no results, so this verdict reports SST's mechanism as untested.*
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+A conventions box, then a table row in the year's column order:
 
-## Guided practice
+> Conventions (classroom conventions, not manuscript values): feedback scale −3 to +3 · f(S) = S · α = 0.5
 
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 2 | 0.5 | 0.5 | 1 | 0.5 | 0.25 | 0.75 |
 
+**These lose marks:** a table with no conventions box; a 0 written where a value is missing (write "—").
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Checklist before the 50 minutes end:
 
-### Example two : this one is different
+- [ ] Name on this sheet and on the paper
+- [ ] Conventions box on every calculation item
+- [ ] "—" for every missing value
+- [ ] A section number beside every quotation
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
-
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The Final paper.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+When the 50 minutes end, put your pen down and leave this sheet with your paper, face down on your desk.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Next year, in Grade 10, the class takes up SST 3.2's claim that intense feedback carries more weight, and the single α you have used all year.

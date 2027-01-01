@@ -1,82 +1,63 @@
-# Lesson 27 Student Printout: Another Setting - Compare
+# Lesson 27 Printout — One Time Is Not Always
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** You tell each day and the child threads one bead per day: green = did it, white = did not. Lay the day strip under the string so each bead sits on its day. The child counts and points; you say the day names. Talk only about the puppets' days.
 
-## What I think before the lesson
+Classroom convention (day beads): one bead per story day on a string; green = did it, white = did not. "Always needs every bead green. One white bead means not always." "Never needs every bead white." One bead alone shows one time.
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+## Day strip (print one per child)
 
-## Words I need today
+| Monday ☀ M | Tuesday ☀ T | Wednesday ☀ W | Thursday ☀ T | Friday ☀ F |
+|---|---|---|---|---|
+| [bead] | [bead] | [bead] | [bead] | [bead] |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem
 
-## Follow-along notes
+Rosa says: "I think Tavi will want the watering can, because we're in the Garden." "Why did Rosa guess that? Do we know yet if Tavi takes it?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "Each bead is one day. **Always** means every time, with no time different. One white bead means not always. Never needs every bead white. One bead is one time."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Tavi and the beans
 
-## Guided practice
+| Day | Day picture | Bead |
+|---|---|---|
+| Monday | Tavi pouring the watering can over the bean rows | 🟢 green |
+| Tuesday | the watering can alone by the bean rows; Tavi in the sandbox | ⚪ white |
+| Wednesday | Tavi pouring the watering can over the bean rows | 🟢 green |
+| Thursday | Tavi pouring the watering can over the bean rows | 🟢 green |
 
+Momo says: "Tavi always waters the beans." → 3 green, 1 white → **not always** (Tuesday).
 
+## Practice — Rosa and the rake (together)
 
-### Example one
+| Day | Day picture | Bead |
+|---|---|---|
+| Monday | Pip holding out a flipper; Rosa raking, the rake in her paws | [bead] |
+| Tuesday | Rosa handing the rake to Pip | [bead] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Gus says (after Monday only): "Rosa never shares the rake." Frame (adult says): "We saw ___ time."
 
-### Example two : this one is different
+## On your own — Momo and the strawberries
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+The adult reads: Monday — Momo does not pick strawberries (white). Tuesday — she picks strawberries (green). Wednesday — she does not (white). Thursday — she picks (green). Friday — she picks (green).
 
-## My own work
+| Monday | Tuesday | Wednesday | Thursday | Friday |
+|---|---|---|---|---|
+| [bead] | [bead] | [bead] | [bead] | [bead] |
 
-Make two setting cards and place a stated expectation beneath each. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Pip says: "Momo always picks strawberries." Then: "Is it never?"
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+String: Monday white, Tuesday white, Wednesday green ("Did Rosa push the wheelbarrow?"). Gus says: "Rosa never pushes the wheelbarrow." "Is it never? Point to the bead that shows it."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Strawberry string threaded in order: ____ green counted ____ white counted ____
+> "Not always" + bead pointed to: ____  "Not never" + bead pointed to: ____
+> Counted all beads without colour? ____
+> Exit ticket 1 ____ 2 ____

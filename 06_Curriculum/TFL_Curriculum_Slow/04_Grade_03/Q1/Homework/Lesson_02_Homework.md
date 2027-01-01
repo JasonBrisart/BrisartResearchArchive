@@ -1,79 +1,26 @@
-# Lesson 2 Homework — Building Right Now
+# Lesson 2 Homework — Waiting for the Toaster
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 2 — Building Right Now · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story. Use only what the story tells you.
 
-Name: ______________________   Date set: ________   Due: ________
+On Sunday at 8:00, Marcus is standing in the kitchen by the toaster. He hears it click and smells warm bread. He knows the toaster always clicks when the toast is done. He expects the toast to pop up. "Toast's done — plate ready!" he thinks.
 
----
+## Task 1 (4 points)
 
-## 1. Recall *(1 point)*
+Fill lines 1–4 of Marcus's moment card.
 
-Write the sentence Lesson 2 ended on, from memory:
-
-> "Right now is built from three things and arrives as one."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Reconstruct one moment from today using the five-line template.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every final line is a single combined statement
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **Same Input, Different Moment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Moment card | Marcus |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Toast's done — plate ready!" |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+Is Marcus's line 5 one combined thing or a list? Give one reason.
+
+______________________________________________

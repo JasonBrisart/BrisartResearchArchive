@@ -1,83 +1,99 @@
-# Lesson 25 Student Printout: Carrying a Revised Expectation Forward - Record
+# Lesson 25 Printout — Does the Formula Say What the Prose Says?
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+> SST 2.2: "The system is especially sensitive to disconfirmatory feedback"
+> SST Appendix B.2: S_{t+1} = S_t + α·ε_t
 
-## What I think before the lesson
+A what-if, not one of Pell's records: Pell's simulation stands at 0. One week the archivist codes the callers +1. Another week, starting again from 0, the archivist codes them −1. Using only the B.2 rule with α = 0.5 (classroom convention, not a manuscript value), which week changes Pell's simulation more?
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+My guess (circle): the +1 week · the −1 week · the same
 
-## Words I need today
+One reason: ____________________________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+- A **formal counterpart** is the symbol or rule in Appendix B that expresses a claim made in the prose sections.
+- **Identity compression** is "The consolidation of repeated successful simulations into a fixed identity construct" (SST Appendix A).
+- To test a prose claim against the formula: say what the claim means, compute a pair of cases that would differ if the claim were in the formula, and compare.
+- A missing counterpart is a gap between the prose and the formula. It does not show the prose claim is false.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Symbol–word table (SST Appendix B.1, B.2):
 
-## Worked example : we do this together
+| Symbol | In words |
+|---|---|
+| S_t | The internal identity simulation at time step t |
+| F_t | The external emotional feedback sampled at time step t |
+| F̂_t | The predicted emotional feedback at time step t; F̂_t = f(S_t) |
+| ε_t | ε_t = F_t − F̂_t, observed minus predicted |
+| α | Learning rate; B.1: "Learning rate (affective sensitivity or emotional weighting factor)" |
+| ΔS_t | The change at step t: ΔS_t = α·ε_t, so S_{t+1} = S_t + ΔS_t |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Conventions box (all classroom conventions, not manuscript values): feedback scale −3 (strongly disapproving) to +3 (strongly approving) · f(S) = S, so F̂_t = S_t · α = 0.5.
 
-## Guided practice
+## Worked example
 
+Two separate single steps, each starting from S_t = 0. We test the reading ‘disconfirmatory = less approving than predicted’.
 
+| Case | t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| Approving week | 1 | 0 | 0 | 1 | 1 | 0.5 | 0.5 |
+| Disapproving week | 1 | 0 | 0 | −1 | −1 | −0.5 | −0.5 |
 
-### Example one
+Both updates are 0.5 in size. One α multiplies every error, so B.1–B.2 contain no counterpart for "especially sensitive" under this reading.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+**Part C — Counterpart table.** For each prose claim write the counterpart in B.1–B.5, or "none", or ‘named only’, and one reason.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Starters: *The counterpart is … because …* · *There is no counterpart because nothing in B.1–B.5 …* · *B.5 names this but …*
 
-## My own work
+| # | Prose claim | Counterpart / none / named only | Reason |
+|---|---|---|---|
+| 1 | SST 2.3: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." | | |
+| 2 | SST 2.3: the error "is encoded in physiological and emotional responses" | | |
+| 3 | SST 2.4: "The simulation engine adapts by updating the internal model of self-in-context." | | |
+| 4 | SST 2.4: "emotional valence associated with specific roles" | | |
+| 5 | Abstract: R(t), "Role" | | |
+| 6 | Abstract: A(t), "Affective weight" | | |
+| 7 | SST 3.5: "the system compresses this pattern into a stabilized identity unit" | | |
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Part D — B.5 illustration.** B.5 writes C(S_{t-n}, …, S_t) → S* but gives no rule for C. Record of S values: 2, 1, 0.5, 0.75, 1, 1.
 
-### My work is complete when
+| Compression rule (classroom convention) | S* |
+|---|---|
+| ‘Last value’ | |
+| ‘Mean of the last four values’ | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+What does this show about two analysts using B.5 on the same record? ______________________________
 
-## Compare with a partner
+## On your own
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Teodor, Fenwick Chess Club tournament announcer, second season (tournaments numbered from 1 again). The club secretary codes the players' response on the feedback scale. α = 0.5, f(S) = S (classroom conventions). S_1 = 1.
 
-## What my work showed
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 1 | | 1 | | | |
+| 2 | | | 1 | | | |
+| 3 | | | 1 | | | |
+| 4 | | | 1 | | | |
+| 5 | | | 1 | | | |
+| 6 | | | 1 | | | |
+| 7 | | | −1 | | | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(a) How far does S move at tournament 7? ________
 
-## Check myself
+(b) If the −1 had come at tournament 1 (S_1 = 1), how far would S have moved? ________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(c) SST 3.5 says "This unit becomes resistant to further change." What does your table show B.2 does not do?
+
+____________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. α = 0.5, f(S) = S, S_t = −1. ΔS_t when F_t = 1: ______ ΔS_t when F_t = −3: ______
+2. One prose feature with no formal counterpart, with its section: ______________________
+3. What does B.5 leave unspecified? ______________________

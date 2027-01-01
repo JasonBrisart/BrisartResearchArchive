@@ -1,37 +1,31 @@
-# Lesson 16 Homework: What Was Actually Communicated? - Review
+# Lesson 16 Homework — The Tree-Planting Morning
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Careful-reading checklist (classroom convention):** (1) exact words? (2) what happened, or what it means? (3) one meaning told as the only one? (4) shows, points to, or doesn't tell us? (5) about the work or the person? (6) who or what was it for? (7) the speaker's meaning or the listener's? If a sentence passes every question, keep it.
 
-## 1. Recall *(1 point)*
+> **The scene — Saturday morning, Hill Park.** Ms Lark is in charge of planting new trees. Gabe and Iona are helping.
+> - 10:05 — Ms Lark said to Gabe: "Dig the hole deeper."
+> - 10:10 — Gabe said to Iona: "She thinks I'm doing it all wrong."
+> - 10:20 — Gabe dropped the tree into the hole. At the same moment, a dog ran off with a glove. Iona laughed.
+> - 10:40 — Ms Lark said to all the helpers: "Good digging!"
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> **The park newsletter**
+> (1) Ms Lark thinks Gabe is bad at digging. (2) Iona laughed at Gabe. (3) At 10:40 Ms Lark told the helpers, "Good digging!" (4) Everybody had a great time.
 
-## 2. The task *(2 points)*
+## Task 1 — Find the faults (3 points)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+Three sentences have a fault. Write each sentence number and its fault.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+1. Sentence ______ — fault: ______________________________________________
+2. Sentence ______ — fault: ______________________________________________
+3. Sentence ______ — fault: ______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Rewrite two (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Choose two faulty sentences. Rewrite each so it says only what the scene shows.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+1. ______________________________________________________________
+2. ______________________________________________________________

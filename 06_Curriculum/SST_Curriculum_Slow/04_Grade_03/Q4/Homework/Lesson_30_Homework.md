@@ -1,37 +1,34 @@
-# Lesson 30 Homework: Possible Role Revision - Repair
+# Lesson 30 Homework — The Clover Lane Library Newsletter
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Use the **Report checklist (classroom convention, not from SST)**: 1 said afterwards · 2 not told as no · 3 one reason only · 4 label · 5 task read as character · 6 overclaim. Keep a sentence that is exactly what the record shows.
 
-## 1. Recall *(1 point)*
+**The record.** The town council has not replied to the library's letter about longer opening hours. On Monday at 4:00 the young voles laughed loudly at a joke in their book, and Mabel asked them to whisper. The new bookshelves arrived on Tuesday and were full by Friday. On Monday, 14 young animals borrowed books.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Mabel the mole's newsletter:**
 
-## 2. The task *(2 points)*
+1. The town council didn't reply to our letter, so the answer is no.
+2. The young voles who come on Mondays are noisy.
+3. I knew the new bookshelves would be full by Friday — I said so on Saturday.
+4. On Monday, 14 young animals borrowed books.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 1 — Check (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Three sentences break an idea. For each one, write the sentence number and the idea it breaks (1 point each). One sentence should be kept.
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Idea broken |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| | |
+| | |
+| | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Rewrite (2 points)
 
+Rewrite two of the sentences you found so they say only what the record shows (1 point each).
+
+____________________________________________________________________
+
+____________________________________________________________________

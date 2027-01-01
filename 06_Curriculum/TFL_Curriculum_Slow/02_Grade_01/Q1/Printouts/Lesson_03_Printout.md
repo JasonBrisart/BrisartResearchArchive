@@ -1,210 +1,56 @@
-# Lesson 3 Student Printout — Expecting The Ordinary
+# Lesson 3 Printout — Expectations Nobody Says
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Expecting The Ordinary: students find expectations about routine events?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Three parts, every time, in that order."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Expecting the chair to hold your weight.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Bruno turns the tap, holds his cup under it and drinks. He doesn't say a word. Did Bruno expect anything?" | Says yes, no or not sure. |
 
-Why this is a valid example:
+Picture: a bear holding a cup under a tap, mouth closed.
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Break test** — asking "If the opposite happened, would they be surprised?" — if yes, they were expecting something.
 
-### Example one
+👍 Yes → there was an expectation. 👎 No → the test shows no expectation about that thing.
 
-The case: Expecting the light to come on when the switch moves.
+## Worked example — Bruno's tap
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Expecting to win a prize, which is not routine and not ordinary.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Hunt five routine expectations: doors, stairs, lights, the bell, the floor.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| What happened | The opposite | Would Bruno be surprised? | So… |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Water came out. | No water comes out. | 👍 Yes | Bruno expected water to come out of the tap. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Not this: the red postbox at the end of Hollyhock Lane. Bruno never opens it. If it were empty, would Bruno be surprised? 👎 No. The test shows no expectation about it.
 
-____________________________________________________________
+Picture: a red postbox at the end of a lane; Bruno walking past, looking the other way.
 
-____________________________________________________________
+## Practice (together) — Bruno's door
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Adult reads | Child does |
+|---|---|
+| "Bruno pushes the door and it opens. What is the opposite? If the opposite happened, would Bruno be surprised? So Bruno expected ___." | Says the opposite, shows a thumb, says or draws the expectation. |
 
-____________________________________________________________
+| What happened | The opposite | Would Bruno be surprised? | So… |
+|---|---|---|---|
+| The door opened. | | 👍 👎 | |
 
-### My work is complete when
+## On your own — Bruno's cereal box
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Adult reads | Child does |
+|---|---|
+| "Bruno tips the cereal box over his bowl and cereal pours out. Fill in the four boxes." | Draws or says each box; circles a thumb. |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| What happened | The opposite | Would Bruno be surprised? | So… |
+|---|---|---|---|
+| Cereal poured out. | | 👍 👎 | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You expect hundreds of things a day without noticing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 3 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Every morning Pip's slippers are under his bed and he steps into them without looking. If the opposite happened, would Pip be surprised? What did he expect?" | Thumb, then says. |
+| 2. "There is a pebble by Pip's back gate that Pip never looks at. If it rolled away, would Pip be surprised?" | Thumb. |

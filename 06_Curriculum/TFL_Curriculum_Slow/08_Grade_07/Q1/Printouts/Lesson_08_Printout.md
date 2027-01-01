@@ -1,214 +1,99 @@
-# Lesson 8 Student Printout — The Log Review
+# Lesson 8 Printout — Checking A Run Calculation
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Jonah's final answer: *"Arlo's run = 3 windows = 0.6 s."* The correct answer is 7 windows = 1.4 s.
 
----
+Is that one mistake or several? What would you check first?
 
-## Today's question
+______________________________________________________________________
 
-**The Log Review: students consolidate logging practice?**
+## Key idea
 
-## What I think before the lesson
+**audit** (from Grade 6): checking a record entry by entry against stated rules and writing a specific fix for each fault.
 
-Answer this **before** your teacher explains anything.
+**Fault types:** rule application · counting (including conversion) · source label.
 
-My first answer to today's question:
+**Audit routine**
+1. **Recompute first**, from the task alone.
+2. **Compare line by line.** Mark the first line that differs.
+3. **Name** the convention broken (C-number) and the fault type.
+4. **Fix** the line and follow its effect forward.
+5. **Write** the corrected answer with every convention labelled.
 
-____________________________________________________________
+**Conventions card** (each a classroom convention, not a manuscript value)
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now you know what you are aiming for."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A log with fourteen entries, ten surviving audit.
-
-| Step | What I write |
+| | Wording |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C1 | E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case). |
+| C2 | The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. |
+| C3 | A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. |
+| C4 | With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. |
+| C5 | Decayed: E(t), falling by the fading rate, dropped below θ. Released: E(t) dropped below θ in one recorded fall larger than the fading rate. Replaced: a different Sim(t) was active in the next window. These labels are our reading of Core 2.3's words 'released, replaced, or allowed to decay'; the Core does not say how to tell them apart. |
+| C6 | One window is treated as 200 ms; seconds = windows × 0.2. |
 
-Why this is a valid example:
+## Worked example — Jonah's Arlo worksheet
 
-____________________________________________________________
+**The task:** Arlo Penn, tram Line 2. `Sim(t)`: "the Beacon Stop shelter light will be off". E(1) = 7, fading rate 1, the record states E(3) = 8. θ = 5. Find the persistence run in windows and in seconds at 200 ms.
 
-## Guided practice
+| Line | Jonah wrote |
+|---|---|
+| 1 | θ = 5 (Core 2.5) |
+| 2 | E(t): 7, 6, 5, 4 |
+| 3 | Carried out of windows 1, 2, 3. Window 4 is below θ. |
+| 4 | Run = 3 windows = 0.6 s |
 
-### Example one
+**Step 1 — recompute:**
 
-The case: An entry marked failing and rewritten.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| E(t) | 7 | 6 | 8 (stated) | 7 | 6 | 5 | 4 |
+| Carried out? | yes | yes | yes | yes | yes | yes | no |
 
-What was there before: ____________________________________________________________
+Run = 7 windows; 7 × 0.2 = 1.4 s.
 
-What happened: ____________________________________________________________
+**First fault (line 2):** E(3) written as 5. The record states 8, so the fading rate is not applied in window 3. Rule: C4. Type: rule application. Effect: lines 3 and 4 change.
 
-How they relate: ____________________________________________________________
+Not this: *"Wrong. Should be 7 windows, 1.4 s."* No line, no rule, no type — and it misses line 1.
 
-### Example two — this one is different
+## Practice — finish the Arlo audit
 
-The case: A log with four entries, audited and passed.
+| Line | What Jonah wrote | Fault | Rule broken | Type | Fix | Effect forward |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | 7, 6, 5, 4 | faded window 3 | C4 | rule application | 7, 6, 8, 7, 6, 5, 4 | lines 3, 4 |
+| 4 | | | | | | |
 
-Is this an example of today's idea?    YES  /  NO
+Corrected answer (with labels): ________________________________________________
 
-What is missing:
+## On your own — Jonah's Felix worksheet
 
-____________________________________________________________
+**The task:** Felix Moreau, chess club. `Sim(t)`: "my opponent will resign before move 20". E(1) = 8, fading rate 2, no recorded windows. **θ = 7** for this task. Find the run in windows and in seconds at 200 ms, and name how it ended.
 
-What would have to change for it to count:
+| Line | Jonah wrote |
+|---|---|
+| 1 | E(t): 8, 6, 4 |
+| 2 | Carried out of windows 1 and 2; window 3 below θ. |
+| 3 | Run = 3 windows = 0.6 ms |
+| 4 | Ending: released, because E(t) went below θ. |
 
-____________________________________________________________
+Step 1 — your recompute: E(t) ______________ Run ______ Seconds ______ Ending ______________
 
-## My own work
+| Line | Fault | Rule broken | Type | Fix |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-**Instructions.** Full log audit with every failing entry marked and rewritten.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Corrected answer (with labels): ________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A worksheet: *E(1) = 9, rate 3, the record states E(2) = 9, θ = 5. E(t): 9, 6, 3. Run = 3.* First faulty line, rule broken, and the correct run:
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what accuracy and persistence actually are."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 8 | Student Printout
+2. Name the three fault types: ______________ · ______________ · ______________

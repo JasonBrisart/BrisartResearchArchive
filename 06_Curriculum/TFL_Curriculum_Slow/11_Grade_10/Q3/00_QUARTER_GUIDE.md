@@ -1,108 +1,66 @@
-# Quarter 3 — Apply
+# Quarter 3 — Running an Investigation
 
-**Grade 10** · The Gate and the Guarantees
-**Lessons 17–24** · **8 lessons**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **8 lessons of 50 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Designing_An_Investigation.md` | Lesson 17 — Designing An Investigation |
-| `Lesson_18_The_Peer_Run.md` | Lesson 18 — The Peer Run |
-| `Lesson_19_Repairing_A_Method.md` | Lesson 19 — Repairing A Method |
-| `Lesson_20_Running_The_Investigation.md` | Lesson 20 — Running The Investigation |
-| `Lesson_21_Reporting_The_Result.md` | Lesson 21 — Reporting The Result |
-| `Lesson_22_What_My_Design_Cannot_See.md` | Lesson 22 — What My Design Cannot See |
-| `Lesson_23_The_Defended_Investigation.md` | Lesson 23 — The Defended Investigation |
-| `Lesson_24_The_Design_Review.md` | Lesson 24 — The Design Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Students investigate a classroom model, not a mind: the Gate Box, a dice rendering of the persistence threshold and conditions of fading that Core 2.5 names without values. They begin by reading Core 2.5, 3.3 and 4.6 to work out which of the loop's named dimensions such a model can render and which it cannot (it has no contradiction in it). They turn a vague question into one the model can answer with an exact outcome definition, write a method that fixes the three things Core 4.6 leaves open (an observational scheme, an exclusion logic, a comparison procedure), have a classmate run it in silence and log every guess, repair it and run it with a contemporaneous record, report results without interpretation, diagnose why a second class's results disagree, and write a bounded conclusion that names what the model has built in by construction and which of Core 4.4's tendencies no Gate Box record can make visible. The quarter ends with students defending their method against challenges, one of them quoting Core 4.6 back at them. Rolling dice is non-personal and low-stakes; the teacher approves the activity under school procedures, and the supplied Class 10D dataset on the project sheet replaces live runs for absent students or where dice work is not possible (Class 10C, whose results are worked in class in Lesson 21, is never used for a project).
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [17 — A Question a Model Can Answer](Lesson_17_A_Question_A_Model_Can_Answer.md) | What can an investigation of a classroom model tell us, and how precise must its question be? | Reading Core 2.5, 3.3 and 4.6 for what a dice model can and cannot render; the Gate Box; sorting model-answerable questions; the outcome definition and the crossing roll |
+| [18 — A Method Someone Else Can Run](Lesson_18_A_Method_Someone_Else_Can_Run.md) | What has to be on the page for a stranger to run your method? | The two-reader test; finding Protocol K's gaps without numbered rows; Core 4.6's three open items as a completeness test; drafting from one's own decision list |
+| [19 — The Peer Run](Lesson_19_The_Peer_Run.md) | Where does someone else's reading of your method differ from yours? | A silent peer run with a question log; gap versus slip, judged against the page; gaps sorted by Core 4.6's three open items |
+| [20 — Repair and Record](Lesson_20_Repair_And_Record.md) | How do you turn each logged question into a line of method, and record as you go? | Repairs as decisions; the contemporaneous record; Team Osprey's suspect entries and an exclusion logic decided in advance; the live runs |
+| [21 — Results Before Interpretation](Lesson_21_Results_Before_Interpretation.md) | How do you report what happened without explaining it? | Mean, median, range and frequency tables on Class 10C; stripping interpretation |
+| [22 — Two Runs Disagree](Lesson_22_Two_Runs_Disagree.md) | Why might a second class get different results with "the same" method? | Replication; re-scoring Class 10F; chance in Team Plover's five runs |
+| [23 — What the Model Cannot Show](Lesson_23_What_The_Model_Cannot_Show.md) | What does the Gate Box result show, and what can it never show? | Built in by construction (average change −1 per roll); the Core 4.4 test (one of six tendencies visible, and that by construction); bounded conclusions |
+| [24 — Defending a Method](Lesson_24_Defending_A_Method.md) | Can your method and conclusion survive questions from people who did not write them? | Three-part answers to challenge cards, including one that quotes Core 4.6; stonewalling and collapsing |
+
+Before this quarter: [Lesson 16 — Answering an Objection](../Q2/Lesson_16_Answering_An_Objection.md). After it: [Lesson 25 — Delayed Reentry](../Q4/Lesson_25_Delayed_Reentry.md).
+
+## Assessments
+
+| Assessment | When | Length | Points | Link |
 |---|---|---|---|---|
-| 17 | `Lesson_17_Designing_An_Investigation.md` | Designing An Investigation | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_The_Peer_Run.md` | The Peer Run | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_Repairing_A_Method.md` | Repairing A Method | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_Running_The_Investigation.md` | Running The Investigation | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_Reporting_The_Result.md` | Reporting The Result | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_What_My_Design_Cannot_See.md` | What My Design Cannot See | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_The_Defended_Investigation.md` | The Defended Investigation | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Design_Review.md` | The Design Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
+| Quiz (Lessons 17–20) | Own short period after Lesson 20 | 15 minutes | 20 | [Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test (Lessons 17–24) | Own period after Lesson 24 | 50 minutes | 46 | [Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Project — The Investigation Report | Set Lesson 17, due after Lesson 24 | — | 25 | [Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework after each lesson: about 25 minutes, 5 points, on a new invented case (the Ember Wheel, a toy-car protocol, other teams' logs and records).
 
-| Step | Do this | Open |
-|---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Designing An Investigation | `Lesson_17_Designing_An_Investigation.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: The Peer Run | `Lesson_18_The_Peer_Run.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: Repairing A Method | `Lesson_19_Repairing_A_Method.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: Running The Investigation | `Lesson_20_Running_The_Investigation.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: Reporting The Result | `Lesson_21_Reporting_The_Result.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: What My Design Cannot See | `Lesson_22_What_My_Design_Cannot_See.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: The Defended Investigation | `Lesson_23_The_Defended_Investigation.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Design Review | `Lesson_24_The_Design_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+## Reading
 
+No new TFL claims are introduced this quarter; the new learning is method. But the method is read out of the passages in which the Core says what it leaves to the investigator, and students quote and apply them. Teachers read these before the quarter; students meet each on a printout.
 
-## The pivot lesson of this quarter
+- **Core 2.5 Core Integration and Persistence Structure** — names "A persistence threshold", "Conditions of fading" and "conditions of revision" with no values; every Gate Box number is therefore a classroom convention (source tension 2, no numbers). Lessons 17, 21, 23, 24.
+- **Core 3.3 Conditions of Discernibility** — three "interpretive dimensions": the point at which affective support is sufficient, the pace of unsupported fading, and "the degree to which contradiction redirects the loop toward revision or release". The Gate Box renders the first two and cannot show the third. Lesson 17 (opening passages and homework).
+- **Core 4.6 Scope of Empirical Specification** — "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure", and a rendering is "one illustrative expression of the framework rather than as the framework itself." The three open items organise the quarter: the observational scheme (Lessons 17–18), the exclusion logic (Lessons 18, 20, 21, 24), the comparison procedure (Lessons 18, 22). Lessons 17–24.
+- **Core 4.4 Minimal Empirical Outline** — what an empirical translation "would need some way of making visible", and the three things an observational rendering would need to keep "conceptually in view". Lesson 23 tests a Gate Box record against all six.
+- **Core 2.3 Affective Salience as Gain Control** and **Core 4.1 Affective Salience and Persistent Thought** — read in Lesson 23 to show what the Gate Box builds in and so cannot test.
 
-**Lesson 21 — Reporting The Result.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Materials to prepare
 
-## Do not move on until
+- Per pair, for Lessons 17, 19, 20 (and any supervised catch-up slot): one six-sided die, a tray or box lid, the E-track strip and counter, the Sim card (Lesson 17 printout).
+- Teacher approval for the dice runs under school procedures; a supervised slot before Lesson 21 for pairs that do not finish 20 runs per condition.
+- Each student's protocol draft kept from Lesson 18 to Lesson 24; question logs returned to authors in Lesson 19.
+- Calculators for Lessons 21 and 22.
+- Challenge cards (Lesson 24 printout) cut out, one set per group of four; a timer per group.
+- The Class 10D dataset (project sheet) for students who cannot run the investigation; its results are never worked in class.
 
-- **Lesson 17:** every student has a checklist with no item requiring clarification
-- **Lesson 18:** every student receives a clarification list
-- **Lesson 19:** the second run produces fewer questions than the first
-- **Lesson 20:** every student has a dated, contemporaneous record
-- **Lesson 21:** every results section is marked and cleaned
-- **Lesson 22:** every student names a conclusion they cannot draw
-- **Lesson 23:** every student answers a reproducibility question
-- **Lesson 24:** the class identifies the missing element in at least four
+## Printing
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 17 | write a method only they could run | Hand it to a classmate on the spot and list every question asked. |
-| 18 | fill gaps silently using common sense | Require the record: if you guessed what they meant, that is a question. |
-| 19 | defend the original wording | Point at the evidence: somebody asked. That is the evidence. |
-| 20 | reconstruct the record afterwards | Check timestamps. Reconstructed records score partial. |
-| 21 | defend interpretive phrasing as context | Cut it and show the section still reports. |
-| 22 | list generic limitations | Press for specifics: name the phenomenon this would miss. |
-| 23 | present the result without the blind spots | Ask for them in front of the room. |
-| 24 | omit the outcome definition | Check it every time. It is the commonest omission. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| Lesson | Print |
+|---|---|
+| 17 | [Printout](Printouts/Lesson_17_Printout.md) (keep the rules card all quarter) · [Homework](Homework/Lesson_17_Homework.md) · [Project sheet](Project/Q3_Project.md) |
+| 18 | [Printout](Printouts/Lesson_18_Printout.md) · [Homework](Homework/Lesson_18_Homework.md) |
+| 19 | [Printout](Printouts/Lesson_19_Printout.md) · [Homework](Homework/Lesson_19_Homework.md) |
+| 20 | [Printout](Printouts/Lesson_20_Printout.md) (two record sheets per pair) · [Homework](Homework/Lesson_20_Homework.md) |
+| Quiz | [Quiz](Quiz/Q3_Quiz.md), one per student |
+| 21 | [Printout](Printouts/Lesson_21_Printout.md) · [Homework](Homework/Lesson_21_Homework.md) |
+| 22 | [Printout](Printouts/Lesson_22_Printout.md) · [Homework](Homework/Lesson_22_Homework.md) |
+| 23 | [Printout](Printouts/Lesson_23_Printout.md) · [Homework](Homework/Lesson_23_Homework.md) |
+| 24 | [Printout](Printouts/Lesson_24_Printout.md) (one card set per group) · [Homework](Homework/Lesson_24_Homework.md) |
+| Test | [Test](Test/Q3_Test.md), one per student |

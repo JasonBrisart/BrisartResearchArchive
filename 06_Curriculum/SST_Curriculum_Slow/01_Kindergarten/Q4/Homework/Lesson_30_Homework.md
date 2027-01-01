@@ -1,37 +1,15 @@
-# Lesson 30 Homework: A Careful Story Ending - Repair
+# Lesson 30 Home Play — A Whole Sam Story
 
-**01_Kindergarten** · Quarter 4 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, two boxes or bags (one with a car in it, one with another car), and three paper cards the child can mark however they like: a cloud (a guess), an eye (we saw it), a question mark (we don't know yet).
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Sam says: "I think there's a ball in this box!" The child opens it: a car. Cloud card on Sam's guess, eye card on the car. "Same or different?" (Different.)
+2. Sam says: "I think there's a car in the next box!" Keep the first cloud where it is and put a new one after it. Open the box: a car. (The same.)
+3. Sam asks Teddy: "Can I play with you?" Stop the story there. Which card? (The question card — we don't know yet.)
+4. The child tells the whole story from the start, pointing to each card.
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a whole story keeps every guess in order, shows what happened, says same or different, and leaves the end open when the story stops.

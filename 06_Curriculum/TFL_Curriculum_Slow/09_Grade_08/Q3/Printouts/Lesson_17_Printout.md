@@ -1,214 +1,108 @@
-# Lesson 17 Student Printout — Stating An Assumption
+# Lesson 17 Printout — What a Claim Rests On
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Part A.**
+A notice at the Larkfield Canal Festival says: ‘The fireworks will start at 9 pm, because the barge carrying them has already tied up at the lock.’
 
----
+Write three things that must be true for this notice to be right.
 
-## Today's question
+1. ______________________________
+2. ______________________________
+3. ______________________________
 
-**Stating An Assumption: students write the assumptions underneath their own claims?**
+## Key idea
 
-## What I think before the lesson
+- **assumption** — Something a claim needs to be true in order to hold.
+- **restatement** — A sentence that says the claim again in other words; it is not an assumption.
+- **falsity test** — Imagine the sentence is false: if the claim would then fail or need narrowing, the sentence is an assumption of the claim.
 
-Answer this **before** your teacher explains anything.
+**The two-step check** (use it in this order):
+1. **Restatement check.** Does the sentence say what the claim says, so each is true exactly when the other is? → restatement. Stop.
+2. **Falsity test.** Imagine the sentence false. Claim fails or needs narrowing → assumption. Claim untouched → not needed.
 
-My first answer to today's question:
+Reminder of the outcome words: **kept** = after a contradiction, the same simulation content is active in the next window; **revised** = a changed version that answers the same question differently is active in the next window; **let go** = no version of the simulation is active in the next window.
 
-____________________________________________________________
+Conventions (classroom convention, not a manuscript value): windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. A = the original simulation; A′ = a changed version answering the same question differently; B = a simulation answering a different question; — = no simulation recorded.
 
-____________________________________________________________
+The Core's own requirement: "The active simulation must remain identifiable so later cycles can be compared against it." (Core 3.4, "Simulation coding" row)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+**Part B.** Elif Sander, orchard keeper at Copse Lane Orchard, second night of frost watch. Sim A: ‘frost will form on the low rows before dawn’.
 
-____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | thermometer on the low rows reads 3 °C and falling | A | agrees | 6 |
+| 2 | a bank of cloud slides over from the west | A | contradicts | 6 |
+| 3 | the cloud thins; stars show again | A | agrees | 5 |
+| 4 | grass on the low rows still dark and dry | A | unclear | 5 |
+| 5 | the farm radio forecast gives a lowest temperature of 4 °C | A | contradicts | 6 |
+| 6 | thermometer reads 2 °C | A | agrees | 6 |
+| 7 | a thin mist gathers in the hollow | A | unclear | 6 |
+| 8 | a breeze starts to move the branches | A | contradicts | 7 |
+| 9 | a faint sparkle on the grass by the gate: dew, or the first frost? | A | unclear | 6 |
+| 10 | thermometer reads 1 °C | A | agrees | 6 |
 
-## Words I need today
+**Claim:** ‘Elif's frost simulation was kept after every contradiction in windows 1–10.’
 
-**revision** — a simulation being modified after contradiction.
+**Fully worked**
 
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what your claims are standing on."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An assumption that the sampling rate was adequate.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An assumption that the partner was not guessing the design.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An assumption restating the claim in different words.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Take four of their own claims and list at least two assumptions under each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Sentence | Step 1: the claim again? | Step 2: if false… | Label |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| (a) The record shows every window from 1 to 10; none was left out. | No — it is about how the record was made. | The window printed after a contradiction might not be the next one; there could be unseen contradictions. Claim needs narrowing. | assumption |
+| (b) Elif's frost simulation stayed active in the window after each contradiction. | Yes — ‘kept’ means exactly this. | (not run) | restatement |
+| (c) Frost can damage apple blossom. | No. | A still follows windows 2, 5 and 8. Claim untouched. | not needed |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Part C — partly completed** (finish the empty cells)
 
-____________________________________________________________
+| Sentence | Step 1: the claim again? | Step 2: if false… | Label |
+|---|---|---|---|
+| (d) The content coded A in windows 3, 6 and 9 is the same expectation as the A in windows 2, 5 and 8. | No — it is about the coding. | If window 6 was really a changed version, the outcome after window 5 would be ______, not kept. | ______ |
+| (e) Elif's E(t) was 6 or 7 in every contradiction window. | ______ | ‘Kept’ is read from the ______ column, so ______ | ______ |
+| (f) Elif did not revise or let go of her frost expectation after any of the three contradictions. | ______ | ______ | ______ |
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Frame for each sentence:
 
-____________________________________________________________
+> Step 1: Does it say the claim again? ______ because ______.
+> Step 2 (only if not): If this were false, ______. So the claim would (fail / need narrowing / be untouched).
+> Label: ______
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+**Part D.** Hester Vale, Larkfield Clock Tower, Saturday. Sim A: ‘the 3 o'clock chime will stick on the second stroke’; A′: ‘the 3 o'clock chime will stick on the third stroke’.
 
-## Compare with a partner
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the hammer lifts for the first stroke | A | unclear | 5 |
+| 2 | the second stroke rings out cleanly | A | contradicts | 6 |
+| 3 | the third stroke is slow to come | A′ | unclear | 6 |
+| 4 | the third stroke drags, then rings | A′ | agrees | 5 |
+| 5 | the chime finishes; the square is quiet | — | — | 3 |
 
-My partner's idea:
+**Claim:** ‘Hester's chime simulation was revised after the window-2 contradiction.’
 
-____________________________________________________________
+Label each sentence (assumption / restatement / not needed) and give one line of reasoning.
 
-The strongest difference between our answers:
+(a) In window 3, Hester expected the chime to stick on a different stroke of the same 3 o'clock chime. ______
 
-____________________________________________________________
+(b) Window 3 is the window that came straight after window 2; nothing between them was left out. ______
 
-One question we still have:
+(c) Larkfield Clock Tower chimes on the hour. ______
 
-____________________________________________________________
+(d) The window-2 input really disagreed with ‘the chime will stick on the second stroke’. ______
 
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(e) After window 2, Hester's chime expectation was neither kept unchanged nor let go. ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Claim: ‘Marek's *Heron* simulation was let go after a contradiction in window 4.’ Label each sentence assumption, restatement or not needed.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A claim without its assumptions is unfinished work."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 17 | Student Printout
+1. In window 5 no version of the *Heron* simulation was active. ______
+2. Window 5 came straight after window 4 in the record. ______
+3. The lock gates at Larkfield are wooden. ______

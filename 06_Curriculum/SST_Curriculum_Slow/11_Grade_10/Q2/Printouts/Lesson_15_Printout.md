@@ -1,83 +1,105 @@
-# Lesson 15 Student Printout: Carrying a Revised Expectation Forward - Integrate
+# Lesson 15 Printout — Separating Intensity from Source
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+An orchestra volunteer, wanting to test whether intensity carries greater weight, plans to record twenty more of Tavi's rehearsals 'exactly as before, so the results are comparable'.
 
-## What I think before the lesson
+Will twenty more rounds settle intensity versus source? What would you change?
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**confound**: A second difference between conditions that could produce the same pattern as the one being tested.
 
-## Follow-along notes
+**Crossed design**: every combination of the two features occurs, with equal rounds per cell. Write each rule's predictions per cell *before* looking at data.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Cell | Intensity rule (α_L 0.2, α_H 0.6) predicts ratio | Source rule (peer 0.2, conductor 0.6) predicts ratio |
+|---|---|---|
+| H-conductor | 0.6 | 0.6 |
+| H-peer | 0.6 | 0.2 |
+| L-conductor | 0.2 | 0.6 |
+| L-peer | 0.2 | 0.2 |
 
-## Worked example : we do this together
+(α values: classroom convention C7, not manuscript values. The source rule is a classroom model.)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Working rules: code intensity before seeing the changes (SST 5.3: SST "does not predict the valence or intensity of emotional responses in a universal way"); balance the cells; use ratios. More rounds in the same cells do not remove a confound.
 
-## Guided practice
+## Worked example
 
+| Cell | Round (ε_t, ΔS_t) | ratio | Round (ε_t, ΔS_t) | ratio | Cell mean |
+|---|---|---|---|---|---|
+| H-conductor | (3, 1.8) | 0.6 | (−4, −2.4) | 0.6 | 0.6 |
+| H-peer | (2, 1.2) | 0.6 | (−5, −3.0) | 0.6 | 0.6 |
+| L-conductor | (4, 0.8) | 0.2 | (−2, −0.4) | 0.2 | 0.2 |
+| L-peer | (5, 1.0) | 0.2 | (−3, −0.6) | 0.2 | 0.2 |
 
+| | conductor | peer | row mean |
+|---|---|---|---|
+| **H** | 0.6 | 0.6 | 0.6 |
+| **L** | 0.2 | 0.2 | 0.2 |
+| **column mean** | 0.4 | 0.4 | |
 
-### Example one
+*In this invented record, with intensity and source crossed, intensity and not source goes with the larger weight. Other features were not crossed, so they are not ruled out.*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Round | ε_t | ΔS_t | intensity | ratio |
+|---|---|---|---|---|
+| 1 | 5 | 3.0 | H | |
+| 2 | −4 | −2.4 | H | |
+| 3 | 6 | 3.6 | H | |
+| 4 | 1 | 0.2 | L | |
+| 5 | −2 | −0.4 | L | |
+| 6 | 2 | 0.4 | L | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Rival rule (classroom model): α = 0.6 when |ε_t| ≥ 4, 0.2 when |ε_t| ≤ 2. Does it fit? ______
 
-## My own work
+Frame: *The confound is ______, because in every round ______. The cells that would separate them are ______ and ______.*
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Cell | Intensity rule predicts | Surprise rule predicts |
+|---|---|---|
+| H, large error | | |
+| H, small error | | |
+| L, large error | | |
+| L, small error | | |
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+In another stretch, every H round was one in which Tavi had just introduced new bowings (new material); every L round was on music the section already knew.
 
-## Compare with a partner
+**Part 1.** Confound: ______ Cells and predictions (new-material rule: new 0.6, known 0.2):
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Cell | Intensity rule predicts | New-material rule predicts |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
 
-## What my work showed
+**Part 2.** Crossed follow-up record:
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Cell | Round (ε_t, ΔS_t) | ratio | Round (ε_t, ΔS_t) | ratio | Cell mean |
+|---|---|---|---|---|---|
+| H-new | (2, 1.2) | | (−3, −1.8) | | |
+| H-known | (4, 0.8) | | (−1, −0.2) | | |
+| L-new | (5, 3.0) | | (−2, −1.2) | | |
+| L-known | (3, 0.6) | | (−4, −0.8) | | |
 
-## Check myself
+| | new | known | row mean |
+|---|---|---|---|
+| **H** | | | |
+| **L** | | | |
+| **column mean** | | | |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Bounded conclusion: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. In an invented record, every L round was a written note on Tavi's stand and every H round was spoken aloud. Name the confound and list the four crossed cells.
+   ______________________________________________
+2. A crossed record of that design gives cell mean ratios H-written 0.5, H-spoken 0.5, L-written 0.5, L-spoken 0.5. What does it show?
+   ______________________________________________

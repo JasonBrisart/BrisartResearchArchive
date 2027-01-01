@@ -1,37 +1,27 @@
-# Lesson 28 Homework: Carrying a Revised Expectation Forward - Transfer
+# Lesson 28 Homework — A New Crew
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Invented case. Ilse takes out a new crew at Harrow Point Rowing Club for four outings. The club coach keeps the log and codes the crew's response to her calls.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> Line 1. Before outing 1, Ilse tells the coach she expects the new crew to respond neither well nor badly to her calls. Coach's code: 0.
+> Line 2. Outing 1. Code: −1.
+> Line 3. Outing 2. Code: −1. The coach also notes that the crew complained about the early start time.
+> Line 4. Outing 3. Ilse switches from shouted calls to a calm count. Code: 0.
+> Line 5. Outing 4. Code: +1.
 
-## 1. Recall *(1 point)*
+No frames are given. Use α = 0.5.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — The table (2 points)
 
-## 2. The task *(2 points)*
+Compute the full B.2 table for outings 1–4.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+## Task 2 — The conventions box (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Declare every convention you used and who coded the feedback.
 
-## 3. Explain it *(1 point)*
+## Task 3 — Audit and one moment (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+(a) Name one component of SST's loop that this log leaves unmeasured, and give the reason.
+(b) Classify the line 3 complaint about the start time as match, mismatch or indeterminate, with a reason.

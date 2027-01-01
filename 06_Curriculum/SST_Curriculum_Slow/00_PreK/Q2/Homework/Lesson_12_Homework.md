@@ -1,19 +1,15 @@
-# Lesson 12 Home Activity: Two Different Guesses - Transfer
+# Home Play 12 — Two Toys Guess
 
-**00_PreK** · Quarter 2 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: Did they make the same guess? Did either guess match the card?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** two soft toys and a sock to wear as a hand puppet.
 
-## 2. Do this together
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+**Play.**
+1. Sit the two toys side by side. The first toy guesses: "The sock will hop." The second toy guesses: "The sock will spin."
+2. Before the sock moves, ask: "Which toy is right?" The answer to listen for: "We don't know yet — they're both guesses."
+3. The sock spins. Ask: "Whose guess was the same? Whose was a surprise?"
+4. Say together: "It was a guess. Now we know." Swap the guesses and play again.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+The game is about the toys' guesses only. That is all: nothing is written down and nothing comes back to school.

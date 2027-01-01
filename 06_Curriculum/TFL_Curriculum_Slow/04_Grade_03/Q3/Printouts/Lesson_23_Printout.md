@@ -1,214 +1,91 @@
-# Lesson 23 Student Printout — The Full Reconstruction
+# Lesson 23 Printout — Support From A Tally
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Mr Dunn says, "The ducks come every single time I ring the bell by the pond."
 
----
+How could we check whether that is right? ______________________________
 
-## Today's question
+## Key idea
 
-**The Full Reconstruction: students produce a supported reconstruction unaided?**
+**Tally table:** a table that counts how often something happened.
 
-## What I think before the lesson
+**Our class tally rule:** Write counts as "4 of 5 days". "Usually" needs more than half of the days; "always" needs every day; one day in the table is never enough for "always" about that weekday (weak at most).
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A question mark is a legitimate repair."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two reconstructions with evidence on every line, checked by a partner.
-
-| Step | What I write |
+| Grade | Against a record it means |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **strong** | the record shows it |
+| **weak** | the record only hints at it (for example, only one Monday) |
+| **not supported** | the record goes against it |
+| **?** | the record says nothing about it (for example, a day not in the table) |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
+Priya wrote down the time the number 7 bus reached the Oak Street stop each school day for one week. The timetable says 8:15.
 
-## Guided practice
+| Day | Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|---|
+| Number 7 arrived | 8:24 | 8:15 | 8:15 | 8:15 | 8:15 |
 
-### Example one
+| | Tally | Count |
+|---|---|---|
+| On time (8:15) | Tue, Wed, Thu, Fri | 4 |
+| Late | Mon | 1 |
 
-The case: A reconstruction with two question marks, which is honest.
+On time **4 of 5 days**; late **1 of 5 days** (Monday, 9 minutes late). Half of 5 is 2½, and 4 is more than that.
 
-What was there before: ____________________________________________________________
+**Not like this:**
 
-What happened: ____________________________________________________________
+- "The 7 always comes at 8:15" — strong, "nearly every day". Wrong: Monday was 8:24, so it is **not supported**.
+- "The 7 is always late on Mondays" — strong, "Monday was late". Wrong: only one Monday, so **weak** at most.
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+Judge Priya's lines. Frame: "The record shows ___ of ___ days, so ___."
 
-The case: A reconstruction with no evidence column completed.
+| Line | Grade | Reason |
+|---|---|---|
+| The 7 usually comes at 8:15 | | |
+| The 7 always comes at 8:15 | | |
+| On Mondays the 7 is always late | | |
 
-Is this an example of today's idea?    YES  /  NO
+The next Monday at 8:14 Priya is at the Oak Street stop. Fill in her remembered line and its support from the record.
 
-What is missing:
+| Moment card | Line | Support |
+|---|---|---|
+| 3 Remembered | | |
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+Hazel wrote down each day whether the community-garden tap was working when she arrived.
 
-____________________________________________________________
+| Day | Mon | Tue | Wed | Thu | Fri | Sat |
+|---|---|---|---|---|---|---|
+| Tap working? | no | yes | yes | yes | yes | yes |
 
-## My own work
+Make the tally:
 
-**Instructions.** Two complete supported reconstructions, swapped for a forward check.
+| | Tally | Count |
+|---|---|---|
+| Working | | |
+| Not working | | |
 
-Use your own material. Do not use my examples or your teacher's.
+Count, the class way: ______________________
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Line | Grade (strong, weak, not supported or ?) | Reason |
+|---|---|---|
+| The tap usually works | | |
+| The tap always works | | |
+| The tap is always off on Mondays | | |
+| The tap is off on Sundays | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Dev wrote down who moved first at four chess practices: Mei, Mei, Dev, Mei.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can take any moment apart and show your working."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 23 | Student Printout
+1. Write the count for Mei the class way. ______________________
+2. Grade "Mei usually moves first". ______  Why? ______________________
+3. Grade "Mei always moves first". ______  Why? ______________________

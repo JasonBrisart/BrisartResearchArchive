@@ -1,79 +1,27 @@
-# Lesson 10 Homework — Convergence Is Not Guaranteed
+# Lesson 10 Homework — Four or Five?
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 10 — Convergence Is Not Guaranteed · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented revision guide from Brightwater School has a page headed *The Five Commitments of TFL*. It contains these four sentences.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 10 ended on, from memory:
-
-> "A model guaranteeing universal resolution claims more and defends less."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write the three conditions and explain why refusing the guarantee is a strength.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student articulates the falsifiability argument
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Violating A Guarantee**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Brightwater guide sentence |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) | Affect keeps simulations going; it does not choose what they contain. |
+| (b) | The loop explains why a person comes to feel like a stable self. |
+| (c) | Hearing someone describe the very outcome you were expecting can close your expectation as surely as living through it. |
+| (d) | Contradiction can lead to revision or suppression of the active simulation. |
 
-You may revise and resubmit this once.
+Use your Lesson 10 printout (Core 1.0, Exploratory 1.0, Core 5.4). For sentence (c) you also need Exploratory 4.4: "when an observed, described, or imagined event is affectively recognized as equivalent to an active simulation's anticipated outcome, it satisfies the same confirmation role that direct experience would otherwise fill."
+
+## Task 1 — Label (2 points)
+
+Label each sentence **shared** or **Exploratory-only**, with a section number for each label.
+
+## Task 2 — Report one claim correctly (2 points)
+
+For sentence (b): name the Core 5.4 exclusion it meets, then rewrite (b) as a careful writer would, starting *The Exploratory Edition claims …* and giving the section.
+
+## Task 3 — Fix the heading (1 point)
+
+What is wrong with the heading *The Five Commitments of TFL*? Write a corrected heading or a one-sentence note.

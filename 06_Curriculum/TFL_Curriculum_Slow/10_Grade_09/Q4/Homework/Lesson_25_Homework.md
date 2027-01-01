@@ -1,79 +1,26 @@
-# Lesson 25 Homework — The Structural Argument
+# Lesson 25 Homework — Anatomy of a Structural Argument
+**Grade 9** · The Formal System · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 4**
-**Follows:** Lesson 25 — The Structural Argument · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The **Saltmarsh boatyard** is invented. Invented boatwright **Thora** waits for the slipway winch to start (0 = "the winch is certainly not starting now", 10 = "certainly starting now"). The course's classroom model and its conventions (0–10 scale, weights adding to 1, θ = 5) apply; none of them are manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Permitted or not? (2 points)
 
----
+For each proposal write *permitted* or *not permitted* and the exact Core 4.6 or Core 3.4 phrase that decides it.
 
-## 1. Recall *(1 point)*
+(a) Code E(t) as low / medium / high instead of 0–10, with the simulation persisting only at high.
 
-Write the sentence Lesson 25 ended on, from memory:
+(b) Drop the persistence rule: every cycle, Sim(t+1) is replaced by F(t), whatever E(t) is.
 
-> "The strongest answers notice the modification absorbs contradicting results."
+## Task 2 — Finish the argument (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Invented student Sana has written the first three parts of a structural argument.
 
-____________________________________________________________
+> **1. Change.** Add a fourth argument to the bracket: R(t), the amount of static on the boatyard radio, with its own weight w4.
+> **2. Position.** Core 2.5 gives the relation with exactly three arguments, `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, and Core 2.1 says the model is fully defined by its declared set and the belief prior.
+> **3. Permitted?** Not as written: it adds an undeclared variable. But static is part of what Thora hears now, so it could be coded as part of Input(t) instead.
 
-____________________________________________________________
+(a) Write part 4, cost to testability. Consider both a fixed w4 and a w4 chosen after seeing the record. *(2 points)*
 
-## 2. The task *(2 points)*
-
-A 250-word structured argument on what changes, what it costs, what would justify it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's testability section names what the change would absorb
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Arguing The Other Side**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(b) Write part 5, a bounded conclusion: name the conventions, give the verdict, and say what the argument does not show. *(1 point)*

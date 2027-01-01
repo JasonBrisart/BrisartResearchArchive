@@ -1,210 +1,66 @@
-# Lesson 29 Student Printout — Explaining The Loop
+# Lesson 29 Printout — Explaining The Rounds
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Explaining The Loop: students explain the cycle to somebody who was not there?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The further you go, the harder it gets. That is real."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A listener asks where the first cycle started.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Nia was driving the bus, so she missed Pip and Bruno's game of catch. She asks: 'Why did Pip shade his eyes on throw 2?' Where should we look first?" | Points to a box on Pip's chain. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Point and say.** Point to the box. Say the card. Join with *because* or *last time*.
 
-## Guided practice
+Never answer "why did they expect it?" with the find-out of the same round. It came after.
 
-### Example one
+## Pip's game of catch
 
-The case: A listener asks what happens if you are asleep.
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Throw 1 | Bruno throws the ball high. | High throws are easy to catch. | Pip will catch it. | The sun gets in Pip's eyes and he drops it. |
+| Throw 2 | Bruno throws high again, with the sun behind him. | Last throw, the sun got in his eyes and he dropped it. | He might drop it, so he shades his eyes with a paw. | Shading his eyes, he catches it. |
+| Throw 3 | Bruno throws high again; Pip shades his eyes. | Last throw, shading his eyes, he caught it. | He will catch it. | He catches it. |
 
-What was there before: ____________________________________________________________
+## Worked example — Nia's question 1
 
-What happened: ____________________________________________________________
+"Why did Pip expect he might drop it on throw 2, and shade his eyes?"
 
-How they relate: ____________________________________________________________
+"Pip expected he might drop it **because** last throw the sun got in his eyes and he dropped it, and this throw was high with the sun behind Bruno again."
 
-### Example two — this one is different
+Not this: "…because he caught it." That is throw 2's find-out. It came after.
 
-The case: Reporting that the listener understood perfectly.
+## Practice (together) — Nia's questions 2 and 3
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| Question 2: "Was Pip's because bad on throw 1, when he dropped the ball?" | Points to throw 1's Remember box. Says the answer with the frame. |
+| Question 3: "Where did throw 3's expectation come from?" | Follows the join with a finger. Says the answer with the frame. |
 
-What is missing:
+Frames: "Pip's because was ___. It was a good because / not a good because, since ___." · "It came from ___'s find-out: ___."
 
-____________________________________________________________
+## On your own — Mr Fennel's bicycle deliveries
 
-What would have to change for it to count:
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Day 1 | The hill to the shops is steep. | He always rides up this hill. | He will ride up. | His basket is so heavy that he has to get off and push. |
+| Day 2 | His basket is heavy again. | Yesterday, with a heavy basket, he had to push. | He will have to push. | He gets off and pushes. |
+| Day 3 | His basket is light today. | Yesterday, with a heavy basket, he had to push. | With a light basket, he can ride up. | He rides all the way up. |
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| 1. "Nia asks: 'Why did Mr Fennel expect to ride up the hill on day 1?'" | Points and says. |
+| 2. "Nia asks: 'Where did day 3's Remember card come from, and why does he expect something different on day 3?'" | Points and says. |
 
-## My own work
+Adult writes 1: ______________________________
 
-**Instructions.** Each student explains the loop to a buddy or adult and records one question asked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes 2: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The question you could not answer is the useful bit."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 29 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Nia asks: 'Where did Pip's throw 3 expectation come from?' Point to the box." | Points. |
+| 2. "Is 'because he caught it' a good answer to 'Why did Pip shade his eyes on throw 2?'" | Says or circles: yes · no |

@@ -1,611 +1,171 @@
 # Lesson 31 — Practice Final
-
 **Grade 12** · Falsification and Scope · **Quarter 4** · **50 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Practice Final: students rehearse the gated final under conditions? |
-| **Core concept** | The practice final must be marked gate-first, exactly as the real paper will be. |
-| **Student outcome** | Students rehearse the gated final under conditions. |
-| **Previous lesson** | Lesson 30 — The Capstone Defence |
-| **Next lesson** | Lesson 32 — Final Assessment |
-| **Materials** | Lab books; printed falsification templates |
-| **Preparation** | twenty minutes |
-| **Student printout** | `Printouts/Lesson_31_Printout.md` |
-| **Homework** | `Homework/Lesson_31_Homework.md` |
+| **Question** | Which item types are secure, and which need one more pass before the final? |
+| **By the end** | Students have sat a 15-point practice paper in 15 minutes, marked two of its items against element tables, given every lost mark a code that names the error and the lesson or routine that repairs it, and know the final's conditions. |
+| **Source** | The year's tools and sections, item by item: the four tests (C1), the check, margin and verdict words (C5–C7), the scope ruling (C8), the licensing rule (C9); Core 3.2 Time-Displaced Reentry; Core 4.1 Affective Salience and Persistent Thought; Core 4.3 Delayed Reentry; Core 5.4 Scope and Interpretive Limits; Exploratory 4.6 Social Synchronization |
+| **Before** | [Lesson 30 — Reading a Passage Cold](Lesson_30_Reading_A_Passage_Cold.md) |
+| **After** | [Lesson 32 — Final Assessment](Lesson_32_Final_Assessment.md) |
+| **Student material** | [Printout](Printouts/Lesson_31_Printout.md) · [Homework](Homework/Lesson_31_Homework.md) |
+| **Materials** | Printout (the Grantham ferry item; how marks are earned; the error-code table; the practice paper P1–P4 with every rule printed; the final's item map). The self-marking handout — the *Practice paper answers* for P1 and P2 below — printed on a separate sheet and handed out only when the timed paper ends. Calculators; a clock visible to all; the seating plan for Lesson 32. |
+| **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The practice final must be marked gate-first, exactly as the real paper will be. Knowing whether the gates would pass is the practice's purpose.
+The Q4 test was sat in its own period after Lesson 30. The final, in Lesson 32, is 50 points in 50 minutes: nine items on cases students have never seen, covering the year from the four tests to the cold reading. Today rehearses four of those item types under the final's pace — about a minute a point — and then does what makes practice worth having: every lost mark gets a code for *why* it was lost, and every code points to a lesson or a Reteaching routine.
 
-**Why students need it now.** This grade owns one idea: falsification conditions, formal scope rejection, and a defended capstone.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The practice paper (15 points, 15 minutes) uses four invented cases used nowhere else — Rookery Point, the Elsdon chime study, Hartwell Academy, and the Core 4.3 cold reading — plus the Grantham ferry item in the Opening Problem. P1 and P2 are self-marked inside the Workshop; P3 and P4 are gone through in the Discussion. Nothing in this lesson is scored, and no review plan asks how anyone feels about the subject: plans come from codes and item results only.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that 'We found no support' is a falsification condition. That belief is corrected here and nowhere else in the
-quarter.
+**How marks are earned at Grade 12** (on the printout):
 
-**Where it sits in the curve.** Capstone standard, defended orally against assigned adversarial roles. Advocacy is not accepted before a falsification condition is on record.
+1. **Elements.** Each item's points are split into elements in the key — a number, a rule applied, a verdict, a reason. Set elements out separately; an element that is not written cannot be credited, even if it was thought.
+2. **Verdict words.** C7's words exactly: *condition met — counts against the target claim in this test, under these conventions*; *condition not met — the target claim survives this test*; *test not entered — the design did not create the condition the claim is about*. "Proved", "confirmed" and "refuted" lose the verdict element.
+3. **Licensed claims.** C9: a single result supports a rung-1 finding, bears on the framework's prediction only in the two verdict forms, and says something about a named rival only if the design contained that rival's discriminating condition.
+4. **Exact quotation.** A source claim earns its mark only with the passage's exact words and section.
+5. **Reasoning, not side.** No mark is given for agreeing with TFL, or for a prediction coming out right; a well-argued disagreement can earn full marks.
 
-**What depends on it.** Lesson 32 — Final Assessment — opens by assuming this lesson's closing sentence is already held.
+**The misunderstanding this lesson prevents:** *a lost mark means "I didn't know it".* Most lost marks at this level are specific and fixable: a missing element, a forbidden verdict word, a claim one rung too high, a quotation without a section.
 
-## Teacher concept guide
+## Opening Problem (7 minutes)
 
-### Plain-language explanation
+On the printout:
 
-The practice final must be marked gate-first, exactly as the real paper will be. Knowing whether the gates would pass is the practice's purpose.
+> **Grantham ferry** (invented). The ferry company claims: ‘On any day when the 07:15 Grantham ferry leaves its berth on time, it reaches the far pier before 07:40.’ A student offers this falsification condition: ‘On a day when the ferry leaves at 07:25, it reaches the far pier at 07:48.’ Which of the four tests does the condition fail, and why? *(2 points)*
 
-### How this is stated at this grade
+Alone, 3 minutes; then the Mini-Lesson marks it.
 
-Capstone standard, defended orally against assigned adversarial roles. Advocacy is not accepted before a falsification condition is on record.
+Expected: it fails *inconsistent* — the claim says nothing about late departures, so an arrival at 07:48 after a 07:25 departure does not contradict it. (It is observable and producible, and it could be written in advance.)
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Publication-standard measurement critique, referee-quality review.
+What to do with answers:
+- ‘Fails *observable*.’ Ask what record would show it: a departure log and a pier log. Both are observable.
+- ‘It passes all four, because 07:48 is after 07:40.’ Ask: under what condition does the claim promise 07:40? Only after an on-time departure. Read the claim's first clause aloud.
 
-### Why the concept matters
+## Mini-Lesson (11 minutes)
 
-The whole grade rests on falsification conditions, formal scope rejection, and a defended capstone. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Script: *Fifty points in fifty minutes, nine items, every rule and passage printed on the paper. Marks are earned element by element, so set elements out separately. Here is the Opening item marked the way the final will be marked; then the same answer with one element missing.*
 
-### Two concrete examples
+### Worked example
 
-1. A practice paper marked gate-first.
-2. A student discovering Gate B would currently fail.
+A full-mark answer to the Grantham item, marked against its element table:
 
-### One non-example
+> ‘Inconsistent. The claim promises arrival before 07:40 only when the ferry leaves at 07:15; a 07:25 departure is outside the claim's condition, so a 07:48 arrival does not contradict it.’
 
-A practice paper marked for total score only.
+| Element | Points | Earned |
+|---|---|---|
+| Names the test failed (*inconsistent*) | 1 | 1 |
+| Reason tied to the claim's condition (the claim covers on-time departures only) | 1 | 1 |
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Non-example
 
-### What this activity is intended to show
+> ‘Inconsistent.’
 
-Whether each student would pass the gates.
+The same test named, nothing else. The first element is earned; the reason element is not, because nothing on the page shows why. Score 1 of 2. One element changed from the worked answer — the reason — and one mark went with it.
 
-### What this activity does not establish
+## Workshop (20 minutes)
 
-The final grade.
+### Independent application
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Timed, 15 minutes, alone and silent: the practice paper P1–P4 (15 points) on the printout. Announce the time at minutes 7 and 13. Students who finish early check that every number has its working and every source claim its section.
 
-### Scope boundary for this lesson
+### Guided practice
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Self-marking, 5 minutes. Hand out the self-marking sheet (P1 and P2 answers below). Students mark P1 and P2 in a different colour against the element tables, then write a code from the error-code table beside each lost mark. The teacher walks the room and checks one element per paper: in P2, that the check was computed before the condition; in P1(b), that the condition names both logs.
 
-### Epistemic status reminder
+## Discussion (8 minutes)
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Each prompt ends by routing the error to a lesson or a Reteaching routine (Student_Activities, Reteaching, routines R1–R8).
 
-### Framework doctrine versus teaching inference
+1. *In P2, some answers read ‘The 10-token group did not persist longer, so Core 4.1 is refuted.’ Which code, and what is the right sentence?*
 
-| Statement | Status |
+   *Expected reasoning:* Code V. The verdict is right in direction but the words are forbidden and the claim reaches too far. Right sentence: *condition met — counts against the target claim in this test, under these conventions*; at rung 1, in this sample of eight invented participants the 10-token mean persistence was 4.0 against 4.5. One test of one prediction under one set of conventions does not refute a framework.
+
+   *Common wrong answer:* ‘No code — the conclusion is correct.’
+
+   *Response:* The direction is correct; the words and the reach are not. Point to C7 and C9 on the printout. Code V: Lessons 21–22 and routine R8 (overclaim).
+
+2. *In P2, a few answers called the result a null result. Why is it not one?*
+
+   *Expected reasoning:* The check passed (6.5 − 2.5 = 4.0, at least 2.0), so the design did create the condition the claim is about; the 10-token group then did not persist more than 1.0 window longer. That is a counter-observation under the stated conditions. A null result is a failure to find the required difference; on its own, with a failed check, it is not a counter-observation (Lesson 5).
+
+   *Common wrong answer:* ‘Any result with no difference is a null result, so it cannot count against anything.’
+
+   *Response:* Ask what the check is for. When it fails, "no difference" means the test was not entered; when it passes, "no difference beyond the margin" counts against the claim in this test. Code N: Lesson 5 and routine R2.
+
+3. *In P4, an answer typed "The model distinguishes itself most clearly when earlier content remains traceable in later behavior" as a prediction and wrote ‘If earlier content is not traceable, TFL is false.’ What went wrong?*
+
+   *Expected reasoning:* Two codes. R (status table): the sentence says where TFL is most distinguishable, not what will be found under stated conditions, so it is not a prediction; Core 4.3 gives no direction and no condition. F: "TFL is false" turns one missing observation into a verdict on the framework. The honest entries are either *none can be written from this passage alone* (with the reason) or a condition derived from Core 3.2's dependence claim, named as such.
+
+   *Common wrong answer:* ‘Every sentence in a manuscript can be turned into a condition by adding "if not".’
+
+   *Response:* Try it with "TFL is a structural account". Adding *if not* does not create an observation the sentence forbids. Code R: Lesson 30; code F: Lesson 1 and routine R1.
+
+## Exit and Close (4 minutes)
+
+**Exit ticket**
+
+1. From your marked P1 and P2, list each lost mark's code and the lesson or routine it sends you to.
+2. Name two things that will be printed on the final paper, so that you need bring nothing but a pen and a calculator.
+
+**Answers**
+
+1. Codes as marked, each matched to the error-code table (the list itself is not scored; the teacher reads it to plan the homework check).
+2. Any two of: the four tests (C1); the check, margin and verdict words (C5–C7); the scope-ruling form (C8); the licensing rule (C9); every manuscript passage an item uses; every dataset.
+
+Final setup: *The final is in the next period, in this room. Seats are on the plan by the door; papers will be face down on desks before the bell. Nine items, fifty points, fifty minutes — about a minute a point, with pace checks on the board. Every rule and passage you need is printed on the paper; no notes. Bring a pen and a calculator.* Hand out the homework: two review items, each tied to the error codes that sent most marks away today.
+
+## Support and extension
+
+- **Support:** for a student whose codes cluster in V, a strip with the three C7 verdicts and C9's two rung-4 forms, to be copied out before any verdict item; for codes R and F, the question *does this sentence say what is expected under a condition?* to be answered before writing any condition.
+- **Extension:** write a new 4-point item in the style of P2 on a fresh invented case whose check *fails*, with its element table, one common error and the routine that error belongs to. Swap and mark.
+
+## Homework notes
+
+The homework is the **Wenlow review set** (invented): two items on new cases, each tied to error codes. About 25 minutes; 5 points.
+
+- **Task 1 (3 points) — codes N and V.** Wenlow pier-light study: participants predict whether a pier light will next flash once or twice, through the same sea mist; 1 or 10 tokens, set by the task program from a schedule fixed before the session; n = 5 per group. Runs: 1 token 4, 3, 5, 4, 5 (mean 4.2); 10 tokens 5, 4, 4, 5, 4 (mean 4.4). Traces: 1 token 3, 4, 3, 3, 3 (mean 3.2); 10 tokens 5, 4, 5, 4, 5 (mean 4.6). (a) Check: 4.6 − 3.2 = 1.4, below 2.0 (1); verdict: *test not entered — the design did not create the condition the claim is about* (1). (b) The reader's ‘The 10-token group hardly persisted longer, so Core 4.1 is falsified here’ is wrong: with the check failed the test was not entered, so this is a null result, not a counter-observation, and it bears on nothing at rung 4 (1). Errors route to Lesson 5 and routine R2 (code N) or Lessons 21–22 and routine R8 (code V).
+- **Task 2 (2 points) — codes S and G.** The Wenlow Leisure Centre leaflet for its *Quiet Mind* class: ‘Our class uses TFL: your loops want to be closed, and our breathing exercises close them, so worries stop coming back.’ (a) Excluded: Core 5.4, "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." (1). (b) Mechanistic rewrite of ‘your loops want to be closed’, e.g. ‘a simulation is carried into the next cycle while its affective support stays above the persistence threshold, and stops recurring when that support falls or contradiction redirects it’ — no wants, no closing by choice (Core 5.4: TFL "does not attribute agency, volition, goals, or selfhood to internal processes") (1). Errors route to Lessons 9–11 and routines R6 (scope) and R7 (agency).
+
+## Practice paper answers
+
+*P1 and P2 are printed as the self-marking sheet. P3 and P4 are for the Discussion and for home.*
+
+**P1 (4 points). Rookery Point.**
+
+| Element | Points |
 |---|---|
-| The practice final must be marked gate-first, exactly as the real paper will be. | Framework-derived, appropriate at this grade |
-| Whether each student would pass the gates. | What this specific activity can show |
-| The final grade. | Explicitly outside what this activity establishes |
+| (a)(i) fails *inconsistent*: the claim says nothing about readings of 70% or below, so a lamp on its normal pattern after a 60% reading does not contradict it | 1 |
+| (a)(ii) fails *in advance*: written after reading the March log | 1 |
+| (b) a condition naming the claim's own condition (a sensor reading above 70%) and the forbidden outcome (fog pattern not started within 30 seconds), with the records that show both (the sensor log and the lamp log, both kept) | 1 |
+| (b) written in advance, with a date or a plan, before any log is read | 1 |
 
-## What students should already know
+Model (b): ‘Written in the station's plan before the season opens: on any night when the fog-sensor log shows a reading above 70%, if the lamp log shows the fog pattern starting more than 30 seconds after the first such reading, the condition is met.’ Common error: a condition about readings of exactly 70% (the claim says *above*) — no mark for the first (b) element.
 
-**Prerequisite.** The content of Lesson 30 — The Capstone Defence — specifically: students defend the capstone against four assigned roles.
+**P2 (4 points). Elsdon chime study.**
 
-**How it was taught.** Through the activity: eight minutes presenting, eight defending, against four challengers
-
-**Quick check.** Ask for the closing sentence of Lesson 30. An adequate response carries the idea in any wording.
-
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 30: eight minutes presenting, eight defending, against four challengers, in miniature, using one example only. Then ask for the sentence again.
-
-## Vocabulary and notation
-
-### falsification condition
-
-| | |
+| Element | Points |
 |---|---|
-| **Teacher definition** | a result that would be inconsistent with the claim. |
-| **Student wording** | A result that would be inconsistent with the claim. |
-| **Correct example** | A practice paper marked gate-first. |
-| **Non-example** | A practice paper marked for total score only. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a result that would be inconsistent with the claim." |
+| Four means: runs 4.5 (1 token) and 4.0 (10 tokens); traces 2.5 and 6.5 | 1 |
+| Check: 6.5 − 2.5 = 4.0, at least 2.0 — test entered | 1 |
+| Condition: the 10-token mean is 0.5 *below* the 1-token mean, so not more than 1.0 above — *condition met — counts against the target claim in this test, under these conventions* | 1 |
+| Bound: a counter-observation in this test only (eight invented participants, one task, these conventions); not a refutation of TFL; no rival is addressed, because the design contains no rival's discriminating condition | 1 |
 
-### circularity
+Error carried forward: a wrong mean followed by a correct application of the check and margin earns the later elements.
 
-| | |
+**P3 (3 points). Hartwell Academy.**
+
+| Element | Points |
 |---|---|
-| **Teacher definition** | a claim built so that no result could contradict it. |
-| **Student wording** | A claim built so that no result could contradict it. |
-| **Correct example** | A practice paper marked gate-first. |
-| **Non-example** | A practice paper marked for total score only. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a claim built so that no result could contradict it." |
+| Ruling: excluded — Core 5.4, TFL does not on its own explain "collective cognition"; and "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols" (the activities that would ‘close the school's open loops’) | 1 |
+| Edition label: Exploratory 4.6 claims "partial synchronization of expectation, affect, and belief across individuals" — an Exploratory-only claim, reported as such | 1 |
+| Where it belongs instead (group-level social research; school wellbeing work under the school's own procedures — never TFL, and never a classroom analysis of real people's moods) and what TFL can still say (nothing about the group; at most, about one invented individual's identifiable simulation in a controlled task) | 1 |
 
-### invalid application
+**P4 (4 points). Core 4.3 cold reading.**
 
-| | |
+| Element | Points |
 |---|---|
-| **Teacher definition** | a use of the framework outside what it models. |
-| **Student wording** | A use of the framework outside what it models. |
-| **Correct example** | A practice paper marked gate-first. |
-| **Non-example** | A practice paper marked for total score only. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a use of the framework outside what it models." |
-
-
-Do not introduce terminology from later grades. Publication-standard measurement critique, referee-quality review.
-
-## Materials and preparation
-
-**Teacher materials.** Lab books; Printed falsification templates; Printed rejection templates; A timer.
-
-**Student materials.** One copy of `Printouts/Lesson_31_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 30, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_31_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "You are leaving school able to specify a claim, measure it, and say what would refute it."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: same as the real one, including both gates."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Whether each student would pass the gates.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The practice final must be marked gate-first, exactly as the real paper will be. You just saw that when say: same as the real one, including both gates.
-> Last time we said: You are leaving school able to specify a claim, measure it, and say what would refute it. This is the next part of that.
-> It matters because you must be able to argue against the framework as competently as you argue for it"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** falsification condition, circularity, invalid application.
-
-**What students must not infer.** The final grade.
-
-### 4. Worked example
-
-**The example.** A practice paper marked gate-first.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A practice paper marked gate-first. — which demonstrates whether each student would pass the gates.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The final grade.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student discovering Gate B would currently fail. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A practice paper marked for total score only. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A full practice final, self-marked, with both gates checked first.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Whether each student would pass the gates.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Whether each student would pass the gates.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Whether each student would pass the gates.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The practice final must be marked gate-first, exactly as the real paper will be`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Name the observation that would actually occur.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Now you know whether the gates would pass."
-
-**Why this sentence matters.** It is the opening question of Lesson 32, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "'We found no support' is a falsification condition"
-
-**What the student says or does.** 'We found no support' is a falsification condition — usually while otherwise engaging well.
-
-**Why it is understandable.** Absence feels like disconfirmation.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Absence may come from poor measurement, low power, or a broken design.
-
-**Say this.** "Name the observation that would actually occur."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Everything in my life is an instance of this framework"
-
-**What the student says or does.** Everything in my life is an instance of this framework — usually while otherwise engaging well.
-
-**Why it is understandable.** New frameworks feel universal, and capable students over-apply most.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The scope test, applied to the student's own best idea.
-
-**Say this.** "Years, identity, groups, and brain wiring are different questions."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A simulation is something the system wants"
-
-**What the student says or does.** A simulation is something the system wants — usually while otherwise engaging well.
-
-**Why it is understandable.** Agency language is the default for anything that predicts.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the exclusion: no agency, volition, goals, or selfhood.
-
-**Say this.** "Computational hypotheses. Not intentions, not wishes, not choices."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the falsification template with one condition fully worked.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a falsification condition for a belief they hold outside this subject.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Publication-standard measurement critique, referee-quality review.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-- Whether the student's conclusion favours or opposes the framework
-
-## Gate reminder
-
-This grade is gated. The final examination does not pass unless both gate items
-are satisfied, regardless of total score:
-
-- **Gate A** — a falsification condition naming an observation that could occur.
-- **Gate B** — a correctly identified invalid application with its boundary named.
-
-Both were announced in the first session and are never applied retroactively.
-Mention them whenever the content of this lesson touches either.
-
-## Homework connection
-
-**File.** `Homework/Lesson_31_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 30 — The Capstone Defence |
-| **Leads to** | Lesson 32 — Final Assessment |
-
-**Transition in.** Lesson 30 established students defend the capstone against four assigned roles. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students rehearse the gated final under conditions. Lesson 32 assumes it and builds students demonstrate the year's outcomes on a gated paper.
+| (a) one claim quoted exactly, e.g. "The model distinguishes itself most clearly when earlier content remains traceable in later behavior rather than disappearing without remainder" | 1 |
+| (a) type with a reason: commitment (it says where TFL is most distinguishable, not what will be found under stated conditions); accept *limit* with a reason; not *prediction* | 1 |
+| (b) either a reasoned "none can be written from this passage alone" (no direction and no condition is stated), or a condition derived from Core 3.2, named as such | 1 |
+| (b) the reason names what is missing (a direction and the conditions), or the derived condition passes the four tests (cue overlap held constant; a check on the earlier simulation's affective support; a declared margin, labelled a convention) | 1 |

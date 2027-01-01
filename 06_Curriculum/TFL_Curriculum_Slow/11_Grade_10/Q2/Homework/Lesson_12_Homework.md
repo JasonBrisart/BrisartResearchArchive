@@ -1,79 +1,18 @@
-# Lesson 12 Homework — Ranking The Guarantees
+# Lesson 12 Homework — Permitted Adaptations
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 12 — Ranking The Guarantees · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented school team is adapting the classroom model to describe a canteen supervisor's expectation of whether the lunch queue will reach the door by 12:30. Use the Core 4.6 ruling card from your Lesson 12 printout. For every ruling give the permitted category, or the protected element the change eliminates.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Three rulings (3 points)
 
----
+- (a) Use photographs of the canteen instead of drawn cards.
+- (b) Compare the model only with itself, run once at threshold 4 and once at threshold 6, and call this "the comparison with simpler accounts".
+- (c) Enter E(t) with a slider on a tablet instead of writing it on the sheet; the value entered is the same.
 
-## 1. Recall *(1 point)*
+## Task 2 — A category that is not enough (2 points)
 
-Write the sentence Lesson 12 ended on, from memory:
+The team also proposes: *to keep the sheets tidy, every forecast card is labelled simply "QUEUE", and the card no longer says how long the queue is expected to be.* On Monday two different forecasts were active one after the other: "the queue will reach the door" and "the queue will stop at the tills".
 
-> "The most exposed one is where the framework fails first, if it fails."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Rank all guarantees by exposure and justify the top two.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student ranks and justifies two
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **Guarantees Versus Predictions**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name the permitted category this change appears to belong to. Then explain, using Monday's two forecasts, why it is still not permitted.

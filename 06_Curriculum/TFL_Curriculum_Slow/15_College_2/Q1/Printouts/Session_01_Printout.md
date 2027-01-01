@@ -1,228 +1,111 @@
-# Session 1 Student Printout — The Constraint At Research Standard
+# Session 1 Printout — What the Core Asks to See
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: list the six things Core 4.4 says must be made visible or kept in view.
 
----
+1. ______________________ 2. ______________________ 3. ______________________
+4. ______________________ 5. ______________________ 6. ______________________
 
-## Today's question
+## Entry check (not scored)
 
-**The Constraint At Research Standard: students apply the testability constraint to their own intentions?**
+1. Write both Core 2.5 relations exactly. Which declared variable appears only in the second? Why does the belief prior appear in neither?
 
-## What I think before the session
+2. Name the three accounts Core 4.5 says TFL must remain distinguishable from.
 
-Answer this **before** your teacher explains anything.
+3. Sort each statement as **Core claim**, **Exploratory-only claim** or **classroom convention**, and give the section where there is one.
 
-My first answer to today's question:
+| Statement | Sort | Section |
+|---|---|---|
+| (a) Affective intensity functions only as a persistence condition. | | |
+| (b) Identity is the convergence of recursively reinforced self-referential simulation. | | |
+| (c) A participant counts as persistent after three matching probes. | | |
+| (d) The hippocampus reconstructs rather than storing static records. | | |
 
-____________________________________________________________
+4. State TFL's status in one accurate sentence.
 
-____________________________________________________________
+5. Read the Fenwick Clocktower proposal below. State Hal Brede's claim in a form he would accept, before criticising it.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Key idea
 
-Why:
+Core 4.4: "Any later empirical translation of TFL would need some way of making visible three broad functional tendencies: the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation."
 
-____________________________________________________________
+Core 4.4: "any observational rendering would need some way of keeping recurrence of content, ambiguity-sensitive response, and shifts in affective intensity conceptually in view." "These are described here as interpretive contours rather than as a fixed observational scheme."
 
-## Words I need today
+Core 3.3: "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle."
 
-**confabulation** — constructing the expectation after the outcome.
+Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
-My own example: ____________________________________________________________
+- **operationalisation** — specifying the observable operations by which a construct will be recorded and scored in one particular study.
+- **interpretive contour** — Core 4.4's description of what any observational rendering must keep "conceptually in view" (recurrence of content, ambiguity-sensitive response, shifts in affective intensity), as opposed to "a fixed observational scheme".
 
-**prespecification** — recording what will be measured before the data exist.
+**The demand map**
 
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first session of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A proposal invalidated because Sim(t) was unmeasured.
-
-| Step | What I write |
+| Row | Core 4.4 item |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| T1 | the strengthening of affective support |
+| T2 | the biasing force of prior interpretation |
+| T3 | the role of contradiction in redirecting an active simulation |
+| K1 | recurrence of content |
+| K2 | ambiguity-sensitive response |
+| K3 | shifts in affective intensity |
 
-Why this is a valid example:
+For each row ask: *what operation in this design would make this visible?* An instrument the Core never mentions is allowed (it is a study choice). A row with no operation is a gap.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+Sketch: participants watch 30 videos of a ball rolling toward a fork with a left and a right branch. Each video stops one second before the fork; the participant says "left" or "right". On 10 of the 30 videos the fork is blurred so either branch is plausible. At the end of the session each participant rates "how tense the task felt", 1–5.
 
-### Example one
+| Row | Operation in the sketch | Visible? |
+|---|---|---|
+| T1 | nothing varies affective support between videos | No |
+| T2 | blurred videos exist, but no earlier phase sets up a prior | No |
+| T3 | nothing contradicts a stated expectation and records what follows | No |
+| K1 | one answer per video; nothing checks whether the same expectation returns | No |
+| K2 | answers on the 10 blurred videos | Yes |
+| K3 | one end-of-session rating; nothing can shift | No |
 
-The case: A proposal invalidated because E(t) was inferred from persistence.
+Core 3.3 in principle: active simulation — yes (each answer names a branch); ambiguity-sensitive response — yes; affective intensity — no trace across the session.
 
-What was there before: ____________________________________________________________
+**Non-example.** "Fails Core 4.4: the Core requires a pupil measure and a 4-second window." Core 4.4 names contours, not instruments, and neither edition gives a window length. The audit invented requirements.
 
-What happened: ____________________________________________________________
+## Practice — the Fenwick Clocktower proposal
 
-How they relate: ____________________________________________________________
+> *Proposal from the Fenwick Reading Group (convenor: Hal Brede). "Do missed trains stay with us?" During a week of engineering works, many travellers miss the 17:05 train from Fenwick Clocktower station. We will recruit 20 volunteers who missed it. The next day each will be telephoned and asked: "How much did you keep thinking about the missed 17:05 train?" on a scale from 1 (not at all) to 10 (constantly). If the mean is above 5, this supports TFL's idea that strong feelings keep thoughts going.*
 
-### Example two — this one is different
-
-The case: A conclusion that the constraint makes all testing impossible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Apply the constraint to their own proposal and list the unmeasured variables.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Row | Operation in the proposal | Visible? | What is missing ("To make this visible the study would need an operation that...") |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| T1 | | | |
+| T2 | | | |
+| T3 | | | |
+| K1 | | | |
+| K2 | | | |
+| K3 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Core 3.3 in principle — active simulation: ______ ambiguity-sensitive response: ______ affective intensity: ______
 
-____________________________________________________________
+What result would count *against* the idea under the proposal's decision rule? ______________________
 
-____________________________________________________________
+## On your own
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Choose the **two** gaps that matter most. Write one repair line for each.
 
-____________________________________________________________
+| Row | Operation (what is recorded, when, by whom) | Labelled as |
+|---|---|---|
+| | | study choice; Core 4.4 names the contour, not this operation |
+| | | study choice; Core 4.4 names the contour, not this operation |
 
-### My work is complete when
+Which gap matters most, and why? ______________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+The smallest set of further operations that would make the remaining rows visible (one line each, with the rows it serves): ______________________________________________
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+One operation that serves two rows, and what the study loses if it fails: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most of you just discovered your first study idea is not a study of this framework."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 1 | Student Printout
+1. A design records each participant's spoken expectation, presents ambiguous trials, and has no intensity record. Which demand-map rows are empty?
+2. True or false, with the phrase from Core 4.4 that decides it: "Core 4.4 requires a recurrence probe every 30 seconds."
+3. Why does a single end-of-session rating fail K3 even if it is a good intensity measure?

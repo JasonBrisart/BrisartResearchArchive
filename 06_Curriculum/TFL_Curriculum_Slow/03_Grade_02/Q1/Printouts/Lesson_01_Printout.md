@@ -1,214 +1,66 @@
-# Lesson 1 Student Printout — Two Side By Side
+# Lesson 1 Printout — Two Side By Side
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Picture card A — The classroom door.** Pip the hedgehog stands at the classroom door with one paw pressed on it. A thought bubble above him shows the door swinging open.
 
-## Today's question
-
-**Two Side By Side: students set two expectations side by side and state one difference?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first lesson of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two expectations about the hidden object with the difference named.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Every morning Pip pushes the classroom door, and every morning it swings open. What does Pip notice? What does he remember? What does he expect?" | Says three things. |
+| "Finish the sentence: Pip expects the door to open because ___." | Says the ending. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+To **compare** is to put two things side by side and say how they are the same or different.
+A **difference** is one way two things are not the same.
 
-## Guided practice
+Our class rule for comparing two expectations:
 
-### Example one
+> **___ expects ___, but ___ expects ___.**
 
-The case: Two expectations about the weather with the difference named.
+## Worked example — Biscuit and the carrot tub
 
-What was there before: ____________________________________________________________
+> **Picture card B — Biscuit's cage.** Biscuit the guinea pig is inside his wooden house in the cage. A hand rattles a carrot tub above the cage. Pip's bubble: Biscuit running out of the house. Dot's bubble: Biscuit staying inside the house.
 
-What happened: ____________________________________________________________
+| | Pip | Dot |
+|---|---|---|
+| What are they thinking about? | what Biscuit will do when the tub rattles | what Biscuit will do when the tub rattles |
+| Expectation | Biscuit will run out of his house | Biscuit will stay in his house |
 
-How they relate: ____________________________________________________________
+Comparison: **Pip expects Biscuit will run out of his house, but Dot expects Biscuit will stay in his house.**
 
-### Example two — this one is different
+Not a comparison yet: "Pip expects Biscuit will run out of his house. Dot expects Biscuit will stay in his house." (Two sentences. Nothing joins them.)
 
-The case: Two expectations written down with nothing said about them.
+## Practice (together) — the class tap
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| "The tap handle is turned a little. Pip expects the tap will trickle. Dot expects it will splash everywhere. Fill in the table, then say the sentence." | Points or writes in the table; says the sentence with a partner. |
 
-What is missing:
+| | Pip | Dot |
+|---|---|---|
+| What are they thinking about? | | |
+| Expectation | | |
 
-____________________________________________________________
+Pip expects ______________, but Dot expects ______________.
 
-What would have to change for it to count:
+## On your own — the library door bell
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "When the library door opens, a bell rings. Pip expects one ring, *ding*. Dot expects a tune, *ding-dong-ding*. Write one comparison sentence. Then circle what both are thinking about." | Writes one sentence (or says it for the adult to write); circles one choice. |
 
-## My own work
+_______ expects ______________, but _______ expects ______________.
 
-**Instructions.** Pairs pick one differing pair and write both plus one difference.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Both are thinking about: &nbsp; the bell when the door opens &nbsp; · &nbsp; Ms Ama's books &nbsp; · &nbsp; the rain
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Comparing needs two."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 1 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Pip expects the paint will be red. Dot expects the paint will be blue. Is that a comparison yet? What would make it one?" | Says yes or no, and what to add. |
+| 2. "In the Biscuit story, what is the difference?" | Says it. |

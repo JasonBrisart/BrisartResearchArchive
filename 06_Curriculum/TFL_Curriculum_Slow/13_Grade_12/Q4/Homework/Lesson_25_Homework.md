@@ -1,79 +1,25 @@
-# Lesson 25 Homework — Assembling The Capstone
+# Lesson 25 Homework — "Feelings Aren't Variables"
+**Grade 12** · Falsification and Scope · **Quarter 4** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
-**Follows:** Lesson 25 — Assembling The Capstone · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented *Corley Student Magazine* printed an essay called **"Feelings Aren't Variables"**. Four of its sentences:
 
-Name: ______________________   Date set: ________   Due: ________
+- (a) ‘Section 5.1 admits that simulation strength cannot be studied at all.’
+- (b) ‘Most researchers I have read think emotion changes what we see, not just how long we keep thinking about it.’
+- (c) ‘The Core's predictions all come with an *unless* clause, so no result can ever count against them.’
+- (d) ‘Nobody has measured E(t), so the theory can't be tested.’
 
----
+Use the critique card from the Lesson 25 printout. Quote passages exactly, with their section numbers.
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 25 ended on, from memory:
+Reading for Lesson 26: read Core 4.5 and Core 6.1 in full. Copy the exact words in Core 6.1 that say what kind of component TFL is, and name the three accounts that Core 4.5 says TFL is intended to remain distinguishable from.
 
-> "The gate check is the same one I will run."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For each sentence (a)–(d), write one of: **external**; **internal and accurate**; **internal but misread**; **internal but incomplete**. Beside each, name the passage (with its section) that decides your answer, or say why no passage can.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Assemble the capstone and swap for a peer gate check.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student passes a peer gate check on both items
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **The Mock Defence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Sentence (c) contains the essay's most promising internal point. Rewrite it as the strongest internal critique it can become (80–120 words): the exact passages, with sections; what the text already does to limit the point; what survives; and the consequence for a test. End with one addition to the Core that would answer it.

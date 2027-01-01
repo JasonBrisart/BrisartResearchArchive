@@ -1,79 +1,36 @@
-# Lesson 13 Homework — F(t) Carries Forward
+# Lesson 13 Homework — Inside One Window
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 13 — F(t) Carries Forward · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tam works stage crew at the school play rehearsal (an invented character). This is the window in which the stage manager raises her hand for the lighting cue.
 
-Name: ______________________   Date set: ________   Due: ________
+- **(a)** Tam's F(t): hand up, she has counted three in every rehearsal, hand down on three expected — finger on the fader.
+- **(b)** Tam's Input(t): the stage manager raises her hand.
+- **(c)** Tam's Sim(t): she will drop her hand on the count of three.
+- **(d)** Tam's E(t): medium (classroom convention, not a manuscript value).
+- **(e)** Tam's Minfo(t): in every rehearsal the stage manager has counted three before dropping her hand.
 
----
+## Task 1 — Core 2.2 order (2 points)
 
-## 1. Recall *(1 point)*
+Put the cards in the order Core 2.2 gives for one cycle.
 
-Write the sentence Lesson 13 ended on, from memory:
+______ → ______ → ______ → ______ → ______
 
-> "Nothing new was added. The same thing got a precise name."
+## Task 2 — Registered, not integrated (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Which card is registered in the window but is not one of the things integrated into F(t)? Give the Core section that says so.
 
-____________________________________________________________
+Card: ______  Section: ______
 
-____________________________________________________________
+## Task 3 — Fix a faulty card (2 points)
 
-## 2. The task *(2 points)*
+Another student wrote this card instead of (a):
 
-Rewrite one Grade 4 trace in notation, with F(t) propagating between rows.
+*Tam's F(t): hand up, cue on three, and Tam was nervous, so finger on the fader.*
 
-Use material nobody chose for you. Not the example worked through in class.
+Rewrite the card correctly, then say in one sentence what rule the original broke.
 
-**Your teacher is looking for:** every student's rewritten trace shows F(t) propagating
+Corrected card: ________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Windows In Other Subjects**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rule broken: __________________________________________________________

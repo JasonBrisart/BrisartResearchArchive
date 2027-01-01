@@ -1,37 +1,34 @@
-# Lesson 4 Homework: Changing a Guess - Transfer
+# Lesson 4 Homework — Ada's Lunch Bag
 
-**03_Grade_02** · Quarter 1 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*An adult reads everything aloud. The child points, marks or says; the adult may write the child's answers.*
 
-## 1. Recall *(1 point)*
+Ada the ant has a closed lunch bag. Her first guess is "a nut". Then she hears two clues, one at a time.
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Class rule: → means the guess changed. = means the guess stayed the same.
 
-## 2. The task *(2 points)*
+## Task 1 — Mark each clue (2 points)
 
-Draw the first guess, the new clue, and the next guess in order. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Clue | = or → |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 🟦 "You can eat it." | |
+| 🟦 "It is cold and it melts." | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Which next guess fits? (2 points)
 
+After the change, which next guess fits **both** clues? Circle one: [an ice lolly]  [a snowman]
+
+Why does the other one not fit? Child says; the adult may write it.
+
+## Task 3 — Ada's ladder (1 point)
+
+Draw or say Ada's ladder in order, keeping the step where the guess stayed the same.
+
+| Ada's ladder |
+|---|
+| a nut |
+| |
+| |

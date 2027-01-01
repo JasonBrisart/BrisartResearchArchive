@@ -1,214 +1,129 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Rory's answer to a practice item about Odo, who walks dogs on Harbourtown beach: "Odo's Sim(t) 'the spaniel will chase the ball into the sea' was active in windows 6–15. That is 9 windows. Because windows are 200 ms, that is 1.8 seconds. His excitement made him expect the chase."
+
+The item was worth 4 points: run windows (1), count (1), seconds with the convention labelled (1), E(t)'s role (1). Rory scored 1. Which points did he lose, and which label goes with each?
+
+| Element | Kept or lost? | Label |
+|---|---|---|
+| run windows | | |
+| count | | |
+| seconds with the convention labelled | | |
+| E(t)'s role | | |
+
+## Key idea — error labels
+
+| Label | Meaning | Routine (Student_Activities, Reteaching file) |
+|---|---|---|
+| N (name) | wrong variable for an entry; belief prior given (t) or a column | Arrow card · House rules |
+| E (E(t) role) | E(t) used as content or as an integration input | Same cards, different dial |
+| C (convention) | a number with no convention label, or a convention treated as a manuscript value | Find the sentence · Frames and scenes |
+| I (identifiability) | a vague entry passed, or sharpened with invented detail or with an expectation that is not the character's own | What would count? · Highlighter proof |
+| B (bound) | a conclusion that says more than the evidence | Claim ladder |
+
+Mark each **element**, not the whole answer. Write a label beside every lost point.
+
+On this sheet, 200 ms and 250 ms windows and the low / medium / high E(t) scale are classroom conventions, not manuscript values. In your answers you must still label them yourself: that is a marked element.
+
+## Worked example — marking a sample item (not on your paper)
+
+Sample item: a swimmer has 3.0 seconds to touch and turn at the pool wall. (a) Windows at 200 ms? (b) At 250 ms? (c) A Sim(t) is active in windows 4 to 11 inclusive (200 ms windows): how many windows and seconds? (d) The update rate at 200 ms, and why it is a different quantity from (c).
+
+Anya's answer: "(a) 3.0 ÷ 0.2 = 15 windows. (b) 3.0 ÷ 0.25 = 12 windows. (c) windows 4 to 11 = 8 windows = 1.6 s. (d) update rate is 5 per second. It is different because it is how often the windows happen, not how long the expectation lasts."
+
+| Element | Points | Anya |
+|---|---|---|
+| 15 windows at 200 ms | 1 | 1 |
+| 12 windows at 250 ms | 1 | 1 |
+| both window lengths labelled as classroom conventions | 1 | 0 → C |
+| run counted inclusively: 11 − 4 + 1 = 8 windows | 1 | 1 |
+| 8 × 0.2 = 1.6 s | 1 | 1 |
+| update rate 5 per second, and why it differs from content duration | 1 | 1 |
+
+Anya: 5/6. Routine: Find the sentence.
+
+**Partly completed — you finish it.** A sample bounded-conclusion item: in Morwen's trace her Sim(t) is active for windows 3–8. Rory wrote: "Morwen's trace probably shows her simulation lasted about 1.2 seconds, which suggests TFL explains how lighthouse keepers think."
+
+| Element | Points | Rory |
+|---|---|---|
+| keeps what is shown: the run is 6 windows in this trace | 1 | 0 |
+| 1.2 s stated as following from the 200 ms classroom convention | 1 | |
+| says the trace does not show how long anything lasts in a real person | 1 | |
+| says the trace does not prove TFL explains how anyone thinks | 1 | |
+| reason with a section | 1 | |
+
+Label(s): ______
 
 ---
 
-## Today's question
+## The practice paper (22 points · 17 minutes · not scored)
 
-**Practice Final: students rehearse the final under conditions?**
+Time plan: item 1: 2 min · item 2: 4 min · item 3: 5 min · item 4: 6 min. Use short phrases in trace cells.
 
-## What I think before the lesson
+**1.** Morwen keeps the Harbourtown lighthouse. On a stormy night she sees a light low on the horizon. *(4 points)*
 
-Answer this **before** your teacher explains anything.
+Label each entry Input(t), Minfo(t), Sim(t) or F(t).
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: persistence and being right are completely different things."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student identifying the gating constraint as their weak point.
-
-| Step | What I write |
+| Entry | Label |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (i) a light blinking low on the horizon to the north-east | |
+| (ii) the supply boat came in from the north-east last Thursday | |
+| (iii) the light will turn toward the harbour mouth within a minute | |
+| (iv) light to the north-east, supply-boat route, turning soon: switch on the harbour beacon | |
 
-Why this is a valid example:
+**2.** Pip and Dara have 4.0 seconds in the changeover box of the beach-games bucket relay. *(5 points)*
 
-____________________________________________________________
+(a) How many windows is that at 200 ms? (b) At 250 ms? Label both window lengths: the label is a marked element. (c) Dara's Sim(t) "the bucket will reach my hands before the end of the box" is active in windows 7 to 15 inclusive (200 ms windows). How many windows, and how many seconds?
 
-## Guided practice
+______________________________________________________________________
 
-### Example one
+______________________________________________________________________
 
-The case: A student finding they confuse Minfo(t) and Sim(t) under pressure.
+**3.** Morwen's own note for the evening (no line is copied from anyone else): "Wind backing to the north. Supply boat due at the jetty at 9 pm. North light's bulb flickered twice this evening; I expect it to fail before morning, like the last two that flickered." Her log has three Sim(t) entries: *(6 points)*
 
-What was there before: ____________________________________________________________
+(A) "the supply boat will reach the jetty by 9 pm" (B) "something will go wrong with the north light" (C) "the night will be interesting"
 
-What happened: ____________________________________________________________
+(a) Pass or fail each, using the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement). (b) Sharpen the failing entry that the note supports, using only the note. (c) What do you write for the other failing entry?
 
-How they relate: ____________________________________________________________
+> **Sharpening rule (Lesson 18).** Sharpen only to an outcome the account gives as the character's own expectation, on the same topic as the draft entry, keeping only the details the account gives. Same topic: the expectation is about the thing, place or event the entry is about. An entry about only a stretch of time can be sharpened only if the account says what it expects of that stretch in the entry's own terms. Otherwise write "not given". A changed entry that still fails the identifiability rule has not been sharpened.
 
-### Example two — this one is different
+______________________________________________________________________
 
-The case: Treating the practice score as the grade.
+______________________________________________________________________
 
-Is this an example of today's idea?    YES  /  NO
+**4.** Build a two-window five-column trace from this narration. Use the E(t) scale low / medium / high (classroom convention). *(7 points)*
 
-What is missing:
+> Dara has long held that Pip always lets go of the bucket early. **Window 1:** Pip is 5 m away, arms pumping, the bucket swinging. Dara remembers that in practice Pip handed over just inside the box. Dara expects the bucket to reach her hands just inside the box. She feels a little tense. She starts to jog. **Window 2:** Pip's arms swing forward, the bucket held out. Dara expects the bucket to reach her hands just inside the box. Her tension rises to a moderate level. She reaches back.
 
-____________________________________________________________
+Belief prior: ______________________________
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to review."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
 
 ---
 
-TFL Curriculum | Grade 6 | Lesson 31 | Student Printout
+## Error-analysis grid (items 3 and 4 in class; items 1 and 2 at home)
+
+| Item | Points | Lost | Label for each lost point |
+|---|---|---|---|
+| 1 | 4 | | |
+| 2 | 5 | | |
+| 3 | 6 | | |
+| 4 | 7 | | |
+| Total | 22 | | |
+
+My most frequent label: ______  Its routine: ______________________
+
+## Exit ticket — getting ready for the final
+
+Your teacher will hand you the final's cover sheet. After reading it with the class:
+
+1. A Sim(t) is active in windows 10 to 14 inclusive, with 200 ms windows. How many windows, and how many seconds? ______________________________________________
+2. In the final, which trace do you use for item 7? ______________________________________________

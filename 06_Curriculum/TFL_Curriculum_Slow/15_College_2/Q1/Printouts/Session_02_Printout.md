@@ -1,228 +1,70 @@
-# Session 2 Student Printout — Is The Constraint Too Demanding
+# Session 2 Printout — Construct, Indicator, Operation
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: which wording would let you call a vividness rating a measure of simulation strength?
 
----
+______________________________________________________________
 
-## Today's question
+Copy the two sentences and circle every word that differs.
 
-**Is The Constraint Too Demanding: students argue whether in-principle falsifiability is enough?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Most of you just discovered your first study idea is not a study of this framework."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A position that in-principle falsifiability is insufficient.
-
-| Step | What I write |
+| Core 5.1 | Exploratory 5.0 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior. Where neither of these remains visible, the notion loses its interpretive footing within the present account." | "Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed" |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+- **construct** — a theoretical quantity or state named by a framework that is not observed directly (e.g. simulation strength).
+- **indicator** — an observable record taken to reflect a construct (e.g. the number of probes on which the same content is reported).
+- **operational definition** — the complete rule that turns an indicator into a score for a construct in one study: what is recorded, when, by whom, and how it is scored.
 
-## Guided practice
+Ladder: **construct** (could you point at it? no) → **indicator** (could a camera or form record it? yes) → **operational definition** (could a stranger produce the same score from the same recordings without asking you anything? yes).
 
-### Example one
+Core 5.1 has two strands: **(1)** persistence of identifiable content across windows; **(2)** influence on ambiguity-sensitive behaviour. Neither edition says how to combine them into one number; any combination is a study convention.
 
-The case: Named evidence that would change the student's position.
+## Worked example — ambiguity-sensitive response
 
-What was there before: ____________________________________________________________
+1. **Construct.** The influence of the active simulation on how ambiguous input is resolved.
+2. **Indicator.** On ambiguous trials, whether the choice agrees with the outcome the participant named just before the ending was shown.
+3. **Operational definition.** *What:* the spoken expectation (before the ending) and the key-press choice when the ambiguous ending is shown. *When:* expectation in the response window; choice in the response window after the ending. *By whom:* software records the key press; a coder who does not know the trial's condition codes the expectation as one of the two outcomes or unscoreable. *How scored:* 1 if the key press matches the coded expectation, 0 if not; unscoreable expectations remove the trial; score = proportion of remaining ambiguous trials scoring 1.
 
-What happened: ____________________________________________________________
+This is strand 2 only: a sound operational definition of one strand, not of simulation strength.
 
-How they relate: ____________________________________________________________
+**Non-example.** "Simulation strength is how strongly the participant holds the simulation, measured carefully at the end." Restates the construct; no indicator; no scoring rule.
 
-### Example two — this one is different
+## Practice — the Wrenfield notebook
 
-The case: A position adopted without naming what would change it.
+Dr Ilse Marrow's three proposals for a task in which participants say what they expect next in short street clips and are later probed:
 
-Is this an example of today's idea?    YES  /  NO
+- **OD-A.** Number of consecutive probes on which the identified content is reported.
+- **OD-B.** Self-rated vividness, 1–7, at the end of the session.
+- **OD-C.** Persistence run (consecutive probes reporting the identified content) plus the proportion of ambiguous trials resolved toward the simulated outcome.
 
-What is missing:
+Ask of each: *which words of Core 5.1 does this definition make visible?*
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write their current position and what evidence over the year would change it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Strand 1 | Strand 2 | What the rule still leaves open |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| OD-A | | | |
+| OD-B | | | |
+| OD-C | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Ranking (best first): ______ > ______ > ______
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+(a) The Core lets me write about OD-C: "OD-C describes simulation strength through ______________________ ; it reports ______ scores, and ______________________."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+(b) The Exploratory Edition lets me write about OD-C: "On the Exploratory Edition's wording, OD-C is ______________________ rather than ______________________."
 
-____________________________________________________________
+(c) Repair OD-B so it meets at least one strand:
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You are going to settle this for yourselves by attempting it."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 2 | Student Printout
+1. Label each as construct, indicator or operational definition: (a) "the number of probes on which the participant names the bus"; (b) "simulation strength"; (c) "probes at fixed times after each clip; a coder blind to condition marks each probe M or not; score = consecutive Ms from the first probe".
+2. Which strand(s) of Core 5.1 does "proportion of blurred endings resolved toward the expected outcome" make visible?
+3. Copy the three words of Exploratory 5.0 that rule out treating a rating as a direct reading of simulation strength.

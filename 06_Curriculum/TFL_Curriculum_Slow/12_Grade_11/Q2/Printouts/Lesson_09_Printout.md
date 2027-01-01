@@ -1,228 +1,79 @@
-# Lesson 9 Student Printout — Three Other Explanations
+# Lesson 9 Printout — Three Simpler Accounts
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Umbrella sales rose last Tuesday. Three explanations: (A) *It was raining.* (B) *A coach party arrived and bought everything near the till.* (C) *Umbrellas always sell on Tuesdays; that's market day.*
+Which explanation would still work if the umbrellas had been moved to the back of the shop? Which would still work on a dry Tuesday?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Three Other Explanations: students state the three rival accounts?**
+The Core names three simpler accounts and requires that TFL be compared with them.
 
-## What I think before the lesson
+> "TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts." (Core 4.5)
 
-Answer this **before** your teacher explains anything.
+> Adaptations are not permitted if they eliminate "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives". (Core 4.6)
 
-My first answer to today's question:
+> "A system that simply carries generic uncertainty forward, a system that is merely aroused without any content-specific memory, and a system that is only repeating a habituated response can each mimic persistence, bias, and even something resembling reentry without any recursive simulation doing the work." (Exploratory 3.7)
 
-____________________________________________________________
+> "the framework earns its explanatory value precisely where it outperforms simpler accounts built only from uncertainty, generic arousal, or habituation" (Exploratory 1.0)
 
-____________________________________________________________
+**Account card** (classroom statements built from these passages; not manuscript text)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Account | Classroom statement | Fingerprint phrase in an explanation |
+|---|---|---|
+| TFL | intensity attached to a particular expectation keeps that expectation active | names the stake or intensity **and** ties it to the particular card expected |
+| uncertainty-only account | an expectation keeps recurring because the input is still unclear, whatever the affective intensity | names blur or unclear input; intensity plays no part |
+| arousal-only account | general activation raises recurrence of whatever is around, with no tie to the content of the active simulation | names being wound up, pulse, activation; *whatever* card or item is around recurs |
+| habit-based account | a response recurs because it has been repeated before, whatever its intensity or the ambiguity | names how often the card was written before; stake and blur play no part |
 
-Why:
+## Worked example
 
-____________________________________________________________
+**L05 (Calder Street Lab, Lantern Task)** writes *blue 2* as the prediction in every round from 4 to 8.
 
-## Words I need today
+Strip 4: *L05 had written blue 2 in eleven earlier rounds; it is the card L05 writes.*
+What does the work? The count of earlier writes. Stake or blur? Not mentioned. Intensity tied to one expectation? No. → **habit-based**; deciding phrase "had written blue 2 in eleven earlier rounds".
 
-**testability constraint** — the framework applies only where all variables can be measured.
+Not TFL, even though it mentions the stake — strip 3: *The high stake wound L05 up, so the last card written kept coming out.* The stake works by general activation, and *the last card written*, whichever it was, recurs. → **arousal-only**.
 
-My own example: ____________________________________________________________
+## Practice
 
-**operationalise** — specify how a variable will actually be measured.
+Sort strips 1, 2, 5, 6, 7, 8. Underline the deciding phrase on each.
 
-My own example: ____________________________________________________________
+1. *The card stayed blurred at level 8 in rounds 4–8, so blue 2 stayed the best guess.*
+2. *The 5-point stake attached to blue 2 kept that particular expectation going; when the stake dropped to 1 point in round 9, it faded.*
+3. *The high stake wound L05 up, so the last card written kept coming out.* (worked above)
+4. *L05 had written blue 2 in eleven earlier rounds; it is the card L05 writes.* (worked above)
+5. *Nothing on screen settled which card was coming, so L05 kept the earlier expectation; how much the round mattered made no difference.*
+6. *L05's pulse counter was high in rounds 4–8, and any card in view, including the corner side card, was more likely to be written again.*
+7. *Writing blue 2 had become a routine that ran whatever the stake or the blur.*
+8. *Because rounds 4–8 mattered to L05, the expectation "blue 2" was carried forward, and on blurred cards L05 picked the blue reading.*
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: three other explanations for everything you find."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The uncertainty account stated as its proponents would.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A differential table with four genuinely distinct predictions.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A rival stated in a form designed to fail.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete a four-row differential prediction table for one scenario.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| TFL | uncertainty-only | arousal-only | habit-based |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| | | strip 3 | strip 4 |
+| | | | |
+| | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+**L11's record (from Lesson 3):** predictions *red 7* in rounds 3, 4, 5 and 6; on the blurred card, the red reading was chosen in all 4 of rounds 3–6.
 
-____________________________________________________________
+Write four one-sentence explanations of why *red 7* kept appearing — one per account. Underline the deciding phrase and add the manuscript phrase it rests on.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Account | Explanation | Manuscript phrase and section |
+|---|---|---|
+| TFL | | |
+| uncertainty-only | | |
+| arousal-only | | |
+| habit-based | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A valid implementation must permit adjudication against these."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 9 | Student Printout
+1. Sort: *After the reveal in round 6, L05 was still breathing fast, and for the next two rounds wrote whichever card had last been on screen.* ______________
+2. Sort: *Blue 2 was the card L05 had predicted most often all session, so it kept coming out, high stake or low.* ______________
+3. Which section makes comparison with these three accounts compulsory for any rendering? ______________

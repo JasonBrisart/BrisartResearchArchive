@@ -1,32 +1,15 @@
-# Lesson 23 Home Activity — Telling Somebody
+# Lesson 23 Home Play — Two Endings
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "Look how many are in each. It is not about being right."
+You need: a soft toy (the guesser), a blanket, and a second small toy (the "teddy") hidden somewhere else.
 
-## 2. Do this together
-
-Today in class: pair with an older buddy class or a visiting adult.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "If you can say it to somebody else, you know it."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+1. The soft toy says: "Teddy is under the blanket!" Play three short turns; the toy says it again each turn.
+2. Lift the blanket: no teddy. Say together: "The toy thought Teddy was under the blanket, but he wasn't."
+3. Ending 1: the toy makes a new guess — "Teddy is on the sofa!" — and you look there.
+4. Play it again with Ending 2: the toy shrugs and goes off to play, and does not talk about Teddy any more.
+5. Ask the child: "Which ending was that?"

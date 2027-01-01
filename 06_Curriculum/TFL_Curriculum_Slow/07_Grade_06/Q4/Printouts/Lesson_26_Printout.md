@@ -1,214 +1,110 @@
-# Lesson 26 Student Printout — The Five Column Trace
+# Lesson 26 Printout — Finding Persistence In A Trace
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Look at Kerra's trace of the 100 m start from last lesson (Sim(t) "the gun will not fire until at least two seconds after 'set'" in windows 1–4).
 
----
+For how many windows did the "not for two seconds" simulation stay active in that trace? How long is that in seconds under our 200 ms convention? Can the trace tell us whether it stayed active after window 4?
 
-## Today's question
+______________________________________________________________________
 
-**The Five Column Trace: students produce a five-column trace across three windows?**
+## Key idea
 
-## What I think before the lesson
+A **persistence run** is the number of consecutive windows in which the same identifiable Sim(t) stays active.
 
-Answer this **before** your teacher explains anything.
+- Read the **Sim(t) column only**. Cover the E(t) column.
+- **Same content?** Ask: *would the same outcome make both entries come true?* Yes → the run continues. No, or "not given" → the run ends.
+- **Count inclusively:** windows 2 to 6 = 6 − 2 + 1 = 5 windows.
+- **Seconds** = windows × 0.2 under the 200 ms classroom convention (not a manuscript value). Window n covers (n−1)×0.2 s to n×0.2 s.
+- A run at the bottom of a trace may go on after the trace ends: say "at least … windows in this trace".
 
-My first answer to today's question:
+## Worked example — Bram, semi-final shoot-out
 
-____________________________________________________________
+200 ms windows (classroom convention, not a manuscript value). Belief prior: not given.
 
-____________________________________________________________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 (0.0–0.2 s) | striker jogs to her mark, eyes on the ball | she took her first-round penalty to his left | not given | striker at her mark, she went left in the first round: watching, balanced | medium |
+| 2 (0.2–0.4 s) | her shoulders dip toward his left as she sets off | not given | the ball will go to my left | shoulders dipping left, ball coming left: weight onto left foot | high |
+| 3 (0.4–0.6 s) | she leans toward his left as she runs in | not given | the ball will go to my left | leaning left on the run, ball coming left: left knee bending | high |
+| 4 (0.6–0.8 s) | standing foot lands with toes toward his left | not given | it's going left | toes toward his left, ball going left: ready to push off left | high |
+| 5 (0.8–1.0 s) | kicking leg swings through | not given | the ball will go to my left | leg swinging through, ball coming left: starting to push left | high |
+| 6 (1.0–1.2 s) | her ankle turns at the last moment | not given | the ball will go to my left | ankle turning, ball still coming left: push-off left begun | high |
+| 7 (1.2–1.4 s) | ball struck, heading to his right | not given | the ball will go to my right | ball struck toward his right, ball going right: trying to check the dive, reaching right | high |
+| 8 (1.4–1.6 s) | ball low to his right | not given | the ball will go to my right | ball low on his right, ball going right: stretching right with one hand | high |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Run | Sim(t) content | Windows | Length (windows) | Length at 200 ms (classroom convention) | Covers |
+|---|---|---|---|---|---|
+| A | ball to my left | 2–6 | 6 − 2 + 1 = 5 | 5 × 0.2 = 1.0 s | 0.2–1.2 s |
+| B | ball to my right | 7–8 | 8 − 7 + 1 = 2 | 2 × 0.2 = 0.4 s | 1.2–1.6 s (at least 2 windows in this trace) |
 
-Why:
+Window 4, "it's going left", is the same content: the ball going to Bram's left makes both true.
 
-____________________________________________________________
+**Not like this.** Rory: "Run A is windows 2–7, 6 windows (1.2 s), because E(t) was still high in window 7." Rory read the E(t) column. In window 7 the content changed to "right", so a different simulation was active.
 
-## Words I need today
+## Practice — Tam at the lighting desk (partly completed)
 
-**Input(t)** — sensory evidence available in the current window.
+200 ms windows (classroom convention, not a manuscript value). Belief prior: not given.
 
-My own example: ____________________________________________________________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | actor walks to centre stage | not given | not given | watching centre stage, hand near the fader | low |
+| 2 | actor takes a breath to speak | in rehearsal the cue line was "Goodnight, Harbourtown" | the lights will go down when the actor says "Goodnight, Harbourtown" | breath taken, rehearsal cue on "Goodnight, Harbourtown", lights down on that line: fingers on the fader | medium |
+| 3 | actor says "Good…" | not given | the lights will go down when the actor says "Goodnight, Harbourtown" | "Good…" spoken, lights down on "Goodnight, Harbourtown": ready to slide | medium |
+| 4 | actor pauses | not given | lights down on "Goodnight" | actor pausing, lights down on "Goodnight": holding still | medium |
+| 5 | actor looks at the floor | not given | the lights will go down when the actor says "Goodnight, Harbourtown" | actor looking down, lights down on the line still expected: holding | medium |
+| 6 | actor steps forward and starts to bow | not given | the actor will skip the line and the cue will come on the bow | bow starting, line skipped: move to the bow cue | high |
+| 7 | actor bowing | not given | the actor will skip the line and the cue will come on the bow | bowing, cue now: sliding the fader | high |
 
-**Minfo(t)** — retrieved memory content active in the window.
+Test: *Would the same outcome make both come true?*
 
-My own example: ____________________________________________________________
+| Run | Sim(t) content | Windows | Length (windows) | Length at 200 ms | Covers |
+|---|---|---|---|---|---|
+| A | lights down on "Goodnight, Harbourtown" | 2– | | | |
+| B | | | | | |
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+Window 4 — same content or new? Because: ____________________________________________
 
-My own example: ____________________________________________________________
+## On your own — Ines at the Corner Loaf
 
+200 ms windows (classroom convention, not a manuscript value). Belief prior: not given.
 
-## Follow-along notes
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | crust golden; timer reads 31 minutes | not given | not given | golden crust, 31 minutes: watching | low |
+| 2 | smell of toasting | recipe card says 32–34 minutes | not given | toasting smell, 32–34 minutes: stay at the oven | low |
+| 3 | edges of the crust darkening | last Tuesday's batch burned at 35 minutes | the crust will turn dark brown within the next minute | darkening, burned at 35, dark brown soon: reach for the mitts | medium |
+| 4 | edges darker | not given | the crust will turn dark brown within the next minute | darker, dark brown soon: mitts on | medium |
+| 5 | top of the loaf darkening | not given | it'll be dark brown in under a minute | top darkening, dark brown soon: hand on the door | medium |
+| 6 | timer reads 32 minutes | not given | the crust will turn dark brown within the next minute | 32 minutes, dark brown soon: hand on the door | medium |
+| 7 | crust colour holding | not given | the crust will turn dark brown within the next minute | colour holding, dark brown still expected: waiting | medium |
+| 8 | the oven light flickers off | the light flickered last week before the thermostat failed | the crust will stay golden because the oven has cooled | light off, thermostat failed before, crust staying golden: check the dial | medium |
+| 9 | the oven light stays off | not given | the crust will stay golden because the oven has cooled | oven light still off, crust staying golden: turn the dial | medium |
 
-Last lesson ended on this sentence: "Persistence is the proper word."
+1. Is window 5 the same content as window 4? Use the test. ________________________________
 
-Today's idea, in my teacher's words:
+2. Fill the run table.
 
-____________________________________________________________
+| Run | Sim(t) content | Windows | Length (windows) | Length at 200 ms | Covers |
+|---|---|---|---|---|---|
+| A | | | | | |
+| B | | | | | |
 
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Three rows where F(t) from row one appears in row two.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A trace where the connection is visible in every row.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Three well-filled rows with no connection between them.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A three-row five-column trace on one real episode.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+3. Why did run A end? (Look at the Sim(t) and Input(t) columns, not E(t).) ________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Sim(t) "the 12 will come round the bend first" is active in windows 4–12. How many windows is that, and how long at 200 ms (label the convention)?
 
-____________________________________________________________
+   ____________________________________________________________________
 
-2. Give one example of your own.
+2. Window 7 says "the bus round the bend will be the 12". Is that the same content as the entry above? Give the test.
 
-____________________________________________________________
+   ____________________________________________________________________
 
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
+3. E(t) is high in windows 4–15. Does that make the run 12 windows long? Why or why not?
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The trace is the tool for the next six years."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 26 | Student Printout
+   ____________________________________________________________________

@@ -1,79 +1,26 @@
-# Lesson 29 Homework — Explaining The Notation
+# Lesson 29 Homework — What A Trace Cannot Show
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Notation · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Mags drives the crane at Harbourtown docks. She is lowering a container onto a waiting trailer. A finished trace (200 ms windows, a classroom convention, not a manuscript value) shows this Sim(t) column for windows 8–19:
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | the container will clear the trailer's cab | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | the container will land square on the trailer | not given |
 
----
+What happened: the container settled square on the trailer, and the driver drove it away.
 
-## 1. Recall *(1 point)*
+## Task 1 — Overclaim A (2 points)
 
-Write the sentence Lesson 29 ended on, from memory:
+"This proves Mags's expectation lasted exactly 2 seconds."
+Rewrite it as a bounded conclusion: say what the trace shows and what it does not.
 
-> "If you can teach the names, you have them."
+## Task 2 — Overclaim B (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+"The container did land square on the trailer, so this proves TFL is right."
+Rewrite it as a bounded conclusion, citing one Core section.
 
-____________________________________________________________
+## Task 3 — Name the type (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Explain to a buddy; record the hardest question asked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records the hardest question
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **Everything Named**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+For each overclaim, name its type: a convention read as a measurement; a trace read as proof of TFL; a report read as settling Sim(t); or a correct outcome read as proof of the mechanism.

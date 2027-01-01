@@ -1,79 +1,33 @@
-# Lesson 11 Homework — The Cost Of Adding
+# Lesson 11 Homework — What an Extra Variable Costs
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 11 — The Cost Of Adding · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Keir is waiting at the Harbour Town quay for the water taxi. Scale: 0 = "the taxi is certainly not arriving now", 10 = "the taxi is certainly arriving now". One coded cycle: `Input(t)` = 3, `Minfo(t)` = 7, `Sim(t)` = 4. Weights (0.3, 0.5, 0.2). The scale, the codes and the weights are classroom conventions, not manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (2 points)
 
----
+1. Compute F with the classroom model. Show the three products.
+2. Two invented records for this cycle: 8.0 and 2.0. With a free extra term X, find the X that makes each record fit.
 
-## 1. Recall *(1 point)*
+_______________________________________________________________
 
-Write the sentence Lesson 11 ended on, from memory:
+_______________________________________________________________
 
-> "If it can absorb any result, it can never fail."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Explain, using the term *testable claim*, why no record on the 0–10 scale could contradict the model with a free X. Give the range of X values that would be needed.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+_______________________________________________________________
 
-## 2. The task *(2 points)*
+_______________________________________________________________
 
-For three proposals, name a currently-contradicting result the addition would absorb.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Someone proposes X fixed at +1, decided before any record is seen. What does this version predict for Keir's cycle? Is it testable? Does it respect variable closure? One or two sentences.
 
-**Your teacher is looking for:** every student names an absorbed result for at least two proposals
+_______________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Closure Versus Convenience**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

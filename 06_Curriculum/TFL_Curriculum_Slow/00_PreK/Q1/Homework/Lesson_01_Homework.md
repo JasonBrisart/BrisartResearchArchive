@@ -1,32 +1,15 @@
-# Lesson 1 Home Activity — What Is In The Bag
+# Lesson 1 Home Play — The Tea Towel Guess
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Pick any soft toy to be "the guesser".
 
-Ask: "What do you think we do in this class?" Any answer is fine.
+1. Out of sight, put a hairbrush under a tea towel.
+2. Make the soft toy say, "A teddy!" while the tea towel is still down.
+3. Ask the child: "Did the toy say it before we lifted the towel?" Lift the towel together.
+4. Say: "It was a hairbrush. The toy still made a guess, because it said it before we found out."
+5. If there is time, lift the towel first and have the toy say "a hairbrush" while it can see it. Ask: "Was that a guess?" (No — the toy could see it.)
 
-## 2. Do this together
-
-Today in class: run the bag five times with different familiar objects.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Next time I will hide something else and you will guess again."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is no right answer to collect. The game is about *when* the toy speaks, not whether it is right.

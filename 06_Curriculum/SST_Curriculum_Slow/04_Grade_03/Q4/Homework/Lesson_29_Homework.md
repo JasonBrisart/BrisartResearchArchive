@@ -1,37 +1,38 @@
-# Lesson 29 Homework: Possible Role Revision - Audit
+# Lesson 29 Homework — Hector's Egg Stall
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Careful ending frame (classroom convention, not from SST):** "The record shows ___. The record does not show ___." Words that turn an ending into an overclaim: always, never, everyone, loves/hates (what someone feels inside), and labels.
 
-## 1. Recall *(1 point)*
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Hector the hen sells eggs. His card each day: "Mr Whisk the cat, the baker, will buy six eggs before 9:00."
 
-## 2. The task *(2 points)*
+| Day | Record | Mark |
+|---|---|---|
+| 1 | bought six eggs at 8:40 | ✓ |
+| 2 | bought no eggs | ✗ |
+| 3 | bought six eggs at 8:55 | ✓ |
+| 4 | bought six eggs at 9:20 | ✗ |
+| 5 | bought no eggs | ✗ |
+| 6 | the stall book was left at home | ? |
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 1 — Tally (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+✓ ____ ✗ ____ ? ____ (1 point)
 
-## 3. Explain it *(1 point)*
+____ out of the ____ tries that could be checked; ____ try can't tell. (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Careful ending (2 points)
 
-## 4. Carry forward *(1 point)*
+The record shows ______________________________________________________.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+The record does not show _______________________________________________.
 
-## How this is marked
+## Task 3 — Fix an overclaim (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+"Mr Whisk never buys Hector's eggs." Rewrite it so it says only what the record shows.
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________________________________

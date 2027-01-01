@@ -1,214 +1,93 @@
-# Lesson 3 Student Printout — Persistence Or Recurrence
+# Lesson 3 Printout — A Matter of Degree
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Marek's Friday record, Match column only. The simulation is A in every window.
 
----
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Match | agrees | contradicts | contradicts | unclear | contradicts | contradicts | contradicts | agrees |
 
-## Today's question
+How many contradictions are there? Is that the best way to say how much contradiction Marek met?
 
-**Persistence Or Recurrence: students define recurrence and distinguish it from persistence?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **contradiction run** is the number of windows in a row in which input contradicts the active simulation.
 
-My first answer to today's question:
+Counting convention (classroom convention, not a manuscript value): a window marked agrees, unclear or — ends a run. The outcome "after a run" is the next-window outcome rule applied to the last contradiction of the run.
 
-____________________________________________________________
+What the manuscripts say about degree:
+- Core 3.4 (table): "As contradiction intensifies, the active simulation becomes more likely to be revised or let go."
+- Core 4.2: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+- The Exploratory Edition says: "Disconfirmation is not a single event but a matter of degree" (Exploratory 3.3).
 
-____________________________________________________________
+Neither edition says how to measure degree. Using run length is our choice.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Sets M and N are invented.** Nobody observed them. They can show how to read a table; they cannot show that the Core is right or anything about real people.
 
-Why:
+## Worked example
 
-____________________________________________________________
+Runs in the opening strip: windows 2–3 → **2**; windows 5–7 → **3** (window 4 is unclear, so it ends the first run).
 
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You tested a claim instead of accepting it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A case with an observed absence, classified as recurrence.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A case with continuous observation, classified as persistence.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A case with no observation of the interval, forced into a category.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Classify five described cases as persistent, recurrent, resolved, or unclassifiable.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Set M (invented; 20 replays per row) | kept | revised | let go |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| after a run of 1 | 14 → 14 ÷ 20 = **70%** | 4 → **20%** | 2 → **10%** |
+| after a run of 2 | 7 → 7 ÷ 20 = **35%** | 9 → ____ | 4 → ____ |
+| after a run of 3 | 2 → ____ | 10 → ____ | 8 → ____ |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Check row 1: 70 + 20 + 10 = 100.
 
-____________________________________________________________
+**Not like this:** "Set M proves that people change their minds after three contradictions." Set M is invented (nothing is proved), it is about a paper record (not people), it merges revised and let go, and there is no cut-off: after a run of 3 the simulation is still kept in 10% of replays.
 
-____________________________________________________________
+## Practice (with your partner)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+1. Count the contradiction runs.
 
-____________________________________________________________
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Match | agrees | contradicts | unclear | contradicts | contradicts | — | contradicts | agrees |
 
-### My work is complete when
+Runs: ______________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+2. Complete Set M's second row (the kept cell is done above).
 
-## Compare with a partner
+*revised __ ÷ 20 = __%; let go __ ÷ 20 = __%; check: the three add to 100.*
 
-My partner's idea:
+## On your own
 
-____________________________________________________________
+(a) Complete Set M's third row in the table above.
 
-The strongest difference between our answers:
+(b) Describe the pattern in the kept column, and in revised and let go taken together.
 
-____________________________________________________________
+______________________________________________________________________
 
-One question we still have:
+(c) Set N is a second invented table.
 
-____________________________________________________________
+| Set N (invented; 10 replays per row) | kept | % |
+|---|---|---|
+| after a run of 1 | 6 | |
+| after a run of 2 | 7 | |
+| after a run of 3 | 5 | |
 
-## What my work showed
+Does Set N show the same pattern as Set M? ______________________________
 
-My evidence showed:
+(d) Bounded conclusion. *In invented Set M, after longer contradiction runs the simulation was kept less often (__% → __% → __%). This is consistent with Core 3.4's "__________". It does not show ______________, because ______________.*
 
-____________________________________________________________
+______________________________________________________________________
 
-The pattern I found was:
+______________________________________________________________________
 
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Match strip: contradicts, contradicts, agrees, contradicts, unclear, contradicts, contradicts, contradicts. Runs: ______________
 
-____________________________________________________________
+2. An invented row: after a run of 2, kept 3 of 20 replays. Percentage: ______
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Marking one unclassifiable is the correct answer."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 3 | Student Printout
+3. "An invented table cannot show ______________________________."

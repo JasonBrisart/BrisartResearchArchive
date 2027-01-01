@@ -1,83 +1,126 @@
-# Lesson 31 Student Printout: Possible Role Revision - Integrate
+# Lesson 31 Printout — Practice Final: The Bike Booth
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+Answer on your whiteboard.
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+1. At 12:10 on Saturday 9, Juniper said, "I knew I'd sell lots today." Does it go on her expectation card?
+2. Card: "Marisol will ring the 9:00 bell and wave to Tobias." Record: "9:00 Marisol rang the bell. What she did next is not written." Mark each part.
+3. Write a role sentence for Marisol on Fridays.
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Full marks on the Final usually need three things:
+- **Not told** when the record is silent — never ✗, never "no".
+- **One mark per part** when an expectation has "and".
+- **A careful ending** with a count and no overclaim word.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Fen the wren is Ruby's helper at the Bike Booth. Fen's card: "The young vole will borrow the pump at 9:00 and bring it back by 9:30." Record: "9:00 The young vole borrowed the pump. The page for 9:15–10:00 is missing."
 
-## Worked example : we do this together
+| Part | Mark |
+|---|---|
+| borrow the pump at 9:00 | ✓ |
+| bring it back by 9:30 | ? (not told) |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Tally: "1 out of the 1 try that could be checked; 1 try can't tell."
 
-## Guided practice
+Careful ending: "The record shows the young vole borrowed the pump at 9:00. The record does not show when the pump came back."
 
+Not careful: "The record shows the young vole always borrows the pump on time."
 
+## Practice
 
-### Example one
+**Practice paper — Bramblewood Bike Booth · 10 minutes · 10 points**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Ruby the mole mends bikes at the Bramblewood Bike Booth on weekdays, 9:00 to 5:00. Mr Hollis the horse is one of her customers. A brass bell hangs on the booth; customers can ring it when they collect a bike.
 
-### Example two : this one is different
+**1.** At 8:55 on Monday, Ruby says these. Write **Expect**, **Hope** or **Neither**. *(2 points)*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+An expectation says what someone thinks will happen. A hope is what someone wants to happen.
 
-## My own work
+| Ruby says | Expect, Hope or Neither? |
+|---|---|
+| a. "I hope it stays dry today." | |
+| b. "Mr Hollis will collect his blue bike at 4:00." | |
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**2.** Mark each pair ✓, ✗ or ?. *(3 points)*
 
-### My work is complete when
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Ruby's card | Record | Mark |
+|---|---|---|
+| a. "Mr Hollis will pay with coins." | 4:05 Mr Hollis paid with coins. | |
+| b. "Mr Hollis will ride his bike home." | 4:10 Mr Hollis pushed his bike home. He did not ride it. | |
+| c. "Mr Hollis will say the brakes feel better." | 4:08 Mr Hollis tested the brakes. What he said is not written. | |
 
-## Compare with a partner
+**3.** Write **Role** or **Label**. *(2 points)*
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Role sentence (classroom convention, not from SST):** "In [setting], [name] is the [role]." A label describes a whole character as if it were true in every setting and at every time.
 
-## What my work showed
+| Sentence | Role or Label? |
+|---|---|
+| a. On weekdays at the Bramblewood Bike Booth, Ruby is the bike mender. | |
+| b. Ruby is grumpy. | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+**4.** Read the story lines. *(2 points)*
 
-## Check myself
+1. On Wednesday at 4:30, Mr Hollis collected his bike.
+2. It was raining hard.
+3. The bell rope had been tied up high for cleaning.
+4. Mr Hollis did not ring the booth bell.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Give one reason **other than the rain** that could explain line 4. Then write the line that gives it, or "The story doesn't say."
+
+**Another-reason frame (classroom convention, not from SST):** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
+
+Another reason could be ______________________________. The story gives this line: ______ / The story doesn't say.
+
+**5.** Ruby's card each time Mr Hollis collects a bike: "Mr Hollis will ring the booth bell when he collects his bike." *(1 point)*
+
+| Try | Record | Mark |
+|---|---|---|
+| 1 | rang the bell | ✓ |
+| 2 | notebook page smudged | ? |
+| 3 | did not ring the bell (Wednesday) | ✗ |
+| 4 | rang the bell | ✓ |
+| 5 | Ruby was away; nobody wrote it down | ? |
+
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
+
+**Careful ending frame (classroom convention, not from SST):** "The record shows ___. The record does not show ___." Words that turn an ending into an overclaim: always, never, everyone, loves/hates (what someone feels inside), and labels.
+
+Write a careful ending.
+
+The record shows ______________________________________________________.
+
+The record does not show _______________________________________________.
+
+## On your own
+
+**Self-marking (after the 10 minutes).** Use the answer strip your teacher gives you. Mark items 1 and 2 with a coloured pencil. Beside any answer that is different from the strip, write the lesson number from the strip.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Ruby asked Mr Hollis, "Shall I oil the chain?" The page ends with no answer. Write his answer as a record line.
 
-## Carry forward
+____________________________________________________________________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Circle the overclaim word: "Ruby mends every bike perfectly."
 
-## After this lesson, I can
+---
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+**Answer strip — items 1 and 2** *(your teacher hands this page out after the 10 minutes)*
+
+| Item | Answer | Lesson |
+|---|---|---|
+| 1a | Hope | 1 |
+| 1b | Expect | 1 |
+| 2a | ✓ | 10 |
+| 2b | ✗ — the record says he did not ride it | 10 |
+| 2c | ? — what he said is not written (not told) | 10 |

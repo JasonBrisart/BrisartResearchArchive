@@ -1,600 +1,189 @@
-# Lesson 22 — When An Assumption Fails
-
+# Lesson 22 — When an Assumption Fails
 **Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | When An Assumption Fails: students trace what happens when an assumption turns out false? |
-| **Core concept** | When an assumption fails, some claims collapse and others narrow. |
-| **Student outcome** | Students trace what happens when an assumption turns out false. |
-| **Previous lesson** | Lesson 21 — Assumptions In Other Subjects |
-| **Next lesson** | Lesson 23 — The Audited Claim |
-| **Materials** | Notebooks; index cards in contrasting shapes |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_22_Printout.md` |
-| **Homework** | `Homework/Lesson_22_Homework.md` |
+| **Question** | When an assumption turns out false, which claims fall and which survive in a smaller form? |
+| **By the end** | Students apply the consequence check to every claim that rested on a failed assumption — survives, narrows or collapses — using window evidence from the record, and write the narrowed claim (the claim's own words with the limit the new facts mark out). |
+| **Source** | Core 3.3 Conditions of Discernibility (second paragraph); Core 3.4 Variable Closure and Boundary Conditions ("Simulation coding" row) |
+| **Before** | [Lesson 21 — Assumptions Outside TFL](Lesson_21_Assumptions_Outside_TFL.md) |
+| **After** | [Lesson 23 — Conditions the Core States](Lesson_23_Conditions_The_Core_States.md) |
+| **Student material** | [Printout](Printouts/Lesson_22_Printout.md) · [Homework](Homework/Lesson_22_Homework.md) |
+| **Materials** | Printout (the Larkfield Halt notice with three pieces of news, the consequence check, Quinn's full 40-window record with the sampled windows in bold, Pim's five claims, Marek's Saturday record with its notes, Hester's Wednesday log and record, exit ticket); Lesson 19 printouts (students' own tables of Pim's hidden assumptions) |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** When an assumption fails, some claims collapse and others narrow. Tracing which happens is more informative than assuming total collapse.
+**The plain idea.** So far the quarter has asked what a claim needs. Today one of those needs turns out to be false, and we ask what is left. The falsity test already gave two outcomes — a claim may *fail* or *need narrowing* — and Lesson 21 saw both on published facts. Today they get their names and a rule for records:
 
-**Why students need it now.** This grade owns one idea: recurrence, Belief(t), sampling limits, and the assumption audit.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+- A claim **collapses**: said of a claim that cannot be kept at all once an assumption fails.
+- A claim **narrows**: said of a claim that can be kept only in a smaller form once an assumption fails.
+- A claim that is still true exactly as worded simply **survives** (an everyday word, not a new term).
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that contradiction deletes the simulation. That belief is corrected here and nowhere else in the
-quarter.
+**The consequence check** (classroom convention, not a manuscript value: the course's rule for deciding; apply it the same way every time):
+1. With everything now known, is the claim still true exactly as worded? → **survives**.
+2. If not: do the new facts mark out a part where the claim still holds — the windows still seen or still trusted, or the cases where a condition it never stated is met? → **narrows**. Keep the claim's own words and write that limit in: ‘… in windows 3–5’, ‘… at standard air pressure’.
+3. Otherwise → **collapses**: the new facts show it false, or all of it lay in what was lost. Nothing of it can be kept.
 
-**Where it sits in the curve.** An assumption audit is required on every major task. A student states what their claim depends on, not only what it asserts.
+Two guard rails. A limit chosen only to rescue the claim does not count: with the whole record in front of us, ‘every break before window 30 was short’ is not a narrowing of ‘every break was short’ — no new fact marked out window 30. And changing the claim's words is not narrowing: ‘at least twice’ is a new claim, not ‘exactly twice’ made smaller.
 
-**What depends on it.** Lesson 23 — The Audited Claim — opens by assuming this lesson's closing sentence is already held.
+**Two kinds of news.** What happens depends on what the failure brings with it. When the failure arrives *with the missing facts* (a full record turns up), every claim about the record can be checked: it survives or collapses. When the failure only *takes facts away* (a page is lost, some codes can no longer be trusted, a log turns out to have missed things), nothing shows the claims false, but they can reach only as far as what is still seen: claims about the lost part narrow or collapse; the rest survive.
 
-## Teacher concept guide
+**Why this belongs to TFL.** The Core ties its whole account to what can be traced: "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle" (Core 3.3). The Core 3.4 table adds, in its "Simulation coding" row: "The active simulation must remain identifiable so later cycles can be compared against it." When a record loses windows, or its codes stop being trustworthy, claims about those windows lose their footing. Today makes that concrete.
 
-### Plain-language explanation
+**Today's reveal.** Lesson 7 kept back the full record behind Quinn Abara's sampled log, and Lesson 19 audited Pim Castell's report on that log. Today the full record is shown for the first time: it is the new material of this lesson. It shows a gap the log missed (windows 23–24), so the assumption ‘the log caught every gap’ has failed.
 
-When an assumption fails, some claims collapse and others narrow. Tracing which happens is more informative than assuming total collapse.
+**The misunderstanding this lesson exists to prevent.** ‘If one assumption fails, everything that rested on it is wrong’ — or the opposite, ‘any claim can be rescued by making it smaller’. The consequence check sits between them.
 
-### How this is stated at this grade
+## Opening Problem (6 minutes)
 
-An assumption audit is required on every major task. A student states what their claim depends on, not only what it asserts.
+Printout, Part A. A notice on the Larkfield Halt display: **‘Every train today stopped at Larkfield Halt.’** Three separate pieces of news; take each on its own:
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, w1/w2/w3, the three rival accounts by name.
+> (1) The 13:10 to Ashby ran straight through without stopping.
+> (2) The afternoon page of the stopping list is missing. The morning page shows every train stopping.
+> (3) The station café closed early.
 
-### Why the concept matters
+For each: what happens to the notice?
 
-The whole grade rests on recurrence, Belief(t), sampling limits, and the assumption audit. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Pairs, 2 minutes; then take answers.
 
-### Two concrete examples
+- **(1)** ‘The notice is just wrong now.’ Yes: a fact contradicts it. Nothing of ‘every train today’ can be kept. Write *collapses*.
+- **(2)** ‘We don't know about the afternoon.’ Push: ‘So what can the station still say?’ ‘Every train this morning stopped at Larkfield Halt.’ Same words, smaller reach. Write *narrows*.
+- **(3)** ‘Nothing happens.’ Yes: the notice never needed the café. Write *survives*.
 
-1. A claim that narrows to a smaller population when the assumption fails.
-2. A claim that collapses entirely.
+Say: ‘Today these three words become a rule, and we use it on the full record behind Quinn's log.’
 
-### One non-example
+## Mini-Lesson (10 minutes)
 
-An assumption failure treated as automatically fatal.
+*Script.* ‘When an assumption fails, we don't throw everything away and we don't rescue everything. We take each claim that rested on it and run the consequence check. Is it still true exactly as worded? Then it survives. If not, do the new facts mark out a part where it still holds — windows we can still see, or a condition it never stated? Then it narrows: same words, with that limit written in. Otherwise it collapses. Two guard rails: you may not invent a limit just to save the claim, and you may not change its words and call that narrowing.’
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Worked example
 
-### What this activity is intended to show
+Printout, Part B. Quinn Abara's **full record**, all 40 windows (Larkfield Halt; Sim A: ‘the 07:52 will arrive on time’). The windows Quinn's log sampled (every 5 from window 5) are in bold.
 
-That assumption failure has graded consequences.
-
-### What this activity does not establish
-
-Whether the assumption is actually false.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Windows | Sim(t), window by window |
 |---|---|
-| When an assumption fails, some claims collapse and others narrow. | Framework-derived, appropriate at this grade |
-| That assumption failure has graded consequences. | What this specific activity can show |
-| Whether the assumption is actually false. | Explicitly outside what this activity establishes |
+| 1–10 | A A A A **A** A A A A **A** |
+| 11–20 | A A — — **—** — A A A **A** |
+| 21–30 | A A — — **A** A A A A **A** |
+| 31–40 | A A — — **—** — — A A **A** |
 
-## What students should already know
+Read the record aloud with the class first: A in windows 1–12, 17–22, 25–32 and 38–40 (29 windows); gaps in 13–16 (4 windows), 23–24 (2 windows) and 33–37 (5 windows); returns at windows 17, 25 and 38. The gap in 23–24 lies wholly between the samples at 20 and 25: the log missed it (sampling rule ii: a gap shorter than the interval may be missed; classroom convention, not a manuscript value). The assumption **‘the log caught every gap’ has failed**.
 
-**Prerequisite.** The content of Lesson 21 — Assumptions In Other Subjects — specifically: students audit a claim from another subject.
+Pim's report made five claims. Work them in front of the class:
 
-**How it was taught.** Through the activity: audit three outside claims for assumptions and rank each set
+| Pim's claim | Check against the full record | Outcome |
+|---|---|---|
+| (1) ‘Quinn's simulation came back exactly twice.’ | returns at 17, 25 and 38: three. No windows are lost; the record shows it false. | **collapses** |
+| (2) ‘It came back at least twice.’ | three returns: still true as worded | **survives** |
+| (3) ‘Every break was under 5 windows.’ | breaks of 4, 2 and 5 windows: the break in 33–37 is not under 5. The whole record is seen, so no new fact marks out a part to keep. | **collapses** |
+| (4) ‘It came back exactly twice in the sampled windows.’ | the log shows a return twice (A at 10, dash at 15, A at 20; A at 30, dash at 35, A at 40): true as worded | **survives** — this is what a claim already limited to what the log covers looks like |
+| (5) ‘A was active in most of the morning.’ | A in 29 of the 40 windows | **survives** |
 
-**Quick check.** Ask for the closing sentence of Lesson 21. An adequate response carries the idea in any wording.
+Say: ‘Pim's report is not worthless. Three of its five claims stand. The two that collapsed were exactly the two that needed the log to have caught every gap.’ Note one thing the full record does *not* settle: Pim's ‘because the departure board lit up’ (Lesson 19). The record has Sim(t) codes only, so that sentence is neither confirmed nor refuted today; it stays an untested hidden assumption.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 21: audit three outside claims for assumptions and rank each set, in miniature, using one example only. Then ask for the sentence again.
+### Non-example
 
-## Vocabulary and notation
+‘Claim (1) narrows to “Quinn's simulation came back at least twice”.’ It sounds generous and it is tidy, but it breaks both guard rails' spirit: ‘at least twice’ changes what the claim says, so it is a *new* claim (and it is claim (2), which survives on its own). And no new fact marks out a part of the record where ‘exactly twice’ still holds; picking ‘windows 1–30’ just to make the count come out at two would be a limit chosen to rescue it. Claim (1) collapses.
 
-### revision
+## Workshop (18 minutes)
 
-| | |
+### Guided practice
+
+Pairs, printout Part C. This time the news takes facts away instead of bringing them. Marek Doyle's Saturday record at Larkfield Lock (Sim A: ‘the *Heron* will come round the bend next’):
+
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | an engine note from the north | A | agrees | 5 |
+| 2 | mist on the water at the bend | A | unclear | 5 |
+| 3 | the Ashby keeper radios: the *Heron* has stopped at the water point | A | contradicts | 6 |
+| 4 | Marek winds the gate paddles shut | — | — | 3 |
+| 5 | an engine note again from the north | A | unclear | 5 |
+| 6 | a horn beyond the willows | A | agrees | 6 |
+| 7 | ripples reach the lock gate | A | unclear | 6 |
+| 8 | a dog barks on the towpath | A | unclear | 6 |
+| 9 | a canoe club's trailer pulls into the car park | A | unclear | 5 |
+| 10 | a hire boat, not the *Heron*, rounds the bend | A | contradicts | 6 |
+| 11 | the hire boat's crew wave | A | unclear | 6 |
+| 12 | an engine note from the north | A | agrees | 6 |
+
+E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale (classroom convention, not a manuscript value).
+
+The news: a volunteer coded the Sim(t) column for windows 1–8; a second volunteer coded windows 9–12, and afterwards told Marek she had written A for anything he said about boats, the *Heron* or not. Nothing else on the sheet is in doubt. So the assumption ‘every A means the *Heron* simulation’ has failed for windows 9–12: those four codes can no longer be trusted (Core 3.4, "Simulation coding").
+
+Four claims from the lock's notice board, written before the news. Frame: ‘Still true as worded? ___. Do the new facts mark out a part where it holds? ___. So it ___. (Narrowed claim: “___”.)’
+
+| Claim | Expected outcome |
 |---|---|
-| **Teacher definition** | a simulation being modified after contradiction. |
-| **Student wording** | A simulation being modified after contradiction. |
-| **Correct example** | A claim that narrows to a smaller population when the assumption fails. |
-| **Non-example** | An assumption failure treated as automatically fatal. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation being modified after contradiction." |
+| (a) ‘Marek's simulation was active in every window from 5 to 12.’ | **narrows**: windows 5–8 are trusted and all A; 9–12 can't be trusted. ‘Marek's simulation was active in every window from 5 to 8.’ |
+| (b) ‘It was let go after the contradiction in window 3 and came back at window 5.’ | **survives**: windows 3–5 are all in the trusted part, and they show exactly this |
+| (c) ‘It was kept after the contradiction in window 10.’ | **collapses**: whether it was kept is read from window 11, and windows 10 and 11 are both in the untrusted part; all of the claim lay in what was lost |
+| (d) ‘It came back once on Saturday.’ | **narrows**: in the trusted windows there is one return (at window 5); if any untrusted A was really another boat, windows 9–12 could hide another gap and return. ‘It came back once in windows 1–8.’ |
 
-### suppression
+### Independent application
 
-| | |
+Alone, printout Part D. The Clock Tower Friends' newsletter wrote four claims about Hester Vale's Wednesday chime simulation (Sim A: ‘the 3 o'clock chime will stick on the second stroke’) from her log, sampled every 3 windows from window 3:
+
+| Window | 3 | 6 | 9 | 12 | 15 |
+|---|---|---|---|---|---|
+| Sim(t) | A | — | A | A | A |
+
+Then Hester's full sheet was found. Windows 1 and 2 are smudged and cannot be read; the rest is clear:
+
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | ? | ? | A | A | A | — | A | A | A | — | — | A | A | A | A |
+
+Students write, for each claim, the window evidence, the outcome, and any narrowed claim.
+
+| Newsletter claim | Expected |
 |---|---|
-| **Teacher definition** | a simulation being pushed aside rather than deleted. |
-| **Student wording** | A simulation being pushed aside rather than deleted. |
-| **Correct example** | A claim that narrows to a smaller population when the assumption fails. |
-| **Non-example** | An assumption failure treated as automatically fatal. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation being pushed aside rather than deleted." |
+| (a) ‘Hester's simulation came back exactly once.’ | returns at 7 (after the gap at 6) and at 12 (after the gap in 10–11), both in readable windows: **collapses** |
+| (b) ‘It was active in every window from 12 to 15.’ | A in 12, 13, 14, 15: **survives** |
+| (c) ‘It was active in every window from 7 to 12.’ | windows 10–11 are a gap: **collapses** |
+| (d) ‘It was active in every window from 1 to 5.’ | 1–2 cannot be read; 3–5 are A: **narrows** — ‘It was active in every window from 3 to 5.’ |
 
-### recurrence
+Which assumption failed? ‘The log caught every gap’: the 2-window gap in 10–11 lay wholly between the samples at 9 and 12. (Accept also: ‘the log's first sample tells us about windows 1–2’, for claim (d).)
 
-| | |
-|---|---|
-| **Teacher definition** | previously identified content reappearing after absence. |
-| **Student wording** | Previously identified content reappearing after absence. |
-| **Correct example** | A claim that narrows to a smaller population when the assumption fails. |
-| **Non-example** | An assumption failure treated as automatically fatal. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for previously identified content reappearing after absence." |
+## Discussion (7 minutes)
 
+**Prompt 1.** ‘Pim's claim (1) collapsed. Does that make his whole report worthless?’
+*Expected reasoning:* No. The consequence check is applied claim by claim. Claims (2), (4) and (5) survive the same news, and they are exactly the claims that did not need the log to have caught every gap. An audit's job is to say which parts stand.
+*Common wrong answer:* ‘Yes — once one claim is wrong you can't trust any of it.’
+*Response:* ‘Read me claim (5) and the full record's count. Is it true? Then what would we lose by throwing it away with the rest?’
 
-Do not introduce terminology from later grades. The integration function, w1/w2/w3, the three rival accounts by name.
+**Prompt 2.** ‘Why did a *found* record make Pim's claims collapse, while *untrusted* codes made Marek's claim (a) only narrow?’
+*Expected reasoning:* The found record brought facts that showed some claims false. The untrusted codes took facts away: nothing shows Marek's simulation was *not* active in windows 9–12; we just can't tell any more. A claim can't be shown false by what we can't see, but it can't reach into it either, so it narrows to what is still trusted.
+*Common wrong answer:* ‘Losing information is worse, so it should collapse.’
+*Response:* ‘With windows 9–12 untrusted, do we know the simulation was *absent* there? Then what is still true about windows 5–8? Write exactly that.’
 
-## Materials and preparation
+**Prompt 3.** ‘Someone says claim (3), “every break was under 5 windows”, narrows to “every break before window 30 was under 5 windows”. What does the rule say?’
+*Expected reasoning:* It collapses. The full record is in front of us, so no new fact marked out ‘before window 30’; that limit was chosen only because it rescues the claim. A narrowing must come from what the news marks out — windows still seen or trusted, or a condition the claim never stated.
+*Common wrong answer:* ‘It's true for that part, so it narrows.’
+*Response:* ‘Why window 30 and not window 20 or 35? If you can only answer “because then it comes out true”, the limit came from you, not from the news.’
 
-**Teacher materials.** Notebooks; Index cards in contrasting shapes; Printed sampling logs; An ambiguous image or sound; A timer.
+## Exit and Close (4 minutes)
 
-**Student materials.** One copy of `Printouts/Lesson_22_Printout.md` per student.
+**Exit ticket**
 
-**Prior student data required.** Work produced in Lesson 21, kept in the student's folder.
+1. Claim: ‘Elif's frost simulation was active in every window from 1 to 10.’ News: the page with windows 6–10 is lost; windows 1–5 all show A. Survives, narrows or collapses? Write what is left.
+2. Then the lost page is found: window 8 shows —. What happens to the original claim now?
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+**Answers**
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+1. Narrows: ‘Elif's frost simulation was active in every window from 1 to 5.’
+2. Collapses: the found page shows the claim false (a gap at window 8).
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+Close: ‘Claims fall, shrink or stand depending on what the news brings. Next lesson we turn to the Core itself: which conditions does *it* say its account needs, and which did our classroom add?’
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+## Support and extension
 
-## Student printout
+- **Support.** Give students a three-box strip for each claim: ‘Still true as worded?’ → ‘What part do the new facts mark out?’ → ‘Outcome’. For the full Quinn record, let them colour the gaps first and count returns with a finger before reading Pim's claims. Students who keep narrowing everything should be asked ‘Which new fact gave you that limit?’ for each one.
+- **Extension.** Pim's report also said the simulation came back ‘because the departure board lit up’. Describe a record that would make that sentence (i) survive, (ii) narrow, (iii) collapse. (It needs an Input(t) column showing the board at the windows before each return: board lit before every return → survives as a statement of what happened alongside; board shown for some windows only, others lost → narrows to those returns; board dark before a return → collapses. A strong answer adds that even a record where the board lights up before every return shows only what happened together, not that the board caused the return.)
 
-**File.** `Printouts/Lesson_22_Printout.md`
+## Homework notes
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+Homework 22: Leona Varley, engineer at the invented Saltby water tower; Sim A ‘the pump will cut out before the tank is full’; her report claims made from a log every 4 windows (A, A, —, A at windows 4, 8, 12, 16); the full record of 16 windows: A in 1–6, gap at 7, A in 8–10, gap in 11–13, A in 14–16, but the first sheet (windows 1–2) is lost.
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Every claim anywhere is standing on something."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: your weakest assumption is false. What survives?"
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That assumption failure has graded consequences.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "When an assumption fails, some claims collapse and others narrow. You just saw that when say: your weakest assumption is false.
-> Last time we said: Every claim anywhere is standing on something. This is the next part of that.
-> It matters because a model that explains everything predicts nothing"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** revision, suppression, recurrence.
-
-**What students must not infer.** Whether the assumption is actually false.
-
-### 4. Worked example
-
-**The example.** A claim that narrows to a smaller population when the assumption fails.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A claim that narrows to a smaller population when the assumption fails. — which demonstrates that assumption failure has graded consequences.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the assumption is actually false.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A claim that collapses entirely. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. An assumption failure treated as automatically fatal. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** For three claims, state what survives if the weakest assumption fails.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That assumption failure has graded consequences.
-- *Not licensed.* Whether the assumption is actually false.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That assumption failure has graded consequences.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That assumption failure has graded consequences.
-- *Not licensed.* Whether the assumption is actually false.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `When an assumption fails, some claims collapse and others narrow`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: It drives revision or suppression, not instant deletion.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Some claims survive. Some collapse entirely."
-
-**Why this sentence matters.** It is the opening question of Lesson 23, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Contradiction deletes the simulation"
-
-**What the student says or does.** Contradiction deletes the simulation — usually while otherwise engaging well.
-
-**Why it is understandable.** Students assume mismatch acts like an eraser.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The multi-break trial with recorded percentages.
-
-**Say this.** "It drives revision or suppression, not instant deletion."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Recurrence is just persistence I did not notice"
-
-**What the student says or does.** Recurrence is just persistence I did not notice — usually while otherwise engaging well.
-
-**Why it is understandable.** A legitimate objection, not an error.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Credit it, then show that distinguishing them is a measurement problem.
-
-**Say this.** "You are right that you cannot tell from here."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Belief(t) replaces the input"
-
-**What the student says or does.** Belief(t) replaces the input — usually while otherwise engaging well.
-
-**Why it is understandable.** Students overextend the idea of a prior.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show a case with unambiguous input where belief does not override it.
-
-**Say this.** "It biases which memories come back. It does not replace what you see."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the sampling log as a five-checkpoint sheet with fixed times.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to design a schedule that could detect a two-minute absence.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, w1/w2/w3, the three rival accounts by name.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_22_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 21 — Assumptions In Other Subjects |
-| **Leads to** | Lesson 23 — The Audited Claim |
-
-**Transition in.** Lesson 21 established students audit a claim from another subject. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students trace what happens when an assumption turns out false. Lesson 23 assumes it and builds students produce a claim with evidence, assumptions, and limits.
+- **Task 1 (3 points)** — 1 point each, for the outcome with window evidence. (a) ‘came back exactly once’: returns at windows 8 and 14 → **collapses**. (b) ‘active in every window from 1 to 6’: windows 1–2 lost, 3–6 all A → **narrows**. (c) ‘came back at least once’: two returns → **survives**.
+- **Task 2 (2 points)** — the narrowed claim (1): ‘The pump simulation was active in every window from 3 to 6.’ Why ‘came back at least once’ is not a narrowed form of (a) (1): it changes what (a) says rather than limiting where it holds; it is a different claim (and it is (c), which survives by itself). No point for ‘because it is smaller’.

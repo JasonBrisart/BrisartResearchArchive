@@ -1,83 +1,80 @@
-# Lesson 11 Student Printout: Affectively Weighted Feedback - Compare
+# Lesson 11 Printout — One Alpha or Many
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+Tavi's state is S = 5. At one rehearsal the section cheers loudly (H) and the recorded warmth is F = 9. Under B.2 with α = 0.5 (classroom convention, not a manuscript value) the update is ΔS = 0.5 × 4 = 2. A cellist says: 'That cheering was intense, so it should count for more than 2.'
 
-## What I think before the lesson
+Using only B.1 and B.2, can this round count for more than 2? What would have to change?
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| SST 3.2 Affective Weighting of Feedback | SST Appendix B.1 and B.2 |
+|---|---|
+| "emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine" | α: "Learning rate (affective sensitivity or emotional weighting factor)" (B.1). Update: S_{t+1} = S_t + α·ε_t (B.2). α has no round index. |
 
-## Follow-along notes
+**Tension 8.** If one α serves every round, intensity has no way into the update. 3.2 says intense feedback carries greater weight. The manuscript does not say how the two fit together.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **fixed-α rule**: the B.2 update with one α used on every round. Today α = 0.5 (classroom convention C4).
+- **intensity-weighted rule**: a classroom model of SST 3.2 in which α depends on the round's intensity code (convention C7). Today α_L = 0.25, α_H = 0.75 (classroom convention, not a manuscript value).
+- Both rules: f(S) = S (classroom convention C3), so F̂_t = S_t and ε_t = F_t − S_t.
+- **Each rule carries its own state.** Never use one rule's S_t in the other rule's table.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Tavi, S_1 = 5. Round 1 F = 9 (H); round 2 F = 5 (L); round 3 F = 1 (H).
 
-## Guided practice
+Fixed-α rule (α = 0.5)
 
+| t | S_t | F_t | code | ε_t | α | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 | 9 | H | 4 | 0.5 | 2 | 7 |
+| 2 | 7 | 5 | L | −2 | 0.5 | −1 | 6 |
+| 3 | 6 | 1 | H | −5 | 0.5 | −2.5 | 3.5 |
 
+Intensity-weighted rule (α_L = 0.25, α_H = 0.75)
 
-### Example one
+| t | S_t | F_t | code | ε_t | α | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 | 9 | H | 4 | 0.75 | 3 | 8 |
+| 2 | 8 | 5 | L | −3 | 0.25 | −0.75 | 7.25 |
+| 3 | 7.25 | 1 | H | −6.25 | 0.75 | −4.6875 | 2.5625 |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Same record; final states 3.5 and 2.5625.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Tavi, S_1 = 6. Round 1 F = 2 (L: the stand partner says quietly, 'we were lost there'); round 2 F = 8 (H: the section stamps and applauds Tavi's fingering idea); round 3 F = 7 (L: the conductor nods and says 'good').
 
-## My own work
+Support line: *S_t = __, so F̂_t = __; ε_t = __ − __ = __; α = __ because the code is __; ΔS_t = __ × __ = __; S_{t+1} = __.*
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| t | Fixed α 0.5: ε_t | ΔS_t | S_{t+1} | Intensity rule: ε_t | α | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
 
-### My work is complete when
+In round 3, which way does each rule move Tavi's state? ______________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Tavi, S_1 = 7. Round 1 F = 3 (H: players groan loudly at a tempo change); round 2 F = 4 (H: the conductor shouts 'again, and this time together!'); round 3 F = 9 (L: a viola player says quietly, 'that worked').
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| t | Fixed α 0.5: ε_t | ΔS_t | S_{t+1} | Intensity rule: ε_t | α | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Round 2 was intense. What did the intensity-weighted rule do to Tavi's state in round 2, and why?
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S = 4, F = 8, coded H. S_{next} under the fixed-α rule (α = 0.5): ______ Under the intensity-weighted rule: ______
+2. Same S and F, coded L. S_{next} under the intensity-weighted rule: ______
+3. Which SST passage does each rule follow? ______________________

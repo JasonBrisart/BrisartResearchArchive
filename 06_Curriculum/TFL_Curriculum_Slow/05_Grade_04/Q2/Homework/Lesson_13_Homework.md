@@ -1,79 +1,32 @@
-# Lesson 13 Homework — Checking A Chain
+# Lesson 13 Homework — The Pet Show
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 13 — Checking A Chain · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Our class rule (audit): run the link test on every row from row 2 down. Mark each broken row ✗ with its reason: empty, generic, or not in the row above. Circle the first break. Do not mark a row broken because its expectation was wrong.
 
-Name: ______________________   Date set: ________   Due: ________
+> At the Fernhill pet show, Pearl stands in the ring with her rabbit, Biscuit. The judge is walking along the line of rabbits. "She's coming to look at Biscuit next," Pearl thinks. The judge lifts Biscuit and checks his ears and teeth. "Biscuit will win," Pearl thinks. Then the judge picks up the rosettes and walks right past Biscuit to the end of the line. She pins the red first-prize rosette on a grey rabbit. "Biscuit gets nothing," Pearl thinks. But then the judge comes back and gives Biscuit a green ribbon that says "Well groomed".
 
----
+Lou, a pupil in another class, wrote this trace.
 
-## 1. Recall *(1 point)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now | Audit |
+|---|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the judge walking along the line of rabbits | ? (the story does not say) | she'll look at Biscuit next | The judge is walking along the line — she's coming to look at Biscuit next. | |
+| 2 | she's coming to look at Biscuit next | the judge lifts Biscuit and checks his ears and teeth | ? (the story does not say) | Biscuit will win | She checked his ears and teeth — Biscuit will win. | |
+| 3 | the judge gave him a rosette | the judge picks up the rosettes and walks past Biscuit | ? (the story does not say) | ? (the story does not say) | The judge has walked right past Biscuit with the rosettes. | |
+| 4 | the last moment | the red first-prize rosette pinned on a grey rabbit | ? (the story does not say) | Biscuit will get nothing | The grey rabbit has the red rosette — Biscuit gets nothing. | |
+| 5 | Biscuit gets nothing | the judge gives Biscuit a green "Well groomed" ribbon | ? (the story does not say) | ? (the story does not say) | Biscuit got a green ribbon for being well groomed! | |
 
-Write the sentence Lesson 13 ended on, from memory:
+## Task 1 (3 points)
 
-> "Read only the inheritance column. Stop at the first break."
+Audit rows 2–5 in the Audit column: *linked*, or ✗ with the reason.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+Which row is the first break? Circle it. Row ______
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Pearl's expectation in row 2 was wrong. Explain why row 2 is still not broken.
 
-Swap traces; mark the first broken row and what should have been there.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives an audited trace with a specific first break
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Repairing A Chain**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

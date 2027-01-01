@@ -1,32 +1,14 @@
-# Lesson 7 Home Activity — Two Guesses
+# Lesson 7 Home Play — Two Toys, One Shadow
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** You need two soft toys, a cup and a torch (or a lamp and a wall).
 
-Ask: "What did we say at the end last time?" The answer was: "Even with your eyes closed, your brain still guesses."
+1. Give each toy a little story: "This toy always has a drink from a cup. That toy always plays with a toy bucket at the sandpit."
+2. Hold the cup in front of the torch so its shadow shows on the wall — try to hide the handle so the shape is unclear.
+3. Ask: "What does each toy guess? Why might they guess differently?"
+4. Now turn the cup so the handle shows. Ask: "Is it still unclear? Would they guess the same now?"
 
-## 2. Do this together
-
-Today in class: partner guessing: pairs guess about the same hidden object and compare.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Two people can guess different things. Nobody is in trouble."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+Nothing to write and nothing to return.

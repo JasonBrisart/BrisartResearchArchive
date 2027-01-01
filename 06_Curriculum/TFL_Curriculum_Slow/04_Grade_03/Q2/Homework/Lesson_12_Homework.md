@@ -1,79 +1,40 @@
-# Lesson 12 Homework — Decomposing A Photograph
+# Lesson 12 Homework — Bree Checks the Dinner Queue
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 12 — Decomposing A Photograph · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bree is a pretend Grade 3 student. Each of her decompositions has one **wrong part**: the one line of a card or decomposition that does not match the story or would not help build line 5.
 
-Name: ______________________   Date set: ________   Due: ________
+> **Story 1.** At 12:10 on Friday, Rory joined the dinner queue in the school hall. He could smell pizza. He remembered that pizza day was always Friday. He was sure there would be pizza on his plate. "Pizza Friday — I'll ask for a corner slice!"
 
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 12 ended on, from memory:
-
-> "You can do it with no words at all to go on."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three decompositions from three images, each checked forwards.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces three forward-checking decompositions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **The Wrong Part**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | Bree wrote (decomposition 1) |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 2 Noticed | the smell of pizza |
+| 3 Remembered | pizza day is always Friday |
+| 4 Expected | there will be chips |
 
-You may revise and resubmit this once.
+> **Story 2.** A few minutes later the queue stopped moving. The hall clock said 12:16. Rory saw the dinner lady put a sign on the hatch: "Back in 5 minutes". He remembered that last week a sign like that meant a fresh tray of food was coming. He was sure a hot new tray would come out soon. "New tray coming — wait here."
+
+| Line | Bree wrote (decomposition 2) |
+|---|---|
+| 2 Noticed | the hall clock said 12:16 |
+| 3 Remembered | last week a sign like that meant a fresh tray was coming |
+| 4 Expected | a hot new tray will come out soon |
+
+## Task 1 (2 points)
+
+Decomposition 1: which line is the wrong part, and what is the reason?
+
+______________________________________________________________
+
+## Task 2 (2 points)
+
+Decomposition 2: which line is the wrong part, and what is the reason?
+
+______________________________________________________________
+
+## Task 3 (1 point)
+
+Rewrite the wrong line of decomposition 2 from the story.
+
+______________________________________________________________

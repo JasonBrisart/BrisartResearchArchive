@@ -1,228 +1,68 @@
-# Session 9 Student Printout — Arousal As A Rival In Disguise
+# Session 9 Printout — Content-Specific or Generic Arousal?
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dr Marrow's first draft reported only the staked target clip: mean recurrence 4.0 of 8 probes seated, 5.5 after two minutes of step exercise, with the sentence *Exercise intensified the simulation, as TFL expects.* What else would predict this rise?
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**Arousal As A Rival In Disguise: students separate intensity from general activation?**
+Core 4.1: "The model is intended to be read in a way that keeps content-specific recurrence distinct from generic autonomic activation." Core 4.5 names the rivals: "uncertainty-only, arousal-only, and habit-based accounts". The Exploratory Edition's description of the arousal-only system: "a system that is merely aroused without any content-specific memory" (Exploratory 3.7).
 
-## What I think before the session
+- **arousal-only account** — the rival Core 4.5 names; in this course, Exploratory 3.7's "a system that is merely aroused without any content-specific memory": persistence follows general activation whatever content is active.
+- **content-specificity check** — comparing recurrence of the target content with a matched control content under the same arousal, so that a generic arousal effect cannot produce the difference.
 
-Answer this **before** your teacher explains anything.
+| | Raising arousal | Target versus control at the same arousal level |
+|---|---|---|
+| Arousal-only | raises recurrence of both contents | no gap |
+| TFL reading of Core 4.1 | not specified by the Core (arousal is not E(t)) | target recurs more |
 
-My first answer to today's question:
+Probes every 30 seconds — a study convention. E-rating: "Intensity rated at encoding on a 1–7 scale (study convention), recorded before any probe by someone other than the probe coder."
 
-____________________________________________________________
+## Worked example — Calder Ridge stepping study (invented)
 
-____________________________________________________________
+n = 24, within-person. Target: staked clip (mean encoding E-rating 5.6). Control: no stake (mean 2.3). Clips matched in length (20 seconds), number of possible outcomes (two) and position; probe coder does not know which clip is staked. Mean heart-rate change: +2 beats per minute seated, +24 after two minutes of step exercise.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "A student who cannot produce one has built the circle in."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An instrument with a separate continuous autonomic channel.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A statement of how intensity and arousal readings are distinguished.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A single rating assumed to capture both constructs.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Add a separate activation index and state how the two measures are distinguished.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Mean recurrences out of 8 | Target | Control | Gap (target − control) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Seated | 4.0 | 1.5 | 2.5 |
+| After two minutes of step exercise | 5.5 | 3.5 | 2.0 |
+| Arousal effect (exercise − seated) | +1.5 | +2.0 | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Reading: arousal raised both (the arousal-only prediction); a gap remains at both levels (the arousal-only account predicts 0). Not shown: whether the stake raised arousal during the target clip; whether the 0.5 difference between gaps means anything (no spread, no prespecified comparison).
 
-____________________________________________________________
+## Practice — three patterns written before the study
 
-____________________________________________________________
+| Pattern | Seated target | Seated control | Exercise target | Exercise control |
+|---|---|---|---|---|
+| X | 2.0 | 2.0 | 4.0 | 4.0 |
+| Y | 4.0 | 1.5 | 4.0 | 1.5 |
+| Z | 2.0 | 2.0 | 5.0 | 2.0 |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Pattern | Arousal effect (target, control) | Gap (seated, exercise) | Compatible with |
+|---|---|---|---|
+| X | | | |
+| Y | | | |
+| Z | | | |
 
-____________________________________________________________
+Frame: *Arousal raised target by … and control by …; the gap is … seated and … after exercise; the arousal-only account predicts …, so this pattern …*
 
-### My work is complete when
+## On your own — the harbour-horn proposal
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Draft for a second Calder Ridge clip set: *20-second harbour clips in which a ship's horn may or may not sound. Target = horn clip with a 5-point stake. Recurrence counted over 8 probes, seated and after two minutes of step exercise.* No control content.
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+In no more than eight lines write:
+(a) the control content and the features it must share with the target;
+(b) the comparison, stated before data, that is the content-specificity check;
+(c) the result that would count against content-specificity;
+(d) one check that the gap is not arousal at encoding.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "This is the arousal rival appearing as a measurement problem."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 9 | Student Printout
+1. Seated: target 3.5, control 3.5. After exercise: target 5.0, control 5.0. Which account is this pattern compatible with?
+2. What does the arousal-only account predict for the target–control gap at a fixed arousal level?
+3. Name two features a matched control content must share with the target.

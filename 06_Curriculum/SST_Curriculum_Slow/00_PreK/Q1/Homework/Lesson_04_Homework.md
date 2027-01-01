@@ -1,19 +1,14 @@
-# Lesson 4 Home Activity: Before the Reveal - Transfer
+# Lesson 4 Home Play — Hands Together, Hands Apart
 
-**00_PreK** · Quarter 1 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored, nothing to return.
 
-## 1. Remember together
-Ask: What did the puppet guess? What card was actually inside?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**For a grown-up at home.** You need some scraps of paper, a pencil and a soft toy.
 
-## 2. Do this together
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+1. Draw two quick pictures side by side: a cup and a cup. Ask: "Same or different?" The child shows *same* by putting both hands together.
+2. Draw a cup and a spoon. The child shows *different* by moving their hands apart.
+3. Make three or four more pairs. Include one pair that is the same object done in two different ways (a cup standing up and a cup lying down) and talk about it.
+4. Let the soft toy "answer" one pair the wrong way on purpose ("Same! They are both on paper!"). The child helps the toy look again.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Nothing is collected. The game is about looking at *what* each picture shows.

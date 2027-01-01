@@ -1,79 +1,32 @@
-# Lesson 20 Homework — Change Is Not Failure
+# Lesson 20 Homework — The Summer Parade
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 20 — Change Is Not Failure · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by writing a number, circling or saying a short sentence for the adult to write.
 
----
+**The story.** The parade band always started at 10 o'clock on Saturdays. This summer it started at 11 o'clock on Saturdays 1, 2, 3 and 4. Rosa and Sol went every Saturday and both saw it start at 11. The band matters a lot to Rosa. Sol does not mind.
 
-## 1. Recall *(1 point)*
+| Saturday | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Rosa expected | 10 o'clock | 10 o'clock | 10 o'clock | 11 o'clock |
+| Sol expected | 10 o'clock | 11 o'clock | 11 o'clock | 11 o'clock |
+| Happened | 11 o'clock | 11 o'clock | 11 o'clock | 11 o'clock |
 
-Write the sentence Lesson 20 ended on, from memory:
+Our class rule: **The change day is the first day the Expected box is different from the day before.**
 
-> "Changing is what is supposed to happen."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Adult reads:** "Find each change day."
+**Child does:** writes: Rosa's change day: Saturday ______   Sol's change day: Saturday ______
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Whose expectation stuck longer?"
+**Child does:** circles **Rosa / Sol**.
 
-## 2. The task *(2 points)*
+## Task 3 (2 points)
 
-One of their own changed expectations, with why the first was reasonable.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student frames one change as an update
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Comparing Myself To Myself**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "What does the idea we are learning say? Use it to give a reason for your answer to Task 2."
+**Child does:** finishes: "The idea says an expectation that ______ tends to ______. The band matters a lot to ______."

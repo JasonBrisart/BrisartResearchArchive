@@ -1,79 +1,29 @@
-# Lesson 8 Homework — The Comparison Review
+# Lesson 8 Homework — Kit's Apple Tree Comparisons
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
-**Follows:** Lesson 8 — The Comparison Review · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult: please read the story and each task aloud. The child may answer aloud and you may write the words down. Kit is a made-up classmate. Our class checklist for a comparison: 1. Are both halves about the same thing? 2. Is it one sentence with *but*? 3. Is there a cause sentence?
 
----
+"Nora the squirrel and Wilf the badger stand on opposite sides of the old apple tree. Both remember: 'Apples fall when they turn red.' On Nora's side, the apples are red. On Wilf's side, the apples are still green, and he cannot see Nora's side. Nora expects the apples will fall soon. Wilf expects the apples will not fall yet."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 8 ended on, from memory:
-
-> "Next time: how you show your answer is right."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review relay with six comparison pairs to complete.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class completes at least four correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **Pointing At Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Kit wrote Comparison A: 'Nora expects the apples will fall soon. Wilf expects they will not fall yet.' What is wrong? Write it the right way." | Says what is wrong; writes or says the fixed sentence. |
 
-You may revise and resubmit this once.
+What is wrong: ______________________________________________
+
+Fixed: ______________________________________________
+
+## Task 2 (3 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Kit wrote Comparison B: 'Nora expects the apples will fall soon, but Wilf expects they will not fall yet.' What is missing? Add it." | Says what is missing; finishes the cause sentence. |
+
+What is missing: ______________________________________________
+
+They expect different things because Nora noticed ______________________ and Wilf noticed ______________________.

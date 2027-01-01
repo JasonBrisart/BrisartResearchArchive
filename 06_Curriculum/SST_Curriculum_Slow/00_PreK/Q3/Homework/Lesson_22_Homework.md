@@ -1,19 +1,16 @@
-# Lesson 22 Home Activity: A Reply Is Not an Ending - Repair
+# Lesson 22 Home Play — The Cushion Den
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: Was the idea heard? Do we know which game was chosen?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy and two or three cushions.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. A grown-up at home asks the soft toy: "Will you build a den with me?"
+2. The toy says "Okay!" and pulls one cushion. The grown-up claps and says: "The story stops."
+3. Ask the child: "What did the toy do?" (Said "Okay!" and pulled a cushion.) "How does the den end?" (We don't know yet.)
+4. Play it again, this time to the end: the toy and the grown-up finish the den and the toy sits inside. "The end." Now ask: "How did it end?" (The den was built and the toy sat inside — we saw it.)
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Talk only about the toy and its den.

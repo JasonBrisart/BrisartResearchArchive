@@ -1,81 +1,76 @@
-# Lesson 29 Activity Sheet — The Circle At Home
+# Lesson 29 Printout — Round Again Until It Changes
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the heart cards, the guess cards and the token strip. Have ten tokens (flat counters or bottle tops) ready.
+2. Show: act Pip's lost red scarf round the table circle mat. Put one token on the strip for each lap that begins with "under the bed".
+3. Guided practice: Dot's ball. On your own: one story (A–D) per child.
+4. Record in the Adult notes box.
 
-## Today's question
+Classroom conventions: the circle has three stops — three stops is our classroom picture, and the Core's own list has more steps; big heart = the puppet cares a lot about this guess, small heart = cares a little (two sizes are our classroom choice; the Core gives no scale); one lap token for every lap that starts with the same guess at the star (the Core gives no count and no time); the next-guess rule — after a match keep the guess, after a surprise change it to fit what was found out. The heart keeps a guess going; it never chooses what the guess is.
 
-The Circle At Home?
+## Opening problem
 
-## Before we start — ask this
+Pip's scarf is gone. "It must be under the bed!" What happens if he keeps that guess lap after lap?
 
-"What did we say at the end last time?" (The answer was: The arrow goes back to where it started.)
+## Key idea
 
-Draw what they say:
+- A sticking guess can go round the circle many laps.
+- Something found out changes it.
+- Going round many times does not make it right.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Cards to cut out
 
-## Our word today
+| Card | Draw or paste |
+|---|---|
+| Big heart | a large red heart filling the card |
+| Small heart | a small red heart in the middle of the card |
+| Guess: under the bed | cloud border: a red scarf under a little bed |
+| Guess: in the toy box | cloud border: a red scarf in an open toy box |
+| Token strip | a long card with four squares in a row, numbered 1 to 4 with dots (1 dot, 2 dots, 3 dots, 4 dots) |
 
-**guess** — saying what you think happens next.
+## Worked example — Pip's lost red scarf (big heart)
 
-Ask for one example. Draw it:
+| Lap | Star (guess) | Door (find out) | Arrow (guess again) | Token? |
+|---|---|---|---|---|
+| 1 | under the bed | not there | under the bed | yes |
+| 2 | under the bed | not there | under the bed | yes |
+| 3 | under the bed | not there; Bumble: "look in the toy box" | in the toy box | yes |
+| 4 | in the toy box | the scarf is there | — | no |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Laps with "under the bed": 3. What made it change: Bumble's words. Was "under the bed" right? No.
 
-## Do this together
+## Practice — Dot's ball (big heart)
 
-Today in class: each child names one home example of guess, find out, guess again.
+| Lap | Star | Door | Arrow | Token? |
+|---|---|---|---|---|
+| 1 | behind the reeds | not there | behind the reeds | yes |
+| 2 | behind the reeds | not there; Pip: "I saw it by the gate" | by the gate | yes |
+| 3 | by the gate | the ball is there | — | no |
 
-At home, do the same thing once, with something you have at home.
+## On your own — token stories
 
-Draw what happened:
+| Story | Heart | Same guess | Laps with it | What made it change |
+|---|---|---|---|---|
+| A | big | Bumble: green hat in the music basket | 3 | Dot points: under the screen |
+| B | small | Pip: green cup on the low shelf | 1 | Pip sees it on the table |
+| C | big | Dot: snail on the pond gate | 4 | Bumble: on the stepping-cloth |
+| D | big | Bumble: Mystery Bag on its hook | 2 | Pip holds it up: on the chair |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Exit ticket
 
-## Was it what you thought?
+1. Three tokens: how many laps with "under the bed"? (three)
+2. What made Pip change? (Bumble told him to look in the toy box)
 
-Circle one:
+## Adult notes
 
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "It is running at home too. It does not stop when you leave."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 29 | Activity Sheet
+| Child | Story | Tokens put down | Number said | What made it change (child's words) | Said sticking ≠ right? | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |

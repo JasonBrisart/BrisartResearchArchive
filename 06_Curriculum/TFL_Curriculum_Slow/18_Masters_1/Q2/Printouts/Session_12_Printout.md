@@ -1,228 +1,73 @@
-# Session 12 Student Printout — The Midterm Review
+# Session 12 Printout — The Identification Audit
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem (Reading Check)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question (Exploratory 2.1, 2.2, 5.0; Core 5.4): quote the Exploratory sentence that limits its own anatomy.
 
----
+______________________________________________________________
 
-## Today's question
+Write the two Exploratory sentences that are in tension, then one line saying what a researcher testing the Exploratory Edition's anatomy would have to decide first.
 
-**The Midterm Review: students consolidate the first half?**
+______________________________________________________________
 
-## What I think before the session
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Identification table**: for each account: its prediction, the design feature that separates it from TFL, the identifying assumption, and the remaining threat.
 
-My first answer to today's question:
+The audit: (1) list the arms; (2) for each rival, the separating feature, its identifying assumption and the remaining threat; (3) the Core 4.6 check; (4) scope each arm to the edition whose claim it tests; (5) redesign.
 
-____________________________________________________________
+- Core 4.6: adaptations "are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
+- Exploratory 2.1: "The hippocampus does not store static records; it reconstructs." ... "Within TFL, this reconstructive capacity is what supplies Minfo(t)"
+- Exploratory 2.2: "TFL locates this synthesis function at the point where distributed cortical and subcortical signals converge into a single integrated state, denoted F(t)."
+- Exploratory 5.0: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures"; it lists "Precisely locating the loop's neural implementation" among "matters for future, more granular investigation".
+- Core 5.4: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures"
 
-____________________________________________________________
+## The Ferry Board Task
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+A departures board shows a smudged destination; the participant predicts which of four harbours — Alder, Brack, Cray or Dunmore — the next ferry leaves for and seals the prediction. The smudge level (light or heavy) sets ambiguity; later ambiguous boards measure bias toward the predicted harbour. Probes during a filler task are coded against the sealed prediction. Proposal QH adds stakes of 1 or 10 points for a correct prediction.
 
-Why:
+## Worked example — Proposal QH (invented)
 
-____________________________________________________________
+Dr Elias Fenmore with the Quillon Harbour team. Stated aim: *QH will show that affect governs persistence (Core 1.0), and will locate where TFL's integration happens.*
 
-## Words I need today
+- **Arm a** (N = 120): observational. Rated intensity (1–7) and recurrence (probes naming the predicted harbour) are correlated across participants.
+- **Arm b** (N = 160, 40 per cell): stakes (1 or 10 points) × smudge (light or heavy), between participants. Outcome: persistence run. No manipulation check.
+- **Arm c** (N = 40): each participant sees the same Brack board ten times at 10 points; persistence at the tenth showing is compared with the first 'to show affective build-up across cycles'.
+- **Arm d** (N = 24): an invented imaging measure taken during the board task, 'to locate the convergence site of Exploratory 2.2'; a high 'convergence index' at a candidate site 'will confirm TFL's integration'.
 
-**executable** — runnable by a competent stranger with no clarification.
+**Modelled row**
 
-My own example: ____________________________________________________________
+| Account | Its prediction for QH | Design feature that separates it from TFL | Identifying assumption | Remaining threat |
+|---|---|---|---|---|
+| Uncertainty-only | persistence rises with smudge; no stakes effect at a fixed smudge level | arm b: stakes crossed with smudge | stakes do not change uncertainty about the harbour | no uncertainty rating, so the assumption is untested; a costly guess may feel more doubtful |
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+**Modelled scope line for arm d:** Arm d tests, at most, Exploratory 2.2's sentence locating integration "at the point where distributed cortical and subcortical signals converge"; Exploratory 5.0 says the framework "does not specify exact neural circuits, anatomical substrates", so even for that edition a null can be met from its own limits (tension 4); Core 5.4 excludes the topic, so neither result of arm d bears on Core TFL.
 
-My own example: ____________________________________________________________
+**Your part (guided, pairs, no frame):** on blank paper, write the arousal-only and habit-based rows, the verdict for arms a and c, the Core 4.6 check, and one redesign for each failing arm.
 
-**resolution declaration** — a statement matching claim scale to observation scale.
+## Non-example
 
-My own example: ____________________________________________________________
+Same proposal, one change in arm d's write-up: *Arm d is a direct test of the Core's integration relation, F(t) = Integration[Input(t), Minfo(t), Sim(t)]: a convergence index at the candidate site will confirm the Core mechanism.* Why does naming the Core formula make the claim worse, not better?
 
+______________________________________________________________
 
-## Follow-along notes
+## On your own — Proposal QH-2 (invented)
 
-Last session ended on this sentence: "Students who cannot say why will build it again."
+The Quillon Harbour team's second draft, with Dr Fenmore. Stated aim: *QH-2 will test whether affect governs persistence (Core 1.0) against all three Core 4.5 rivals.*
 
-Today's idea, in my teacher's words:
+- **Arm a′** (N = 160, 40 per cell): stakes (1 or 10 points) × smudge (light or heavy). Checks after the sealed prediction: rated intensity; rated arousal; rated certainty about the harbour. Pilot (n = 32): intensity 2.1 points higher at 10 points; arousal difference 0.1, 90% CI [−0.2, 0.4]; certainty difference −0.1, 90% CI [−0.4, 0.2]. "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)"; the same tolerance is declared for certainty.
+- **Arm b′** (N = 40): crossover, AB or BA at random, novel boards only in both periods, a ten-minute washout between periods.
+- **Arm c′** (N = 24): an invented EEG rhythm measure 'to show the loop's cycle frequency and so fix the window length for arms a′ and b′'.
+- **Arm d′** (N = 120): the observational correlation, kept 'as description; no attribution is claimed from it'.
+- Analysis plan: every participant is analysed; no case is excluded for low persistence.
 
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A review touching Session 2 and Session 11 equally.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A cohort identifying estimation feasibility as its weakest area.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A review covering only the analysis plan sessions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review covering the constraint, the instruments, the plan, and scope.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Write, without a frame: QH-2's identification table for the three rivals; the Core 4.6 check; a scope line for arm c′; and the one threat you would raise first with the team, with your reason.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The examination covers everything up to here."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 12 | Student Printout
+1. Write one identification-table row for the arousal-only account, for an arm that crosses stakes with smudge and reports an arousal check with a 90% CI of [−0.1, 0.3].
+2. Tag the claim 'TFL's integration happens where cortical and subcortical signals converge' to its edition and section, and say what an imaging result could show about Core TFL.
+3. Which Core 4.6 clause does a proposal with no habit comparison fail?

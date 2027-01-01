@@ -1,83 +1,84 @@
-# Lesson 26 Student Printout: Carrying a Revised Expectation Forward - Explain
+# Lesson 26 Printout — Congruence in a Finite Record
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+Pell's errors for his Sunday request show, weeks 1–5 (from Lesson 14): ε = −2, −1, 0.5, 0.25, 0.125.
 
-## What I think before the lesson
+Is Pell synchronized? Circle: yes · no · cannot tell
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+One reason: ____________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+What the manuscript says:
 
-## Follow-along notes
+- SST 2.5: "Once simulations and feedback reach high congruence, the identity simulation becomes synchronized."
+- SST Appendix A, synchronization stabilization: "The state achieved when internal simulations consistently match external feedback, resulting in a low-error, emotionally reinforced identity pattern"
+- SST Appendix B.3: "When the prediction error approaches zero over successive iterations" (the limit of ε_t as t goes to infinity) "the simulation is said to be synchronized, and the identity enters a stable attractor state."
+- SST 5.5: the model "has not yet been formally tested under conditions of identity disruption".
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+What we add:
 
-## Worked example : we do this together
+- **Congruent run:** classroom convention: three or more consecutive steps with |ε_t| ≤ 0.5. Both numbers are ours, not the manuscript's.
+- |ε_t| is the size of the error without its sign: |−0.5| = 0.5.
+- A congruent run describes a stretch of a finite record. It is not B.3's synchronization, which no record with a last row can show.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Pell, Sunday request show, weeks 1–5.
 
+| t | ε_t | \|ε_t\| | \|ε_t\| ≤ 0.5? |
+|---|---|---|---|
+| 1 | −2 | 2 | no |
+| 2 | −1 | 1 | no |
+| 3 | 0.5 | 0.5 | yes |
+| 4 | 0.25 | 0.25 | yes |
+| 5 | 0.125 | 0.125 | yes |
 
+Steps 3–5: a congruent run under our convention. The record ends at week 5, so it cannot show the error approaching zero as B.3 requires.
 
-### Example one
+**Not like this:** Nadia's errors are 0.5, −0.5, 1, 0.25, 0. ‘Four of five are small, so she has a congruent run.’ Wrong: step 3 breaks the stretch, leaving two runs of two.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Dov, Larch Hill Choir, five February rehearsals. The choir librarian codes the section's response. S_1 = −1, F = 0 at every rehearsal, α = 0.5, f(S) = S, feedback scale −3 to +3 (all classroom conventions, not manuscript values).
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} | \|ε_t\| ≤ 0.5? |
+|---|---|---|---|---|---|---|---|
+| 1 | −1 | | 0 | | | | |
+| 2 | | | 0 | | | | |
+| 3 | | | 0 | | | | |
+| 4 | | | 0 | | | | |
+| 5 | | | 0 | | | | |
 
-## My own work
+Starter: *The ‘yes’ rows are … ; the longest unbroken stretch is steps … to …*
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Congruent run? ____________ Does this table show B.3? Why or why not? ______________________________
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Ilse, Harrow Point Rowing Club. The coach's coded record gives these errors for her November outings 1–7.
 
-## Compare with a partner
+| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| ε_t | 0 | 0.5 | −1 | 0.25 | −0.25 | 0.5 | 1 |
+| \|ε_t\| | | | | | | | |
+| ≤ 0.5? | | | | | | | |
+| ≤ 0.25? | | | | | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+(a) Congruent run under |ε_t| ≤ 0.5: ____________
 
-## What my work showed
+(b) Congruent run under the rival convention |ε_t| ≤ 0.25: ____________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(c) One bounded sentence naming the convention, the run (or none), and what the record cannot show:
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+____________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. ε = 0.5, 0.75, 0.25, −0.5, 0. Congruent run (classroom convention)? Where? ______________
+2. Why can no finite record show the B.3 stability criterion? ______________________________
+3. Where in SST does the 0.5 in our convention come from? ______________

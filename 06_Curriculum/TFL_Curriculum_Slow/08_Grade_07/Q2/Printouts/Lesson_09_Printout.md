@@ -1,214 +1,73 @@
-# Lesson 9 Student Printout — Two Separate Properties
+# Lesson 9 Printout — Did It Come True?
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **C1.** Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. Run: 4 windows. Outcome record: Kittiwake entered the lock at 10:25.
 
----
+Was Nell's simulation accurate? What exactly did you look at to decide?
 
-## Today's question
+____________________________________________________________________
 
-**Two Separate Properties: students define accuracy and persistence as independent?**
+> **X1.** Priya Desai, cheese seller. `Sim(t)`: 'things will go badly at the market'. Outcome record: an ordinary Saturday.
 
-## What I think before the lesson
+Right or wrong? ____________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Two different questions can be asked about any expectation: *how long did it stay active?* (Quarter 1) and *did it come true?* (this quarter).
 
-____________________________________________________________
+- **Accuracy:** whether a `Sim(t)` entry matched what happened, judged from the outcome record.
+- **Outcome record:** the written account of what actually happened, kept separately from the `Sim(t)` entry.
+- **Cannot be judged:** the accuracy label for an entry that fails the identifiability rule or has no outcome record.
 
-____________________________________________________________
+**Accuracy rule** (classroom convention, not a manuscript value): "Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. Cannot be judged: the entry fails the identifiability rule, or there is no outcome record."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Identifiability rule** (classroom convention, not a manuscript value; from Grade 6): a `Sim(t)` entry passes only if a second reader, given the record and what happened next, could decide whether it came true.
 
-Why:
+Where it comes from: the Core says "The active simulation must remain identifiable so later cycles can be compared against it." (Core 3.4). The word "accuracy" is ours; the manuscripts do not use it.
 
-____________________________________________________________
+**Four steps:** identifiable? → outcome record? → split into parts → label.
 
-## Words I need today
+## Worked example
 
-**theta_persistence** — the persistence threshold required for carry-over.
+| | C3 (Priya, one Saturday) | X3 (Priya, a different Saturday) |
+|---|---|---|
+| `Sim(t)` | 'the 9:00 delivery van will bring two crates, not three' | 'the van will arrive at 9:00 with two crates' |
+| Identifiable? | yes | yes |
+| Outcome record | Van arrived 9:00; two crates unloaded. | Van arrived 9:00; three crates unloaded. |
+| Parts | two crates ✓ · not three ✓ | arrived 9:00 ✓ · two crates ✗ |
+| Label | **accurate** | **inaccurate** |
 
-My own example: ____________________________________________________________
+Not this: "X3 is accurate — the van did come at 9:00." The entry also said *two crates*; one failed part makes it inaccurate.
 
-**accuracy** — whether Sim(t) matched what actually happened.
+## Practice (partly completed)
 
-My own example: ____________________________________________________________
+Starters: *A second reader could / could not check this because …* · *The outcome record says …* · *The part that decides is …*
 
-**decay** — a simulation weakening and not carrying forward.
+| Card | `Sim(t)` | Outcome record | Identifiable? | Label | Deciding part |
+|---|---|---|---|---|---|
+| C2 Arlo Penn, tram driver | 'the points at Mill Junction will be set to the left track' | Points set to the left track. | yes | accurate | left track — happened |
+| C4 Otto Lind, ferry deckhand | 'the ferry will dock on the east side of the pontoon' | Docked at the west berth. | yes | | |
+| C5 Marisol Reyes, weather station | 'the rain gauge will read more than 4 mm at 12:00' | 12:00 reading: 6 mm. | | | |
+| X1 Priya | 'things will go badly at the market' | An ordinary Saturday. | | | |
+| X2 Otto | 'the cargo net will be lifted at 11:00' | (outcome page missing from the casebook) | | | |
 
-My own example: ____________________________________________________________
+## On your own
 
+| Card | `Sim(t)` | Outcome record | Label | Deciding part |
+|---|---|---|---|---|
+| C6 Felix Moreau, chess club | 'his opponent will move her bishop next' | She moved a knight. | | |
+| C7 Nell | 'the upstream gate will need two turns of the wheel to free' | Freed after two turns. | | |
+| C8 Arlo | 'passengers at Beacon Stop will be waiting under the shelter' | All four waiting passengers were under the shelter. | | |
+| X4 Felix | 'I will win Thursday's game' | The game was drawn. | | |
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what accuracy and persistence actually are."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An accurate prediction that faded immediately.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An inaccurate prediction that persisted for days.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A definition treating persistence as long-lasting correctness.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Define both in their own words and find one example of each of four combinations.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Did the run of any card help you choose its label? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Tomorrow you test this on your own data."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 9 | Student Printout
+1. Marisol: 'the 18:00 reading will show the temperature below 10 °C'. Outcome record: 18:00, 9.4 °C. Label: ____________
+2. Arlo: 'something will go wrong on the 8:20'. Outcome record: the 8:20 left on time and arrived on time. Label and reason: ______________________________
+3. Otto: 'both cargo crates will be unloaded at the west berth'. Outcome record: one crate at the west berth, one at the east berth. Label and deciding part: ______________________________

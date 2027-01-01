@@ -1,108 +1,75 @@
-# Quarter 3 — Apply
+# Quarter 3 Guide — Designing a Test
+**Grade 12** · Falsification and Scope · **Quarter 3** · **8 lessons of 50 minutes**
 
-**Grade 12** · Falsification and Scope
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 1 wrote falsification conditions for single predictions; Quarter 2 ruled on where TFL's reach ends. Quarter 3 puts both into one product: a whole test designed on paper and locked before any result exists. Students choose a target claim narrow enough for one study to bear on (Lesson 17), fix every number and rule the study adds, including what happens to awkward records (18), turn Grade 11's rule cards into group-level predictions and find where each rival can be told apart (19), and lock the plan with a date, so that any later analysis is visibly exploratory (20). They then apply a locked rule to raw records without deciding anything along the way (21), work out how far one verdict's sentences may reach (22), review someone else's plan so that the review changes it (23), and answer a review without capitulating, dodging or changing anything silently (24). No new manuscript content is introduced; the new learning is method, read against Core 4.1, 4.2, 4.5, 4.6 and 5.2 and Exploratory 3.7 and 4.2. The quarter project is stage 1 of the capstone: each student locks a plan for the invented Ebbmark study, whose results stay sealed until Lesson 25.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Falsification_Before_Advocacy.md` | Lesson 17 — Falsification Before Advocacy |
-| `Lesson_18_Choosing_The_Capstone_Claim.md` | Lesson 18 — Choosing The Capstone Claim |
-| `Lesson_19_The_Capstone_Condition.md` | Lesson 19 — The Capstone Falsification Condition |
-| `Lesson_20_Designing_The_Capstone.md` | Lesson 20 — Designing The Capstone |
-| `Lesson_21_The_Inference_Ceiling.md` | Lesson 21 — The Inference Ceiling |
-| `Lesson_22_The_Reverse_Ladder.md` | Lesson 22 — The Reverse Ladder |
-| `Lesson_23_Confirmatory_And_Exploratory.md` | Lesson 23 — Confirmatory And Exploratory |
-| `Lesson_24_The_Capstone_Review.md` | Lesson 24 — The Capstone Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [17 — Choosing a Target Claim](Lesson_17_Choosing_A_Target_Claim.md) | Which claim, stated how narrowly, can one study actually test? | The target-claim card; narrowing versus replacing a pitch; a target claim with one falsification condition |
+| [18 — Declaring Every Choice](Lesson_18_Declaring_Every_Choice.md) | What has to be fixed on paper before a single result is seen? | A complete declared convention sheet mapped to Core 4.6's three open items; exclusion rules; the ceiling decision and its direction of risk |
+| [19 — The Prediction Table](Lesson_19_The_Prediction_Table.md) | Where in a design do TFL and a rival actually come apart, at the level of group results? | Rule cards turned into group predictions; discriminating conditions for each rival; a design feature for habit-based; the Core's entries told apart from the card's |
+| [20 — The Locked Plan](Lesson_20_The_Locked_Plan.md) | What makes a plan "locked", and what happens to analyses added later? | Dated versions against the date results were seen; confirmatory and exploratory analysis; verdicts recomputed under each change; corrected records versus changed rules |
+| [21 — Applying a Locked Rule](Lesson_21_Applying_A_Locked_Rule.md) | What does the locked rule say about these results — before anyone argues about them? | The order of operations; three-valued verdicts; labelled sensitivity analyses, including one that would flip the verdict |
+| [22 — What a Result Licenses](Lesson_22_What_A_Result_Licenses.md) | How far up the claim scale does one locked-plan result reach, and what does its verdict add? | The C9 rule on Grade 11's claim scale; licensed claims; rival statements tied to the design's discriminating conditions |
+| [23 — Reviewing a Design](Lesson_23_Reviewing_A_Design.md) | How do you review someone else's plan so that the review changes something? | Finding unflagged problems; major versus minor by effect on the verdict or its meaning; the four-part review point; a full review report |
+| [24 — Responding to Review](Lesson_24_Responding_To_Review.md) | How do you answer a review: accept, accept in part, or rebut — and keep the plan locked? | Judging the soundness of review points; rewriting a capitulation and a restatement; finding a silent change; a complete revision log |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 17 | `Lesson_17_Falsification_Before_Advocacy.md` | Falsification Before Advocacy | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_Choosing_The_Capstone_Claim.md` | Choosing The Capstone Claim | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_The_Capstone_Condition.md` | The Capstone Falsification Condition | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_Designing_The_Capstone.md` | Designing The Capstone | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_The_Inference_Ceiling.md` | The Inference Ceiling | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_The_Reverse_Ladder.md` | The Reverse Ladder | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_Confirmatory_And_Exploratory.md` | Confirmatory And Exploratory | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Capstone_Review.md` | The Capstone Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
+| Quiz (Lessons 17–20) | After Lesson 20, in its own short period | 15 minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test (Lessons 17–24) | After Lesson 24, in its own period | 50 minutes | 46 | [Q3 Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Project — Capstone Stage 1: The Locked Plan | Set in Lesson 17; due after Lesson 24, dated, in the student's folder | about two to three pages | 25 | [Q3 Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework: one sheet per lesson, about 25 minutes, 5 points each; answers and marking points are in each lesson's *Homework notes*. From this quarter on, homework task 1 is a short scored reading question on the next lesson's manuscript passage, and the next Opening Problem assumes it has been read.
 
-| Step | Do this | Open |
+The project's Ebbmark study is the year's one capstone case and is used again, with its results, in the Quarter 4 project; it appears in no lesson, homework or paper. Keep the locked plans in their folders, unopened, from the deadline until Lesson 25.
+
+## Reading
+
+Teacher reading for the quarter; students meet each passage on the printouts, and from Lesson 18 read it at home first (the previous lesson's homework task 1).
+
+| Passage | Read before | Used for |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Falsification Before Advocacy | `Lesson_17_Falsification_Before_Advocacy.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: Choosing The Capstone Claim | `Lesson_18_Choosing_The_Capstone_Claim.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: The Capstone Falsification Condition | `Lesson_19_The_Capstone_Condition.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: Designing The Capstone | `Lesson_20_Designing_The_Capstone.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: The Inference Ceiling | `Lesson_21_The_Inference_Ceiling.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: The Reverse Ladder | `Lesson_22_The_Reverse_Ladder.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: Confirmatory And Exploratory | `Lesson_23_Confirmatory_And_Exploratory.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Capstone Review | `Lesson_24_The_Capstone_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 4.1 Affective Salience and Persistent Thought (all three bullets and the paragraph after them) | Lesson 17 (printed); persistence bullet again for Lesson 21 | Target claims (17); the Core's entries in a prediction table and the "content-specific recurrence" sentence (19); the rule being applied (20, 21); licensing (22) |
+| Core 4.2 Belief-Congruent Perception (opening sentence and three bullets) | Lesson 17 (printed); retrieval bullet for Lesson 23 | Bittern's target (17, 23); the conditions Core 4.2 attaches to ambiguous input (23) |
+| Core 5.2 Limits of Introspective Report ("some correlate of affective intensity") | Lesson 18 | The intensity trace as the study's chosen correlate (18) |
+| Core 4.4 Minimal Empirical Outline (its second and third sentences) | Lesson 18 (printed) | The three things a rendering must keep "conceptually in view", and what Flare v3 leaves out (18) |
+| Core 4.5 Distinguishing Criteria and Exploratory 3.7 Distinguishing the Loop from Simpler Accounts | Lesson 19; Core 4.5's second sentence again for Lesson 22 | The three rivals and their phrases (19); what a result can be credited to (22) |
+| Core 4.6 Scope of Empirical Specification | Lessons 18 (first sentence), 20 (permitted list) and 24 (both lists) | Three open items a plan must close (18); permission is not timing (20); reviewers and teams citing the two lists (24) |
+| Exploratory 4.2 Belief as a Self-Confirming Structural Encoding | Lesson 23 | The wording Bittern misattributes to the Core (23) |
+| Core 6.1 Closing Statement and the end of Core 2.5 | Lesson 25 (both, from Lesson 24's homework); Core 6.1 is also printed in Lesson 22 | "constrained, falsifiable component" and what a verdict cannot do (22); the critique that opens Quarter 4 |
 
+**Conventions used this quarter** (each labelled wherever it is used): C1 the four tests (course tool); C2 window, C4 intensity trace, C5 manipulation check, C6 decision margin, C12 missing trace (classroom conventions, not manuscript values); C3 persistence run, C7 verdict words, C9 verdict-to-claim-scale rule (course tools, not in either edition); and, from Grade 11, the four rule cards (Convention 8; classroom statements, not manuscript rules) with a task mapping built as Grade 11's Conventions 3 and 5 were. C9 is introduced in Lesson 22 and applied unchanged in every later key and rubric; "equal to the margin counts as met" (C6) applies in every lesson and paper.
 
-## The pivot lesson of this quarter
+**Recurring invented material.** Quenby Hall's Flare v3 (Rhea Danvers): sheet in Lesson 18, results in Lesson 21, Westmere Reading Circle Bulletin No. 7 on it in Lesson 22. Team Wren's Watchtower task: pitch (17), prediction table (19), versions 1 and 2 (20); its follow-up, Watchtower 2, under review (24). Team Bittern's Waymark word-list task: pitch (17), plan under review (23). The Tollard horn study (21) and the Pellbridge buoy study (22) are used once each.
 
-**Lesson 21 — The Inference Ceiling.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Materials to prepare
 
-## Do not move on until
+- **Lesson 17:** one Q3 project sheet per student; one plain folder per student, named, for dated plan versions.
+- **Lesson 18:** have Danvers's locked Flare v3 lines (in the lesson) ready to show after students have written their own.
+- **Lesson 19:** four coloured pens per pair, one per rule card.
+- **Lessons 20 and 21:** calculators.
+- **Lesson 22:** a five-rung ladder on the board, rung 1 at the bottom, left up for the lesson.
+- **Lesson 24:** collect the dated, locked Ebbmark plans into the folders by the project deadline; keep them unopened until Lesson 25.
+- **Quiz and test:** one copy per student; calculators allowed. Book the quiz period after Lesson 20 and the test period after Lesson 24.
 
-- **Lesson 17:** every student has three correctly ordered arguments
-- **Lesson 18:** every claim is narrow enough for one project
-- **Lesson 19:** every student demonstrates a pathway rather than asserting one
-- **Lesson 20:** every student receives an executability check with unrunnable lines marked
-- **Lesson 21:** every student names the rung they will be tempted to claim
-- **Lesson 22:** every student states honestly whether a null fires their condition
-- **Lesson 23:** every planned analysis is marked in advance
-- **Lesson 24:** every student's capstone has all eight parts present
+## Printing
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 17 | place the condition as a closing caveat | Return it: that is a caveat. First is what makes it a test. |
-| 18 | select the whole framework as the target | Narrow it with them until one claim remains. |
-| 19 | assert the condition could fire | Require the result: write the actual observations. |
-| 20 | write a design requiring their presence | Hand it to a classmate on the spot and list every question asked. |
-| 21 | place their ceiling too high | Ask what converging evidence they have. Rung four needs more than one design. |
-| 22 | claim a null refutes the framework | Walk the controls: did they hold? If you cannot say, the null is uninformative. |
-| 23 | leave analyses unlabelled to decide later | Require labels now: deciding later is exactly the problem. |
-| 24 | leave a gate for later | Run the gate check first, before anything else is read. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| Lesson | Print, one per student |
+|---|---|
+| 17 | Printout; Q3 project sheet |
+| 18 | Printout |
+| 19 | Printout |
+| 20 | Printout |
+| 21 | Printout |
+| 22 | Printout |
+| 23 | Printout |
+| 24 | Printout |
+| Every lesson | Homework sheet |
+| Quiz and test | One paper each, in their own periods |

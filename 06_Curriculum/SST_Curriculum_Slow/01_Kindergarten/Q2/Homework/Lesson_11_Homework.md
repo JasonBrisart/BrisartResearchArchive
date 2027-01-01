@@ -1,37 +1,16 @@
-# Lesson 11 Homework: Two Different Guesses - Compare
+# Lesson 11 Home Play — Nobody Knows Yet
 
-**01_Kindergarten** · Quarter 2 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Spoon (the wooden-spoon puppet), two cups, a button.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Hide the button under one cup. Sam guesses one cup; Spoon guesses the other.
+2. Before lifting, say together: "Nobody knows yet!"
+3. Lift the cup. Say whose guess was the same and whose was different.
+4. Let Sam grumble: "Spoon is a bad guesser!" Help Sam say it carefully: "Spoon's guess was different. It was a guess — nobody knew before."
+5. Play again, so that this time Spoon's guess is the same. Did Spoon change, or did the button move?
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: before the reveal, nobody knows. After it, a guess is the same or different — that is about the guess, not about who guessed.

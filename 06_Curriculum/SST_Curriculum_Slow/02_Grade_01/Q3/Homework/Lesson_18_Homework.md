@@ -1,37 +1,41 @@
-# Lesson 18 Homework: Another Setting - Explain
+# Lesson 18 Homework — Honey the Bee's Sunflower Board
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child points, circles or says; you may write for them. Today's rule: **keep both** — the first guess stays on the board and the next guess goes beside it. We never rub out a guess.
 
-## 1. Recall *(1 point)*
+Story: "Honey the Bee looks after a sunflower plant. On Monday she puts up a card: '1 flower on Sunday.' On Thursday she sees 3 fat buds on the plant. She makes a next card: '3 flowers on Sunday.' On Sunday the plant has 3 flowers."
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a bee beside a tall sunflower plant with 3 open flowers]
 
-## 2. The task *(2 points)*
+**Board A:** [card: one flower, "1 flower on Sunday"] [card: three flowers, "3 flowers on Sunday"] — side by side
 
-Make two setting cards and place a stated expectation beneath each. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+**Board B:** [card: three flowers, "3 flowers on Sunday"] — on its own, with a rubbed-out smudge next to it
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Which board follows the keep-both rule?" | Circles A or B. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+BOARD A · BOARD B
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "On Sunday there were 3 flowers. Was Honey's first card a match or not a match? Was her next card a match or not a match?" | Circles one word in each row. |
+
+First card ("1 flower"): [two socks the same] match · [two different socks] not a match
+Next card ("3 flowers"): [two socks the same] match · [two different socks] not a match
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Look only at Board B. Say two things we can't tell from it." | Says two things. Adult writes. |
+
+1. ______________________________
+2. ______________________________

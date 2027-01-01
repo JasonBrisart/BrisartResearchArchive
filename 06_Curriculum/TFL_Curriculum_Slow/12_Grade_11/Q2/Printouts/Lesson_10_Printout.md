@@ -1,228 +1,76 @@
-# Lesson 10 Student Printout — Stating A Rival Fairly
+# Lesson 10 Printout — Stating a Rival at Its Strongest
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Paper 1: *The "open early" side just wants more time to eat crisps.*
+Paper 2: *The "open early" side argue that students arriving on the first bus have no breakfast option for 40 minutes, and predict that queue lengths at 08:30 would fall if the canteen opened at 08:00.*
+Which version would you rather argue against? Which version, if you beat it, would tell you more?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Stating A Rival Fairly: students state rivals as their proponents would?**
+**Strongest form:** a statement of an account that its own supporters would accept, that makes a definite prediction, and that covers the same data as the account it competes with.
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A valid implementation must permit adjudication against these."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A rival statement a checker accepts as fair.
-
-| Step | What I write |
+| Criterion | Test question |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A. Supporters would accept it | Would someone who holds this account sign the sentence as written? |
+| B. Definite prediction | Does it say what will happen in a named condition, so that some result would go against it? |
+| C. Same data | Does it address the Lantern records: persistence runs, the reading chosen on blurred cards, high- and low-stake rounds? |
 
-Why this is a valid example:
+The manuscripts give only the core of each rival (Exploratory 3.7: "carries generic uncertainty forward", "merely aroused without any content-specific memory", "only repeating a habituated response"). Task predictions and thresholds are classroom statements and conventions.
 
-____________________________________________________________
+**Lantern Task reminder.** Each round: stake shown (1 or 5 points); participant writes the expected card; card appears at the round's blur level (0–10) and the participant picks one of two readings; card shown clearly. A small side card in the corner is never the target. Convention 5: blur 5 or more = high ambiguity, 4 or less = low.
 
-## Guided practice
+## Worked example
 
-### Example one
+Weak: **"Habit theory says people are robots."** Fails A (caricature), B (no prediction), C (no Lantern data).
 
-The case: A rival statement revised after the checker objected.
+Rewrite: *In the Lantern Task, a card that a participant has already written in many earlier rounds is more likely to be written again in the next round; the stake and the blur level make no difference to that. So for familiar cards, recurrence should be the same in 1-point and 5-point rounds, and a card never written before should seldom recur, whatever the stake. On a blurred card, the participant picks the reading that matches the card they habitually write.* (Classroom statement of the habit-based account.)
 
-What was there before: ____________________________________________________________
+Non-example: *"Uncertainty explains whatever happens: if a prediction repeats, the card must have been unclear; if it doesn't, it must have been clear enough."* Fails B: "unclear" is read off the outcome, so no result could go against it.
 
-What happened: ____________________________________________________________
+## Practice
 
-How they relate: ____________________________________________________________
+Weak statement 2: **"Uncertainty theory can't explain anything with high stakes."**
 
-### Example two — this one is different
+| Criterion | Passes? | What is wrong |
+|---|---|---|
+| A | | |
+| B | | |
+| C | | |
 
-The case: A rival checked by a friend who shares the author's view.
+Rewrite:
 
-Is this an example of today's idea?    YES  /  NO
+______________________________________________
 
-What is missing:
+______________________________________________
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+Weak statement 3: **"Arousal just means being excited."** Rewrite it to strongest form.
 
-____________________________________________________________
+______________________________________________
 
-## My own work
+______________________________________________
 
-**Instructions.** Write each rival and have it checked by a classmate assigned to defend it.
+**Partner check** — read your partner's rewrite *as a supporter of the arousal-only account*. Write the answer before you tick.
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Question | Answer | Passed? |
+|---|---|---|
+| A. Would I sign it? Why? | | |
+| B. What result would go against it? | | |
+| C. Which Lantern records does it cover? | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. *"The habit-based account says that participants who repeat cards are not really thinking."* Which criterion does it fail first, and why?
 
-____________________________________________________________
+______________________________________________
 
-2. Give one example of your own.
+2. *"The uncertainty-only account predicts longer persistence runs at blur 8 than at blur 2, whatever the stake."* Which criterion does it pass that the non-example failed?
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A rival you wrote to lose has not been adjudicated against."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 10 | Student Printout
+______________________________________________

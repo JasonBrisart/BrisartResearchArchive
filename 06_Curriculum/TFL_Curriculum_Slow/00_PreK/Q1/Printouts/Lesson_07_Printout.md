@@ -1,81 +1,54 @@
-# Lesson 7 Activity Sheet — Two Guesses
+# Lesson 7 Printout — Two Puppets, Two Guesses
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the before cards and guess cards. Print two thought-bubble cards (one for Pip, one for Dot).
+2. **Opening problem** (Show): a round shadow behind the sheet (the orange). Pip guesses "an orange", Dot guesses "my ball".
+3. **Key idea** (say it): an unclear clue is a clue that could be more than one thing. When a clue is unclear, each puppet guesses from what happened before — so two puppets can guess differently, and neither is silly.
+4. **Worked example:** the round shadow. **Non-example:** the fork shadow — clear prongs, both guess "a fork".
+5. **Practice:** the long thin shadow (the carrot), with the frame "Pip guessed ___ because every week he ___." / "Dot guessed ___ because every day she ___."
+6. **On your own:** the curved shadow (the banana), one task per child.
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Before cards (the adult says the words)
 
-Two Guesses?
+| Shadow | Pip's before card | Dot's before card |
+|---|---|---|
+| Round (orange) | Bumble handing Pip an orange beside a calendar page marked with a big star for Friday — "every Friday" | Dot pushing her ball along the edge of the pond — "every day" |
+| Long thin (carrot) | Pip and Bumble pulling carrots in a garden — "every week" | Dot swimming between tall reeds — "every day" |
+| Curved (banana) | Three small pictures: Pip's blue basket with a banana (Monday, Tuesday, Wednesday) | Dot watching little curved boats bobbing on the pond — "every day" |
 
-## Before we start — ask this
+## Guess cards
 
-"What did we say at the end last time?" (The answer was: Even with your eyes closed, your brain still guesses.)
+Orange · Ball · Carrot · Reed · Banana · Boat · Fork
 
-Draw what they say:
+## Shadow pictures (for children who need to see the shape again)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+- A solid black circle.
+- A long thin black strip, slightly pointed at one end.
+- A curved black crescent.
+- A black fork shape with four clear prongs.
 
-## Our word today
+## Pointing space
 
-**guess** — saying what you think happens next.
+| Pip | Dot |
+|---|---|
+| Thought bubble (place a guess card) and before card | Thought bubble (place a guess card) and before card |
 
-Ask for one example. Draw it:
+## Exit ticket (adult asks, child points)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+1. Long thin shadow: which guess card goes with Pip, and which with Dot?
+2. Bumble holds up the fork behind the sheet. Same guess or different?
 
-## Do this together
+## Adult notes
 
-Today in class: partner guessing: pairs guess about the same hidden object and compare.
-
-At home, do the same thing once, with something you have at home.
-
-Draw what happened:
-
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Two people can guess different things. Nobody is in trouble."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 7 | Activity Sheet
+| Child | Task | What the child placed, pointed to or said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

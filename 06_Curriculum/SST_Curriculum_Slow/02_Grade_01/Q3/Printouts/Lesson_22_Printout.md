@@ -1,82 +1,78 @@
-# Lesson 22 Student Printout: A Job for This Game - Repair
+# Lesson 22 Printout — Another Reason It Matched
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+For the adult: read everything aloud. The child points, counts, circles or says; you write anything that needs writing.
 
-## What I think before the lesson
+## Opening problem — Benny and the tidy-up bell
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Every day Benny guesses, 'Ms Tully will ring the bell at tidy-up.' Benny says, 'I guessed the bell every day, and I was right every day!' Why did Benny's guess match every day?" | Says an idea. |
 
-## Words I need today
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Benny's guess | [bell] | [bell] | [bell] | [bell] | [bell] |
+| What happened | [Ms Tully ringing the bell] | [ringing] | [ringing] | [ringing] | [ringing] |
+| Mark | match | match | match | match | match |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+When a guess matches every time, ask: **is there another reason it matched?**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Look along the **what happened** row. Is it the same every day? If yes, the same guess will match every day.
 
-## Worked example : we do this together
+[Reason 1 card: Benny with a hand cupped to his ear and a thought bubble with a bell — "Benny watches and remembers."]
+[Reason 2 card: five bells in a row, all the same — "The bell rings every day, so the same guess always matches."]
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The board shows the matches. It does not show which reason is right.
 
-## Guided practice
+## Worked example — Benny
 
+What happened: rang, rang, rang, rang, rang → the same every day.
+Benny's guess: bell every day → it matches every day.
+Reason 1 or Reason 2? **The board can't tell us.**
 
+## Practice (together) — Pip's snack guesses
 
-### Example one
+| Adult reads | Child does |
+|---|---|
+| "Every day Pip guesses the snack. Day 1: he guesses apple; snack is apple. Day 2: banana; snack is apple. Day 3: apple; snack is pear. Day 4: pear; snack is pear. Day 5: banana; snack is grape. Mark each day. How many matches? Was the snack the same every day?" | Points to a mark for each day; counts; says yes or no. |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Pip's guess | [apple] | [banana] | [apple] | [pear] | [banana] |
+| Snack | [apple] | [apple] | [pear] | [pear] | [grape] |
+| Mark | | | | | |
 
-### Example two : this one is different
+Matches: ____ · Snack the same every day? · [nodding puppet] yes · [head-shaking puppet] no
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Zara and the cuckoo clock
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| "Every day before lunch, Zara guesses, 'The cuckoo clock will say "cuckoo" at lunch.' On all four days, the cuckoo clock says 'cuckoo' at lunch. The cuckoo clock says 'cuckoo' at lunch every day. 1. How many matches? 2. Point to the other reason it matched. 3. Does the board tell us which reason is right?" | Counts; points to A, B or C; says yes or no. |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: a wooden cuckoo clock with a little bird popping out]
 
-### My work is complete when
+| Day | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Mark | match | match | match | match |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Matches: ____
+2. Other reason:
+   - A: "The clock says 'cuckoo' every day, so the same guess always matches."
+   - B: "Zara is the best guesser in the playroom."
+   - C: "Zara made the clock say 'cuckoo'."
+3. [nodding puppet] yes · [head-shaking puppet] no
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "Every morning Lulu guesses, 'The playroom door will be open at nine o'clock.' Ms Tully opens the door at nine o'clock every day. Lulu's board has five matches. 1. Was what happened the same every day? 2. Point to the other reason it matched." | Says yes or no; points. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. [nodding puppet] yes · [head-shaking puppet] no
+2. [card: an open door with a clock showing nine — "The door is opened at nine every day, so the same guess always matches."] · [card: "Lulu is clever."]

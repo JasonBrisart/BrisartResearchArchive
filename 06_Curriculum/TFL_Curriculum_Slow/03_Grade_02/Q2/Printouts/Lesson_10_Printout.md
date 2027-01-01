@@ -1,214 +1,70 @@
-# Lesson 10 Student Printout — Strong And Weak Evidence
+# Lesson 10 Printout — Sure Is Not Evidence
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads (in Pip's voice, louder each time): "Mr Reyes will bring the drums today!"
+Child does: point at anything that shows it, or keep your hands still.
 
-## Today's question
+## Key idea
 
-**Strong And Weak Evidence: students distinguish stronger from weaker evidence?**
+> **The pointing test** (our class rule): Can you point at it in the picture, the story or the chart? If you can, it can be evidence. If you cannot, it is not evidence yet.
 
-## What I think before the lesson
+Being sure is not evidence. Saying it louder is not evidence. Saying it again is not evidence.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+Claim: **Mr Reyes will bring the drums today.**
 
-____________________________________________________________
+> **Picture card — Music Room Corridor.** The corridor outside Bramble Hill School's music room. The drum trolley, with three drums on it, stands by the music room door.
 
-____________________________________________________________
+> **Picture card — Class Timetable.** The timetable on Class 2's wall. One line says "Drums: Tuesday". The board next to it says "Today is Tuesday".
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If you cannot point at it, it is not evidence yet."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The timetable is stronger than somebody's recollection.
-
-| Step | What I write |
+| Support | Evidence or not evidence? |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. Pip said it three times. | not evidence |
+| 2. "Pip is always right." | not evidence |
+| 3. The drum trolley is outside the music room. | **evidence** — point at the trolley |
+| 4. "Everybody knows." | not evidence |
+| 5. The timetable says "Drums: Tuesday", and today is Tuesday. | **evidence** — point at the timetable |
 
-Why this is a valid example:
+## Practice
 
-____________________________________________________________
+Moss nods: "I'm sure the library is open today."
 
-## Guided practice
+> **Picture card — Library Front.** Bramble Hill Library from the street. The lights inside are on. A sign on the door says OPEN.
 
-### Example one
+| Support | Evidence — I can point at it | Not evidence — I cannot point at it |
+|---|---|---|
+| a. Moss nodded his head very hard. | | |
+| b. The library lights are on. | | |
+| c. "Libraries are always open." | | |
+| d. The sign on the door says OPEN. | | |
+| e. "Dot agreed with me." | | |
 
-The case: Looking out the window is stronger than yesterday's forecast.
+## On your own
 
-What was there before: ____________________________________________________________
+Pip stamps his foot: "I am SO sure Ms Ama has put out the new books!"
 
-What happened: ____________________________________________________________
+> **Picture card — Library Counter.** Inside Bramble Hill Library. A cardboard box of new books is open on the counter. The shelf labelled "New Books" is full.
 
-How they relate: ____________________________________________________________
+Child does: tick one column for each support.
 
-### Example two — this one is different
-
-The case: Ranking evidence by who said it most loudly.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Six evidence items ranked stronger or weaker with reasons.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Support | Evidence | Not evidence |
+|---|---|---|
+| 1. Pip stamped his foot. | | |
+| 2. A box of new books is open on the counter. | | |
+| 3. "Ms Ama always does it on Mondays," says Pip. | | |
+| 4. Pip is very, very sure. | | |
+| 5. The "New Books" shelf is full. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Adult reads each one. Child does: circle.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some evidence is better than other evidence."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 10 | Student Printout
+1. Moss says it in his loudest voice. — **evidence** / **not evidence**
+2. The OPEN sign on the library door. — **evidence** / **not evidence**
+3. "Everybody knows." — **evidence** / **not evidence**

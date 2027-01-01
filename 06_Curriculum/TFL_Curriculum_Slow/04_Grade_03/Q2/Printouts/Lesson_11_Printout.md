@@ -1,214 +1,98 @@
-# Lesson 11 Student Printout — Decomposing A Story
+# Lesson 11 Printout — Story Moments Out Of Order
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> A. "It will be back at dawn tomorrow for the next one," she thought.
+> B. On Thursday afternoon she had seen a fox sniffing round the compost heap.
+> C. Now she looked at the empty stalk where the ripest tomato had hung, and at small muddy paw prints in the soil beside bed 4.
 
----
+Which strip goes on line 2 (noticed)? ______ Line 3 (remembered)? ______ Line 4 (expected)? ______
 
-## Today's question
+## Key idea
 
-**Decomposing A Story: students decompose a character's moment from a text?**
+A story can tell the parts in any order. The card always keeps its own order. Ask of each sentence: **now**, **before**, or **next**?
 
-## What I think before the lesson
+| Kind of sentence | Colour | Where it goes |
+|---|---|---|
+| noticed (now) | green | line 2 |
+| remembered (before) | blue | line 3 |
+| expected (next) | orange | line 4 |
+| setting (who, where, when) | — | line 1 |
+| feeling | — | feeling box: low / medium / high |
+| none of these | — | off the card |
 
-Answer this **before** your teacher explains anything.
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+**The Tomato Thief**
 
-____________________________________________________________
+> (1) Hazel stood beside bed 4 in the community garden early on Friday morning. (2) She had grown these tomatoes from seed in April. (3) "It will be back at dawn tomorrow for the next one," she thought. (4) On Thursday afternoon she had seen a fox sniffing round the compost heap. (5) Now she looked at the empty stalk where the ripest tomato had hung, and at small muddy paw prints in the soil beside bed 4. (6) "The fox is back — I'll put the net over bed 4 tonight," she said.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Sentence | Kind | Where it goes |
+|---|---|---|
+| 1 | setting | line 1 |
+| 2 | none | off the card |
+| 3 | expected | line 4 |
+| 4 | remembered | line 3 |
+| 5 | noticed | line 2 |
+| 6 | right now | line 5 |
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Backwards to find them, forwards to check them."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The character noticed the open door, remembered the warning, expected trouble.
-
-| Step | What I write |
+| Line | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 Who and when | Hazel at bed 4, early Friday morning |
+| 2 Noticed | the empty stalk where the ripest tomato hung; small muddy paw prints beside bed 4 |
+| 3 Remembered | on Thursday she saw a fox sniffing round the compost heap |
+| 4 Expected | the thief will be back at dawn tomorrow for the next one |
+| 5 Right now | "The fox is back — I'll put the net over bed 4 tonight." |
 
-Why this is a valid example:
+Forward check: pass.
 
-____________________________________________________________
+**Not like this:** filling lines 2, 3, 4 with sentences 2, 3, 4 because they come in that order. The story's order is not the card's order.
 
-## Guided practice
+## Practice
 
-### Example one
+**Kenji and the Door Bell**
 
-The case: A decomposition supported by lines from the passage.
+> (1) Kenji was kneading dough in the back room of Crumb & Co. on his second Tuesday. (2) On his first morning Mr Okafor had told him, "When the bell over the front door jingles, a customer has come in." (3) Kenji was sure someone would be standing at the counter, waiting. (4) Just then, from the front of the shop, he heard the bell over the door jingle. (5) "Door bell — wash my hands and go to the counter."
 
-What was there before: ____________________________________________________________
+Colour each sentence. Now, before, or next?
 
-What happened: ____________________________________________________________
+| Line | Sentence number | |
+|---|---|---|
+| 1 Who and when | | |
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | 5 | "Door bell — wash my hands and go to the counter." |
 
-How they relate: ____________________________________________________________
+Forward check: ______
 
-### Example two — this one is different
+## On your own
 
-The case: A plot summary presented as a decomposition.
+**Mr Dunn at Closing Time**
 
-Is this an example of today's idea?    YES  /  NO
+> (1) Mr Dunn felt a bit worried. (2) He was sure someone was still on the swings and would have to be sent home. (3) It was six o'clock on Friday evening, and he was walking to the Brookfield Park gate with his big key. (4) Every evening that week, the old swing had squeaked only when someone was sitting on it. (5) Then, from the far end of the park, came a squeak, squeak, squeak. (6) "Someone's still on the swings — I'll walk down before I lock the gate."
 
-What is missing:
+| Line | |
+|---|---|
+| 1 Who and when | |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Someone's still on the swings — I'll walk down before I lock the gate." |
 
-____________________________________________________________
+Feeling box: low / medium / high
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Decompose three character moments from the passage.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Forward check: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> (1) "He'll want the new cookery books," thought Nora. (2) Nora remembered that Kenji comes in every Friday at 5:00, after work, to borrow cookery books. (3) At 5:00 on Friday the library door swung open and someone in a flour-dusty apron walked in. (4) "Kenji's here — get the new cookery books ready."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It works on people in books too."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 11 | Student Printout
+1. Which sentence is line 2 (noticed)? ______
+2. Which sentence is line 3 (remembered)? ______
+3. Which sentence is line 4 (expected)? ______

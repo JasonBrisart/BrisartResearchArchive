@@ -2,589 +2,127 @@
 
 **Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Two Side By Side: students set two expectations side by side and state one difference? |
-| **Core concept** | Comparing requires two items and a stated difference. |
-| **Student outcome** | Students set two expectations side by side and state one difference. |
-| **Previous lesson** | None. First lesson of the year. |
-| **Next lesson** | Lesson 2 — Why They Differed |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | five to ten minutes |
-| **Student printout** | `Printouts/Lesson_01_Printout.md` |
-| **Homework** | `Homework/Lesson_01_Homework.md` |
+| **Question** | How do we say two expectations side by side so the difference shows? |
+| **By the end** | Children say or write one comparison sentence with the frame "___ expects ___, but ___ expects ___.", say what both characters are thinking about, and say why two separate sentences are a list, not a comparison. |
+| **Source** | Teacher background: Core 1.0 Introduction; Core 2.1 Core Variables |
+| **Before** | [Lesson 32 — Final Assessment (Grade 1)](../../02_Grade_01/Q4/Lesson_32_Final_Assessment.md) |
+| **After** | [Lesson 2 — Why They Differed](Lesson_02_Why_They_Differed.md) |
+| **Student material** | [Printout](Printouts/Lesson_01_Printout.md) · [Homework](Homework/Lesson_01_Homework.md) |
+| **Materials** | Pip (hedgehog) and Dot (mouse) puppets; Biscuit the class guinea pig in his cage, or Picture card B (printout) if he is asleep; the carrot tub with its lid on, half full; a cardboard classroom door, or the real door; the class tap and a cup; a hand bell for the library door bell; the comparison frame on a long strip of card; the project booklet "Picnic at Willow Meadow" ([Project](Project/Q1_Project.md)) to show at the close |
+| **Timing** | Opening Problem 5 · Mini-Lesson 6 · Workshop 12 · Discussion 5 · Exit and Close 2 = 30 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Comparing requires two items and a stated difference. Listing two expectations without naming the difference is not a comparison.
+Grade 1 taught children to say one character's expectation and trace it back to what the character noticed and remembered, with three words this year keeps exactly: to *notice* is what someone sees, hears, smells, tastes or touches right now; to *remember* is something from before that comes back to help right now; to *expect* is to think something will happen next (Grade 1, Lessons 1–2). Grade 1 also met *surprise*, *sticks* and *fades*; Grade 2 uses them with the same meanings when they return in Quarter 3. This year starts with two characters at once. To **compare** is to put two things side by side and say how they are the same or different; a **difference** is one way two things are not the same. Today children compare two expectations about the same moment and say the difference in one sentence. They do not yet say why the expectations differ; that is Lesson 2.
 
-**Why students need it now.** This grade owns one idea: evidence. A claim now has to be supported by something you can point at.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The tool is the comparison frame, "___ expects ___, but ___ expects ___." It is a classroom convention, not a manuscript rule (to children: *our class rule*). It does two jobs. It makes children hold both expectations in one sentence, and the word *but* marks where they part. Two separate sentences ("Pip expects … Dot expects …") are a list: the listener has to do the comparing. That list is the non-example this lesson exists for.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that one of the two expectations must be wrong. That belief is corrected here and nowhere else in the
-quarter.
+Teacher background. The Core Edition describes a predictive simulation as "the internally generated expectation of what may happen next" (Core 2.1) and says that within each cycle "five kinds of information remain conceptually distinct" (Core 2.1). Core 1.0 says TFL "integrates current sensory evidence, retrieved memory content, and predictive simulation into a unified internal state" within each cycle. Children never hear these terms. The year's work rests on one plain consequence: if an expectation is built from what a character takes in and what it brings back from memory, two characters can face the same moment and expect different things. TFL is a proposal that has not been tested; the puppet stories are written to illustrate the idea, not to show that it is true of real people.
 
-**Where it sits in the curve.** Two connected written sentences, or a short paragraph. A claim must be followed by the evidence for it.
+The one misunderstanding to prevent: *saying two expectations one after the other is the same as comparing them.*
 
-**What depends on it.** Lesson 2 — Why They Differed — opens by assuming this lesson's closing sentence is already held.
+## Opening Problem (5 minutes)
 
-## Teacher concept guide
+Entry check from Grade 1 (the overview lists three more parts — c, surprise and the break test; d, where an expectation came from; e, sticks and fades — for children who hesitate, taken one-to-one in the first week).
 
-### Plain-language explanation
+Hold Pip at the cardboard door. Say: "Every morning Pip pushes the classroom door, and every morning it swings open. Here he is again, hand on the door."
 
-Comparing requires two items and a stated difference. Listing two expectations without naming the difference is not a comparison.
+a. "What does Pip notice? What does he remember? What does he expect?"
+b. "Finish my sentence: Pip expects the door to open because ___."
 
-### How this is stated at this grade
+Likely answers and what to do:
+- a. "The door. It opened before. It will open." → Confirm all three and point to each in turn with Grade 1's words: he *notices* the shut door (sees it right now), he *remembers* it opening (from before, helping right now), he *expects* it to open (thinks it will happen next).
+- a. "He expects the door." → "The door is what he notices. What does he expect the door will *do*?"
+- b. "…because he remembers it opened every morning." → Good: the because names a memory.
+- b. "…because he is strong." → "Is that something Pip noticed or remembered? What has happened every morning?" If several children cannot answer a or b, note their names for the Grade 1 reteaching routines named in the overview.
 
-Two connected written sentences, or a short paragraph. A claim must be followed by the evidence for it.
+Then bring in Dot: "Today we have *two* puppets thinking about the *same* moment."
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Right now as a combined state, carry forward, all notation.
+## Mini-Lesson (6 minutes)
 
-### Why the concept matters
+Script: "Pip and Dot are standing by Biscuit's cage. I am going to rattle the carrot tub." Rattle it. Pip (in his voice): "Biscuit will run out of his wooden house!" Dot: "Biscuit will stay in his house."
 
-The whole grade rests on evidence. A claim now has to be supported by something you can point at. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+"Two puppets, one moment. When we **compare**, we put two things side by side and say how they are the same or different. A **difference** is one way two things are not the same. Our class rule for comparing two expectations is this sentence." Show the strip: "___ expects ___, but ___ expects ___."
 
-### Two concrete examples
+### Worked example
 
-1. Two expectations about the hidden object with the difference named.
-2. Two expectations about the weather with the difference named.
-
-### One non-example
-
-Two expectations written down with nothing said about them.
-
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-That comparison requires an explicit stated difference.
-
-### What this activity does not establish
-
-Why the two differ, which is next lesson.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Step | What the teacher does and says |
 |---|---|
-| Comparing requires two items and a stated difference. | Framework-derived, appropriate at this grade |
-| That comparison requires an explicit stated difference. | What this specific activity can show |
-| Why the two differ, which is next lesson. | Explicitly outside what this activity establishes |
+| 1. What are both thinking about? | "Both are thinking about what Biscuit will do when the carrot tub rattles. That part is the same." |
+| 2. Each expectation | Pip: Biscuit will run out of his wooden house. Dot: Biscuit will stay in his house. |
+| 3. Put them in the frame | "Pip expects Biscuit will run out of his house, but Dot expects Biscuit will stay in his house." |
+| 4. Say the difference | "Out of the house or staying in: that is the difference." |
 
-## What students should already know
+Answer: one sentence holds both expectations; *but* shows where they differ; the same part is the moment they are both thinking about.
 
-**Prerequisite.** The student traces any expectation to a source unaided.
+### Non-example
 
-**How it was taught.** It is assumed on entry rather than taught here.
+Write: "Pip expects Biscuit will run out of his house. Dot expects Biscuit will stay in his house."
 
-**Quick check.** No check required.
+"Every word here is true. But it is two sentences, one after the other. That is a list. Nothing joins them, so you, the listener, have to do the comparing. A comparison puts them in one sentence with *but*, so the difference jumps out."
 
-**If the prerequisite is missing.** Not applicable.
+## Workshop (12 minutes)
 
-## Vocabulary and notation
+### Guided practice
 
-### compare
+The class tap. Hold the cup under the tap and turn the handle only a little, then stop before water comes. Pip: "It will trickle." Dot: "It will splash everywhere."
 
-| | |
-|---|---|
-| **Teacher definition** | put two things side by side and say how they differ. |
-| **Student wording** | Put two things side by side and say how they differ. |
-| **Correct example** | Two expectations about the hidden object with the difference named. |
-| **Non-example** | Two expectations written down with nothing said about them. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for put two things side by side and say how they differ." |
+Children work on the printout table with the adult:
 
-### evidence
+| | Pip | Dot |
+|---|---|---|
+| What are they thinking about? | what the tap will do | what the tap will do |
+| Expectation | a trickle | a splash |
 
-| | |
-|---|---|
-| **Teacher definition** | the thing you point at to show your answer is right. |
-| **Student wording** | The thing you point at to show your answer is right. |
-| **Correct example** | Two expectations about the hidden object with the difference named. |
-| **Non-example** | Two expectations written down with nothing said about them. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the thing you point at to show your answer is right." |
+Sentence starter on the board: "Pip expects ___, but Dot expects ___." Children say it to a partner, then the class says it together: "Pip expects the tap will trickle, but Dot expects it will splash." Ask: "Same part?" (both thinking about the tap). "Difference?" (trickle or splash). Do not turn the tap on: today we compare, we do not check.
 
-### change
+### Independent application
 
-| | |
-|---|---|
-| **Teacher definition** | when an expectation is different the second time. |
-| **Student wording** | When an expectation is different the second time. |
-| **Correct example** | Two expectations about the hidden object with the difference named. |
-| **Non-example** | Two expectations written down with nothing said about them. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for when an expectation is different the second time." |
+Ms Ama's library door bell. Ring the hand bell once. "When the library door opens, a bell rings. Pip and Dot are outside the library. Pip expects one ring, *ding*. Dot expects a tune, *ding-dong-ding*."
 
+On the printout the child writes (or says while the adult scribes) one comparison sentence, and circles what both are thinking about from three choices (the bell when the door opens · Ms Ama's books · the rain).
 
-Do not introduce terminology from later grades. Right now as a combined state, carry forward, all notation.
+Expected answer: "Pip expects one ring, but Dot expects a tune." Accept any order ("Dot expects a tune, but Pip expects one ring"). Circled: the bell when the door opens. Two separate sentences are not yet a comparison: ask the child to join them with *but*.
 
-## Materials and preparation
+## Discussion (5 minutes)
 
-**Teacher materials.** Notebooks; Chart paper; Index cards with shape patterns; Printed comparison tables; An audio source.
+**Prompt 1.** "Here are two ways to say it. One: 'Pip expects a trickle. Dot expects a splash.' Two: 'Pip expects a trickle, but Dot expects a splash.' Which one shows the difference straight away?"
+- *Expected reasoning:* The second. It is one sentence and *but* shows where they are different; the first is a list.
+- *Common wrong answer:* "They are the same, they both say trickle and splash."
+- *Response:* "They have the same words. Listen for the joining word." Read both again, stressing *but*. "Which one does the comparing for us?"
 
-**Student materials.** One copy of `Printouts/Lesson_01_Printout.md` per student.
+**Prompt 2.** "Pip expects one ring and Dot expects a tune. Does the word *but* mean one of them is wrong?"
+- *Expected reasoning:* No. *But* only shows that the two expectations are different. Nobody has heard the bell yet.
+- *Common wrong answer:* "Yes, Dot is wrong because bells go *ding*."
+- *Response:* "We have not opened the door. *But* tells us they are different, not who is right. We will learn how to judge that in Lesson 5."
 
-**Prior student data required.** None.
+**Prompt 3.** "What if Pip and Dot both expected one ring? Can we still compare?"
+- *Expected reasoning:* Yes. Comparing means saying what is the same *or* different; here the expectation is the same: "Pip expects one ring, and Dot expects one ring too."
+- *Common wrong answer:* "No, there is nothing to compare."
+- *Response:* "Comparing is not only finding differences. Saying 'the same' is a comparison too. Swap *but* for *and … too*."
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+## Exit and Close (2 minutes)
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+**Exit ticket** (adult reads; child says or writes)
+1. "Pip expects the paint will be red. Dot expects the paint will be blue." Is that a comparison yet? What would make it one?
+2. In the Biscuit story, what is the difference?
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+**Answers**
+1. Not yet; it is a list. Join it: "Pip expects the paint will be red, but Dot expects it will be blue."
+2. Pip expects Biscuit to run out of his house; Dot expects him to stay in.
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+Closing sentence: "Two expectations, one sentence, and *but* shows the difference." Show the project booklet: "Our quarter project is about two picnic friends; we start it in centre time this week." Next lesson asks *why* two puppets who see the same thing expect different things.
 
-## Student printout
+## Support and extension
 
-**File.** `Printouts/Lesson_01_Printout.md`
+- **Support.** Give the child two picture cards (Pip's bubble, Dot's bubble) and a large *but* card. The child lays them in a row, Pip · but · Dot, and reads along with the adult. For the independent task, accept a spoken sentence the adult scribes.
+- **Extension.** Add Moss: "Moss expects the bell will not ring at all because the door is open already." Ask the child to make *two* comparison sentences, Pip with Moss and Dot with Moss, and say which pair is more different. (Both differ; there is no single right "more different", so ask for a reason.) This prepares the pairs work in Lesson 4.
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+## Homework notes
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-This is the first lesson of the year, so there is nothing to retrieve. Instead ask: "What do you think this course is about?" Take three answers and write them where they can be revisited at the end of the year. Do not correct them.
-
-### 2. Hook
-
-**Exact wording.** "Show a partly hidden object. Collect written guesses, read two aloud that differ."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That comparison requires an explicit stated difference.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Comparing requires two items and a stated difference. You just saw that when show a partly hidden object.
-> This is where we start.
-> It matters because i can compare two expectations and say what made them different"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** compare, evidence, change.
-
-**What students must not infer.** Why the two differ, which is next lesson.
-
-### 4. Worked example
-
-**The example.** Two expectations about the hidden object with the difference named.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Two expectations about the hidden object with the difference named. — which demonstrates that comparison requires an explicit stated difference.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Why the two differ, which is next lesson.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. Two expectations about the weather with the difference named. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Two expectations written down with nothing said about them. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Pairs pick one differing pair and write both plus one difference.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That comparison requires an explicit stated difference.
-- *Not licensed.* Why the two differ, which is next lesson.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That comparison requires an explicit stated difference.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That comparison requires an explicit stated difference.
-- *Not licensed.* Why the two differ, which is next lesson.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Comparing requires two items and a stated difference`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Different does not mean one of you was wrong.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Comparing needs two."
-
-**Why this sentence matters.** It is the opening question of Lesson 2, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "One of the two expectations must be wrong"
-
-**What the student says or does.** One of the two expectations must be wrong — usually while otherwise engaging well.
-
-**Why it is understandable.** School usually frames difference as error.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Use a case where both were reasonable and neither checkable.
-
-**Say this.** "Different does not mean one of you was wrong."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Evidence means saying it louder"
-
-**What the student says or does.** Evidence means saying it louder — usually while otherwise engaging well.
-
-**Why it is understandable.** Students conflate confidence with support.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask them to point at the thing.
-
-**Say this.** "If you cannot point at it, it is not evidence yet."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "If my expectation changed, my first one was a mistake"
-
-**What the student says or does.** If my expectation changed, my first one was a mistake — usually while otherwise engaging well.
-
-**Why it is understandable.** Change reads as correction rather than update.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show a case where the first was correct and the situation changed.
-
-**Say this.** "Something new arrived, so it updated. That is the system working."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Give the comparison as a printed two-column table with the claim pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for two of their own expectations that disagreed at the same time.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Right now as a combined state, carry forward, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_01_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Nothing. First lesson of the year. |
-| **Leads to** | Lesson 2 — Why They Differed |
-
-**Transition in.** This lesson opens the year.
-
-**Transition out.** This lesson establishes students set two expectations side by side and state one difference. Lesson 2 assumes it and builds students name the memory behind each of two expectations.
+Zara and Noah at the Riverside swimming baths gate, guessing which lane will be open.
+- Task 1 (2 points): "Zara expects the fast lane will be open, but Noah expects the slow lane will be open." 1 point for each correctly placed half; either order accepted.
+- Task 2 (1 point): what both are thinking about: which lane will be open (accept "the swimming lanes").
+- Task 3 (2 points): "Zara expects the fast lane. Noah expects the slow lane." is not a comparison yet (1); it is two sentences with nothing joining them / it needs *but* in one sentence (1).

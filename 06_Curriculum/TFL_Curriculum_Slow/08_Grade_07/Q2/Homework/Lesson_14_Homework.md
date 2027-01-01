@@ -1,79 +1,24 @@
-# Lesson 14 Homework — What Would Have Changed My Mind
+# Lesson 14 Homework — The Smudged Label
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 14 — What Would Have Changed My Mind · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented record about Bertram Shaw, librarian, shelving returned books:
 
-Name: ______________________   Date set: ________   Due: ________
+> `Sim(t)`: 'the book with the smudged spine label belongs on the local-history shelf'. Written before he checked the catalogue. E(t) while active: 8, 8, 7, 6, 3. In each window the label's number is smudged and could be read as 942 (local history) or 492 (another shelf); the record notes Bertram's reading each time as '942'. Outcome record: the catalogue places the book on the cookery shelf.
 
----
+Threshold θ = 5 (classroom convention, not a manuscript value): a simulation is carried into the next window when E(t) is at or above θ.
 
-## 1. Recall *(1 point)*
+**Bias under ambiguity:** Core 4.1's expectation that as a simulation persists, unclear input is read more and more in its favour.
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 1 (2 points)
 
-> "Say what would change your mind before you say what you found."
+Why did the simulation last, and how many windows was its run?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Explain Bertram's repeated '942' readings using bias under ambiguity. Then explain why those readings are not evidence that his simulation was accurate.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-For three claims, write what result would have counted against each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three genuine disconfirming conditions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Intensity Is Not Confidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Give the accuracy label and the record that decides it.

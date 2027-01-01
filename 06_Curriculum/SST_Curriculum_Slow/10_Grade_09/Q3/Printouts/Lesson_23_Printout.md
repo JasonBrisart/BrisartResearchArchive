@@ -1,83 +1,79 @@
-# Lesson 23 Student Printout: Affectively Weighted Feedback - Integrate
+# Lesson 23 Printout — Interpretation, Prediction and Example
+**Grade 9** · The SST Proposal · **Quarter 3** · **50 minutes**
 
-**10_Grade_09** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+An invented label from the Saltgate Lighthouse Museum:
+- (a) "Lighthouses on the same coast were painted in different stripe patterns so that ships could tell them apart."
+- (b) "So neighbouring lighthouses on one stretch of coast should not share a stripe pattern."
+- (c) "Saltgate's red-and-white bands, for instance, differ from those of its neighbour at Kell Head."
 
-## What I think before the lesson
+Which sentence could you check with a printed list of lighthouses and their patterns? What job do the other two do?
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+______________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST 4.0: "This section outlines structured observational patterns, each with an interpretation, empirical prediction, and illustrative example."
 
-## Follow-along notes
+- **interpretation (in SST 4.x)** — The part of an application that says what SST takes a pattern to mean, as distinct from its prediction and its example.
+- **prediction** — A statement of what should be observed if SST's proposal is right. Only this part can face a record.
+- **illustrative example** — A case the manuscript uses to show what a claim means; it shows meaning, not evidence.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask of every prediction: what record would test it, and could a classroom record ever do it?
 
-## Worked example : we do this together
+## The three applications (quoted)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Section | Interpretation | Prediction | Example |
+|---|---|---|---|
+| 4.1 | "Repeated exposure to emotionally congruent feedback stabilizes an individual’s internal simulation loop, leading to the emergence of a consistent social identity." | "Individuals exposed to environments with stable, affirming feedback will show reduced variability in self-concept over time and increased affective coherence during social tasks (Foerde & Shohamy, 2011)." | "A child consistently praised for kindness internalizes a prosocial identity, demonstrating low prediction error in future similar contexts." |
+| 4.3 | "Conformity behavior can emerge when the individual reduces simulation complexity by adopting dominant social feedback patterns to minimize error." | "Under group pressure, role simulations become less divergent, with reduced neural signatures of branching prediction (Turner & Taverna, 2024)." | "A participant in an Asch-style line judgment task aligns with incorrect group consensus to maintain simulation alignment and reduce affective tension." |
+| 4.5 | "Maintaining multiple simulated identities across digital and physical platforms leads to fragmentation and feedback interference." | "Users managing divergent online and offline personas will show increased prediction error and emotional fatigue when cross-contextual cues conflict (Skottnik et al., 2021)." | "An influencer with a curated online image experiences anxiety when recognized in public behaving incongruently with their digital persona." |
 
-## Guided practice
+The studies cited inside the predictions were not supplied to us; they are not evidence we have checked.
 
+## Worked example — SST 4.1
 
+| Part | Job | Could a record test it? |
+|---|---|---|
+| Interpretation | Says what SST takes the pattern to mean | Not directly: "internal simulation loop" is a construct. |
+| Prediction | States what should be observed | Yes, with indicators for variability in self-concept over time and for affective coherence. |
+| Example | Shows meaning | No: one case, chosen to fit, with no record. |
 
-### Example one
+A contradicting observation: among invented volunteers with steady, affirming feedback, self-description variability did not fall over twelve weeks. (This bears on the first part of the prediction only.)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not evidence:** "The prediction is supported: the manuscript's own example shows a child who internalized a prosocial identity." The example is an illustration, not a result.
 
-### Example two : this one is different
+## Practice — SST 4.3
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Part | Job | Could a record test it? What record? |
+|---|---|---|
+| Interpretation | | |
+| Prediction | | |
+| Example | | |
 
-## My own work
+What would a study have to measure to contradict 4.3's prediction? ______________________
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — the Fenwick announcers (invented)
 
-### My work is complete when
+"Over a season, each of the three new announcers at Fenwick Chess Club comes to use more of the senior announcer's phrases and her order for reading results."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(a) Interpretation (SST's terms): SST would read this as …
 
-## Compare with a partner
+(b) Prediction (name the record): If that reading is right, the club's records will show …
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+(c) Example (invented): For instance, …
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(d) An observation that would contradict (b): ……
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A choir newsletter (invented) describes a Larch Hill Choir pattern in SST's three-part form.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Label each sentence A, B and C as I, P or E.
+   - A. "Mira, a new tenor, began breathing where her neighbour breathed by the third rehearsal." ______
+   - B. "New singers placed beside a confident neighbour will be coded by the librarian as matching that neighbour's phrasing more often over a term than new singers placed beside a hesitant one." ______
+   - C. "New singers copy a confident neighbour because matching shrinks the gap between the response they expect and the response they get." ______
+2. Which one could a record test, and what record? ______________________

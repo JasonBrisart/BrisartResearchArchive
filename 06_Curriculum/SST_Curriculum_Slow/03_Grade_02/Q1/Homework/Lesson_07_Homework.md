@@ -1,37 +1,17 @@
-# Lesson 7 Homework: Before the Reveal - Integrate
+# Lesson 7 Homework — The Buzzing Parcel
 
-**03_Grade_02** · Quarter 1 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*An adult reads everything aloud. The child points or says; the adult may write the child's answers.*
 
-## 1. Recall *(1 point)*
+A parcel arrives for Ada the ant. The only clue is: "It buzzes." Ada guesses "a bee". Then the parcel is opened: it is a doorbell.
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Sensible? (3 points)
 
-## 2. The task *(2 points)*
+Cover the reveal. With only the clue "It buzzes", was Ada's guess sensible? Child says yes or no, and why.
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 2 — Fair or not fair? (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Someone says: "Ada's guess was bad because it was not a doorbell." Child says whether that is fair, and why.

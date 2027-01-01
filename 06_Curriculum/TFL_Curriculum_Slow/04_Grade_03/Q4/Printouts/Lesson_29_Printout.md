@@ -1,214 +1,72 @@
-# Lesson 29 Student Printout — Explaining Right Now
+# Lesson 29 Printout — Explaining Right Now
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Finn is new at Brookfield Primary. He wrote this to explain moment cards.
 
----
+> (1) Right now is just what you see. (2) You write it as noticed, remembered and expected with "and" between them. (3) The feeling is the fourth part you add in. (4) Everyone at the school play had the same moment.
 
-## Today's question
+Put a cross ✗ by each sentence that is wrong. How many? ______
 
-**Explaining Right Now: students explain the combined moment to somebody else?**
+## Key idea
 
-## What I think before the lesson
+**Right now** is the one moment a person is having, made by combining what they notice, what they remember and what they expect.
 
-Answer this **before** your teacher explains anything.
+A proper correction has three steps:
 
-My first answer to today's question:
+1. **Finn says** — copy his words.
+2. **That is wrong because** — the reason.
+3. **A better sentence** — true, with no new mistake.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year you find out. I am not telling you today."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A listener asks whether everyone has the same right now.
-
-| Step | What I write |
+| Step | Sentence 1 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Finn says | "Right now is just what you see." |
+| That is wrong because | right now combines three parts, not one. What you notice is only line 2. Two characters can notice exactly the same thing and have different moments, because they remember different things. |
+| A better sentence | "Right now is the one moment a person is having, made by combining what they notice, what they remember and what they expect." |
 
-Why this is a valid example:
+**Not like this:** "The feeling goes in line 5 with the right now." That swaps one mistake for another. The feeling goes in the feeling box.
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+| Step | Sentence 2 | Sentence 3 |
+|---|---|---|
+| Finn says | | |
+| That is wrong because | | |
+| A better sentence | | |
 
-### Example one
+## On your own
 
-The case: A listener asks what happens when you are asleep.
+**A.** Correct sentence 4.
 
-What was there before: ____________________________________________________________
+| Step | Sentence 4 |
+|---|---|
+| Finn says | |
+| That is wrong because | |
+| A better sentence | |
 
-What happened: ____________________________________________________________
+**B.** Bo, who is 8, is at the Elm Road zebra crossing on Monday at 3:30 with his scooter. He sees the orange beacon flashing and a blue van slowing down. He knows cars and vans must stop for people waiting at a zebra crossing. He expects the van to stop. He feels a bit nervous. "Van's stopping — I can cross," he thinks.
 
-How they relate: ____________________________________________________________
+Explain the moment card in five sentences, using Bo.
 
-### Example two — this one is different
-
-The case: Reporting that the listener understood it immediately.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student explains right now to a buddy and records one question asked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Right now is ______________________________________________
+2. Bo noticed ______________________________________________
+3. Bo remembered ______________________________________________
+4. Bo expected ______________________________________________
+5. So Bo's right now was "______________________", and his feeling, ______________, goes in the feeling box (low, medium or high), not in line 5.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Fix each sentence in one better sentence.
 
-____________________________________________________________
+1. "Line 5 is the noticed line written again."
 
-2. Give one example of your own.
+______________________________________________
 
-____________________________________________________________
+2. "If a character feels very excited, you write 'very excited' on line 5."
 
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The question is the useful output."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 29 | Student Printout
+______________________________________________

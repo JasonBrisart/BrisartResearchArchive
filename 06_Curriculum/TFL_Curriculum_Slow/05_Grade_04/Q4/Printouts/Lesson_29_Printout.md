@@ -1,214 +1,80 @@
-# Lesson 29 Student Printout — Explaining The Loop
+# Lesson 29 Printout — The Year In One Sentence
+**Grade 4** · Carry Forward · **Quarter 4** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+"This year we did traces."
 
----
+Is that sentence true? Is it a good summary of the year? Why not?
 
-## Today's question
+_______________________________________________________________
 
-**Explaining The Loop: students explain the closed loop to an adult?**
+## Key idea
 
-## What I think before the lesson
+Three labels for a summary of the year:
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**carry forward** — the moment you just had becomes the start of the next.
-
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If you can say it in one sentence, you have it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An adult asks where the loop began.
-
-| Step | What I write |
+| Label | What it means |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **List** | names parts of the year but does not say how one moment connects to the next |
+| **Overclaim** | says more than a trace of a story character can show, for example "proves", "everybody", "real brains", "always" |
+| **Accurate** | says how one moment connects to the next, as TFL's idea, and claims no more than that |
 
-Why this is a valid example:
+Test a summary by pointing to the row of a trace that supports it.
 
-____________________________________________________________
+Our class rule (the bounded-statement frame): "The trace shows … It does not show …". A trace of a story character does not show what goes on inside a real person's head, that TFL is right, or how long a moment lasts.
 
-## Guided practice
+"Nothing starts from zero" is our class's short way of saying TFL's idea. It is not a quotation from the manuscript.
 
-### Example one
+## Rowan's story
 
-The case: An adult asks whether it ever stops.
+It is campfire night at Fernhill Scout Hut. Rowan holds a marshmallow on a stick close to the flames. It catches fire. "It'll go black," he thinks. He blows it out; the outside is black. "I'll hold the next one higher," he thinks. He holds the second marshmallow higher above the flames. It turns golden. "This one will be soft inside," he thinks.
 
-What was there before: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | his marshmallow, held close to the flames, catches fire | ? (the story does not say) | it will burn black | "It's caught fire close to the flames — it'll go black." |
+| 2 | caught fire close to the flames | he blows it out; the outside is black | ? (the story does not say) | holding the next one higher will stop it catching fire | "Blown out, but black — I'll hold the next one higher." |
+| 3 | hold the next one higher | the second marshmallow, held higher, turns golden | ? (the story does not say) | it will be soft inside | "Higher up, it's going golden — this one will be soft inside." |
 
-What happened: ____________________________________________________________
+## Worked example — three summaries
 
-How they relate: ____________________________________________________________
+| Summary | Test against Rowan | Label |
+|---|---|---|
+| (a) "Notice, remember, expect, right now, handed on." | Every word is a column of the trace, but it never says how row 3 comes from row 2. | list |
+| (b) "TFL proves that everybody's brain carries forward every moment." | No row shows "everybody's brain"; Rowan is a story character; "proves" turns an idea into a fact. | overclaim |
+| (c) "In TFL's idea, each moment starts from something specific the moment before handed on." | Row 3 starts from "hold the next one higher", which is in row 2's Right now. | accurate |
 
-### Example two — this one is different
+## Practice — rewrite (b) together
 
-The case: Reporting that the adult asked nothing.
+1. Keep what it gets right: ______________________________
+2. Take out: ______________________________ Add: "In TFL's idea"
+3. Add what a trace does not show: ______________________________
 
-Is this an example of today's idea?    YES  /  NO
+In TFL's idea, ______________________________________________.
+Our traces show ______________________________________________;
+they do not show ______________________________________________.
 
-What is missing:
+## On your own
 
-____________________________________________________________
+Label each summary and say which row (or missing row) decides it.
 
-What would have to change for it to count:
+| Summary | Label | Why |
+|---|---|---|
+| Pat: "Trace, link test, audit, repair, loop, what-if." | | |
+| Dev: "Our trace shows that Rowan's brain really did carry his burnt marshmallow forward." | | |
+| Class wall poster: "TFL's idea is that a mind might keep going by handing something specific from each moment to the next, so no moment starts from zero." | | |
 
-____________________________________________________________
+Rewrite the overclaim so that it is accurate.
 
-## My own work
+_______________________________________________________________
 
-**Instructions.** Explain the loop to a visiting adult; record the hardest question.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+_______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Label each summary: list, overclaim or accurate.
 
-____________________________________________________________
+1. "TFL shows that minds always remember everything." ______________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You taught it. That means you have it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 29 | Student Printout
+2. "Notices, Handed on, gap, loop." ______________

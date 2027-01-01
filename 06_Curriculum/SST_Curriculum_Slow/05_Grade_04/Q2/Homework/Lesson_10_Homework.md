@@ -1,37 +1,31 @@
-# Lesson 10 Homework: Avoid Reconstructing the Prediction Afterward - Explain
+# Lesson 10 Homework — The Bakery Window
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Weighing the clues (classroom convention):** If the helpful clues fit only one meaning, that meaning is more likely — not certain. If there are helpful clues for both meanings, both stay possible. If no clue helps, we can't tell yet. Clues are not votes.
 
-## 1. Recall *(1 point)*
+> **The story.** Nell goes to the Saturday baking class at Mr Gill's bakery. She iced a tray of three cupcakes. One of them had icing that had melted and slid down the side.
+>
+> Nell carried the tray to Mr Gill. She asked, "Can these go in the shop window?" Mr Gill pointed at the cupcake with the melted icing. He said, "Not this one."
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Meaning A:** Mr Gill does not want the tray of cupcakes in the window.
+**Meaning B:** Mr Gill does not want one cupcake in the window, but the others can go.
 
-## 2. The task *(2 points)*
+## Task 1 — Sort the clues (4 points)
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Tick one column for each clue.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) |
+|---|---|---|---|
+| 1. He pointed at the cupcake with the melted icing. | | | |
+| 2. The window already had a full row of cakes. There was no space for a tray. | | | |
+| 3. Mr Gill was wearing a white hat. | | | |
+| 4. He said "this one", not "these". | | | |
 
-## 3. Explain it *(1 point)*
+## Task 2 — What do the clues support? (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Use the weighing rule. Write one sentence.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________

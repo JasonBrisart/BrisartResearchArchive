@@ -1,39 +1,60 @@
-# Lesson 8 Activity Sheet: What the Story Says - Review
+# Lesson 8 Printout — The Whole Little Story
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** Print the four-step story strip large once and small once per pair. Cut out the cards. Point along the strip as children take each step. Children place, signal and tell; you write in Adult notes.
 
-## Before we start : ask this
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-What does the story say first? Show or say your first answer.
+Pip guesses what Bo will share at the picnic. Can we tell the whole story, step by step, in order?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"Guess, what happened, same or different, star if it's a surprise."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Four-step story strip (classroom support)
 
-## Do this together
+| Step 1 | Step 2 | Step 3 | Step 4 |
+|---|---|---|---|
+| [Picture: an empty cloud with an arrow to a BEFORE box] | [Picture: an empty square frame with an arrow to an AFTER box] | [Picture: two hands together and two hands apart, side by side] | [Picture: a yellow star with a small "only if apart" arrow from the apart-hands] |
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us.
+## Worked example — the picnic
 
-Before card: __________________  After card: __________________
+| Cloud card (guess) | Frame card (what happened) | Signal | Star? |
+|---|---|---|---|
+| [Picture: Bo holding out a red apple, inside a cloud] | [Picture: Bo holding out half a pear, square frame] | Apart | Star |
 
-## Was it what you thought?
+Non-example: Gus puts the pear card down first.
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## Practice — Moss's guess
 
-## Tell somebody
+| Cloud card | Frame card | Signal | Star? |
+|---|---|---|---|
+| [Picture: Pip passing a cup, inside a cloud] | [Picture: Pip passing a cup, square frame] | Together | No star |
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — Dot's guess
 
-## Say it back
+| Cloud card | Frame card | Signal | Star? |
+|---|---|---|---|
+| [Picture: Rumi carrying a jam jar, inside a cloud] | [Picture: Rumi carrying a teaspoon, square frame] | Apart | Star |
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## Exit ticket — Rumi's guess
+
+| Cloud card | Frame card | Signal | Star? |
+|---|---|---|---|
+| [Picture: Bo hopping onto a bus, inside a cloud] | [Picture: Bo hopping onto a bus, square frame] | Together | No star |
+
+## Drawing space (for the portfolio; optional)
+
+[Picture space: a large empty box. The child may draw any part of the picnic story while the adult writes the child's words underneath. Not scored.]
+
+## Adult notes
+
+| Pair / child | Step 1 first | Step 2 exact | Step 3 signal | Step 4 star only if apart | Told it back in order | What the child said or did |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |

@@ -1,82 +1,76 @@
-# Lesson 9 Student Printout: Two Different Guesses - Record
+# Lesson 9 Printout — Different From Each Other
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+> **For the adult.** The child does not read or write. You say every guess with the puppets; the child places cards and points. Use white cloud cards from Lesson 2, the eye card, and the same/different shape cards from Lesson 5 (two matching circles = same; a circle and a triangle = different — classroom convention). Shape cards go between a guess and what happened, only after the reveal, never between two guesses.
 
-## What I think before the lesson
+## The two-row guess board (classroom convention; make one per child)
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+Draw two long rows on a sheet. At the left end of each row is a space for a character picture. In the middle of each row is a guess box. At the right is one tall **reveal box** that both rows share. Between each guess box and the reveal box is a small space for a shape card.
 
-## Words I need today
+| Who | Guess (cloud) | Shape card | Reveal (eye) |
+|---|---|---|---|
+| [character picture, top row] | [guess box] | [ ] | [shared reveal box] |
+| [character picture, bottom row] | [guess box] | [ ] | ↑ same box |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Character picture cards to cut out: Pip the penguin · Momo the monkey · Tavi the tortoise · Rosa the rabbit.
 
-## Follow-along notes
+## Opening problem
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: Tavi the tortoise on the low swing at Puddle Lane Playground; Pip and Momo waiting beside the swings.]
 
-## Worked example : we do this together
+"How many times will Tavi swing?"
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "Two friends can guess different things about one thing. Each guess stays in its own row. After the reveal, we check each guess by itself."
 
+## Worked example — how many swings?
 
+- **S1:** Tavi on the swing with 3 dots above him.
+- **S2:** Tavi on the swing with 5 dots above him.
+- **S3:** Tavi hopping off the swing, 3 dots above him (the reveal; count the swings together).
 
-### Example one
+| Who | Guess | Shape card | Reveal |
+|---|---|---|---|
+| Pip | ☁ on S1 — "Tavi will swing 3 times and then get off." | circle–circle (same) | 👁 on S3 |
+| Momo | ☁ on S2 — "Tavi will swing 5 times and then get off." | circle–triangle (different) | ↑ |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+"Pip guessed 3 swings. Momo guessed 5 swings. Tavi swung 3 times. Pip's guess was the same. Momo's guess was different."
 
-### Example two : this one is different
+## Practice — the sandbox (together)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+- **B1:** a sand tower. **B2:** a hole in the sand. **B3:** Tavi digging a hole (the reveal).
+- Rosa says: "Tavi will build a tower." Momo says: "Tavi will dig a hole."
 
-## My own work
+| Who | Guess | Shape card | Reveal |
+|---|---|---|---|
+| Rosa | [card] | [card] | [card] |
+| Momo | [card] | [card] | ↑ |
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Rosa's plate
 
-### My work is complete when
+- **P1:** a plate with 2 apple slices. **P2:** a plate with 4 apple slices. **P3:** a plate with 3 apple slices (the reveal; count them).
+- Tavi says: "There are 2 apple slices left on the plate." Rosa says: "There are 4 apple slices left."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Who | Guess | Shape card | Reveal |
+|---|---|---|---|
+| Tavi | [card] | [card] | [card] |
+| Rosa | [card] | [card] | ↑ |
 
-## Compare with a partner
+[Counting space: three dots for the child to lay the slices on]
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## Exit ticket — the flags
 
-## What my work showed
+- **F1:** a yellow flag. **F2:** a green flag. **F3:** a green flag hanging on the snack stand (the reveal).
+- Pip says: "Rosa will hang up the yellow flag." Tavi says: "Rosa will hang up the green flag."
+- "Point to Pip's guess." "Was Tavi's guess the same or different?"
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+[Pointing space]
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Plate: Tavi's row ____ Rosa's row ____ Gave Rosa "same" because 4 is more? ____
+> Put a shape card between the two clouds before the reveal? ____
+> Exit ticket: 1 ____ 2 ____

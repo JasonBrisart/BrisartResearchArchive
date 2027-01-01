@@ -1,83 +1,79 @@
-# Lesson 27 Student Printout: Persistence Despite Contradiction - Compare
+# Lesson 27 Printout — Circular Definitions of Intensity
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What if feedback does not produce revision?
+An invented student group proposes:
 
-## What I think before the lesson
+> *Code a rehearsal as intense (H) if Tavi's state changed by 1.5 points or more afterwards; otherwise L.*
 
-Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured.
-My first answer, before explanation: __________________________________
+**Table D — four Tavi rehearsals (invented).**
 
-## Words I need today
+| Rehearsal | ε | ΔS | Code (group's rule) | Ratio ΔS ÷ ε |
+|---|---|---|---|---|
+| 1 | 1 | 0.4 | | |
+| 2 | 5 | 2.0 | | |
+| 3 | −2 | −0.8 | | |
+| 4 | −6 | −2.4 | | |
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+Mean |ΔS| for H: ______ Mean |ΔS| for L: ______
 
-## Follow-along notes
+Could this have come out the other way under this rule? ______________________
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+- **Construct:** the thing a claim is about (for example the simulation state). **Indicator:** a recorded measurement proposed to track it.
+- **Circular definition:** defining a proposed cause by the outcome it is supposed to explain, so the claim cannot fail.
+- Three checks for any indicator:
+  1. Which construct is it meant to track?
+  2. Is it recorded independently of the outcome, by someone who has not seen the outcome?
+  3. What does it miss?
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Delivery notes for Table D (recorded at the time).**
 
+| Rehearsal | Who spoke | Voice | Audience |
+|---|---|---|---|
+| 1 | conductor | raised | whole orchestra |
+| 2 | section-mate | normal | private |
+| 3 | section-mate | raised | private |
+| 4 | conductor | normal | whole orchestra |
 
+Repaired rule (classroom convention, not a manuscript value): *H if at least two of: conductor spoke; voice raised; whole orchestra present. Coded without seeing ΔS.*
 
-### Example one
+Codes: 1 H · 2 L · 3 L · 4 H. Ratios: all 0.4. Mean |ΔS|: H 1.4, L 1.4.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Result: with an independent code, no difference in weight in this invented record. The test could have gone either way.
 
-### Example two : this one is different
+**Not a repair:** *Code H if the notes say Tavi took it hard.* This describes Tavi's response, which is the outcome.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+| Construct | Proposed indicator | Recorded when / by whom | Independent of the outcome? | What it misses |
+|---|---|---|---|---|
+| S_t (simulation state) | Tavi's rating, before rehearsal, of how warm Tavi expects the section to be (0–10) | | | |
+| F_t (observed feedback) | Warmth of the section's response coded 0–10 from the rehearsal notes by a second musician | | | |
+| Intensity | The two-of-three delivery rule | | | |
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Starter: *This indicator could be high while the construct is low when …*
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Quick Fire Quarter** is an invented quiz show. The host reacts to the invented contestant Dara's answer in each round. The show's research team proposes five indicators.
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Proposal | Offered for | Usable, wrong construct, or circular? | Reason |
+|---|---|---|---|
+| (a) Dara's card before each round: *How warmly do I expect the host to react?* 0–10 | S_t | | |
+| (b) The host's words, coded for warmth 0–10 by two panel members from the transcript | F_t | | |
+| (c) How pleased Dara looked after the host spoke | F_t | | |
+| (d) Loudness of the host's voice from the broadcast audio, plus whether the host used an exclamation, coded before anyone sees Dara's cards | Intensity | | |
+| (e) H if Dara's next card moved by 2 or more points | Intensity | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circular or not? *Feedback counts as intense if the contestant's rating fell sharply afterwards.* ______
+2. Circular or not? *Feedback counts as intense if the host stood up and shouted, coded from the video with the ratings hidden.* ______
+3. In item 2, the construct is ______________ and the indicator is ______________.

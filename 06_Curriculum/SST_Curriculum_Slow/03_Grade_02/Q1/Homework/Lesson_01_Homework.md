@@ -1,37 +1,26 @@
-# Lesson 1 Homework: Changing a Guess - Record
+# Lesson 1 Homework — Ada's Matchbox
 
-**03_Grade_02** · Quarter 1 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*An adult reads everything aloud. The child draws lines or points; the adult may write the child's answers.*
 
-## 1. Recall *(1 point)*
+Ada the ant has a closed matchbox. Ada says, "I think it's a seed." A clue: "It is shiny." Ada says, "Now I think it's a bead." Another clue: "It has two holes in the middle." Ada says, "Then it's a button." The matchbox is opened: a blue button. Ada says, "It's a blue button!"
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Zone 1 — before any clue | 🟦 clue | Zone 2 — after a clue | 🟩 reveal | Zone 3 — after the reveal |
+|---|---|---|---|---|
+| | | | | |
 
-## 2. The task *(2 points)*
+## Task 1 — Which zone? (3 points)
 
-Draw the first guess, the new clue, and the next guess in order. Preserve a first response before discussion; mark the exact story statements used.
+Draw a line from each line to its zone.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+- Ada: "I think it's a seed."
+- Ada: "Now I think it's a bead."
+- Ada: "It's a blue button!"
 
-## 3. Explain it *(1 point)*
+## Task 2 — Guesses (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+1. Circle Ada's first guess: seed · bead · button
+2. One of the three lines is not a guess. Which one, and why? Child says; the adult may write it.

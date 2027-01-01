@@ -1,79 +1,20 @@
-# Lesson 11 Homework — Formal Rejection
+# Lesson 11 Homework — ‘The Busy Mind Hour’
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 11 — Formal Rejection · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+‘The Busy Mind Hour’ is an invented podcast about popular psychology. Three lines from one episode's transcript are below. Use the goal test, the rewriting rule and C8 from Lessons 10–11, and the passages on your Lesson 11 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+> (a) ‘Your memories are always trying to get your attention.’
+> (b) ‘TFL proves that saying a worry out loud closes the loop for good.’
+> (c) ‘In TFL, how strongly something is felt governs whether a guess carries forward, not what the guess is about.’
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Classify each line as **agency language**, a **therapy claim**, or **acceptable** wording about TFL. For each, give the words in the line that decide it and the passage that supports your classification.
 
-Write the sentence Lesson 11 ended on, from memory:
+## Task 2 (2 points)
 
-> "Exclusion is not dismissal. It points at a different level of analysis."
+(i) Rewrite line (a) without agency language, keeping only what a Core section supports. Cite the section.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write formal rejections for three invalid proposals with boundary and alternative level.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every rejection names a boundary and an alternative level
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **The Clinical Case**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(ii) Write part (4) of a scope ruling for line (b): where does the question it raises belong?

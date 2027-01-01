@@ -1,79 +1,31 @@
-# Lesson 24 Homework — The Wrong Is Useful Review
+# Homework 24 — The Green Pond
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 24 — The Wrong Is Useful Review · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story twice, then each line in the left column. The child points, circles, draws or says the answer; write spoken answers word for word.
 
----
+**The story.** On Bramble Farm, the duck pond is always clear. This morning it is covered in green weed. Freya the fox gasps. Olive the otter, standing next to her, does not. Yesterday, Olive saw green weed starting to grow at the edge of the pond. A hen walks past and says: "Olive wasn't surprised. Olive just knew."
 
-## 1. Recall *(1 point)*
+## Task 1 — Freya (1 point)
 
-Write the sentence Lesson 24 ended on, from memory:
-
-> "Next time we put the whole thing together."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review using the term's tallies, sorted by what each break revealed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class can state why breaks are engineered
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **Putting It Together**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| What did Freya expect the pond to look like? | Says it or draws it. |
 
-You may revise and resubmit this once.
+## Task 2 — Olive (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| What did Olive expect? Where did her expectation come from? | Says it. |
+
+Adult writes the child's words: ______________________________________
+
+## Task 3 — The hen's claim (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| The hen says Olive "just knew". What is wrong with that? What is Olive's real source? | Says it. |
+
+Adult writes the child's words: ______________________________________

@@ -1,214 +1,86 @@
-# Lesson 8 Student Printout — The Comparison Review
+# Lesson 8 Printout — Fixing A Comparison
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Story card W — The rain barrel.** After a storm, Pip and Dot look at the school rain barrel. Pip remembers it overflowed after the last storm; he expects "it will overflow". Dot notices the tap at the bottom is open and dripping; she expects "it won't overflow".
+> **Sami wrote:** "Pip expects the rain barrel will overflow, but Dot expects it will be sunny tomorrow."
 
-## Today's question
-
-**The Comparison Review: students consolidate comparison?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "One event. Two different expectations."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A completed pair with the cause named.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Sami used *but*. Is this a good comparison?" | Says yes or no and why. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+Our class checklist, in order:
 
-## Guided practice
+1. **Same thing?** Are both halves about the same event?
+2. **Difference sentence?** One sentence with *but*: "___ expects ___, but ___ expects ___."
+3. **Cause?** "They expect different things because ___ noticed/remembered ___ and ___ noticed/remembered ___."
 
-### Example one
+Fix only what fails. Use only what the story card says. If the card does not tell us, write **?**.
 
-The case: A student self-corrects by adding the cause.
+Our class rule, the cause sort: different clue · different memory · different usually idea · ? (the story does not tell us)
 
-What was there before: ____________________________________________________________
+## Worked example — card W
 
-What happened: ____________________________________________________________
+| Question | Card W | Fix |
+|---|---|---|
+| 1. Same thing? | No: Dot's half is about tomorrow's weather | Use Dot's expectation about the barrel |
+| 2. Difference sentence? | Yes | Keep it |
+| 3. Cause? | No | Add one from the story card |
 
-How they relate: ____________________________________________________________
+Fixed: "Pip expects the rain barrel will overflow, but Dot expects it won't overflow. They expect different things because Pip remembered it overflowed after the last storm and Dot noticed the tap at the bottom was open and dripping."
 
-### Example two — this one is different
+Not a fix: "…because Dot is clever." That is not something she noticed or remembered.
 
-The case: A pair with the difference stated but no cause.
+## Practice (together) — cards X and Y
 
-Is this an example of today's idea?    YES  /  NO
+> **Story card X — The guitar.** Mr Reyes tunes his guitar. Pip remembers that last time, after tuning, Mr Reyes played a slow lullaby; Pip expects a slow song. Dot notices dancing ribbons laid out on the floor; she expects a fast song.
+> **Sami wrote:** "Pip expects a slow song. Dot expects a fast song."
 
-What is missing:
+> **Story card Y — The paper chain.** Class 2 has made a paper chain to stretch from the window to the door. Pip stands by the door and sees that the end of the chain is only one step away from it. Dot stands at the back, where the chain lies in a curly heap and she cannot see its end. Both remember that last year's chain reached the door. Pip expects "it will reach the door". Dot expects "it will be too short".
+> **Sami wrote:** "Pip expects the chain will reach the door, but Dot expects it will be too short."
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Which question fails? Write the fix." | Writes the question number; writes or says the fix. |
 
-What would have to change for it to count:
+| Card | Question that fails | Fix |
+|---|---|---|
+| X | | |
+| Y | | |
 
-____________________________________________________________
+Question ___ fails because ______________________________.
 
-## My own work
+## On your own — cards Z1 and Z2
 
-**Instructions.** Review relay with six comparison pairs to complete.
+> **Story card Z1 — Painting day.** A tray of yellow paint sits on the art table. Pip remembers that last time there was yellow paint, the class painted suns; he expects "we will paint suns". Dot notices a bowl of lemons on the table; she expects "we will paint lemons".
+> **Sami wrote:** "Pip expects we will paint suns, but Dot expects Biscuit will squeak."
 
-Use your own material. Do not use my examples or your teacher's.
+> **Story card Z2 — The library film.** Ms Ama is about to show a film. Moss remembers the last library film was very loud; he expects "it will be loud". Dot notices Ms Ama turning the volume knob right down; she expects "it will be quiet".
+> **Sami wrote:** "Moss expects the film will be loud, but Dot expects it will be quiet. They expect different things because Moss remembered the last film was very loud and Dot noticed Ms Ama turning the volume knob right down."
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Adult reads | Child does |
+|---|---|
+| "Check each card. Write the question number that fails, or 'nothing to fix'. Then rewrite card Z1." | Writes numbers or "nothing to fix"; writes the fix. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Card | Question(s) that fail, or "nothing to fix" |
+|---|---|
+| Z1 | |
+| Z2 | |
 
-____________________________________________________________
+Z1 fixed: ______________________________________________
 
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: how you show your answer is right."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 8 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "'Pip expects the paint will dry, but Dot expects lunch is pizza.' Which question fails?" | Holds up fingers. |
+| 2. "'Moss expects rain. Dot expects sun.' Which question fails?" | Holds up fingers. |
+| 3. "A comparison passes all three questions. What do we do?" | Says it. |

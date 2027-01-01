@@ -1,214 +1,74 @@
-# Lesson 21 Student Printout — Silence Is Not Denial
+# Lesson 21 Printout — Route the Question
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented study note by **Dev**:
 
----
+> *How long is a TFL cycle? Answer: short. Core 5.4 says TFL describes "short-timescale recursive integration".*
 
-## Today's question
+Does Core 5.4 answer the question Dev asked? **Yes / no.** Reason:
 
-**Silence Is Not Denial: students distinguish what a model denies from what it does not address?**
+______________________________________________________________________
 
-## What I think before the lesson
+## 2. Key idea — five destinations
 
-Answer this **before** your teacher explains anything.
+| Destination | Passage | What it answers |
+|---|---|---|
+| Integration relation | `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`; "Affective state is deliberately absent from this relation." (Core 2.5) | What the current state is formed from, and what it is not |
+| Persistence rule | "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5) | Whether a simulation is carried into the next cycle |
+| Belief prior | "an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity" (Core 2.4); "Belief-congruent perception emerges when stabilized priors channel retrieval and simulation generation in a direction that remains compatible with ambiguous input" (Core 4.2) | Why ambiguous input is read one way; why some memories come forward |
+| Core 3.1 regimes | "System behavior may take the form of rapid resolution, sustained recurrence, or escalation under unresolved contradiction." (Core 3.1) | Patterns across many windows |
+| No passage | — | Nothing: **silent** |
 
-My first answer to today's question:
+**silence** — A manuscript is silent on a point when no passage states anything about it.
 
-____________________________________________________________
+Mentioning a topic is not answering a question. Naming a dimension is not giving its value.
 
-____________________________________________________________
+The weights w1, w2, w3, the threshold θ = 5 and any fading rate d belong to our classroom model: classroom conventions, not manuscript values.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Question-word strip:** ‘formed from / contains’ → integration relation · ‘carried / still active / hang on’ → persistence rule · ‘ambiguous / why read as / why that memory’ → belief prior · ‘over many cycles / keeps coming back / builds up’ → regimes · ‘how many / how long / is it right’ → check for silence first.
 
-Why:
+## 3. Question cards (cut out) — Tamsin at Pier 3
 
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Knowing what a relation is silent about is half of knowing what it says."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Accuracy sorted as unaddressed rather than denied.
-
-| Step | What I write |
+| Card | Question |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | What goes into Tamsin's F(t)? |
+| 2 | Does E(t) change the value of F(t) within a cycle? |
+| 3 | Why did Tamsin's departure expectation hang on after the horn stopped? |
+| 4 | What decides whether the expectation is still active in the next cycle? |
+| 5 | Why did an ambiguous horn get read as ‘departure’? |
+| 6 | Why did the punctual mornings come to mind rather than the one late morning? |
+| 7 | Across many cycles, did the expectation fade quickly, keep coming back, or build up? |
+| 8 | What patterns can the loop show across windows when a contradiction stays unresolved? |
+| 9 | How many milliseconds is one cycle? |
+| 10 | Is F(t) accurate about whether the ferry left? |
+| 11 | What is the value of w1? |
+| 12 | How many cycles does it take for an unreinforced expectation to fade? |
 
-Why this is a valid example:
+**Worked example.** Card 1 → integration relation (Core 2.5): Input, Minfo, Sim — not E. Card 3 → persistence rule (Core 2.5): carrying depends on E(t); the threshold's value is silent. Card 9 → **silent**: Core 2.1 mentions "discrete temporal windows", Core 5.4 says "short-timescale", neither gives a length.
 
-____________________________________________________________
+**Non-example.** Card 3 → integration relation ‘because F(t) was still high’. The integration relation says what F(t) is formed from, not whether Sim(t) is carried.
 
-## Guided practice
+## 4. Practice and on your own — routing table
 
-### Example one
-
-The case: Neural implementation sorted as unaddressed.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Accuracy treated as denied because the relation omits it.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sort eight statements into denied, unaddressed, and asserted.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Destination | Passage (section + a few words) | What the passage does not answer |
 |---|---|---|---|
-| 1 | | | |
 | 2 | | | |
-| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 7 | | | |
+| 10 | | | |
+| 6 | | | |
+| 8 | | | |
+| 11 | | | |
+| 12 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## 5. Exit ticket
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Silence is not denial. Different thing entirely."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 21 | Student Printout
+Route each and name the passage (or write ‘silent’).
+1. Is affect one of the things combined into F(t)? ______________________
+2. What is the value of the persistence threshold? ______________________
+3. Why does an expectation keep coming back window after window while a contradiction is unresolved? ______________________

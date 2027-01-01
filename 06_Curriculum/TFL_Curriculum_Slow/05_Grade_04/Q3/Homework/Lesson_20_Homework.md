@@ -1,79 +1,28 @@
-# Lesson 20 Homework — Chains In Other Subjects
+# Lesson 20 Homework — The Bucket Chain
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 20 — Chains In Other Subjects · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the Fernhill fete the paddling pool needs filling. Eight helpers stand in a line from the river to the pool. The first helper fills a bucket from the river and passes it to the second, who passes it to the third, and so on, until the eighth helper tips the water into the pool.
 
-Name: ______________________   Date set: ________   Due: ________
+**analogy:** a comparison with something familiar that fits in some ways and not in others.
 
----
+TFL's idea, to compare with: what is handed on is the specific part of one moment's right now that the next moment starts from; something new is noticed at each step; nobody chooses it.
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 20 ended on, from memory:
+In the bucket chain, what is handed on? ______________________________
 
-> "The tool works on anything that happens in order."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+What is new at each step? ______________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
+Is it chosen? ______ How do you know? ______________________________
 
-## 2. The task *(2 points)*
+## Task 4 (2 points)
 
-A six-row inheritance trace on material from another subject.
+One way the bucket chain fits TFL's idea: ______________________________
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces six rows on outside material
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **The Chain With A Gap**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+One way it fails TFL's idea: ______________________________

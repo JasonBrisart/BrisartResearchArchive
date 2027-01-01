@@ -1,19 +1,62 @@
-# Scoring Guide — Quarter 2 Project
+# Quarter 2 Project — Rubric
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** State the exclusive gating claim with all three of its denials
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students rule on ten proposed changes to the classroom model (an invented library returns-desk adaptation) using Core 4.6, compute four mapped values and one E(t) trace, check the adapted model against Core 3.4's five defining conditions, write a counter-observation for one Core 4.1 prediction in the new task, label every number and the one Exploratory-only claim, and write a bounded recommendation memo. Set Lesson 9, due after Lesson 16. Nothing is awarded for agreeing with TFL.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Rulings correct with category or eliminated element (Lesson 12) | 7 | 7: all ten rulings correct, each with the right Core 4.6 category or protected element; for changes 5, 7 and 8 the student names the category the change seems to fit and then the element it eliminates; change 6 is ruled either way with the argument in Reference values; the change 4 trace shows E(t) reaching 2, below the threshold of 3 | 3–6: 9 correct = 6; 8 = 5; 7 = 4; 6 = 3 (a ruling without its category or element counts as half a ruling, rounded down overall) | 1–2: five or fewer correct, or a pattern of stopping at a permitted category (for example, changes 5 or 8 called permitted because they fit a category, or change 4 called not permitted only because the threshold differs from 4) | 0: no ruling table |
+| Defining-conditions check (Lesson 11) | 5 | 5: all five conditions judged for the model as proposed, each lost one tied to its change: belief-constrained interpretation under ambiguity lost (change 5), the possibility of contradiction-driven revision or release lost (change 8), affective persistence kept (change 4 checked: E(t) can still fall below the threshold); bounded cycles (change 7) and distinguishable simulation content (change 6) each judged *either* kept *or* lost with the argument given (see Reference values); verdict *not TFL as proposed* with Core 3.4. Any count from two to four conditions lost is a Full answer if each judgement is argued | 3–4: four conditions right, or all five right but changes not named, or change 6 or 7 judged without any argument | 1–2: verdict *still TFL* despite a named lost condition, affective persistence judged lost because the threshold changed, or conditions confused with Core 4.6 categories | 0: no conditions check |
+| Counter-observation with held-constant conditions (Lesson 14) | 5 | 5: names a Core 4.1 prediction, applies it to Tam's forecast, states what is compared, what is held the same (ambiguity, for example the same drop-box state), and the forbidden result; for the resolution prediction, specifies low support | 3–4: correct prediction and forbidden result, but the held-constant condition is missing or vague | 1–2: an observation that does not meet the prediction's condition (for example, comparing mornings with different drop-box clarity) or that the prediction does not forbid | 0: none |
+| Conventions and edition labels, mapped values (Lessons 13, 10) | 4 | 4: mapped values 1, 4, 7, 10 with working; every number in the changes labelled classroom convention (divisor 4, rounding down, cap 10, 0–10 scale, threshold 3, floor 2, fall of 1, 30 mornings, cut-off 10 in change 6, cut-off 5 in change 9, 15-minute chime, rise of 2 and cap 10 in change 8), the slip counts and the 3-in-60 figure labelled invented data; the Aims synchronization sentence identified as Exploratory-only (Exploratory 4.6) with Core 5.4 noted | 2–3: mapped values right but one or two labels missing, or labels complete with one mapped value wrong | 1: a number presented as a manuscript value, or the Exploratory claim treated as TFL's | 0: no labels and no mapped values |
+| Recommendation bounded to what the rulings support (Lessons 15, 16) | 4 | 4: recommendation follows from the rulings (approve only with changes 5, 7, 8 and 10 withdrawn or replaced, change 6 either approved or revised in line with the student's own ruling, and the Aims sentence reattributed); states that approval makes the model a permitted rendering, "one illustrative expression of the framework" (Core 4.6), not evidence for TFL | 2–3: sensible recommendation but no statement of what approval does not show, or one rejected change left unaddressed | 1: recommendation contradicts the student's own rulings, or claims an approved model would confirm TFL | 0: no recommendation |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+## Reference values
+
+**Rulings.** Changes 1, 2 and 4 rehearse rulings students have already made (task materials, feature mappings, parameter values); they anchor the table. Changes 3, 5, 6, 7, 8, 9 and 10 each add a feature no lesson, homework, quiz or test ruled: a fixed exclusion rule, a belief prior consulted only when input is clear, a cut-off that merges only rare values, a window rule that fails on one day, contradiction that changes E(t) but never content, a label kept beside its number, and a comparison chosen by result. The deciding question for each is in the last column.
+
+| Change | Ruling | Category or eliminated element | Deciding reason |
+|---|---|---|---|
+| 1 | permitted | task materials | only the cards change |
+| 2 | permitted | feature mappings | a rule turning a count into the 0–10 scale; nothing protected is touched |
+| 3 | permitted | signal-processing settings | a fixed rule, set before the data and applied to every morning; the model still runs in every window and nothing is chosen by result (compare change 10) |
+| 4 | permitted | parameter values | threshold 3 and floor 2 are both values; because the floor (2) is below the threshold (3), an unreinforced forecast still falls out of carry-over, so E(t) still decides persistence |
+| 5 | not permitted | belief-constrained retrieval | looks like a retrieval function, and the prior is still used, but on the wrong mornings: Core 2.4 places the prior's constraint "under ambiguity", so a prior consulted only when the count is clear and set aside when it is unclear no longer constrains retrieval where the Core gives it work (the 30-morning range on its own would be permitted) |
+| 6 | either, if argued | coding labels; or content-identifiable simulation | the deciding question is whether identifiability is actually lost. *Permitted:* forecasts 0–9 keep their own entries, "10+" is still a distinct entry, and only on the rare 10-or-more mornings (3 of 60) can two different forecasts merge, so content stays identifiable in the windows the model mostly runs in. *Not permitted:* on those mornings a forecast of 12 followed by one of 15 is counted as one recurring forecast, and the proposal gives no rule for them, so recurrence cannot be checked exactly when forecasts are highest. Either ruling with this argument is correct; a ruling with no reference to which forecasts merge is not |
+| 7 | not permitted | fixed temporal windows | looks like a measurement channel, but on Saturdays it is not equivalent: window length depends on when Tam looks at the clock, so windows are no longer fixed |
+| 8 | not permitted | contradiction-driven updating or suppression | contradiction has an effect (E(t) rises), but it can never revise or release the forecast; Core 3.1's escalation under unresolved contradiction is a regime the loop may show, not a replacement for the possibility of revision or release |
+| 9 | permitted | coding labels | the colour is a label; the expected number stays on the card, so content is still identifiable (compare change 6, where the number itself is replaced) |
+| 10 | not permitted | meaningful comparison against simpler alternatives | mornings are chosen by how well the model did, so the comparison cannot come out against the model |
+
+**Change 4 trace:** E(t) = 5, 4, 3, 2, 2 over cycles 1–5. Carried out of cycles 1, 2 and 3 (5, 4, 3 ≥ 3); not out of cycles 4 or 5 (2 < 3). The forecast is released, so E(t) still governs persistence. A student who notices that a floor *at or above* the threshold (for example, floor 3) would keep every forecast for ever, and that such a version would eliminate affective persistence, has shown the reasoning in full.
+
+Acceptable alternatives: change 2 as parameter values only if the student explains the divisor as a chosen value (award the ruling; withhold nothing). Change 3 ruled not permitted earns the ruling only if the student argues that the dropped window holds data the comparison needs *and* names meaningful comparison as the element; a bare *it hides data* earns nothing. Change 7 as *not permitted: fixed temporal windows* is required (cycle-length rule, part 1); a student who adds that bounded cycles are also at risk earns no extra ruling credit but is preparing the conditions check well. Change 8: naming "contradiction handling (Core 3.4)" as the element earns the ruling. Change 5: naming "belief-constrained interpretation under ambiguity" (Core 3.4) as the element earns the ruling; a student who rules change 5 permitted because retrieval is still belief-constrained on clear mornings, but then records the Core 3.4 condition as lost by change 5 in the conditions check, has the right analysis in the wrong place: count the ruling as half.
+
+**Mapped values (change 2):** 7 ÷ 4 = 1.75 → **1**; 18 ÷ 4 = 4.5 → **4**; 29 ÷ 4 = 7.25 → **7**; 46 ÷ 4 = 11.5 → 11 → **10** (capped). Rounding to the nearest whole number instead of down (2, 5, 7, 10) misreads the change: withhold the mapped-value part of the labels criterion only once.
+
+**Defining conditions, model as proposed:**
+- bounded cycles: judged by the cycle-length rule below. *Kept* is Full if the student argues that the Saturday windows still end; *lost* is Full if the student argues that a window whose end is decided by when someone glances at a clock is not one of the "repeatable bounded cycles" of the Temporal cycle requirement (Core 3.4). An answer that names change 7 with neither argument is Partial.
+- distinguishable simulation content: arguable, as for the change 6 ruling. *Kept* if the student argues that content stays distinguishable for every forecast below 10 and that "10+" is still its own entry; *lost* if the student argues that the merged high forecasts mean recurrence cannot be told from a new forecast on those mornings. The judgement must match the student's change 6 ruling; an answer with no argument is Partial.
+- affective persistence: kept (change 4: E(t) can still fall below the threshold; change 8 raises E(t) but E(t) still decides carry-over).
+- belief-constrained interpretation under ambiguity: lost (change 5: under an unclear count the prior is set aside).
+- the possibility of contradiction-driven revision or release: lost (change 8).
+
+Verdict: not TFL as proposed (Core 3.4), with two to four conditions lost (two are certain: changes 5 and 8).
+
+**Cycle-length rule (one rule for cycles of varying length, worded identically in every key and rubric that needs it).** (1) *Core 4.6.* A rendering whose cycle length is not fixed in advance eliminates "fixed temporal windows", so it is not permitted; this is the element a Core 4.6 ruling must name, and *bounded cycles* named alone does not earn a Core 4.6 element mark. (2) *Core 3.4.* Whether such a rendering also loses the defining condition *bounded cycles* is a matter of reading. *Lost:* a cycle whose end is not set in advance is not one of the "repeatable bounded cycles" of the Temporal cycle requirement. *Kept:* each cycle still ends, so the cycles are bounded and the loss is Core 4.6's alone. Either reading earns the Core 3.4 marks when the student argues it; a bare judgement earns none. On either reading the verdict is the same: not TFL as described, or not a permitted rendering of it. (3) A model with no cycles at all (one continuous adjustment) loses bounded cycles on every reading.
+
+**Model counter-observation (persistence prediction):** *With the drop-box state the same (equally unclear slip counts), if returns forecasts with high E(t) were carried for the same number of windows as, or fewer windows than, forecasts with low E(t), that would count against the persistence prediction (Core 4.1).*
+
+**Exploratory-only claim:** the Aims sentence (*how the whole library team's expectations synchronize*) is the Exploratory Edition's social-synchronization claim (Exploratory 4.6); the Core sets collective cognition aside (Core 5.4). Report it as *the Exploratory Edition claims …* or remove it.
+
+## Use of results
+
+- Low scores on rulings: students who stopped at a category (changes 5, 7 or 8) → Lesson 12 three-step ruling, step 2; students who ruled change 4 out because of the number → Lesson 11 non-example (Variant S) and the change 4 trace; students who confused changes 3 and 10 → Lesson 14 on comparisons that keep their conditions.
+- Conditions check errors → Lesson 11 condition-finder strip; for change 7, the Lesson 12 discussion on fixed windows with no stated length.
+- Counter-observations without held conditions → Lesson 14 Tiller Lab row C.
+- Labels missing or numbers attributed to the Core → Lesson 13 ladder and the misconception 5 reteaching routine in the level's Student_Activities folder.
+- Unbounded recommendations (*approval proves TFL works*) → Lesson 15 audit routine and the Lesson 12 discussion on renderings.

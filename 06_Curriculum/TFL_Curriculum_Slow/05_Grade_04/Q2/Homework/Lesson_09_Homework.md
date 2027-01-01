@@ -1,79 +1,47 @@
-# Lesson 9 Homework — Following It Further
+# Lesson 9 Homework — The Library Minibus
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 9 — Following It Further · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story. Rows 1–4 of Freya's trace are done for you.
 
-Name: ______________________   Date set: ________   Due: ________
+> Freya is waiting outside Fernhill library for the library minibus. It leaves at 10:15 and takes children to the reading day at Lowmere library. At 10:05 Freya sees the minibus parked across the road with its engine off. "It's here already," she thinks.
+>
+> At 10:10 the driver gets in and the engine starts. "He's getting ready to come over," she thinks.
+>
+> At 10:12 the minibus pulls across the road and stops by the library steps. Freya climbs in. She sees three empty seats at the back. "I'll sit by the window," she thinks.
+>
+> At 10:15 the doors close and the minibus moves off.
+>
+> As they pass Fernhill Station, the driver says, "Twenty minutes to Lowmere." Freya remembers that the reading day starts at 10:45. "Plenty of time," she thinks.
 
----
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | at 10:05 the minibus is parked across the road, engine off | ? (the story does not say) | ? (the story does not say) | It's 10:05 and the minibus is here already, parked across the road. |
+| 2 | the minibus is parked across the road | at 10:10 the driver gets in and the engine starts | ? (the story does not say) | he will drive over to the library | The engine's on at 10:10 — he's getting ready to come over. |
+| 3 | he's getting ready to come over | at 10:12 the minibus stops by the library steps | ? (the story does not say) | ? (the story does not say) | The minibus has stopped by the steps at 10:12 — I can get in. |
+| 4 | I can get in | three empty seats at the back | ? (the story does not say) | ? (the story does not say) | Three empty seats at the back — I'll sit by the window. |
 
-## 1. Recall *(1 point)*
+Our class rule (question mark): when the story does not say, write "? (the story does not say)".
 
-Write the sentence Lesson 9 ended on, from memory:
+## Task 1 (2 points)
 
-> "Long chains get faint. Mark it rather than inventing it."
+Write row 5.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 5 | | | | | |
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Write row 6.
 
-## 2. The task *(2 points)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 6 | | | | | |
 
-A six-row trace with any faint inheritance honestly marked.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Name one cell in your rows 5–6 that has a question mark, and say why.
 
-**Your teacher is looking for:** every student has six rows with honest marking
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Where The Chain Came From**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

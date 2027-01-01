@@ -1,82 +1,90 @@
-# Lesson 18 Student Printout: Another Setting - Explain
+# Lesson 18 Printout — Keep Both Guesses
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+For the adult: read everything aloud. The child points, circles or says; you write anything that needs writing.
 
-## What I think before the lesson
+## Opening problem — the bean plant
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Lulu and Zara watched the same bean plant. Look at their boards. What can we see on Lulu's board that we can't see on Zara's?" | Points and says. |
 
-## Words I need today
+**Lulu's board (up to Wednesday):** [card: bean plant with 2 leaves, "2 leaves by Friday"] [card: bean plant with 5 leaves, "5 leaves by Friday"]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**Zara's board:** [a grey smudge where a card was rubbed out] [card: bean plant with 5 leaves, "5 leaves by Friday"]
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**keep both** — the first guess stays on the board and the next guess goes beside it.
 
-## Worked example : we do this together
+Our rule: **We never rub out a guess. The next guess goes beside the first one.**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Each card gets its own mark when we find out what happened.
 
-## Guided practice
+## Worked example — Lulu's bean plant
 
+| Card | Guess | What happened on Friday | Mark |
+|---|---|---|---|
+| First (Monday) | 2 leaves by Friday | 5 leaves | not a match |
+| Next (Wednesday, beside the first) | 5 leaves by Friday | 5 leaves | match |
+| Next again (Thursday, beside the second) | 6 leaves by Friday | 5 leaves | not a match |
 
+2 … 5: **changed**. 5 … 6: **changed**.
 
-### Example one
+From Zara's board we **can't tell** what she guessed first, whether her guess changed, or how many times.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice (together) — Benny's caterpillar jar
 
-### Example two : this one is different
+| Adult reads | Child does |
+|---|---|
+| "Monday: Benny puts up a card: 'The caterpillar will be a butterfly by Friday.' Thursday: Benny sees the caterpillar has made a cocoon and is very still. He makes a next card: 'It will still be a cocoon on Friday.' Friday: it is still a cocoon. Benny makes a third card: 'It will be a butterfly by next Monday.' The story stops on Friday afternoon. Where does each next card go? Which mark for each card? Changed or stayed?" | Points to a spot; points to a mark for each card; circles a word. |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+[Picture: a jar with a green caterpillar on a twig] · [Picture: the same jar with a brown cocoon hanging from the twig]
 
-## My own work
+Where does Benny's next card go?
 
-Make two setting cards and place a stated expectation beneath each. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Spot A: on top of the first card] · [Spot B: beside the first card] · [Spot C: in the bin]
 
-### My work is complete when
+| Card | Guess | Mark |
+|---|---|---|
+| First | a butterfly by Friday | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| Next | still a cocoon on Friday | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| Next again | a butterfly by next Monday | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Card 1 to card 2: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
+Card 2 to card 3: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
 
-## Compare with a partner
+## On your own — Pip and the ice cube
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Adult reads | Child does |
+|---|---|
+| "In the morning Pip puts up a card: 'The ice will still be in the cup at lunch.' At snack time Pip sees only a tiny piece of ice left in lots of water. He makes a next card: 'Only water in the cup at lunch.' At lunch there is only water." | 1. Points to where the next card goes. 2. Points to a mark for each card. 3. Circles changed or stayed. |
 
-## What my work showed
+[Picture: a clear cup with three ice cubes] · [Picture: the cup with one tiny piece of ice in water] · [Picture: the cup with only water]
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+1. [Spot A: on top of the first card] · [Spot B: beside the first card] · [Spot C: in the bin]
 
-## Check myself
+2.
+| Card | Guess | Mark |
+|---|---|---|
+| First | ice still in the cup at lunch | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| Next | only water at lunch | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+3. Next guess: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
+
+4. Tell the adult: what would we lose if Pip rubbed out his morning card? The adult writes: ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "Benny guessed Ms Tully would put two fish in the tank. Then he made a next card: three fish. 1. Which board follows the keep-both rule? 2. What can't we tell from Board B?" | Points to a board; says the answer. |
 
-## Carry forward
+**Board A:** [card: two fish] [card: three fish] — side by side
 
-“We can now distinguish ____. Next we need to know ____.”
+**Board B:** [card: three fish, stuck on top of another card so only its edge shows]
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Adult writes the answer to 2: ______________________________

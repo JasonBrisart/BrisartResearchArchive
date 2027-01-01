@@ -1,82 +1,60 @@
-# Lesson 12 Student Printout: What the Story Says - Transfer
+# Lesson 12 Printout — Who Knew What?
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+## Opening problem
 
-## What I think before the lesson
+| Adult reads / does | Child does |
+|---|---|
+| Puts an acorn somewhere while the children's eyes are closed, then moves it while they watch. "Before, when your eyes were closed, could you know where it was?" | Says yes or no and why. |
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Who-saw-it rule (class rule):** A character knows something only if the story shows that character seeing it or hearing it.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+👀 Did the story show this character **see** it? 👂 Did the story show this character **hear** it?
 
-## Follow-along notes
+## Worked example — the acorn
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Moss put an acorn in the basket. Pip watched. Then Pip went outside to wait for the bus. While Pip was outside, Hazel moved the acorn from the basket to the cup. Pip came back in.
 
-## Worked example : we do this together
+| What happened | Did Pip see or hear it? |
+|---|---|
+| Moss put the acorn in the basket. | 👀 Yes — Pip watched. |
+| Hazel moved it to the cup. | ✗ No — Pip was outside. |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Pip will look in the **basket** first, because Pip saw it go in the basket and did not see or hear it move.
 
-## Guided practice
+## Practice (together) — Hazel calls through the window
 
+Same story, plus: "Hazel called through the window, 'Pip, I moved the acorn to the cup!' Pip heard her."
 
+| What happened | Did Pip see or hear it? |
+|---|---|
+| Acorn into the basket. | |
+| Acorn moved to the cup. | |
 
-### Example one
+Frame: "___ will look in the ___ first, because ___ saw / heard ___."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Hazel's notebook
 
-### Example two : this one is different
+| Adult reads | Child does |
+|---|---|
+| "Hazel put her notebook in the drawer. Moss watched. Then Moss went to the library to give Mr Finch a book. While Moss was at the library, Pip moved the notebook from the drawer to the shelf. Moss came back. Hazel asked Moss to fetch the notebook." | Ticks or crosses the chart, then answers 1–3 (adult may scribe). |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| What happened | Did Moss see or hear it? (✓ / ✗) |
+|---|---|
+| Hazel put the notebook in the drawer. | |
+| Pip moved it to the shelf. | |
 
-## My own work
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Where will Moss look first? ______________
+2. Why? ______________________________
+3. Who knows the notebook is on the shelf? ______________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child does |
+|---|---|
+| "Pip put a crayon in the box. Moss watched. Moss went to wash her hands. Hazel moved the crayon to the pencil pot. 1. Where will Moss look first? 2. Why?" | Says the answers. |

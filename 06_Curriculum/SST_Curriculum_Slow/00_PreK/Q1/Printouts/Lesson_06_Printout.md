@@ -1,39 +1,58 @@
-# Lesson 6 Activity Sheet: What the Story Says - Repair
+# Lesson 6 Printout — We Don't Know Yet
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** Print page 1 large. Cut out the grey cards and the ending cards. The grey card goes in AFTER when the story stops before the reply. You read and say everything; children point and place.
 
-## Before we start : ask this
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-What does the story say first? Show or say your first answer.
+The story stops before the friend replies. What goes in the AFTER box?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"Don't know yet: we have not seen or heard it, so we cannot say."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Grey don't-know-yet card (cut out four)
 
-## Do this together
+[Picture: a plain grey card with one big black question mark] — "We don't know yet."
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us.
+## Worked example — picture-book page 1
 
-Before card: __________________  After card: __________________
+[Picture: Pip the penguin at a little wooden door in a garden gate, flipper raised, "Knock, knock." The door is shut. Nothing else on the page.]
 
-## Was it what you thought?
+Page 2: [Picture: a blank page with "The End" drawn as a small closed book]
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Ending card | Ending card | Grey card |
+|---|---|---|
+| [Picture: Moss the tortoise with his door open, looking out] | [Picture: Moss's door shut, with Moss inside behind a window, sitting] | [Picture: grey card, question mark] |
 
-## Tell somebody
+Answer: grey card. Non-example: Gus picks *Moss stays in* "because the door is shut".
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## Practice — the boat
 
-## Say it back
+| Ending card | Ending card | Grey card |
+|---|---|---|
+| [Picture: Bo the bear lifting a paper boat out of water] | [Picture: a paper boat floating past Bo] | [Picture: grey card, question mark] |
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## On your own — the bun tin
+
+| Ending card | Ending card | Grey card |
+|---|---|---|
+| [Picture: Dot handing Pip a bun] | [Picture: Dot holding an empty tin, speech lines: "All gone!"] | [Picture: grey card, question mark] |
+
+## Exit ticket — Rumi's bus
+
+| Ending card | Ending card | Grey card |
+|---|---|---|
+| [Picture: Rumi's bus stopped at a bus-stop sign] | [Picture: Rumi's bus driving past the bus-stop sign, motion lines] | [Picture: grey card, question mark] |
+
+## Adult notes
+
+| Pair / child | Boat | Bun tin | Exit 1 (stopped) | Exit 2 (played to end) | What the child said or did |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

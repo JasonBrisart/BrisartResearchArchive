@@ -1,79 +1,25 @@
-# Lesson 23 Homework — The Defended Investigation
+# Lesson 23 Homework — What the Ember Wheel Cannot Show
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 23 — The Defended Investigation · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+The Ember Wheel is an invented classroom model: a counter L; a spinner with four equal sectors (Red: L falls by 1; Blue: L falls by 1; Green: L falls by 2; Yellow: L rises by 1, never above 8); a lamp that stays lit while L is 3 or more. All its numbers are conventions chosen for practice.
 
----
+Class 10B (invented) did 20 runs from L = 7 (mean 6.9 spins) and 20 runs from L = 4 (mean 3.1 spins), counting the spin that put the lamp out. Three students wrote conclusions:
 
-## 1. Recall *(1 point)*
+> (a) "The Ember Wheel proves hope lasts longer when you start hopeful."
+> (b) "The lamp level of 3 is correct, since the results came out as expected."
+> (c) "The start-7 lamp stayed lit longer, so the Ember Wheel confirms that higher starts keep the lamp lit."
 
-Write the sentence Lesson 23 ended on, from memory:
+## Task 1 — Revise two conclusions (2 points)
 
-> "Next year: how you would measure any of this properly."
+Choose two of (a), (b), (c). Rewrite each so that it keeps what was observed and states what it does not show. One point each.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Built in by construction (2 points)
 
-____________________________________________________________
+Work out the average change in L per spin. Use it to explain why the result in (c) was built in by construction.
 
-____________________________________________________________
+## Task 3 — Your bounded conclusion (1 point)
 
-## 2. The task *(2 points)*
-
-A five-minute presentation with three questions taken, one on reproducibility.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student answers a reproducibility question
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Design Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one bounded conclusion for Class 10B's results: what was found, under which conditions, and what it does not show. In the "does not show" part, name one of the tendencies Core 4.4 says a real test would need to make visible ("the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation") that the Ember Wheel cannot show, and say why.

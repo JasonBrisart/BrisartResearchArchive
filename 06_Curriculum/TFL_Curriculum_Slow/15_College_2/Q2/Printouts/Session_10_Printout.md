@@ -1,228 +1,59 @@
-# Session 10 Student Printout — Construct Validity
+# Session 10 Printout — Convergent and Discriminant Evidence
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Calder Ridge full pilot, correlations with recurrence (RC) only: ER .40 · PI .42 · HR .29. Dr Marrow must pick one intensity indicator for the main study. On this column alone, which would you pick? ______
 
----
+## Key idea
 
-## Today's question
+Core 4.4 asks that any observational rendering keep "shifts in affective intensity conceptually in view". Exploratory 5.0: affective intensity "is described conceptually rather than computationally".
 
-**Construct Validity: students ask what their instrument actually measures?**
+- **construct validity** — the degree to which evidence supports reading an indicator's scores as scores on the intended construct.
+- **convergent evidence** — an indicator correlates with other indicators of the same construct.
+- **discriminant evidence** — an indicator correlates weakly with indicators of constructs it should not track (here, generic arousal).
 
-## What I think before the session
+Two rules: the outcome is not a validator; reliability is not validity.
 
-Answer this **before** your teacher explains anything.
+## Worked example — Calder Ridge full pilot (invented, n = 40)
 
-My first answer to today's question:
+ER = encoding rating (intensity rated at encoding on a 1–7 scale, a study convention); PI = pupil index over the 4 seconds after the expectation (a study convention); HR = heart-rate change during the clip (generic arousal index); RC = probes coded M out of 8 (probes every 30 seconds — a study convention).
 
-____________________________________________________________
+| | ER | PI | HR | RC |
+|---|---|---|---|---|
+| ER | — | .55 | .18 | .40 |
+| PI | .55 | — | .61 | .42 |
+| HR | .18 | .61 | — | .29 |
+| RC | .40 | .42 | .29 | — |
 
-____________________________________________________________
+Reliability: PI one-week test–retest r = .88; probe coders κ = 0.82. κ ≥ 0.60 is an instructional convention for "acceptable agreement" in this course, not a manuscript value or a universal standard.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+1. Convergent: ER–PI .55. 2. Discriminant, ER: ER–HR .18 (good). 3. Discriminant, PI: PI–HR .61 > PI–ER .55 (poor). 4. Conclusion: ER has better support as an intensity indicator in this pilot; not a claim that ER measures E(t).
 
-Why:
+Non-example: *PI correlates best with recurrence, so PI is the better indicator.* (The outcome is used to validate the predictor; the .42 may be carried by arousal.)
 
-____________________________________________________________
+## Practice — the skin-conductance proposal
 
-## Words I need today
+Dr Marrow proposes replacing PI with skin conductance (SC) under Core 4.6 ("equivalent measurement channels"). Same 40 participants:
 
-**confabulation** — constructing the expectation after the outcome.
+| | ER | PI | HR | RC |
+|---|---|---|---|---|
+| SC | .50 | .48 | .20 | .37 |
 
-My own example: ____________________________________________________________
+Frame: *SC's convergent evidence is … because …; its discriminant evidence is … because …; compared with PI, SC …; the swap is / is not argued as an equivalent channel because …*
 
-**prespecification** — recording what will be measured before the data exist.
+## On your own
 
-My own example: ____________________________________________________________
+(a) Write a bounded conclusion (four to six lines) recommending the intensity indicator(s) for the main Calder Ridge study, using only convergent and discriminant figures.
 
-**blind coding** — scoring by somebody who does not know the condition.
+(b) Name one further discriminant check: the index you would correlate against, and the result that would worry you.
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "This is the arousal rival appearing as a measurement problem."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Engagement named as a plausible alternative construct.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A method for distinguishing intensity from social desirability.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An implausible alternative named to fill the requirement.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Name three plausible alternative constructs per instrument and how to distinguish them.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(c) The pilot report says: *PI is our most dependable measure (test–retest .88), and coding is excellent (κ = 0.82).* For each figure: what it shows, and one thing it cannot show.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "An instrument that runs perfectly can still measure the wrong thing."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 10 | Student Printout
+1. Suppose ER–HR had been .58 instead of .18, with everything else unchanged. What would change in the worked-example conclusion?
+2. Define discriminant evidence in one sentence.
+3. Why may Dr Marrow not use the RC column to choose between ER and PI?

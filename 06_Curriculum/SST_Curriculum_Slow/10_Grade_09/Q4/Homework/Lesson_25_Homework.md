@@ -1,37 +1,26 @@
-# Lesson 25 Homework: Carrying a Revised Expectation Forward - Record
+# Lesson 25 Homework — The Tannoy at Eastmoor
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Invented case. Marisol is the new tannoy announcer at Eastmoor Cricket Club. After each match the club scorer codes the crowd's response to her announcements on the feedback scale −3 (strongly disapproving) to +3 (strongly approving). Use f(S) = S, so F̂_t = S_t, and α = 0.5. The scale, f(S) = S and α = 0.5 are classroom conventions, not manuscript values. Show every step in a table with the columns t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1}.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Two single steps (2 points)
 
-## 1. Recall *(1 point)*
+Marisol's simulation stands at S_t = 1.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+(a) Compute ε_t and ΔS_t if the scorer codes F_t = 3.
+(b) Compute ε_t and ΔS_t if, instead, the scorer codes F_t = −1.
+(c) SST 2.2 says "The system is especially sensitive to disconfirmatory feedback". Reading "disconfirmatory" as ‘less approving than predicted’, does B.2 by itself express this? Use your two answers.
 
-## 2. The task *(2 points)*
+## Task 2 — Does history matter to B.2? (2 points)
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Preserve a first response before discussion; mark the exact story statements used.
+Marisol's first season: S_1 = 1. Matches 1–5 are all coded F = 1. Match 6 is coded F = −2.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+(a) Complete the six-row table.
+(b) Now suppose the −2 had come at match 1, with S_1 = 1. Compute that one step.
+(c) SST 3.5 says "This unit becomes resistant to further change." What do (a) and (b) together show about B.2?
 
-## 3. Explain it *(1 point)*
+## Task 3 — One record, two compressions (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Marisol's S values over the first five matches of her second season: 0, 0.5, 1, 1.5, 1.5. Compute S* using the rule ‘last value’ and using the rule ‘mean of the last four values’ (both classroom conventions). In one sentence, say why SST Appendix B.5 cannot tell you which S* is right.

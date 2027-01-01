@@ -1,214 +1,87 @@
-# Lesson 18 Student Printout — Parameters Need Observables
+# Lesson 18 Printout — Adding Fading
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented lighthouse keeper **Corin** expects the supply boat (0 = the boat is certainly not arriving now, 10 = certainly arriving now). E(1) = 8. Nothing new happens for several cycles: no boat, no radio call. In Quarter 2 we were handed E(2), E(3)… Now we are not.
 
----
+What would we need to decide in order to fill them in?
 
-## Today's question
+______________________________________________________________________
 
-**Parameters Need Observables: students state that a parameter must connect to something measurable?**
+## 2. Key idea
 
-## What I think before the lesson
+Core 2.5: "Conditions of fading govern how quickly affective support and simulation strength diminish when the loop is not reinforced". Core 3.3 calls this "the pace at which unsupported continuity diminishes across windows". **No rate is given.**
 
-Answer this **before** your teacher explains anything.
+**Rules card** (every number and rule is a classroom convention, not a manuscript value)
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You made a real prediction and checked it. That is the method."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A persistence threshold linked to recurrence rates.
-
-| Step | What I write |
+| Code | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C2 | F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) |
+| C3 | θ = 5: if E(t) ≥ 5, Sim(t+1) = Sim(t) |
+| C4 | If E(t) < 5, Sim(t+1) = F(t) rounded (halves round up) |
+| **C5** | **With no reinforcement, E(t+1) = E(t) − d** |
+| T1 | E(t) never appears in F(t) |
 
-Why this is a valid example:
+**fading rate** — In the classroom model, the amount E(t) falls in each cycle without reinforcement (classroom convention modelling Core 2.5 "conditions of fading").
 
-____________________________________________________________
+Fading acts on **E(t)**. It never lowers Sim(t) or F(t) directly.
 
-## Guided practice
+## 3. Worked example — Corin, E(1) = 8, θ = 5
 
-### Example one
+**d = 1**
 
-The case: An integration weight linked to response bias under varied input.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An observable requiring equipment nobody has.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** For each of four parameters, name one thing that would have to be measurable.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Cycle t | E(t) | E(t) ≥ 5? | Decision |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 8 | yes | persist |
+| 2 | 7 | yes | persist |
+| 3 | 6 | yes | persist |
+| 4 | 5 | yes | persist |
+| 5 | 4 | no | released after cycle 5 |
+
+**d = 2:** E = 8, 6, 4 → released after cycle 3.
+
+**What happens to F(t).** Input(t) = 3, Minfo(t) = 6, Sim(1) = 8, weights (0.5, 0.3, 0.2).
+
+| | Calculation | F |
+|---|---|---|
+| Any cycle while Sim = 8 persists | 0.5·3 + 0.3·6 + 0.2·8 = 1.5 + 1.8 + 1.6 | 4.9 |
+| First cycle after release (Sim = 4.9 rounded = 5) | 1.5 + 1.8 + 0.2·5 = 1.5 + 1.8 + 1.0 | 4.3 |
+
+d = 1: F becomes 4.3 in cycle 6. d = 2: F becomes 4.3 in cycle 4. The fading rate changed **when**, not **how**.
+
+## 4. Practice — Corin with θ = 6, d = 1
+
+| Cycle t | E(t) | E(t) ≥ 6? | Decision |
+|---|---|---|---|
+| 1 | 8 | | |
 | 2 | | | |
 | 3 | | | |
+| 4 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Setting | Released after cycle |
+|---|---|
+| d = 1, θ = 5 | |
+| d = 2, θ = 5 | |
+| d = 1, θ = 6 | |
 
-____________________________________________________________
+Frame: ‘With d = 1, E passes through every whole number, so θ = 6 is reached ___ cycle sooner. With d = 2, E skips from 6 to ___.’
 
-____________________________________________________________
+## 5. On your own — Corin, E(1) = 7, no reinforcement
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+(a) d = 2, θ = 5. E(t) values: ______________ Released after cycle: ____
 
-____________________________________________________________
+(b) d = 2, θ = 6. Released after cycle: ____
 
-### My work is complete when
+(c) With θ = 5, the smallest whole-number d that makes the release happen after cycle 2: ____ Reason:
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________________
 
-## Compare with a partner
+## 6. Exit ticket
 
-My partner's idea:
+1. E(1) = 9, d = 2, θ = 5, no reinforcement. After which cycle is the simulation released? ____
+2. True or false: with a bigger fading rate, F(t) is smaller in each cycle. One reason.
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A parameter with no observable behind it is decoration."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 18 | Student Printout
+______________________________________________________________________

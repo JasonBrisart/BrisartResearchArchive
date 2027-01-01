@@ -1,37 +1,28 @@
-# Lesson 25 Homework: What Remains Unknown? - Record
+# Lesson 25 Homework — The Paper-Plane Club
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Before/after table (classroom convention):** Feature | Try 1 | Try 2 | Changed or stayed. Only features of the try go in. If one try is not recorded, write "can't tell". Never write "better" or "worse".
 
-## 1. Recall *(1 point)*
+Ottilie goes to the paper-plane club after school.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> **Try 1 (Monday):** Ottilie used a white A4 sheet. She folded the nose 2 times. The wings had no flaps. She wrote her name on one wing. The plane flew 4 metres. The club helper said, "Try folding the nose more."
+> **Try 2 (Wednesday):** Ottilie used a white A4 sheet. She folded the nose 4 times. She cut two small flaps at the back of the wings. Nobody wrote down if her name was on this plane. The plane flew 7 metres.
 
-## 2. The task *(2 points)*
+## Task 1 — The table (4 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Preserve a first response before discussion; mark the exact story statements used.
+| Feature | Try 1 (Monday) | Try 2 (Wednesday) | Changed, stayed or can't tell |
+|---|---|---|---|
+| Paper | | | |
+| Nose folds | | | |
+| Wing flaps | | | |
+| Name on a wing | | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — One more row? (1 point)
 
-## 3. Explain it *(1 point)*
+Ottilie's friend wants to add a row: **"How far it flew: 4 metres → 7 metres, changed."**
+Should this row go in the table? Why?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

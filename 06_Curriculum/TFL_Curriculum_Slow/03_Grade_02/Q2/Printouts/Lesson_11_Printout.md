@@ -1,214 +1,76 @@
-# Lesson 11 Student Printout — Evidence For A Memory
+# Lesson 11 Printout — Strong And Weak Evidence
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads: "I'm thinking of an animal. Clue one: it has four legs. Clue two: it has a trunk."
+Child does: say which clue helped more.
 
-## Today's question
+## Key idea
 
-**Evidence For A Memory: students support a claim about what they remembered?**
+> **Our class rule:** Strong evidence shows the answer and does not fit the other answers. Weak evidence fits the answer but fits another answer too.
 
-## What I think before the lesson
+If you cannot point at it, it is **not evidence** — never weak.
 
-Answer this **before** your teacher explains anything.
+Ask two questions about every clue: **Does it fit the claim? Does it fit another answer too?**
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+Claim: **It rained in the night.**
 
-____________________________________________________________
+> **Other answers.** (A) It will rain later today. (B) No rain fell; the ground is just damp from the cold night.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+> **Picture card — Garden Morning.** The Bramble Hill School playground and garden, early in the morning. Puddles lie all over the playground. The class rain gauge by the vegetable bed has water in it up to the first line. The sky is grey. A snail is climbing the garden wall.
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Some evidence is better than other evidence."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A memory supported by a photo or a note.
-
-| Step | What I write |
+| Clue | Card |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Puddles all over the playground | strong |
+| Water in the rain gauge | strong |
+| Grey sky | weak — also fits (A) |
+| Snail on the wall | weak — also fits (B) |
+| Moss says, "I'm sure it rained." | not evidence |
 
-Why this is a valid example:
+## Practice
 
-____________________________________________________________
+Claim: **The hall radiator came on this morning.**
 
-## Guided practice
+> **Other answers.** (A) The radiator stayed off and the sun warmed the hall.
 
-### Example one
+> **Picture card — Hall Radiator.** The Bramble Hill School hall on a cold morning. Wet mittens lie on top of the radiator, and steam is rising from them. The small light on the radiator's dial glows orange. The hall thermometer's red line is high. Sunshine comes through the tall window.
 
-The case: A memory nobody can check, marked with a question mark.
+| Clue | strong / weak / not evidence | If weak, it also fits… |
+|---|---|---|
+| a. Steam rising from the mittens on the radiator | | |
+| b. The orange light on the dial | | |
+| c. The thermometer's red line is high | | |
+| d. Pip says, "I just know it came on." | | |
 
-What was there before: ____________________________________________________________
+Sentence helper: "This is weak because it also fits ___."
 
-What happened: ____________________________________________________________
+## On your own
 
-How they relate: ____________________________________________________________
+Claim: **Ms Ama watered the library garden.**
 
-### Example two — this one is different
+> **Other answers.** (A) It rained on the garden. (B) Ms Ama was only pulling up weeds.
 
-The case: A memory supported by an invented detail.
+> **Picture card — Library Garden.** Bramble Hill Library's garden at lunchtime. The soil in the flower beds is wet. The stone path all round the beds is dry. A green watering can stands by the beds, with water dripping from its spout. Ms Ama's gardening gloves lie on the bench.
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three memory claims, each with evidence or a question mark.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Clue | strong / weak / not evidence | If weak, it also fits… |
+|---|---|---|
+| 1. The soil in the beds is wet. | | |
+| 2. The watering can is dripping. | | |
+| 3. The path is dry, but the beds are wet. | | |
+| 4. Ms Ama's gloves are on the bench. | | |
+| 5. Dot says Ms Ama loves watering. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Claim: It rained in the night. Other answer: It will rain later today.
+Child does: hold up green (strong), yellow (weak) or grey (not evidence).
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A question mark is honest. Inventing evidence is not."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 11 | Student Printout
+1. A puddle in the middle of the playground.
+2. Dark clouds over the school roof.
+3. Moss says it definitely rained.

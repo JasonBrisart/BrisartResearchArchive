@@ -1,79 +1,30 @@
-# Lesson 26 Homework — Checking Your Own
+# Lesson 26 Homework — Freya's Hoop Toss
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 26 — Checking Your Own · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each part aloud. The child may circle, point, draw or say the answer; you may write what the child says. A **round** is one go of notice, remember, expect, find out. What is found out in one round goes into the Remember box of the next round.
 
----
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Throw 1 | The post stands by the gate. | Last time, a soft throw landed on the post. | A soft throw will land on the post. | The hoop falls short. |
+| Throw 2 | The post stands by the gate. | ? | ? | |
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 26 ended on, from memory:
-
-> "You can check your own work now."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Self-audit against a four-point checklist, with one repair made.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student finds at least one thing to repair
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **It Goes Around**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya the fox is throwing hoops onto a post. Look at throw 1. Which card goes in throw 2's Remember box? **A.** Last throw, the hoop fell short. **B.** Freya's wagon is red. **C.** The hoop will land on the post. Then say why one of the other cards does not go there." | Circles A, B or C. Says why one other card does not fit. |
 
-You may revise and resubmit this once.
+A &nbsp;&nbsp;&nbsp;&nbsp; B &nbsp;&nbsp;&nbsp;&nbsp; C
+
+Why not (adult writes): ______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "What might Freya expect on throw 2? Tell me, and say how it goes with what she remembers." | Says or draws an expectation for throw 2. |
+
+Adult writes: ______________________________

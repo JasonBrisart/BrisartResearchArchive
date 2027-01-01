@@ -1,79 +1,22 @@
-# Lesson 8 Homework — The Measurement Review
+# Lesson 8 Homework — The Measurement Map
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 8 — The Measurement Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The **Harbour Flag Game** (invented): before each turn, players write which signal flag they expect next — colour (red, yellow, blue) × pattern (plain, striped, crossed), for example "blue crossed". The flag is first seen through a spray screen (spray level 0–10, set by the host) and the player picks one of two readings; then the flag is shown clearly. The host sets the stake for each turn, 1 or 2 shells, from a schedule fixed before the game.
 
-Name: ______________________   Date set: ________   Due: ________
+Use the four parts of a map line: what is recorded · who records it · when · the rule for its value. Label every number that is a classroom convention.
 
----
+## Task 1 — Repair line 4 (2 points)
 
-## 1. Recall *(1 point)*
+Draft: "Line 4 Affective intensity: how much they care." Rewrite it as an executable line that does not depend on the outcome.
 
-Write the sentence Lesson 8 ended on, from memory:
+## Task 2 — Repair line 7 (2 points)
 
-> "Next time: three other explanations for everything you find."
+Draft: "Line 7 Contradiction: note when they're surprised." Rewrite it as an executable line.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Check a line (1 point)
 
-____________________________________________________________
+Draft: "Line 3 Persistence: course-rule run (Convention 7), computed from the agreed codes after coding; a partial match (same colour, different pattern) counts as different; uncodeable ends a run; rule written before play."
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with six maps audited for executability.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class identifies unrunnable lines in at least four maps
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **Three Other Explanations**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write "executable" or the question you would have to ask, with a reason.

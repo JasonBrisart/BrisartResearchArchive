@@ -1,83 +1,78 @@
-# Lesson 4 Student Printout: State the Prediction - Transfer
+# Lesson 4 Printout — How Sure? Confidence Labels
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What was expected before the outcome?
+Two of Dev's lighting cards, both written Friday 5:00 pm.
 
-## What I think before the lesson
+- Card A: *Cue 7: the storm flicker will run the full 10 seconds.* — **sure**. It stopped after 6 seconds.
+- Card B: *Cue 12: the final blackout will happen on the last word of Act 2.* — **unsure**. It did.
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+Which is the better record? ____________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+A **confidence label** is a word (sure, likely, unsure) written beside an expectation to show how strongly it was held; a classroom convention (not a value from the manuscript).
 
-## Follow-along notes
+- The label records **how sure**, not **whether right**.
+- A complete record is checkable, written before, and labelled — whatever the outcome.
+- The label must be written at the same time as the card. A label added afterwards is a hindsight version.
+- A few cards cannot show whether someone's labels are trustworthy.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+**Fully worked.** Dev's five cue cards (written Friday 5:00 pm).
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Card | Expectation | Label | Came true? |
+|---|---|---|---|
+| 1 | Cue 1: house lights will go down at exactly 7:00 pm | sure | no (7:03 pm) |
+| 2 | Cue 4: the spotlight will come on within 1 second of my press | sure | yes |
+| 3 | Cue 7: the storm flicker will run the full 10 seconds | sure | no (6 seconds) |
+| 4 | Cue 9: the beam will look blue, not green, from the back row | unsure | yes |
+| 5 | Cue 12: the final blackout will happen on the last word of Act 2 | unsure | yes |
 
-## Guided practice
+| Label | Came true | Did not | Total |
+|---|---|---|---|
+| sure | 1 | 2 | 3 |
+| likely | 0 | 0 | 0 |
+| unsure | 2 | 0 | 2 |
 
+What we can say: on Friday, Dev's "sure" cards did not come true more often than his "unsure" ones. What we cannot say: that his labels are back to front — five cards are too few. All five are complete records.
 
+**Not this:** At 8:20 pm Dev writes "sure!!" next to card 2. Added after the outcome → a hindsight version of the label, not a confidence label.
 
-### Example one
+**Partly completed.** Ines's prop cards for the Saturday matinee (written 1:15 pm).
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Expectation | Label | Came true? |
+|---|---|---|---|
+| a | The paper boat will stay on the shelf until scene 3 | sure | yes |
+| b | The lantern battery will last the whole show | sure | no |
+| c | The map will tear when I unroll it | likely | yes |
+| d | The bell will ring on the first pull | unsure | no |
 
-### Example two : this one is different
+| Label | Came true | Did not | Total |
+|---|---|---|---|
+| sure | 1 | 1 | 2 |
+| likely | | | |
+| unsure | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+Agree or disagree with this statement about Ines's cards. Use the frame.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+1. *Ines's "sure" cards are always right.*
+   I **agree / disagree**, because the table shows that ______ of her ______ "sure" cards came true: card ______ did not.
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Agree or disagree with each statement about Ines's cards. Give a reason that uses the table or the meaning of a label.
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+2. *Card c is a worse record than card a, because Ines was only "likely".* ______ because ______________________________
+3. *From these four cards we can tell that Ines is good at knowing when she will be right.* ______ because ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Kofi wrote at 1:00 pm: *The front row will groan at the pun* — **likely**. It came true. Is the label evidence that Kofi was good at expecting? ______________________________
+2. Nell added "unsure" to her 4:15 pm ticket card at 9:00 pm. What is wrong? ______________________________

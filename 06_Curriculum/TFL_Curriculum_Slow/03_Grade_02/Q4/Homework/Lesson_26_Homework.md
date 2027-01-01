@@ -1,79 +1,35 @@
-# Lesson 26 Homework — Checking A Table
+# Lesson 26 Homework — The Bike Shed
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 26 — Checking A Table · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+> **Story card — The Bike Shed.**
+> Tamsin and Otto go to the bike shed after school. Tamsin sees that the shed door is open. She remembers the bikes were inside yesterday. Tamsin thinks, "My bike will be in the shed." She takes her helmet off the peg. Otto sees a man painting the shed wall. All the bikes are leaning on the fence. Otto thinks, "The bikes will be outside." He walks to the fence.
 
-## 1. Recall *(1 point)*
+A chart made by a classmate:
 
-Write the sentence Lesson 26 ended on, from memory:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Tamsin** | the shed door is open | the bikes were inside yesterday | "My bike will be in the shed." | she takes her helmet off the peg |
+| **Otto** | a man painting the shed wall | ? | all the bikes are leaning on the fence | he walks to the fence |
 
-> "Read the columns. Find the gaps."
+## Task 1 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Adult reads:** "One box has a fault. Find it."
 
-____________________________________________________________
+**Child does:** Circle the box with the fault.
 
-____________________________________________________________
+## Task 2 (3 points)
 
-## 2. The task *(2 points)*
+**Adult reads:** "Write the checking note for that box."
 
-Swap tables and mark every row missing a column or with unpointable evidence.
+**Child does:** Row ______, column ______: ______________________ is wrong because ______________________.
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (1 point)
 
-**Your teacher is looking for:** every student receives a checked table with a specific note
+**Adult reads:** "Otto's Remembered box says ?. Is that a fault? Say why."
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Fixing A Table**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** Circle **yes** or **no**, then say or write why: ______________________

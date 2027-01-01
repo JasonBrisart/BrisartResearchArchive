@@ -1,79 +1,16 @@
-# Lesson 10 Homework — Stating A Rival Fairly
+# Lesson 10 Homework — Stating a Rival at Its Strongest
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 10 — Stating A Rival Fairly · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Durrow Pebble Game**: a player predicts which of four cups a pebble is under. The cups sit behind a steamed-up screen whose steam level (0–10) is set for each round, and each round is worth 1 or 4 tokens, set from a schedule fixed before play (players never choose it). The club's leaflet describes two rival accounts of why players keep choosing the same cup. Use the three criteria from your Lesson 10 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Diagnose (2 points)
 
----
+Leaflet sentence: *"Arousal theory just says people get flustered."*
+Name the criterion it fails first and explain why. Then name one more criterion it fails, with a reason.
 
-## 1. Recall *(1 point)*
+## Task 2 — Rewrite (3 points)
 
-Write the sentence Lesson 10 ended on, from memory:
-
-> "A rival you wrote to lose has not been adjudicated against."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write each rival and have it checked by a classmate assigned to defend it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every rival statement carries a recorded objection from a checker
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Consistency Is Not Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Leaflet sentence: *"The habit account is basically saying players are lazy."*
+Rewrite it as the strongest form of the habit-based account for the Durrow Pebble Game. Your rewrite must (a) state what does the work in game terms, (b) make a definite prediction in a named condition, and (c) cover one more record from the game besides repeated choices. Label it as a classroom statement.

@@ -1,32 +1,13 @@
-# Lesson 11 Home Activity — The Sound That Stops
+# Lesson 11 Home Play — The Hum That Stops
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Hold a soft toy on your knee. Hum a short tune the child knows and make the toy bob up and down to it. Hum it twice all the way through. The third time, stop before the end and make the toy bob once more, then wobble.
 
-Ask: "What did we say at the end last time?" The answer was: "Surprise is how we catch a guess."
+Ask the child: "What was Teddy waiting to hear?" Let the child hum or point to show the missing part of the tune.
 
-## 2. Do this together
+Swap: the child hums and stops, and the grown-up makes the toy wobble.
 
-Today in class: three more breaks.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "When your guess is right you never notice it."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

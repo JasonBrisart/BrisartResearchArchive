@@ -1,600 +1,150 @@
 # Lesson 3 — Which Way The Threshold Goes
-
 **Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Which Way The Threshold Goes: students reason correctly about threshold direction? |
-| **Core concept** | Raising the threshold means fewer simulations clear it, so persistence decreases. |
-| **Student outcome** | Students reason correctly about threshold direction. |
-| **Previous lesson** | Lesson 2 — The Persistence Condition |
-| **Next lesson** | Lesson 4 — Below The Threshold |
-| **Materials** | Printed prediction logs; notebooks |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_03_Printout.md` |
-| **Homework** | `Homework/Lesson_03_Homework.md` |
+| **Question** | If the threshold rises, do simulations last longer or shorter? |
+| **By the end** | Students compute the persistence run of one record under several stated thresholds, state the direction rule (raising θ never lengthens a run; it shortens it or leaves it the same), explain the direction from the "at or above" rule, and correct a statement that gets the direction backwards. |
+| **Source** | Core 2.5 Core Integration and Persistence Structure ("A persistence threshold determines whether a simulation remains active into the next cycle.") |
+| **Before** | [Lesson 2 — A Threshold With No Number](Lesson_02_A_Threshold_With_No_Number.md) |
+| **After** | [Lesson 4 — Fading Without Reinforcement](Lesson_04_Fading_Without_Reinforcement.md) |
+| **Student material** | [Printout](Printouts/Lesson_03_Printout.md) · [Homework](Homework/Lesson_03_Homework.md) |
+| **Materials** | Printout (pass-mark table; Nell's direction table; Felix's and Otto's records with blank direction tables; Jonah's note; conventions box); three coloured pencils per student (one per threshold); a metre stick or long strip of paper for a "bar" on the board |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Raising the threshold means fewer simulations clear it, so persistence decreases. The intuitive reading of higher as more is wrong and recurs for years if uncorrected.
+Lesson 2 fixed θ at 5 and labelled it. The Core gives no value, so any result we get depends on the value we chose. Before using runs as evidence of anything, students need to know which way a change of θ moves them.
 
-**Why students need it now.** This grade owns one idea: the central distinction of the entire curriculum, tested on the student's own data.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The direction follows from the rule itself. Under C2 ("The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ." — classroom convention, not a manuscript value), a simulation is carried forward only from a window whose E(t) clears the bar. Raise the bar and every window that failed before still fails, and some that passed now fail. So:
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that if I felt strongly about it, I was probably right. That belief is corrected here and nowhere else in the
-quarter.
+> **Direction rule.** With the same record, raising θ never makes a run longer: the run gets shorter or stays the same. Lowering θ never makes it shorter.
 
-**Where it sits in the curve.** Comparative analysis with collected data. A student states what would change their mind before presenting a conclusion.
+It can stay the same when no window's E(t) lies between the old and the new θ — the first failing window fails under both. That is why the rule says "never longer", not "always shorter".
 
-**What depends on it.** Lesson 4 — Below The Threshold — opens by assuming this lesson's closing sentence is already held.
+Today's records fall by a fixed amount each window ("falls by 1 each window"). That idea gets its proper name, the fading rate, in Lesson 4; here it is just a property of the record.
 
-## Teacher concept guide
+**The misunderstanding this lesson prevents (M2).** "Higher threshold" sounds like "more", so students say a higher threshold gives more persistence. Use the pass-mark analogy: a higher pass mark means fewer people pass. A higher persistence threshold means fewer windows pass the carry-forward test.
 
-### Plain-language explanation
+## Opening Problem (6 minutes)
 
-Raising the threshold means fewer simulations clear it, so persistence decreases. The intuitive reading of higher as more is wrong and recurs for years if uncorrected.
+Board table (also on the printout):
 
-### How this is stated at this grade
+| Test score | Pass mark 40 | Pass mark 60 | Pass mark 80 |
+|---|---|---|---|
+| 85 | | | |
+| 72 | | | |
+| 64 | | | |
+| 51 | | | |
+| 38 | | | |
 
-Comparative analysis with collected data. A student states what would change their mind before presenting a conclusion.
+Ask: "Tick each score that passes under each pass mark. As the pass mark goes up, does the number of passes go up or down? Could it ever go up?"
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, w1/w2/w3, the three rival accounts.
+Expected: 4, 3, 1 passes. It can never go up: any score that fails at 40 also fails at 60. Some students will say "it could stay the same" — welcome it (e.g. pass marks 65 and 70 give the same 2 passes here). Bridge: "θ is a pass mark for E(t). Let's see what that does to a run."
 
-### Why the concept matters
+## Mini-Lesson (10 minutes)
 
-The whole grade rests on the central distinction of the entire curriculum, tested on the student's own data. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Script (teacher's words):
 
-### Two concrete examples
+> Same record, three thresholds. For each threshold, go down the windows: active here? E(t) at or above θ? Then it is carried into the next window. Stop at the first window that fails: it is still active, but nothing is carried out of it. Count the active windows. Then compare the three runs.
 
-1. Threshold raised, fewer simulations persist.
-2. The passing-grade analogy: raising the pass mark means fewer pass.
+### Worked example
 
-### One non-example
+Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Kittiwake will be first through the lock". E(1) = 9 and E(t) falls by 1 each window (no other change is recorded). Thresholds stated for this task: θ = 3, 5, 7 (each a classroom convention, not a manuscript value).
 
-A table row stating that a higher threshold produces more persistence.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| E(t) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 |
+| θ = 3: carried out? | yes | yes | yes | yes | yes | yes | yes | no |
+| θ = 5: carried out? | yes | yes | yes | yes | yes | no | — | — |
+| θ = 7: carried out? | yes | yes | yes | no | — | — | — | — |
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+- θ = 3: carried out of windows 1–7; window 8 (E = 2) active, not carried. **Run 8.**
+- θ = 5: carried out of windows 1–5; window 6 (E = 4) active, not carried. **Run 6.**
+- θ = 7: carried out of windows 1–3; window 4 (E = 6) active, not carried. **Run 4.**
 
-### What this activity is intended to show
+Direction: θ 3 → 5 → 7 gives runs 8 → 6 → 4. Higher threshold, shorter run. Draw three bars on the board of lengths 8, 6, 4 to make it visible. (Dashes mean the simulation is no longer active, so no E(t) would be recorded.)
 
-That the direction is counter-intuitive and must be reasoned.
+### Non-example
 
-### What this activity does not establish
+Jonah, a Grade 7 student, wrote in his notes:
 
-What sets the threshold.
+> *To make Nell's simulation persist longer, raise the threshold to 7.*
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Why it is wrong: at θ = 7 the run is 4, shorter than 6 at θ = 5. Raising θ makes the carry-forward test harder in every window. Jonah has read "higher" as "more". The repair: *To make the run longer in this record, lower θ (at θ = 3 the run is 8). Either way θ is a classroom convention, not a manuscript value.*
 
-### Scope boundary for this lesson
+## Workshop (18 minutes)
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+### Guided practice
 
-### Epistemic status reminder
+Felix Moreau at the chess club. `Sim(t)`: "my opponent will take my rook". E(1) = 8 and E(t) falls by 2 each window. Thresholds: θ = 2, 4, 6, 8 (classroom conventions, not manuscript values).
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Support: the printout gives the E(t) row (8, 6, 4, 2, 0) and a blank yes/no grid for each threshold, plus the starter *At θ = __ the first window that fails is window __ (E = __), so the run is __.*
 
-### Framework doctrine versus teaching inference
+Do θ = 2 together: 8, 6, 4, 2 are at or above 2, so carried out of windows 1–4; window 5 (E = 0) active, not carried. Run 5. Pairs complete the rest.
 
-| Statement | Status |
-|---|---|
-| Raising the threshold means fewer simulations clear it, so persistence decreases. | Framework-derived, appropriate at this grade |
-| That the direction is counter-intuitive and must be reasoned. | What this specific activity can show |
-| What sets the threshold. | Explicitly outside what this activity establishes |
+| θ | First failing window (E) | Run |
+|---|---|---|
+| 2 | 5 (0) | 5 |
+| 4 | 4 (2) | 4 |
+| 6 | 3 (4) | 3 |
+| 8 | 2 (6) | 2 |
 
-## What students should already know
+Ask: "Here every step of 2 in θ cost exactly one window. Will that always happen?" Leave it open for the independent task.
 
-**Prerequisite.** The content of Lesson 2 — The Persistence Condition — specifically: students read and decode the persistence relation.
+### Independent application
 
-**How it was taught.** Through the activity: write the relation from memory five times and translate it twice
+Otto Lind on the Gull Island ferry. `Sim(t)`: "the passenger with the bicycle will get off first". E(1) = 9 and E(t) falls by 3 each window. Thresholds: θ = 2, 4, 6, 8 (classroom conventions, not manuscript values). Students compute all four runs, then answer: *Did raising θ ever leave the run the same? Explain why from the E(t) values.*
 
-**Quick check.** Ask for the closing sentence of Lesson 2. An adequate response carries the idea in any wording.
+Expected answer:
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 2: write the relation from memory five times and translate it twice, in miniature, using one example only. Then ask for the sentence again.
+| θ | E(t) while active | Run |
+|---|---|---|
+| 2 | 9, 6, 3, 0 | 4 |
+| 4 | 9, 6, 3 | 3 |
+| 6 | 9, 6, 3 | 3 |
+| 8 | 9, 6 | 2 |
 
-## Vocabulary and notation
+Raising θ from 4 to 6 leaves the run at 3: no E(t) value lies between 4 and 6 except 6 itself, which passes both (6 is at or above 6). The first failing window is window 3 (E = 3) in both cases. The direction rule holds: never longer, sometimes the same.
 
-### theta_persistence
+## Discussion (7 minutes)
 
-| | |
-|---|---|
-| **Teacher definition** | the persistence threshold required for carry-over. |
-| **Student wording** | The persistence threshold required for carry-over. |
-| **Correct example** | Threshold raised, fewer simulations persist. |
-| **Non-example** | A table row stating that a higher threshold produces more persistence. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the persistence threshold required for carry-over." |
+1. "Which is Nell's *real* run: 8, 6 or 4?"
+   *Expected reasoning:* None of them is the Core's answer. The Core names a threshold but gives no value (Core 2.5); each run is correct *under its stated θ*. What does not depend on the choice is the direction: a higher θ never gives a longer run.
+   *Common wrong answer:* "6, because θ = 5 is the normal one."
+   *Response:* "Normal for this class, yes — because we chose it. Say the run with its convention attached: *run 6 at θ = 5 (classroom convention)*."
+2. "Does a higher threshold mean a simulation is more important, or more intense?"
+   *Expected reasoning:* No. θ is a setting of the rule, the same for every simulation in a task; E(t) is the value that varies. Changing θ changes how much E(t) is needed to carry a simulation forward; it changes nothing about the simulation's content or its E(t).
+   *Common wrong answer:* "Yes — a higher threshold means it takes something really important to get over it."
+   *Response:* Ask what changed between Nell's three rows. The E(t) row is identical in all three. Only the bar moved.
+3. "In Otto's record, θ = 4 and θ = 6 gave the same run. Does that break the direction rule?"
+   *Expected reasoning:* No. The rule says *never longer*; it does not say *always shorter*. The run stays the same when the first failing window fails under both thresholds.
+   *Common wrong answer:* "Yes — a higher threshold should always lose a window."
+   *Response:* Bring back the pass marks: pass marks 65 and 70 gave the same number of passes because no score lay between them. Same here.
 
-### accuracy
+## Exit and Close (4 minutes)
 
-| | |
-|---|---|
-| **Teacher definition** | whether Sim(t) matched what actually happened. |
-| **Student wording** | Whether sim(t) matched what actually happened. |
-| **Correct example** | Threshold raised, fewer simulations persist. |
-| **Non-example** | A table row stating that a higher threshold produces more persistence. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for whether Sim(t) matched what actually happened." |
+**Exit ticket**
+1. E(1) = 6, falling 1 each window. Find the run at θ = 2 and at θ = 5.
+2. Complete: "Raising θ never makes the run ______; it makes it ______ or leaves it ______."
+3. Correct: *A threshold of 8 keeps simulations going longer than a threshold of 4.*
 
-### decay
+**Answers**
+1. Values 6, 5, 4, 3, 2, 1, … At θ = 2: carried out of windows 1–5 (6 to 2); window 6 (E = 1) active, not carried → run 6. At θ = 5: carried out of windows 1–2; window 3 (E = 4) active, not carried → run 3.
+2. longer; shorter; the same.
+3. A threshold of 8 gives a run no longer than (usually shorter than) a threshold of 4, because each window needs a higher E(t) to carry the simulation forward. Both are classroom conventions.
 
-| | |
-|---|---|
-| **Teacher definition** | a simulation weakening and not carrying forward. |
-| **Student wording** | A simulation weakening and not carrying forward. |
-| **Correct example** | Threshold raised, fewer simulations persist. |
-| **Non-example** | A table row stating that a higher threshold produces more persistence. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation weakening and not carrying forward." |
+Close: "In every record today E(t) fell by a fixed amount. Next lesson gives that amount a name — the fading rate — and asks what happens when something pushes E(t) back up."
 
+## Support and extension
 
-Do not introduce terminology from later grades. The integration function, w1/w2/w3, the three rival accounts.
+- **Support.** Give each student a strip of the E(t) row and a sliding paper "bar" at the chosen θ. Students slide the bar up and shade every window above it; the run is the shaded windows plus one (the first window below the bar). Pair this with the starter in the guided practice.
+- **Extension.** Find a record of five windows (any E(t) values you like, from 0 to 10) in which moving θ from 3 to 7 does not change the run at all. Then explain, in two sentences, what that record must look like and why. (Any record whose first failing value is below 3, with every earlier value at 7 or above — e.g. 9, 8, 2 — works.)
 
-## Materials and preparation
+## Homework notes
 
-**Teacher materials.** Printed prediction logs; Notebooks; Printed four-box matrices; Index cards; A timer.
+New case: Iris Cole, allotment holder, expects "the wind will knock over the bean poles". E(1) = 10, falling 1 each window.
 
-**Student materials.** One copy of `Printouts/Lesson_03_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 2, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_03_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "If it mattered enough, it carries over."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Ask whether raising theta produces more persistence or less. Take a vote; the class will split."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That the direction is counter-intuitive and must be reasoned.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Raising the threshold means fewer simulations clear it, so persistence decreases. You just saw that when ask whether raising theta produces more persistence or less.
-> Last time we said: If it mattered enough, it carries over. This is the next part of that.
-> It matters because how strongly it mattered decides whether it lasted. It says nothing about whether it was right"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** theta_persistence, accuracy, decay.
-
-**What students must not infer.** What sets the threshold.
-
-### 4. Worked example
-
-**The example.** Threshold raised, fewer simulations persist.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Threshold raised, fewer simulations persist. — which demonstrates that the direction is counter-intuitive and must be reasoned.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** What sets the threshold.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. The passing-grade analogy: raising the pass mark means fewer pass. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A table row stating that a higher threshold produces more persistence. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Complete a six-row parameter table predicting the effect of each change.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That the direction is counter-intuitive and must be reasoned.
-- *Not licensed.* What sets the threshold.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That the direction is counter-intuitive and must be reasoned.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That the direction is counter-intuitive and must be reasoned.
-- *Not licensed.* What sets the threshold.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Raising the threshold means fewer simulations clear it, so persistence decreases`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Intensity decides how long it stuck, not whether it was right.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Two minutes here prevents six years of a predictable error."
-
-**Why this sentence matters.** It is the opening question of Lesson 4, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "If I felt strongly about it, I was probably right"
-
-**What the student says or does.** If I felt strongly about it, I was probably right — usually while otherwise engaging well.
-
-**Why it is understandable.** Confidence and accuracy feel identical from the inside.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The four-box study on the student's own prospective data.
-
-**Say this.** "Intensity decides how long it stuck, not whether it was right."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Persistence means I cannot stop thinking about it"
-
-**What the student says or does.** Persistence means I cannot stop thinking about it — usually while otherwise engaging well.
-
-**Why it is understandable.** The word carries everyday intrusive connotations.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Keep persistence mechanical and low-stakes.
-
-**Say this.** "Persistence just means it carried into the next cycle."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Raising the threshold means more persistence"
-
-**What the student says or does.** Raising the threshold means more persistence — usually while otherwise engaging well.
-
-**Why it is understandable.** The intuitive reading of higher as more.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The passing-grade analogy, then the direction table.
-
-**Say this.** "Raising the pass mark does not mean more people pass."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the log as a daily sheet with intensity as a three-point circle.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for one case in their own data the framework does not predict well.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, w1/w2/w3, the three rival accounts.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-- Whether the student's own data favoured the framework
-
-## Homework connection
-
-**File.** `Homework/Lesson_03_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 2 — The Persistence Condition |
-| **Leads to** | Lesson 4 — Below The Threshold |
-
-**Transition in.** Lesson 2 established students read and decode the persistence relation. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students reason correctly about threshold direction. Lesson 4 assumes it and builds students name the three outcomes when intensity fails to clear the bar.
+- **Task 1 (3 points).** θ = 3: values 10 down to 2; carried out of windows 1–8; window 9 (E = 2) active, not carried → **run 9**. θ = 6: carried out of windows 1–5; window 6 (E = 5) → **run 6**. θ = 9: carried out of windows 1–2; window 3 (E = 8) → **run 3**. 1 point each.
+- **Task 2 (1 point).** Direction: as θ rises the run gets shorter (9 → 6 → 3); a higher θ makes every window's carry-forward test harder.
+- **Task 3 (1 point).** The note should be: *to keep Iris's simulation active for more windows in this record, lower θ; θ is a classroom convention.* The point needs both the corrected direction and the label.

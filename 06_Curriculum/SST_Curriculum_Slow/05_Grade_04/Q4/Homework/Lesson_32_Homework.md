@@ -1,37 +1,43 @@
-# Lesson 32 Homework: Cases SST Does Not Yet Resolve - Review
+# Lesson 32 Homework — The Quayside Pretzel Cart
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Do this after the final.
 
-## 1. Recall *(1 point)*
+**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
+**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n". No plus or minus signs.
+**Counting rule (classroom convention):** "Count matches out of comparable rows. Not-enough-information rows are listed but left out of the 'out of' number."
+**Fair-conclusion frame (classroom convention):** "In [which records], [what the records show, with the count]. The records do not show [what goes beyond them]."
 
-Recall the distinction from memory: Where should an explanation stop? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mr Dacre sells pretzels from a cart on the quay. On Saturday morning he wrote: "I will sell 12 pretzels each hour."
 
-## 2. The task *(2 points)*
+| Hour | Expected | Recorded |
+|---|---|---|
+| 1 | 12 | 12 |
+| 2 | 12 | 9 |
+| 3 | 12 | not recorded — the tally sheet blew away |
+| 4 | 12 | 15 |
 
-Write a scope statement and identify evidence needed to examine stabilization. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 — Labels and gaps (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Hour 2: ______________________________________________
 
-## 3. Explain it *(1 point)*
+Hour 4: ______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Hour 3 (1 point)
 
-## 4. Carry forward *(1 point)*
+What is the label for hour 3? Why is it not 0?
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+______________________________________________
 
-## How this is marked
+## Task 3 — Count (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+How many matches, out of how many comparable rows?
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+______________________________________________
 
+## Task 4 — A fair conclusion (1 point)
+
+______________________________________________

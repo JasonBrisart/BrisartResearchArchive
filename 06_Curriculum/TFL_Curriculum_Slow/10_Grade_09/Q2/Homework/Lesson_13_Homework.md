@@ -1,79 +1,33 @@
-# Lesson 13 Homework — Tracing With The Relation
+# Lesson 13 Homework — Tracing Five Cycles
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 13 — Tracing With The Relation · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Sefa is a harbour pilot waiting at the harbour mouth for the tide-signal flag to go up. Scale: 0 = "the flag is certainly not going up now", 10 = "the flag is certainly going up now". Weights (0.4, 0.3, 0.3), threshold 5, `Sim(1)` = 3. The scale, weights, threshold and starting value are classroom conventions, not manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+Tracing rules: **T1** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)`, never with `E(t)`. **T2** if `E(t)` ≥ 5, `Sim(t+1)` = `Sim(t)`; if `E(t)` < 5, `Sim(t+1)` = F(t) rounded (halves up). **T3** add nothing else.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Complete the trace. Show the three contributions in each row.
 
-Write the sentence Lesson 13 ended on, from memory:
+| Cycle | Input | Minfo | Sim | Contributions | F(t) | E(t) | Sim(t+1) |
+|---|---|---|---|---|---|---|---|
+| 1 | 2 | 4 | 3 | | | 6 | |
+| 2 | 5 | 4 | | | | 6 | |
+| 3 | 7 | 5 | | | | 2 | |
+| 4 | 8 | 7 | | | | 3 | — |
 
-> "Propagation is explicit. Nothing arrives from outside the cycle."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+At the end of which cycle is the simulation first released? Give the reason, quoting the numbers.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Name three things in this homework that are classroom conventions, and say what Core 2.5 does and does not give about the threshold.
 
-A five-cycle trace with carried-in content named in every cycle after the first.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has specific inheritance in cycles two to five
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Breaking A Trace**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

@@ -1,82 +1,66 @@
-# Lesson 4 Student Printout: What the Story Says - Transfer
+# Lesson 4 Printout — Known and Unknown
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** You read every page and every sentence; the child places the eye card or the question card and points. Rule (classroom convention): a statement the story has not shown always gets the question card, whether or not the story has ended; a missing page counts as "not shown". Frame: "We know ___. We don't know yet ___."
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+"Today's stories have a missing page or stop early. Let's find what we know — and what is unknown."
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+The adult says: "**Unknown** means the story has not told us or shown us. We say: We know ___. We don't know yet ___."
 
-## Follow-along notes
+## Worked example — "The Sandbox Tower" (3 pages)
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Page 1 | Page 2 | Page 3 |
+|---|---|---|
+| [Picture: Tavi the tortoise patting the top of a tall sand tower; Momo the monkey far away at the swings] | [torn out — only a jagged torn edge] ❓ | [Picture: a flat heap of sand; Momo standing beside it holding a spade; Tavi looking at the heap] |
 
-## Worked example : we do this together
+"We know Tavi built a tower and the tower fell. We don't know yet how it fell."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice — "The Snack Stand Question" (together)
 
-## Guided practice
+| Page 1 | Page 2 | Page 3 | Page 4 |
+|---|---|---|---|
+| [Picture: Rosa the rabbit setting out apple slices on the snack-stand table] | [Picture: Pip the penguin walking towards the snack stand] | [Picture: Rosa leaning over the table towards Pip. Words: "Do you want an apple slice?"] | [blank page] ❓ |
 
+| Sentence (adult reads) | Card space |
+|---|---|
+| "Rosa set out apple slices." | [card] |
+| "Pip walked over." | [card] |
+| "Rosa asked Pip a question." | [card] |
+| "Pip said yes." | [card] |
+| "Pip ate a slice." | [card] |
 
+## On your own — "Rosa's Sun Hat" (3 pages)
 
-### Example one
+| Page 1 | Page 2 | Page 3 |
+|---|---|---|
+| [Picture: Rosa hanging a straw sun hat on the bench by the pond] | [torn out — only a jagged torn edge] | [Picture: the straw hat floating on the pond; Rosa beside Pip. Words: "Can you reach my hat?" The story ends here.] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Sentence (adult reads) | Card space |
+|---|---|
+| "Rosa hung her hat on the bench." | [card] |
+| "The hat is on the pond." | [card] |
+| "The wind blew the hat into the pond." | [card] |
+| "Pip got the hat back." | [card] |
 
-### Example two : this one is different
+Frame: "We know ___. We don't know yet ___."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Exit ticket — "The Swing Question" (2 pages)
 
-## My own work
+| Page 1 | Page 2 |
+|---|---|
+| [Picture: Momo sitting on the low swing; Tavi standing beside it] | [Picture: Momo turning to Tavi. Words: "Will you push me on the swing?" The story ends here.] |
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+"Did Tavi push Momo?" [place a card]  "We know ___. We don't know yet ___."
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Sun Hat: 1 ____ 2 ____ 3 ____ 4 ____  Frame said (both halves)? ____
+> Filled in a missing page or an ending? ____ What did the child add? ______________________
+> Said "don't know" about everything? ____
+> Exit ticket: ____

@@ -1,214 +1,69 @@
-# Lesson 2 Student Printout — Exclusive Gating
+# Lesson 2 Printout — The Table That Disagrees
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
----
-
-## Today's question
-
-**Exclusive Gating: students state the exclusivity claim in its strongest form?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Two relations. E(t) in one of them and nowhere else."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The denial that E(t) weights integration, with an example.
-
-| Step | What I write |
+| Cell 1 | Cell 2 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Persistence control only — not an integration input" | "The current state reflects the best available integration of input, memory, simulation, and affect." |
 
-Why this is a valid example:
+Can both sentences be true of the same F(t), read word for word? Yes / No, because ______
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+A **source tension** is two passages in the manuscripts that cannot both be read literally; we report both, with sections, and say which reading the course uses and why.
 
-### Example one
+Passages to find in your copy:
 
-The case: The denial that E(t) indicates accuracy, with an example.
+| Passage | Section |
+|---|---|
+| "Persistence control only — not an integration input" | Core 2.1, first table |
+| "The current state reflects the best available integration of input, memory, simulation, and affect." | Core 2.1, second table (column: Illustrative description) |
+| "It does not contribute representational content to the integrated state and does not alter integration weighting." | Core 2.3 |
+| "Affective state is deliberately absent from this relation." | Core 2.5 |
+| "Affective intensity is not one of the integration function's arguments" | Exploratory 2.2 |
 
-What was there before: ____________________________________________________________
+**Disclosure-note frame**
+1. Passage A, quoted, with section.
+2. Passage B, quoted, with section.
+3. The reading we use.
+4. Why (a reason from the text).
+5. What remains uncertain.
 
-What happened: ____________________________________________________________
+## Worked example
 
-How they relate: ____________________________________________________________
+**Study Guide B** (invented): *In TFL, the current state combines input, memory, simulation and affect.*
 
-### Example two — this one is different
+Matches the second Core 2.1 table; conflicts with the first table, Core 2.3 and Core 2.5; does not disclose the conflict. Faithful to one cell, misleading about the Core as a whole. The disclosure note quotes both cells, follows Core 2.5 because it is the formal relation and three explicit statements agree, and says it is unclear what the second table meant by "and affect".
 
-The case: A statement that E(t) governs persistence, with no denials.
+**Not a tension:** Core 2.2 says "affective intensity is registered" within each cycle. Registered is not integrated; both statements can be true together.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+**Study Guide C** (invented): *The Core's two tables disagree about affect. So the fair answer is that affect counts a little in integration — less than input, memory and simulation, but not zero.*
 
-____________________________________________________________
+| Question | Guide C |
+|---|---|
+| Names both passages? | |
+| Gives sections? | |
+| Says which reading it uses? | |
+| Gives a reason from the text? | |
+| Adds anything neither passage says? | |
 
-What would have to change for it to count:
+Rewrite Guide C's second sentence: ______
 
-____________________________________________________________
+## On your own
 
-## My own work
+**Study Guide A** (invented): *In TFL, affect is not an input to integration; it only decides whether a simulation persists (Core 2.1, 2.3, 2.5).*
 
-**Instructions.** Write the three-part exclusivity claim and give one example of each denial.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Is Guide A accurate about the Core's declared rule? ______
+2. What does Guide A leave out? ______
+3. Write the sentence Guide A should add. ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most accounts of emotion say the opposite. The narrowness makes it testable."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 2 | Student Printout
+1. In which section, and which table, is the sentence that includes affect in integration?
+2. Which reading does the course use? Give one reason from the text.
+3. True or false, with a reason: Core 2.2's "affective intensity is registered" is a second source tension.

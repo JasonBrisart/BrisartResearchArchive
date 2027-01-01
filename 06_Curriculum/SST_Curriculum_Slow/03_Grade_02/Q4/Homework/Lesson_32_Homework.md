@@ -1,37 +1,29 @@
-# Lesson 32 Homework: A Careful Story Ending - Review
+# Lesson 32 Homework — The Bookmark and the Mole Books
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult at home: read each part aloud. The child points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Dara the dolphin and Milo the mole are back at the seaside library.
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (3 points)
 
-## 2. The task *(2 points)*
+Dara puts her bookmark in the blue whale book while Milo watches. Milo goes to the drinking fountain. While he is away, Dara moves the bookmark to the red crab book. Milo comes back.
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+Who-saw-it rule: A character knows something only if the story shows that character seeing it or hearing it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Where will Milo look for the bookmark first? [blue whale book] [red crab book]
 
-## 3. Explain it *(1 point)*
+Why? ______________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 (2 points)
 
-## 4. Carry forward *(1 point)*
+Milo says, "I think the library will have a book about moles, and I think I will take home 3 books." The library has a book about moles. Milo takes home 2 books. The story stops as they leave.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Tell a careful ending.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+This matched: ______________________________
+This did not match: ______________________________
+We still don't know: ______________________________

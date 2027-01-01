@@ -1,79 +1,26 @@
-# Lesson 19 Homework — The Return
+# Lesson 19 Homework — Fern And The Pool Sign
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 19 — The Return · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by circling or saying a short sentence for the adult to write.
 
----
+**The story.** Fern swims at the pool every Saturday, so she expected to swim there this Saturday. On Friday she read a sign on the pool gate: "Closed for cleaning on Saturday." Now Fern expects no swim on Saturday.
 
-## 1. Recall *(1 point)*
+Our class rule: **It is an update if the character noticed something new before changing. If nothing new was noticed, it is not an update.**
 
-Write the sentence Lesson 19 ended on, from memory:
+## Task 1 (2 points)
 
-> "We cannot tell which. That is an honest answer."
+**Adult reads:** "Fern changed from 'swim on Saturday' to 'no swim on Saturday'. Is that an update? What new thing did she notice?"
+**Child does:** circles **update / not an update** and says the new thing.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+**Adult reads:** "Someone says, 'Fern was wrong to expect a swim.' Make it a better sentence."
+**Child does:** finishes: "Fern expected ______ because ______. Then Fern noticed ______, so Fern updated to ______."
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Record the full sequence and write both possible explanations.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes both explanations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **Change Is Not Failure**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "On Sunday, Fern changes her mind about which lane she will swim in. She has not seen or heard anything new."
+**Child does:** circles **update / not an update**.

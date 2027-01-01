@@ -1,214 +1,80 @@
-# Lesson 5 Student Printout — Mapping Across A Lesson
+# Lesson 5 Printout — The Belief Prior
 
-**Grade 6** · Naming The System · **Quarter 1**
+**Grade 6** · Naming The System · **Quarter 1** · **45 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> *8:04 on a foggy morning at the Pier Road stop. A large pale shape is coming round the bend about 80 m away. It could be the number 12 bus or a delivery van. Mara has ridden the 12 from this stop for two years. Olu moved to Harbourtown last week. Mara says, "Here's the 12." Olu says, "That's a van."*
 
-## Today's question
+They see the same shape. Why do they say different things?
 
-**Mapping Across A Lesson: students map several moments from one continuous period?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **ambiguity** — input that fits more than one reading.
+- **belief prior** — a steady constraint, built up across many cycles, on which memories are brought forward and which simulations are formed when input is unclear; it is not a momentary variable, so it has no (t).
 
-My first answer to today's question:
+On a map, write the belief prior **once, above the table, in words** — only when the account shows one. Never give it a row, a column or a (t).
 
-____________________________________________________________
+**Remembered fact or belief prior?** Not by the word *always*. A general fact remembered because it matters now is Minfo(t). It is a belief prior only when the account shows a long-held view steering an unclear reading.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Mara** — Belief prior: *the 12 is always the first vehicle round the bend after 8:00.*
+**Olu** — Belief prior: *none shown in the account.*
 
-Why:
+| | Mara | Olu |
+|---|---|---|
+| Input(t) | large pale shape at about 80 m in fog | the same |
+| Minfo(t) | yesterday's 12 came round the bend at 8:05 | two white delivery vans passed this stop on Monday morning |
+| Sim(t) | the 12 is coming | a van is coming |
+| E(t) (classroom convention, not a manuscript value) | low | low |
+| F(t) | pale shape, 12 came yesterday, 12 expected — step to the kerb, pass ready | pale shape, vans on Monday, van expected — stay back from the kerb |
 
-____________________________________________________________
+1. Same Input. 2. It fits two readings — ambiguous. 3. Mara's long-held view steers which memory comes forward and which expectation forms. 4. Olu has none in the account, so his expectation follows the memory he has.
 
-## Words I need today
+**8:06:** the shape comes out of the fog — a white van with HARBOUR LAUNDRY on its side. Now the input fits one reading. Both read *van*.
 
-**Input(t)** — sensory evidence available in the current window.
+Not an example: a map with an extra row headed "Belief" that says *I think it's the 12*. That is this moment's expectation (already in Sim(t)), and a row means a new entry every moment.
 
-My own example: ____________________________________________________________
+## Practice
 
-**Minfo(t)** — retrieved memory content active in the window.
+Momentary entry or belief prior? If momentary, which variable?
 
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can do it for other people, from what they tell you."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Four maps from the last twenty minutes, in order.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student estimating how many windows fell between their maps.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Four maps drawn from four different days.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four mapped moments from within the session, in order.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Statement | Momentary (which?) or belief prior | Reason: it belongs to ______ (this one moment / many moments) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Mara sees a pale shape in the fog. | | |
+| 2 | Mara holds that the 12 is always the first vehicle round the bend after 8:00. | | |
+| 3 | Mara remembers yesterday's 12 arriving at 8:05. | | |
+| 4 | Olu expects a van. | | |
+| 5 | Over two years of mornings, Mara's view about the 12 has become settled, and it shapes what she expects whenever the road is hard to see. | | |
+| 6 | Mara feels calm. | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+> *During the school play rehearsal, a dull thud comes from the dark stage-left wings. It could be the curtain counterweight settling, or a piece of scenery falling over. Tam has worked on stage crew for three years and holds that a thud from stage left in this scene is always the counterweight settling. Nico, who moved to Harbourtown at the start of the school year, joined the crew this week; he remembers a scenery flat toppling over on Tuesday. Tam expects the scene to carry on without a stop. Nico expects someone to shout that scenery has fallen.*
 
-____________________________________________________________
+1. What Input(t) do Tam and Nico share? ______________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+2. Write Tam's belief prior the way it goes on a map:
 
-____________________________________________________________
+Belief prior: ______________________________________________________________
 
-### My work is complete when
+3. Why does the same input lead to different Sim(t) entries? (two sentences)
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________________
 
-## Compare with a partner
+______________________________________________________________________
 
-My partner's idea:
+4. What change to the input would make Tam's belief prior matter less?
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Four moments in twenty minutes. There were thousands."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 5 | Student Printout
+1. *Kofi remembers the umpire's call last match.* Momentary entry or belief prior? ______________
+2. *Kofi holds that this umpire never calls a let on the first serve.* ______________
+3. A belief prior matters most when input is: clear / unclear (circle one)

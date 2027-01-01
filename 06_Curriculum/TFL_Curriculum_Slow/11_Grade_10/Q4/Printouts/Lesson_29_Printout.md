@@ -1,214 +1,82 @@
-# Lesson 29 Student Printout — Explaining The Guarantees
+# Lesson 29 Printout — Explaining the Gate Accurately
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Can both of these sentences be true of the Core? Give the section that decides.
 
----
-
-## Today's question
-
-**Explaining The Guarantees: students explain guarantees and their limits to somebody else?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
+> S2. Feelings are one of the ingredients: each moment's state is a mix of what you see, what you remember, what you expect and how strongly you feel.
+> S4. What feelings do, according to the Core Edition, is decide whether an expectation is carried into the next cycle or let go.
 
 ____________________________________________________________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- **Overclaim:** a statement that attributes to TFL more than either edition says.
+- Three moves per sentence: **Where is it?** (Core · Exploratory only · classroom convention · neither) → **Accurate sentence** → **Opposite-error check**.
+- Three tests: a **number with no source**; a **promise word** (always, never, guarantees, every); a **big topic** (identity, groups, consciousness, treatment) — check Core 5.4.
+- Core 5.4 also says what TFL does not do at all: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." Exploratory 5.0 says the same, so TFL presented as advice or treatment is an overclaim for both editions.
+- Do not overcorrect: affect works through the persistence route. It is absent from integration, not absent from the loop.
 
-Why:
+## The Harrow Quay Gazette — ‘Ask the Harbour Science Desk’ (invented column)
 
-____________________________________________________________
+> S1. The Temporal Feedback Loop describes thinking as a loop that runs in repeated cycles: in each one, what we sense, what we remember and what we expect are combined into a current state, which is carried forward.
+> S2. Feelings are one of the ingredients: each moment's state is a mix of what you see, what you remember, what you expect and how strongly you feel.
+> S3. The theory says each cycle lasts about a fifth of a second.
+> S4. What feelings do, according to the Core Edition, is decide whether an expectation is carried into the next cycle or let go.
+> S5. And because feelings always fade, the theory promises that every loop closes in the end.
+> S6. Feelings can only get so strong: the theory sets a maximum, so a loop can never run away.
+> S7. Like any good machine, the loop is predictable: give it the same inputs and the theory guarantees the same output every time.
+> S8. TFL also explains how identity forms: repeated expectations about ourselves become who we are.
+> S9. An expectation that went quiet can return later; the Core expects this to depend on how intense it was and how closely the later situation matches the first.
 
-## Words I need today
+## Section finder
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
+Core 2.1 (variables; windows; both tables) · Core 2.3 (affect only a persistence condition) · Core 2.5 (the two relations; "only as a notational summary") · Core 3.1 (three regimes) · Core 3.2 (delayed reentry, two factors) · Core 5.4 (what TFL does not explain, and does not prescribe) · Exploratory 3.4 (escalation) · Exploratory 4.3 (identity convergence) · Exploratory 5.0 (open problems)
 
-My own example: ____________________________________________________________
+## Worked example — S2
 
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now it would tell you something either way."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An explanation covering both promises and refusals.
-
-| Step | What I write |
+| Move | Working |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Where is it? | Not in the Core's declared rule. Core 2.5: "Affective state is deliberately absent from this relation." Core 2.3: affect "does not contribute representational content to the integrated state". (One Core 2.1 table line mentions affect; the course follows 2.3 and 2.5.) |
+| Accurate sentence | *Each cycle combines what is sensed, what is remembered and what is expected into a current state. Feelings are not part of that mix; in the Core, their job is to decide whether an expectation is carried into the next cycle (Core 2.3, 2.5).* |
+| Opposite-error check | The correction names what feelings do; it does not say they do nothing. |
 
-Why this is a valid example:
+**Overcorrection (not acceptable):** *TFL says feelings have no effect on what we think.* A carried simulation changes the next cycle's state, so affect can shift later interpretation.
 
-____________________________________________________________
+## Practice — S3, S5, S7
 
-## Guided practice
+| Sentence | Where is it? | Accurate sentence | Section | Opposite-error check |
+|---|---|---|---|---|
+| S3 | | | | |
+| S5 | | | | |
+| S7 | | | | |
 
-### Example one
+## On your own
 
-The case: A listener asking why it does not promise resolution.
+1. Correct S6 and S8 in the same table format.
 
-What was there before: ____________________________________________________________
+| Sentence | Where is it? | Accurate sentence | Section | Opposite-error check |
+|---|---|---|---|---|
+| S6 | | | | |
+| S8 | | | | |
 
-What happened: ____________________________________________________________
+2. S1, S4 and S9: leave or change? One reason each. ______________________________
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An explanation listing only the guarantees.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Explain to a buddy; record the hardest question.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+3. Explainer for a Grade 9 reader (120–150 words). Frame: *what each cycle combines · what feeling does · one thing the Core does not promise · one Exploratory-only claim, labelled · sections in brackets.*
 
 ____________________________________________________________
 
 ____________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
 ____________________________________________________________
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
 ____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The refusals surprise people more than the promises."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 29 | Student Printout
+1. Correct in one sentence, with a section: *TFL explains why whole crowds start to feel the same way.* ______________________
+2. A student corrects S2 to *feelings do nothing in TFL*. What is wrong with that correction? ______________________
+3. Name one of the three tests for spotting an overclaim. ______________________

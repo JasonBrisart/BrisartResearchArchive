@@ -1,210 +1,73 @@
-# Lesson 15 Student Printout — Fixing A Trace
+# Lesson 15 Printout — Is It In The Story?
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every story and card. The child points to story lines, draws "?", or says (the adult writes the words down exactly).
 
----
+## Opening problem — "Lulu and the Watering Can"
 
-## Today's question
-
-**Fixing A Trace: students repair a trace that was marked?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Checking somebody else is how you learn to check yourself."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Adding the missing memory to the because half.
-
-| Step | What I write |
+| Picture | Adult reads |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Lulu walking into her garden | "Lulu goes into her garden." |
+| Lulu's wing on the soil | "She touches the soil. It is dry and dusty." |
+| Thought bubble: last week, dry soil and drooping flowers | "Last week the soil was dry like this, and her flowers drooped." |
+| Lulu looking at her flowers | "Lulu looks at her flowers. She thinks: 'My flowers will droop if I don't water them.'" |
+| Lulu holding a green watering can | "Lulu picks up the watering can." |
 
-Why this is a valid example:
+Bruno says: "Lulu expects that because she read a flower book!" Where is the flower book?
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+A source must be something **the story gives**. Point to the line. If you cannot point to it, mark it **?** and find the real source. Different words with the same meaning are fine.
 
-### Example one
+## Worked example — Bruno's trace
 
-The case: Replacing a wish with a genuine expectation.
+| Notice | Remember | Expect |
+|---|---|---|
+| the soil is dry and dusty ✓ | ~~Lulu read a flower book~~ **?** | the flowers will droop unless they are watered |
 
-What was there before: ____________________________________________________________
+Real Remember source: last week the soil was dry like this, and her flowers drooped.
 
-What happened: ____________________________________________________________
+Not a "?": "Last week Lulu's flowers flopped over when the soil was dry." (The story says "drooped": same meaning.)
 
-How they relate: ____________________________________________________________
+## Practice — "Pip at the Bakery Window"
 
-### Example two — this one is different
+| Adult reads |
+|---|
+| "Pip stands at the window of Fennel's Bakery. He sees Mr Fennel take a tray of buns out of the oven. Yesterday, when the first tray came out, Mr Fennel gave Pip a warm bun. Pip expects a warm bun." |
 
-The case: Arguing that the marker misread it, without changing anything.
+Tess's trace:
 
-Is this an example of today's idea?    YES  /  NO
+| Notice | Remember | Expect |
+|---|---|---|
+| Mr Fennel takes a tray out of the oven | Pip had a bun at his birthday party | a warm bun |
 
-What is missing:
+Sentence starter: "I put '?' on ______ because the story does not say it. The real source is ______."
 
-____________________________________________________________
+## On your own — "Nia at the Red Light"
 
-What would have to change for it to count:
+| Adult reads |
+|---|
+| "Nia drives the Number 4 bus to the corner by the park. The traffic light turns red. Nia remembers that the light at this corner stays red for a long time. Nia expects a long wait." |
 
-____________________________________________________________
+Bruno's trace:
 
-## My own work
+| Notice | Remember | Expect |
+|---|---|---|
+| The traffic light turns red | Nia is a slow driver | a long wait |
 
-**Instructions.** Each student repairs every marked trace and says what changed.
+| Adult reads | Child does |
+|---|---|
+| "Draw '?' on the card the story does not give." | Draws "?". |
+| "What is the real source?" | Points to the story line or says it. |
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Fixing is part of the work."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 15 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Bruno says Lulu expects the flowers to droop because she read a flower book. Is that in the story?" | Thumbs up (in the story) / thumbs down (made up) |
+| 2. "Point to the real Remember source." | Points: [last week the dry soil and drooping flowers] / [Lulu's watering can is green] |

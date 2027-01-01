@@ -1,37 +1,33 @@
-# Lesson 24 Homework: Sampling External Feedback - Review
+# Lesson 24 Homework — Two Volunteers at the Chess Club
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Ravensby Chess Club has two volunteers who greet people at the door. Before each group arrives, each volunteer writes an expected warmth score; a second helper scores the group with the warmth anchors.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+| Ledger | Context | Comparable rounds | Matches | Scale |
+|---|---|---|---|---|
+| Sabine | the club's busy open day, many first-time visitors | 10 | 7 | warmth 1–5 |
+| Theo | a quiet Tuesday practice, regular members only | 3 | 3 | warmth 1–5 |
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Proportions (2 points)
 
-## 2. The task *(2 points)*
+Sabine: ______ ÷ ______ = ______%   Theo: ______ ÷ ______ = ______%
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 2 — Is it fair? (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Give two reasons why "Theo is better at expecting than Sabine" does not follow from these ledgers.
 
-## 3. Explain it *(1 point)*
+1. _______________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+2. _______________________________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 3 — A conclusion that stays inside the records (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Write one sentence that gives both proportions with their numbers of rounds and contexts, and claims nothing beyond them.
 
-## How this is marked
+_______________________________________________________________
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+_______________________________________________________________

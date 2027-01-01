@@ -1,214 +1,73 @@
-# Lesson 30 Student Printout — The Year In Reconstructions
+# Lesson 30 Printout — Moments In Old Stories
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+These fables were first told long ago. We use our own short retellings, which keep to the usual events of each fable.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**The Tortoise and the Hare (our retelling).** The Hare laughed at the slow Tortoise and agreed to a race. The Hare ran so far ahead that the Tortoise was out of sight, so he lay down under a tree for a nap. When he woke, he looked down the road and saw the Tortoise only a few steps from the finish line. He remembered that he had been so far ahead the Tortoise was out of sight. Now he knew he would lose unless he ran at once. He leapt up and ran as fast as he could, but the Tortoise crossed the line first.
 
-## Today's question
+Can we make a moment card for the Hare when he wakes up? Which line will be easiest? ______________
 
-**The Year In Reconstructions: students review the year using their own work?**
+## Key idea
 
-## What I think before the lesson
+For lines 2, 3 and 4 ask: **does the fable tell us this?**
 
-Answer this **before** your teacher explains anything.
+- Yes → write it and highlight the fable's words.
+- No → write **?**. Never a guess.
 
-My first answer to today's question:
+Line 5 is our own words for the one combined moment, made from lines 2–4 and fitting what the character does next.
 
-____________________________________________________________
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. If any of lines 2–4 is ?, write "forward check: not complete — line n is ?".
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Moment card | The Hare | Told by the fable? |
+|---|---|---|
+| 1 Who and when | the Hare, when he wakes from his nap | told |
+| 2 Noticed | the Tortoise only a few steps from the finish line | told |
+| 3 Remembered | he had been so far ahead the Tortoise was out of sight | told |
+| 4 Expected | he will lose unless he runs at once | told |
+| 5 Right now | "Run — now!" | our words; fits "He leapt up and ran" |
 
-Why:
+Forward check: pass.
 
-____________________________________________________________
+**Not like this:** a card for the Tortoise with remembered "slow and steady wins the race". That is the fable's lesson for readers. The story never says the Tortoise remembered it, so line 3 is ?.
 
-## Words I need today
+## Practice
 
-**right now** — everything combined into the moment you are actually having.
+**The Boy Who Cried Wolf (our retelling).** A shepherd boy watched the sheep on the hill above the village. One day, for fun, he shouted "Wolf! Wolf!" The villagers grabbed sticks and ran up the hill, expecting to chase a wolf away. There was no wolf, and the boy laughed. A few days later he did the same thing, and again there was no wolf. Then one evening a real wolf came. The boy shouted "Wolf! Wolf!" The villagers heard him. They remembered the two times he had tricked them. They thought it was another trick, and they stayed at their work.
 
-My own example: ____________________________________________________________
+| | First cry | Third cry |
+|---|---|---|
+| 1 Who and when | the villagers, when they hear the boy's first cry | the villagers, when they hear the boy's cry on the evening the wolf comes |
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | | |
 
-**combine** — three things arriving together as one.
+1. Which line is the same on both cards? ______
+2. Which told line makes the two moments different? ______
+3. Forward check for the first cry: ______________________________
 
-My own example: ____________________________________________________________
+## On your own
 
-**decompose** — taking a moment apart to see what built it.
+**The Ant and the Grasshopper (our retelling).** All summer the Ant carried grain to her nest, while the Grasshopper sang in the sun. Then winter came. The Grasshopper looked around and saw the fields covered in snow, with not one grain left. He knew he would go hungry unless someone helped him. So he went to the Ant's door to ask for food.
 
-My own example: ____________________________________________________________
+| Moment card | The Grasshopper, when he looks around in winter | Told or ? |
+|---|---|---|
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | | our words |
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The question is the useful output."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Lesson 2 reconstruction beside a Lesson 23 one.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing their early work had no evidence column.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reviewing only the most recent reconstructions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Order their own work by term and compare an early one with a late one.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Forward check: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**The Dog and His Reflection (our retelling).** A dog carrying a bone crossed a bridge over a stream. He looked down and saw another dog in the water, with a bigger bone. He thought he could grab the bigger bone. He snapped at it — and his own bone fell into the stream.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Look at the difference between the first and the last."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 30 | Student Printout
+1. What goes on the dog's line 2 (noticed), at the instant he looks down? ______________________
+2. What goes on his line 3 (remembered)? ______________________

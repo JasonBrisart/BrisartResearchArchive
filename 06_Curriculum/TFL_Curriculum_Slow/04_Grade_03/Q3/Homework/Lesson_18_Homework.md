@@ -1,79 +1,27 @@
-# Lesson 18 Homework — Strong And Weak Lines
+# Lesson 18 Homework — The Paint Pot
+**Grade 3** · Right Now · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 3**
-**Follows:** Lesson 18 — Strong And Weak Lines · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story. Use only what the story tells you.
 
-Name: ______________________   Date set: ________   Due: ________
+> At art club on Monday, Sunny is painting a boat. A pot of blue paint tips over, and blue paint runs across the table towards her boat picture. "Paint on this table always runs to the end by the sink," she remembers. Sunny grabs a sponge and pulls her picture to the edge of the table. "Save the boat!" she thinks.
 
----
+Grades: **strong** = the story says the line in its own words or shows it in a record. **weak** = the story only hints at the line, so we have to guess one step. **?** = nothing to point at.
 
-## 1. Recall *(1 point)*
+## Task 1 (4 points)
 
-Write the sentence Lesson 18 ended on, from memory:
+Grade each line strong, weak or ?.
 
-> "Some lines are better supported than others."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Rank the five lines of their own reconstruction from strongest to weakest.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student ranks all five and justifies the weakest
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Evidence From Somebody Else**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | Grade |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) Noticed: blue paint running across the table towards her picture | |
+| (b) Remembered: paint on this table always runs to the end by the sink | |
+| (c) Expected: the paint will reach her picture | |
+| (d) Expected: her picture will be chosen for the wall display | |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+Give the reason for your grade for line (c). Say what the story shows and what we have to guess.
+
+______________________________________________

@@ -1,83 +1,75 @@
-# Lesson 27 Student Printout: Carrying a Revised Expectation Forward - Compare
+# Lesson 27 Printout — Clinical Sections as Claims
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+**Class rule.** We study what the manuscript proposes. We never apply SST to any real person, including anyone in this room, anyone we know, or anyone in the news, and we never use it to diagnose, explain, advise or treat anyone. Clinical words appear only inside quotations from the manuscript or after "SST … proposes". Invented characters are never given a clinical label either.
 
-What persists into the next encounter?
+## Opening problem
 
-## What I think before the lesson
+> *Comment A (invented website comment):* ‘SST proves anxious people overreact to feedback.’
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+List everything wrong with this sentence. Do not mention any real person.
 
-## Words I need today
+____________________________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+A **claim about the text** is a sentence that reports what the manuscript proposes, with its section and status, without applying it to any person. It has four parts: **section · what it proposes · kind of sentence · status**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Honest verbs: proposes · predicts · hypothesises · interprets as. Overclaiming verbs: proves · shows · explains why · is.
 
-## Worked example : we do this together
+The manuscript's words you will need:
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- SST 1.0: "SST has immediate implications for understanding identity disorders, social anxiety, conformity, and the formation of group-based identities."
+- SST 4.2 Interpretation: "Social anxiety reflects a hyperactive prediction error signal, where small deviations between expected and actual feedback are amplified affectively." Prediction: "heightened activity in brain regions associated with affective error detection"
+- SST 4.4 Interpretation: "Dissociation arises when internal simulations become uncoupled from real-time feedback due to overload, trauma, or conflicting roles."
+- SST 4.7 Interpretation: "Psychotherapy can function by introducing novel emotional feedback patterns that update maladaptive simulations." Prediction: "a measurable shift in the client’s affective prediction maps"
+- SST Appendix C.3 (a clinical measure named in a proposed design): its goal is to "Quantify the affective learning rate"; its hypothesis links a higher α to "trait anxiety".
+- SST Appendix C.4: compares two groups, "high vs. low dissociation, measured via DES-II scale".
+- Appendix C closing: "These paradigms provide a foundation for empirical validation of SST"
+- SST 5.1: "has not yet been validated through direct neural tracing studies"
+- SST 5.5: "has not yet been formally tested under conditions of identity disruption"
 
-## Guided practice
+## Worked example
 
+Comment A rewritten:
 
+*SST 4.2 proposes that social anxiety reflects a "hyperactive prediction error signal"; this is an interpretation with a brain-activity prediction, and the manuscript reports no result for it (Appendix C proposes designs only); SST 5.1 adds that the model "has not yet been validated through direct neural tracing studies".*
 
-### Example one
+**Not like this:** *‘SST 4.2 says that Pell's nervousness before his first show is amplified prediction error, though this has not been tested.’* It applies a clinical interpretation to a character. A status sentence does not repair that.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Status table. Word bank: interpretation · prediction · proposed test · no test reported · proposed only, no results.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Starter: *SST … proposes …; the manuscript reports …*
 
-## My own work
+| Section | What it proposes (exact words) | Kind of sentence | What the manuscript reports about testing |
+|---|---|---|---|
+| SST 4.2 | | | |
+| SST 4.4 | | | |
+| SST 4.7 | | | |
+| SST Appendix C.4 | | | |
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Rewrite each invented comment as a claim about the text: section, what it proposes (one short quotation), status with a section, and no person.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+> *Comment B:* ‘SST's dissociation experiment can sort any office into people who dissociate and people who don't.’
 
-## Compare with a partner
+____________________________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+> *Comment C:* ‘Therapists should all use SST, because SST shows how therapy works.’
 
-## What my work showed
+____________________________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+> *Comment D:* ‘SST explains why people with a big online following get anxious when strangers recognise them in the street.’
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+____________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which is a claim about the text? (a) *SST 4.7 proposes that psychotherapy can work by introducing novel emotional feedback patterns; the manuscript reports no test.* (b) *Ilse's coach is doing a kind of therapy when he gives steady feedback.* ______
+2. The status of Appendix C.4, in the manuscript's own terms: ______________________________
+3. A quotation from SST 5.1 or 5.5 that a status statement could use: ______________________________

@@ -1,79 +1,42 @@
-# Lesson 10 Homework — Where Belief Comes From
+# Lesson 10 Homework — A Prior Across Many Cycles
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
-**Follows:** Lesson 10 — Where Belief Comes From · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Silas Brent has kept the toll gate on the old Ashby turnpike road for fifteen years. Over those years he has come to hold a firm view: the quarry lorries never come through on Sundays. At 10:05 one Sunday he hears a rumble from the direction of the quarry road, and his memory of last Sunday's empty road comes to mind.
 
-Name: ______________________   Date set: ________   Due: ________
+The timeline has three levels: **window** (the entries of one window) · **episode** (a run of windows about one event) · **weeks and years** (what holds across many episodes).
 
----
+## Task 1 — Place it on the timeline (2 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 10 ended on, from memory:
-
-> "Beliefs are built too. They are just built slower."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Trace three of their own beliefs to a source and rate each one's stability.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student traces three beliefs to sources
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Belief Versus Expectation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Item | Level |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (i) a rumble from the quarry road at 10:05 on Sunday | |
+| (ii) Silas's memory of last Sunday's empty road, brought forward at 10:05 | |
+| (iii) ‘the quarry lorries never come through on Sundays’ | |
+| (iv) one Sunday morning's watch at the gate, about 50 windows | |
 
-You may revise and resubmit this once.
+## Task 2 — Which edition says it? (2 points)
+
+**Sort rule** (classroom rule): **Core says** if the Core states it (whether or not the Exploratory Edition also does) · **only the Exploratory Edition claims** if only that edition states it · **neither** otherwise.
+
+**Source box.** Every statement below that either edition makes is made in one of these passages.
+1. Core 2.1 (Belief prior bullet): "a stabilized, affectively reinforced constraint on retrieval and simulation under ambiguity, operating across cycles rather than within any single one."
+2. Core 2.1 (first table, Belief prior row, Role): "Cross-cycle constraint, not a momentary variable"
+3. Core 4.2 (Simulation constraint bullet): "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+4. Exploratory 2.5: "Belief is not a momentary signal computed fresh on every cycle; it is a stabilized, affectively reinforced constraint that operates across cycles rather than within any single one of them."
+
+| Statement | Core says / only the Exploratory Edition claims / neither | Section (if any) |
+|---|---|---|
+| (a) Belief is not a momentary signal computed fresh on every cycle. | | |
+| (b) Two people who hold the same belief prior always form the same simulation. | | |
+| (c) Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity. | | |
+| (d) A toll-gate keeper's prior about lorries is fixed for good after his first month in the job. | | |
+
+## Task 3 — No (t), no column (1 point)
+
+Silas's prior was built over fifteen years. Explain in one or two sentences why it still has no (t) and gets no column in a record of his Sunday morning, and say where it is written instead.
+
+______________________________________________________________________
+
+______________________________________________________________________

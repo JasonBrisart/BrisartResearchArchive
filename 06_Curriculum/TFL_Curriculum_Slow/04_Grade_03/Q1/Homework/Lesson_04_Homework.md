@@ -1,79 +1,30 @@
-# Lesson 4 Homework — Right Now Somewhere Else
+# Lesson 4 Homework — A Shape in the Fog
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 4 — Right Now Somewhere Else · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Unclear:** noticed in a way that could be more than one thing.
 
-Name: ______________________   Date set: ________   Due: ________
+Quinn is walking past the Brookfield Park pond on a foggy Sunday morning. Through the fog she sees a pale shape floating near the reeds. It could be a white duck or a floating plastic bag. Quinn remembers that the white ducks sleep by the reeds every morning. She expects the shape to paddle away when she gets close. "A sleepy duck — I'll tiptoe past," she thinks.
 
----
+A few minutes later the fog lifts. Now Quinn can see a white plastic bag caught on the reeds.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 4 ended on, from memory:
+Why is Quinn's first noticing *unclear*? What decided what she expected?
 
-> "It works anywhere, not only at your desk."
+______________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+When the fog lifts, which line of Quinn's card changes first? ______
 
-## 2. The task *(2 points)*
+Write her new line 2: ______________________________________
 
-A five-line reconstruction built in the new space, on the spot.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Someone says: "Before the fog lifted, Quinn did not know whether the duck would wake up, so her noticing was unclear." Is that the right reason to call it unclear? Write yes or no and one reason.
 
-**Your teacher is looking for:** every student completes five lines in the new setting
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Right Now, Just Now**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

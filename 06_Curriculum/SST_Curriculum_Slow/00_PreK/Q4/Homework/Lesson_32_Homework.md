@@ -1,19 +1,11 @@
-# Lesson 32 Home Activity: A Careful Story Ending - Review
+# Lesson 32 Home Play — An End-of-Year Note
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What matched? What do we still not know?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+This year the class played with puppets about guessing, finding out, trying again, jobs in pretend games, new places and careful endings. There is no home play to do. If a grown-up at home would like a holiday game with a soft toy:
 
-## 2. Do this together
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
-
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+- Hide a spoon under a cup. The toy guesses what is under it before anyone lifts the cup.
+- Take the toy to two places. Does it do the same thing in both?
+- Stop a toy story halfway and say: "We don't know yet."

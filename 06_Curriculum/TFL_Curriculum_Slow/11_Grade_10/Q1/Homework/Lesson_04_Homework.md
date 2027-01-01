@@ -1,79 +1,20 @@
-# Lesson 4 Homework — The Gate Under Pressure
+# Lesson 4 Homework — Bias Through Persistence
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 4 — The Gate Under Pressure · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Classroom conventions, not manuscript values: weights 0.5/0.3/0.2; Sim carried if and only if E ≥ 4.
 
-Name: ______________________   Date set: ________   Due: ________
+**Alder Row bus depot** (invented). Nadia, the controller, forms expectations about whether the 7:15 bus will run full (0–10 scale). In cycle 2, Input(2) = 7 and Minfo(2) = 3. The simulation formed in cycle 1 was 9. If it is not carried, the fresh simulation in cycle 2 is 4.
 
----
+## Task 1 — Two versions (2 points)
 
-## 1. Recall *(1 point)*
+Compute F(2) when E(1) = 6 and when E(1) = 3. Show the gate decision.
 
-Write the sentence Lesson 4 ended on, from memory:
+## Task 2 — Where E acts (1 point)
 
-> "Write that observation down. It returns in Grade 12 and in college."
+Draw or describe the two-column trace and mark where E acted and where F(2) moved.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — A comparison with no difference (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write the deciding observation after all three have presented.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes a specific deciding observation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **The Mediation Defence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Now compare E(1) = 5 with E(1) = 9. Compute F(2) for both. Explain the result without saying that E "does not matter".

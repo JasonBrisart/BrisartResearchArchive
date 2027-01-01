@@ -1,79 +1,27 @@
-# Lesson 11 Homework — The Strongest Cell
+# Lesson 11 Homework — Lulu Okafor's New Queen
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 11 — The Strongest Cell · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lulu Okafor keeps bees at the Fernmouth Allotments. One of her hives has a new queen. An invented record:
 
-Name: ______________________   Date set: ________   Due: ________
+> `Sim(t)`: 'the new queen will begin laying eggs before Sunday'. Written on Wednesday, before any frame was checked. Stayed active for 6 windows. Outcome record: the first eggs were found on the following Tuesday.
 
----
+A neighbour reads the record and writes: 'Lulu's expectation stayed active for 6 windows, so she must have been right about the eggs.'
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 11 ended on, from memory:
+What is wrong with the neighbour's reasoning? Name the premise it ignores and say what the outcome record shows.
 
-> "Wrong and stuck. That is why the distinction matters."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Sort each statement: **does work** in the argument "a run is not, by itself, evidence of accuracy", **true but does no work**, or **false**. Give a section or rule for (a), (b) and (d).
 
-____________________________________________________________
+(a) Whether a simulation is carried into the next window depends on E(t).
+(b) E(t) is combined with input and memory to make F(t).
+(c) Lulu's record was written on a Wednesday.
+(d) An entry's accuracy is decided by comparing what it says with the outcome record.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Write a paragraph on their own inaccurate-persisted entries with the E(t) rating of each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes about at least two entries from that cell
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **The Other Diagonal**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one bounded conclusion about Lulu's record.

@@ -1,15 +1,43 @@
-# Scoring Guide: Quarter 2 Project
+# Quarter 2 Project Rubric — The Treehouse Club Reply Chart
 
-Teacher only. Target outcome: Compare two stated expectations without judging the characters.
+**Grade 1** · Different Guesses · **Quarter 2** · **25 points**
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses new material from this quarter or level | 5 | A new fictional case or hypothetical design, not a copied worked example |
-| Demonstrates the target outcome | 10 | The distinction is performed in an inspectable record |
-| Reasoning shown | 5 | Evidence and inference are explicitly connected |
-| Records made during the work | 3 | Initial response and labeled revisions retained |
-| Names what the work does not show | 2 | A specific excluded conclusion with its missing evidence |
-| Total | 25 | |
+Teacher only.
 
-## Commonest shortfall
-A theory label substitutes for evidence. Ask for the record supporting the claim. Preserve an indeterminate answer when warranted. A contrary conclusion can earn full credit. An accurate prediction receives no extra points.
+**Scoring.** Score each child from that child's own reply chart and the adult's notes on that child alone (spoken sentences written down one-to-one, behind a folder screen). Nothing said to the group is scored. One supported reattempt is allowed on any criterion, one-to-one, before the project is handed in: the adult re-reads the relevant part of the story and the task and says only "Listen again and show me your answer." The better result counts.
+
+## Task summary
+
+The child makes a reply chart for Juniper the Squirrel's four treehouse invitations: sorts five guess cards (four about someone, one about a thing), records each reply in the four ways, says a saw-or-heard sentence for each puppet and places Juniper's "Blossom doesn't want to come" as thinks it means, marks each guess (with the every-part rule for Pinecone and no answer yet / can't tell yet for Twig), and tallies the marks. It assesses Lessons 9–12 and 14–16. All answers may be pointed, stuck, drawn or said and scribed; mark the idea only. The rules are applied exactly as taught: every-part rule (Lesson 14), no answer yet gets can't tell yet (Lesson 12), one tally mark per guess with rows adding to the number of guesses (Lesson 16).
+
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Guess cards sorted (Lesson 9) | 4 | The four "Moss / Pinecone / Blossom / Twig will…" cards are in the Guess column (2) and "The party cake will be chocolate" is set aside as about a thing (2) | Three of the four about-someone cards placed (1) and the cake card set aside (2) = 3; or all four placed but the cake card also put in the chart (2) | The cake card treated as about someone and one or more reply cards set aside (0–1) | 0: no sorting done |
+| Replies recorded in the four ways (Lesson 10) | 6 | Moss, Pinecone and Blossom each have all four boxes right, including "at once" for Moss and Pinecone and "waited a long time" for Blossom (2 each) | For each of the three puppets, 2–3 of the four boxes right earns 1 of that puppet's 2; a typical partial is the waiting box left empty for Moss and Pinecone (4) | Only the words box filled for each puppet, or replies squashed to "yes / no" (Blossom's written as "no") (0–2) | 0: four-way boxes not filled |
+| Saw or heard kept apart from Juniper's sentence (Lesson 11) | 5 | Blossom's saw-or-heard sentence says what a camera or microphone could catch ("Blossom waited, then sang 'Maybe tomorrow'") (2); Juniper's "Blossom doesn't want to come" circled as thinks it means (2); reason: a camera can't see "doesn't want" / Blossom said "maybe tomorrow" (1) | Juniper's sentence placed correctly but Blossom's own sentence contains a meaning word ("Blossom sang sleepily") (3–4); or no reason given (4) | Juniper's sentence circled as saw or heard, or Blossom's sentence is "Blossom doesn't want to come" (0–1) | 0: part not attempted |
+| Twig kept as no answer yet / can't tell yet (Lessons 12, 16) | 5 | Twig's reply recorded as "no answer yet" (2); Twig's mark "can't tell yet" (1); tally shows match 1, not a match 2, can't tell yet 1, adding to 4 (2) | Twig's reply and mark right but the tally miscounts one row, or the rows do not add to 4 (3); tally right but Twig's reply box left blank (3) | Twig recorded as "no" and marked "not a match", with the tally match 1, not a match 3 (1 for a tally that still adds to 4, otherwise 0) | 0: no Twig row and no tally |
+| Every-part rule applied to Pinecone (Lesson 14) | 5 | Pinecone's mark "not a match" (3); missing part named: the nuts / he brought berries, not nuts (2) | Mark "not a match" but the missing part not named (3); or the missing part named but the mark left as "match" (2) | "Match, because he said yes" with no part named (0); naming "yes" as the missing part (0) | 0: part not attempted |
+
+## Reference values
+
+| Card | Words | Face | Doing | Waiting | Saw or heard (example) | Mark |
+|---|---|---|---|---|---|---|
+| Moss will say yes. | "Yes!" | big smile | nods | at once | "Moss said 'Yes!' and nodded." | match |
+| Pinecone will say yes and bring nuts. | "Yes!" | smiles | arrives carrying a basket of berries | at once | "Pinecone said 'Yes!' and brought berries." | not a match (missing part: nuts) |
+| Blossom will say no. | sings "Maybe tomorrow." | eyes half closed | stays on her branch | waited a long time | "Blossom waited, then sang 'Maybe tomorrow.'" | not a match (she did not say no) |
+| Twig will say yes. | no answer yet | no answer yet | no answer yet | no answer yet | "Twig's invitation is stuck on a branch. Twig has not seen it." | can't tell yet |
+
+- Set aside: "The party cake will be chocolate" (a thing: we find out by looking at the cake).
+- Juniper's "Blossom doesn't want to come": thinks it means. The story shows Blossom waiting and singing "Maybe tomorrow"; it does not show what she wants.
+- Tally: match | (1), not a match || (2), can't tell yet | (1); 1 + 2 + 1 = 4.
+- Accepted wording: any words with the same meaning; for Twig's four boxes, one "no answer yet" across the row is enough. Blossom's mark is "not a match" because her words were "Maybe tomorrow", not "no"; a child who says "she didn't say no, she said maybe tomorrow" shows exactly the Lesson 10 and 13 reasoning.
+- Not scored: whether any guess "should" have been made, and anything about which friend the child would invite.
+
+## Use of results
+
+- Low on card sorting: Lesson 9 Non-example and Support (gesture cards).
+- Low on four ways (especially empty waiting boxes or Blossom squashed to "no"): Lesson 10 Support (four slices) and Discussion prompt 3.
+- Low on saw or heard: Reteaching routine "Could a camera see it?" (M4).
+- Low on Twig (recorded as "no"): Reteaching routine "The closed box" (M3).
+- Low on Pinecone ("match, because he said yes"): Reteaching routine "Check each part" (M5).
+- Tally rows not adding to 4: Lesson 16 Support (lolly sticks, count the pile against the guess cards).

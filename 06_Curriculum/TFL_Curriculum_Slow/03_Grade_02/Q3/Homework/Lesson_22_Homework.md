@@ -1,79 +1,35 @@
-# Lesson 22 Homework — Designing A Change
+# Lesson 22 Homework — Rusty The Fox
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 22 — Designing A Change · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by writing a number, circling or saying a short sentence for the adult to write.
 
----
+**The story.** Every night Rusty the fox creeps to the yard by the barn, expecting to find hens there. On nights 1 and 2 the hens were in the yard. On night 3 the farmer moved the hens to a new coop by the pond, and they stayed there.
 
-## 1. Recall *(1 point)*
+| Night | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Rusty expected | hens in the yard | hens in the yard | hens in the yard | hens in the yard | hens in the yard | hens in the yard | hens in the yard |
+| Happened | hens in the yard | hens in the yard | no hens | no hens | no hens | no hens | no hens |
+| Matched? | | | | | | | |
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 1 (1 point)
 
-> "Designing it is harder than being surprised by it."
+**Adult reads:** "How many nights did Rusty's expectation stick?"
+**Child does:** writes: It stuck for ______ nights.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Tick the nights it matched. How many?"
+**Child does:** ticks the Matched? row and writes: It matched on ______ nights.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
+**Adult reads:** "Someone says, 'Rusty kept expecting hens for seven nights, so the hens must be in the yard tonight.'"
+**Child does:** circles **true / not true** and says why.
 
-Each student designs and runs a three-break trial on a partner.
+## Task 4 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student runs a trial and records the number
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Failed Trial**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "On a chart, where do we look to find out whether an expectation was right?"
+**Child does:** points to the row or says its name.

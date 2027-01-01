@@ -1,43 +1,32 @@
-# Portfolio Guide — Pre-Kindergarten
+# Portfolio Guide
 
-The portfolio is **cumulative and selective**. You do not keep everything. You
-keep enough to compare your early work with your later work.
+**Pre-Kindergarten** · Guessing Games · **Quarters 1–4**
 
-## What to keep
+Each child has one folder for the year. It holds evidence of how the child reasons about puppets' and story characters' guesses, so that the Kindergarten teacher can see what the child can already do. The adult builds the folder; the child chooses nothing to write and is never asked to.
 
-| Item | How many | When |
+## What goes in
+
+| Quarter | Item | Where it comes from |
 |---|---|---|
-| Lesson printouts | 1 per quarter | Your strongest, chosen by you |
-| Homework | 1 per quarter | The one you learned most from |
-| Quiz reflection | 1 per quarter | After each quiz |
-| Quarter project | All 4 | At the end of each quarter |
-| A corrected test item | 1 per quarter | The one you got wrong and fixed |
-| Your strongest example | 1 for the year | Any time |
-| A result that did not fit | 1 for the year | When it happens |
-| A corrected misconception | 1 for the year | When you correct it |
-| Reflection journal | 4 entries plus the year entry | End of each quarter |
+| 1 | The adult-scribed project page for Nell's Guessing Box, with the rubric scores | [Q1 Project](../Q1/Project/Q1_Project.md) |
+| 1 | One drawing of a puppet's guess on a thought-bubble shape, with the adult's note of what the child said about it (for example, "Dot's guess: a fish — she said it before she saw the boot") | the drawing space in the [Lesson 8 printout](../Q1/Printouts/Lesson_08_Printout.md) (Dot's guess in "Dot's Busy Morning") |
+| 2 | Gus the Goat's Surprise Book, with the adult's notes and rubric scores | [Q2 Project](../Q2/Project/Q2_Project.md) |
+| 2 | One drawing of a puppet's surprise, with the frame the child said, scribed by the adult | the drawing space in the [Lesson 10 printout](../Q2/Printouts/Lesson_10_Printout.md) (Pip's surprise on page 5) |
+| 3 | A photo or drawing of the three cube towers for Poppy's guesses, with notes and rubric scores | [Q3 Project](../Q3/Project/Q3_Project.md) |
+| 3 | A photo of one lesson's towers (for example the Lesson 18 towers) with the adult's note of which guess the child said stuck longer | Lesson 18 or 19 printout |
+| 4 | A photo of Ziggy's three laps on the circle mat, with notes and rubric scores | [Q4 Project](../Q4/Project/Q4_Project.md) |
+| 4 | A photo of one circle mat the child laid in a lesson, with the adult's note of what the child said at each stop | Lesson 28 or 30 printout |
+| Year | The adult's summary from the final: what the child did on each item, matched to the four exit outcomes in the level overview | [Final Key](../Final/Final_Exam_KEY.md) |
 
-## What not to keep
+## How it is reviewed
 
-Everything else. A portfolio that keeps every page cannot be compared against
-itself.
+The folder is read for reasoning only: did the child say a guess comes before finding out, name what a puppet guessed when it was surprised, tell sticking from being right, carry what just happened into the next guess? Neatness of drawings, how much the child said, and whether any puppet's guess turned out right are never judged. The project and final scores are copied in as they are; nothing in the folder adds to or changes them.
 
-## The comparison that matters
+Review it twice: at the end of Quarter 2 (a short note to plan Quarters 3–4 support) and at the end of the year (the summary passed to Kindergarten).
 
-At the end of the year, put your Quarter 1 printout next to your Quarter 4
-printout and write what changed. That comparison is the portfolio's purpose.
+## What never goes in
 
-_______________________________________________________
-
-_______________________________________________________
-
-## This grade's outcomes
-
-Your portfolio should show evidence of each:
-
-- [ ] Say a guess out loud when asked
-- [ ] Report a surprise and say what they expected instead
-- [ ] Name one thing that stuck and one that did not
-- [ ] Show by gesture or drawing that guessing happens again and again
-
-**Pre-Kindergarten.** The portfolio is kept by the teacher: drawings, activity records, and observation notes. Children do not manage it themselves.
+- Anything about the child's own guesses, surprises, feelings, worries or excitement.
+- Anything about the child's home, family or friends, including anything said during home play (home play is never returned).
+- Photos of the child's face; photograph the cards, towers or mats only.
+- Comparisons with other children.

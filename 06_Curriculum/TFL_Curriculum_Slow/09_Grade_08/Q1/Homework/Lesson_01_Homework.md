@@ -1,79 +1,43 @@
-# Lesson 1 Homework — What Contradiction Does
+# Lesson 1 Homework — When Input Disagrees
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 1 — What Contradiction Does · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ronan Spey is a signal fitter. This afternoon he is testing the bell at the Spey Lane level crossing. Sim A: ‘the crossing bell will ring as the barriers come down’.
 
-Name: ______________________   Date set: ________   Due: ________
+Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded 0–10; the manuscripts give no scale. (Both are classroom conventions, not manuscript values.)
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the amber light comes on; a warning tone sounds from the control box | A | | 4 |
+| 2 | a clank from the post: the bell hammer or the barrier motor? | A | | 4 |
+| 3 | the barriers start to come down; no bell | A | | 6 |
+| 4 | the barriers are fully down; still silent | A | | 7 |
+| 5 | Ronan is frustrated | A | | 7 |
+| 6 | Ronan resets the box; the barriers come down again and the bell rings steadily | A | | 3 |
 
-## 1. Recall *(1 point)*
+Match marks: **agrees** (the input fits the active simulation) · **contradicts** (the input disagrees with it) · **unclear** (the input fits more than one reading) · **—** (no simulation is active).
 
-Write the sentence Lesson 1 ended on, from memory:
+Two Core sentences:
+- Core 2.1 (illustrative table): "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely."
+- Core 4.1: "the loop shifts toward simulation revision rather than simple disappearance"
 
-> "Revision. Suppression. Not deletion. Your own numbers showed it."
+## Task 1 — Mark the Match column (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Fill in the Match column for windows 1, 2, 3, 4 and 6.
 
-____________________________________________________________
+## Task 2 — The row that does not belong (1 point)
 
-____________________________________________________________
+Window 5 is not a real Input(t) entry. Say why, and say which column its content belongs in.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Plot the percentages and write one paragraph on what the recovery shows.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 — Still there? (1 point)
 
-**Your teacher is looking for:** every student has a plot showing drop and recovery
+After the first contradiction, is A still active? Give the windows, and quote one of the two Core sentences above (exactly, with its section) that fits what the record shows.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **Counting The Breaks**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

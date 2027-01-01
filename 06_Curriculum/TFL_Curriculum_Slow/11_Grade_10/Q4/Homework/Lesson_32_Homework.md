@@ -1,79 +1,30 @@
-# Lesson 32 Homework — Final Assessment
+# Lesson 32 Homework — Correcting an Answer Sheet
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **about 25 minutes** · **review, not scored**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
-**Follows:** Lesson 32 — Final Assessment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+This sheet is review, not scored: the final is over, so it is for checking your own reasoning before marked papers come back. Bring it to the return meeting.
 
-Name: ______________________   Date set: ________   Due: ________
+Rowan is an invented student. Below are three of Rowan's answers on a new practice case (the Saltway lock-keeper's hut, also invented). Find each error and write the corrected answer. Conventions (classroom convention, not manuscript values): F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t); Sim(t) carried into t+1 if and only if E(t) ≥ 4.
 
----
+## Task 1
 
-## 1. Recall *(1 point)*
+Case: cycle 2 Input 2, Minfo 8; the cycle-1 simulation is 9 with E(1) = 4; the fresh simulation would be 1.
 
-Write the sentence Lesson 32 ended on, from memory:
+> Rowan: E(1) = 4 is not above 4, so the fresh simulation is used. F(2) = 1.0 + 2.4 + 0.2 = 3.6.
 
-> "Next year: measurement, and the three accounts that explain your data as well as this one."
+Name the error and give the correct F(2) with working.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2
 
-____________________________________________________________
+Case: an invented story study, n = 20 per cell (intense or mild ending, a property of the text; high or low cue overlap later; outcome: original ending mentioned). Intense/high 14, intense/low 8, mild/high 10, mild/low 4.
 
-____________________________________________________________
+> Rowan: This proves intensity and cue overlap add together to cause reentry.
 
-## 2. The task *(2 points)*
+Compute the cue difference at each intensity and the interaction, then rewrite Rowan's sentence as a bounded conclusion.
 
-The final: both relations, exclusive gating with three denials, a violating observation, a reproducible method.
+## Task 3
 
-Use material nobody chose for you. Not the example worked through in class.
+> Rowan: Core statement — *Identity is the loop's most persistently reinforced content.*
 
-**Your teacher is looking for:** all four outcomes are demonstrated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last lesson of the year, so this prepares you for the final rather than for a new lesson.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Correct the label and give the sections.

@@ -1,210 +1,61 @@
-# Lesson 10 Student Printout — Because Everywhere
+# Lesson 10 Printout — Just Knew Is Not A Because
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line. The child points, circles, says (the adult writes the words down exactly) or writes a word.
 
----
+## Opening problem — "Lulu Hears A Tune"
 
-## Today's question
+| Picture | Adult reads | Child does |
+|---|---|---|
+| 1. A day card: "Today is Friday". Lulu walking into the park. | "It is Friday. Lulu is in the park." | Listens. |
+| 2. Lulu by the swings. | "She hears a jingly tune far away." | Listens. |
+| 3. Lulu with a wing to her ear, smiling. | "Lulu says, 'The ice-cream van is coming!'" | Listens. |
+| 4. The ice-cream van at the park gate; Bruno next to Lulu. | "Bruno asks, 'How did you know?' Lulu says, 'I just knew.'" | Says: does "I just knew" tell us where it came from? |
 
-**Because Everywhere: students apply because to expectations from other lessons?**
+## Key idea
 
-## What I think before the lesson
+"Just knew" and "because she is clever" are empty. Ask: **Knew from what?** Then find what the character noticed or remembered in the story.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "An expectation is not finished until you say because."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: In maths I expect the answer to be even because both numbers were.
-
-| Step | What I write |
+| Knew from what? | Card |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Picture 1: today is Friday; Lulu remembers the van comes on Fridays | Remember (blue): the van comes on Fridays |
+| Picture 2: the jingly tune | Notice (yellow): the jingly tune |
 
-Why this is a valid example:
+Lulu expects the ice-cream van **because** she hears its jingly tune **and** she remembers it comes on Fridays, and today is Friday.
 
-____________________________________________________________
+Empty: "because Lulu is clever".
 
-## Guided practice
+## Practice — Nia and the busy road
 
-### Example one
+| Adult reads | Child does |
+|---|---|
+| "Nia drives the Number 4 bus to the market corner. She sees a long line of cars waiting at the corner. She remembers that the road is always busy on market day, and today is market day. Nia says: 'It will be slow round the corner.' Pip asks, 'How did you know?' Nia says, 'I just knew.'" | Circles "I just knew". |
+| "Knew from what?" | Points to [a long line of cars at the corner] and [the market stalls: market day]. |
+| "Nia expects ______ because she sees ______ and she remembers ______." | Says the sentence. |
 
-The case: In reading I expect the character to go back because she forgot something.
+## On your own — Bruno and the cereal box
 
-What was there before: ____________________________________________________________
+| Picture | Adult reads |
+|---|---|
+| 1. Bruno shaking the cereal box; a tiny "rattle" in small letters | "Bruno shakes the cereal box. He hears only a tiny rattle." |
+| 2. A thought bubble: Bruno eating two big bowls of cereal yesterday | "Yesterday Bruno ate two big bowls." |
+| 3. Bruno and Tess | "Bruno says, 'There's hardly any cereal left.' Tess says, 'Bruno just knew, because he is smart.'" |
 
-What happened: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Circle the empty because." | Circles "just knew, because he is smart". |
+| "Bruno expects hardly any cereal because ______." | Points to the picture that is the real source, then says it or writes a word. |
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An expectation from this lesson reused in a different notebook.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four cross-subject expectations completed with because.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It works in every lesson, not only this one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 10 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. Lulu: "I just knew the van was coming." Which picture shows where it came from? | Points: [the jingly tune] or [Lulu's yellow feathers]. |
+| 2. "Nia expects a slow road because Nia is clever." Real because or empty? | Thumbs up (real) or thumbs down (empty). |

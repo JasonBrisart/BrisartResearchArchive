@@ -1,79 +1,53 @@
 # Lesson 9 Homework — Variable Closure
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 9 — Variable Closure · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Ottar is standing at the Scarth Moor trailhead at 2 p.m. A dark bank of cloud is moving up the valley. Ottar keeps expecting the first drops of rain any moment. Four people at the trailhead offer explanations.
 
-Name: ______________________   Date set: ________   Due: ________
+- (a) *The dark cloud bank in view is the evidence Ottar is taking in right now.*
+- (b) *Ottar has a weather sense, separate from memory and expectation, that switches on in valleys and runs by itself.*
+- (c) *Ottar remembers a storm that broke at this same trailhead last month.*
+- (d) *Trail spirits bring rain to walkers who expect it.*
 
----
+Closure checklist: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, the belief prior.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 9 ended on, from memory:
+For each explanation, write a verdict (inside closure / adds a variable / adds a latent stage) and name the checklist item it uses or the thing it adds.
 
-> "Closure trades explanatory reach for the ability to be wrong."
+| Explanation | Verdict | Checklist item used, or the thing added |
+|---|---|---|
+| (a) | | |
+| (b) | | |
+| (c) | | |
+| (d) | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+Here is a sentence from one of the manuscripts: "these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages."
 
-____________________________________________________________
+1. Which section is it from?
+2. Which one of explanations (a)–(d) does this sentence most directly rule out? Say why in one sentence.
 
-## 2. The task *(2 points)*
+_______________________________________________________________
 
-Analyse four proposed variables for absorption and cost.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (1 point)
 
-**Your teacher is looking for:** every student names a falsifiability cost for at least two proposals
+A walker says: *Because of variable closure, TFL says valleys have no effect on weather.* What is wrong with this reading of closure? Answer in one or two sentences.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+## Task 4 (1 point)
 
-____________________________________________________________
+Rewrite explanation (b) so that it stays inside closure and still explains why Ottar keeps expecting rain. Use only checklist items, and say which item does the work in your version and why it is that item and not a new stage.
 
-## 3. Explain it *(1 point)*
+_______________________________________________________________
 
-Explain today's lesson to **one person who was not there**.
+_______________________________________________________________
 
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **The Absorption Exercise**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

@@ -1,79 +1,33 @@
-# Lesson 25 Homework — The Comparison Table
+# Lesson 25 Homework — Hazel, Nutmeg and the Oak
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 25 — The Comparison Table · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+> **Story card — Acorn Time.**
+> Two squirrels live in the big oak by the farm. Hazel sees acorns falling from the big oak. She remembers lots of acorns under this oak last autumn. Hazel thinks, "There will be acorns under the oak." She runs down the trunk. Nutmeg sees a pig under the oak, eating and eating. Nutmeg thinks, "The acorns will be gone." He stays on his branch.
 
-## 1. Recall *(1 point)*
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Hazel** | (Task 1) | lots of acorns under this oak last autumn | (Task 1) | she runs down the trunk |
+| **Nutmeg** | a pig under the oak, eating | (Task 2) | "The acorns will be gone." | he stays on his branch |
 
-Write the sentence Lesson 25 ended on, from memory:
+## Task 1 (2 points)
 
-> "The table is the tool."
+**Adult reads:** "Fill Hazel's Noticed box and Hazel's Expected box."
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Child does:** Write a few words in each box.
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Fill Nutmeg's Remembered box. Look at the story card first."
 
-## 2. The task *(2 points)*
+**Child does:** Write in the box.
 
-Four complete rows about one shared event, two people plus a self-comparison.
+## Task 3 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+**Adult reads:** "Write the Difference line."
 
-**Your teacher is looking for:** every student has four rows with evidence throughout
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Checking A Table**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** ______ expects ______________________, but ______ expects ______________________.

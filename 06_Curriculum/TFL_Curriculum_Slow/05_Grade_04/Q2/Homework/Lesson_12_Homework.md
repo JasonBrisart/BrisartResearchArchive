@@ -1,79 +1,32 @@
-# Lesson 12 Homework — Chains Across A Week
+# Lesson 12 Homework — The Snowman
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 12 — Chains Across A Week · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Our class rule (gap): when the story jumps over time, draw a line across the table and write "— gap: not traced —". The first row after the gap writes "? (gap — not traced)" in Handed on. What the character remembers from before the gap goes in Remembers.
 
-Name: ______________________   Date set: ________   Due: ________
+> On Saturday at 4:00 pm, Noah finishes his snowman on Fernhill Common. He pushes a carrot in for the nose and stands back. "He's as tall as me," he thinks.
+>
+> On Sunday at 10:00 am, Noah goes back. The snowman is smaller, its head is lopsided, and the carrot is lying in the snow by its feet. Noah remembers pushing the carrot in yesterday. "The sun has been melting him," he thinks.
 
----
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (Sat 4:00 pm) | ? (the story does not say) | the finished snowman with a carrot nose | ? (the story does not say) | ? (the story does not say) | My snowman's finished with a carrot nose — he's as tall as me. |
+| | | | | | |
+| 2 (Sun 10:00 am) | | | | ? (the story does not say) | The snowman's smaller and the carrot's fallen off — the sun has been melting him. |
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 12 ended on, from memory:
+Write the gap line in the right place in the table.
 
-> "It gets fainter over a week. It does not vanish."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write row 2's Handed on.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
+Write row 2's Remembers.
 
-## 2. The task *(2 points)*
+## Task 4 (1 point)
 
-A five-point trace across one week with inheritance named at each point.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names inheritance across at least three points
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **Checking A Chain**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write row 2's Notices.

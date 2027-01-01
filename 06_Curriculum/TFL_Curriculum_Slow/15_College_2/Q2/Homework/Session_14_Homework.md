@@ -1,79 +1,25 @@
-# Session 14 Homework — The Midterm Review
+# Session 14 Homework — The Oldbury Draft Map
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
-**Follows:** Session 14 — The Midterm Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Oldbury canal-boat study**: participants watch a narrowboat approach a basin and seal an expectation of which of three moorings it will tie up at. Probes follow every 45 seconds. A training phase shows boats tying up at mooring 3 on most trials, then a test block runs. The team's draft map has four rows.
 
-Name: ______________________   Date set: ________   Due: ________
+| Construct | Manuscript anchor | Operation | Timing | Who records / who codes | Score or criterion | Conventions used |
+|---|---|---|---|---|---|---|
+| Sim(t) content | Core 3.4 | Spoken expectation; probe responses coded M/P/N | At the basin screen; probes every 45 s | The experimenter who runs the session records and codes | M/P/N per probe | partial-match rule (printed in appendix) |
+| E(t) | Core 2.3 | Intensity 1–7 | At the end of the session | Experimenter | 1–7 | none listed |
+| Persistence | Core 4.1 | Run of matching probes | from probe 1 | Experimenter | The criterion that best fits the pilot data | none listed |
+| Bias under ambiguity | Core 4.2 | Ambiguous test trials after training | After the probes | Experimenter | Percentage of ambiguous trials answered "mooring 3" | none listed |
 
----
+## Task 1 — Find the gaps (4 points)
 
-## 1. Recall *(1 point)*
+Name one gap in each row and say what it would do to the result.
 
-Write the sentence Session 14 ended on, from memory:
+## Task 2 — Repair (4 points)
 
-> "The midterm covers everything up to here."
+Write one repair line for each gap you named.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Predict the log (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review covering the constraint, confabulation, Sim(t), E(t), and validity.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class identifies its own weakest area
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 15 is **Repairing A Protocol**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write two questions a runner using only this map would log during a dry run with a scripted participant, other than the four gaps above. Name the map cell each belongs to.

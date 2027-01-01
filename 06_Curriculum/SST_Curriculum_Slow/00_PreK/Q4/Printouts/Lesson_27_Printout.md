@@ -1,39 +1,48 @@
-# Lesson 27 Activity Sheet: Another Setting - Compare
+# Lesson 27 Printout — Choose the Careful Ending
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** The child does not read or write. You say each ending card aloud; the child chooses the careful one and points to the extra picture on the others. Every card has two pictures: LEFT = the part we saw (the same on all three cards of a story); RIGHT = the part that differs. Cut out the cards; lay them in the order printed.
 
-## Before we start : ask this
+## Opening problem
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-What does the story say first? Show or say your first answer.
+Pip brings Moss a paper flower. Moss opens his door and looks at the flower. The story stops. The child shows only what we saw.
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+The adult says: "A careful ending says only what we saw, and 'don't know yet' for the rest. We saw ___. We don't know yet ___."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Worked example — Moss's door
 
-## Do this together
+| Order | Adult says | LEFT picture | RIGHT picture | Kind |
+|---|---|---|---|---|
+| 1 | "Moss opened the door, looked at the flower, and baked a cake." | Moss at his open door holding a flower | a cake | added |
+| 2 | "Moss opened the door and looked at the flower. We don't know yet what he will do." | same | grey question mark | **careful** |
+| 3 | "Moss opened the door, looked at the flower, and said thank you." | same | a speech bubble | guess told as seen |
 
-Make two setting cards and place a stated expectation beneath each.
+## Practice — Bo's letter
 
-Before card: __________________  After card: __________________
+| Order | Adult says | LEFT picture | RIGHT picture | Kind |
+|---|---|---|---|---|
+| 1 | "Bo opened the letter and laughed." | Bo holding an open letter | Bo laughing | guess told as seen |
+| 2 | "Bo opened the letter and flew a kite." | same | a kite | added |
+| 3 | "Bo opened the letter. We don't know yet what it says." | same | grey question mark | **careful** |
 
-## Was it what you thought?
+## On your own — Rumi's last stop
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Order | Adult says | LEFT picture | RIGHT picture | Kind |
+|---|---|---|---|---|
+| 1 | "Rumi opened the door. We don't know yet who will get off." | Rumi in his cap at the open bus door | grey question mark | **careful** |
+| 2 | "Rumi opened the door and said 'Everybody off!'" | same | a speech bubble | guess told as seen |
+| 3 | "Rumi opened the door and the bus flew away." | same | a bus with wings | added |
 
-## Tell somebody
+[Space: careful-ending box — the pair places the chosen card here.]
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## Exit ticket
 
-## Say it back
+1. Child puts Bo's careful ending in the box. (Card 3.)
+2. Child points to a part nobody saw on another card. (The laugh or the kite.)
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+> **Adult notes.** Unscored: ☐ chose the careful card for Rumi ☐ pointed to an extra picture ☐ resisted the guess-told-as-seen card. Note any child who always chooses the middle card, or who picks the "likely" ending (revisit with two cards only, then three).

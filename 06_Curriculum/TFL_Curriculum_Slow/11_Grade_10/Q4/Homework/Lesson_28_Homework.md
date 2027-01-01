@@ -1,79 +1,20 @@
-# Lesson 28 Homework — Redesigning To Separate
+# Lesson 28 Homework — Designing a Reentry Investigation
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
-**Follows:** Lesson 28 — Redesigning To Separate · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Use the card for designs from the Lesson 28 printout (classroom convention): stored E = start E; reentry at a cue if stored E + overlap + die ≥ 13; low overlap = 2, high = 5.
 
-Name: ______________________   Date set: ________   Due: ________
+Question for this homework: *In the extended Gate Box, how do stored E (7 or 9) and cue overlap (low or high) change the percentage of runs that re-enter at the first cue?*
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Write the outcome definition so that two strangers would record the same run the same way. Say where counting of quiet steps starts, when the cue is given, and the rule for *yes*.
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 2 (2 points)
 
-> "Now it would tell you something either way."
+Give the expected percentage re-entering at the first cue for each of the four conditions, with the working from the card.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Redesign one investigation so it produces separating evidence.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's redesign produces separating evidence
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining The Guarantees**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one sentence on what this design can never show.

@@ -1,39 +1,57 @@
-# Lesson 28 Activity Sheet: Another Setting - Transfer
+# Lesson 28 Printout — Does Guessing Make It Happen?
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** The child does not read or write. You run each scene with real objects (jar, bell, flag, toy bus). The child puts a card in the cause box and chooses an ear card. Cut out the cards below.
 
-## Before we start : ask this
+**Cards to cut out**
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-What does the story say first? Show or say your first answer.
+| Card | Picture |
+|---|---|
+| Guess Jar | a jar with its lid on |
+| Ball-time bell | a small hand bell |
+| Flag up | Dot's stall with its flag raised |
+| Bus stop | a pole with a round sign |
+| Heard | an open ear |
+| Did not hear | an ear covered by a hand |
+| Asking | two puppets facing each other, a speech bubble in the middle |
 
-Drawing or scribed response: __________________________________
+## Opening problem
 
-## Our word today
+Pip whispers into the Guess Jar, "Bo will bring the red ball." Lid on. The ball-time bell rings. Bo brings the ball. Pip says, "My guess made Bo bring it!" Did it?
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+The adult says: "A guess in the Guess Jar cannot make anything happen. Something else made it happen."
 
-Make two setting cards and place a stated expectation beneath each.
+## Worked example — three runs
 
-Before card: __________________  After card: __________________
+| Run | What Pip does | Bell? | What Bo does | Card in the cause box | Ear card |
+|---|---|---|---|---|---|
+| 1 | whispers into the jar, lid on | no | keeps digging | — (nothing happened) | did not hear |
+| 2 | whispers the same words, lid on | yes | brings the red ball | ball-time bell | did not hear |
+| 3 | asks Bo out loud: "Bo, please bring the red ball" | no | brings the red ball | asking | heard |
 
-## Was it what you thought?
+## Practice — Dot's bell
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Run | Guess Jar | Flag | What Dot does | Child points to |
+|---|---|---|---|---|
+| 1 | "Dot will ring her bell," lid on | down | does not ring | — |
+| 2 | same whisper, lid on | up | rings the stall bell | [space: flag-up card] |
 
-## Tell somebody
+## On your own — Rumi's bus
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Pip whispers, "Rumi will stop here." Lid on. The bus drives past a tree (no stop), then reaches the bus-stop sign and stops: "ding-ding".
 
-## Say it back
+[Space: cause box — child places one card] [Space: ear card]
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Expected: bus-stop card; covered ear. "What could Pip do so Rumi hears?" → asking card / "say it to Rumi".
+
+## Exit ticket
+
+1. Child points to what made Dot ring her bell. (Flag up.)
+2. Child shows whether Rumi could hear Pip's guess. (Covered ear.)
+
+> **Adult notes.** Unscored: ☐ chose the real cause, not the jar ☐ chose the covered ear ☐ told asking apart from guessing. Note any child who still says the guess made it happen (revisit: no bell / bell runs with real objects).

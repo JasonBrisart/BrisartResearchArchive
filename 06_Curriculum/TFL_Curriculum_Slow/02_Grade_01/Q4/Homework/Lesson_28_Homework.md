@@ -1,79 +1,39 @@
-# Lesson 28 Homework — Three Cycles
+# Lesson 28 Homework — Olive's Skipping Stones
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 28 — Three Cycles · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each part aloud. The child may circle, point, draw or say the answer; you may write what the child says. A join is broken when a Remember card does not come from the find-out of the round before.
 
----
+"Olive the otter throws stones across the duck pond at Bramble Farm, three times."
 
-## 1. Recall *(1 point)*
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Throw 1 | Olive holds a flat stone. | Flat stones skipped last summer. | It will skip. | It skips twice. |
+| Throw 2 | Olive holds a round, lumpy stone. | Last throw, the stone skipped twice. | It will skip again. | It goes plop and sinks. |
+| Throw 3 | Olive picks a flat stone again. | Olive had fish for lunch. | It will skip. | It skips three times. |
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 1 (2 points)
 
-> "The further you go, the harder it gets. That is real."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A three-cycle trace on one real episode, each cycle inheriting.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three connected cycles
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining The Loop**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "One join is broken. Is it between throw 1 and throw 2, or between throw 2 and throw 3?" | Circles or points. |
 
-You may revise and resubmit this once.
+throw 1 → throw 2 &nbsp;&nbsp;&nbsp;&nbsp; throw 2 → throw 3
+
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Why is it broken?" | Says why. |
+
+Adult writes: ______________________________
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Say or draw a Remember card that fixes it." | Draws or says the card. |
+
+Adult writes: ______________________________

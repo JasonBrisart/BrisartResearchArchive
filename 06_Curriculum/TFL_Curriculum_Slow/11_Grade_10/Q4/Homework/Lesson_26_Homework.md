@@ -1,79 +1,23 @@
-# Lesson 26 Homework — Consistency Is Not Evidence
+# Lesson 26 Homework — Two Factors, One Table
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
-**Follows:** Lesson 26 — Consistency Is Not Evidence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Linden reading club study is invented. Invented readers read a story with an intense or a mild ending (a property of the text). A week later a cue sentence with high or low overlap opens a passage they complete. Outcome: the completion mentions the original ending. Ten readers per cell.
 
-Name: ______________________   Date set: ________   Due: ________
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 7 of 10 | 4 of 10 |
+| Mild ending | 5 of 10 | 1 of 10 |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Give the four percentages. Then give the cue difference at each intensity and the intensity difference at each cue level, in percentage points.
 
-Write the sentence Lesson 26 ended on, from memory:
+## Task 2 (1 point)
 
-> "Fitting is not supporting."
+Give the interaction and say in words which way it goes (for which ending is the cue difference larger?).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Show how each alternative explains three of their own results equally well.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student applies alternatives to at least two of their own results
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Separating Explanations**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a bounded conclusion of two or three sentences: what the table shows, under which conditions, and at least one thing it does not show.

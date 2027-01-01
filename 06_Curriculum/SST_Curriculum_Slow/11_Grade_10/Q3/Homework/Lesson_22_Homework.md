@@ -1,37 +1,25 @@
-# Lesson 22 Homework: Stable Predictions and Favorable Predictions - Repair
+# Lesson 22 Homework — Same State, Different History
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Rafe and Sol are invented members of a school chess club; each round is a club evening. Warmth scale 0–10 (C1, classroom convention, not a manuscript value); f(S) = S (C3, classroom convention); fixed α = 0.5.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| | S_1 | F_1 | F_2 | F_3 | Record of S_4 |
+|---|---|---|---|---|---|
+| Rafe | 5 | 5 | 5 | 7 | 6 |
+| Sol | 3 | 9 | 4 | 7 | 6.6 |
 
-## 1. Recall *(1 point)*
+Both round-3 evenings were coded L (C6, classroom convention).
 
-Recall the distinction from memory: Does matching mean good? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
+Compute S_2 and S_3 for both players, and what B.2 predicts for S_4.
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 2 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Is the record consistent with state sufficiency? Explain, and connect your answer to SST 5.4 with an exact quotation.
 
-## 3. Explain it *(1 point)*
+## Task 3 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Give one rival explanation, other than history, for the difference in the record, with a reason.

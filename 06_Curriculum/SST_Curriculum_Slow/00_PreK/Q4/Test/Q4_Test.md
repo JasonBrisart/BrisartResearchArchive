@@ -1,35 +1,167 @@
-# Quarter 4 Test
+# Quarter 4 Test — Zeke and Ada on the Snowy Hill and the Sunny Beach
 
-**00_PreK** · SST: Before and After · **Total: 46 points**
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **Two one-to-one sittings of about 9 minutes** · **46 points**
 
-Learner code: __________  Date/order: __________
+Child: ______  Adult: ______  Sitting A date: ______  Sitting B date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+One adult plays eight short puppet scenes on the snowy hill and the sunny beach with one child, in two sittings on different days, and writes down what the child places, points to, acts or says; the child reads and writes nothing.
 
-## Before you start
+## How the test is given
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+- **One child, one adult.** Every item is given by one recording adult to one child at a small table. Each item's cards and objects wait on their own numbered tray behind a low screen (a standing folder) and come out only when the item starts. The other children play at the play stations with the class teacher, out of sight and hearing of the table. Nothing is scored from answers given in a group or in turn.
+- **Two sittings on different days.** Sitting A: items 1–4, 22 points. Sitting B: items 5–8, 24 points (item 8 uses the mat the child built in item 5, so items 5–8 stay in one sitting). Each child has Sitting A first and Sitting B on a later day.
+- **Window and adult time (one assessing adult, class of 16).** Day 1 is the test's own period after Lesson 30; the window then runs in play-time blocks for 11 school days in all, and Lesson 31 follows when it closes (the lesson periods are not shortened). Every child has Sitting A first and Sitting B on a later day, never both on the same day. Per child: Sitting A about 8½ minutes (1 minute to settle and change over; item 1 about 1, item 2 about 2½, items 3 and 4 about 2 each) and Sitting B about 9½ minutes (1 minute; item 5 about 3, items 6 and 8 about 2 each, item 7 about 1½; a short stretch after item 6). Total: 16 children × 18 minutes = 288 adult minutes, plus the Quarter 4 project's third session (about 5 minutes per child, 80 adult minutes) in the same window: about 370 adult minutes, which is 11 school days at about 34 assessing minutes a day. The class teacher keeps the list and ticks each sitting off; every adult reads this script word for word.
+- **Pace.** Never hurry an item. A child who tires stops after the current item and finishes the sitting, with the same script, the next day.
+- **One grid per child.** The adult writes 2, 1 or 0 for each element on that child's own grid (at the end of this paper), with a short note of exactly what the child did or said.
 
-**1.** Ask: What does the puppet expect in each setting? Must both settings work the same way? Use this invented case: A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations. *(4 points)*
+**Observation code (classroom convention).** Every element is worth 2 points. **2** = the child does or says it (pointing, placing, acting, gesture or words in any language), after at most one repeat of the question; **1** = the child does it after the two-choice prompt ("Is it this one or this one?" with both shown equally, without touching either); **0** = not yet or no response (write "no response" in the notes column). The adult never names, nods at or touches the answer. One supported reattempt on a changed case is allowed on another day; the higher score stands. Agreement with anything and whether any guess came true earn nothing. When an element has two or more parts, each part has its own prompt, and the element scores 1 if any part needed its prompt.
 
-**2.** Make two setting cards and place a stated expectation beneath each. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+**Characters:** Zeke the zebra (he) and Ada the alpaca (she). Puppets or soft toys; Zeke wears a red scarf.
 
-**3.** Create a contrasting non-example for another setting. Explain the decisive difference and what remains unknown. *(4 points)*
+**Card set for the child** (pictures only; the adult says what each card shows; each item's cards stay on its tray behind the screen until the item starts):
+- place cards: **snowy hill** (a white hill with a fir tree) · **sunny beach** (yellow sand and a sun)
+- square-frame happened cards: Zeke saying "Brr!" and pulling his scarf · Zeke saying "Ahh!" lying in the sun · Zeke sliding on a sledge · Zeke digging in the sand · Zeke building a snowman (three of these) · Zeke rolling down the hill
+- cloud (guess) cards: a snowball · a snowman (two of these)
+- one yellow surprise star
+- a small try-again mat (three rows: one sun, two suns, three suns; BEFORE and AFTER box in each row)
+- a day strip with three boxes (Monday, Tuesday, Wednesday; the adult says the days)
+- six counters · two grey don't-know-yet cards (question mark)
+- cause cards: the Guess Jar (jar, lid on) · the sledge bell (a bell with a ribbon) · an asking card (two puppets face to face with a speech bubble between them) · ear cards: open ear (heard) · ear covered by a hand (did not hear)
+- ending cards T1, T2, T3 (item 3) · "two times" card (two dots and a grey question mark) · "always" card (a long row of dots running off the edge of the card)
+- a small box lid ("the box")
 
-**4.** Ask: What does the puppet expect in each setting? Must both settings work the same way? Use this invented case: A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations. *(4 points)*
+---
 
-**5.** Make two setting cards and place a stated expectation beneath each. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(4 points)*
+## Sitting A (items 1–4, 22 points)
 
-**6.** Create a contrasting non-example for another setting. Explain the decisive difference and what remains unknown. *(4 points)*
+**1.** Same friend, two places. *(4 points)*
 
-**7.** Ask: What matched? What do we still not know? Use this invented case: Read: “The puppet expected a reply. A reply arrived. The story stops.” *(4 points)*
+*Materials (tray 1):* the two place cards; the "Brr!" and "Ahh!" cards, in a pile with "Ahh!" on top.
 
-**8.** Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record. *(4 points)*
+*Adult says and does:* On the snowy hill, Ada says, "Hi, Zeke!" Zeke says, "Brr!" and pulls his scarf tight. At the sunny beach, Ada says "Hi, Zeke!" the same way. Zeke says, "Ahh!" and lies down in the sun. "Put each Zeke card on the place where it happened."
 
-**9.** Create a contrasting non-example for a careful story ending. Explain the decisive difference and what remains unknown. *(2 points)*
+*Child does:* places the two cards.
 
-**10.** Ask: What matched? What do we still not know? Use this invented case: Read: “The puppet expected a reply. A reply arrived. The story stops.” *(2 points)*
+*Elements:* 1a "Brr!" card on the snowy hill · 1b "Ahh!" card on the sunny beach.
 
-**11.** Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate. *(2 points)*
+*Two-choice prompts:* holding each card in turn, "On the beach or on the hill?" for "Brr!" and "On the hill or on the beach?" for "Ahh!"
 
-**12.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(8 points)*
+**2.** Three slides here — what about there? *(6 points)*
+
+*Materials (tray 2):* the two place cards; three counters; the sledge card and a don't-know-yet card side by side (sledge on the left); the digging card kept by the adult.
+
+*Adult says and does:* "On the snowy hill, Zeke slides down on his sledge." (The child puts a counter on the hill.) Twice more: three slides, three counters. "Now Zeke and Ada go to the sunny beach. Put on the beach the card that tells what we know about what Zeke will do there." Record 2a. "Let's find out." Zeke digs in the sand. "Put on the beach what happened." Record 2b. Ada slides the child's counters onto the beach: "Three slides — they go here too!" "Put the counters where they belong." Record 2c.
+
+*Elements:* 2a don't-know-yet card on the beach before the reveal · 2b digging card on the beach · 2c three counters back on the snowy hill.
+
+*Two-choice prompts:* 2a "This card or this card?" (sledge, don't-know-yet) · 2b holding the digging card, "On the hill or on the beach?" · 2c "Do the counters go on the beach or on the hill?"
+
+**3.** The story stops at the igloo. *(6 points)*
+
+*Materials (tray 3):* three ending cards in this order (LEFT picture on each = Zeke's head peeking out of his igloo door; RIGHT picture differs); the box.
+- T1: "Zeke peeked out. We don't know yet what he will do." (RIGHT: grey question mark)
+- T2: "Zeke peeked out and said 'Come and play, Ada!'" (RIGHT: a speech bubble)
+- T3: "Zeke peeked out and the igloo turned into a castle." (RIGHT: a castle)
+
+*Adult says and does:* Ada walks to Zeke's igloo and knocks. Zeke peeks out. Freeze. "The story stops here." Say each card once, touching it only while saying it; lay all three level. "Put the ending that says only what we saw in the box." Record 3a. "On this card (hold T3 level beside T2, point to neither), put your finger on the part nobody saw." Record 3b. "Now on this card (T2), put your finger on the part nobody saw." Record 3c.
+
+*Elements:* 3a T1 in the box · 3b points to the castle on T3 · 3c points to the speech bubble on T2.
+
+*Two-choice prompts:* 3a "This one or this one?" (T2, T1) · 3b "Did we see this, or this?" (the castle on T3, Zeke peeking out on T3) · 3c "Did we see this, or this?" (Zeke peeking out on T2, the speech bubble on T2)
+
+**4.** Did Ada's guess make it happen? *(6 points)*
+
+*Materials (tray 4):* a jar with a lid; a toy sledge; a small bell; the cause cards (Guess Jar, sledge bell, asking) and the two ear cards; the box.
+
+*Adult says and does:* Zeke is building in the snow, his back to Ada. Ada whispers into the jar, "Zeke will bring the sledge." Lid on. The adult rings the sledge bell. Zeke brings the sledge. "Put in the box the card for what made Zeke bring the sledge." Record 4a. "Could Zeke hear Ada's guess? Put the ear card." Record 4b. Clear the box. Then: lid off, jar away, no bell. Ada turns to Zeke and says out loud, "Zeke, please bring the sledge." Zeke brings the sledge. "What made Zeke bring it this time? Put that card in the box." Record 4c.
+
+*Elements:* 4a sledge-bell card in the box · 4b covered-ear card · 4c asking card in the box for the second time.
+
+*Two-choice prompts:* 4a "This or this?" (Guess Jar, sledge bell) · 4b "This ear or this ear?" (open, covered) · 4c "A guess in the jar, or asking?" (Guess Jar card, asking card)
+
+---
+
+## Sitting B (items 5–8, 24 points)
+
+**5.** Three days on the snowy hill. *(6 points)*
+
+*Materials (tray 5):* the child's try-again mat; a mixed pile: snowball cloud, two snowman clouds, three snowman frames, one surprise star (shuffle the pile before the child arrives).
+
+*Adult says and does (once, with no cards down):* "Day 1, on the snowy hill: Ada guesses, 'Zeke will throw a snowball.' Zeke builds a snowman. Day 2: Ada tries again. She guesses, 'Zeke will build a snowman.' Zeke builds a snowman. Day 3: Ada's guess stays, 'a snowman.' Zeke builds a snowman." "Put the whole story on the mat, and put the star where it belongs." After placing: "Show me with your hands: Day 3, same or different?"
+
+*Elements:* 5a Day 1: snowball cloud in BEFORE, a snowman frame in AFTER, and the star on Day 1 and on no other row · 5b Day 2: a snowman cloud in BEFORE, with the snowball cloud still in Day 1 · 5c Day 3: a snowman cloud in BEFORE and a snowman frame in AFTER, with hands together (same).
+
+*Two-choice prompts:* 5a "Which is Ada's first guess — this or this?" (snowman cloud, snowball cloud); then "Does the star go on Day 2 or Day 1?" · 5b "Which is Ada's Day 2 guess — this or this?" (snowman cloud, snowball cloud) · 5c "Day 3: same or different?", the adult showing both hand signals side by side, different first.
+
+**6.** Two times, or always? *(6 points)*
+
+*Materials (tray 6):* the child's day strip; three counters; a don't-know-yet card; the "two times" and "always" cards (order: "always" on the left).
+
+*Adult says and does:* "On Monday, Zeke rolled down the hill." (Show the rolling card, then put it away.) "On Tuesday, Zeke rolled down the hill." (Show it again, then away.) "Put one counter for each day we saw Zeke roll." Record 6a. "Did we see Wednesday? Put the card that belongs in Wednesday." Record 6b. Ada says, "Zeke ALWAYS rolls down the hill." Say the two cards once each: "Two times: 'We saw Zeke roll down two times. We don't know about next time.' Always: 'Zeke always rolls down the hill.'" "Put the careful one in the box." Record 6c.
+
+*Elements:* 6a counters in Monday and Tuesday only · 6b don't-know-yet card in Wednesday · 6c "two times" card in the box.
+
+*Two-choice prompts:* 6a "Is it this many or this many?" (three counters, two counters, held level) · 6b "This card or a counter?" · 6c "This card or this card?" ("always", "two times")
+
+**7.** Tell a careful ending. *(6 points)*
+
+*Materials (tray 7):* a small gift box with a lid; Ada and Zeke.
+
+*Adult says and does:* Zeke gives Ada a present. Ada lifts the lid halfway. Freeze, lid half off, nothing visible inside. "The story stops here. Tell me a careful ending. We saw ___. We don't know yet ___."
+
+*Child does:* says (or shows with the box and a word) both parts.
+
+*Elements:* 7a says what we saw (Ada opening the present / the lid half off / Zeke giving a present) · 7b says we don't know yet what is inside (or what Ada will do) · 7c adds nothing that was not seen.
+
+*Two-choice prompts:* 7a "Did we see Ada eat a cake, or did we see Ada open the present?" · 7b "Do we know what is inside, or don't we know yet?" · 7c only if the child named something nobody saw: "Did we see that?" (once)
+
+**8.** Fix Ada's two muddles. *(6 points)*
+
+*Materials (tray 8):* the child's item-5 mat (three snowman frames), the snowy hill and sunny beach place cards, a don't-know-yet card.
+
+*Adult says and does:* Ada says, "At the beach Zeke will build a snowman too, because he always builds snowmen." "Help Ada. What is muddled?" Wait. If the child stops after one part, say once: "Anything else?"
+
+*Child does:* says, points or places.
+
+*Elements:* 8a the beach is a different place / there is no snow at the beach · 8b we saw snowmen three times, not always · 8c a careful version: "maybe" / "we don't know yet" (or places the don't-know-yet card on the beach).
+
+*Two-choice prompts:* 8a "Is the beach the same place as the hill, or a different place?" · 8b "Did we see snowmen every time, or three times?" · 8c "Do we know about the beach, or don't we know yet?"
+
+---
+
+## Recording grid (one per child)
+
+Child: ______  Adult: ______
+
+| Element | 2 / 1 / 0 | Notes (exactly what the child did or said) |
+|---|---|---|
+| **Sitting A** (date: ______) | | |
+| 1a "Brr!" → snowy hill | | |
+| 1b "Ahh!" → sunny beach | | |
+| 2a don't-know-yet on beach (before reveal) | | |
+| 2b digging card on beach | | |
+| 2c counters back on hill | | |
+| 3a careful ending T1 | | |
+| 3b castle on T3 | | |
+| 3c speech bubble on T2 | | |
+| 4a sledge bell | | |
+| 4b covered ear | | |
+| 4c asking card the second time | | |
+| **Sitting A total (out of 22)** | | |
+| **Sitting B** (date: ______) | | |
+| 5a Day 1 guess and happened; star on Day 1 only | | |
+| 5b Day 2 new guess, first guess kept | | |
+| 5c Day 3 guess stays, same | | |
+| 6a two counters, Monday and Tuesday | | |
+| 6b don't-know-yet on Wednesday | | |
+| 6c "two times" card | | |
+| 7a what we saw | | |
+| 7b don't know yet | | |
+| 7c nothing added | | |
+| 8a different place / no snow | | |
+| 8b three times, not always | | |
+| 8c maybe / don't know yet | | |
+| **Sitting B total (out of 24)** | | |
+| **Test total (out of 46)** | | |
+
+Supported reattempt used on item(s): ______ (date: ______)

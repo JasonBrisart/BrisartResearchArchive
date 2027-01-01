@@ -1,79 +1,43 @@
-# Lesson 24 Homework — The Chain Review
+# Lesson 24 Homework — Jude and the Runaway Hoop
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 24 — The Chain Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A four-panel picture strip, described in words.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 24 ended on, from memory:
-
-> "Next time: the shape this has really been all along."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with eight traces audited and classified.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class classifies at least six breaks correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **The Loop Closes**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Panel | What the picture shows |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 | On Fernhill Common, Jude's wooden hoop has reached the top of a grassy slope that runs down to the pond. Jude's foot is caught on a tree root and he is stumbling, his stick in the air. |
+| 2 | Jude stands at the edge of the pond, pointing. The hoop floats in the pond. A line of reeds is bent flat all the way from the bottom of the slope to the water. |
+| 3 | Jude picks up a long branch from under the willow. |
+| 4 | Jude kneels on the bank and pulls the hoop out with the long branch. |
 
-You may revise and resubmit this once.
+The trace so far:
+
+| Moment | Handed on | Notices | Right now |
+|---|---|---|---|
+| 1 (panel 1) | ? (the story does not say) | the hoop at the top of the slope; his foot caught on a root | I've tripped on a root — and the hoop's at the top of the slope! |
+| 2 (panel 2) | the hoop is in the pond | the hoop floating in the pond; the reeds bent flat | My hoop's in the pond! |
+| 3 (panel 3) | my hoop's in the pond | a long branch under the willow | This long branch can reach my hoop. |
+
+Our class rule (repair rule, the part you need): "If it names something that is not in the row above: look in the story. If the story describes a moment in between where that thing happened, repair by inserting — add that moment as a new row numbered with a b (for example, 2b) and keep the entry."
+
+## Task 1 (1 point)
+
+Between which two panels is a moment hidden? Between panel ______ and panel ______.
+
+## Task 2 (2 points)
+
+What clue in the pictures shows it? Explain what the clue tells you happened.
+
+______________________________________________________________
+
+______________________________________________________________
+
+## Task 3 (2 points)
+
+Write the hidden row.
+
+| Moment | Handed on | Notices |
+|---|---|---|
+| ___b (not drawn) | | |

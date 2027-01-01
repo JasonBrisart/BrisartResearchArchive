@@ -1,79 +1,56 @@
-# Lesson 13 Homework — Dynamics In Data
+# Lesson 13 Homework — Too Short to Tell
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
-**Follows:** Lesson 13 — Dynamics In Data · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Morwenna Tull runs the ice-cream kiosk on Larkfield Green. On a hot Saturday she is waiting for a delivery. Sim A: ‘the delivery will arrive before noon’.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | 11:20: a van's engine at the end of the lane | A | unclear | 4 |
+| 2 | the depot texts: ‘driver running 40 minutes late’ | A | contradicts | 5 |
+| 3 | a van turns into the lane | A | unclear | 5 |
+| 4 | the church clock strikes the half hour | A | unclear | 6 |
+| 5 | a horn sounds from the lane | A | unclear | 6 |
 
----
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
-## 1. Recall *(1 point)*
+## Task 1 — Can it be classified? (1 point)
 
-Write the sentence Lesson 13 ended on, from memory:
+Can Morwenna's record be classified as it stands? Which step of the card decides?
 
-> "You can see the shapes in real data, not just in descriptions."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — How many more? (1 point)
 
-____________________________________________________________
+How many more windows are needed, at least, before the card can classify the record?
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 — Already ruled out (2 points)
 
-Classify their own log and two classmates' logs into the three dynamics.
+Which labels are already ruled out, even though the record is not finished? Explain why they cannot come back, whatever happens next.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student classifies three real datasets
+______________________________________________________________________
 
-____________________________________________________________
+## Task 4 — One more window (1 point)
 
-____________________________________________________________
+One more window is recorded:
 
-____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 6 | the kiosk phone rings; no one is on the line | A | unclear | 7 |
 
-____________________________________________________________
+Classify the six-window record. If it is not escalation, name the escalation condition that fails.
 
-## 3. Explain it *(1 point)*
+______________________________________________________________________
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Escalation Is Not A Diagnosis**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

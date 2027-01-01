@@ -1,32 +1,15 @@
-# Lesson 28 Home Activity — Drawing The Circle
+# Lesson 28 Home Play — Three Little Pictures
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "You came back to the start. It goes round."
+You need: a soft toy (the guesser), three small pieces of paper and a pencil for the grown-up.
 
-## 2. Do this together
+1. The grown-up draws three quick pictures while telling the story: (1) the toy guessing that the biscuit tin has biscuits in it (draw a cloud around this one: it is a guess); (2) the tin open, with crayons inside; (3) the toy's new guess (a cloud around this one too).
+2. Lay the three pictures in a circle: guess, find out, guess again.
+3. While the child covers their eyes, take one picture away. Can the child say which one is missing and put it back?
 
-Today in class: each child draws their own circle with arrows going round.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "The arrow goes back to where it started."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guesses. There is nothing to write down.

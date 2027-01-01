@@ -1,79 +1,35 @@
-# Lesson 6 Homework — Inheritance In A Day
+# Lesson 6 Homework — The Hat on the Weathervane
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 6 — Inheritance In A Day · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Hat on the Weathervane**
 
-Name: ______________________   Date set: ________   Due: ________
+① Mabel is walking past Fernhill church when a gust whips her red hat off her head. She remembers that the wind at the church corner is always the strongest in the village. She expects the hat to land in the churchyard.
 
----
+② Instead the hat sails upwards and catches on the weathervane on the church roof. Mabel expects the wind to blow it off again soon.
 
-## 1. Recall *(1 point)*
+③ The weathervane swings round and the hat spins with it, still stuck. Mabel remembers that a long pole is kept in the church porch. She expects the pole to reach the hat.
 
-Write the sentence Lesson 6 ended on, from memory:
+④ She fetches the pole, but it is too short by an arm's length. She expects she will have to wait for the wind to blow the hat down.
 
-> "Your day is one long chain, not a list of separate things."
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | a gust whips her red hat off | the wind at the church corner is the strongest in the village | the hat will land in the churchyard | My hat's blown off at the windy corner — it'll come down in the churchyard. |
+| 2 | my hat's blown off | the hat catches on the weathervane | ? (the story does not say) | the wind will blow it off again soon | |
+| 3 | | the hat spins round with the weathervane, still stuck | a long pole is kept in the church porch | the pole will reach the hat | |
+| 4 | | the pole is too short by an arm's length | ? (the story does not say) | she will have to wait for the wind to blow the hat down | The pole is an arm too short — I'll have to wait for the wind to bring my hat down. |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (2 points)
 
-____________________________________________________________
+Write the Right now for rows 2 and 3. Each must be one combined sentence, not a list.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Write the Handed on for rows 3 and 4. Use words from the Right now of the row above.
 
-A four-row trace across one school day with inheritance named at each step.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Run the link test on row 4. Write the answer to both questions, then "linked" or "broken".
 
-**Your teacher is looking for:** every student names specific inheritance at three steps
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **The Broken Chain**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(1) Specific? ________ (2) In the Right now of row 3? ________ → ________

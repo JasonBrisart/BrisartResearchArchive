@@ -1,214 +1,61 @@
-# Lesson 28 Student Printout — What Happens To The Moment
+# Lesson 28 Printout — What Happens To A Moment?
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Our question:** What happens to a moment when it ends?
 
----
+- **Sam:** "When a moment ends it is gone — nothing is left."
+- **Ava:** "A moment turns into part of the next one."
 
-## Today's question
+What would we need to look at to decide? ______________________________________
 
-**What Happens To The Moment: students confront the open question of what happens next?**
+## Key idea
 
-## What I think before the lesson
+An **open question** is a question we cannot yet answer with evidence, so we keep it open instead of guessing.
 
-Answer this **before** your teacher explains anything.
+For each piece of evidence, say: it **fits**, it **does not fit**, or it **doesn't tell us**. Then write: "This shows ___. It does not show ___."
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "They happened one after the other. Something connects them."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A sealed prediction that it disappears.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A sealed prediction that some of it stays.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An answer given by the teacher, which destroys next year's hook.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student writes and seals an answer, dated, for Grade 4 Lesson 1.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Evidence | Fits Sam? | Fits Ava? | What it does not show |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| E1: Milo's card 2 remembers "the gust a moment ago and the extra string I let out" — both from card 1 | No — something from moment 1 is in moment 2 | Partly — some of moment 1 is in moment 2 | Whether all of moment 1 went into moment 2 ("the kite will climb" is not in card 2) |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this:** "Ava is right. Milo's card 2 has the gust, so question closed." One piece of evidence shows *some* of moment 1 is in moment 2. It does not answer the whole question.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+**E2:** Priya's card 2, after the green number 9 came — remembered: "the number 9 is green and goes to the station; the number 7 comes at 8:15"; expected: "the number 7 will come next". Card 1's expectation "it is the red number 7" is **not** on card 2.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+E2 fits ______________ because ____________________________________________
 
-____________________________________________________________
+E2 does not show ______________________________________________________
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+On Sunday at 6:00 Mr Dunn, the Brookfield Park keeper, is at the main gate to lock up. He hears a whistle from near the slide. He remembers children sometimes stay after closing, and expects a child is still in the park. A moment later he sees a red cap moving behind the slide. Twenty minutes later, with the gates locked and the park empty, he is in the keeper's shed, and the shed light starts to flicker.
 
-## Compare with a partner
+| | Card 1 (6:00, main gate) | Card 2 (a moment later, by the slide) | Card 3 (6:20, in the shed) |
+|---|---|---|---|
+| 2 Noticed | a whistle from near the slide | a red cap moving behind the slide | the shed light flickering |
+| 3 Remembered | children sometimes stay after closing | the whistle a moment ago; children sometimes stay after closing | the bulb was changed last month |
+| 4 Expected | a child is still in the park | a child will come out from behind the slide | the bulb will go out |
+| 5 Right now | "Someone's still in — check the slide before I lock up." | "There they are — time to go home!" | "That bulb again — new one tomorrow." |
 
-My partner's idea:
+1. What in card 2 came from card 1? ______________________
+2. What in card 3 came from card 1? ______________________
+3. Does card 3 prove Sam is right? Why or why not?
 
-____________________________________________________________
+______________________________________________
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+4. Write one thing we still do not know. ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year you find out. I am not telling you today."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 28 | Student Printout
+1. Which is an open question for our class? Circle one.
+   (a) What did Mr Dunn hear at 6:00?
+   (b) Does every part of a moment end up in the next one?
+2. Finish the sentence: "We keep a question open when ______________________________."

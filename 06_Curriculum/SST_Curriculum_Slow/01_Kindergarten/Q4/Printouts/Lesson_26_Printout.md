@@ -1,82 +1,57 @@
-# Lesson 26 Student Printout: Another Setting - Explain
+# Lesson 26 Printout — The Place Helps the Guess
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** Read each character's line slowly, including the *because* part, and tap the place card as you say the place. The child places each guess card on a place card, then you lift the cloth for each reveal. Never ask the child what *they* would guess.
 
-## What I think before the lesson
+## Card templates
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+- **Place cards** — from Lesson 25 (Playground, Pond, Sandbox, Garden), plus **Snack Stand**: the play table with a roof, two cups and a plate on it.
+- **Guess cards** (each picture inside a cloud outline): spade · seed packet (a paper packet with a sunflower on it) · cup of water · strawberry · red boat · wheelbarrow · rake.
+- **Reveal pictures**: Tavi holding the spade · Tavi holding the watering can · Momo holding a cup of water · Momo holding a strawberry · Pip pushing the red boat on the pond · Pip holding the rake.
 
-## Words I need today
+## Opening problem
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+[Playground and Garden place cards; swing and rake pictures.] "Which thing belongs in the Garden?"
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The adult says: "A character can use the place to help choose a guess. We know that only if the story tells us. A guess that fits the place is still a guess — we lift the cloth and see."
 
-## Worked example : we do this together
+## Worked example — Rosa guesses for Tavi (pink cloud)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Place card | Rosa's guess (and the reason she said) | Reveal 👁 | Shape |
+|---|---|---|---|
+| Sandbox | spade — "because we're at the sandbox" | Tavi holding the spade | ⚪⚪ same |
+| Garden | seed packet — "because we're in the Garden" | Tavi holding the watering can | ⚪🔺 different |
 
-## Guided practice
+## Practice — Tavi guesses for Momo (green cloud, together)
 
+| Place card | Tavi's guess (and the reason he said) | Reveal 👁 | Shape |
+|---|---|---|---|
+| Snack Stand | cup of water — "because we're at the snack stand" | [picture] | [card] |
+| Garden | strawberry — "because we're in the Garden" | [picture] | [card] |
 
+Frame (adult says): "___ guessed ___ because they were at ___."
 
-### Example one
+## On your own — Momo guesses for Pip (yellow cloud)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Place card | Momo's guess (and the reason she said) | Reveal 👁 | Shape |
+|---|---|---|---|
+| Pond | red boat — "because we're at the pond" | Pip pushing the red boat | [card] |
+| Garden | wheelbarrow — "because we're in the Garden" | Pip holding the rake | [card] |
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Make two setting cards and place a stated expectation beneath each. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The child puts each guess card on its place card first; the adult then lifts the cloth.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Garden and Playground place cards; the rake guess card. "Tavi says: 'I think Pip will want the rake, because we're in the Garden.' Which place does Tavi's guess go on?" "Before the cloth comes up, do we know if Pip takes the rake?"
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Guess cards on the right place: pond ____ Garden ____
+> Said the reason the story gave: ____
+> Shape cards after the reveal: boat ____ rake ____
+> Expected the place to make the guess the same? ____
+> Exit ticket 1 ____ 2 ____

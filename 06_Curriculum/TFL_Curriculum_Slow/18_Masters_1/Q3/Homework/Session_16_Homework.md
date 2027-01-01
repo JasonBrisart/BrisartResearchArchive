@@ -1,79 +1,41 @@
-# Session 16 Homework — The Executability Test
+# Session 16 Homework — The RS-16 Family
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 3** · **90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 3**
-**Follows:** Session 16 — The Executability Test · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+All studies, teams and numbers are invented.
 
-Name: ______________________   Date set: ________   Due: ________
+**Railway Signal Task (study conventions).** A train approaches a junction; the participant types a sealed prediction of which of three routes the signal will set. *The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.* Mist sets ambiguity; stakes of 1 or 5 tokens are set by the program from a schedule fixed before the session. *Probes every 12 seconds — a study convention.*
 
----
+**Dataset RS-16 (a study team's results).** The team's report will make one claim about the belief prior and contradiction, so its preregistration named four confirmatory tests as one family, corrected by Holm (Convention 12: *α = .05; the family is the set of tests declared in the preregistration*). Before the main block, a trained-route block sets most routes to the left.
 
-## 1. Recall *(1 point)*
+| Test | Core prediction | Operation | p |
+|---|---|---|---|
+| T1 | 4.1 Resolution through contradiction | a contradicting route outcome → shorter persistence runs than an uninformative one | .014 |
+| T2 | 4.2 Simulation constraint | under mist, predictions shift toward the trained route | .004 |
+| T3 | 4.2 Retrieval bias | recall of earlier trials favours trained-route trials | .09 |
+| T4 | 4.2 Belief-consistent interpretation | a brief contrary signal leaves trained-route predictions unchanged more often than a sustained one | .011 |
 
-Write the sentence Session 16 ended on, from memory:
+The Core 4.2 passages behind T2–T4:
+- Simulation constraint (T2), Core 4.2: "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+- Retrieval bias (T3), Core 4.2: "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure."
+- Belief-consistent interpretation (T4), Core 4.2: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
 
-> "The list is your grade on executability."
+Holm procedure: sort p-values ascending; compare the i-th smallest with α/(m − i + 1); reject until the first failure, then stop.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (4 points)
 
-____________________________________________________________
+(a) Set out the Holm ladder: sorted p-values, each rung's threshold, each decision. (2 points)
+(b) Which tests does Holm reject? (1 point)
+(c) How many would Bonferroni reject, and how many unadjusted testing at .05? (1 point)
 
-____________________________________________________________
+## Task 2 (3 points)
 
-## 2. The task *(2 points)*
+The report's discussion section says: 'Holm and the unadjusted analysis agree, so the correction made no difference here and could have been skipped.' Give three distinct reasons this is wrong. Use a number in at least one of them.
 
-Exchange complete designs, attempt execution, and return full question lists.
+## Task 3 (3 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+For its next study the team proposes 'one family per outcome measure': all persistence tests in one family, all bias tests in another, whichever Core prediction each test bears on.
 
-**Your teacher is looking for:** every student receives a question list on the complete design
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 17 is **Repairing For Executability**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(a) Judge the proposal against the rule for declaring a family. (2 points)
+(b) Write the family declaration for a report that will make one claim about Core 4.1's three bullets. (1 point)

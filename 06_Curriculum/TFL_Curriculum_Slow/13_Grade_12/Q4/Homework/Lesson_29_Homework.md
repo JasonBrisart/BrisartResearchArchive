@@ -1,79 +1,26 @@
-# Lesson 29 Homework — Explaining Falsification
+# Lesson 29 Homework — Five Glossary Cards
+**Grade 12** · Falsification and Scope · **Quarter 4** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
-**Follows:** Lesson 29 — Explaining Falsification · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Linley** College study pack includes five glossary cards for this year's terms. Check each one against the definitions you learned this year and against the manuscripts.
 
-Name: ______________________   Date set: ________   Due: ________
+| Card | Term | What the card says |
+|---|---|---|
+| 1 | falsifiable | ‘A claim that has been tested and has not yet been shown false.’ |
+| 2 | null result | ‘A study that finds no difference of the size its rule required; on its own it is not a counter-observation.’ |
+| 3 | belief prior | ‘A variable updated within each cycle that adds belief to the integrated state.’ |
+| 4 | reach-limited | ‘Said of any topic that Core 5.4 says TFL does not explain.’ |
+| 5 | licensed claim | ‘The strongest claim the authors of a study believe their result supports.’ |
 
----
+## Task 1 (1 point)
 
-## 1. Recall *(1 point)*
+Reading for Lesson 30: read Core 1.0 (second paragraph) and Core 4.2 (third bullet). Copy the exact words each uses to say what contradiction does to the loop.
 
-Write the sentence Lesson 29 ended on, from memory:
+## Task 2 (2 points)
 
-> "Most people have never been asked to do this."
+For cards 1–4: accurate or not? For each card that is not accurate, name the error type from the Lesson 29 error-type card and give the correct definition, with a section where the manuscripts decide it.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Explain to a buddy or adult; record the hardest question.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records the hardest question
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Capstone Defence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Card 5: is it accurate? If not, name the error type and write the corrected card, with one example of a licensed claim for an invented result whose verdict is *condition not met*.

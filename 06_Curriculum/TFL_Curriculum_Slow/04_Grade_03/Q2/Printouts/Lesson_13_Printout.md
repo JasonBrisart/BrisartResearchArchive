@@ -1,214 +1,90 @@
-# Lesson 13 Student Printout — The Wrong Part
+# Lesson 13 Printout — Two Ways To Build It
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> On Sunday morning Lily opened the back door to call Biscuit in for his breakfast. His basket by the door was empty. At the end of the garden the gate stood wide open. Down the road the bin lorry was rumbling and clanking. Last month Biscuit had got out through that gate. And twice this summer, when the bin lorry came, Biscuit had run off down the lane to get away from the noise. Lily was sure he was out in the lane. "Biscuit's run off again!"
 
----
+Decompose "Biscuit's run off again!" with your partner.
 
-## Today's question
+Noticed: ______________________ Remembered: ______________________ Expected: ______________________
 
-**The Wrong Part: students find the single incorrect part in a decomposition?**
+## Key idea
 
-## What I think before the lesson
+- Two different decompositions can **both pass** the forward check.
+- Passing means "these parts **could** build line 5". It does not tell us which parts the character **did** have.
+- To choose, find a sentence in the story that fits one build and not the other. If there is none, write: **"Both pass; the story does not tell us which."**
 
-Answer this **before** your teacher explains anything.
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+| Line | Build A | Build B |
+|---|---|---|
+| 1 Who and when | Lily at the back door, Sunday morning | Lily at the back door, Sunday morning |
+| 2 Noticed | the empty basket; the garden gate wide open | the empty basket; the bin lorry rumbling and clanking down the road |
+| 3 Remembered | last month Biscuit got out through that gate | twice this summer Biscuit ran off down the lane when the bin lorry came |
+| 4 Expected | Biscuit is out in the lane | Biscuit is out in the lane |
+| 5 Right now | "Biscuit's run off again!" | "Biscuit's run off again!" |
 
-____________________________________________________________
+Forward check A: pass. Forward check B: pass.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- - - - - - - - - - fold here - - - - - - - - - -
 
-Why:
+> Lily had not even noticed the bin lorry — her eyes were fixed on the open gate.
 
-____________________________________________________________
+This fits A and rules out B. **The story chooses Build A.**
 
-## Words I need today
+**Not like this:** "A, because gates are a more usual way for dogs to get out" (a guess, not the story). "A, because Lily shouted 'Biscuit's run off again!'" (that fits both builds).
 
-**right now** — everything combined into the moment you are actually having.
+## Practice
 
-My own example: ____________________________________________________________
+> At 9:45 on Saturday Coach Bell arrived at the Brookfield Bees' pitch for the 10:00 kick-off. It had rained all night. The referee's car was not in the car park. Puddles lay all round the corner flag. Coach Bell knew the referee always arrived 30 minutes before kick-off. She also knew that the last time the pitch flooded at the corner flag, the match had been called off. She was sure the match would be called off. "No match today!"
 
-**combine** — three things arriving together as one.
+Build A uses the ______________. Build B uses the ______________.
 
-My own example: ____________________________________________________________
+| Line | Build A | Build B |
+|---|---|---|
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | "No match today!" | "No match today!" |
 
-**decompose** — taking a moment apart to see what built it.
+The referee always arrives 30 minutes before 10:00, so by ______. At 9:45 he is ______ minutes later than usual.
 
-My own example: ____________________________________________________________
+- - - - - - - - - - fold here - - - - - - - - - -
 
+> Coach Bell walked straight past the car park without a glance and went to look at the corner flag.
 
-## Follow-along notes
+The story chooses Build ___ because ______________________________
 
-Last lesson ended on this sentence: "You can do it with no words at all to go on."
+## On your own
 
-Today's idea, in my teacher's words:
+> On Saturday afternoon Kayla sat on the bench by the Brookfield Park pond. Over the hill a red kite was rising into the sky. At the same moment a bike bell rang twice by the park gate. Kayla knew Milo flew his red kite on the hill on Saturdays. She also knew Milo always rang his bike bell twice when he arrived at the park. She was sure she would see Milo in a minute. "Milo's here!"
 
-____________________________________________________________
+| Line | Build A | Build B |
+|---|---|---|
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | "Milo's here!" | "Milo's here!" |
 
-____________________________________________________________
+Forward check A: ______ Forward check B: ______
 
-Today's idea, in my own words:
+- - - - - - - - - - fold here - - - - - - - - - -
 
-____________________________________________________________
+> Kayla turned round to look at the gate; she had not looked up at the sky at all.
 
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Naming the remembering line as the wrong one.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Correcting one part and leaving the other two.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Marking the whole decomposition as incorrect.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Six decompositions, each with one planted error, located and corrected.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The story chooses Build ___ because ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At 8:15 on a windy Friday Priya stood at the Oak Street stop. A red bus turned the corner, and at the same moment she heard loud brakes hiss. She knew the 7 was red, and she knew the 7's brakes always hissed loudly. "The bus is coming!"
 
-____________________________________________________________
+Build A — Noticed: a red bus turning the corner. Build B — Noticed: loud brakes hissing.
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One wrong part breaks the whole thing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 13 | Student Printout
+1. Can both builds pass the forward check? yes / no
+2. Settling sentence: *Priya had her eyes shut against the wind.* Which build does it choose? ______
+3. Why? ______________________________

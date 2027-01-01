@@ -1,37 +1,31 @@
-# Lesson 22 Homework: What Was Actually Communicated? - Repair
+# Lesson 22 Homework — Ned and the Bus Driver
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+- **Words said:** the exact words the speaker said.
+- **Reaction:** what the listener says or does about those words.
+- **Speaker's reason:** told only if a line says why the speaker spoke. Otherwise write **not told**.
 
-## 1. Recall *(1 point)*
+Ned is a newt. Mr Axel, a beaver, drives the Number 4 bus.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+1. Ned got on the Number 4 bus with a big, wet umbrella.
+2. The driver, Mr Axel, said, "Please fold your umbrella before you sit down, Ned."
+3. Ned folded his umbrella.
+4. Ned whispered to the newt next to him, "The driver doesn't like me."
+5. The bus drove off.
 
-## 2. The task *(2 points)*
+## Task 1 — Three columns (3 points)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+| Words said (Mr Axel) | Reaction (Ned) | Speaker's reason |
+|---|---|---|
+| | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Is it proof? (2 points)
 
-## 3. Explain it *(1 point)*
+Why is Ned's sentence in line 4 not proof of Mr Axel's reason?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________________________
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________

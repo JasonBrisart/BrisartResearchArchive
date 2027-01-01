@@ -1,37 +1,43 @@
-# Lesson 31 Homework: Cases SST Does Not Yet Resolve - Integrate
+# Lesson 31 Homework — Review Set: The Seabright Kite Shop
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Mrs Moss runs the Seabright Kite Shop. Ian helps in the shop on Saturdays and in the holidays.
 
-## 1. Recall *(1 point)*
+## Task 1 — Exact words (1 point)
 
-Recall the distinction from memory: Where should an explanation stop? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+On Monday Mrs Moss said to Ian: "The window looks bright. The price cards are crooked."
+Ian told a customer: "She said the window was crooked."
 
-## 2. The task *(2 points)*
+Fair or changed? Say what is different.
 
-Write a scope statement and identify evidence needed to examine stabilization. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Expected and recorded (2 points)
 
-## 3. Explain it *(1 point)*
+**Comparison rule (classroom convention):** match = exactly the expected number; mismatch = a different number; not enough information = not recorded, a different question, or too vague. Say gaps in words: "more than expected by …" or "fewer than expected by …".
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Ian wrote: "We will sell 5 kites each morning."
 
-## 4. Carry forward *(1 point)*
+| Morning | Expected | Recorded | Label and gap |
+|---|---|---|---|
+| Tuesday | 5 | 3 | |
+| Wednesday | 5 | not recorded — the sales sheet was lost | |
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — An overclaim (1 point)
 
-## How this is marked
+A customer wrote: **"Ian is careless with price cards."** The record only shows Mrs Moss's words on Monday (Task 1).
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Name the type of overclaim, and rewrite it.
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+______________________________________________
 
+## Task 4 — Why? (1 point)
+
+On Thursday the price cards were straight. On Monday Mrs Moss had said they were crooked. On Tuesday the shop got a new card holder.
+
+Does the story say why the cards were straight? Explain.
+
+______________________________________________

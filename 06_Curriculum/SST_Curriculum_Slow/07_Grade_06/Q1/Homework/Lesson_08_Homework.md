@@ -1,37 +1,36 @@
-# Lesson 8 Homework: Record What Happened - Review
+# Lesson 8 Homework — The Bake-Off Passage
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+An invented story about Tam at the Brook Lane bake-off:
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+1. Tam set her lemon cake on table 4 at 9:50 am.
+2. "The judges will take a second slice," she told her brother.
+3. She kept wiping the same spot on the table.
+4. Her brother thought she expected to lose.
+5. "I hope the icing doesn't melt," Tam said.
+6. The head judge said, "This cake will win the lemon category."
 
-## 1. Recall *(1 point)*
+## Task 1 — Mark each line (3 points)
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mark: **stated expectation** (whose?) / **inferred** (by whom?) / **not an expectation**. Half a point per line.
 
-## 2. The task *(2 points)*
+| Line | Mark | Whose / by whom |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 2 — Tam's record (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Character | Expectation (as stated) | Source line |
+|---|---|---|
+| Tam | | |
 
-## 3. Explain it *(1 point)*
+Notes — what goes here, and where does line 6 belong?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________

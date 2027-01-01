@@ -1,79 +1,32 @@
-# Lesson 26 Homework — One Part Changes Everything
+# Lesson 26 Homework — Ollie and the Kettle
+**Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 4**
-**Follows:** Lesson 26 — One Part Changes Everything · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ollie runs the little café by the Brookfield Park gates. Here is his base card.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 26 ended on, from memory:
-
-> "The parts are not independent of each other."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three thought experiments, one per part, each with the resulting moment.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces three varied moments
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Moments In A Row**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Base card | Ollie |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | Ollie, Saturday 4:00, behind the café counter, when the kettle clicks off |
+| 2 Noticed | the kettle clicking off and steam from the spout |
+| 3 Remembered | the kettle clicks off when the water boils |
+| 4 Expected | the teapot will be ready to fill |
+| 5 Right now | "Boiled — fill the teapot." |
 
-You may revise and resubmit this once.
+**Rule for a what-if card:** Change one line. Copy the other lines word for word. Rewrite line 5 so it combines the new set.
+
+## Task 1 (2 points)
+
+Change only line 2 to: **the kettle has gone quiet but has not clicked off**. Write the new line 5.
+
+5 Right now: ______________________________________________
+
+## Task 2 (2 points)
+
+Go back to the base card. Change only line 3 to: **this old kettle clicks off a minute before the water boils**. Write the new line 5.
+
+5 Right now: ______________________________________________
+
+## Task 3 (1 point)
+
+In Task 2, which lines stayed exactly the same? ______________

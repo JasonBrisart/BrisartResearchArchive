@@ -1,37 +1,30 @@
-# Lesson 14 Homework: What Was Actually Communicated? - Repair
+# Lesson 14 Homework — The Playground Whistle
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Target clues (classroom convention):** the words name the person or thing; the character looks or points at it; the character's actions deal with it. No target clue → can't tell.
 
-## 1. Recall *(1 point)*
+> **The story.** At 10:45, Mrs Fry blew her whistle for the end of break. At that exact moment, Lou kicked his ball and it flew over the fence.
+> 1. A boy in a green coat groaned. He was looking at the fence.
+> 2. The children walked to the door and lined up.
+> 3. Lou shouted, "My ball!"
+> 4. A girl clapped.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Label each response (4 points)
 
-## 2. The task *(2 points)*
+Write **for the whistle**, **for the ball** or **can't tell**.
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Response | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Give a reason (1 point)
 
+Choose one response. Write the target clue that shows your label (or why there is none).
+
+Response ______: ______________________________________________

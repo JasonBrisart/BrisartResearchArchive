@@ -1,214 +1,69 @@
-# Lesson 3 Student Printout — Same Input, Different Moment
+# Lesson 3 Printout — Same Noticing, Different Moment
+**Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At Crumb & Co. bakery on Mill Lane, at 7:30 on a Tuesday morning, a bell rings once. Two people in the shop hear it at the same second.
 
----
+- One thinks: "Rolls are ready — out they come."
+- The other thinks: "Someone's waiting — I'll go to the counter."
 
-## Today's question
+Same bell, same second. How can their right nows be so different? My idea:
 
-**Same Input, Different Moment: students explain why identical input yields different moments?**
+______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+When two cards have the **same line 2** but a **different line 5**, look up the card for the first line that differs. Often it is line 3: they **remembered** different things, so they **expected** different things, so their **right now** is different.
 
-My first answer to today's question:
+A card records the moment a character had. It is not a score for whether the character guessed right.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+Mr Okafor is the baker at Crumb & Co. Today, a Tuesday, is the first day for his new helper, Kenji. At 7:30 the oven bell rings: it rings when the oven timer ends. Mr Okafor knows the bell rings when the 12-minute rolls are done. He expects a tray of golden rolls. "Rolls are ready — out they come," he thinks. Kenji, at his last job in a café, learned that a bell meant a customer at the counter. He expects a customer. "Someone's waiting — I'll go to the counter," he thinks. Nobody is at the counter.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Right now is built from three things and arrives as one."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two templates identical on noticing, different on remembering.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: The expectation differs because the memory line differs.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Two templates differing on the noticing line, which is a different case.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Two students' templates side by side; the class identifies the differing line.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Mr Okafor | Kenji | Same or different? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Mr Okafor, Tuesday 7:30, at Crumb & Co., when the oven bell rings | Kenji, Tuesday 7:30, at Crumb & Co., when the oven bell rings | same instant, different person |
+| 2 Noticed | the oven bell ringing once | the oven bell ringing once | **same** |
+| 3 Remembered | the bell rings when the 12-minute rolls are done | at his café job, a bell meant a customer at the counter | **different** (first difference) |
+| 4 Expected | a tray of golden rolls | a customer at the counter | different |
+| 5 Right now | "Rolls are ready — out they come." | "Someone's waiting — I'll go to the counter." | different |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice
 
-____________________________________________________________
+At 5:45 on a Saturday, the bell on the Brookfield Park gate rings. It rings by itself, fifteen minutes before Mr Dunn, the park keeper, locks the gates at 6:00. Mr Dunn, by the pond, hears it and remembers that it means fifteen minutes until lock-up. He expects to lock the gates at 6:00. "Fifteen minutes — time for my last walk round," he thinks. Milo, on the hill with his kite, hears the same bell. At school, a bell means stop what you're doing and line up. He expects to be told to leave the park straight away. "Bell — kite down, time to go!" he thinks.
 
-____________________________________________________________
+| Line | Mr Dunn | Milo | Same or different? |
+|---|---|---|---|
+| 1 Who and when | | | |
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 4 Expected | | | |
+| 5 Right now | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+They noticed the same ___________, but they remembered different things: ___________ and ___________. So they expected ___________ and ___________.
 
-____________________________________________________________
+## On your own
 
-### My work is complete when
+At Brookfield Library on Monday afternoon, Nora is at the front desk and Ivy, who is 7, is choosing a picture book nearby. The returns-chute bell rings. Nora knows it rings when a book drops in, and expects a book in the chute box. "Book's in — I'll check it in," she thinks. Ivy has never heard that bell before. At her school, a bell on the office door rings when someone comes in. She expects someone to walk in. "Someone's coming — I'll look at the door," she thinks.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Line | Nora | Ivy | Same or different? |
+|---|---|---|---|
+| 1 Who and when | | | |
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 4 Expected | | | |
+| 5 Right now | | | |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+They noticed the same ___________, but they remembered different things: ___________ and ___________. So they expected ___________ and ___________.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+At the Oak Street stop, Priya and Kayla both see the little screen flash "7 — 2 min". Priya remembers the screen has always been right. Kayla remembers that one day the screen said "2 min" for ten minutes. Priya thinks: "Two minutes — bag on, ready." Kayla thinks: "Could be ages — I'll sit down."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The event was shared. The moment was not."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 3 | Student Printout
+1. Which line of their cards is the same? ______
+2. Which line is the first one that differs? ______
+3. Their right nows differ because ______________________________________

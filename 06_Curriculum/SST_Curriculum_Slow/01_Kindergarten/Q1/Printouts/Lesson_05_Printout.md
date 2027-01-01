@@ -1,82 +1,64 @@
-# Lesson 5 Student Printout: Before the Reveal - Audit
+# Lesson 5 Printout — Close Is Not the Same
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** You read each guess and show each reveal; the child places the shape card between them, points, and counts when the guess is a number. Compare only what the guess *said*. Close is not the same. "Same" is never praise; "different" is never failure.
 
-## What I think before the lesson
+## Card templates (cut out; keep all year)
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+- **Same card** — two matching circles side by side. ⚪⚪
+- **Different card** — one circle and one triangle side by side. ⚪🔺
 
-## Words I need today
+Classroom convention: two matching circles = same; a circle and a triangle = different. Placed between the guess and what happened.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**3-box strip for comparing**
 
-## Follow-along notes
+| Box 1: the guess ☁ | Box 2: shape card | Box 3: what happened 👁 |
+|---|---|---|
+| [card] | [same or different card] | [card] |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Frame (adult says, child may finish): "The guess said ___. The story showed ___. It was ___."
 
-## Worked example : we do this together
+## Opening problem
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+[Picture: the empty last page of "The Snack Stand Question".] "Did Pip take a slice?"
 
-## Guided practice
+## Key idea
 
+The adult says: "**Same**: what happened is what the guess said. **Different**: what happened is not what the guess said. Close is not the same."
 
+## Worked example
 
-### Example one
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Pip: "I think there are 3 ducks on the pond." [Picture: 3 ducks] | ⚪🔺 different | [Picture: 4 ducks on the pond] |
+| Pip: "I think 2 swings are free." [Picture: 2 empty swings] | ⚪⚪ same | [Picture: 2 empty swings] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Rosa's ball (together)
 
-### Example two : this one is different
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Rosa: "I think the ball will roll right to the bench." [Picture: a red ball touching the bench] | [card] | [Picture: the red ball stopped a little way in front of the bench, a clear gap between them] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Tavi: "I think Momo will pick the spade." [Picture: a spade] | [card] | [Picture: Momo holding the spade] |
+| Rosa: "I think there are 5 apples in the basket." [Picture: 5 apples] | [card] | [Picture: a basket with 4 apples] |
+| Pip: "I think Momo will jump right into the puddle." [Picture: Momo splashing in the middle of a puddle] | [card] | [Picture: Momo landing on the dry edge of the puddle, feet just outside the water] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Rosa: "I think Pip will bring 2 buckets." [Picture: 2 buckets] | [card] | [Picture: Pip carrying 3 buckets] |
 
-## Carry forward
+"The guess said ___. The story showed ___."
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Spade pair ____  Apples pair ____ (counted ____)  Puddle pair ____
+> Called a near miss "same"? ____  Said the frame? ____
+> Exit ticket: ____

@@ -1,82 +1,85 @@
-# Lesson 31 Student Printout: A Careful Story Ending - Integrate
+# Lesson 31 Printout — Practice Final
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What matched? What do we still not know?
+> **For the adult.** The child does not read or write. Every child sits behind a standing folder (screen) with the **Final card envelope**. You read each practice item once; children place their own cards at the same time; then "Screens down." Practice is unscored — use the Adult notes box only to choose a Reteaching routine before Lesson 32.
 
-## What I think before the lesson
+## The Final card envelope (one per child — exactly as in the Final)
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+| Card | How many |
+|---|---|
+| White cloud card | 2 |
+| Purple cloud | 1 |
+| Orange cloud | 1 |
+| Eye card | 2 |
+| Question card | 2 |
+| Same card | 1 |
+| Different card | 2 |
+| Ear card | 1 |
+| Nodding-head card | 1 |
+| Shaking-head card | 1 |
+| Asking card | 1 |
+| **Total** | **15** |
 
-## Words I need today
+## How the practice matches the Final
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| Practice item | Final item | Sitting in the Final |
+|---|---|---|
+| P1 — Etta's walk | Item 1 — the fair day in order (6 points) | Sitting A (Days 1–4) |
+| P2 — Nico guesses again | Item 3 — two days at the fair (6 points) | Sitting A (Days 1–4) |
+| P3 — the leader chart | Item 6 — the ticket-game chart (6 points) | Sitting B (Days 5–8) |
+| P4 — Nico's leaf | Item 9 — trim and tell the ending (5 points) | Sitting B (Days 5–8) |
 
-## Follow-along notes
+The Final: Sitting A = items 1–4 (24 points, about 8 minutes, Days 1–4); Sitting B = items 5–9 (26 points, about 8 minutes, Days 5–8); 50 points; about 1½–2 minutes an item; one assessing adult, about 288 adult minutes over eight days for a class of 16.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Opening problem — Gather
 
-## Worked example : we do this together
+Swings: guess 3 free, 4 free. · Tavi: "Let me finish this." · Pip's fish string: green, white, green.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "I read the whole question. Then you place your cards behind your screen. Then you show me or tell me why."
 
+## Worked example — Momo's apples (with Pip at the little table)
 
+Warm-up: Pip waves, then claps — "What did Pip do first?" Then: Momo: "There are 4 apples." The basket has 5. Cloud on 4 apples · eye on the basket · different card · "4 is not 5 — nearly is not the same."
 
-### Example one
+## Practice — P1 and P2 (with self-check)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**P1 — Etta's walk.** Lay in this order: C, X, A, B.
+- **A:** Etta the turkey climbing the hill. **B:** Etta sitting on the bench at the top. **C:** Etta eating an apple on the bench. **X:** Etta flying a kite.
+- Read: "Etta ate an apple on the bench. Before that, she sat down on the bench — and before that, she climbed the hill. Lay Etta's walk on your strip, first to last. The story never told one of the cards — give that card the question card."
+- **Answer cards (hold up after "Screens down"):** A, B, C on the strip; question card on X.
 
-### Example two : this one is different
+**P2 — Nico guesses again.** Day 1 (laid by the adult): Nico's cloud on "feeding the ducks"; eye card on "rolling down the hill"; different card. Day 2 new-guess pictures: the swings · rolling down the hill · feeding the ducks.
+- Read: "Day 2 is a new day, and Nico makes a new guess. Choose it and lay it in the Day 2 row. Then tell your screen why — whisper it."
+- **Answer card (hold up after "Screens down"):** cloud on rolling down the hill — "because Etta said she wants to roll down the hill."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — P3 and P4
 
-## My own work
+**P3 — the leader chart.** Chart: Etta and Nico down the side; round 1 and round 2 across. Badges: leader (a flag) ×2, follower (footprints) ×2.
+- Read: "In the follow-the-leader game, round 1: Etta is the leader and Nico is the follower. The bell rings 3 times. Round 2: Nico is the leader and Etta is the follower. Put the badges on your chart. Then point: who was the leader in round 2?"
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**P4 — Nico's leaf.** Picture: Nico the newt holding up a red leaf under the oak tree (face drawn plainly); then a blank page. Trim strip: "Nico picked up a red leaf / and it was the biggest leaf in the world."
+- Read: "Point to the part the picture did not show. Then whisper a careful ending to your screen — both halves, in your own words."
 
-### My work is complete when
+## Gus's practice sheet (for Talk)
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Practice item | What Gus did | The fix |
+|---|---|---|
+| P1 | Put the **eye card on the kite card** | Question card — the story never told us about a kite |
+| P2 | Chose **the swings, "because Etta loves swings"** | Rolling down the hill — the reason the story gave |
+| P4 | Kept "**and it was the biggest leaf in the world**" | Cut it — the picture does not show "biggest" |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+"Hold up the card for 'the story didn't tell us or show us'." · "Hold up the card for an answer that says yes."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes (not a score)**
+> P1: order ____ question card on X ____ moved a card at the self-check? ____
+> P2: new guess ____ reason from the story? ____
+> P3: chart ____ round-2 leader ____
+> P4: cut ____ careful ending ____
+> Routine to use before Lesson 32: ______________________

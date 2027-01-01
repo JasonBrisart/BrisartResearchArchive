@@ -1,79 +1,44 @@
-# Session 2 Homework — Capturing Sim(t) At Research Standard
+# Session 2 Homework — Reading the Multitrait–Multimethod Matrix
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
-**Follows:** Session 2 — Capturing Sim(t) At Research Standard · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset BR-2 (a study team's measurement study; invented).** 100 participants each do the Bell Rope Task (three ropes, a climber, a blur at the halfway mark, a sealed prediction of which rope's bell rings). Three traits — I affective intensity, A arousal, U uncertainty — are each measured by a rating (R) and by a behavioural or sensor index (B):
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Session 2 ended on, from memory:
-
-> "The unscoreable example forces you to confront unusable data."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write the full protocol with prompt, timing, scoring, scorer knowledge, and three worked examples.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every protocol names who scores and how reliability is reported
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 3 is **Measuring E(t) Without Circularity**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Measure | What is recorded |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| IR | After the sealed prediction: "How strongly do you feel about this prediction right now?" (1–7) |
+| AR | At the same moment: "How keyed-up do you feel right now?" (1–7) |
+| UR | At the same moment: "How unsure are you which rope?" (1–7) |
+| IB | On a later screen the participant holds a grip and releases it when any bell icon flashes; IB = release latency to the predicted rope's icon minus release latency to the other ropes' icons (content-locked) |
+| AB | Change in heart rate from rest to the climb, not locked to any content |
+| UB | Decision time from the blur to the typed prediction |
 
-You may revise and resubmit this once.
+Correlation matrix (reliabilities in brackets):
+
+| | IR | AR | UR | IB | AB | UB |
+|---|---|---|---|---|---|---|
+| IR | (.80) | | | | | |
+| AR | .36 | (.77) | | | | |
+| UR | .29 | .24 | (.74) | | | |
+| IB | .44 | .22 | .27 | (.69) | | |
+| AB | .26 | .58 | .10 | .30 | (.78) | |
+| UB | .21 | .12 | .47 | .52 | .33 | (.72) |
+
+Use Convention 6 (MTMM reading rule): "Discriminant support requires the convergent (monotrait–heteromethod) correlation to exceed every heterotrait correlation involving that measure." Differences under .05 are called ‘marginal’.
+
+## Task 1 — Verdicts (3 points)
+
+Apply Convention 6 to all six measures. For each, give the convergent correlation, the largest heterotrait correlation involving the measure (name the cell), the difference and the verdict.
+
+## Task 2 — Method variance (2 points)
+
+For each of the three trait pairs, compare the two monomethod correlations with the mean of the two heteromethod correlations. Which method carries more shared variance in BR-2, and for which pair is it concentrated?
+
+## Task 3 — What the verdicts leave open (3 points)
+
+A study team plans to use IB as its measure of affective intensity in a test of Core 4.1's "Persistence" bullet. Which Core 4.5 rival does the matrix leave open for that study? Quote the Exploratory 3.7 phrase that describes that rival. Then say which intensity measure in BR-2 is better placed, and how this differs from what Study LC-M showed in class.
+
+## Task 4 — A repair and its test (2 points)
+
+Propose one change to the IB measure that would remove the shared component you found, and state the result in a new matrix that would show the change worked.

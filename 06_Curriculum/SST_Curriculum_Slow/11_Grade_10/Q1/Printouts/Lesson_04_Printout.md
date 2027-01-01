@@ -1,83 +1,67 @@
-# Lesson 4 Student Printout: What Was Actually Communicated? - Transfer
+# Lesson 4 Printout — Iterating the Loop
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Which part of feedback is explicit?
+Tavi starts at state 2. The section gives warmth 8 at every rehearsal. With α = 0.5, after how many rehearsals will Tavi's state reach 8?
 
-## What I think before the lesson
+My answer: ______ because ________________________________________________
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+- **iteration**: one pass through predict, compare and update, carrying the new state into the next round.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+Conventions (classroom, not manuscript values): C1 warmth 0–10; C3 f(S) = S; C4 α = 0.5 unless the case says otherwise.
 
-## Follow-along notes
+SST Appendix B.3: "When the prediction error approaches zero over successive iterations" (the limit of ε_t as t goes to infinity) "the simulation is said to be synchronized, and the identity enters a stable attractor state."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — Tavi, constant feedback 8
 
-## Worked example : we do this together
+S_1 = 2, F_t = 8 every round, α = 0.5.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Round t | S_t | F̂_t = S_t | F_t | ε_t | ΔS_t = 0.5·ε_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 2 | 2 | 8 | 6 | 3 | 5 |
+| 2 | 5 | 5 | 8 | 3 | 1.5 | 6.5 |
+| 3 | 6.5 | 6.5 | 8 | 1.5 | 0.75 | 7.25 |
+| 4 | 7.25 | 7.25 | 8 | 0.75 | 0.375 | 7.625 |
+| 5 | 7.625 | 7.625 | 8 | 0.375 | 0.1875 | 7.8125 |
 
-## Guided practice
+Pattern: each error is half the one before. With constant feedback, ε_{t+1} = (1 − α)·ε_t.
 
+## Practice — Tavi, constant feedback 5
 
+S_1 = 9, F_t = 5 every round, α = 0.5.
 
-### Example one
+| Round t | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | 9 | −4 | −2 | 7 |
+| 2 | 7 | | | |
+| 3 | | | | |
+| 4 | | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Each error is ______ times the one before.
 
-### Example two : this one is different
+## On your own — Tavi, constant feedback 4, α = 0.25
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+S_1 = 0, F_t = 4 every round, α = 0.25.
 
-## My own work
+| Round t | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(a) What number multiplies each error to give the next? ______
+(b) Predict ε_5 without computing S_5: ______
+(c) Does the table show the state reaching 4? Explain. ________________________________________
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Round only final answers to two decimals.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S_1 = 1, F = 7 every round, α = 0.5. ε_1 = ____  S_2 = ____  ε_2 = ____  S_3 = ____
+2. Does your table show that the simulation is synchronized in B.3's sense? ________________________________

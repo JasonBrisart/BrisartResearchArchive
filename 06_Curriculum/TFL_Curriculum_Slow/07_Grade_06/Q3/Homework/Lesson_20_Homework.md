@@ -1,79 +1,38 @@
-# Lesson 20 Homework — Feelings Are Not Simulations
+# Lesson 20 Homework — What A Character Says They Expected
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 20 — Feelings Are Not Simulations · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tam works the lighting desk for the school play. This is from the story of the dress rehearsal:
 
-Name: ______________________   Date set: ________   Due: ________
+> For the whole of scene 3 Tam kept one hand on the main lighting switch, ready. The stage manager called "lights down" right on time at the end of the scene, and Tam switched at once. Afterwards Tam said, "I expected the stage manager to call the cue late."
 
----
+## Task 1 — The report (1 point)
 
-## 1. Recall *(1 point)*
+What does Tam's report suggest Tam's Sim(t) was during scene 3?
 
-Write the sentence Lesson 20 ended on, from memory:
+______________________________________________________________________
 
-> "A feeling is E(t). A prediction is Sim(t). Different lines."
+## Task 2 — The action (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+What does Tam's action (hand on the switch, ready) suggest?
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — Can be concluded (1 point)
 
-## 2. The task *(2 points)*
+Write one sentence about what the account shows.
 
-Sort twelve statements into feelings, simulations, and both.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 4 — Cannot be concluded (1 point)
 
-**Your teacher is looking for:** every student sorts at least nine correctly
+Write one sentence about what the account does **not** show.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 5 — The source (1 point)
 
-____________________________________________________________
+Which Core section supports your answer to Task 3 or Task 4, and what does it say about reports?
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Identifiability Elsewhere**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,79 +1,31 @@
-# Lesson 13 Homework — Evidence Somebody Else Can Check
+# Lesson 13 Homework — The Biggest Pumpkin
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
-**Follows:** Lesson 13 — Evidence Somebody Else Can Check · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read the words to you. Our class rule: good evidence is something another person could look at too.
 
----
+At the village show, people bring pumpkins to be weighed.
 
-## 1. Recall *(1 point)*
+Claim: **Mrs Lund's pumpkin is the heaviest at the show.**
 
-Write the sentence Lesson 13 ended on, from memory:
+> **Picture card — The Pumpkin Table.** A long table of pumpkins. On Mrs Lund's pumpkin is a card: "12 kg", with the show's stamp. On the show board is the judge's list, with Mrs Lund's pumpkin at the top.
 
-> "Evidence somebody else cannot check is not finished."
+## Task 1 (4 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Adult reads each piece of evidence. Child does: tick one column.
 
-____________________________________________________________
+| Evidence | Someone else can check | Only the speaker |
+|---|---|---|
+| a. The card on the pumpkin: "12 kg", weighed on the show scale | | |
+| b. Mrs Lund: "I could tell just by lifting it." | | |
+| c. The judge's list on the show board | | |
+| d. A visitor: "I had a feeling it was." | | |
 
-____________________________________________________________
+## Task 2 (1 point)
 
-## 2. The task *(2 points)*
+Adult reads: "Pick one piece of evidence that someone else can check. Why can they check it?"
+Child does: say or write one line.
 
-Each student checks a partner's three evidence items.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives a checked sheet
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Changing Your Mind**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

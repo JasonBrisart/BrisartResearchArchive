@@ -1,37 +1,28 @@
-# Lesson 28 Homework: A Reply Is Not an Ending - Transfer
+# Lesson 28 Homework — Dash After the Game
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child circles or says; you may write down what your child says. The story is about an invented deer.
 
-## 1. Recall *(1 point)*
+Adult reads the story: "Dash the Deer plays the Swimming Pool game. He is the lifeguard. He sits on a tall chair and blows a whistle. Then the music stops and the game is over. Dash climbs down and puts the whistle away."
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: Dash the Deer on a tall pretend chair beside a blue blanket 'pool', holding a whistle; then the whistle in a box]
 
-## 2. The task *(2 points)*
+## Task 1 (3 points)
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Adult reads: "The game is over. Is each sentence right, not right now, or does the story not say?" Child circles.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Sentence | | | |
+|---|---|---|---|
+| a. "Dash was the lifeguard in the Swimming Pool game." | right | not right now | the story doesn't say |
+| b. "Dash is the lifeguard." | right | not right now | the story doesn't say |
+| c. "Dash will be the lifeguard next time." | right | not right now | the story doesn't say |
 
-## 3. Explain it *(1 point)*
+## Task 2 (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Adult reads: "The game is over. What should we call him now?" Child circles one.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+- A. "Lifeguard Dash"
+- B. "Dash"

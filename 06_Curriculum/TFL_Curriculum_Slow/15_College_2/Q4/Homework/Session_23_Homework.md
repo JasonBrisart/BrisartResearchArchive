@@ -1,79 +1,24 @@
-# Session 23 Homework — What I Could Not Measure
+# Session 23 Homework — The Yarrow Challenge Cards
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 23 — What I Could Not Measure · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Yarrow study (invented) shows participants clips of a deckhand on Yarrow pier who is about to throw a mooring rope to one of three posts. The clip stops before the throw; the participant says which post the rope will reach and what happens to it, and the response is sealed. Two minutes later the participant gives a free description of an unrelated harbour picture. Blind coders mark whether the description contains the predicted outcome (which post, what happens). This recurrence code is the study's measure of persistence. The brief also says: the participants climb three flights of stairs to reach the lab just before the session; ambiguity was not matched across clips; the same 18 clips are used in the same order for everyone.
 
-Name: ______________________   Date set: ________   Due: ________
+Three challenge cards have been sent to the authors:
 
----
+- **Card A.** *The descriptions just repeat what people said on the previous trial.*
+- **Card B.** *The clips that leave people unsure are the ones that come back.*
+- **Card C.** *People who've just climbed the stairs to the lab mention everything more.*
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Session 23 ended on, from memory:
+Name the rival account (Core 4.5) that each card voices.
 
-> "Naming what resisted is part of the result."
+## Task 2 (6 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Answer any two cards with the three moves: concede (what else the code might track, and how), separating evidence (an observation that would come out differently under the two readings, and whether the brief shows it exists), claim change (what the claim becomes if the readings are not separated). 3 points per card.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-List four things that resisted measurement and what each would require.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists four with requirements
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 24 is **Measurement In Your Own Field**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The authors reply to all three cards: "Our coders were blind to condition, so the code is valid." Explain in one or two sentences why this reply does not answer the cards, then write one sentence that would answer one of them better.

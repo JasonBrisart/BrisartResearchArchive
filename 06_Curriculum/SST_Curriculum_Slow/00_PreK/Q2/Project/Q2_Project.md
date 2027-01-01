@@ -1,25 +1,52 @@
-# Quarter 2 Project: Before and After
+# Quarter 2 Project — Hattie Tries Again
 
-**Target outcome:** Use pointing, objects, or speech to separate before and after.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **25 points**
 
-## The task
-Create a new fictional case or hypothetical design integrating **Two Different Guesses** and **Changing a Guess**. Do not collect real-person information.
+Child: ______  Adult: ______
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Make two prediction cards for a new closed story box. Reveal its card and compare both guesses.
-3. Apply the second distinction: Draw the first guess, the new clue, and the next guess in order.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+**Set:** Lesson 9. **Due:** after Lesson 16. Made in class, one child with one adult, in three short sessions (about 5 minutes each) during choice time, after Lessons 10, 13 and 15, never inside the quiz window (16 children × 5 minutes = 80 adult minutes per session, about 2–3 days of choice time each). Nothing goes home. The child places cards, points and talks; the adult reads the story, moves the puppets and writes down what the child says. The child does not read or write.
 
-## Product
-A two-picture story record; no formal SST vocabulary.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+## The task in plain words
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+Hattie the hamster goes to the Seed Shop three days running. The child builds Hattie's three-row try-again strip with picture cards, keeps her first guess, picks her guesses for Days 2 and 3, shows what happened, and chooses two different ways Hattie could try when Ivo has not replied yet. At the end the child tells the story from the strip and the adult writes the retell on the back.
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+## The story (adult reads; invented)
+
+**Characters:** Hattie the hamster (she), the guesser; Ivo the iguana (he), who runs the Seed Shop. Any hamster and iguana puppets or soft toys will do.
+
+- **Day 1 (one sun).** Hattie goes to the Seed Shop counter. She whispers her guess into the Guess Jar: "Ivo will give me sunflower seeds." Ivo gives her a carrot.
+- **Day 2 (two suns).** Hattie goes again. (The child chooses Hattie's new guess.) Ivo gives her a carrot.
+- **Day 3 (three suns).** Hattie goes again. (The child chooses Hattie's guess.) This time Ivo is in the back of the shop, out of sight, sorting seed bags. Hattie waves at the counter. Ivo does not come out. The story stops there.
+
+## The cards (print, cut out, keep loose with sticky tack until the end)
+
+Cloud cards (guesses):
+- [Picture: Ivo handing over a bag of sunflower seeds] — Hattie's Day 1 guess
+- [Picture: Ivo handing over a carrot] (two copies)
+- [Picture: Ivo handing over a bag of sunflower seeds] (a spare copy)
+- [Picture: Ivo handing over a lettuce leaf]
+
+Frame cards (what happened):
+- [Picture: Hattie holding a carrot at the counter] (two copies)
+
+AFTER cards for Day 3: grey not-yet card (big question mark) · no card [Picture: a puppet shaking its head].
+
+Way cards: wave [hand] · call [open mouth with sound lines] · ring a bell [bell] · tap [finger].
+
+The strip: a long card with three rows (one sun, two suns, three suns), each with a BEFORE box and an AFTER box, and a "ways" box beside row three with two spaces numbered by dots (one dot, two dots).
+
+## Steps
+
+**Session 1 (after Lesson 10).** The adult reads Day 1 with the puppets. The adult lays the Day 1 cloud and Day 1 frame on the table beside the strip (not in the boxes). The child puts each card where it belongs on the one-sun row.
+
+**Session 2 (after Lesson 13, once the quiz window has closed).** The adult first moves Hattie toward the Day 1 cloud: "Hattie says, 'That old guess can go in the bin now.'" The child shows what to do with it. Then the adult reads Day 2 up to Hattie's guess and spreads the cloud cards (carrot, spare sunflower seeds, lettuce) face up in a mixed row. "Which card is Hattie's new guess, using Day 1?" The child places it. Then the adult reads what happened; the child places the frame.
+
+**Session 3 (after Lesson 15).** The adult reads Day 3 up to Hattie's guess; the remaining cloud cards are spread in a mixed row. The child places Hattie's Day 3 guess and shows why (pointing is enough). The adult reads the rest of Day 3 and gives the child the grey not-yet card and the no card. The child places one in the three-sun AFTER box. Then the adult lays all four way cards in a mixed row: "Hattie waved. What could she try next? And if that doesn't work yet, what else?" The child places two way cards in the ways box, in order. Finally the child tells the story from the strip; the adult writes the child's words on the back, exactly as said, in any language.
+
+## What is handed in
+
+The strip with the cards fixed in place, and the adult's written retell on the back. It stays in class (it may go into the portfolio).
+
+## What is never scored
+
+Neatness; how well the child speaks; which language the child uses; whether the child likes carrots, seeds or shops; anything about the child's own days, family or feelings. Whether Hattie's guesses turned out right earns nothing: Day 1 was a surprise and that is fine.

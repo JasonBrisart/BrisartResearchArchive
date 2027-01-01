@@ -1,19 +1,15 @@
-# Lesson 5 Home Activity: What the Story Says - Audit
+# Lesson 5 Home Play — The Toy Surprise
 
-**00_PreK** · Quarter 1 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored, nothing to return.
 
-## 1. Remember together
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**For a grown-up at home.** You need two soft toys: a guesser and a mover.
 
-## 2. Do this together
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+1. Make the guesser whisper, "Mover will wave!"
+2. Make the mover bow instead.
+3. Ask: "Was that the same or different?" (Different.) Say together: "That's a surprise. It was a guess. Now we know."
+4. Play again. This time the guesser says "Mover will bow!" and the mover bows. Ask: "Surprise?" (No, it was the same.)
+5. If the child calls a guess "bad" or "wrong", make the guesser say cheerfully: "It was a guess. Now I know!"
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+There is nothing to collect. The game shows that a different result is news, not a mistake.

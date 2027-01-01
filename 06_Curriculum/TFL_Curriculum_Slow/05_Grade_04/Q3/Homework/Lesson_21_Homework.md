@@ -1,79 +1,35 @@
-# Lesson 21 Homework — The Chain With A Gap
+# Lesson 21 Homework — Counting Cars
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 21 — The Chain With A Gap · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The story.** Rhys, a character in a story about a class traffic survey, stands by the traffic lights at the Fernhill crossing with a clipboard. (1) The lights are green, and he counts 5 cars going past. (2) The lights turn red. (3) The cars wait at the line; he counts 0 going past. (4) The lights turn green again, and he counts 8 cars going past.
 
-Name: ______________________   Date set: ________   Due: ________
+**The trace of Rhys**
 
----
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the lights are green; 5 cars go past | ? (the story does not say) | ? (the story does not say) | Green lights — 5 cars so far. |
+| 2 | 5 cars so far | the lights turn red | ? (the story does not say) | the cars will stop | Red — the cars will have to stop. |
+| 3 | the cars will have to stop | the cars wait at the line; 0 go past | ? (the story does not say) | ? (the story does not say) | Nobody's moving — 0 cars this time. |
+| 4 | 0 cars this time | the lights turn green; 8 cars go past | ? (the story does not say) | ? (the story does not say) | Green again — 8 cars all at once. |
 
-## 1. Recall *(1 point)*
+Our class rule (the bounded-statement frame): "The trace shows … It does not show …" Every trace of a story character does not show: what goes on inside a real person's head; that TFL is right; how long a moment lasts.
 
-Write the sentence Lesson 21 ended on, from memory:
+## Task 1 (3 points)
 
-> "A gap is not a break. Something still carried across it."
+Write **shows** or **does not show** after each claim.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(a) "The trace shows that Rhys's count went up after the lights turned green." ______________
 
-____________________________________________________________
+(b) "The trace proves TFL is right about counting." ______________
 
-____________________________________________________________
+(c) "The trace shows how long each of Rhys's moments lasted." ______________
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-A trace spanning an overnight gap, with the gap explicitly handled.
+Write one bounded statement about the trace of Rhys.
 
-Use material nobody chose for you. Not the example worked through in class.
+The trace shows ______________________________________________
 
-**Your teacher is looking for:** every student handles the gap rather than ignoring it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **Explaining Carry Forward**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+It does not show ______________________________________________

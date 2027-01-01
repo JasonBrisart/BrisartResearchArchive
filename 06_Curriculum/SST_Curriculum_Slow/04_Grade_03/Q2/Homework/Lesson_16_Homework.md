@@ -1,37 +1,42 @@
-# Lesson 16 Homework: A Role Is Not the Whole Person - Review
+# Lesson 16 Homework — Iggy at the Plant Swap
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## 1. Recall *(1 point)*
+**Parts rule (classroom convention, not from SST):** "If an expectation has two parts joined by 'and', give each part its own mark."
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-## 2. The task *(2 points)*
+**Iggy at the Sunnyside Plant Swap**
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+1. 9:55 Iggy the iguana said, "I hope someone takes my cactus."
+2. 9:56 Iggy said, "Mrs Lupin will take my fern and give me a tomato plant."
+3. 9:57 Iggy said, "Mr Okra will water the swap table at 10:30."
+4. 10:15 Mrs Lupin the lemur took the fern. She gave Iggy a bag of seeds.
+5. 10:30 Mr Okra the armadillo swept the path by the swap table.
+6. 11:00 Iggy wrote his card for next week: "Mrs Lupin will take my fern and give me a tomato plant."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — The card parts (2 points)
 
-## 3. Explain it *(1 point)*
+Write every card part in Iggy's words, one per row (1 point). Which line stays off the card, and why? (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+| Card part (Iggy's words) | Record line | Mark |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
-## 4. Carry forward *(1 point)*
+Line that stays off the card, and why: ________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 2 — Records and marks (2 points)
 
-## How this is marked
+Fill the "Record line" and "Mark" columns in the table above.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Task 3 — Tally and next card (1 point)
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Iggy's cards matched ___ out of the ___ tries that could be checked; ___ try can't tell.
 
+Line 6, the next card: changed or stayed the same? ______________

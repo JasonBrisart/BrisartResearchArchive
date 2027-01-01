@@ -1,83 +1,63 @@
-# Lesson 19 Student Printout: Affective Role Simulation - Compare
+# Lesson 19 Printout — How Big Is the Mismatch?
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+Mesa expected **4**. The volunteer observed **2**.
 
-## What I think before the lesson
+1 ——— 2 ——— 3 ——— 4 ——— 5
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+How far apart are they? ______ Which way was the observed from the expected? ______
+Write it as one number: ______
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Difference:** observed score minus expected score.
 
-## Follow-along notes
+Always the observed number first. Always write the sign: +1, −2, 0.
+- **+** observed higher on this scale than expected
+- **−** observed lower on this scale than expected
+- **0** the same: a match
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The order (observed first) is the order SST Appendix B.1 uses. The warmth scale and its direction are classroom conventions, not values from the manuscript.
 
-## Worked example : we do this together
+A *cannot tell* row gets no difference. Write *not comparable*.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## Guided practice
+## Worked example — Mesa, Week 1
 
+| Round | Expected (before) | Observed | Observed − expected | Difference |
+|---|---|---|---|---|
+| 1 | 4 | 2 | 2 − 4 | −2 |
+| 2 | 3 | 3 | 3 − __ | |
+| 3 | 3 | 4 | 4 − __ | |
+| 4 | 4 | 4 | 4 − __ | |
+| 5 | 4 | 3 | | |
+| 6 | 3 | 3 | | |
+| 7 | 3 | 3 | | |
+| 8 | 3 | 4 | | |
 
+**Not like this:** a helper wrote row 1 as *4 − 2 = +2*. What went wrong? ______________________________
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Finish rows 2, 3 and 4 with the class (the subtraction is half-written for you). Tick each row with difference 0: would Lesson 18's rules call it a match? ☐ yes ☐ no
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Finish rows 5–8. Then complete the sentence for row 5:
 
-## My own work
+*In round __, the observed score was __ steps (higher / lower) than expected on the warmth scale.*
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+_______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write the difference with its sign.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Expected 2, observed 5: ______
+2. Expected 5, observed 2: ______
+3. Expected 3, observed 3: ______

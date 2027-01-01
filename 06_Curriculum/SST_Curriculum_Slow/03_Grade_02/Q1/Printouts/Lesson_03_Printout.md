@@ -1,82 +1,77 @@
-# Lesson 3 Student Printout: Changing a Guess - Compare
+# Lesson 3 Printout — What a Clue Tells Us
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+*The adult reads every line aloud. You point, turn cards over, sort or say.*
 
-## What I think before the lesson
+## Opening problem
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+Pip's six cards (cut out): 
 
-## Words I need today
+| ✂ apple | ✂ ball | ✂ sock | ✂ spoon | ✂ crayon | ✂ leaf |
+|---|---|---|---|---|---|
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Adult reads: Pip says, "Something from these six is in my tin. It is not food." Which card can we turn over?
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **clue** is something a character sees, hears, smells or is told before guessing; it helps the character guess.
+**Ruled out:** a clue shows it cannot be the answer. Turn the card over.
+**Still possible:** the clue does not rule it out. The card stays up.
 
-## Worked example : we do this together
+Ask for every card: *Could it be this, if the clue is true?*
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Pip's tin
 
-## Guided practice
+| Card | 🟦 Clue 1: "It is not food." | 🟦 Clue 2: "You can draw with it." |
+|---|---|---|
+| apple | ruled out | — |
+| ball | still possible | ruled out |
+| sock | still possible | ruled out |
+| spoon | still possible | ruled out |
+| crayon | still possible | still possible |
+| leaf | still possible | ruled out |
+| **Still possible** | **5** | **1** |
 
+## Practice — Hazel's cards
 
+| ✂ cup | ✂ hat | ✂ kite | ✂ drum | ✂ shoe | ✂ book |
+|---|---|---|---|---|---|
 
-### Example one
+🟦 Clue: "You wear it."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Could it be this? (yes / no) | Ruled out / still possible |
+|---|---|---|
+| cup | | |
+| hat | | |
+| kite | | |
+| drum | | |
+| shoe | | |
+| book | | |
 
-### Example two : this one is different
+How many are still possible? ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Moss's cards
 
-## My own work
+| ✂ key | ✂ feather | ✂ stone | ✂ bell |
+|---|---|---|---|
 
-Draw the first guess, the new clue, and the next guess in order. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+🟦 Clue: "It is light as air."
 
-### My work is complete when
+| Ruled out (tray) | Still possible (row) |
+|---|---|
+| | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+How many are still possible? ______
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| mitten | sandwich | scarf |
+|---|---|---|
 
-## Carry forward
+🟦 Clue: "You can eat it."
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Point to the card that is still possible.
+2. How many are ruled out?

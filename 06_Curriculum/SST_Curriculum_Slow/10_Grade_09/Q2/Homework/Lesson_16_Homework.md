@@ -1,37 +1,18 @@
-# Lesson 16 Homework: What Remains Unknown? - Review
+# Lesson 16 Homework — The Same Arithmetic Elsewhere
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Fallow Street Bike Workshop** (invented). The workshop orders inner tubes each week. For week 1 it orders 30. Customers use 22 tubes every week. The workshop's rule: next week's order = this week's order + 0.5 × (tubes used − tubes ordered).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Run the rule (2 points)
 
-## 1. Recall *(1 point)*
+Complete three rows of the table t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1}, taking S_t as the order for week t and F̂_t = S_t.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — Relabel (1 point)
 
-## 2. The task *(2 points)*
+Say in words what S_t, F_t and ε_t mean for the bike workshop.
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 3 — What the fit shows (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A second table, from Radio Kestrel, has errors that shrink in exactly the same way under f(S) = S and α = 0.5 (classroom conventions, not manuscript values). Complete: "The fit of the Radio Kestrel table shows ___. It does not show ___, because ___." Use the bike workshop in your "because".

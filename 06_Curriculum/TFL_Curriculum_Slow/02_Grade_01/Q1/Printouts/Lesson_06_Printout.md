@@ -1,210 +1,65 @@
-# Lesson 6 Student Printout — Expectations You Never Made
+# Lesson 6 Printout — Expectations In A Story
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Expectations You Never Made: students recognise expectations they did not deliberately form?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It runs at home too."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The floor holding you up, tested by imagining it not doing so.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Lulu waddles to the pond with a bag of seeds. She sees the ducks swimming towards her. Stop! What does Lulu expect?" | Says what Lulu expects. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+At each **STOP** we ask:
+1. What did they just **notice**?
+2. What do they **remember**?
+3. So what do they **expect right now**?
 
-## Guided practice
+Use only what the story has told so far.
 
-### Example one
+## The story — Mr Fennel's Busy Morning
 
-The case: The door opening outward, tested by imagining it stuck.
+Mr Fennel the badger ties on his white apron. He looks at the big clock on the bakery wall. It says 8 o'clock. Mr Fennel remembers that his bread always comes out of the oven at 8 o'clock. **[STOP 1]**
 
-What was there before: ____________________________________________________________
+He walks over to the oven. *Ding!* The oven bell rings. That bell always rings when the bread is ready. Mr Fennel picks up his big oven gloves. **[STOP 2]**
 
-What happened: ____________________________________________________________
+He sets the warm loaves on the counter. The shop door bell jingles. In comes Pip the hedgehog with an empty basket on his arm. Every morning Pip fills his basket with bread. Mr Fennel smiles and reaches for a paper bag. **[STOP 3]**
 
-How they relate: ____________________________________________________________
+Pip says, "One brown loaf, please!"
 
-### Example two — this one is different
+## Worked example — STOP 1
 
-The case: A decision to guess the lottery numbers, which was deliberate.
+| Notice | Remember | Expect |
+|---|---|---|
+| The clock says 8 o'clock. | His bread always comes out at 8 o'clock. | The bread is ready to come out. |
 
-Is this an example of today's idea?    YES  /  NO
+Not this: "Mr Fennel expects Pip to come in." At STOP 1 the story has not told him anything about Pip.
 
-What is missing:
+## Practice (together) — STOP 2
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "What did Mr Fennel just notice? What does he remember? So what does he expect right now?" | Says each answer. |
 
-What would have to change for it to count:
+| Notice | Remember | Expect |
+|---|---|---|
+| | | |
 
-____________________________________________________________
+## On your own — STOP 3
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| "Draw what Mr Fennel expects at STOP 3." | Draws on the green card, or says it for the adult to write. |
 
-**Instructions.** Hunt three unnoticed expectations, each with how they know it was there.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Expect (green) |
+|---|
+| <br><br><br> |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "When your expectation is right, you do not notice it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 6 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Bruno puts on his wellies and picks up his little net. He sees the stream at the bottom of the hill. He remembers he caught a tadpole there last time. Stop! What does Bruno expect?" | Says. |
+| 2. "Later in the story, Bruno falls in the stream. At the stop, did Bruno expect to fall in?" | Says yes or no and why. |

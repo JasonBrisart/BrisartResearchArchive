@@ -1,79 +1,26 @@
-# Session 17 Homework — What The Study Could Legitimately Claim
+# Session 17 Homework — What the Study Can Claim
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 17 — What The Study Could Legitimately Claim · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Rookwood abstract (invented).** *Fourteen participants watched 12 bowling-lane clips, each stopping before the ball reached the pins, and typed which pins would fall into a sealed, time-stamped form. A research assistant who did not code probes recorded intensity (1–7) at encoding. Two coders who did not know the ratings or the hypothesis coded eight probes after the clip block (κ = 0.66), and persistence was scored with the prespecified C1 criterion. No control content was probed. Encoding intensity correlated r = .48 with C1 runs. We conclude: (1) encoding intensity determines how long expectations last in everyone; (2) our coding is valid because κ = 0.66; (3) this confirms TFL over the arousal-only account.*
 
-Name: ______________________   Date set: ________   Due: ________
+> κ ≥ 0.60 is an instructional convention for "acceptable agreement" in this course, not a manuscript value or a universal standard.
 
----
+For each conclusion, write the licensed claim: the strongest claim the design and data support (sample, operations as recorded, relation found, and what it cannot be attributed to, where a threat remains).
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Session 17 ended on, from memory:
+Rewrite conclusion (1).
 
-> "The legitimate claim is usually much weaker than the one made."
+## Task 2 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Rewrite conclusion (2), and say what evidence beyond agreement the authors would need before calling the code a capture of Sim(t).
 
-____________________________________________________________
+## Task 3 (3 points)
 
-____________________________________________________________
+Rewrite conclusion (3), naming the rival and the Core section that names it.
 
-## 2. The task *(2 points)*
+## Task 4 (1 point)
 
-State the legitimate claim for three flawed designs.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states a claim the design actually licenses
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 18 is **Critiquing Your Own Protocol**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+On the claim ladder (rungs 0–4), where does each original conclusion sit as written?

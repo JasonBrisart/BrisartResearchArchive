@@ -1,19 +1,16 @@
-# Lesson 18 Home Activity: A Job for This Game - Explain
+# Lesson 18 Home Play — The Toy Hairdresser
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Assign one fictional character two game jobs. Draw the game label beside each job. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy and a comb.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. A grown-up at home says: "The toy is the hairdresser in our pretend game. It has the comb."
+2. The grown-up sits down in front of the toy and asks the child: "What will the hairdresser do now? Comb my hair, sing a song, or pour some tea?" The job helps: the comb goes with combing hair.
+3. The grown-up makes the toy do something. Sometimes it combs; sometimes it does something else, like saying "Nice and tidy!" and patting the grown-up's head.
+4. Ask: "Was it the same as the guess, or different?" If different: "That's a surprise. It was a guess. Now we know."
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Talk only about the toy and its pretend game.

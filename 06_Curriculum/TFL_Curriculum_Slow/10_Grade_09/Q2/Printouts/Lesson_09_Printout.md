@@ -1,214 +1,97 @@
-# Lesson 9 Student Printout — Variable Closure
+# Lesson 9 Printout — Variable Closure
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Pier 3, Harbour Town, 8:03 on a foggy morning. Tamsin (an invented passenger) heard a faint horn at 8:01. The horn has now stopped, the ferry is still invisible in the fog, and Tamsin keeps expecting it to pull out at any moment.
 
----
+- Explanation P: *She remembers that the 8:05 left on time last week, and her expectation of departure is being kept going from cycle to cycle.*
+- Explanation Q: *A hidden part of her mind, separate from everything else, keeps counting down to 8:05 in the background.*
 
-## Today's question
+Which explanation could be written using only the five declared variables and the belief prior?
 
-**Variable Closure: students state the closure constraint and its cost?**
+_______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+The closure checklist has six items: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, and the belief prior.
 
-My first answer to today's question:
+**Variable closure:** The commitment that TFL explains with its declared variables and the belief prior only, adding no undeclared variables or latent stages (Core 2.1, 3.4; Exploratory 3.6).
 
-____________________________________________________________
+**Latent stage:** An unnamed extra processing step; the Core says its dynamics do not come from "unspecified latent stages" (Core 1.0).
 
-____________________________________________________________
+Closure is about the model, not the world. It does not say other things are unreal. It says TFL does not use them to explain.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The four closure statements:
 
-Why:
+- Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint, and it does not require additional latent stages beyond these components."
+- Core 1.0: "these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages."
+- Core 3.4: "It does not extend beyond the declared variables of sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state, and belief-based prior constraint."
+- The Exploratory Edition says: "no additional undeclared variables are introduced to cover such cases" (Exploratory 3.6).
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+Card 1: *The faint horn at 8:01 was coded low and unclear in `Input(t)`, so on its own it said little about departure.*
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+| Step | Question | Answer for card 1 |
+|---|---|---|
+| 1 | List every cause or part the explanation uses. | The horn as heard; its faintness. |
+| 2 | Match each to the checklist. | The horn as heard is current sensory evidence: `Input(t)`. Its faintness is part of how that evidence is coded. |
+| 3 | Is anything left unmatched? | No. |
+| 4 | Verdict. | Inside closure. Uses `Input(t)` only. |
 
-My own example: ____________________________________________________________
+Not an example of closure: *Because TFL has variable closure, TFL says that ferry luck does not exist.* (Closure says a TFL explanation cannot use ferry luck. It says nothing about whether luck exists.)
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
+## Practice
 
-My own example: ____________________________________________________________
+The six explanation cards for Tamsin's foggy morning:
 
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
+1. The faint horn was coded low and unclear in `Input(t)`. *(worked above)*
+2. Tamsin's long-held expectation that Harbour Town ferries are always punctual shaped which memories were brought forward while the fog left things unclear.
+3. A hidden worry module kept running in the background, separate from her expectation, and kept the departure idea alive.
+4. The current state formed at 8:02 was carried forward as the prior for the next cycle.
+5. Ferry luck, a force that makes expectations about ferries come true, was strong that morning.
+6. The intensity attached to the expectation stayed high, so the expectation of departure was carried into the next cycle.
 
-My own example: ____________________________________________________________
+| Card | Parts the explanation uses | Matching checklist item (with Core section) | Anything left unmatched? | Verdict (inside / adds a variable / adds a latent stage) |
+|---|---|---|---|---|
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
 
+Sentence starters:
+- "Card __ uses ___, which matches ___ (Core __)."
+- "Card __ needs ___, which is not on the checklist; it is a new (variable / stage)."
 
-## Follow-along notes
+## On your own
 
-Last lesson ended on this sentence: "Next time: why the framework refuses to add variables."
+Match each sentence to its source. Sources: **Core 1.0 · Core 2.1 · Core 3.4 · Exploratory 3.6**
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A proposed attention variable, costed in falsifiability.
-
-| Step | What I write |
+| Sentence | Source |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (a) "The model is fully defined by this declared variable set together with a belief-based prior constraint" | |
+| (b) "rather than from unspecified latent stages" | |
+| (c) "It does not extend beyond the declared variables of sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state, and belief-based prior constraint." | |
+| (d) "no additional undeclared variables are introduced to cover such cases" | |
 
-Why this is a valid example:
+Do the four agree about closure? Name one difference in what they say happens when a case does not fit.
 
-____________________________________________________________
+_______________________________________________________________
 
-## Guided practice
-
-### Example one
-
-The case: A proposed motivation variable, partly absorbable into E(t).
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Closure described as the author being unwilling to improve the model.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Analyse four proposed variables for absorption and cost.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+_______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the six items on the closure checklist.
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. *A cold wind made the horn harder to hear.* Inside closure or not? Name the checklist item.
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Closure trades explanatory reach for the ability to be wrong."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 9 | Student Printout
+3. Finish the sentence: "Variable closure does not mean that ___________________; it means that ___________________."

@@ -1,83 +1,69 @@
-# Lesson 20 Student Printout: More Than One Interpretation - Transfer
+# Lesson 20 Printout — How Big Is the Gap?
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+> Rosa's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
+> Felix's card: "Four people will stop at the photo wall every half hour." Record, 10:30–11:00: 6 stopped.
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+Both rows are mismatches. Are they the same kind? ______________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Gap:** how far apart the expected number and the recorded number are, said as "more than expected by …" or "fewer than expected by …".
 
-## Follow-along notes
+**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n"; a match has no gap; a not-enough-information row has no gap. No plus or minus signs.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Three steps:
+1. **Label first.** Only a mismatch with numbers gets a gap.
+2. **Which way?** Is the **recorded** number bigger or smaller than the expected number?
+3. **How many?** Count up from the smaller number to the bigger one. (You can also subtract.)
 
-## Worked example : we do this together
+The gap goes in words. We do not write a plus or minus sign in front of it.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Rosa's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
 
+1. Label: mismatch.
+2. Which way? 24 is smaller than 30, so **fewer than expected**.
+3. How many? Count up from 24 to 30: 25, 26, 27, 28, 29, 30. That is 6.
 
+Gap: **fewer than expected by 6**.
 
-### Example one
+**Not right:** "more than expected by 6". The recorded number, 24, is smaller. So it is **fewer**.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not right:** Juniper's "The puzzle will go well" — "fewer than expected by 0". That row is not enough information. It has **no gap**.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Frame: The record shows ___, which is ___ (more / fewer) than the ___ expected, by ___.
 
-## My own work
+| Row | Expected | Recorded | Label | Which way? | How many? | Gap |
+|---|---|---|---|---|---|---|
+| Felix, 10:30–11:00 | 4 | 6 | | | | |
+| Felix, 12:00–12:30 | 4 | 3 | | | | |
+| Felix, 11:00–11:30 | 4 | not recorded | | | | |
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> Juniper's card: "We'll get 12 answers in the fair puzzle box." Record: 15 answers.
+> Theo's card: "Eight people will ask me about the lunchbox story." Theo's tally: 8.
+> Felix, 12:30–1:00: expected 4, recorded 4.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Row | Label | Gap |
+|---|---|---|
+| Juniper | | |
+| Theo | | |
+| Felix, 12:30–1:00 | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write the gap for each row.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Expected 9, recorded 5. ______________________
+2. Expected 9, recorded 12. ______________________
+3. Expected 9, recorded 9. ______________________

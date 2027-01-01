@@ -1,228 +1,61 @@
-# Lesson 11 Student Printout — Consistency Is Not Evidence
+# Lesson 11 Printout — Every Account Predicts It
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A gardener waters only the tomato plants in the sunny bed, and feeds them too. At harvest those tomatoes are bigger than the ones in the shady bed. The gardener says: *This proves watering makes tomatoes bigger.*
+Write two other explanations that predict the same harvest.
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Consistency Is Not Evidence: students discover their own results fit the rivals equally well?**
+**Non-discriminating result:** a result that every account under comparison predicts, so it cannot favour any of them.
 
-## What I think before the lesson
+A result counts for one account against a rival only if the rival predicted something different. Exploratory 3.7: the simpler systems "can each mimic persistence, bias, and even something resembling reentry without any recursive simulation doing the work".
 
-Answer this **before** your teacher explains anything.
+**The Calder Street pilot (invented).** 24 participants, Lantern Task. Mean persistence run (course rule, Convention 7): **2.3 rounds** in high-stake rounds (5 points), **1.1 rounds** in low-stake rounds (1 point). Gap 1.2 rounds (Convention 10: a gap of 0.5 rounds or more is reported as a difference; classroom convention).
 
-My first answer to today's question:
+Design details:
+- (i) every high-stake round was shown at blur 8; every low-stake round at blur 2;
+- (ii) the pulse counter read higher in high-stake rounds;
+- (iii) the cards predicted in high-stake rounds were the ones participants had written most often earlier in the session;
+- (iv) the side card was not recorded.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+**Uncertainty-only account versus the pilot.** Strongest form: the prediction recurs when the card is unclear (blur 5 or more); stake plays no part. Detail (i): high-stake rounds at blur 8, low-stake at blur 2. So it predicts recurrence in high-stake rounds and replacement in low-stake rounds → longer runs at high stake → **the same as the result**. The pilot cannot tell TFL from this account.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not a valid argument:** *The arousal-only account can't explain the pilot, because arousal isn't about any particular card.* Arousal-only predicts that whatever was just written recurs more under activation (detail ii). It differs from TFL only on the side card, which was not recorded (detail iv).
 
-Why:
+## Practice
 
-____________________________________________________________
+| Account | Strongest form (short) | Detail used | Prediction: high- vs low-stake rounds | Same as the result? | What record or design change would have made it differ from TFL? |
+|---|---|---|---|---|---|
+| uncertainty-only | recurs when blur ≥ 5; stake plays no part | (i) | longer runs at high stake | yes | |
+| arousal-only | | | | | |
+| habit-based | | | | | |
 
-## Words I need today
+## On your own
 
-**testability constraint** — the framework applies only where all variables can be measured.
+Acceptable or not? Why? Write a replacement for each unacceptable sentence.
 
-My own example: ____________________________________________________________
+(a) *The pilot supports TFL's prediction that affective intensity drives persistence.*
 
-**operationalise** — specify how a variable will actually be measured.
+______________________________________________
 
-My own example: ____________________________________________________________
+(b) *The pilot result is consistent with TFL and with each of the uncertainty-only, arousal-only and habit-based accounts, because blur, activation and card familiarity changed together with the stake.*
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
+______________________________________________
 
-My own example: ____________________________________________________________
+(c) *The pilot shows that blur plays no role in persistence.*
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A rival you wrote to lose has not been adjudicated against."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A result equally predicted by all four accounts.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student concluding their result discriminates nothing.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An argument that the rivals are less plausible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Apply all three rivals to three of their own results.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Fitting is not supporting. Distinguishing requires a design."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 11 | Student Printout
+1. Define *non-discriminating result*. ______________________________
+2. Which design detail lets the habit-based account predict the gap? ______________
+3. Which record, had it been kept, could have separated TFL from the arousal-only account? ______________

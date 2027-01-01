@@ -1,210 +1,55 @@
-# Lesson 8 Student Printout — The Expect Review
+# Lesson 8 Printout — Fixing A Mixed-Up Strip
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**The Expect Review: students consolidate the quarter's work on expectation?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The remembering is what makes the expecting different."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Twelve items sorted with nine correct.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip rides on Nia's bus. The light turns red. Here is Pip's strip: Notice — 'The bus will stop.' Remember — 'Red means stop.' Expect — 'The light is red.' Every box has a card. Is it right?" | Says yes or no and points to what is odd. |
 
-Why this is a valid example:
+## Key idea — the three checks
 
-____________________________________________________________
+① **Right box?** Notice = now · Remember = before · Expect = next
+② **Wish?** No "want" or "hope" in the Expect box
+③ **Does it help?** The Remember card helps with this expectation
 
-## Guided practice
+Fix only what fails a check.
 
-### Example one
+## Worked example — strip 1
 
-The case: A student self-corrects using the timing test.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Sorting by which column has fewer cards.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review relay with twelve items sorted into the three columns.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Notice | Remember | Expect |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Before | "The bus will stop." | Red means stop. | "The light is red." |
+| Fixed (swap) | "The light is red." | Red means stop. | "The bus will stop." |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Not this: fixing a healthy strip. Notice "The light is red." · Remember "Nia always stops at red lights." · Expect "We'll stop here." passes all three checks — leave it alone.
 
-____________________________________________________________
+## Practice (together) — strip 2
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Notice: 'The light is red.' Remember: 'Red means stop.' Expect: 'I want to go home.' Which check fails? What card do we put in?" | Says the check; says the new card. |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Frame: "Take out ___ because it is a wish. Put in ___."
 
-____________________________________________________________
+## On your own — strip 3
 
-### My work is complete when
+| Adult reads | Child does |
+|---|---|
+| "Notice: 'The light is red.' Remember: 'I had toast for breakfast.' Expect: 'The bus will stop.' Circle the card that fails a check. Which check? Draw or say a card to put in its place." | Circles one card; says the check; draws or says the new card. |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Notice | Remember | Expect |
+|---|---|---|
+| "The light is red." | "I had toast for breakfast." | "The bus will stop." |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+New card: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: the word that finishes an expectation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 8 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Notice: 'Mr Fennel smells burning.' Remember: 'Burning smell means the buns are too hot.' Expect: 'I hope the buns are fine.' Which check fails?" | Says ①, ② or ③, or "none". |
+| 2. "Notice: 'Mr Fennel sees that the sand in the egg timer has nearly all run through.' Remember: 'When the sand has run through, the eggs are cooked.' Expect: 'The eggs will be ready soon.' Which check fails?" | Says ①, ② or ③, or "none". |

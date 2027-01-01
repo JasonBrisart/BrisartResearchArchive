@@ -1,83 +1,68 @@
-# Lesson 21 Student Printout: What Was Actually Communicated? - Audit
+# Lesson 21 Printout — A New Setting: No Record Yet
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+> **Kettle Square Pet Show** — Saturday, 2:00–4:00 pm, Kettle Square Hall. Ticket-table helper: Tobias. Organiser: Mr Lark.
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+It is Friday in the story. What does our record say happened at the Pet Show?
 
-## Words I need today
+______________________________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+**No record yet:** we have no record from this setting; records from another setting are not records of this one.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Bin | What it is |
+|---|---|
+| A. Expectation to check later | a character's clear expectation about the new setting, said before it happens |
+| B. Borrows another setting's record | uses what happened somewhere else as if it showed what will happen here |
+| C. Record of another setting | a true record — but of a different setting |
+| D. Says it is a record of the new setting — but it has not happened yet | written like a record, before the event → write "No record yet for ___." |
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Written on Friday: "Tobias sold 40 tickets at the Pet Show." → The show is on Saturday. It cannot be a record yet. **Bin D. "No record yet for the Pet Show."**
 
-## Guided practice
+Not bin A: "Tobias will be quiet at the Pet Show because he read quietly at Story Hour." (The "because" borrows Story Hour → bin B.)
 
+## Practice — the Pet Show (all written on Friday of Week 2)
 
+This goes in bin __ because ______.
 
-### Example one
+| Statement | Bin | Why |
+|---|---|---|
+| 1. "Tobias will sell lots of tickets because he sells lots of stones." | | |
+| 2. "Mr Lark expects Tobias to read the prize list aloud at 3:30." | | |
+| 3. "Visitors will like Tobias because Mrs Plum likes his stones." | | |
+| 4. "Tobias sold 40 tickets at the Pet Show." | D | the show has not happened yet |
+| 5. "Tobias read *Pond Tales* aloud at Story Hour on Wednesday." | | |
+| 6. "Old Fennick expects Tobias to give each visitor a ticket stub when they pay." | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — the Book Sale
 
-### Example two : this one is different
+> **Kettle Square Library Book Sale** — Sunday of Week 2, 2:00–4:00 pm, Kettle Square Library. Price-sticker helper: Dot. It is Saturday of Week 2 in the story.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Statement | Bin |
+|---|---|
+| j. "Dot will stick the prices on fast because she writes the market notebook fast." | |
+| k. "Mr Lark expects Dot to put a price sticker on every book before 2:00." | |
+| l. "Dot kept the Kestrels score on Sunday 1." | |
+| m. "Dot put 60 stickers on books at the book sale." | |
 
-## My own work
+What goes in the record for the Book Sale today? ______________________________
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Rewrite j as a bin A expectation (a character's words; who, what, when; no "because" from another setting):
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Juniper will help at the Kettle Square Fair face-painting table next Monday. It is Sunday.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "Juniper will paint faces well because she makes good lemonade." Bin: ______
+2. "Juniper painted 15 faces at the fair." Bin: ______
+3. What goes in the record for the fair today? ______________________________

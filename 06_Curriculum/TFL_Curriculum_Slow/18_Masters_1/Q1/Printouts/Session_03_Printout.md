@@ -1,228 +1,90 @@
-# Session 3 Student Printout — Measuring E(t) Without Circularity
+# Session 3 Printout — Reliability, Length and Attenuation
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: what must be followed "with reasonable consistency"?
 
----
+______________________________________________________________
 
-## Today's question
+Which link of the Session 1 validity argument does reliability support? ______________
 
-**Measuring E(t) Without Circularity: students build an intensity instrument that cannot manufacture its result?**
+A six-trial persistence score has reliability .48. What share of its variance is error? ______________
 
-## What I think before the session
+## Pilot LC-P (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-Answer this **before** your teacher explains anything.
+N = 30; 6 Lantern Corridor trials each. Persistence score (matched probes per trial, averaged): reliability **.48**. E-index (the content-locked pupil index from Session 2): reliability **.70**. Observed correlation across participants between the E-index and persistence: **r = .22**.
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+- **reliability (rₓₓ)** — the proportion of score variance that is not measurement error; read here from supplied coefficients.
+- **Spearman–Brown formula** — predicted reliability when a measure is lengthened k times: r′ = k·r / (1 + (k − 1)·r); solved for length: k = r′(1 − r) / (r(1 − r′)). (k below 1 shortens.)
+- **attenuation** — the shrinking of an observed correlation by measurement error; ceiling on observed r = √(rₓₓ·r_yy).
+- **corrected correlation** — r_xy / √(rₓₓ·r_yy): an estimate of the correlation between error-free scores; it adds no data.
 
-____________________________________________________________
+**Convention 5 (reliability and attenuation):** Spearman–Brown r′ = k·r/(1 + (k − 1)·r); k = r′(1 − r)/(r(1 − r′)); round the number of trials or probes **up** to a whole number. Ceiling √(rₓₓ·r_yy); corrected r = r/√(rₓₓ·r_yy), "an estimate that adds no data". Round correlations and reliabilities to two decimals; round only at the last step.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Spearman–Brown assumes the added trials are parallel: the same kind of trial, measuring the same thing, with the same error.
 
-Why:
+## Worked example — Pilot LC-P
 
-____________________________________________________________
+1. 18 trials instead of 6: k = 3; r′ = 3 × .48 / (1 + 2 × .48) = 1.44 / 1.96 = **.73**.
+2. Ceiling: √(.70 × .48) = √.336 = **.58**.
+3. Corrected: .22 / .58 = **.38** — an estimate that adds no data.
 
-## Words I need today
+The observed finding remains r = .22 in 30 participants; .38 holds only if the reliabilities .70 and .48 are right.
 
-**executable** — runnable by a competent stranger with no clarification.
+**Non-example.** *After correction for attenuation, intensity and persistence correlate .38 — a moderate relationship supporting Core 4.1.* Wrong: .38 is reported as a finding but adds no data; it inherits the uncertainty of two reliability estimates; and no correlation of this kind reaches the explanation link.
 
-My own example: ____________________________________________________________
+## Practice — how long must the persistence score be to reach .80?
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+The .80 target is a study convention, not a manuscript value: neither edition gives thresholds.
 
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The unscoreable example forces you to confront unusable data."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An instrument rating intensity before the outcome is available.
-
-| Step | What I write |
+| Step | LC-P |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Current reliability r | |
+| Target r′ | |
+| Numerator r′(1 − r) | |
+| Denominator r(1 − r′) | |
+| k = numerator ÷ denominator | |
+| Trials = k × current trials | |
+| Round up to a whole number | |
+| Check: substitute k back into the forward formula | |
 
-Why this is a valid example:
+(a) Write the sentence the pilot may report about the correlation.
 
-____________________________________________________________
+______________________________________________________________
 
-## Guided practice
+(b) What does lengthening the score to your answer assume about the added trials, and what could go wrong in a repeated-corridor task?
 
-### Example one
+______________________________________________________________
 
-The case: An alternative explanation citing shared method variance.
+## On your own — LC-P2: planning the main study (Tarnwick; invented)
 
-What was there before: ____________________________________________________________
+The team will run the main study at the length you found above. The E-index is recorded on the same trials as persistence.
 
-What happened: ____________________________________________________________
+(a) Predict the E-index's reliability at that length.
 
-How they relate: ____________________________________________________________
+(b) What will the ceiling on the observed correlation be, if persistence reaches .80?
 
-### Example two — this one is different
+(c) If the error-free correlation really were .38, what observed correlation should the main study expect?
 
-The case: An instrument declared clean without the audit being run.
+(d) A colleague proposes halving the persistence score to 3 trials. Predict its reliability.
 
-Is this an example of today's idea?    YES  /  NO
+(e) Which measure sets the trial count? How many trials would the E-index alone need to reach .85?
 
-What is missing:
+(f) Name one reason your answer to (c) could prove too optimistic.
 
-____________________________________________________________
+## Passages for the discussion
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Build the instrument and run the three-question self-audit.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+- Core 5.3 (first sentence): "Between-person variation may be understood as differences in how readily simulations persist, how quickly they fade, and how strongly contradiction redirects them."
+- Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle." No value is given for this or for any other parameter, in either edition.
+- Exploratory 3.7 describes the habit-based rival as "a system that is only repeating a habituated response". Which added trials could start to measure that instead of persistence? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A student who cannot produce one has built the circle in."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 3 | Student Printout
+1. A score with reliability .60 is doubled in length. Predicted reliability?
+2. Observed r = .30; reliabilities .64 and .81. Ceiling and corrected r?
+3. Complete the sentence: "A corrected correlation is …"

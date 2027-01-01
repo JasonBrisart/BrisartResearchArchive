@@ -1,37 +1,23 @@
-# Lesson 24 Homework: What Was Actually Communicated? - Review
+# Lesson 24 Homework — Basil at the Oakhill Scouts
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+A **role map** is a chart of one character's settings, roles, and the story line that shows each one. A row needs a line that shows a role. "What others expect there" comes only from a character's words, said before; otherwise write "not told".
 
-## 1. Recall *(1 point)*
+Basil is a basset hound.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+1. Thursday, 6:00 pm, Oakhill Scout Hut: Basil carried the tent poles out of the store.
+2. The scout leader said, "Basil, I expect you to count the poles before we pack."
+3. Basil counted 24 poles.
+4. At 7:30 the scouts went home.
+5. On Saturday, Basil walked past the Oakhill Scout Hut on his way to the shops.
 
-## 2. The task *(2 points)*
+## Task 1 — One role map row (5 points)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+One point for each box.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| Setting | When | Role | Story line(s) | What others expect there |
+|---|---|---|---|---|
+| | | | | |

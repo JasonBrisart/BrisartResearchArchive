@@ -1,83 +1,80 @@
-# Lesson 16 Student Printout: What Was Actually Communicated? - Review
+# Lesson 16 Printout — Reading a Whole Scene Carefully
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+"Felix dropped the paper clips because he was nervous, and everybody laughed at him."
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+How many problems can you find? List them.
 
-## Words I need today
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+**Careful-reading checklist (classroom convention).** Ask each question of every sentence.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| # | Ask of each sentence |
+|---|---|
+| 1 | Exact words, or a retelling that changes them? |
+| 2 | What happened, or what it means? |
+| 3 | Is one possible meaning told as the only meaning? |
+| 4 | Does the story show it, point to it, or not tell us? |
+| 5 | About the work, or about the person? |
+| 6 | Who, or what, was the response for? |
+| 7 | Whose meaning — the speaker's or the listener's? |
 
-## Worked example : we do this together
+If a sentence passes every question, **keep it**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## The scene — Tuesday after Issue 3, 2:30 pm, the newsroom table
 
-## Guided practice
+> Rosa read four letters aloud.
+> - **Letter A** (no name): "The duck cartoon is the best thing in the Post."
+> - **Letter B** (Mr Pike): "Please don't leave copies on the wet floor by the door."
+> - **Letter C** (Lena): "Why wasn't there a photo of the pond? I love Felix's photos."
+> - **Letter D** (no name): "Theo writes too much."
+>
+> After letter C, Felix smiled and said, "There will be one in Issue 4."
+> After letter D, Theo said nothing. He looked down at his shoes.
 
+## The Room 4A blog
 
+> (1) On Tuesday the Post team read four letters from readers. (2) Lena complained that Felix's photo was missing. (3) Mr Pike doesn't like the Post. (4) Felix said there would be a pond photo in Issue 4. (5) Theo was upset by letter D. (6) Everyone loved the duck cartoon.
 
-### Example one
+## Worked example
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Sentence 2.** Checklist 3: Lena's letter asks a question and says she loves Felix's photos. "Complained" is only one possible meaning.
 
-### Example two : this one is different
+Rewrite: "Lena's letter asked why there wasn't a photo of the pond and said she loves Felix's photos."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Not a fix:** changing sentence 4 to "Felix promised Lena a pond photo, because he felt bad." Sentence 4 was already fair. Keep it.
 
-## My own work
+## Practice
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Sentence | Checklist question | What is wrong | Rewrite |
+|---|---|---|---|
+| 3 | | | |
+| 5 | | | |
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+1. Sentence 6. Checklist question: ______ Rewrite: ______________________________________________
 
-## Compare with a partner
+2. Sentence 1: **fix** or **keep**? ______ Why? ______________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+   Sentence 4: **fix** or **keep**? ______ Why? ______________________________________________
 
-## What my work showed
+3. Write one careful sentence about letter D and Theo.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A reader writes: "Felix promised Lena a photo."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which checklist question does it fail? ______
+2. Rewrite it. ______________________________________________

@@ -1,37 +1,16 @@
-# Lesson 17 Homework: Changing a Guess - Record
+# Lesson 17 Home Play — Sam Says Why
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam (a sock on your hand), Teddy (a teddy bear), a spoon and a cup.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Put the spoon and the cup in front of Teddy.
+2. Sam says: "I think Teddy wants the spoon."
+3. Make Teddy pick up the cup. "Was that the same as Sam's guess, or different?"
+4. "Sam wants to guess again. What did Teddy pick?" Help Sam choose a new guess and say why: "Sam's new guess is the cup, because Teddy picked the cup."
+5. Gus-style silly moment, if you like: Sam says "Teddy wants a banana, because Teddy loves bananas!" Ask: "Did we see a banana?" (No — that reason didn't come from what Teddy did.)
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Draw the first guess, the new clue, and the next guess in order. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a good new guess uses what the story showed, and we can say "because the story showed ___."

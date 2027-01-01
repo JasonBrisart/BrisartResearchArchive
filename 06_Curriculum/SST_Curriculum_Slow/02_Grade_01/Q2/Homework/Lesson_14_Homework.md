@@ -1,37 +1,29 @@
-# Lesson 14 Homework: Changing a Guess - Repair
+# Lesson 14 Homework — Tulip and the Swan
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child circles or says (you write the words down exactly). The rule from class: **It is a match only if every part of the guess happened. If one part did not happen, it is not a match, and we say which part.**
 
-## 1. Recall *(1 point)*
+**Story.** [Picture: Tulip the Goose's guess card: "The swan will say yes and swim next to me."] Tulip the Goose wants to swim with the swan. Before she asks, Tulip puts up a guess card: "The swan will say yes and swim next to me." Tulip asks, "Can I swim with you?" [Picture: the swan saying "Yes!" and swimming away to the far side of the pond; Tulip alone by the reeds] The swan says, "Yes!" and swims away to the far side of the pond.
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
-
-Draw the first guess, the new clue, and the next guess in order. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child circles |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Was Tulip's guess a match or not a match?" | [two socks the same] match / [two different socks] not a match |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (2 points)
 
+| Adult reads | Child does |
+|---|---|
+| "Which part of Tulip's guess did not happen?" | Says. |
+
+Adult writes the child's words: ______________________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child circles |
+|---|---|
+| "Which part did happen?" | [the swan saying "Yes!"] / [the swan swimming next to Tulip] |

@@ -1,214 +1,62 @@
-# Lesson 3 Student Printout — The Inheritance Column
+# Lesson 3 Printout — Specific, Not General
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Row 1 Right now: *"I rolled a 6 from square 8 — that's 14, a star square."*
 
----
+Two pupils wrote row 2's Handed on: **Version 1:** "rolled a 6" · **Version 2:** "what happened before".
 
-## Today's question
+Which one tells us what moment 2 starts from? ______ Why? ______________________________
 
-**The Inheritance Column: students trace one episode across four moments showing inheritance?**
+## Key idea
 
-## What I think before the lesson
+- **specific:** names one particular thing (an object, a word, a number, an event) that you could point to.
+- **generic:** could be written in any row, because it names nothing in particular.
+- Our class rule, the specific test: "A Handed on entry is specific if it names one particular thing — an object, a word, a number or an event — that you could point to in the row above. Entries such as 'what happened before', 'everything', 'the last moment', or a feeling word alone ('still nervous') are generic."
+- To fix a generic entry: go to the Right now of the row above and write the thing.
+- For a feeling word, ask: "___ about what?"
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+**The game.** Kit is playing Hilltop Dash, an invented board game, at the Fernhill Primary games club. The board has 30 squares; the first counter to square 30, the hilltop, wins. A star square means "draw a card". Square 17 is the rope bridge: from there you need an even roll to cross to square 22. Kit's counter is on square 8. He rolls a 6 and lands on star square 14. He draws a card: "Go back 3." He moves back to square 11. Kit feels nervous: only a 6 will get him to the rope bridge. He rolls another 6 and lands on 17. He is still nervous about the bridge. Then he rolls a 4.
 
-____________________________________________________________
+**Pat's trace of Kit** (Pat is a fictional pupil)
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the die shows 6 | his counter is on square 8 | he will land on 14, a star square | I rolled a 6 from square 8 — that's 14, a star square. |
+| 2 | rolled a 6 | his counter lands on square 14, which has a star | a star means draw a card, and cards can send you back | the card might send him back | I'm on star square 14 — I have to draw a card, and it might send me back. |
+| 3 | what happened before | the card says "Go back 3" | ? (the story does not say) | he will be on square 11 | The card says go back 3 — down to square 11. |
+| 4 | the card said go back 3 | his counter is on square 11, beside the picture of the rope bridge | a 6 from square 11 reaches the rope bridge on 17 | he needs a 6 | Back on 11 — only a 6 gets me to the rope bridge on 17. |
+| 5 | everything | he rolls another 6 | ? (the story does not say) | he will reach the rope bridge | Another 6 — straight onto the rope bridge on 17! |
+| 6 | still nervous | the bridge square says "Cross to 22 on an even roll" | ? (the story does not say) | he needs an even number next | My counter is on square 17, the rope bridge — an even roll crosses to 22. |
+| 7 | Kit's counter is on square 17 | he rolls a 4 | 4 is an even number | he will cross to 22 | A 4 is even — over the bridge to square 22. |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Row 2 "rolled a 6" → **specific** (you can point to "I rolled a 6" in row 1).
+Row 3 "what happened before" → **generic**. Rewrite from row 2: **"I have to draw a card"**.
 
-Why:
+**Not this:** row 6 "still nervous" is true, but it is a feeling word alone → generic. Nervous about what? **"the rope bridge on 17".**
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+| Row | Pat's Handed on | Specific or generic? | Reason | Rewrite (if generic) |
+|---|---|---|---|---|
+| 4 | the card said go back 3 | | | |
+| 5 | everything | | | |
 
-**carry forward** — the moment you just had becomes the start of the next.
+Frames: "This entry is specific because it names ___, which I can point to in row ___." · "This entry is generic because it could go in any row. The thing in row ___ is ___."
 
-My own example: ____________________________________________________________
+## On your own
 
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You cannot start a moment from nothing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An inheritance entry naming the specific expectation carried over.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An inheritance entry naming the unresolved question from the row above.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An inheritance entry reading what happened before.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Trace one real episode across four moments; only the inheritance column is checked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Row | Pat's Handed on | Specific or generic? | Reason | Rewrite (if generic) |
+|---|---|---|---|---|
+| 6 | still nervous | | | |
+| 7 | Kit's counter is on square 17 | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The inheritance column is the trace."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 3 | Student Printout
+1. Specific or generic? (a) "the last moment" ______ (b) "worried" ______ (c) "the die showed 4" ______
+2. The row above says: *"The tower of blocks is leaning left — one more block and it falls."* Rewrite the generic entry "worried" as a specific one: ______________________________

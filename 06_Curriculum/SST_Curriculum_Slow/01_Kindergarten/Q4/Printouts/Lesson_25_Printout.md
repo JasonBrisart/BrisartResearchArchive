@@ -1,82 +1,71 @@
-# Lesson 25 Student Printout: Another Setting - Record
+# Lesson 25 Printout — Same Story, New Place
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** You tell each story with the puppets and lay the cards; the child sorts picture cards onto the mat by placing or pointing. Read the box labels aloud. The child does not read or write. "Same" and "different" are never praise or blame.
 
-## What I think before the lesson
+## Card templates (cut out; keep for Quarter 4)
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+- **Playground place card** — two swings (one high, one low) and the red slide.
+- **Pond place card** — the Puddle Lane pond: water, reeds at the far end, a lily pad in the middle.
+- **Sandbox place card** — the sandbox with a little heap of sand.
+- **Garden place card** — three rows of bean plants and a green watering can at the end of a row.
+- **Object cards** — swing · red slide · watering can · rake · red boat · strawberry · sand castle · pea pods (one picture each, no characters on them).
+- **Character cards** (for the "about whom" piece) — Momo · Rosa · Tavi (a small face picture of each, the size of a cloud card).
+- Cloud, eye, same and different cards: from the Lesson 2 and Lesson 5 printouts. Guess colours: Pip blue, Momo yellow, Tavi green, Rosa pink.
 
-## Words I need today
+## Sorting mat
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| Stays the same ☁ ⚪⚪/⚪🔺 | Changes 🏞 🏞 |
+|---|---|
+| [space for cards] | [space for cards] |
 
-## Follow-along notes
+The adult reads: left box "stays the same"; right box "changes".
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Opening problem
 
-## Worked example : we do this together
+[Picture: the Lesson 24 bus-game chart with badges.] "Who was the driver in round 2?" Then the new Garden place card: "Our friends are going to play here now."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "A **place** is where the story happens. When a story moves, the place and the things change. Who guessed, and whether it was the same or different, can stay."
 
+## Worked example
 
+| Place | Guess ☁ | Shape | What happened 👁 |
+|---|---|---|---|
+| Playground | Pip (blue): "I think Momo will pick the swing." [swing] | ⚪🔺 different | [Momo on the red slide] |
+| Garden | Pip (blue): "I think Momo will pick the watering can." [watering can] | ⚪🔺 different | [Momo holding the rake] |
 
-### Example one
+Sorted: **stays** — blue cloud, Momo, different card. **Changes** — the two place cards; slide and rake.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Tavi and Rosa (together)
 
-### Example two : this one is different
+| Place | Guess ☁ | Shape | What happened 👁 |
+|---|---|---|---|
+| Pond | Tavi (green): "I think Rosa will sail the red boat." [red boat] | [card] | [Rosa sailing the red boat] |
+| Garden | Tavi (green): "I think Rosa will pick a strawberry." [strawberry] | [card] | [Rosa holding a strawberry] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+The adult asks, pointing: "Who guessed? About whom? Same or different? Where? What things?"
+Frame (adult says): "In both places ___ guessed, and it was ___. The place changed."
 
-## My own work
+## On your own — Momo and Tavi
 
-Make two setting cards and place a stated expectation beneath each. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Place | Guess ☁ | Shape | What happened 👁 |
+|---|---|---|---|
+| Sandbox | Momo (yellow): "I think Tavi will build a sand castle." [sand castle] | [card] | [Tavi beside a sand castle] |
+| Garden | Momo (yellow): "I think Tavi will pick peas." [pea pods] | [card] | [Tavi holding pea pods] |
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The child sorts the pieces onto their own mat.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+The two worked-example stories stay on the table. "Point to something that stayed the same." "Point to something that changed."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Guided pair sorted with support: ____
+> Own mat — stays: cloud ____ Momo/Tavi ____ shape card ____ · changes: places ____ things ____
+> Carried a playground thing into the Garden? ____
+> Exit ticket 1 ____ 2 ____

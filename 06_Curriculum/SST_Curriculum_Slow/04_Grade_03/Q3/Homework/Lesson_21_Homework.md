@@ -1,37 +1,28 @@
-# Lesson 21 Homework: What Was Actually Communicated? - Audit
+# Lesson 21 Homework — Moss Starts at the Aquarium
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Moss is a frog. On Wednesdays she hands out nets at the Saltby pond-dipping club. On Saturday she will start helping at the Saltby Harbour Aquarium. **It is Thursday in the story.**
 
-## 1. Recall *(1 point)*
-
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Bin | What it is |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| A. Expectation to check later | a character's clear expectation about the new setting, said before it happens |
+| B. Borrows another setting's record | uses what happened somewhere else as if it showed what will happen here |
+| C. Record of another setting | a true record — but of a different setting |
+| D. Says it is a record of the new setting — but it has not happened yet | write "No record yet for ___." |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 1 — Sort the statements (5 points)
 
+| Statement | Bin |
+|---|---|
+| a. "Moss will be good at the aquarium because she is good at the pond club." | |
+| b. "The aquarium keeper expects Moss to feed the starfish at 10:00 on Saturday." | |
+| c. "Moss handed out 12 nets at the Saltby pond-dipping club on Wednesday." | |
+| d. "Children at the aquarium will listen to Moss because the pond-club children do." | |
+| e. "Moss fed the starfish on Saturday." | |
+
+For the bin D statement, write what goes in the record today:
+
+______________________________________________________________

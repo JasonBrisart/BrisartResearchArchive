@@ -1,79 +1,28 @@
-# Lesson 19 Homework — The Capstone Falsification Condition
+# Lesson 19 Homework — The Prediction Table
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 19 — The Capstone Falsification Condition · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 20.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Read Core 4.6 Scope of Empirical Specification. Its third paragraph begins: "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
 
-## 1. Recall *(1 point)*
+Does this sentence say anything about *when* a parameter value may be set or changed? If not, what decides whether a change made after the results are seen is acceptable? Answer in two sentences.
 
-Write the sentence Lesson 19 ended on, from memory:
+## The Fennick lamp task (invented)
 
-> "A condition that cannot fire under your own analysis is decorative."
+Coded participants predict whether a harbour signal lamp will next give a *long* or a *short* flash. Two factors are crossed between groups, 8 participants per group: the stake (1 token or 10 tokens per correct prediction) and the haze in front of the lamp (thin or thick). Before the main block, every participant practises for 10 rounds with the same two flash types; nothing from the practice is recorded. No other item is shown. Records: persistence run (C3) and intensity trace (C4).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Rule cards (Grade 11 Convention 8; classroom statements, not manuscript rules): **TFL** — the target recurs if E ≥ 4; **uncertainty-only** — it recurs if ambiguity ≥ 5, E plays no role; **arousal-only** — it recurs if E ≥ 4, and so does any side item; **habit-based** — it recurs if it has been written in 3 or more earlier rounds, E and ambiguity play no role.
 
-____________________________________________________________
+Mapping (classroom convention, not a manuscript value): thin haze → ambiguity 2; thick haze → ambiguity 8; 1 token → E = 2; 10 tokens → E = 7.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Write the prediction-table rows for the four groups (thin haze with 1 token, thin with 10, thick with 1, thick with 10) for each of the four cards: long runs, short runs, or no definite prediction (say why).
 
-Write the condition and demonstrate a producible result that triggers it.
+## Task 3 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student demonstrates a pathway rather than asserting one
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **Designing The Capstone**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which rivals can the Fennick design separate from TFL, and which can it not? For each rival it cannot separate, name the design feature you would add and say what TFL and that rival each predict once the feature is in place.

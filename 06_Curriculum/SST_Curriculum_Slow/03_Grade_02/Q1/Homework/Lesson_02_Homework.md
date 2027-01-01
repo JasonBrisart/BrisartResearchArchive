@@ -1,37 +1,32 @@
-# Lesson 2 Homework: Changing a Guess - Explain
+# Lesson 2 Homework — Ada's Bag
 
-**03_Grade_02** · Quarter 1 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*An adult reads everything aloud. The child cuts, glues, draws or says; the adult may write the child's answers.*
 
-## 1. Recall *(1 point)*
+Ada the ant has a paper bag. Ada guesses "a pebble". Clue 1: "It is soft." Ada guesses "a feather". Clue 2: "It is green and grows on a tree." Ada guesses "a leaf".
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Class rule (Keep-it rule): We never rub out a guess. Each new guess goes below the clue that came just before it.
 
-## 2. The task *(2 points)*
+## Task 1 — Build Ada's clue ladder (3 points)
 
-Draw the first guess, the new clue, and the next guess in order. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Cut out the five cards and glue them in order, from the top. (The child may draw the guesses instead.)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| | | | | |
+|---|---|---|---|---|
+| 🟦 "It is green and grows on a tree." | 🟨 a feather | 🟨 a pebble | 🟦 "It is soft." | 🟨 a leaf |
 
-## 3. Explain it *(1 point)*
+| Ada's clue ladder |
+|---|
+| |
+| |
+| |
+| |
+| |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Ask the ladder (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+1. Which clue came just before "a leaf"? Child says or points.
+2. How many times did Ada's guess change? Circle: 1 · 2 · 3

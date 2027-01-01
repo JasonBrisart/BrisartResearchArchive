@@ -1,79 +1,24 @@
-# Lesson 5 Homework — Inheritance In A Story
+# Lesson 5 Homework — The Boating Lake
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 5 — Inheritance In A Story · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Kai is rowing a small boat on the Fernhill boating lake. Right now his left oar slips in the water and the boat turns towards the island. Here are five things that are part of this moment.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 5 ended on, from memory:
-
-> "Writers do this on purpose. Now you can see it."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Trace one character across four moments using the inheritance column.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's trace has specific inheritance in three rows
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Inheritance In A Day**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Card | Handed on or brought back? |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| a. Last summer Kai's boat tipped over near the island. | |
+| b. The left oar slipped out of its ring a moment ago. | |
+| c. Just now a wave from a passing boat rocked his boat. | |
+| d. At the start of the season the lake keeper showed him how to lock the oars in their rings. | |
+| e. The island was on his left a moment ago. | |
 
-You may revise and resubmit this once.
+## Task 1 (3 points)
+
+Write **Handed on** or **brought back** for each card in the table.
+
+## Task 2 (2 points)
+
+Choose one card. Explain where it goes, using its time clue.
+
+Card ___ goes in ______________ because ______________________________________________

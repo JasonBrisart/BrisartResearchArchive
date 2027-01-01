@@ -1,37 +1,25 @@
-# Lesson 6 Homework: Predicted Versus Observed Feedback - Repair
+# Lesson 6 Homework — Juno and the Prediction Rule
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Juno is an invented member of an invented debate club. Warmth is on a 0–10 scale (classroom convention). α = 0.5.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Juno's state is 7. The club's response to her closing speech is warmth 5. Complete the table.
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| | f(S) = S | f(S) = S − 2 |
+|---|---|---|
+| F̂ | | |
+| ε | | |
+| ΔS | | |
+| New state | | |
 
-## 2. The task *(2 points)*
+## Task 2 (1 point)
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+In one or two sentences: did this round confirm Juno's simulation?
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (2 points)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The club secretary will publish a ten-round record of Juno's state using one of the two rules. Write the declaration that must go at the top of the record (two or three sentences). It must say which f is used, why that choice was made, what SST Appendix B.2 says about f, and what that means for the errors in the record.

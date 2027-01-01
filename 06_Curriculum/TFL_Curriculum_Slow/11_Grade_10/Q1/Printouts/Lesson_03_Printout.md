@@ -1,214 +1,54 @@
-# Lesson 3 Student Printout — Bounded Persistence
+# Lesson 3 Printout — What the Gate Denies
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*Ines is tense this morning, so the ferry looks later to her.* Which words in Core 2.3 does this sentence break, if any? ______
 
----
+## Key idea
 
-## Today's question
+> "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting. Its role is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay." (Core 2.3)
 
-**Bounded Persistence: students explain why E(t) must be bounded?**
+**Exclusive gating:** affective intensity "functions exclusively as a persistence condition": it adds no content to F(t) and does not change integration weighting.
+**The two denials:** (1) E(t) contributes no representational content to F(t); (2) E(t) does not alter integration weighting.
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most accounts of emotion say the opposite. The narrowness makes it testable."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An unbounded E(t) explaining any persistence duration.
-
-| Step | What I write |
+| Bin | Test question |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| D1 — violates denial 1 | Does E add or change what the current state represents? |
+| D2 — violates denial 2 | Does E change how much one source counts? |
+| G — consistent with exclusive gating | Does E only keep, release, replace or let decay a simulation? |
+| X — consistent with Core 2.3 but wrong for another reason | Is the claim about something other than E's role (for example, accuracy or the world)? |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A violating observation of persistence beyond the bound.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Stating that E(t) is bounded with no reason given.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write why unbounded E(t) would be a problem and name a violating observation.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Text | Bin | Deciding phrase |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Because Ines is tense, her current state reads 9 instead of 7. | D1 | "does not contribute representational content to the integrated state" |
+| 3 | Her tension keeps her earlier expectation active into this cycle. | G | "determining whether simulated content remains active across temporal windows" |
+| 5 | Because she feels little, the late-ferry expectation from the last cycle is dropped and a fresh one is formed. | G (not D1) | "released, replaced, or allowed to decay" — E did not write the fresh content |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice
 
-____________________________________________________________
+Frame: "Card ___ goes in bin ___ because E ___ ; Core 2.3 says '___'."
 
-____________________________________________________________
+| Card | Text | Bin | Deciding phrase or reason |
+|---|---|---|---|
+| 2 | Her tension makes the fog report count double. | | |
+| 4 | Her expectation persisted, so it must be correct. | | |
+| 6 | Her alarm adds a "danger" feature to what she currently represents about the ferry. | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Card | Text | Bin | Deciding phrase or reason |
+|---|---|---|---|
+| 7 | When she is calm, she trusts her memory of past foggy mornings more than the harbour board. | | |
+| 8 | Her strong feeling about the ferry means the ferry is more likely to be late. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Boundedness stops the gate from explaining everything."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 3 | Student Printout
+Bin and deciding phrase for each.
+1. *Her fear makes the radar picture count for less than her memory.*
+2. *Her low intensity lets the earlier expectation decay.*
+3. *Her worry adds an extra "storm" reading to the current state.*

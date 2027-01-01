@@ -1,34 +1,78 @@
-# Quarter 2: Build
+# Quarter 2 Guide — Two Guesses, and Asking and Answering
 
-**01_Kindergarten** · SST: What Happened?
+**Kindergarten** · What Happened? · **Quarter 2** · **8 lessons of 20 minutes**
 
-## What is in this folder
-Teacher lessons, paired homework and printouts, project and rubric, quiz and key, test and key. Each role occupies the same source architecture slot; subject titles are SST-specific.
+## What this quarter teaches
 
-## The meetings
-- [Lesson 9: Two Different Guesses - Record](Lesson_09_Two_Different_Guesses_Record.md)
-- [Lesson 10: Two Different Guesses - Explain](Lesson_10_Two_Different_Guesses_Explain.md)
-- [Lesson 11: Two Different Guesses - Compare](Lesson_11_Two_Different_Guesses_Compare.md)
-- [Lesson 12: Two Different Guesses - Transfer](Lesson_12_Two_Different_Guesses_Transfer.md)
-- [Lesson 13: A Reply Is Not an Ending - Audit](Lesson_13_A_Reply_Is_Not_an_Ending_Audit.md)
-- [Lesson 14: A Reply Is Not an Ending - Repair](Lesson_14_A_Reply_Is_Not_an_Ending_Repair.md)
-- [Lesson 15: A Reply Is Not an Ending - Integrate](Lesson_15_A_Reply_Is_Not_an_Ending_Integrate.md)
-- [Lesson 16: A Reply Is Not an Ending - Review](Lesson_16_A_Reply_Is_Not_an_Ending_Review.md)
+Quarter 1 gave children three story cards (cloud, eye, question) for one guesser at a time. Pre-Kindergarten children have already held two guessers' clouds before a reveal; Quarter 2 asks for more. Two characters' guesses can be different from each other and still both be different from what happened (Lesson 9); each character's cloud gets its own colour so we always know whose guess is whose, even with three guessers (Lesson 10); nobody's guess is known before the reveal, and when the same two guesses are run twice the match swaps — so a match never makes a better guesser (Lesson 11); a reason for a guess is known only if the story says "because…" (Lesson 12). The quarter then turns to asking. A **reply** keeps its Pre-Kindergarten meaning — what a character says or does back — and children learn to sort replies: an **answer** says yes or no, in words (Lesson 13) or by doing (Lesson 15), and a **not-yet reply** such as "Let me think" does not say yes or no yet (Lesson 14); a whole conversation can be put in order and labelled (Lesson 16). All lesson stories use the Puddle Lane puppets — Pip, Momo, Tavi, Rosa and Gus.
 
-## Run it in this order
-Teach the numbered units in order. Distribute the matching printout before the hook and assign matching homework after the exit check. Give the quiz after the first half of the quarter, then the project and quarter test after the remaining units. Keep teacher keys separate. A failed prerequisite triggers targeted recovery before advancement.
+## Lessons
 
-## The pivot meeting of this quarter
-A Reply Is Not an Ending - Audit connects the first strand to the second. Ask learners to preserve the earlier distinction rather than replace it with the new label.
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [9 — Different From Each Other](Lesson_09_Different_From_Each_Other.md) | Two characters guess different things about one event: is "different from each other" the same as "different from what happened"? | A two-row guess board; the two kinds of different kept apart; a story in which neither guess matches; both guesses told in one retelling |
+| [10 — Whose Guess Is It?](Lesson_10_Whose_Guess_Is_It.md) | How do we keep track of who guessed what? | Colour clouds (Pip blue, Momo yellow, Tavi green, Rosa pink); three guessers; placing a cloud by what was said, not by what a character might like |
+| [11 — Nobody Knows Before the Show](Lesson_11_Nobody_Knows_Before_The_Show.md) | Before the reveal, is anyone's guess what happened? After, is the matching guesser better? | Question cards beside every guess before a reveal; the same two guesses run twice with the match swapping; answering "bad guesser" |
+| [12 — Did the Story Say Why?](Lesson_12_Did_The_Story_Say_Why.md) | Do we know why a character guessed that? | Reasons told ("because…") versus not told (question card); a reason does not make a guess come true |
+| [13 — Asking and Answering](Lesson_13_Asking_And_Answering.md) | Which words ask, and which words answer? | Matching asks to answers; nodding-head and shaking-head cards; "reply" kept as the Pre-Kindergarten word |
+| [14 — A Reply Is Not an Answer Yet](Lesson_14_A_Reply_Is_Not_An_Answer_Yet.md) | Did the character say yes or no yet? | The ear card for not-yet replies; soft words can still say no, friendly words may not say yes |
+| [15 — Answers We Can See](Lesson_15_Answers_We_Can_See.md) | Can an action be an answer? | Answer by doing (nodding-head card) versus a look alone (question card) |
+| [16 — The Whole Conversation](Lesson_16_The_Whole_Conversation.md) | What happens, in order, from asking to answering? | Ordering and labelling a whole conversation; the Lesson 4 swing story continued, so a question card becomes an answer |
 
-## Do not move on until
-The learner can apply both strands in a new fictional case, point to the evidence, and name a real limitation. Quarter tests use their stated point totals; require at least 75 percent and correct scope/falsification gates where present. This is an editorial teaching convention, not a validated cut score.
+## Assessments
 
-## Errors to expect this quarter
-- A label substituted for evidence: ask for the exact statement or measurement.
-- An unknown treated as rejection or zero: preserve missingness explicitly.
-- A role treated as the whole person: restore the context.
-- A classroom illustration treated as validation: restate the scientific status.
+Every quiz and test item is given by one adult to one child at a small table, with the item's pictures behind a low screen until the item starts; the other children are at play stations with a second adult. Nothing is scored from answers given in a group or in turn. The lesson periods are not shortened.
 
-## Honest data rule
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+| Assessment | When (window) | Length | Points | Paper |
+|---|---|---|---|---|
+| Quiz — Lumi and Parsnip at the Hilltop Sledding Slope | play-time blocks of the four days after Lesson 12 | 4 items, about 5 minutes per child, one-to-one | 20 | [Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test — Ember and Bruno in the Cherry Tree Library Corner | play-time blocks of the week after Lesson 16 | two one-to-one sittings on different days (items 1–4, 5–8), about 5 minutes each | 46 | [Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
+| Project — A Puppet Conversation | set in Lesson 9; small-group play sessions after Lessons 13 and 15 (not scored); one-to-one sitting in the week after Lesson 16 (scored) | about 5 minutes per child scored | 25 | [Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
+
+Time budget: about 1 minute per item per child; one adult sees about five children in a 25-minute play-time block (a class of 20: four blocks for the quiz, four for each test sitting; half that with two adults at two tables).
+
+Home play after every lesson is optional, about 5 minutes, never scored, and nothing comes back to school.
+
+## Reading
+
+Teacher background only; nothing is read to or by children.
+
+| Lesson | Section | Why it is there |
+|---|---|---|
+| 9, 13 | SST 2.0 Core Mechanism | The manuscript's starting claim that people form expectations of how others will respond — the adult idea behind two characters' guesses and an ask waiting for a response |
+| 11 | SST 5.3 Ambiguity in Subjective Valence | The manuscript's own limit: it "does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3) |
+| 12 | SST 2.1 Affective Simulation Engine | "This mechanism is informed by prior experience and learned affective patterns" (SST 2.1) — the adult background to a character's "because last time…" |
+| 15 | SST 2.2 Real-Time Feedback Sampling | Lists behaviour beside tone and expression among the cues it says are sampled |
+| 10, 14, 16 | — | Story-listening practice; no SST claim is taught |
+
+## Materials to prepare
+
+| Lesson | Prepare |
+|---|---|
+| All | Puppets Pip, Momo, Tavi, Rosa, Gus; the play cloth; story strips; cloud, eye and question cards and same/different shape cards from Quarter 1 |
+| 9 | Two-row guess boards (one per child); character picture cards; the swing-count cards (3 and 5 dots); snack-stand plate with 3 paper apple slices; the six Q2 project cards for Goodbye |
+| 10 | Colour clouds, two of each colour per child; colour key strip; sand bucket with a shell inside |
+| 11 | Two blue paper puddles; blocks for Tavi's tower |
+| 12 | Green, orange and white paper cups; one reason ribbon per child |
+| 13 | Nodding-head and shaking-head cards (keep all year); speech-picture cards; a green bucket; the ask–answer strip |
+| 14 | Ear card per child (keep all year); a sorting mat (nod · shake · ear); a spade; Momo's kite |
+| 15 | A block for the bench; toy cup and jug; a small bucket; a spoon; a shell |
+| 16 | A small apron for Pip; building blocks; 3-, 4- and 5-box strips |
+| Quiz | Pictures for Lumi the llama and Parsnip the pig; the sled pictures (tree, fence, snowman, gate, bench) and snowman pictures (hat, scarf); purple and orange clouds; Gus; a standing folder as a screen |
+| Test | Pictures for Ember the fox and Bruno the bear; the shelf, new-books, sign, ask–answer, crayon, action, conversation and stamp pictures listed on the paper; Gus; a screen |
+| Project | The six Ollie-and-Bix cards, a dock picture, a rocks picture, two sock puppets, a screen for the one-to-one sitting |
+
+## Printing
+
+| Lesson | Print |
+|---|---|
+| 9 | [Printout](Printouts/Lesson_09_Printout.md) — one two-row board per child and the swing-count, sandbox, plate and flag cards; [Home play](Homework/Lesson_09_Homework.md) |
+| 10 | [Printout](Printouts/Lesson_10_Printout.md) — colour cloud and key-strip templates and the bucket, hat, ride and kite/ball cards; [Home play](Homework/Lesson_10_Homework.md) |
+| 11 | [Printout](Printouts/Lesson_11_Printout.md) — two sets of puddle cards, the tower cards, the bench cards; [Home play](Homework/Lesson_11_Homework.md) |
+| 12 | [Printout](Printouts/Lesson_12_Printout.md) — reason-ribbon template and the cup, toy, seat and weather cards; [Home play](Homework/Lesson_12_Homework.md) |
+| 13 | [Printout](Printouts/Lesson_13_Printout.md) — nodding-head and shaking-head templates, the ask–answer strip and the speech-picture cards; [Home play](Homework/Lesson_13_Homework.md) |
+| 14 | [Printout](Printouts/Lesson_14_Printout.md) — ear-card template, sorting mat and the word cards; [Home play](Homework/Lesson_14_Homework.md) |
+| 15 | [Printout](Printouts/Lesson_15_Printout.md) — the bench, water, bucket and exit pictures; [Home play](Homework/Lesson_15_Homework.md) |
+| 16 | [Printout](Printouts/Lesson_16_Printout.md) — the swing, helper, kite and exit conversation cards; [Home play](Homework/Lesson_16_Homework.md) |
+| Quiz and test | One paper per child (it is the child's record grid); one set of each paper's pictures per station |
+| Project | The project cards once per group; one rubric per adult |

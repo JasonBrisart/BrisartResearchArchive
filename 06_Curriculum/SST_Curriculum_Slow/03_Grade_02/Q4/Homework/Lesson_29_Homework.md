@@ -1,37 +1,33 @@
-# Lesson 29 Homework: A Careful Story Ending - Audit
+# Lesson 29 Homework — Milo's Tunnel
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child adds, says or points; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Milo the mole said, "I think I'll dig to the carrot patch by lunch, and I'll find 3 worms." He reached the carrot patch at 11 o'clock. His worm record:
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| morning | afternoon |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 worm | 0 worms |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+The story stops with Milo saying, "Tomorrow I'll dig the other way."
 
+Class rule (careful-ending frame): This matched: ___. This did not match: ___. We still don't know: ___.
+
+## Task 1 — Add up the record (1 point)
+
+How many worms did Milo find? ___ + ___ = ___
+
+## Task 2 — Tell a careful ending (3 points)
+
+This matched: ______________________________
+
+This did not match: ______________________________
+
+We still don't know: ______________________________
+
+## Task 3 — Check a third part (1 point)
+
+Dara says the third part should be: "We still don't know how many worms he found." Is that careful? Child says yes or no, and why.

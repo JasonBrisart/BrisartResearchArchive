@@ -1,83 +1,95 @@
-# Lesson 25 Student Printout: More Than One Interpretation - Record
+# Lesson 25 Printout — Another Reason
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+A reader writes, "The ducklings left because the book was too long." Is that the only thing that could explain line 8?
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+**Story Hour, Wednesday 1** (Kettle Square Library, 3:30–4:00 pm)
 
-## Words I need today
+1. Story Hour starts at 3:30. Mr Lark the lark is the librarian.
+2. Tobias the hedgehog is the reader. Four ducklings sit on the rug.
+3. Tobias opens *The Longest Snail*. The book has 40 pages.
+4. At 3:35 Mr Lark says, "A little louder, please, Tobias."
+5. Tobias reads a little louder.
+6. At 3:44 a brass band starts playing in the square outside.
+7. At 3:45 Mrs Mallard waves from the library door.
+8. At 3:45 the four ducklings get up and wander off the rug.
+9. Tobias is on page 22.
+10. At 3:50 Tobias closes the book.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Reason cards (cut out for your pair):**
 
-## Follow-along notes
+| book long | band outside | Mrs Mallard at the door | ducklings tired |
+|---|---|---|---|
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+- **Another reason**: a different reason that could also explain the same response.
+- **Another-reason frame (classroom convention, not from SST):** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
+- A line that fits a reason does not make it *the* reason.
+- A label ("Tobias is boring") is not a reason.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Response: the ducklings wander off the rug at 3:45 (line 8).
 
+| Reason | The story gives this line / The story doesn't say |
+|---|---|
+| The book is long | line 3 (and line 9: only on page 22) |
+| The band outside | line 6 |
+| Mrs Mallard had come for them | line 7 |
+| The ducklings were tired | The story doesn't say |
 
+Not acceptable: "The ducklings left because Tobias read quietly. That's the reason." One reason is called *the* reason — and line 5 says he read louder.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Saturday 8 at the market (cold and rainy)**
 
-### Example two : this one is different
+1. At 9:50 rain started.
+2. At 9:55 Tobias moved his painted-stone table under the bakery awning, at the back of the market.
+3. At 10:00 the three goslings ran past the fountain under one umbrella.
+4. They did not stop at any stall.
+5. At 10:05 a grown-up goose called them from the bus stop.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Response: the goslings did not stop at Tobias's table.
 
-## My own work
+| | Another reason could be… | The story gives this line: ___ / The story doesn't say |
+|---|---|---|
+| A | | |
+| B | | |
+| C | | |
+| D | | |
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Saturday 8, later**
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+1. At 11:00 Old Fennick said, "My throat is sore today."
+2. At 11:10 Old Fennick helped Marisol tie a rain cover over the bell.
+3. The morning was cold.
+4. At 11:30 Old Fennick walked past Juniper's stall without trying a cup of lemonade.
 
-## Compare with a partner
+Write two reasons for line 4.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Wednesday 1, after Story Hour: 3:55 The library clock showed nearly 4:00. 3:57 The rug was empty. 3:58 Mr Lark switched off the rug lamp.
 
-## Carry forward
+1. Write two reasons Mr Lark could have switched off the lamp.
 
-“We can now distinguish ____. Next we need to know ____.”
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
-## After this lesson, I can
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. A friend writes, "Mr Lark switched it off because he was cross." What is wrong with writing it like that?
+
+____________________________________________________________________

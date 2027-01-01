@@ -1,79 +1,34 @@
-# Lesson 3 Homework — Measuring Sim(t)
+# Lesson 3 Homework — What a Report Can Carry
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 3 — Measuring Sim(t) · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Highmoor Lab (invented) runs the **Tidepool Picture Task**. Participants predict which picture comes next — crab, starfish, shell or fish, in size 1, 2 or 3 (for example "starfish 2"). Each turn the stake is shown (1 or 4 shells, set by the program from a schedule fixed before the session; participants never choose it), the participant writes a prediction, the picture appears through haze and the participant picks one of two readings, then the picture is shown clearly. A 0–10 rating of "how much this turn matters" is collected after the stake and before the picture.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Judge four prompts (2 points)
 
----
+For each prompt, write **leading**, **retrospective**, **no codable content** or **acceptable**, with a reason.
 
-## 1. Recall *(1 point)*
+(a) After each turn: "You thought it would be the crab again, right?"
+(b) After the session: "Which picture did you expect on turn 6?"
+(c) Before each picture appears: "Write the picture you expect next."
+(d) At the start of the session: "How calm were you today?"
 
-Write the sentence Lesson 3 ended on, from memory:
+## Task 2 — Read the records together (2 points)
 
-> "The unscoreable example is the one everybody omits."
+Participant H06 (invented), turns 4–7:
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Turn | Stake | Rating (0–10) | Written prediction | Hazy readings offered | Reading chosen |
+|---|---|---|---|---|---|
+| 4 | 1 | 2 | starfish 2 | starfish 2 / crab 2 | starfish 2 |
+| 5 | 1 | 1 | starfish 2 | shell 3 / starfish 3 | starfish 3 |
+| 6 | 1 | 2 | starfish 2 | fish 1 / starfish 1 | fish 1 |
+| 7 | 1 | 2 | starfish 2 | starfish 2 / shell 2 | starfish 2 |
 
-____________________________________________________________
+At the end, H06 said: "I kept expecting the starfish the whole time, it really mattered to me."
 
-____________________________________________________________
+What do the records taken during the turns show about content and about intensity? Where does the report agree or disagree with them? Write a conclusion that no single record carries alone.
 
-## 2. The task *(2 points)*
+## Task 3 — Rewrite (1 point)
 
-Write a Sim(t) protocol with a verbatim prompt, timing, scoring rule, and three worked examples.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every protocol includes an unscoreable worked example
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **The Four Failure Modes**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite prompt (a) or (b) as an acceptable prompt.

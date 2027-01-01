@@ -1,214 +1,95 @@
-# Lesson 24 Student Printout — The Mechanism Review
+# Lesson 24 Printout — Auditing A Study Report
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Jonah (a fictional Grade 7 student) wrote this report on an invented deck.
 
----
+> *Claim: Long-running cards in the Tram Depot Deck are accurate more often than short-lived ones.*
+> *Table (made Friday 15:20): Long-running: 4 of 6 accurate = 67%. Short-lived: 2 of 12 accurate = 17%.*
+> *Counter-result (written Friday 15:40): if long-running cards are accurate less often than short-lived ones, my claim is wrong.*
+> *Conclusion: The Tram Depot Deck shows that persistence makes simulations accurate.*
 
-## Today's question
-
-**The Mechanism Review: students consolidate contradiction and scope?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
+Without looking at the cards, which sentence would you check first, and why?
 
 ____________________________________________________________
 
-____________________________________________________________
+**The Tram Depot Deck** (12 invented cards, all Arlo's, from one week at the Line 2 depot; runs counted with θ = 5)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Card | Sim(t) | Written at | Outcome known at | Run | Accuracy |
+|---|---|---|---|---|---|
+| T1 | the 6:40 will leave the depot with all doors working | 06:10 | 06:40 | 5 | accurate |
+| T2 | the relief driver will arrive before 07:00 | 06:20 | 06:58 | 2 | accurate |
+| T3 | the rails at Mill Junction will be clear of leaves | 07:05 | 07:30 | 4 | inaccurate |
+| T4 | the depot ticket machine will be refilled at 09:00 | 09:20 | 09:00 | 6 | accurate |
+| T5 | the sander on tram 7 will work on the hill | 09:40 | 10:05 | 1 | inaccurate |
+| T6 | the inspector will board at Beacon Stop | 10:10 | 10:25 | 3 | accurate |
+| T7 | the points heater will be switched on at 11:00 | 10:30 | 11:00 | 4 | accurate |
+| T8 | tram 4 will come back from the workshop before noon | 10:45 | 11:50 | 2 | inaccurate |
+| T9 | the depot clock will be reset to the right time | 12:30 | 12:15 | 5 | accurate |
+| T10 | the 13:10 will leave with fewer than 20 passengers | 12:50 | 13:10 | 3 | inaccurate |
+| T11 | the lunchtime relief will swap drivers at Beacon Stop at 13:30 | 13:00 | 13:30 | 6 | inaccurate |
+| T12 | it will start raining before the 15:00 run | 14:10 | 15:00 | 2 | inaccurate |
 
-Why:
+## Key idea
 
-____________________________________________________________
+An audit gives, for each fault: **what is wrong · the rule it breaks · the fix**. After each fix, check the numbers again.
 
-## Words I need today
+Rules (classroom conventions, not manuscript values):
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ.
+- An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted.
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. Only prospective, judged episodes (accurate or inaccurate) enter the four-box table.
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent.
+- A counter-result is a result, stated before the records are examined, that would count against a claim.
+- A table of counts can support a pattern claim; it cannot support a claim that something *makes* something happen.
 
-**theta_persistence** — the persistence threshold required for carry-over.
+## Worked example
 
-My own example: ____________________________________________________________
+**Fully worked — F1, back-filled cards.**
+- Compare *written at* with *outcome known at* for every card.
+- T4: written 09:20, outcome known 09:00 → back-filled. T9: written 12:30, outcome known 12:15 → back-filled. All others prospective.
+- T4 and T9 are both long-running and accurate, and Jonah counted them.
+- Fix: list T4 and T9 separately (never deleted). Long row = T1, T3, T7, T11 → 2 of 4 = 50%.
 
-**accuracy** — whether Sim(t) matched what actually happened.
+**Partly completed — F2, the short row.**
 
-My own example: ____________________________________________________________
+*Jonah divided by ______, which is ______. The rule says divide by ______. The short row is cards ______________, so the rate is ______ of ______ = ______.*
 
-**decay** — a simulation weakening and not carrying forward.
+## Practice
 
-My own example: ____________________________________________________________
+Fault log
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A model that claims everything predicts nothing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A case correctly classified as suppression.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An application correctly judged outside.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A case classified as deletion.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with eight cases classified and four applications judged.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | What is wrong | Rule broken | Fix |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| F1 | T4 and T9 (back-filled) are in the long row | prospective rule | list separately; long 2/4 = 50% |
+| F2 | | | |
+| F3 | | | |
+| F4 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+1. Corrected four-box table:
 
-____________________________________________________________
+| | Accurate | Inaccurate | Row total | Row rate |
+|---|---|---|---|---|
+| Long-running | | | | |
+| Short-lived | | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Set aside (back-filled): ______________
 
-____________________________________________________________
+2. Rewrite Jonah's conclusion as a bounded conclusion. Include both corrected rates, the set-aside cards, what the counter-result's timing means, and what the table does not show.
 
-### My work is complete when
+   ____________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+   ____________________________________________________________
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ____________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+A report line about an invented deck: *"Out of 7 short-lived cards, 3 were accurate and 4 inaccurate, so the short row rate is 3 ÷ 4 = 75%."*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: putting the whole argument together."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 24 | Student Printout
+1. The fault: ______________________
+2. The correct rate: ______________________

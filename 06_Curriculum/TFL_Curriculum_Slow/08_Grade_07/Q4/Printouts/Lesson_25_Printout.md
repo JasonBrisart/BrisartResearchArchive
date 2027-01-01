@@ -1,214 +1,102 @@
-# Lesson 25 Student Printout — The Whole Distinction
+# Lesson 25 Printout — Building The Argument
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two answers to the question *Does a long run show that a simulation was right?* Both are about the Fernmouth Casebook.
 
----
+> **Answer A.** Core 2.3 says "Affective intensity functions exclusively as a persistence condition." So no.
+>
+> **Answer B.** In the Casebook, long-running cards were accurate 5 of 9 times (56%) and short-lived cards 3 of 7 times (43%). So yes, a little.
 
-## Today's question
+What does Answer A leave out? ________________________________________________
 
-**The Whole Distinction: students present a data-backed argument for the central claim?**
+What does Answer B leave out? ________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+An **argument outline** is an argument in five parts: claim · reason from the source · evidence from the records · counter-result · bounded conclusion.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: putting the whole argument together."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A five-part argument including the awkward entry.
-
-| Step | What I write |
+| Part | Check it with this question |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Claim | Is it no wider than the reason can carry? |
+| Reason from the source | Is the manuscript sentence quoted exactly, with its section? |
+| Evidence from the records | Which deck? Which counts? Which rates? Are the conventions labelled? |
+| Counter-result | Was it stated before the records were examined? Was it met? |
+| Bounded conclusion | What do the records show, and what do they not show? |
 
-Why this is a valid example:
+Our claim: *how long a simulation persisted is not, by itself, evidence that it was accurate.*
 
-____________________________________________________________
+Our counter-result for this claim (stated before any deck is opened): *every long-running card is accurate and every short-lived card is inaccurate.*
 
-## Guided practice
+The sources:
+- Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)"
+- Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
+- Core 2.1, second table (the limit of our claim): "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely."
 
-### Example one
+Conventions used in all three decks:
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
 
-The case: An argument read aloud with the disconfirmer stated.
+## Worked example — the Fernmouth Casebook (16 invented cards)
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A four-part argument with the poorly fitting case removed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-part written argument with one part read aloud.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Long-running | 5 | 4 | 5/9 = 56% |
+| Short-lived | 3 | 4 | 3/7 = 43% |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+If C11's run had been 3 instead of 5, both rows would be 4 of 8 = 50%.
 
-____________________________________________________________
+1. **Claim.** How long a simulation persisted is not, by itself, evidence that it was accurate.
+2. **Reason from the source.** Core 2.5 gives the rule "Persistence of Sim(t) into the next cycle depends on E(t)". Core 2.3 says E(t) "does not contribute representational content to the integrated state and does not alter integration weighting." So what keeps a simulation active has no say in what it predicts, and whether a prediction is right depends on its content and on what happened.
+3. **Evidence from the records.** In the Fernmouth Casebook all four boxes are used: 5 long-running accurate, 4 long-running inaccurate, 3 short-lived accurate, 4 short-lived inaccurate. Long-running cards were accurate 5 of 9 times (56%), short-lived 3 of 7 (43%). Moving one card (C11) would make the rows equal.
+4. **Counter-result.** Stated before the cards were sorted: every long-running card accurate and every short-lived card inaccurate. Not met: four long-running cards were inaccurate and three short-lived cards were accurate.
+5. **Bounded conclusion.** In these 16 invented cards, knowing a card's run did not tell us whether it was accurate; long-running cards were accurate a little more often, and one card changes that. The Casebook shows nothing about real minds and does not make a long run evidence for any single card. Core 2.1's second table does link fit with incoming information to what happens next, so the claim is only about the run's length, not about fit.
 
-____________________________________________________________
+**Not a bounded conclusion:** *The Casebook proves that persistence and accuracy are independent.* ("Proves" and "independent" both say far more than 16 invented cards can show.)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Worked example — partly completed: the Quayside Deck (20 invented cards)
 
-____________________________________________________________
+| | Accurate | Inaccurate | Row rate |
+|---|---|---|---|
+| Long-running | 9 | 1 | 9/10 = 90% |
+| Short-lived | 3 | 7 | 3/10 = 30% |
 
-### My work is complete when
+| Event type | Long-running (accurate / total) | Short-lived (accurate / total) |
+|---|---|---|
+| Timetabled events | 8 / 8 | 3 / 3 |
+| Other events | 1 / 2 | 0 / 7 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Selection note on the deck: only events whose outcome came within the hour were included.
 
-## Compare with a partner
+1. **Claim.** How long a simulation persisted is not, by itself, evidence that it was accurate.
+2. **Reason from the source.** As in the Casebook outline above (Core 2.5 rule; Core 2.3).
+3. **Evidence from the records.** In the Quayside Deck, long-running cards were accurate ___ of ___ times (___%) and short-lived cards ___ of ___ times (___%). Broken down by event type, ____________________________________________.
+4. **Counter-result.** Stated before the deck was opened: ____________________. It was / was not met because ____________________.
+5. **Bounded conclusion.** In these 20 invented cards, ____________________. This difference may be explained by ____________________. The deck does not show ____________________.
 
-My partner's idea:
+## On your own — Sets A–C (30 invented cards)
 
-____________________________________________________________
+| Set | Long-running (accurate / total) | Short-lived (accurate / total) |
+|---|---|---|
+| A, Ferry slip (10 cards) | 3 / 4 = 75% | 3 / 6 = 50% |
+| B, Market hall (12 cards) | 2 / 6 = 33% | 4 / 6 = 67% |
+| C, Tram depot (8 cards) | 2 / 3 = 67% | 2 / 5 = 40% |
+| Pooled (30 cards) | 7 / 13 = 54% | 9 / 17 = 53% |
 
-The strongest difference between our answers:
+Write all five parts.
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Claim: ________________________________________________
+2. Reason from the source: ________________________________________________
+3. Evidence from the records: ________________________________________________
+4. Counter-result: ________________________________________________
+5. Bounded conclusion: ________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: what contradiction actually does, and why the framework refuses to explain everything."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 25 | Student Printout
+1. Write the five parts of an argument outline in order.
+2. Which part is faulty, and why? *Bounded conclusion: in the Quayside Deck, long runs made the simulations accurate.*
+3. What makes a counter-result different from a result?

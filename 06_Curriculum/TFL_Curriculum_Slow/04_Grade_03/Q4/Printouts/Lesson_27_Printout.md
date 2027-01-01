@@ -1,214 +1,70 @@
-# Lesson 27 Student Printout — Moments In A Row
+# Lesson 27 Printout — Two Moments In A Row
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Milo, who is 8, is flying his red kite on the hill by the Brookfield Park pond on Saturday. A strong gust hits. He remembers that gusts make the kite climb, and expects it to climb. "Up she goes — let out string!" he thinks, and lets out more string. Just after, the gust dies and the kite dips towards the pond.
 
----
+What might Milo's second card have that it got from his first card? ______________________
 
-## Today's question
+## Key idea
 
-**Moments In A Row: students reconstruct two consecutive moments?**
+Two moments in a row get two cards. For each thing in card 2:
 
-## What I think before the lesson
+- **Arrow ←** if it was in card 1. Point to the line of card 1 it came from.
+- **Circle ○** if it is new (noticed or expected only now).
+- **Nothing** if the character knew it from before both moments.
 
-Answer this **before** your teacher explains anything.
+Then grade each arrow from the story: **strong** if the story says card 2's line in its own words, **weak** if it only hints, **?** if the story never gives it. An arrow is only as sure as its support.
 
-My first answer to today's question:
+Find it with two fingers: one on card 2, one on **the same thing** in card 1.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+| | Card 1 | Card 2 |
+|---|---|---|
+| 1 Who and when | Milo, Saturday, on the hill by the pond, when a strong gust hits | Milo, Saturday, just after, when the gust dies |
+| 2 Noticed | a strong gust pulling on the string | the kite dipping towards the pond ○ |
+| 3 Remembered | gusts make the kite climb | the gust a moment ago ← card 1 line 2; the extra string I let out ← card 1 line 5; the pond is deep near the reeds (known from before) |
+| 4 Expected | the kite will climb | the kite will fall towards the reeds ○ |
+| 5 Right now | "Up she goes — let out string!" | "Gust's gone — pull it in!" |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not like this:** an arrow from "the pond is deep near the reeds" to card 1 — it is not in card 1.
 
-Why:
+## Practice
 
-____________________________________________________________
+Coach Bell coaches the Brookfield Bees. Ten minutes into Saturday's match, she sees a Bees striker run clear of the defenders. She remembers the striker scored from that same spot last Saturday, and expects a goal. "She's clear — shoot!" she thinks. The ball hits the post and rolls out for a corner. Coach Bell remembers the striker running clear a moment ago, and that the Bees' tallest defender heads corners well. She waves the tall defender forward. "Corner — send the tall one up!" she thinks.
 
-## Words I need today
+| Thing in card 2 | Which line of card 2? | Came from card 1? | If yes, which line of card 1? | Support in the story, and grade |
+|---|---|---|---|---|
+| the ball hitting the post and rolling out for a corner | 2 | | | |
+| the striker running clear a moment ago | 3 | | | |
+| the tallest defender heads corners well | 3 | | | |
+| the tall defender will head the corner in | 4 | | | |
 
-**right now** — everything combined into the moment you are actually having.
+## On your own
 
-My own example: ____________________________________________________________
+Thursday, 3:00. Thunder rumbles over Brookfield Library and rain hammers on the window. Nora knows the roof leaks over the reading corner when the rain is heavy. "Leak coming — bucket to the reading corner!" she thinks. A minute later she sets a bucket down by the beanbags. A drip lands in it with a plink. "Caught it — empty the bucket at closing time," she thinks.
 
-**combine** — three things arriving together as one.
+A classmate made these two cards for Nora.
 
-My own example: ____________________________________________________________
+| | Card 1 | Card 2 |
+|---|---|---|
+| 1 Who and when | Nora, Thursday 3:00, at the library desk, when thunder rumbles | Nora, a minute later, in the reading corner, when she hears a drip |
+| 2 Noticed | thunder, and rain hammering on the window | a drip landing in the bucket she has just put down |
+| 3 Remembered | the roof leaks over the reading corner when the rain is heavy | the thunder a minute ago; the bucket she carried over |
+| 4 Expected | a drip onto the beanbags | the bucket will fill before the rain stops |
+| 5 Right now | "Leak coming — bucket to the reading corner!" | "Caught it — empty the bucket at closing time." |
 
-**decompose** — taking a moment apart to see what built it.
+Draw arrows from card 2 back to card 1. Circle one thing that is new. Grade each arrow: does the story support card 2's end of it (strong, weak or ?)?
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The parts are not independent of each other."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two reconstructions from the same minute, in order.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing the second contains something from the first.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Two reconstructions from different parts of the day.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Two consecutive reconstructions from the same minute.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Card 2 has ______________________ from card 1, line ___; the story's support for it is ______.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Mr Dunn, the Brookfield Park keeper. **Card 1:** noticed ducks crowding at the bench at 4:00; remembered a visitor feeds them there most afternoons; expected bread to be thrown; right now "Feeding time — keep the path clear." **Card 2,** a moment later: noticed a visitor shaking an empty paper bag; remembered the ducks crowding a moment ago; expected the ducks will scatter; right now "No bread left — they'll be off."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "They happened one after the other. Something connects them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 27 | Student Printout
+1. Which thing in card 2 came from card 1? ______________ Which line of card 1? ___
+2. Name one thing in card 2 that is new. ______________________________

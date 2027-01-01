@@ -1,79 +1,24 @@
-# Session 2 Homework — Is The Constraint Too Demanding
+# Session 2 Homework — Construct, Indicator, Operation
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 2 — Is The Constraint Too Demanding · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Copperfield orchard-picking task (invented).** Participants watch 36 short clips of an orchard picker walking between a north tree and a south tree. Each clip stops as she raises her arms, and the participant says which tree she will pick from. On 12 clips her hands are half-hidden by leaves, so either tree is plausible. Probes at fixed times later in the session ask what the participant currently expects about the last clip.
 
-Name: ______________________   Date set: ________   Due: ________
+Three operational definitions of simulation strength have been proposed:
 
----
+- **(a)** The proportion of half-hidden clips on which the participant's final choice matches the tree they named when the clip stopped.
+- **(b)** After each clip, the participant rates "how sure were you?" from 1 to 5; the score is the mean rating.
+- **(c)** The number of successive probes, counting from the first, on which the participant names the same tree as at the stop.
 
-## 1. Recall *(1 point)*
+## Task 1 — Strands (3 points)
 
-Write the sentence Session 2 ended on, from memory:
+For each of (a), (b) and (c), say which strand(s) of Core 5.1 it makes visible: (1) persistence of identifiable content across windows; (2) influence on ambiguity-sensitive behaviour.
 
-> "You are going to settle this for yourselves by attempting it."
+## Task 2 — Two editions on one definition (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For definition (b): what does Core 5.1 let you say about it? What does Exploratory 5.0 let you say about it? What could (b) still usefully do in a study?
 
-____________________________________________________________
+## Task 3 — Write a complete definition (4 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write their current position and what evidence over the year would change it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names evidence that would change their position
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 3 is **The Confabulation Objection**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write an operational definition of simulation strength for the Copperfield task that makes both strands visible. State what is recorded, when, by whom, and how it is scored, and say how the two strands are reported.

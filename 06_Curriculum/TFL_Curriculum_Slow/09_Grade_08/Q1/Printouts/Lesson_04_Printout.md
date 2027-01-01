@@ -1,214 +1,134 @@
-# Lesson 4 Student Printout — The Sampling Problem
+# Lesson 4 Printout — Persistence or Recurrence
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Elif Sander keeps Copse Lane Orchard. A = ‘frost will form on the low rows before dawn’. B = ‘the cider press needs oiling’.
 
----
+| Window | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Strip X | A | A | A | A | A | A |
+| Strip Y | A | A | B | B | A | A |
 
-## Today's question
+In which strip did the frost expectation stay all along, and in which did it go and come back?
 
-**The Sampling Problem: students discover that sampling rate sets what can be seen?**
+______________________________________________________________________
 
-## What I think before the lesson
+If someone told you only what Elif expected in windows 1 and 6, could you tell the strips apart?
 
-Answer this **before** your teacher explains anything.
+______________________________________________________________________
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+- **Persistence**: a simulation staying active from one window into the next.
+- **Persistence run**: the number of consecutive windows in which the same identifiable Sim(t) stays active.
+- **Gap**: one or more consecutive windows in which a simulation that was active before is not active.
+- **Recurrence**: the same identifiable simulation becoming active again after a gap (our working definition; the manuscripts do not define the word exactly).
 
-____________________________________________________________
+The Core uses the word: "Cognitive continuity corresponds to the persistence, recurrence, and resolution of content-identifiable simulations within this closed-loop structure." (Core Abstract). It does not say exactly what counts as a recurrence, so the course fixes the definition above.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The Exploratory Edition uses the word more loosely. It says a loop is stable when "its content recurs across cycles without meaningful change" (Exploratory 3.4) — with no gap mentioned. (For the discussion.)
 
-Why:
+**Counting conventions** (classroom conventions, not manuscript values)
+- Count windows inclusively: windows 4–6 are 3 windows.
+- A recurrence needs A, then a gap of at least one window, then A.
+- A gap at the end of a record is not a recurrence.
+- A window with A′, B or — is a window in which A is **not** active.
+- A window before A is first active is not a gap.
 
-____________________________________________________________
+## Worked example — Elif's frost night
 
-## Words I need today
+Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. (Classroom conventions, not manuscript values.)
 
-**revision** — a simulation being modified after contradiction.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the thermometer by the low rows reads 3 °C and is falling | A | agrees | 6 |
+| 2 | the sky is clear and the air is still | A | agrees | 6 |
+| 3 | a light breeze moves through the blossom | A | unclear | 6 |
+| 4 | the press handle squeaks as Elif passes the shed | B | agrees | 4 |
+| 5 | a dry, rusty patch shows on the press screw | B | agrees | 3 |
+| 6 | the oil can on the shed shelf is empty | B | unclear | 3 |
+| 7 | back at the low rows, the thermometer reads 1 °C | A | agrees | 6 |
+| 8 | thick cloud covers the sky; the thermometer climbs to 4 °C | A | contradicts | 7 |
+| 9 | a fox crosses the bottom of the orchard | — | — | 5 |
+| 10 | the cloud breaks; stars show over the low rows | A | agrees | 6 |
+| 11 | the thermometer reads 0 °C | A | agrees | 7 |
+| 12 | white crystals form on the grass between the low rows | A | agrees | 5 |
 
-My own example: ____________________________________________________________
+The ruler:
 
-**suppression** — a simulation being pushed aside rather than deleted.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | B | B | B | A | A | — | A | A | A |
+| Ruler | run | run | run | gap | gap | gap | run | run | gap | run | run | run |
 
-My own example: ____________________________________________________________
+- Persistence runs of A: windows 1–3 (**3**), 7–8 (**2**), 10–12 (**3**).
+- Gaps: windows 4–6 (**3** windows), window 9 (**1** window).
+- Recurrences: window 7 and window 10 — **2**.
+- The contradiction in window 8 is followed by "—" in window 9: the outcome is *let go*. A's return in window 10 is a recurrence; it does not change that outcome.
 
-**recurrence** — previously identified content reappearing after absence.
+**Not like this:** ‘A was active in windows 1 and 2, so it recurred in window 2.’ There is no gap between windows 1 and 2. A stayed active: that is persistence, part of one run of 3.
 
-My own example: ____________________________________________________________
+## Practice (with your partner) — Agnes's strip, partly completed
 
+Agnes Thorley runs the fruit stall at Larkfield Saturday Market. Sim A ‘the cherries will sell out before noon’; Sim B ‘the plum crates will need restacking’.
 
-## Follow-along notes
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | — | — | A | B | A | A | A | — |
+| Ruler | run | run | gap | gap | | | | | | |
 
-Last lesson ended on this sentence: "Marking one unclassifiable is the correct answer."
+*Run of A in windows __ to __ (length __).*
 
-Today's idea, in my teacher's words:
+*Gap in windows __ to __ (length __).*
 
-____________________________________________________________
+*Recurrence at window __, after a gap of __.*
 
-____________________________________________________________
+Runs of A: ______________________________________________
 
-Today's idea, in my own words:
+Gaps: __________________________________________________
 
-____________________________________________________________
+Recurrences: ____________________________________________
 
-____________________________________________________________
+Is window 10 a recurrence? Why or why not? ________________________________
 
-One thing this idea does **not** cover:
+## On your own — Levi's strip
 
-____________________________________________________________
+Levi Brannock is a kennel hand at Larkfield Dog Rescue. Sim A ‘the vet's van will come before the dogs' afternoon walk’; A′ ‘the vet's van will come after the afternoon walk’; B ‘the new spaniel will need a bath’.
 
-## Worked example — we do this together
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | — | A | A | B | A | A | A | — | — | A | A′ | A | A | — |
+| Ruler | | | | | | | | | | | | | | |
 
-The case: An hourly schedule with a stated one-hour floor.
+(a) Fill in the ruler.
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+(b) Give every persistence run of A, with its windows and length.
 
-Why this is a valid example:
+______________________________________________________________________
 
-____________________________________________________________
+(c) How many recurrences are there? At which windows?
 
-## Guided practice
+______________________________________________________________________
 
-### Example one
+(d) Why is window 1 not a gap? Why is window 11 a gap, even though Levi was still expecting something about the van?
 
-The case: A student calculating that shorter gaps are invisible to their schedule.
+______________________________________________________________________
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that an hourly schedule could detect any absence.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Design a sampling schedule and state the shortest gap it could detect.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Strip: A — A A B A. Give each persistence run of A and the number of recurrences.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. A record ends … A A — —. Is there a recurrence at the end? Why or why not?
 
-____________________________________________________________
+______________________________________________________________________
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
+3. Write the course's definition of a gap.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your sampling rate sets a floor on what you can find."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 4 | Student Printout
+______________________________________________________________________

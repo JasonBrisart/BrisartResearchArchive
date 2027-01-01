@@ -1,210 +1,75 @@
-# Lesson 17 Student Printout — Break It On Purpose
+# Lesson 17 Printout — Who Will Be Surprised?
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child answers by pointing, circling, drawing or saying (the adult writes spoken answers word for word). Drawing or saying earns the same as writing.
 
----
+The surprise grid is a classroom tool, not part of the manuscripts.
 
-## Today's question
+## Opening problem
 
-**Break It On Purpose: students report the expectation an engineered break revealed?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what happens when an expectation is wrong."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The song stops and the student names the missing line.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Pip saw the shell go into the left hand. Bruno remembers it was in the right hand last time. If the shell is in the left hand, who will be surprised? | Point: **Pip** / **Bruno** |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+Trace each puppet's expectation to its source first. Then, for each result, ask the break test for each puppet: "If this happened, would ___ be surprised?" Put the answers in the **surprise grid**. A result surprises a puppet when it is not what that puppet expected.
 
-## Guided practice
+Surprise frame: `___ expected ___. Then ___.`
 
-### Example one
+## Worked example — the Friday puppet show
 
-The case: The pattern breaks and the student names the expected shape.
+On the way in, Tess noticed the new poster on the theatre: a picture of three bears. Bruno did not look at the poster. Bruno remembers that last Friday's show was about a dragon, and the Friday before that was a dragon too.
 
-What was there before: ____________________________________________________________
+| | Source | Expect |
+|---|---|---|
+| Tess | [yellow] Notice: the poster of three bears | bears |
+| Bruno | [blue] Remember: the last two Fridays were dragons | a dragon |
 
-What happened: ____________________________________________________________
+| Possible result | Would Tess be surprised? | Would Bruno be surprised? |
+|---|---|---|
+| Bears come out | no | **yes** |
+| A dragon comes out | **yes** | no |
 
-How they relate: ____________________________________________________________
+Bears came out. **Bruno expected a dragon. Then bears came out.** His source: he remembered the last two Fridays.
 
-### Example two — this one is different
+## Practice — the red paint pot
 
-The case: Reporting that it was loud, which describes the stimulus.
+Lulu remembers that the red paint pot is always on the top shelf. This morning Nia noticed Mr Fennel carry the red pot down to the bottom shelf.
 
-Is this an example of today's idea?    YES  /  NO
+| Possible result | Would Lulu be surprised? | Would Nia be surprised? |
+|---|---|---|
+| The pot is on the top shelf | yes / no | yes / no |
+| The pot is on the bottom shelf | yes / no | yes / no |
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "If the pot is on the ___ shelf, would ___ be surprised?" (read for each cell) | Circles yes or no. |
+| The pot is on the bottom shelf. Finish: "___ expected ___. Then ___." | Says it. |
+| Which card led that puppet there? | Points: **yellow Notice card** / **blue Remember card** |
 
-____________________________________________________________
+## On your own — the sandpit cover
 
-What would have to change for it to count:
+Tess and Pip walk to the sandpit after lunch. Tess remembers that the sandpit cover is always off after lunch. Pip saw Mr Fennel pull the cover over the sandpit before lunch, because of the rain.
 
-____________________________________________________________
+| Possible result | Would Tess be surprised? | Would Pip be surprised? |
+|---|---|---|
+| The cover is off | yes / no | yes / no |
+| The cover is on | yes / no | yes / no |
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| The adult lifts the flap: the cover is on. Who is surprised? Finish the surprise frame for that puppet. | Says it or draws it. |
+| Point to that puppet's source. | Points to a card. |
 
-**Instructions.** Three more breaks. Each written up as: I was surprised because I expected ___.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The surprise is our tool."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 17 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| Nia remembers the library van has come at 10 o'clock every Monday. Lulu read a note this morning: "Van at 11 today." 1. If the van comes at 11, who will be surprised? | Points: **Nia** / **Lulu** |
+| 2. What did that puppet expect, and where did it come from? | Says it. |

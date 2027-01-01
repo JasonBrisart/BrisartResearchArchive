@@ -1,214 +1,113 @@
-# Lesson 16 Student Printout — The Closure Review
+# Lesson 16 Printout — What a Trace Can Show
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented Harbour Town newsletter prints: *Classroom model proves sea-wall watchers grow surer every minute!*
 
----
+List every word or phrase in the headline that the trace cannot support, and say why.
 
-## Today's question
+_______________________________________________________________
 
-**The Closure Review: students consolidate closure and propagation?**
+_______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Bounded conclusion:** A conclusion that says what the evidence shows, under which conventions, and what it does not show.
 
-My first answer to today's question:
+Four checks for any statement about a trace:
 
-____________________________________________________________
+1. Does it name the model and its conventions?
+2. Does it report what the run shows accurately, with the right cause inside the model? (`E(t)` never enters F.)
+3. Does it say what the run does not show?
+4. Does it avoid claims about a person and claims that TFL has these numbers?
 
-____________________________________________________________
+A trace cannot show: anything about a real person; that TFL has these numbers (the Core gives none; Core 2.5 says its compact form "is offered only as a notational summary"); that TFL is right; what `E(t)` did to F.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Core 4.6: "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself."
 
-Why:
+Mabli (invented) waits on the Harbour Town sea wall for the high-tide siren (0 = "the siren is certainly not sounding now", 10 = "the siren is certainly sounding now"). Completed trace (weights 0.4, 0.2, 0.4; threshold 5; `Sim(1)` = 8; classroom conventions):
 
-____________________________________________________________
+| Cycle | Input | Minfo | Sim | 0.4·Input | 0.2·Minfo | 0.4·Sim | F(t) | E(t) | Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 4 | 8 | 0.8 | 0.8 | 3.2 | 4.8 | 7 | 8 |
+| 2 | 3 | 5 | 8 | 1.2 | 1.0 | 3.2 | 5.4 | 2 | 5 |
+| 3 | 7 | 5 | 5 | 2.8 | 1.0 | 2.0 | 5.8 | 6 | 5 |
+| 4 | 8 | 6 | 5 | 3.2 | 1.2 | 2.0 | 6.4 | 7 | 5 |
+| 5 | 9 | 6 | 5 | 3.6 | 1.2 | 2.0 | 6.8 | 6 | — |
 
-## Words I need today
+## Worked example
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+Statement S2: *Mabli's mind settled at 6.8.*
 
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A break is sometimes a missing cycle, not an error."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Closure stated with its falsifiability cost.
-
-| Step | What I write |
+| Check | Result |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. Model and conventions named? | No. |
+| 2. Accurate about the run? | No. F was still rising at cycle 5. |
+| 3. Says what it does not show? | No. |
+| 4. Avoids claims about a person / TFL numbers? | No. Treats a coded record as a person's mind. |
 
-Why this is a valid example:
+Rewrite: *In this run of the classroom model (weights 0.4, 0.2, 0.4; threshold 5; release with rounding; all classroom conventions) on an invented coded record, F was 6.8 at cycle 5 and still rising. The run shows what these conventions do with these codes; it does not show what any person expects, and the value 6.8 depends on the chosen conventions.*
 
-____________________________________________________________
+Not a bounded conclusion: *Because the record is invented and the weights are conventions, nothing can be concluded from this trace.* (Too weak: it drops what the run does show.)
 
-## Guided practice
+## Practice
 
-### Example one
+- **S1.** *The model proves the grey evening made Mabli lose hope at cycle 2.*
+- **S2.** *Mabli's mind settled at 6.8.*
+- **S3.** *TFL predicts that people waiting for a siren drop their first expectation after two cycles.*
+- **S4.** *Under weights (0.4, 0.2, 0.4), threshold 5 and the release rule, the classroom model's F rises from 5.4 to 6.8 once E(t) climbs back above 5.*
+- **S5.** *In this run of the classroom model (weights 0.4, 0.2, 0.4; threshold 5; release with rounding; all classroom conventions) on an invented record, F rose from 4.8 to 6.8, mainly because the Input contribution rose from 0.8 to 3.6; the release after cycle 2 replaced Sim 8 with 5 and lowered each later F by 1.2. The run does not show what any person expects or that TFL has these values.*
 
-The case: A proposal costed with a specific absorbed result.
+| Statement | Check 1 | Check 2 | Check 3 | Check 4 | Rank (1 = most defensible) |
+|---|---|---|---|---|---|
+| S1 | | | | | |
+| S2 | | | | | |
+| S3 | | | | | |
+| S4 | | | | | |
+| S5 | | | | | |
 
-What was there before: ____________________________________________________________
+Rewrite S4 as a bounded conclusion:
 
-What happened: ____________________________________________________________
+_______________________________________________________________
 
-How they relate: ____________________________________________________________
+_______________________________________________________________
 
-### Example two — this one is different
+## On your own
 
-The case: Closure stated as a rule with no cost mentioned.
+Osian (invented) waits at the Harbour Town ice plant for the ice lorry to pull in (0 = "the lorry is certainly not pulling in now", 10 = "the lorry is certainly pulling in now"). Weights 0.5, 0.3, 0.2; threshold 5; `Sim(1)` = 5; classroom conventions:
 
-Is this an example of today's idea?    YES  /  NO
+| Cycle | Input | Minfo | Sim | Contributions | F(t) | E(t) | Sim(t+1) |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 | 5 | 5 | 2.5 + 1.5 + 1.0 | 5.0 | 7 | 5 |
+| 2 | 6 | 7 | 5 | 3.0 + 2.1 + 1.0 | 6.1 | 8 | 5 |
+| 3 | 6 | 7 | 5 | 3.0 + 2.1 + 1.0 | 6.1 | 5 | 5 |
+| 4 | 6 | 7 | 5 | 3.0 + 2.1 + 1.0 | 6.1 | 3 | — |
 
-What is missing:
+(a) An invented commentator writes: *Osian's hopes froze in cycles 2–4 because his feelings sank from 8 to 3.* Which checks does it fail, and why?
 
-____________________________________________________________
+_______________________________________________________________
 
-What would have to change for it to count:
+_______________________________________________________________
 
-____________________________________________________________
+(b) Write a bounded conclusion about this run. Frame: "In this run (conventions: ___), on an invented record, ___ happened, mainly because ___. This does not show ___."
 
-## My own work
+_______________________________________________________________
 
-**Instructions.** Review with six traces audited and four proposals costed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+_______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define *bounded conclusion*.
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. Which check does this fail? *The trace shows that a rising E(t) raises F(t).*
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
+3. Name two things a correct trace of the classroom model can never show.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: the sealed prediction comes back."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 16 | Student Printout
+   _______________________________________________________________

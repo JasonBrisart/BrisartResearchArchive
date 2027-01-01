@@ -1,19 +1,14 @@
-# Lesson 13 Home Activity: Changing a Guess - Audit
+# Home Play 13 — The Curtain Clue
 
-**00_PreK** · Quarter 2 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What new clue changed the guess? Was changing the guess allowed?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, a sock to wear as a hand puppet, a shoebox on its side, a tea towel to hang over the opening as a curtain.
 
-## 2. Do this together
-Draw the first guess, the new clue, and the next guess in order. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+**Play.**
+1. The box is the sock's house. Hold the curtain open. Ask: "What can the toy see? The curtain is open. What will the toy guess?" The toy guesses: "The sock will pop out and wave." The sock pops out and waves.
+2. Close the curtain. "The curtain is closed. The sock is sleeping. What will the toy guess now?" The toy guesses: "The sock will snore." Make a snoring sound from behind the curtain.
+3. Ask: "What helped the toy guess?" Let the child point to the curtain: that is the clue, seen before the guess.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+That is all. Nothing is written down and nothing comes back to school.

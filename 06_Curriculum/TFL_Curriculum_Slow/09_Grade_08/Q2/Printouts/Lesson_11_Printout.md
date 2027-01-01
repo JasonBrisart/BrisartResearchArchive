@@ -1,214 +1,97 @@
-# Lesson 11 Student Printout — Belief Versus Expectation
+# Lesson 11 Printout — Clear Input, Unclear Input
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Someone has believed for years that the lock café never opens before ten. At 09:30 they look across the water at the café door.
+> **Version 1:** a freshly painted sign, in large letters: OPEN. The lights are on and a waiter is setting out chairs.
+> **Version 2:** an old sign, half its letters peeled away. It could say OPEN or CLOSED. The windows reflect the sky.
 
----
+In which version could the long-held belief make a difference to how the door is read? Why not in the other?
 
-## Today's question
+______________________________________________________________________
 
-**Belief Versus Expectation: students distinguish a belief from a momentary expectation?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Ambiguity** is input that fits more than one reading.
 
-My first answer to today's question:
+- Core 2.1 (table): "When input remains unclear, interpretation tends to follow the more strongly stabilized prior."
+- Core 2.4: the prior works "when input remains underdetermined".
+- Core 4.2: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Beliefs are built too. They are just built slower."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A belief about how lessons usually run, sorted as belief.
-
-| Step | What I write |
+| Situation | What the Core expects of the prior |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Unclear input | expected to matter |
+| Clear input that fits | no special role: a prior-holder and a newcomer are expected to read it alike |
+| Clear input that goes against what the prior favours | **mild**: a stronger prior is expected to preserve interpretation · **strong**: the loop is redirected toward revision or suppression |
 
-Why this is a valid example:
+The Core gives no way to measure "mild" or "stronger". Today we use only plain cases: a single exception that leaves the belief-consistent reading standing is **mild**; an input that rules the active simulation out as stated is **strong** (classroom reading, not a manuscript value).
 
-____________________________________________________________
+**To see a prior's effect**, compare someone who holds it with someone who does not, facing **the same input**, where that input is **unclear**.
 
-## Guided practice
+**Decision steps**
+1. Could the input be read more than one way? If yes: unclear, and the prior is expected to matter.
+2. If it is clear: does it fit, or go against what the prior or the simulation holds?
+3. If it goes against: does it leave the belief-consistent reading standing (mild) or rule the active simulation out (strong)?
+4. Write what Core 4.2 expects.
 
-### Example one
+## Worked example — Marek and Ffion, situations 1 to 3
 
-The case: An expectation about the next thirty seconds, sorted as expectation.
+> Marek Doyle has kept Larkfield Lock for nine years. His belief prior: ‘boats from the north always sound a horn before the bend’. Ffion Reece is the relief lock keeper, two weeks in post; she holds no belief about horns. This morning both are waiting for the narrowboat *Heron*, due at 10:40 from the north. Both have the active simulation ‘the *Heron* will come round the bend next’.
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A statement sorted by how strongly it is held.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sort twelve statements into beliefs and expectations with the deciding criterion named.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Situation | Clear or unclear? | What the Core expects of Marek's prior |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The *Heron* rounds the bend in morning sun, her name painted on the bow. | clear; fits Sim A | no special role: both expected to read ‘the *Heron* is here’ |
+| 2 | An engine note through thick fog: a boat near the bend, or the pump at the boatyard? No horn has sounded. | unclear | expected to matter: with no horn heard, Marek's prior favours ‘not a northern boat at the bend’; Ffion's reading is not steered that way |
+| 3 | A horn from behind the willows: a northern boat before the bend, or a van on the lane behind the willows? | unclear | expected to matter: Marek's prior favours ‘a northern boat is about to round the bend’ |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this:** ‘Marek's prior is so strong that if a boat from the north came round the bend without a horn, he would not see it.’ A boat in full view is clear input; no Core passage gives the prior power over clear input.
 
-____________________________________________________________
+## Practice (with your partner) — situations 4 to 6
 
-____________________________________________________________
+| # | Situation | Clear or unclear? | Fits / mild / strong | What Core 4.2 or Core 2.1 expects |
+|---|---|---|---|---|
+| 4 | The Ashby keeper on the radio, loud and clear: ‘The *Heron* has engine trouble. She's tied up at Ashby Lock for the day.’ | | | |
+| 5 | At dusk, a long dark shape at the bend; no engine can be heard over the wind. | | | |
+| 6 | The *Heron* rounds the bend in full view, name on the bow, but she has not sounded her horn first. Marek has not seen a northern boat do that in nine years. | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — the golf course
 
-____________________________________________________________
+> Cressida Rusk has been head greenkeeper at Larkfield Golf Club for fourteen years. Her belief prior: ‘no ball ever lands in the far rough on the 7th’ (it is out of reach from the tee). She has seen puffball mushrooms come up there every September. Anatole Bratt, a seasonal assistant in his first week, holds no such prior; yesterday he picked up three lost balls on the 8th fairway. At dawn in September they check the course before play. In the far rough on the 7th there is a small white dot, half hidden in long wet grass: a lost ball, or a puffball?
 
-### My work is complete when
+- (A) Both read the printed scorecard: ‘7th hole, 412 yards’.
+- (B) Standing side by side on the 7th tee at dawn, both look at the same white dot in the long grass.
+- (C) Cressida looks at the dot from the tee at dawn; Anatole walks up to it at noon and picks it up.
+- (D) Cressida, alone at dawn, reads the dot as a puffball.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+1. Which comparison could show the prior's effect? ______
 
-## Compare with a partner
+2. Why could each of the other three not show it? (one line each)
 
-My partner's idea:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-The strongest difference between our answers:
+______________________________________________________________________
 
-____________________________________________________________
+3. For the comparison you chose, write the simulation each of them is expected to form.
 
-One question we still have:
+Cressida: ____________________________________________________________
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Anatole: _____________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the course's definition of ambiguity.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. Clear or unclear? (a) A sign that reads CLOSED in fresh paint: ________ (b) A voice on a crackling radio that could be saying ‘fifteen’ or ‘fifty’: ________
 
-____________________________________________________________
+3. Against *mild* contradiction, what does Core 4.2 expect a stronger prior to do?
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One lasts across cycles. One is inside a cycle."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 11 | Student Printout
+______________________________________________________________________

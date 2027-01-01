@@ -1,37 +1,34 @@
-# Lesson 11 Homework: Avoid Reconstructing the Prediction Afterward - Compare
+# Lesson 11 Homework — The Choir Solo
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Deciding-clue test (classroom convention):** "Ask: If meaning A is right, what would this clue show? If meaning B is right, what would it show? If the two answers are different, the clue decides. If it could show the same thing either way, it does not decide."
 
-## 1. Recall *(1 point)*
+> **The story.** The school choir will sing "The Rowing Song" at the spring concert. One child will sing a solo. Ms Ray, the choir teacher, picked the solo singer on Tuesday. Toby was not picked.
+>
+> Children who wanted the solo had to write their name on a sign-up list on the music-room door.
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Meaning A:** Ms Ray wanted a higher voice for the solo.
+**Meaning B:** Toby's name was not on the solo sign-up list.
 
-## 2. The task *(2 points)*
+Candidate clues:
+- (a) Whether Toby is sad.
+- (b) Whether Toby's name is on the solo sign-up list.
+- (c) How many children are in the choir.
+- (d) Whether the concert is in the school hall.
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 1 — Choose (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The deciding clue is ______.
 
-## 3. Explain it *(1 point)*
+## Task 2 — Test it (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+If A is right, it would show: ______________________________________________
 
-## 4. Carry forward *(1 point)*
+If B is right, it would show: ______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — One that does not decide (2 points)
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Candidate ______ does not decide, because ______________________________________________

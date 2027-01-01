@@ -1,79 +1,34 @@
-# Lesson 2 Homework — The Five Names
+# Lesson 2 Homework — Input And Minfo
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 2 — The Five Names · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+Rosa runs the bike-hire hut on Harbourtown seafront. A rider is bringing a bike back.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Mark each sentence Input(t) or Minfo(t) and copy the words that tell you. Half a point each.
 
-Write the sentence Lesson 2 ended on, from memory:
+| # | Sentence | Input(t) or Minfo(t)? | Words that tell you |
+|---|---|---|---|
+| 1 | A bike's chain rattles as the rider wheels it in. | | |
+| 2 | Rosa remembers this bike threw its chain last Saturday. | | |
+| 3 | She reads the return time on the ticket: 3:15. | | |
+| 4 | She recalls that late returns are charged an extra hour. | | |
+| 5 | The wall clock shows 3:40. | | |
+| 6 | She knows from last summer that wet chains rust within a day. | | |
 
-> "Five names. Next time, the rule that surprises everybody."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write two sentences about the **same topic** — the bike's return time.
 
-____________________________________________________________
+a. One sentence that is Input(t) for Rosa. *(1 point)*
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+b. One sentence that is Minfo(t) for Rosa. *(1 point)*
 
-Map three real moments to all five variables using the printed template.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three moments with a specific Sim(t) in each
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **What E(t) Does Not Do**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Make sure the words in each sentence show clearly whether Rosa is taking it in now or bringing it back from before.

@@ -1,37 +1,30 @@
-# Lesson 8 Homework: Before the Reveal - Review
+# Lesson 8 Homework — Wren's Muddy Boots
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child points, places cut-out pictures or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Wren the Bird has new yellow boots. Before her walk, Wren pins a card on her Guess Board: "My boots will be muddy after the walk." Wren walks through the field and splashes in three puddles. When she gets home, her boots are covered in mud.
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Build Wren's strip (3 points)
 
-## 2. The task *(2 points)*
+Adult reads: "Box 1 is the guess. Box 2 is what happened. Box 3 is the mark. Which picture goes in each box?"
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+Child does: points to a picture for each box, or cuts it out and places it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Box 1 — guess | Box 2 — what happened | Box 3 — mark |
+|---|---|---|
+| | | |
 
-## 3. Explain it *(1 point)*
+Pictures to choose from: [card: muddy boots] · [clean yellow boots] · [muddy boots after the walk] · [two socks the same: match] · [two different socks: not a match] · [a closed box: can't tell yet]
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Story in order (2 points)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "Put Wren's story in order. What happened first, next, last?"
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Child does: points to the pictures in order, or numbers them 1, 2, 3 with help.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| [Wren splashing through a puddle] | [Wren's boots covered in mud at her front door] | [Wren pinning a card on her Guess Board] |
+|---|---|---|

@@ -1,214 +1,78 @@
-# Lesson 19 Student Printout — Evidence From Somebody Else
+# Lesson 19 Printout — Words And Actions
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> On Wednesday at 8:10, Priya is putting on her shoes in the hall at home. She looks at the clock: 8:10. She knows the number 7 is timetabled for 8:15 at the Oak Street stop. She grabs her bag and runs out of the front door. "Go, go, go!" she thinks. She reaches the stop at 8:13, two minutes before the timetable time. The red number 7 comes at 8:15. Later, at school, she tells Kayla, "I thought the bus would be late today."
 
----
+At 8:10, what did Priya expect the bus to do? ______________________________
 
-## Today's question
+## Key idea
 
-**Evidence From Somebody Else: students use a second person's account as evidence?**
+**Words-and-actions rule** (our class rule): "If what a character says and what the character does point to different expectations, write both in the support column and put '?' on the expected line, unless the story gives more."
 
-## What I think before the lesson
+- If words and actions point to the **same** expectation, the line is supported. No "?".
+- What happened afterwards (did the bus come?) is not support for what someone expected.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Some lines are better supported than others."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A partner's recorded words confirming the noticing line.
-
-| Step | What I write |
+| Words | Actions |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "I thought the bus would be late today." (said later, to Kayla) | "She grabs her bag and runs out of the front door." She reaches the stop at 8:13. |
+| points to: the bus will be late | points to: the bus will come on time |
 
-Why this is a valid example:
+| Moment card | Line | Support |
+|---|---|---|
+| 1 Who and when | Priya, Wednesday 8:10, in the hall, when she looks at the clock | "On Wednesday at 8:10…" "She looks at the clock: 8:10." |
+| 2 Noticed | the clock showing 8:10 | "She looks at the clock: 8:10." (strong) |
+| 3 Remembered | the 7 is timetabled for 8:15 at Oak Street | "She knows the number 7 is timetabled for 8:15 at the Oak Street stop." (strong) |
+| 4 Expected | ? | Words: "I thought the bus would be late today." Actions: she "runs out of the front door" and reaches the stop at 8:13. |
+| 5 Right now | "Go, go, go!" | "Go, go, go!" she thinks. (strong) |
 
-____________________________________________________________
+"Her words say she expected the bus to be late; her actions say she expected it on time; so we write ? on the expected line."
 
-## Guided practice
+**Not like this:** At 8:00 on Thursday Kayla says, "I think it will rain on the way to school," and puts on her raincoat. Writing "?" here is wrong: her words and action point the **same** way. Expected: rain on the way to school (strong).
 
-### Example one
+## Practice
 
-The case: A partner's account that does not confirm it, recorded anyway.
+> On Saturday morning Milo carries his red kite up the hill by the Brookfield Park pond. At the top he ties on the long string, the one he only uses on windy days. That afternoon he tells Mr Dunn, "I thought there wouldn't be enough wind for flying today."
 
-What was there before: ____________________________________________________________
+| Words | Actions |
+|---|---|
+| | |
+| points to: | points to: |
 
-What happened: ____________________________________________________________
+Same or different? ______
 
-How they relate: ____________________________________________________________
+Expected line: ______  Support: ______________________________
 
-### Example two — this one is different
+His words say ______________________; his actions say ______________________; so we write ______ on the expected line.
 
-The case: Assuming a partner would agree without asking.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+> On Saturday at 6:00 Mr Okafor puts twice the usual number of trays of rolls into the oven at Crumb & Co. He carries out a second table for cakes and sets out extra paper bags by the till. At closing time he tells Kenji, "I expected a quiet morning today."
 
-What is missing:
+**(a)**
 
-____________________________________________________________
+| Words | Actions |
+|---|---|
+| | |
+| points to: | points to: |
 
-What would have to change for it to count:
+Expected line: ______  Sentence: ______________________________________________
 
-____________________________________________________________
+**(b)** The story goes on: *Then he laughed. "Only joking — I knew the summer fair was on, so I baked double."*
 
-## My own work
-
-**Instructions.** Strengthen two weak lines using a second person's account.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Expected line now: ______________________  Support: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> **A.** Nora tells a visitor, "I thought nobody would come to story time today." The story shows that at 10:50 she put out twenty cushions on the story-time rug.
+>
+> **B.** Hazel says, "I expect frost tonight," and covers the seedlings in bed 4 with fleece.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Another person's account is evidence you did not have."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 19 | Student Printout
+1. In A, do Nora's words and actions point to the same expectation? ______
+2. What goes on Nora's expected line? ______
+3. What goes on Hazel's expected line? ______

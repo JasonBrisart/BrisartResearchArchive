@@ -1,82 +1,91 @@
-# Lesson 17 Student Printout: A Reply Is Not an Ending - Record
+# Lesson 17 Printout — What Did Pip Expect?
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+For the adult: read every line aloud. The child points to a numbered strip, holds up a yellow card, or says the answer. You may write the child's words.
 
-## What I think before the lesson
+## Opening problem — Pip and tag
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Pip says: 'I think Hazel will say yes if I ask her to play tag.' Pip runs over: 'Hazel, will you play tag?' Hazel says: 'Not now, I'm reading.' Before Pip ran over, what did Pip think Hazel would do?" | Says what Pip thought. |
 
-## Words I need today
+Picture: a fox in a green cap running towards a hedgehog who is reading a book on a rug.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**expect** — say what a story character thinks will happen before it happens.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The **expect line** is the line where a character says what they think another character will do.
 
-## Worked example : we do this together
+Two checks:
+1. Is it said **before** the other character answers?
+2. Does it tell what the character **thinks the other will do**? (A question is the *asking* line, not the expect line.)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The expect line is a guess, so it gets a **yellow** card.
 
-## Guided practice
+Frame: **___ expected ___.**
 
+## Worked example — Pip and tag
 
+| Strip | Line | Expect line? |
+|---|---|---|
+| 1 | Pip: "I think Hazel will say yes if I ask her to play tag." | **YES** (yellow card) |
+| 2 | Pip: "Hazel, will you play tag?" | no — Pip is asking |
+| 3 | Hazel: "Not now, I'm reading." | no — Hazel's answer |
 
-### Example one
+"**Pip** expected **Hazel would say yes**."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Not an expect line: "I knew she'd be busy," said *after* Hazel answered.
 
-### Example two : this one is different
+## Practice (together) — Moss and the ball
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Adult reads | Child does |
+|---|---|
+| Each strip in turn, then: "Has Pip done anything yet? Does this line tell what Moss thinks Pip will do?" | Holds up the yellow card on the expect line; says the frame. |
 
-## My own work
+| Strip | Line |
+|---|---|
+| 1 | Moss says, "I think Pip will pass the ball to me." |
+| 2 | Moss holds out her flippers. |
+| 3 | Pip kicks the ball to Moss. |
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+___________ expected ________________________________.
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Adult reads | Child does |
+|---|---|
+| Story B, then story C, slowly. After each: "Which strip is the expect line?" | Points to a strip number; says the frame. Adult circles the number. |
 
-## Compare with a partner
+**Story B — Hazel's joke**
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Strip | Line |
+|---|---|
+| 1 | Hazel opens her notebook to her joke page. |
+| 2 | Hazel whispers to Pip, "Moss will laugh at my joke." |
+| 3 | Hazel says, "Why did the cookie go to the doctor? It felt crummy!" |
+| 4 | Moss laughs. |
 
-## What my work showed
+Expect line (circle): &nbsp; 1 &nbsp; 2 &nbsp; 3 &nbsp; 4
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+**Story C — the library stamp**
 
-## Check myself
+| Strip | Line |
+|---|---|
+| 1 | Pip carries his library book to the desk. |
+| 2 | Mr Finch picks up the stamp. |
+| 3 | Pip whispers to Moss, "I think Mr Finch will stamp my book with the star stamp." |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Expect line (circle): &nbsp; 1 &nbsp; 2 &nbsp; 3
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| 1. "1. Hazel holds up the skipping rope. 2. Hazel says, 'Moss will want to turn the rope.' 3. Moss takes one end. Which line is the expect line?" | Says or shows a number. |
+| 2. "Pip says to Moss, 'Do you want a grape?' Is that an expect line?" | Says yes or no, and why. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. &nbsp; 1 &nbsp; 2 &nbsp; 3 &nbsp;&nbsp;&nbsp; 2. &nbsp; YES &nbsp; NO &nbsp; because ____________________

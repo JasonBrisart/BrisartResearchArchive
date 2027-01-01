@@ -1,37 +1,37 @@
-# Lesson 19 Homework: Another Setting - Compare
+# Lesson 19 Homework — Toffee the Camel and the Sandstorm Clue
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child draws a line, circles or says; you may write for them. Today's idea: when a guess **changed**, we look for a **clue** — something the character saw, heard or smelled in the story before guessing again. If the story shows no clue, we say **the story doesn't tell**. We never make one up.
 
-## 1. Recall *(1 point)*
+Story: "Toffee the Camel lives in the desert next to his friend Dune the Fennec Fox."
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a camel and a small sandy fox with big ears beside a tent]
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Make two setting cards and place a stated expectation beneath each. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Toffee's card says, 'Dune will play outside.' Dune stays in the tent. Toffee looks out and sees sand blowing everywhere in a sandstorm. Toffee's next card says, 'Dune will stay in the tent.' Did Toffee's guess change or stay? Draw a line to the clue." | Circles a word; draws a line to one picture. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+[two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
 
+[Picture: sand blowing in a sandstorm] · [Picture: a bowl of dates] · [Picture: a bowl of figs]
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Toffee's card says, 'Dune will eat dates for lunch.' Toffee's next card says, 'Dune will eat figs for lunch.' The story shows nothing Toffee saw, heard or smelled in between. Draw a line to the clue, or circle 'the story doesn't tell'." | Draws a line or circles. |
+
+[Picture: a bowl of dates] · [Picture: a bowl of figs] · [closed book] the story doesn't tell
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Which sentence adds something the story doesn't say? A: 'Toffee saw the sandstorm.' B: 'Toffee was scared of the sandstorm.'" | Circles A or B. |
+
+A · B

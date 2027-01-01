@@ -1,35 +1,16 @@
-# Student Activities — College Year 2
+# Activity Guide
+**College Year 2** · Operationalisation and First Critique · **Quarters 1–4** · **What each file is for and when to use it**
 
-Reusable work for this grade. These are **not** copies of the lesson printouts.
-They exist for practice, review, reteaching, extension, make-up work, independent
-study, substitute cover, and portfolio building.
+The quarter folders hold everything taught and assessed in Sessions 1–28. This folder holds the extra material that sits around them: practice, reteaching, extension, the term list and the portfolio. Nothing here is scored, and nothing here asks for a student's own data, expectations or feelings.
 
-## What is here
-
-| File | Use it for | Needs a teacher? |
+| File | What it is | When to use it |
 |---|---|---|
-| `Vocabulary_Practice.md` | Retrieval of this grade's released terms | No |
-| `Independent_Practice.md` | Extra examples of the grade's core outcome | No |
-| `Partner_Activities.md` | Paired explanation and comparison | No |
-| `Reteaching_Activities.md` | Recovery when a check fails | Yes |
-| `Extension_Activities.md` | Depth for students ahead of the sequence | No |
-| `Review_Games.md` | End-of-quarter whole-class review | Yes |
-| `Reflection_Journal.md` | Portfolio reflections | No |
-| `Portfolio_Guide.md` | What to keep and why | No |
+| [Practice_Sets.md](Practice_Sets.md) | One set per quarter on its own invented study (Blackcombe Quarry, Broadleaf Common, Garnet Row, Skerryvore Point), climbing from the quarter's first session to its last; teacher answers at the end | Quarters 1–3: after the quiz, as preparation for the test, or set as extra practice where a key's Use of results names it. Quarter 4: the Skerryvore Point set is a 20-point practice paper written at the final's pace (36 minutes), after Session 28 and before the final |
+| [Reteaching.md](Reteaching.md) | One 20-minute routine for each of the year's eight predicted misconceptions, each with a fresh invented case and a check item | When a student's lost marks cluster under one misconception number (the Session 28 tagging list), or when a key or rubric names the routine |
+| [Extension.md](Extension.md) | One deeper task per quarter: sealing under a 2-second outcome; a multitrait–multimethod table; when the forking-path formula over- or understates; the strongest objection to Core 4.6's permitted list | For students who have secured the quarter's test items on that idea; in office hours or as an optional written piece |
+| [Vocabulary.md](Vocabulary.md) | Every term defined in the sessions, word for word, with its session, an example and a non-example | Throughout; before each test, students check that their answers use each term with exactly this meaning |
+| [Portfolio_Guide.md](Portfolio_Guide.md) | The five portfolio entries (four projects and one repaired document with its question log) and how they are reviewed | After each project is returned, and once at the end of the year |
 
-## Rules for every activity here
+**How the files connect to the keys.** Every quiz, test and project key in the quarters names, under Use of results, the session and the routine here that a given pattern of errors should go back to: "Reteaching routine for misconception n" means the routine with that number in Reteaching.md; "Practice_Sets Qn" or "Practice Sets Qn" means the Quarter n set; "Extension Qn" means the Quarter n task in Extension.md. The final's key does the same.
 
-- It rehearses, applies, or extends a **named grade outcome**. Nothing here is
-  busywork.
-- It uses only vocabulary released at or before this grade. Not: Adjudicating design as a requirement, prespecified analysis plans.
-- It never scores prediction accuracy.
-- It never asks a student to alter a result to match an expected pattern.
-
-## This grade's outcomes
-
-1. State the confabulation objection and answer it with prespecification
-2. Write a Sim(t) protocol resistant to all four failure modes
-3. Build an E(t) instrument independent of the outcome
-4. Produce a protocol that survives an external run
-
-Every activity in this folder supports at least one of those.
+**Rules that hold in every file here.** Every case is invented. Numbers the manuscripts do not give are labelled study or classroom conventions where they are used. The Core is the authority; Exploratory-only claims are reported as that edition's. In the Session 7 sort, a hypothesis about the order of events inside one cycle fits no bin, and the routines and answers here treat it that way.

@@ -1,37 +1,30 @@
-# Lesson 9 Homework: What the Story Says - Record
+# Lesson 9 Homework — Benny at Pebble Brook
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult: read the story and each card aloud. The child answers by pointing, drawing a line or saying; you may write down what the child says. Class rule: Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us.
 
-## 1. Recall *(1 point)*
+**The story.** Benny the beaver carried three sticks to Pebble Brook. He laid them across the water. Cora the crow sat on a branch. Cora said, "I think the water will stop." Benny said, "Maybe I need more sticks."
 
-Recall the distinction from memory: Ask: What words did the second puppet say? Do we know whether the turn will happen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (4 points)
 
-## 2. The task *(2 points)*
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Which bin does each card go in?" | Draws a line from each card to one bin. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+| Card | 👁 Shown | 💭 Guessed | 📕❓ Not told |
+|---|---|---|---|
+| "Benny carried three sticks to the brook." | ○ | ○ | ○ |
+| "Cora sat on a branch." | ○ | ○ | ○ |
+| Cora: "I think the water will stop." | ○ | ○ | ○ |
+| Benny: "Maybe I need more sticks." | ○ | ○ | ○ |
 
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Here is one more card: 'The water stopped.' Which bin? Can you point to the sentence that says it?" | Points to a bin and says why. |
+
+Child's answer (adult writes): ______________________________

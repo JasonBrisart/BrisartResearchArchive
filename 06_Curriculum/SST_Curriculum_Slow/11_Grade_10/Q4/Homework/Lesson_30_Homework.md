@@ -1,37 +1,18 @@
-# Lesson 30 Homework: Operationalize a Claim - Repair
+# Lesson 30 Homework — A Card for a Water-Level App
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Tidemark is an invented harbour app. Each hour it updates its estimate S of the water level with a delta rule: new S = S + α × (reading − S). In this invented case its designers set α = 0.3. One hour, S = 120 cm and the gauge reads 130 cm.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (1 point)
 
-## 1. Recall *(1 point)*
+Compute the error, the update and the new estimate.
 
-Recall the distinction from memory: What could be measured? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Write the Declarations part of a model card for Tidemark's rule: scale, f, α, and what happens when a reading is missing. The case does not tell you the missing-reading rule, so declare one and label whose choice it is. Add one line for *Not included*.
 
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 3 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The model card for the intensity-weighted rule that the class built in Lesson 30 has a Sources section quoting SST and a Tensions section. Should the Tidemark card have these sections? Explain, and say what this shows about the difference between the class card and a Tidemark card when their arithmetic is identical.

@@ -1,214 +1,171 @@
-# Lesson 14 Student Printout — Escalation Is Not A Diagnosis
+# Lesson 14 Printout — What Changed Between Two Records
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Two paper planes are thrown across the hall. Plane 1 flies 8 metres; Plane 2 flies 3 metres. Plane 2 was folded from heavier card than Plane 1, and it was thrown by a different person.
 
----
+What made Plane 2 fly shorter? What would you change to find out?
 
-## Today's question
+______________________________________________________________________
 
-**Escalation Is Not A Diagnosis: students state the boundary around the escalation dynamic?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **driving condition** is one of the three things Core 3.1 says the regimes are defined by: simulation recurrence, affective intensity, and alignment or mismatch between simulation and input. Core 3.1: "These regimes are defined by changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input."
 
-My first answer to today's question:
+| Driving condition | Column of the record | Step of the rule card |
+|---|---|---|
+| simulation recurrence | Sim(t) | R2, the after-count |
+| affective intensity | E(t) | R5 (a), the rise |
+| alignment or mismatch | Match (and the Input(t) behind it) | R1 and R5 (b), a later contradiction |
 
-____________________________________________________________
+Read two records across, column by column. **Exactly one column differs** → that condition separates the labels. **Two or three differ** → the pair cannot single out any one.
 
-____________________________________________________________
+These records are invented. A pair shows how the labels respond under our card; it does not show what causes anything.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
-Why:
+Windows are numbered with no length; E(t) is coded 0–10; A is the original simulation, B a simulation answering a different question, — none recorded. (Classroom conventions, not manuscript values.)
 
-____________________________________________________________
+## Worked example — Marek's M1 and M2
 
-## Words I need today
+Sim A ‘the *Heron* will come round the bend next’. M1 and M2 are invented versions of the same morning: only the E(t) column differs.
 
-**revision** — a simulation being modified after contradiction.
+| Window | Input(t) | Sim(t) | Match | E(t) in M1 | E(t) in M2 |
+|---|---|---|---|---|---|
+| 1 | a rowing four rounds the bend | A | contradicts | 5 | 5 |
+| 2 | an engine note somewhere upstream | A | unclear | 5 | 6 |
+| 3 | a hire cruiser rounds the bend | A | contradicts | 5 | 6 |
+| 4 | wash slaps against the lock gates | A | unclear | 5 | 7 |
+| 5 | a horn beyond the willows | A | unclear | 5 | 8 |
 
-My own example: ____________________________________________________________
+- M1: after-count 4; rise 0; later contradiction in window 3 → **sustained recurrence**.
+- M2: after-count 4; rise 8 − 5 = 3; later contradiction in window 3 → **escalation**.
 
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can see the shapes in real data, not just in descriptions."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An escalation description in terms of conditions only.
-
-| Step | What I write |
+| Column | M1 against M2 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Sim(t) (recurrence) | same |
+| Match (alignment or mismatch) | same |
+| E(t) (intensity) | **different** |
 
-Why this is a valid example:
+Driving condition that differs: **affective intensity**. Stayed the same: simulation recurrence; alignment or mismatch.
 
-____________________________________________________________
+**Not like this — M3 and M4:**
 
-## Guided practice
+| Window | M3: Input(t) | Sim(t) | Match | E(t) | M4: Input(t) | Sim(t) | Match | E(t) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | a work boat rounds the bend | A | contradicts | 4 | a work boat rounds the bend | A | contradicts | 4 |
+| 2 | a hire cruiser rounds the bend | A | contradicts | 5 | the *Heron*'s bow rounds the bend | A | agrees | 5 |
+| 3 | two canoes round the bend | A | contradicts | 6 | the *Heron* glides into the lock | — | — | 3 |
+| 4 | a second hire cruiser rounds the bend | A | contradicts | 6 | water pours through the paddles | — | — | 2 |
+| 5 | a coal barge rounds the bend | A | contradicts | 7 | the top gates close | — | — | 2 |
 
-### Example one
+M3: escalation. M4: rapid resolution. ‘They differ only in alignment’ is wrong: the Sim(t), Match **and** E(t) columns all differ, so no single condition can be picked out.
 
-The case: A rewritten description with the person removed.
+## Practice (with your partner) — Ruari's two records
 
-What was there before: ____________________________________________________________
+> Ruari Leckie drives the crane at Larkfield Boatyard. Sim A: ‘the crane will lift the *Merlin* clear of the water before noon’.
 
-What happened: ____________________________________________________________
+**Tuesday**
 
-How they relate: ____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the crane's dashboard shows a hydraulic fault light | A | contradicts | 5 |
+| 2 | the yard foreman: ‘the crane's booked for the *Swallow* first’ | A | contradicts | 6 |
+| 3 | a clank from the crane cab | A | unclear | 6 |
+| 4 | at 11:30 the *Merlin*'s lifting slings are still coiled on the quay | A | contradicts | 7 |
+| 5 | the crane's engine starts | A | unclear | 7 |
 
-### Example two — this one is different
+**Wednesday**
 
-The case: A description of a classmate as escalating.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the crane's dashboard shows a hydraulic fault light | A | contradicts | 5 |
+| 2 | an engineer climbs into the crane cab | A | unclear | 6 |
+| 3 | a clank from the crane cab | A | unclear | 6 |
+| 4 | the lifting slings are laid out beside the *Merlin* | A | agrees | 7 |
+| 5 | the crane's engine starts | A | unclear | 7 |
 
-Is this an example of today's idea?    YES  /  NO
+Tuesday: after-count ____ ; rise ____ ; later contradiction? ____ → ______________________
 
-What is missing:
+Wednesday: after-count ____ ; rise ____ ; later contradiction? ____ → ______________________
 
-____________________________________________________________
+| Column | Tuesday against Wednesday | Which windows? |
+|---|---|---|
+| Sim(t) | same | — |
+| Match | | |
+| E(t) | | |
 
-What would have to change for it to count:
+Driving condition that differs: ______________________ Stayed the same: ______________________
 
-____________________________________________________________
+## On your own — Henrietta's three records
 
-## My own work
+> Henrietta Quarles manages Larkfield Lido, an outdoor pool that opens at 7 am. Sim A: ‘the pool water will reach 24 °C before the 7 am opening’. B, a different question: ‘the opening will be put back to 8 am’.
 
-**Instructions.** Rewrite four escalation descriptions so none describes a person.
+**Monday**
 
-Use your own material. Do not use my examples or your teacher's.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | at 05:30 the pool thermometer reads 21 °C | A | contradicts | 4 |
+| 2 | the boiler hums | A | unclear | 4 |
+| 3 | steam lifts off the water in the cold air | A | unclear | 5 |
+| 4 | the thermometer glass has fogged over | A | unclear | 5 |
+| 5 | the boiler clicks off | A | unclear | 5 |
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+**Tuesday**
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | at 05:30 the pool thermometer reads 21 °C | A | contradicts | 4 |
+| 2 | the boiler hums | A | unclear | 4 |
+| 3 | steam lifts off the water in the cold air | B | unclear | 5 |
+| 4 | the thermometer glass has fogged over | B | unclear | 5 |
+| 5 | the boiler clicks off | B | unclear | 5 |
 
-____________________________________________________________
+**Wednesday**
 
-____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | at 05:30 the pool thermometer reads 21 °C | A | contradicts | 4 |
+| 2 | the boiler engineer phones: ‘the heater is running at half power’ | A | contradicts | 5 |
+| 3 | steam lifts off the water in the cold air | A | unclear | 6 |
+| 4 | at 06:30 the thermometer reads 22 °C | A | contradicts | 6 |
+| 5 | the boiler clicks off | A | unclear | 7 |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+1. Classify all three with the card.
 
-____________________________________________________________
+Monday: ______________________ Tuesday: ______________________ Wednesday: ______________________
 
-### My work is complete when
+2. Which pair is a controlled comparison? Name the driving condition that differs, and the two that stay the same.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________________
 
-## Compare with a partner
+______________________________________________________________________
 
-My partner's idea:
+3. Monday and Wednesday also get different labels. Why can we not say which driving condition separates them?
 
-____________________________________________________________
+______________________________________________________________________
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the course's definition of a driving condition.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. Record K: Sim(t) A A A A A; Match contradicts, unclear, contradicts, unclear, unclear; E(t) 6, 6, 7, 7, 8. Record L: the same Sim(t) and E(t); Match contradicts, unclear, unclear, unclear, unclear.
 
-____________________________________________________________
+K: ______________________ L: ______________________ Condition that differs: ______________________
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It describes a loop under conditions. Nothing else."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 14 | Student Printout
+3. A pair of records differs in both the Sim(t) and the E(t) columns. Can it single out one driving condition? ______

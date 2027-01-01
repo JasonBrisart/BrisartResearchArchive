@@ -1,108 +1,72 @@
-# Quarter 1 — Establish
+# Quarter 1 Guide — What Is A Guess?
 
-**Pre-Kindergarten** · Guessing Games
-**Lessons 1–8** · **8 lessons**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **8 lessons of 15 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_What_Is_In_The_Bag.md` | Lesson 1 — What Is In The Bag |
-| `Lesson_02_You_Knew_Already.md` | Lesson 2 — You Knew Already |
-| `Lesson_03_Finish_It.md` | Lesson 3 — Finish It |
-| `Lesson_04_Guessing_The_Weather.md` | Lesson 4 — Guessing the Weather |
-| `Lesson_05_The_Snack_Guess.md` | Lesson 5 — The Snack Guess |
-| `Lesson_06_Guessing_By_Touch.md` | Lesson 6 — Guessing By Touch |
-| `Lesson_07_Two_Guesses.md` | Lesson 7 — Two Guesses |
-| `Lesson_08_The_Guessing_Chart.md` | Lesson 8 — The Guessing Chart |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Children meet a guess as something said before finding out (Lessons 1–2), then find where a guess comes from: a clue right now (Lesson 3) or what happened before (Lesson 4). Lesson 5 shows that a puppet guesses even when nobody asks, because its actions give the guess away. Lesson 6 narrows the clue to touch and lets a second touch change the guess before finding out. Lesson 7 puts two puppets with different befores in front of one unclear clue, so they guess differently and neither is silly. Lesson 8 finds the clue, the guess and the finding out inside a picture story. Everything is about Pip, Dot and Bumble; children play freely, and nothing about their own guesses is recorded.
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [1 — What Is In The Bag](Lesson_01_What_Is_In_The_Bag.md) | What is a guess? | The word **guess** and the thought-bubble card; Pip is cheered for guessing even when he is not right |
+| [2 — Before We Find Out](Lesson_02_Before_We_Find_Out.md) | Does a guess come before or after finding out? | The words **find out**, the peek rule and the peek card; hop for a guess, sit for a peek |
+| [3 — Clues Right Now](Lesson_03_Clues_Right_Now.md) | What helps a guess right now? | The word **clue**: sounds behind a screen, compared with silence (no clue) |
+| [4 — What Happened Before](Lesson_04_What_Happened_Before.md) | Can a guess come from what happened before, with no clue now? | Day-card strips; telling a before-guess from a clue-guess |
+| [5 — The Guess Nobody Said](Lesson_05_The_Guess_Nobody_Said.md) | Does a puppet guess even when nobody asks? | A guess seen in an action (a reach or step without looking) |
+| [6 — Guessing By Touch](Lesson_06_Guessing_By_Touch.md) | Can a guess come from touching only? | Touch as the only clue; a second feel changes the guess before finding out |
+| [7 — Two Puppets, Two Guesses](Lesson_07_Two_Puppets_Two_Guesses.md) | Why can two puppets guess differently from the same clue? | The words **unclear clue**; two befores, one shadow, two guesses |
+| [8 — Finding Guesses In A Story](Lesson_08_Finding_Guesses_In_A_Story.md) | Where is the guess in a story? | Clue, guess and find-out pages in a picture story, marked with tokens |
+
+## Assessments
+
+| Assessment | When | Length | Points | Link |
 |---|---|---|---|---|
-| 1 | `Lesson_01_What_Is_In_The_Bag.md` | What Is In The Bag | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_You_Knew_Already.md` | You Knew Already | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Finish_It.md` | Finish It | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_Guessing_The_Weather.md` | Guessing the Weather | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_The_Snack_Guess.md` | The Snack Guess | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Guessing_By_Touch.md` | Guessing By Touch | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Two_Guesses.md` | Two Guesses | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Guessing_Chart.md` | The Guessing Chart | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+| Quiz — Fern's Pebble Tin | the four play-time blocks after Lesson 4; one child at a time, adult records | one sitting, about 5 minutes per child | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Taro and Bea at the Garden Shed | the four play-time blocks after Lesson 8 (sitting A in the first two, sitting B in the last two); one child at a time, adult records | two sittings of about 5 minutes per child, on different days | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Project — Nell's Guessing Box | set in Lesson 1; three one-to-one turns in play-time blocks (after Lessons 3, 4 and 7); scored from the adult's notes on each child in the test window | three turns of about 2 minutes per child | 25 | [Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
 
-## Run it in this order
+Home play after each lesson is optional, about 5 minutes, never scored, and nothing is returned.
 
-| Step | Do this | Open |
+## Reading
+
+Teacher background only; children hear none of these words. All from the Core Edition.
+
+| Section | Used in | What the adult takes from it |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: What Is In The Bag | `Lesson_01_What_Is_In_The_Bag.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: You Knew Already | `Lesson_02_You_Knew_Already.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Finish It | `Lesson_03_Finish_It.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: Guessing the Weather | `Lesson_04_Guessing_The_Weather.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: The Snack Guess | `Lesson_05_The_Snack_Guess.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Guessing By Touch | `Lesson_06_Guessing_By_Touch.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Two Guesses | `Lesson_07_Two_Guesses.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Guessing Chart | `Lesson_08_The_Guessing_Chart.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 2.1 Core Variables — predictive simulation bullet | Lessons 1, 2, 5, 8 | "the internally generated expectation of what may happen next": the idea behind the children's word "guess" |
+| Core 2.1 Core Variables — sensory evidence bullet | Lessons 3, 6 | "the information available from the environment during the current cycle": the clue right now |
+| Core 2.1 Core Variables — retrieved memory content bullet | Lesson 4 | "previously stored context that becomes relevant again in the present cycle": what happened before |
+| Core 2.1 Core Variables — belief prior bullet and illustrative row | Lesson 7 | "When input remains unclear, interpretation tends to follow the more strongly stabilized prior." |
+| Core 2.2 Loop Structure | Lessons 2, 5, 8 | the cycle order "encode, retrieve, simulate, integrate, propagate, update, and reloop": the expectation comes before the new evidence is folded in |
+| Core 2.4 Belief as Structural Prior | Lesson 7 | belief "constrains memory retrieval and simulation generation under ambiguity" |
 
+Classroom conventions this quarter (not manuscript claims): the thought-bubble card (Lesson 1), the peek rule (Lesson 2), and the observation scoring rules used in the quiz, test and project.
 
-## The pivot lesson of this quarter
+## Materials to prepare
 
-**Lesson 5 — The Snack Guess.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+- Puppets: **Pip** (grey mouse hand puppet, red scarf), **Dot** (yellow duck puppet, blue bow), **Bumble** (brown bear puppet).
+- The Little House (a shoebox house with a blue door, a low shelf, Pip's green cup); the Pond (a blue cloth) and the stepping-cloth; Bumble's stool; Pip's toy box.
+- Bumble's Mystery Bag (cloth drawstring bag); two little boxes (round, square) and a toy star; a cardboard screen; a small bell, a paper bag, a rice shaker; Pip's blue snack basket and a cloth; the feely sock; a bedsheet, two chairs and a lamp.
+- Objects: wooden spoon, toy car, pine cone, banana, wooden block, feather, ridged shell, toy key, orange, carrot, fork.
+- For the quiz: a frog puppet or card (Fern), a small yellow tin with a lid, a pebble, a button.
+- For the test: tortoise and bee puppets or cards (Taro, Bea), a shoebox shed with a card door, toy watering can and rake, a small flowerpot and toy worm, a cup of water and a bowl, a peg and a small sun hat, a knotted sock with a small apple, a small lettuce (or the shadow card).
+- For the project: the Guessing Box (shoebox with a hand hole), a toy duckling, a sponge, a wooden peg, a jingle bell, a mitten, a toy carrot, and a hen puppet or card (Nell).
 
-## Do not move on until
+## Printing
 
-- **Lesson 1:** every child has said at least one guess out loud
-- **Lesson 2:** at least half the group answers a do-not-look question
-- **Lesson 3:** the group can say because I heard it before in any words
-- **Lesson 4:** every child commits before looking
-- **Lesson 5:** every child has drawn a guess about something later
-- **Lesson 6:** every child guesses from touch before seeing
-- **Lesson 7:** the group notices that answers differ
-- **Lesson 8:** the group can say guessing happened every time
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 1 | refuse to guess, saying they do not know | Offer two choices instead: do you think it is soft or hard? |
-| 2 | turn around to look before answering | Make it a freeze game. Statues cannot turn. |
-| 3 | offer a phrase nobody else knows | Accept it warmly, then ask who has heard it. Absence of a shared guess is the lesson. |
-| 4 | look first, then announce | Cover the window or turn chairs away. Remove the option. |
-| 5 | worry about being wrong | Model it. Guess aloud, be wrong, be delighted. |
-| 6 | peek | Use a bag with a sleeve rather than an open box. |
-| 7 | argue about who is right | Remove correctness. Say we are finding out that they are different, not who wins. |
-| 8 | forget earlier sessions | Hold up the kept drawings. The evidence is physical. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| Lesson or paper | Print |
+|---|---|
+| Lesson 1 | Printout: thought-bubble card and cards B–D (one set per group); Adult notes page |
+| Lesson 2 | Printout: peek card, order strip, scene cards 1–4 |
+| Lesson 3 | Printout: cards F–H, ear card |
+| Lesson 4 | Printout: four day-card strips and choice cards (one set per group) |
+| Lesson 5 | Printout: action cards I–L |
+| Lesson 6 | Printout: object cards M–P, three guess cards, feel cards Q–X, three-box strip |
+| Lesson 7 | Printout: before cards, guess cards, shadow pictures; two thought-bubble cards |
+| Lesson 8 | Printout: page cards for three stories; three tokens per child; the drawing-space page once per child (optional, for the portfolio) |
+| Quiz | Paper once per child (it holds the child's own recording grid); cards once per assessing adult, cut out; Key for the adult |
+| Test | Paper once per child (it holds the child's own recording grid); cards and story pages once per assessing adult, cut out; Key for the adult |
+| Project | Project page (one per child for the adult's notes), cards and day-card strips, two hens card; Rubric for the adult |
+| Home play | One sheet per lesson, sent home only if a family wants it |

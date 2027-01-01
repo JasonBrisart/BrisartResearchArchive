@@ -1,82 +1,72 @@
-# Lesson 21 Student Printout: Another Setting - Audit
+# Lesson 21 Printout — Many Ways to Try
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+For the adult: read everything aloud. The child points to picture cards, says ways, and says why; you write.
 
-## What I think before the lesson
+## Opening problem — the drum
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Pip is banging the drum. Moss says, 'I think Pip will hear me if I call.' Moss calls, 'Pip!' Pip keeps drumming. What else could Moss do? Give as many ways as you can." | Says ways. Adult draws or writes each on a way card. |
 
-## Words I need today
+Picture: a fox in a green cap banging a drum; a turtle in yellow boots with her mouth open, calling.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**another way** — a different try for the same goal.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+1. **List** at least three ways first.
+2. **Use the response as a clue.** Choose a way the clue does not rule out.
 
-## Worked example : we do this together
+Calling louder is **not** another way — it is the same try, louder.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the drum
 
-## Guided practice
+| Way for Moss | New way or same try louder? | Needs Pip to hear? | Fits the clue? |
+|---|---|---|---|
+| Call louder | same try, louder | yes | poor bet |
+| Tap his shoulder | new way | no | fits |
+| Wave in front of him | new way | no | fits |
+| Wait until the drum stops | new way | no | fits |
+| Hold up a picture card | new way | no | fits |
 
+"Moss could tap his shoulder, because he kept drumming, so maybe he couldn't hear — a tap doesn't need hearing."
 
+## Practice (together) — the ball
 
-### Example one
+| Adult reads | Child does |
+|---|---|
+| "Pip says, 'I think Hazel will catch my ball.' He throws it from the other side of the playground. It lands on the ground in front of Hazel. Hazel says, 'Too far away!' What other ways could Pip try? What is the clue?" | Says ways and the clue, using the starters. |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+- Another way Pip could try is ______________________.
+- The clue in Hazel's response is ______________________.
+- I choose ______________ because the clue says ______________.
 
-### Example two : this one is different
+## On your own — Hazel's picture
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Adult reads | Child does |
+|---|---|
+| "Hazel says, 'I think Moss will look at my picture.' She holds the picture up beside her. Moss keeps facing the window." Then: "(a) Point to three other ways. (b) What is the clue in Moss's response? (c) Choose one way and say why." | Points to cards; says the clue; chooses and says why. |
 
-## My own work
+Picture cards (point):
 
-Make two setting cards and place a stated expectation beneath each. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| A. Hold the picture up higher | B. Say "Moss, come and see!" |
+|---|---|
+| **C. Carry the picture round to the window** | **D. Tap Moss's shoulder** |
 
-### My work is complete when
+(a) Ways chosen: &nbsp; A &nbsp; B &nbsp; C &nbsp; D &nbsp; own idea: ______________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(b) Clue: ______________________________
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(c) I choose ______ because ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "Pip wants Moss to pass the ball. Moss has her eyes shut, counting for hide-and-seek. Pip waves his paw. Moss keeps counting. 1. What is the clue? 2. Which fits better: wave a bigger wave, or call 'Moss, pass the ball!'?" | Says the answers. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. ______________________ &nbsp;&nbsp; 2. BIGGER WAVE &nbsp; CALL

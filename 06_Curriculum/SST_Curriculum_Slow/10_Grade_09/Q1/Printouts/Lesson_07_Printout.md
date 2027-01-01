@@ -1,83 +1,73 @@
-# Lesson 7 Student Printout: Sampling External Feedback - Integrate
+# Lesson 7 Printout — Three Lists, One Theory
+**Grade 9** · The SST Proposal · **Quarter 1** · **50 minutes**
 
-**10_Grade_09** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What reaches the learner’s record?
+How many parts does SST's loop have? Count each list below.
 
-## What I think before the lesson
+Abstract: ______ Section 2: ______ Appendix B.1: ______
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**crosswalk** — A table that matches each name or symbol in one list to its counterpart in another list, marking stated matches, possible matches and gaps.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **stated match** — the manuscript gives both items the same name, or a sentence says they are the same
+- **possible match** — they seem to do the same job, but nothing in the text says so
+- **gap** — the list has no counterpart
 
-## Follow-along notes
+**The three lists (exact wording)**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Abstract | Section 2 headings | Appendix B.1 |
+|---|---|---|
+| "a symbolic loop model is introduced—{S(t), R(t), E(t), F(t), A(t)}—representing Simulation, Role, Environmental feedback, Feedback valence, and Affective weight" | 2.1 Affective Simulation Engine · 2.2 Real-Time Feedback Sampling · 2.3 Prediction Error Detection · 2.4 Role Recalibration · 2.5 Synchronization Stabilization | S_t: "Internal identity simulation at time t" · F_t: "External emotional feedback sampled at time t" · F̂_t: "Predicted emotional feedback at time t" · ε_t: "Affective prediction error at time t" · ΔS_t: "Update to the simulation at time t, based on error signal" · α: "Learning rate (affective sensitivity or emotional weighting factor)" |
 
-## Worked example : we do this together
+**Reading the B.1 symbols aloud**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Symbol | Say | Means (B.1) |
+|---|---|---|
+| S_t | S at t | internal identity simulation at time t |
+| F_t | F at t | external emotional feedback sampled at time t |
+| F̂_t | F-hat at t | predicted emotional feedback at time t |
+| ε_t | epsilon at t | affective prediction error at time t |
+| ΔS_t | delta S at t | update to the simulation at time t |
+| α | alpha | learning rate |
 
-## Guided practice
+Also useful: SST 2.3 says "an affective prediction error is generated"; SST 2.1 says the simulation "encodes predicted emotional responses (e.g., warmth, disapproval)"; SST 3.2 (outside 2.1–2.5) is headed Affective Weighting of Feedback.
 
+## Worked example
 
+| Idea | Abstract | Sections 2.1–2.5 | Appendix B.1 | Mark |
+|---|---|---|---|---|
+| error | — | 2.3 Prediction Error Detection | ε_t affective prediction error | stated (2.3–B.1, same name); gap in Abstract |
 
-### Example one
+**Not like this:** putting E(t) in the Abstract column ‘because E is for error’. The Abstract says E(t) represents Environmental feedback.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Frame: *Between ______ and ______ the match is ______ because ______.*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Idea | Abstract | Sections 2.1–2.5 | Appendix B.1 | Mark |
+|---|---|---|---|---|
+| the simulation | | | | |
+| feedback from others | | | | |
 
-## My own work
+## On your own
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Idea | Abstract | Sections 2.1–2.5 | Appendix B.1 | Mark |
+|---|---|---|---|---|
+| role | | | | |
+| weight of feedback | | | | |
+| predicted feedback | | | | |
+| stabilization | | | | |
 
-### My work is complete when
+What does the letter F mean in the Abstract, and what does it mean in B.1? Quote both.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Abstract: ______________________________ B.1: ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. What does F mean in the Abstract? ______________ What does F_t mean in Appendix B.1? ______________
+2. Name one Abstract symbol with no counterpart in Appendix B.1: ______
+3. Is the Abstract's E(t) the prediction error? Why? ______________________________________________

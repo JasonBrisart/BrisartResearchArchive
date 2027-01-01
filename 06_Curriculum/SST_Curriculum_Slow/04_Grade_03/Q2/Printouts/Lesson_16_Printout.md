@@ -1,83 +1,95 @@
-# Lesson 16 Student Printout: A Role Is Not the Whole Person - Review
+# Lesson 16 Printout — Building the Whole Table
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+**Dot's First Stall — Saturday 7**
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+1. 8:45 Dot set out 10 bookmarks on her new stall next to Juniper's.
+2. 8:50 Dot said, "I hope I sell all 10 bookmarks."
+3. 8:51 Dot said, "Mr Lark will buy a bookmark and say it is pretty."
+4. 8:52 Dot said, "The goslings will ask what the bookmarks are for."
+5. 8:53 Dot said, "Old Fennick will stop by at 9:30."
+6. Dot's notebook page for 9:00 to 10:00 was lost. The story does not say who came to the stall then.
+7. 10:10 Mr Lark bought a bookmark and said, "Just right for my new book."
+8. 10:40 A gosling asked, "Are these for books?"
+9. 12:00 Dot packed up her stall.
+10. 12:10 Dot wrote her card for Saturday 8: "Mr Lark will buy a bookmark."
 
-## Words I need today
+Which lines are Dot's cards for Saturday 7? ______________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+Checklist:
+1. Find the card lines (said before, in the character's words). Hopes and things said afterwards stay off.
+2. Split any card with "and".
+3. Find the record line for each part (same thing). No line → not told.
+4. Mark ✓ / ✗ / ?.
+5. Tally.
+6. Next card: changed or stayed the same? Reason told or not told?
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## Worked example : we do this together
+**Parts rule (classroom convention, not from SST):** "If an expectation has two parts joined by 'and', give each part its own mark."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-## Guided practice
+## Worked example
 
+| Card part (Dot's words) | Record line | Mark |
+|---|---|---|
+| Mr Lark will buy a bookmark (line 3, part 1) | Line 7: "10:10 Mr Lark bought a bookmark…" | ✓ |
 
+Line 2 is a hope. It stays off the card.
 
-### Example one
+Not fair: "Old Fennick will stop by at 9:30 — ✗, because no line says he came." The page was lost: that is **?**.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Card part (Dot's words) | Record line | Mark |
+|---|---|---|
+| Mr Lark will buy a bookmark (line 3, part 1) | Line 7 | ✓ |
+| | | |
+| | | |
+| | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Lines not on the card: ______________
 
-## My own work
+Tally: ✓ ___ ✗ ___ ? ___ → Dot's cards matched ___ out of the ___ tries that could be checked; ___ try can't tell.
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Next card (line 10): changed or stayed the same? ______________ Reason told or not told? ______________
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Marisol's Morning Bell — Saturday 7**
 
-## Compare with a partner
+1. 8:55 Marisol said, "I wish the sun would come out."
+2. 8:56 Marisol said, "When I ring at 9:00, Juniper will wave and Old Fennick will open the market gate."
+3. 9:00 Marisol rang the bell. Juniper waved from stall 4.
+4. 9:15 Old Fennick opened the market gate.
+5. 12:30 Marisol said, "I knew Fennick would be late."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Build the whole table yourself. Use the checklist.
 
-## What my work showed
+____________________________________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+____________________________________________________________________
 
-## Check myself
+____________________________________________________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+____________________________________________________________________
+
+Lines not on the card, and why: ________________________________________________
+
+Tally: ________________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. A friend's tally for Dot's Saturday 7 table says "2 out of 4". What is wrong, and what should it say?
 
-## Carry forward
+____________________________________________________________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Which line of "Dot's First Stall" is the next card? ______ Did it change or stay the same? ______________

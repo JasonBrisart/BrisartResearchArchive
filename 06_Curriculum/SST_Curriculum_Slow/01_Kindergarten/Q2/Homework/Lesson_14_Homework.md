@@ -1,37 +1,16 @@
-# Lesson 14 Homework: A Reply Is Not an Ending - Repair
+# Lesson 14 Home Play — Yes, No or Not Yet?
 
-**01_Kindergarten** · Quarter 2 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, one toy (a ball or a car).
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Sam asks: "Teddy, can I have a turn with the ball?"
+2. Teddy (your voice) says: "I heard you." Ask the child: "Yes, no, or not yet?" (Not yet.)
+3. Teddy says: "Let me think." "Yes, no, or not yet?" (Not yet.)
+4. Teddy nods and hands over the ball. "Now?" (Yes.)
+5. Play again with a new ending: Teddy says "Not now, I'm playing." (No — it said no.)
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **not-yet reply** is words back that do not say yes or no yet. The question to ask every time: did the words say yes or no?

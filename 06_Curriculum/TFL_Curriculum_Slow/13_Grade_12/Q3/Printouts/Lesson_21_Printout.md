@@ -1,228 +1,82 @@
-# Lesson 21 Student Printout — The Inference Ceiling
+# Lesson 21 Printout — Applying a Locked Rule
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Flare v3 — locked rules (Rhea Danvers, Quenby Hall; locked 12 February; records first opened 22 February)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Target claim: Core 4.1 persistence. Flare dim for every participant. Stake 1 or 10 tokens. Runs by C3 over 12 windows (C2), 0–12. Intensity trace by C4.
+- Check (C5; classroom convention): test entered only if the 10-token group's mean trace is at least 2.0 above the 1-token group's.
+- Decision rule (C6; classroom convention): condition met if the 10-token mean run is no more than 1.0 above the 1-token mean (equal counts as met).
+- Missing trace (C12; classroom convention): a trace with ratings in fewer than 9 of the 12 windows is missing; that participant is left out of every comparison.
+- Ceiling: runs of 12 are kept as recorded.
+- Rivals: separates uncertainty-only only; no claim about arousal-only or habit-based.
 
----
+## Opening problem
 
-## Today's question
+| 1 token | Run | Trace | | 10 tokens | Run | Trace |
+|---|---|---|---|---|---|---|
+| P01 | 3 | 3 | | P07 | 5 | 7 |
+| P02 | 4 | 2 | | P08 | 6 | 6 |
+| P03 | 2 | 3 | | P09 | 4 | 7 |
+| P04 | 5 | 4 | | P10 | 12 | 8 |
+| P05 | 3 | 3 | | P11 | 5 | 6 |
+| P06 | 4 | missing (rated in 4 of 12 windows) | | P12 | 4 | 7 |
 
-**The Inference Ceiling: students state the highest claim their design licenses?**
+The research assistant writes: *‘P10's 12 looks odd, and P06 has no trace but a perfectly good run. Let's drop P10 and keep P06.’* What does the locked sheet say about P06 and P10? What would the proposal be, if carried out?
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Verdict:** One of three pre-declared outcomes of applying a locked rule (C7): condition met, condition not met, test not entered.
 
-My first answer to today's question:
+**C7 verdict words** (course tool, not in either edition): **condition met** — counts against the target claim in this test, under these conventions; **condition not met** — the target claim survives this test; **test not entered** — the design did not create the condition the claim is about.
 
-____________________________________________________________
+**Order of operations** (course tool, not in either edition)
+1. Exclusions, exactly as written, naming each excluded record and its rule.
+2. The check on the records that remain. If it fails: "test not entered". Stop.
+3. The condition on the same records. Equal to the margin counts as met.
+4. The verdict in C7's words, with the numbers.
+5. Only then, exploratory analyses, each labelled, each with a sentence on whether it would have changed the verdict.
 
-____________________________________________________________
+## Worked example: three practice rows
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+(Invented summaries, not from any study; no exclusions apply.)
 
-Why:
+| Row | Mean trace, 1 token | Mean trace, 10 tokens | Mean run, 1 token | Mean run, 10 tokens | Verdict |
+|---|---|---|---|---|---|
+| A | 3.6 | 5.1 | 4.0 | 4.2 | check 1.5: test not entered |
+| B | 2.8 | 6.0 | 3.5 | 4.5 | check 3.2; difference 1.0: condition met |
+| C | 3.0 | 6.5 | 3.2 | 5.0 | check 3.5; difference 1.8: condition not met |
 
-____________________________________________________________
+Not acceptable for row A: ‘The runs differ by only 0.2, so the condition is met.’ The check failed first; that is a null result, not a counter-observation.
 
-## Words I need today
+## Practice: Flare v3, step by step
 
-**falsification condition** — a result that would be inconsistent with the claim.
+| Step | Working | Result |
+|---|---|---|
+| 1. Exclusions | | |
+| 2. Check | | |
+| 3. Condition | | |
+| 4. Verdict | | |
+| 5. Exploratory: without P10 | | |
+| 5. Exploratory: with P06 kept | | |
 
-My own example: ____________________________________________________________
+## On your own: the Tollard horn study (invented)
 
-**circularity** — a claim built so that no result could contradict it.
+Coded participants J01–J12 predict whether a harbour horn's next sound will be one blast or two. The horn is heard through the same heavy static by both groups. A correct prediction earns 1 token or 10 tokens; 12 windows follow the first prediction. **Locked plan, dated 4 March:** Core 4.1 persistence; C5; C6 (margin 1.0); a trace with ratings in fewer than 9 of the 12 windows is missing and the participant is left out of every comparison (C12); runs of 12 kept.
 
-My own example: ____________________________________________________________
+| 1 token | Run | Trace | | 10 tokens | Run | Trace |
+|---|---|---|---|---|---|---|
+| J01 | 4 | 3 | | J07 | 4 | 7 |
+| J02 | 3 | 2 | | J08 | 5 | 6 |
+| J03 | 5 | 3 | | J09 | 4 | 6 |
+| J04 | 3 | 3 | | J10 | 5 | 8 |
+| J05 | 3 | 2 | | J11 | 4 | 7 |
+| J06 | 4 | 3 | | J12 | 10 | missing (rated in 5 of 12 windows) |
 
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The gate is executability."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A ceiling correctly placed at rung three.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named temptation to claim rung four.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A ceiling placed at rung four from one design.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Ladder their own anticipated result and name the rung they will be tempted to claim.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Apply the five steps. Write the verdict in C7's words with the numbers. Run one exploratory analysis that keeps J12, label it and say what it shows. Add one sentence on a limit of the verdict.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Nobody sets out to overclaim. It happens because you have lived with the hypothesis."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 21 | Student Printout
+1. Mean traces 3.4 (1 token) and 5.2 (10 tokens); mean runs 4.0 and 4.5. Give the verdict in C7's words.
+2. Mean traces 2.5 and 5.5; mean runs 3.0 and 4.0. Give the verdict in C7's words.

@@ -1,79 +1,30 @@
-# Lesson 7 Homework — The Broken Chain
+# Lesson 7 Homework — The Class Thermometer
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 7 — The Broken Chain · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Perry looks after the thermometer in his classroom at Fernhill Primary. Lou, a fictional pupil, wrote this trace of Perry's first twenty minutes of the morning.
 
-Name: ______________________   Date set: ________   Due: ________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | at 9:00 the thermometer reads 12 °C; the big window is opened | an open window makes the room colder | the reading will go down | 12 °C and the window is open — it's going to drop. |
+| 2 | the window is open | at 9:10 the thermometer reads 9 °C | ? (the story does not say) | it will keep dropping, down to 5 °C | Down to 9 °C with the window open — it'll get to 5 °C. |
+| 3 | the radiator | the window is shut, the radiator clicks on, and at 9:20 the thermometer reads 14 °C | the radiator warms the room fast | it will be warmer still by playtime | Window shut, radiator on, 14 °C — warmer still by playtime. |
 
----
+Our class rule: a wrong expectation is about the story (the next row shows it did not happen); a broken row is about the trace (its Handed on fails the link test).
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 7 ended on, from memory:
+Which row has a wrong expectation? Row ______
+What in the next row shows it did not happen? ______________________________________________
 
-> "A chain that starts from nothing is impossible, not just badly written."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Which row is broken? Row ______
+Which question of the link test does it fail, and why? ______________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
+Rewrite the Handed on entry of the broken row so that the row is linked.
 
-## 2. The task *(2 points)*
-
-Check four supplied traces and mark the broken row in each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student locates the broken row in at least three of four
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Carry Forward Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

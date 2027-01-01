@@ -1,228 +1,95 @@
-# Session 17 Student Printout — Repairing For Executability
+# Session 17 Printout — Supporting a Null
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 3** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check and opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Preparation question.** Which Core sentence predicts zero, and zero of what?
 
----
+______________________________________________________________
 
-## Today's question
+Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting. Its role is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay."
 
-**Repairing For Executability: students revise against the executability list?**
+Core 2.5: "Affective state is deliberately absent from this relation."
 
-## What I think before the session
+Core 2.1, first table (affective state row, role column): "Persistence control only — not an integration input"
 
-Answer this **before** your teacher explains anything.
+Core 2.1, second table (integrated current state row): "The current state reflects the best available integration of input, memory, simulation, and affect."
 
-My first answer to today's question:
+**Opening problem.** Study WV-E2 reports 'no significant effect of stakes on same-window interpretation (p > .05)', and its draft discussion says 'this confirms Core 2.3'. What is the first question you would ask?
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- **Equivalence test (two one-sided tests)** — concluding an effect lies inside ±bound when the whole 90% CI lies inside the bounds (each one-sided test at α = .05).
+- **Equivalence bounds** — the prespecified ±limits, set from the SESOI, inside which an effect is treated as negligible.
+- **Inconclusive result** — a result that is neither significantly different from zero nor inside the equivalence bounds.
 
-Why:
+Convention 13: *Equivalent if the 90% CI lies wholly inside ±bound; different if the 95% CI excludes 0; otherwise inconclusive. Bounds come from the prespecified SESOI.* If both hold, report **different but negligible** (it counts with the negligible results).
 
-____________________________________________________________
+Convention 16: *The SESOI is this study's choice; the manuscripts give no magnitudes (tension 2).*
 
-## Words I need today
+**Conversion frame.**
 
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The list is your grade on executability."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A second test producing three questions rather than eight.
-
-| Step | What I write |
+| Step | Formula |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Half-width of the 90% CI | (upper − lower) / 2 |
+| Standard error | half-width / 1.645 |
+| 95% CI | estimate ± 1.96 × SE |
 
-Why this is a valid example:
+**Verdict line.** Draw −bound and +bound on a number line. Is the whole 90% bar between them? Does the 95% bar cross 0?
 
-____________________________________________________________
+## WV-E design card (Dr Priya Saltmarsh, Corrie Vale Lab; invented)
 
-## Guided practice
+Within each participant, test trials hold three things fixed: the vane display, the primed memory card (a weather note read before the trial) and the sealed prediction (assigned by the program on test trials). Only the stakes change: 1 or 10 points, set by the program's fixed schedule. *The 5-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.* Outcome: the share of ambiguous gust readings within the window that point toward the sealed prediction. Effect: high-stakes minus low-stakes share, in percentage points. Bounds: **±6** — practice runs show the same participant's score moving by up to about 5 points between two identical blocks.
 
-### Example one
+| Study | Participants | Rated intensity, 10 vs 1 point (1–7) | Estimate | 90% CI |
+|---|---|---|---|---|
+| WV-E1 | 96 | 5.2 vs 3.1 | 1.5 | [−2.1, 5.1] |
+| WV-E2 | 40 | 5.0 vs 3.2 | 1.6 | [−4.0, 7.2] |
 
-The case: A repair adding explicit timing to an ambiguous step.
+## Worked example
 
-What was there before: ____________________________________________________________
+| Step | WV-E1 | WV-E2 |
+|---|---|---|
+| Inside ±6? | yes | no (7.2 > 6) |
+| Standard error | 3.6 / 1.645 = 2.19 | 5.6 / 1.645 = 3.40 |
+| 95% CI | [−2.79, 5.79] | [−5.07, 8.27] |
+| Different from 0? | no | no |
+| Verdict | **equivalent** | **inconclusive** |
 
-What happened: ____________________________________________________________
+Bounded conclusion for WV-E1: 'With input, primed memory and the sealed prediction held fixed, raising stakes (which raised rated intensity) shifted same-window interpretation by between −2.1 and +5.1 points (90% CI), inside the prespecified ±6. This supports Core 2.3's claim that affective intensity "does not alter integration weighting", for this operation and at this bound. It does not show a shift of exactly zero, says nothing about shifts smaller than 6 points, and does not bear on effects in later windows.'
 
-How they relate: ____________________________________________________________
+**Non-example.** WV-E2's draft: 'no significant effect, so Core 2.3 is confirmed'. Re-centre E2's interval on 1.5: [−4.1, 7.1]. Does the verdict change? What decides it? ______________________________________________
 
-### Example two — this one is different
+## Practice
 
-The case: A defence that the original wording was adequate.
+1. **What would E2 need?** For the same estimate (1.6) to count as equivalent, the 90% half-width must be at most ______, so SE ≤ ______. E2 would need about ______ times as many participants, about ______ instead of 40.
+2. **Bound-shopping.** After seeing E2, a colleague proposes reporting it at ±8. What would the verdict be, and why is it worthless? ______________________________________________
+3. **Which Core passage?**
 
-Is this an example of today's idea?    YES  /  NO
+| Verdict | Core 2.3 / 2.5 rule (the declared target) | The second Core 2.1 table's sentence |
+|---|---|---|
+| Equivalent (E1) | | |
+| Inconclusive (E2) | | |
+| Different, not negligible (hypothetical) | | |
 
-What is missing:
+Starter: "Within ___ (operation), with ___ held fixed, the shift lay between ___ and ___ (90% CI), so ___; this does not show ___."
 
-____________________________________________________________
+## On your own — Study WV-E3 (Corrie Vale Lab; invented)
 
-What would have to change for it to count:
+The same design with **340 participants**. Rated intensity 5.3 against 3.0. Estimate **3.1** points; 90% CI **[1.2, 5.0]**; bounds ±6.
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Repair and run a second executability test with a different reader.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) The standard error and the 95% CI.
+(b) The Convention 13 verdict.
+(c) A bounded conclusion about Core 2.3.
+(d) One feature of the design to check before believing the 3-point shift is about integration at all.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If the second matches the first, the repair missed."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 17 | Student Printout
+Bounds ±6 for both.
+1. 90% CI [−3.0, 4.4]; 95% CI [−3.7, 5.1]. Verdict?
+2. 90% CI [−7.5, 1.9]; 95% CI [−8.4, 2.8]. Verdict?
+3. Name two things that must be fixed before data for an equivalence verdict about Core 2.3 to count.

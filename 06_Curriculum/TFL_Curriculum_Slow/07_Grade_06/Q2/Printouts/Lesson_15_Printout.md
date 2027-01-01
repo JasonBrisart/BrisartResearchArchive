@@ -1,214 +1,83 @@
-# Lesson 15 Student Printout — The Window Argument
+# Lesson 15 Printout — Evaluating A Window Claim
+**Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Theo's science-fair poster (invented):
 
----
+> **TFL proves each window lasts exactly half a second — see the Exploratory Edition.**
 
-## Today's question
+Is Theo right? Circle: **yes** / **no** / **can't tell yet**
 
-**The Window Argument: students evaluate the window range as a claim?**
+One reason: _______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Source check:** comparing a claim with the manuscript sections it relies on and saying whether the manuscripts make it.
+- Four moves: **split** the claim · **find** the passages · **judge** each part (*made* / *not made* / *made differently*) with a quotation and section · **correct** it in two sentences.
+- A correction must not claim more than the sources say. Our 200 ms is a classroom convention; it cannot overrule a claim about the manuscripts.
 
-My first answer to today's question:
+## Passage sheet
 
-____________________________________________________________
+- **Core 2.1:** "TFL operates across discrete temporal windows that may be understood as bounded cycles of updating."
+- **Core 2.2:** "The loop may be summarized as follows: encode, retrieve, simulate, integrate, propagate, update, and reloop. At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state."
+- **Core 3.4 (Temporal cycle row):** "Processing unfolds in repeatable bounded cycles."
+- **Core 4.6:** "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings. Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." The same section says the account "does not fix a single observational scheme".
+- **Core 5.4:** TFL is described as "a local mechanistic framework describing short-timescale recursive integration".
+- **Exploratory 3.2 (Propagation):** "If the simulation remains unresolved, it continues to circulate. It may intensify, adapt, or lie dormant depending on ongoing input and internal shifts, and it does so across timescales ranging from sub-second micro-loops to reactivation that surfaces only after days or longer."
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The arithmetic works on anything with a duration."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A claim about carry-forward needing only discreteness.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A claim about update counts needing the actual interval.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence of the number citing invented evidence.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write which framework claims need the exact range and which need only discreteness.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Part of Theo's claim | Where we looked | Judgement | Evidence |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| windows exist in TFL | Core 2.1; Core 3.4 | made | "discrete temporal windows" (Core 2.1); "repeatable bounded cycles" (Core 3.4) |
+| each window lasts half a second | all six passages | not made | no length anywhere; Core 5.4 says only "short-timescale" |
+| the Exploratory Edition supports a timing | Exploratory 3.2 | made differently | a range of timescales for a circulating simulation, not a window length |
+| ‘exactly’ | all six passages | not made | no exact time anywhere |
+| TFL ‘proves’ it | Core 4.6 | not made | the Core "does not fix a single observational scheme"; no measurement is reported |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Correction:** Neither edition gives a window length: the Core describes "bounded cycles of updating" (Core 2.1) with no time, and the Exploratory Edition's "sub-second micro-loops" (Exploratory 3.2) describes how long a circulating simulation can last, not how long a window is. If a poster uses half a second, it should say ‘classroom convention, not a manuscript value’.
 
-____________________________________________________________
+**Not like this:** *Theo is wrong; the real window length is 200 ms.* This presents our convention as a manuscript value — the same mistake Theo made.
 
-____________________________________________________________
+## Practice (partly completed)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Rory's claim: *Core 4.6 says windows are fixed, so the Core must give their length somewhere.*
 
-____________________________________________________________
+| Part | Where | Judgement | Evidence |
+|---|---|---|---|
+| (1) Core 4.6 says windows are fixed | Core 4.6 | made | "fixed temporal windows" |
+| (2) so the Core gives their length | | | |
 
-### My work is complete when
+Correction: Core 4.6 says ______________________________, but ______________________________.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+If we need a length, ______________________________________________________________.
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+Anya's claim: *The Exploratory Edition says a simulation can last days, so one window can be days long.*
 
-____________________________________________________________
+| Part | Where | Judgement | Evidence |
+|---|---|---|---|
+| | | | |
+| | | | |
 
-The strongest difference between our answers:
+Correction (two sentences):
 
-____________________________________________________________
+______________________________________________________________________
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define *source check*. ________________________________________________
 
-____________________________________________________________
+2. True or false: Exploratory 3.2 gives the length of a window. Reason: ______________
 
-2. Give one example of your own.
+   ______________________________________________________________
 
-____________________________________________________________
+3. What is wrong with correcting Theo by saying ‘windows are 200 ms’?
 
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most claims only need discreteness. Worth knowing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 15 | Student Printout
+   ______________________________________________________________

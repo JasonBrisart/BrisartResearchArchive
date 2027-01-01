@@ -1,37 +1,41 @@
-# Lesson 23 Homework: A Job for This Game - Integrate
+# Lesson 23 Homework — Pudding the Panda's Changing Reply
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child points, circles or says; you may write for them. Today's idea: a mark checks a **guess** against **what happened**. When the mark changes, we look along both rows to see whether **the guess changed** or **the reply changed**.
 
-## 1. Recall *(1 point)*
+Story: "Every day Pudding the Panda asks Chef Wok the Crane for noodles. Every day, before asking, Pudding puts up a card: 'Chef Wok will say yes.' Monday, Tuesday and Wednesday, Chef Wok says, 'Yes!' On Thursday Chef Wok says, 'No — the noodle pot is broken.'"
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a panda holding an empty bowl; a crane in a chef's hat beside a cracked pot]
 
-## 2. The task *(2 points)*
+| | Mon | Tue | Wed | Thu |
+|---|---|---|---|---|
+| Pudding's guess | Chef Wok will say yes | yes | yes | yes |
+| Chef Wok's reply | "Yes!" | "Yes!" | "Yes!" | "No — the noodle pot is broken." |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "What is Monday's mark? What is Thursday's mark?" | Circles one word in each row. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Monday: [two socks the same] match · [two different socks] not a match
+Thursday: [two socks the same] match · [two different socks] not a match
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "On Thursday, what changed: Pudding's guess, or Chef Wok's reply?" | Circles one. |
+
+[a guess card with a swirl arrow] the guess changed · [a speech bubble with a swirl arrow] the reply changed
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Did Pudding's card change or stay?" | Circles one. |
+
+[two different guess cards, arrow] changed · [two same guess cards, arrow] stayed

@@ -1,79 +1,20 @@
-# Lesson 21 Homework — Answering The Audit
+# Lesson 21 Homework — The Adversarial Audit
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 21 — Answering The Audit · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Elmstead Picture Study (invented design summary).** Participants predict which of eight pictures will appear next. Each picture is first seen through a misted pane (mist level 0–10) and then clearly. Rounds are worth 1 sticker or 5 stickers, set by the program from a schedule fixed before the session; participants never choose it. The session is 48 rounds. High-stake rounds are shown at mist 7 "to make them challenging"; low-stake rounds at mist 3. The same eight pictures are used throughout; the study does not count how often each picture has been predicted before. A small side picture is shown every round and its recurrence as a prediction is recorded. Coders work blind from an export with no condition fields. Expected result: more repetition after 5-sticker rounds.
 
-Name: ______________________   Date set: ________   Due: ________
+For the rule cards: a 1-sticker round is E = 2 and a 5-sticker round is E = 7 (classroom convention, as Convention 3); mist 5 or more is high ambiguity (Convention 5, classroom convention). Use the Convention 8 rule cards from your Lesson 21 printout.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Write one audit point from the uncertainty-only side, in four-part form.
 
-Write the sentence Lesson 21 ended on, from memory:
+## Task 2 (2 points)
 
-> "A design that answers all three is worth running."
+Write one audit point from the habit-based side, in four-part form.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Revise the design against all three attacks and state what changed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student revises against at least two attacks
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **Reconciling Conflicting Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which rival has the weakest case against this design? Give the reason in one or two sentences.

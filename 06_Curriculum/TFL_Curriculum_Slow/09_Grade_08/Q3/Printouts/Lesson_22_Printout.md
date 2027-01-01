@@ -1,214 +1,121 @@
-# Lesson 22 Student Printout — When An Assumption Fails
+# Lesson 22 Printout — When an Assumption Fails
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Part A.** A notice on the Larkfield Halt display: **‘Every train today stopped at Larkfield Halt.’** Take each piece of news on its own. What happens to the notice?
 
----
+(1) The 13:10 to Ashby ran straight through without stopping. ______________________
 
-## Today's question
+(2) The afternoon page of the stopping list is missing. The morning page shows every train stopping. ______________________
 
-**When An Assumption Fails: students trace what happens when an assumption turns out false?**
+(3) The station café closed early. ______________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **collapses** — Said of a claim that cannot be kept at all once an assumption fails.
+- **narrows** — Said of a claim that can be kept only in a smaller form once an assumption fails.
+- A claim still true exactly as worded **survives**.
 
-My first answer to today's question:
+**The consequence check** (classroom convention, not a manuscript value; use it the same way every time)
+1. With everything now known, is the claim still true exactly as worded? → **survives**.
+2. If not: do the new facts mark out a part where it still holds — the windows still seen or still trusted, or the cases where a condition it never stated is met? → **narrows**. Keep the claim's own words and write that limit in.
+3. Otherwise → **collapses**: the new facts show it false, or all of it lay in what was lost.
 
-____________________________________________________________
+Guard rails: a limit chosen only to rescue the claim does not count. Changing the claim's words (‘exactly twice’ → ‘at least twice’) makes a new claim, not a narrowed one.
 
-____________________________________________________________
+**Sampling rule (ii)** (classroom convention, not a manuscript value): a gap shorter than the sampling interval may be missed.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Why lost or untrusted windows matter in TFL:**
+- "For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle." (Core 3.3)
+- "The active simulation must remain identifiable so later cycles can be compared against it." (Core 3.4, "Simulation coding" row)
 
-Why:
+## Worked example
 
-____________________________________________________________
+**Part B — fully worked.** Quinn Abara's **full record**, Larkfield Halt (Sim A: ‘the 07:52 will arrive on time’). Her log sampled every 5 windows from window 5; those windows are in bold.
 
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Every claim anywhere is standing on something."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A claim that narrows to a smaller population when the assumption fails.
-
-| Step | What I write |
+| Windows | Sim(t), window by window |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1–10 | A A A A **A** A A A A **A** |
+| 11–20 | A A — — **—** — A A A **A** |
+| 21–30 | A A — — **A** A A A A **A** |
+| 31–40 | A A — — **—** — — A A **A** |
 
-Why this is a valid example:
+A in 29 windows; gaps in 13–16 (4 windows), 23–24 (2) and 33–37 (5); returns at 17, 25 and 38. The gap in 23–24 lies between the samples at 20 and 25: the log missed it. **The assumption ‘the log caught every gap’ has failed.**
 
-____________________________________________________________
+| Pim's claim | Check against the full record | Outcome |
+|---|---|---|
+| (1) ‘Quinn's simulation came back exactly twice.’ | three returns (17, 25, 38); nothing lost | **collapses** |
+| (2) ‘It came back at least twice.’ | three returns | **survives** |
+| (3) ‘Every break was under 5 windows.’ | the break in 33–37 is 5 windows; the whole record is seen | **collapses** |
+| (4) ‘It came back exactly twice in the sampled windows.’ | A at 10, dash at 15, A at 20; A at 30, dash at 35, A at 40 | **survives** |
+| (5) ‘A was active in most of the morning.’ | 29 of 40 windows | **survives** |
 
-## Guided practice
+Not a narrowing: ‘(1) narrows to “at least twice”’. That changes the claim's words, so it is a new claim.
 
-### Example one
+**Part C — partly completed.** Marek Doyle, Larkfield Lock, Saturday. Sim A: ‘the *Heron* will come round the bend next’. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale (classroom convention, not a manuscript value).
 
-The case: A claim that collapses entirely.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | an engine note from the north | A | agrees | 5 |
+| 2 | mist on the water at the bend | A | unclear | 5 |
+| 3 | the Ashby keeper radios: the *Heron* has stopped at the water point | A | contradicts | 6 |
+| 4 | Marek winds the gate paddles shut | — | — | 3 |
+| 5 | an engine note again from the north | A | unclear | 5 |
+| 6 | a horn beyond the willows | A | agrees | 6 |
+| 7 | ripples reach the lock gate | A | unclear | 6 |
+| 8 | a dog barks on the towpath | A | unclear | 6 |
+| 9 | a canoe club's trailer pulls into the car park | A | unclear | 5 |
+| 10 | a hire boat, not the *Heron*, rounds the bend | A | contradicts | 6 |
+| 11 | the hire boat's crew wave | A | unclear | 6 |
+| 12 | an engine note from the north | A | agrees | 6 |
 
-What was there before: ____________________________________________________________
+*The news.* One volunteer coded Sim(t) for windows 1–8. A second volunteer coded windows 9–12, and afterwards said she had written A for anything Marek said about boats, the *Heron* or not. Nothing else on the sheet is in doubt.
 
-What happened: ____________________________________________________________
+| Claim (from the lock's notice board) | Still true as worded? What part do the new facts mark out? | Outcome (and narrowed claim) |
+|---|---|---|
+| (a) ‘Marek's simulation was active in every window from 5 to 12.’ | windows 5–8 trusted, all A; 9–12 untrusted | narrows: ‘Marek's simulation was active in every window from ___ to ___.’ |
+| (b) ‘It was let go after the contradiction in window 3 and came back at window 5.’ | | |
+| (c) ‘It was kept after the contradiction in window 10.’ | | |
+| (d) ‘It came back once on Saturday.’ | | |
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+Frame:
 
-The case: An assumption failure treated as automatically fatal.
+> Still true as worded? ______. Do the new facts mark out a part where it holds? ______. So it ______. Narrowed claim: ‘______’.
 
-Is this an example of today's idea?    YES  /  NO
+## On your own
 
-What is missing:
+**Part D.** The Clock Tower Friends' newsletter wrote four claims about Hester Vale's Wednesday chime simulation (Sim A: ‘the 3 o'clock chime will stick on the second stroke’) from her log, sampled every 3 windows from window 3:
 
-____________________________________________________________
+| Window | 3 | 6 | 9 | 12 | 15 |
+|---|---|---|---|---|---|
+| Sim(t) | A | — | A | A | A |
 
-What would have to change for it to count:
+Then Hester's full sheet was found. Windows 1 and 2 are smudged and cannot be read:
 
-____________________________________________________________
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | ? | ? | A | A | A | — | A | A | A | — | — | A | A | A | A |
 
-## My own work
+| Newsletter claim | Window evidence | Outcome (and narrowed claim) |
+|---|---|---|
+| (a) ‘Hester's simulation came back exactly once.’ | | |
+| (b) ‘It was active in every window from 12 to 15.’ | | |
+| (c) ‘It was active in every window from 7 to 12.’ | | |
+| (d) ‘It was active in every window from 1 to 5.’ | | |
 
-**Instructions.** For three claims, state what survives if the weakest assumption fails.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Which assumption of the newsletter failed? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Claim: ‘Elif's frost simulation was active in every window from 1 to 10.’ News: the page with windows 6–10 is lost; windows 1–5 all show A. Survives, narrows or collapses? Write what is left.
 
-____________________________________________________________
+______________________________________________
 
-2. Give one example of your own.
+2. Then the lost page is found: window 8 shows —. What happens to the original claim now?
 
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some claims survive. Some collapse entirely."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 22 | Student Printout
+______________________________________________

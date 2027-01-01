@@ -1,214 +1,85 @@
-# Lesson 4 Student Printout — Mapping Other People's Moments
+# Lesson 4 Printout — What E Does Not Do
 
-**Grade 6** · Naming The System · **Quarter 1**
+**Grade 6** · Naming The System · **Quarter 1** · **45 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+| | Friday's practice shoot-out, same striker, her third kick | Saturday's final kick |
+|---|---|---|
+| Input(t) | her hips open to the left as she runs in | her hips open to the left as she runs in |
+| Minfo(t) | she shot left in both earlier kicks | she shot left in both earlier kicks |
+| Sim(t) | the ball will go to my left | the ball will go to my left |
+| E(t) | low | high |
 
-## Today's question
+E(t) is recorded as low / medium / high (classroom convention, not a manuscript value).
 
-**Mapping Other People's Moments: students map a described moment they did not experience?**
+In which kick did Bram expect the ball to go left? __________ What could the difference in E(t) change? ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **integration input** — one of the three things combined into F(t): Input(t), Minfo(t) and Sim(t).
+- **E(t)** — the affective intensity of the current window; it affects whether Sim(t) carries into the next window and adds nothing to what F(t) contains.
+- **persistence** — a simulation staying active from one window into the next.
 
-My first answer to today's question:
+E(t) is a **gate**, not an **ingredient**.
 
-____________________________________________________________
+## Source box
 
-____________________________________________________________
+1. Core 2.1, first table, E(t) row, Role: "Persistence control only — not an integration input"
+2. Core 2.1, second table, Integrated current state row: "The current state reflects the best available integration of input, memory, simulation, and affect."
+3. Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
+4. Core 2.5: F(t) = Integration[Input(t), Minfo(t), Sim(t)] — "Affective state is deliberately absent from this relation." Separate rule: Persistence of Sim(t) into the next cycle depends on E(t).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+| Question | Practice kick (E low) | Final kick (E high) |
+|---|---|---|
+| What does Sim(t) say? | the ball will go to my left | the same |
+| What does F(t) contain? | hips opening left, she shot left twice, ball to the left expected — set to dive left | the same — E(t) adds nothing |
+| What can the difference in E(t) affect? | the expectation is more likely to fade before the next moment | the expectation is more likely to stay active into the next moment |
 
-____________________________________________________________
+Not an example: "Bram was so tense that he predicted left." Corrected: Bram expected left because of what he saw and remembered; his high E(t) affects whether that expectation stays active into the next window, not what it says (Core 2.3).
 
-## Words I need today
+## Practice
 
-**Input(t)** — sensory evidence available in the current window.
+Ines on two mornings.
 
-My own example: ____________________________________________________________
+| | An ordinary Tuesday | The morning of the Harbour Fair, queue out of the door |
+|---|---|---|
+| Input(t) | timer reads 31 minutes; crust golden | timer reads 31 minutes; crust golden |
+| Minfo(t) | recipe card says 32–34 minutes | recipe card says 32–34 minutes |
+| Sim(t) | the loaves will be ready in about two minutes | the loaves will be ready in about two minutes |
+| E(t) | low | high |
 
-**Minfo(t)** — retrieved memory content active in the window.
+1. Both mornings have the same ______________, ______________ and ______________, so F(t) is ______________.
+2. Only ______________ is different.
+3. That difference can affect whether ______________________________ stays active into ______________.
+4. It cannot change what ______________ says or what ______________ contains.
 
-My own example: ____________________________________________________________
+## On your own
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+Wren at the Mill Road crossing. Mark each statement **OK** or **Flawed**. Rewrite each flawed one correctly.
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "E(t) decides survival, not content. Most important sentence this year."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Sim(t) supported by a line in the account.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An E(t) supported by a described reaction.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A Minfo(t) invented because the account does not mention memory.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Map four described moments to all five variables.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Statement | OK or Flawed | Rewrite if flawed |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Wren's fear made her expect the light to turn red. | | |
+| 2 | Because Wren's E(t) was high, her expectation "red before the line" was more likely to stay active into the next window. | | |
+| 3 | F(t) = Integration[Input(t), Minfo(t), Sim(t), E(t)] | | |
+| 4 | Wren's E(t) was high, so her F(t) contained "danger". | | |
+| 5 | If Wren's E(t) had been low, her expectation would have said something different. | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Use the source box: do passages 1 and 2 agree about affect and the integrated state? Which rule does our class follow, and why?
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Is E(t) an integration input? Section: ______________
+2. Same Input(t), Minfo(t), Sim(t); different E(t). What can differ? ______________________________
+3. Correct this: "Kofi was so nervous he expected a let."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can do it for other people, from what they tell you."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 4 | Student Printout
+______________________________________________________________________

@@ -1,214 +1,68 @@
-# Lesson 12 Student Printout — Ranking The Guarantees
+# Lesson 12 Printout — Permitted Adaptations
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A football league's rule book allows clubs to choose their kit colours, their ball brand and their pitch length (within limits). It forbids removing the goalkeeper or the offside rule.
 
----
+A club proposes: *Our goalkeeper will wear a red shirt and will be allowed to stand anywhere, including up front, with no goalkeeper rules at all.*
 
-## Today's question
+Allowed? Why? ______________________________
 
-**Ranking The Guarantees: students rank guarantees by how exposed they are?**
+## Key idea
 
-## What I think before the lesson
+> "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings. Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." (Core 4.6)
 
-Answer this **before** your teacher explains anything.
+A **permitted adaptation** is a change Core 4.6 allows (task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, signal-processing settings).
 
-My first answer to today's question:
+**Ruling card**
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You have just written the beginnings of falsification tests."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Exclusive gating ranked most exposed with a reason.
-
-| Step | What I write |
+| Permitted (7 categories) | Not permitted if it eliminates … (6 elements) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| task materials | fixed temporal windows |
+| feature mappings | content-identifiable simulation |
+| retrieval functions | affective persistence |
+| parameter values | belief-constrained retrieval |
+| coding labels | contradiction-driven updating or suppression |
+| equivalent measurement channels | meaningful comparison against simpler alternatives |
+| signal-processing settings | |
 
-Why this is a valid example:
+**Three steps for every ruling:** (1) Which permitted category? (2) Does it eliminate any protected element? (3) Ruling: permitted (category) or not permitted (element eliminated). If step 2 finds an element, the ruling is *not permitted*, even if step 1 found a category.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+**Proposal 1 (Team Amber).** Change the persistence threshold from E(t) ≥ 4 to E(t) ≥ 5.
 
-### Example one
+| Step | |
+|---|---|
+| 1. Category | parameter values (both thresholds are classroom conventions; Core 2.5 names a persistence threshold with no value) |
+| 2. Element eliminated? | none: E(t) still decides carry-over |
+| 3. Ruling | **Permitted (parameter values)** |
 
-The case: A guarantee ranked low because violations are hard to detect.
+**Careful — Team Silver.** New retrieval rule: whatever the weather, look up only the most recent weekday, ignoring any belief prior. Step 1: retrieval functions. Step 2: eliminates belief-constrained retrieval. Ruling: **not permitted.**
 
-What was there before: ____________________________________________________________
+## Practice
 
-What happened: ____________________________________________________________
+The invented Northgate school teams are adapting the classroom model to describe a bus-stop announcer's expectation of whether the number 12 bus will be late.
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A ranking by how central each guarantee seems.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rank all guarantees by exposure and justify the top two.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Proposal | Permitted category (if any) | Element eliminated (if any) | Ruling |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2. Rename Sim(t) the "forecast card" on all worksheets. | | | |
+| 3. Drop the contradiction step: when the arrival board shows the bus is on time, nothing happens to the active forecast; it only fades. | | | |
+| 4. Mark the end of each window with a stopwatch instead of a bell and a tally sheet; windows stay the same length. | | | |
+| 5. Let each trial use windows of any length, decided on the spot by whoever is running it. | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Proposal | Permitted category (if any) | Element eliminated (if any) | Ruling |
+|---|---|---|---|
+| 6. Report only how closely the model's forecasts match the timetable data; do not compare it with any simpler account. | | | |
+| 7. Replace the memory lookup table: retrieve the three past days with the most similar weather; when the weather reading is unclear, the belief prior (*rain means lateness*) decides which of the three counts most. | | | |
+| 8. Smooth the recorded forecast values with a three-window moving average before plotting them. | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The most exposed one is where the framework fails first, if it fails."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 12 | Student Printout
+1. Feature mapping: count each 2 minutes of lateness as 1 point on the 0–10 scale, capped at 10. Ruling and category? ______________________________
+2. Store the forecast only as "worried" or "not worried"; which bus outcome was expected is not recorded. Ruling and reason? ______________________________

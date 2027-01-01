@@ -1,214 +1,81 @@
-# Lesson 26 Student Printout — Joining And Leaving
+# Lesson 26 Printout — After The Last Row
+**Grade 4** · Carry Forward · **Quarter 4** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Theo is reading in the Fernhill library. He turns to the last page and reads the words "The End". The librarian calls, "Closing in five minutes!" That is where the story ends. Here is the last row of Theo's trace:
 
----
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 4 | one chapter left | the words "The End" on the last page; the librarian calls "Closing in five minutes!" | ? (the story does not say) | ? (the story does not say) | "The End — I've finished the book, and the library's closing." |
 
-## Today's question
+A pupil writes a moment 5: "Theo walks home and tells his friend how the book ends."
 
-**Joining And Leaving: students recognise that a trace samples a continuing process?**
+Which part of that moment 5 could you point to in the story? _______________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A trace stops because the story stops. In TFL's idea, the loop keeps turning: there is a next moment, and it starts from what the last moment hands on.
 
-My first answer to today's question:
+Our class rule for the **after row**: draw it with a dashed border and label it *after the trace*. Its Handed on is a specific thing from the last row's Right now. Notices, Remembers, Expects next and Right now are all "? (the story does not say)".
 
-____________________________________________________________
+The after row is not a moment of the trace, because the story does not describe it. That is the only place a Right now can be "?".
 
-____________________________________________________________
+## Worked example — Theo's after row
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| *after the trace* | I've finished the book | ? (the story does not say) | ? (the story does not say) | ? (the story does not say) | ? (the story does not say) |
 
-Why:
+"The library's closing" or "The End" would also pass as the Handed on. "He puts the book on the returns trolley" in Notices would be invented.
 
-____________________________________________________________
+## Practice — Noor's after row (together)
 
-## Words I need today
+On Friday afternoon Noor is watering the tomato plants in the Fernhill Primary garden. (Earlier, in rows 1–4, she filled the can at the outside tap and watered the first two grow-bags.) She moves to the third grow-bag. The soil is cracked and dry. She remembers the garden club notice: "Tomatoes need water every day in hot weather." "This one needs two cans," she thinks. She pours two full cans. The water sits in puddles on top before it slowly soaks in. Through the open staffroom window she hears the radio weather forecast: heavy rain on Saturday night. "No watering needed on Monday, then," she thinks. Then she spots a split tomato on the lowest bunch of the third plant. She remembers a garden club poster from last summer: tomatoes can split when dry soil suddenly gets soaked. "One has split already. After Saturday's heavy rain, more will split," she thinks. That is where the story ends.
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 5 | the second grow-bag is watered | the third grow-bag's soil is cracked and dry | garden club notice: tomatoes need water every day in hot weather | this bag will need two cans | "The third bag is cracked dry — it needs two cans." |
+| 6 | two cans | two full cans poured; the water puddles, then slowly soaks in | ? (the story does not say) | ? (the story does not say) | "Two cans in — the water is soaking in slowly." |
+| 7 | the water is soaking in slowly | radio forecast: heavy rain on Saturday night | ? (the story does not say) | no watering needed on Monday | "Heavy rain on Saturday night — no watering needed on Monday." |
+| 8 | heavy rain on Saturday night | a split tomato on the lowest bunch of the third plant | last summer's poster: tomatoes can split when dry soil suddenly gets soaked | more tomatoes will split after Saturday's heavy rain | "One has split already; after Saturday's heavy rain, more will split." |
 
-My own example: ____________________________________________________________
+Noor's after row:
 
-**inherit** — what the new moment receives from the one before it.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| *after the trace* | | | | | |
 
-My own example: ____________________________________________________________
+For each cell: "We can / cannot write this cell because ______________________."
 
-**chain** — a run of moments each beginning from the one before.
+## On your own
 
-My own example: ____________________________________________________________
+Cover the story and the table below row 6. Pretend the story stopped after row 6. Write the after row.
 
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| *after the trace* | | | | | |
 
-## Follow-along notes
+Now uncover row 7. Could you have written row 7's Notices from row 6? Why or why not?
 
-Last lesson ended on this sentence: "It is a loop you joined partway through."
+_______________________________________________________________
 
-Today's idea, in my teacher's words:
+Which cell of your after row does row 7 agree with? ______________________
 
-____________________________________________________________
+**The two edges of a trace.** Fill the two blank cells (think back to Lesson 10).
 
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student estimating hundreds of moments between their eight rows.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student naming something that happened between two rows.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that the eight rows captured the whole episode.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Estimate the true length of the chain their eight rows sampled.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| | Top edge: row 1 | Bottom edge: the after row |
+|---|---|---|
+| Handed on | from before the trace: what the story says happened just before, or ? | known: a specific thing from the last row's Right now |
+| Notices, Remembers, Expects next | ______________________ | ? |
+| Right now | ______________________ | ? |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Pretend Noor's story stopped after row 5.
 
-____________________________________________________________
+1. Write the after row's Handed on. ______________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You sampled it. You did not capture it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 26 | Student Printout
+2. Which cells of that after row must be "?"? ______________________________

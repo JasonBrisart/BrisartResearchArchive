@@ -1,83 +1,73 @@
-# Lesson 24 Student Printout: What Was Actually Communicated? - Review
+# Lesson 24 Printout — Making a Role Map
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+The *Kettle Square Gazette* printed: "Marisol is loud." · "Marisol is quiet."
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+Can both be true? ______ Why? ______________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- A **role map** is a chart of one character's settings, roles, and the story line that shows each one.
+- Columns: **Setting · When · Role · Story line(s) · What others expect there**.
+- A row needs a line that shows a role.
+- A new setting gets a row marked **no record yet**.
+- "What others expect there" comes only from a character's words, said before. Otherwise write **not told**.
 
-## Follow-along notes
+## Marisol's Week
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+1. Tuesday, 6:00 pm, Kettle Square Choir: Marisol stood with the altos in the back row.
+2. Mr Finch said, "Altos, sing softly when I raise my hand."
+3. At 6:20, Mr Finch raised his hand. Marisol sang softly.
+4. The choir finished at 7:00.
+5. Friday, 8:15 am, Kettle Square School gate: Marisol stood next to Mrs Oakes, the crossing guard, holding the Stop sign.
+6. Mrs Oakes said, "I expect my helper to hold the sign up until every child is across."
+7. Marisol held the sign up until the last duckling reached the gate at 8:44.
+8. Saturday, 9:00 am, Saturday Market: Marisol rang the market bell loudly.
+9. At 12:00, she rang it again.
+10. Old Fennick said, "Thank you, Marisol — they heard that at the far end."
+11. Notice on the library door: "From next Wednesday, Marisol will help Mr Lark at Story Hour."
+12. On Sunday, Marisol walked past the Kestrels practice in Kettle Square Park.
 
-## Worked example : we do this together
+## Worked example and practice — the role map
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Line __ shows Marisol is the ______ in ______. Others expect ______ (line __) / not told.
 
-## Guided practice
+| Setting | When | Role | Story line(s) | What others expect there |
+|---|---|---|---|---|
+| Kettle Square Choir | Tuesday 6:00–7:00 pm | alto | lines 1, 3 | Mr Finch: "Altos, sing softly when I raise my hand." (line 2) |
+| | | | | |
+| | | | | |
+| | | | | |
 
+Not a row: "Kestrels practice · Sunday · watcher · line 12 · not told." (Line 12 shows no role.)
 
+## On your own
 
-### Example one
+1. Fill the row for line 11 in the map above.
+2. Does line 12 get a row? ______ Why? ______________________________
+3. Repair the labels using the map (setting, time, what happened, line):
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+"Marisol is loud." → ______________________________________________
 
-### Example two : this one is different
+"Marisol is quiet." → ______________________________________________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+4. The two labels contradict each other. Do your two repaired sentences? Why?
 
-## My own work
-
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+13. Thursday, 4:00 pm, Kettle Square Hall: Ms Quill said, "Marisol, please ring the hand bell to start drum class." Marisol rang it.
 
-## Carry forward
+1. Write the role map row.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Setting | When | Role | Story line(s) | What others expect there |
+|---|---|---|---|---|
+| | | | | |
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Is Ms Quill's line an expectation or a response? Why? ______________________________

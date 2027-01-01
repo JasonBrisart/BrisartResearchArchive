@@ -1,79 +1,23 @@
-# Lesson 11 Homework — Violating A Guarantee
+# Lesson 11 Homework — Five Defining Conditions
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 11 — Violating A Guarantee · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented model describes the operator at Marlow Signal Box, who forms an expectation each morning about whether the 7:15 goods train will be held at the signal. The base model is the classroom model: cycles, an identifiable expectation, carry-over if E(t) ≥ 4 (classroom convention), E(t) falling by 1 per cycle when not reinforced (classroom convention), a belief prior, and a contradiction step.
 
-Name: ______________________   Date set: ________   Due: ________
+The five defining conditions (Core 3.4): bounded cycles · distinguishable simulation content · affective persistence · belief-constrained interpretation under ambiguity · the possibility of contradiction-driven revision or release.
 
----
+## Task 1 — Three variants (3 points)
 
-## 1. Recall *(1 point)*
+For each variant write the condition lost (or "none"), and whether it is still TFL, with one sentence of reason.
+- **M1.** The expectation is worked out once, when the operator arrives at 6:30, and then held unchanged until the 7:15 has passed; nothing is recomputed or carried from one cycle to another, because there is only the one.
+- **M2.** The model keeps only a running total of how many mornings this month the operator has expected a hold; what any single morning's expectation was is not stored.
+- **M3.** E(t) falls by 2 per cycle instead of 1 when not reinforced.
 
-Write the sentence Lesson 11 ended on, from memory:
+## Task 2 — A threshold calculation (1 point)
 
-> "You have just written the beginnings of falsification tests."
+A variant sets the threshold at E(t) ≥ 7. Over three cycles E(t) = 9, 7, 5. Out of which cycles is the expectation carried? Out of which would it be carried at the classroom threshold of 4?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — The odd one out (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Map four guarantees to what would be observed if they hold and what would violate them.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces four genuine violating observations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Ranking The Guarantees**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which defining condition has no row in the Core 3.4 structural-requirements table?

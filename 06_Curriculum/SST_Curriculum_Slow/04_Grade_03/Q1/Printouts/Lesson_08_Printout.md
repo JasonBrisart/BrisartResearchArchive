@@ -1,83 +1,69 @@
-# Lesson 8 Student Printout: Record What Happened - Review
+# Lesson 8 Printout — Two Notebooks, One Morning
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+Dot and Marisol were both there when Marisol rang the 9:00 bell. Which record tells us more exactly what happened?
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+| Dot's notebook | Marisol's notebook |
+|---|---|
+| 9:00 The crowd clapped. | 9:00 Four animals clapped. The others kept setting up their stalls. |
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- A **correction** is fixing a record by drawing one line through the old words, writing the new words beside them, and saying why.
+- **Correction rule (classroom convention, not from SST):** "Draw one line through the old words so they can still be read. Write the new words beside them. Write why, and when you fixed it."
+- Which record is more exact? Look for: **how many** · **who or which** · a **checked time**. Not "whose job it is".
+- If neither is more exact, write both and "The two records disagree."
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+> 9:00 ~~The crowd clapped.~~ Four animals clapped. The others kept setting up their stalls. *(Checked with Marisol's notebook at 9:20.)*
 
-## Worked example : we do this together
+✓ one line, old words readable · ✓ new words beside them · ✓ why and when
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not fair: rubbing out "The crowd clapped." and writing "Four animals clapped." in the same place. Nobody can see what changed.
 
-## Guided practice
+## Practice
 
+| Dot's notebook | Tobias's sales slip |
+|---|---|
+| 9:30 Tobias sold 3 blue stones. | 9:30 Sold 2 green stones and 1 blue stone. |
 
+| Question | Dot's notebook | Tobias's slip |
+|---|---|---|
+| How many? | | |
+| Which stones? | | |
+| Written by someone at the sale? | | |
 
-### Example one
+______'s record is more exact because it says ________________________.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Write Dot's corrected line:
 
-### Example two : this one is different
+____________________________________________________________________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+| Dot's notebook | Marisol's notebook |
+|---|---|
+| 10:00 The fountain switched on. | 10:05 The fountain switched on. I checked the town clock. |
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Which is more exact? __________ Why? ______________________________
 
-### My work is complete when
+Write Dot's corrected line:
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+____________________________________________________________________
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tick: one line, old words readable ☐ · new words beside them ☐ · why and when ☐
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Dot fixed a line like this:
 
-## Carry forward
+> 9:00 ▓▓▓▓▓▓▓▓ Four animals clapped.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. What did Dot do wrong with the old words? ______________________________
+2. What is missing at the end of the line? ______________________________

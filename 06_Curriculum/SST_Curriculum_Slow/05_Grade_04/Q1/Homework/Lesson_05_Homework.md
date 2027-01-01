@@ -1,37 +1,31 @@
-# Lesson 5 Homework: Match, Mismatch, or Insufficient Information - Audit
+# Lesson 5 Homework — The Suggestion Jar
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**The two questions (classroom convention):** "When nobody recorded, write 'not recorded' — never 'no' or 0. Before reading a zero, ask: Could anyone respond? Was anyone recording?"
 
-## 1. Recall *(1 point)*
+Labels: **response recorded** · **no response when people could respond** · **nobody could respond** · **not recorded**
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mr Okoye looks after lost property at a sports centre. He put a jar on the front desk. The sign said: "Ideas for the lost-property cupboard? Write them here." He counts the notes at 4:00 each day.
 
-## 2. The task *(2 points)*
+> - **Monday:** The front desk was shut all day for painting. The jar was inside. He counted 0 notes.
+> - **Tuesday:** The desk was open. He counted 5 notes.
+> - **Wednesday:** Mr Okoye was at a training day. Nobody checked the jar.
+> - **Thursday:** The desk was open all day. He counted 0 notes.
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 1 — Label each day (4 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Day | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Monday | |
+| Tuesday | |
+| Wednesday | |
+| Thursday | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Fix the entry (1 point)
 
+A helper wrote: **"Wednesday: 0 ideas."** Write the right entry and say why.
+
+______________________________________________

@@ -1,228 +1,81 @@
-# Lesson 29 Student Printout — Explaining Measurement
+# Lesson 29 Printout — Critiquing a Study Report
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## The report (invented organisation, invented data)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Glasshouse Learning Centre — *Puzzle study confirms that emotion drives persistent thought***
 
----
+> ¶1 Sixteen learners (G01–G16) completed picture-completion puzzles over 12 sessions at the Glasshouse Learning Centre. Before each piece was revealed, learners wrote which piece they expected (for example ‘blue corner 3’). Puzzles were worth 1 star or 5 stars. The 5-star puzzles were the hardest in the set, with most of the picture hidden.
+>
+> ¶2 After each answer was revealed, learners rated how strongly they had felt about the puzzle from 0 to 10. Ratings of 6 or more were counted as high emotion.
+>
+> ¶3 We analysed the 9 sessions that tutors had marked as interesting.
+>
+> ¶4 After looking through the prediction sheets, we defined persistence as any later prediction of a piece from the same corner of the picture, because this showed the clearest pattern.
+>
+> ¶5 Persistence runs averaged 3.1 after high-emotion puzzles and 1.4 after low-emotion puzzles. Simulation strength was therefore measured directly: it was more than twice as high after high-emotion puzzles.
+>
+> ¶6 Because these results fit TFL, they confirm that emotion drives persistent thought in everyone.
 
-## Today's question
+## Opening problem
 
-**Explaining Measurement: students explain why measurement is hard here to somebody else?**
+Read only the title, ¶5 and ¶6. If the numbers in ¶5 are accurate, does the title follow? Why or why not?
 
-## What I think before the lesson
+________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+For every flaw: **where** it is · **mechanism** (how it could produce or inflate the result on its own) · **fix**. Then say what the data *do* support, at the rung they license.
 
-____________________________________________________________
+Checklist (lesson): intensity independent of the outcome? (5) · persistence rule fixed first? (6) · ambiguity held constant? (7) · rivals given a chance? (11–14) · what else changed? (17) · which records kept? (19) · coder blind? (20) · "strength" used as Core 5.1 allows? (4) · reach? (27)
 
-____________________________________________________________
+Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior."
+Exploratory 5.0: "Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed".
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example — Flaw 1 (¶2)
 
-Why:
+- **Flaw:** intensity rated after the reveal (contaminated measure).
+- **Mechanism:** a learner who has just seen their prediction come true, or has just repeated it, may rate the puzzle higher because of that; ratings then track the outcome by construction.
+- **Fix:** use the stars, fixed before the puzzle, as the intensity record; collect a manipulation-check rating after the stars are shown and before any piece is revealed.
 
-____________________________________________________________
+**Non-example:** ‘The study is unreliable because it was done at a learning centre, not a real lab, and the learners were probably not trying very hard.’ No paragraph, no mechanism, no record — a complaint, not a critique.
 
-## Words I need today
+## Practice and on your own — the critique table
 
-**testability constraint** — the framework applies only where all variables can be measured.
+| # | ¶ | Flaw | Mechanism | Lesson or section | Fix |
+|---|---|---|---|---|---|
+| 1 | 2 | (worked above) | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| 7 | | | | | |
 
-My own example: ____________________________________________________________
+Rows 2–4 with the class; rows 5–7 on your own.
 
-**operationalise** — specify how a variable will actually be measured.
+## On your own — the correction (no more than 150 words)
 
-My own example: ____________________________________________________________
+Frame: *What the report claimed · what the study cannot show, and why · what the data do support, at rung 1 · what that does not show.*
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
+________________________________________________
 
-My own example: ____________________________________________________________
+________________________________________________
 
+________________________________________________
 
-## Follow-along notes
+________________________________________________
 
-Last lesson ended on this sentence: "That is what an honest result looks like."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An explanation naming the four Sim(t) failure modes.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A listener asking why self-report is used at all.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An explanation presenting measurement as routine.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Explain to a buddy; record the hardest question.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Word count: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Give the mechanism, not just the name: why does analysing only "interesting" sessions matter here?
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Which two passages, one from each edition, correct ¶5's "measured directly"?
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most people assume measurement is the easy part."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 29 | Student Printout
+   ________________________________________________

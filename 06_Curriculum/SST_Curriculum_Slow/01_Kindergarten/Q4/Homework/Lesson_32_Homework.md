@@ -1,37 +1,14 @@
-# Lesson 32 Homework: A Careful Story Ending - Review
+# Lesson 32 Home Play — Sam and Teddy's Hiding Game
 
-**01_Kindergarten** · Quarter 4 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child, to celebrate the end of the year.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, and three paper cards the child can mark however they like: a cloud (someone's guess), an eye (the story showed it), a question mark (we don't know yet).
 
-## 1. Recall *(1 point)*
+**Play (the grown-up tells it; the child lays a card at each step):**
+1. Sam says, "I think Teddy will hide behind the curtain." — the child lays the cloud.
+2. Teddy hides under the table. — the child lays the eye.
+3. Sam guesses again: "Under the table — because that's where he hid." Then Teddy asks, "Shall we play again tomorrow?" — and the story stops. — the child lays the question mark.
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+There are no answers to check. Children used these three cards all year; this is just for fun.

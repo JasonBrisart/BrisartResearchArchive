@@ -1,39 +1,48 @@
-# Lesson 3 Activity Sheet: Before the Reveal - Compare
+# Lesson 3 Printout — Show Exactly What Bo Did
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** Cut out the copy-strip cards. Lay them out one card per move, in order, as each reply is named. Children copy with their bodies; they never read the cards. You say the key idea exactly.
 
-## Before we start : ask this
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-What does the story say first? Show or say your first answer.
+Bo does something back. Can we copy it exactly — the same moves, the same number, the same words?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"What happened is only what we saw or heard — nothing added."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Worked example — copy strip (4 cards)
 
-## Do this together
+| 1 | 2 | 3 | 4 |
+|---|---|---|---|
+| [Picture: Bo putting a paper hat on his head] | [Picture: Bo nodding — one curved line under his chin] | [Picture: Bo nodding — one curved line under his chin] | [Picture: Bo's mouth with small, soft sound lines: a quiet "Thank you"] |
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes.
+Non-example: Gus's retelling ("put the hat on and danced"). [Picture: Gus wiggling, with a big cross beside him]
 
-Before card: __________________  After card: __________________
+## Practice — copy strip (2 cards)
 
-## Was it what you thought?
+| 1 | 2 |
+|---|---|
+| [Picture: Bo handing over a paper leaf] | [Picture: Bo's paw tapping the leaf, one tap mark] |
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## On your own — copy strip (2 cards)
 
-## Tell somebody
+| 1 | 2 |
+|---|---|
+| [Picture: Bo stamping one foot, one stamp mark] | [Picture: Bo with big sound lines: "Ta-da!"] |
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## Exit ticket
 
-## Say it back
+Bo pats his tummy once and says "Yum!" (no cards; the child copies). Gus's version: two pats, "Yum", a jump. The child points out the extra pat and the jump.
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## Adult notes
+
+| Child | Number of moves exact | Words exact (and how they sounded) | Order exact | Spotted the added move | What the child said or did |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

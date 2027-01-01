@@ -1,83 +1,66 @@
-# Lesson 12 Student Printout: Avoid Reconstructing the Prediction Afterward - Transfer
+# Lesson 12 Printout — When the Story Does Not Say
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+> Issue 3 had Juniper's crossword: 10 clues in an 8 × 8 grid. Readers put answer cards in the puzzle box on the library door. By Friday there were 14 answer cards. 13 were correct. There was also one more card, with no name. It said: "Too easy! Make it harder."
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+What do we know for sure? ______________________________________________
 
-## Words I need today
+What are we just guessing? ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+**Three labels for statements (classroom convention):**
+- **the story shows it** — a line in the story says it;
+- **fair guess (a clue points to it)** — the story does not say it, but a clue in the story points to it;
+- **the story doesn't tell us** — no line says it and no clue points to it.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Unknown:** information this story has not supplied.
+**Fair guess:** something the story does not say, but a clue in the story points to it. Write it with "probably".
 
-## Worked example : we do this together
+"The story doesn't tell us" is a real answer.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| Statement | Label | Line or clue |
+|---|---|---|
+| 1. One reader wrote that it was too easy. | shows | the card: "Too easy!" |
+| 3. The card writer did the crossword. | fair guess | "Too easy!" — the writer probably tried it |
 
+**Not right:** "Statement 1 — doesn't tell us, because we don't know who wrote the card." The statement is about what was written. A line shows it.
 
+## Practice
 
-### Example one
+| Statement | Label | Line or clue (if any) |
+|---|---|---|
+| 2. All readers found it easy. | | |
+| 4. The card writer is older than Juniper. | | |
+| 5. Juniper will make the next one harder. | | |
+| 6. The card writer wants a harder crossword. | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+> **Monday morning.** A note was on the newsroom table. It said: "Who left the paint pots by the sink? Please wash them. — Mr P." Mr Pike is the school caretaker.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Design a four-column record and demonstrate a correction without hiding the original entry. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Statement | Label | Line or clue (if any) |
+|---|---|---|
+| (a) The note says paint pots were left by the sink. | | |
+| (b) Mr Pike wrote the note. | | |
+| (c) The note writer wants the pots washed. | | |
+| (d) Mr Pike is angry with the newspaper team. | | |
+| (e) Amara left the paint pots. | | |
+| (f) The pots were by the sink when the note was written. | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> On Friday a sticky note appeared on Felix's photo wall. It said: "Photos of the football pitch please!"
 
-## Carry forward
+Write **shows**, **fair guess** or **doesn't tell us**.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Someone asked for photos of the football pitch. ______________
+2. The note writer plays football. ______________
+3. The note writer had been to the photo wall. ______________

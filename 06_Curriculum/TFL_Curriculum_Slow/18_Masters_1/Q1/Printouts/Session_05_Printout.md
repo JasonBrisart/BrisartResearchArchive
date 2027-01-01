@@ -1,228 +1,89 @@
-# Session 5 Student Printout — Matching Claim Scale To Resolution
+# Session 5 Printout — Defined or Inferred?
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: copy both sentences exactly and underline the verb that differs.
 
----
-
-## Today's question
-
-**Matching Claim Scale To Resolution: students declare the scale their design can observe?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Your sampling interval sets a floor on what you can see."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A declaration excluding within-window mechanistic conclusions.
-
-| Step | What I write |
+| Core 5.1 | Exploratory 5.0 (first paragraph) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| | |
 
-Why this is a valid example:
+## The Ferry Board Task and Study FB-2 (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-____________________________________________________________
+A departures board shows a smudged destination; the participant predicts which of four harbours — Alder, Brack, Cray or Dunmore — the ferry will sail to. The smudge level sets ambiguity. Later, heavily smudged boards test whether reading drifts toward the earlier prediction.
 
-## Guided practice
+**FB-2:** N = 90, 16 boards each.
 
-### Example one
+- Persistence index: mean number of consecutive probes, from the first, naming the predicted harbour (strict rule). Reliability **.74**.
+- Bias index: proportion of later heavily smudged boards read as the predicted harbour, minus .25 (the chance rate with four harbours). Reliability **.66**.
+- Correlation across participants: **r = .12**, 95% CI [−.09, .32].
+- Composite filed before data: simulation strength = the sum of the two indices' z-scores, equal weights.
 
-The case: A named conclusion about window-level integration the design cannot support.
+## Key idea
 
-What was there before: ____________________________________________________________
+- **reflective reading** — treating simulation strength as one latent quantity that causes its indicators, so the indicators should correlate (fits Exploratory 5.0 "inferred from").
+- **composite reading** — treating simulation strength as defined by its indicators combined by a stated rule, so they need not correlate (fits Core 5.1 "described only through").
 
-What happened: ____________________________________________________________
+Pairing a reading with an edition is this course's reading of the wording; neither edition uses these terms. Never merge the wordings: *Core 5.1 says strength is inferred* is a misattribution.
 
-How they relate: ____________________________________________________________
+**What each reading predicts.** Reflective, one quantity S, no other shared source: r = λ_p × λ_b (positive); with equal loadings, λ² = r is the share of each indicator's variance S accounts for. Composite: any r is allowed; an equal-weight composite correlates √((1 + r)/2) with each part, so the weights decide what the composite means and must be fixed before data.
 
-### Example two — this one is different
+Core 5.1, second sentence: "Where neither of these remains visible, the notion loses its interpretive footing within the present account." This is not a zero.
 
-The case: A final line stating that the study has resolution limitations.
+## Worked example — FB-2 under both readings
 
-Is this an example of today's idea?    YES  /  NO
+| | Reflective reading (Exploratory 5.0 wording) | Composite reading (Core 5.1 wording) |
+|---|---|---|
+| What strength is | one quantity that causes both indices | the stated equal-weight sum |
+| What it predicts about r | clearly positive | nothing |
+| FB-2 numbers | ceiling √(.74 × .66) = .70; corrected .12/.70 = .17; upper CI corrected .32/.70 = .46; λ = √.12 = .35 (about 12% of each index's variance) | each index correlates √.56 = .75 with the composite |
+| Reading | weak evidence that one quantity drives both | no contradiction; meaning rests on prespecified weights |
 
-What is missing:
+**Non-example — Study FB-3** (Tarnwick; invented): N = 60, r = .48 (95% CI [.26, .65]). *The strong correlation validates our composite measure of simulation strength.* Wrong: a composite needs no correlation, so none can validate its definition; under the reflective reading, a shared source such as task attention or arousal could produce .48 as well.
 
-____________________________________________________________
+## Practice — auditing a draft
 
-What would have to change for it to count:
+Decide for each: licensed under the Core wording / licensed under the Exploratory wording / overclaim / misattribution. Rewrite any that fail.
 
-____________________________________________________________
+The two wordings side by side:
 
-## My own work
+| Core 5.1 | Exploratory 5.0 |
+|---|---|
+| "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior. Where neither of these remains visible, the notion loses its interpretive footing within the present account." | "Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed, and distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem." |
 
-**Instructions.** Write the resolution declaration ending with conclusions not licensed.
+Frame: This sentence relies on ______ (edition, section). Under that wording it may say ______.
 
-Use your own material. Do not use my examples or your teacher's.
+1. *Core 5.1 says simulation strength is inferred from recurrence and bias, so FB-2's weak correlation undermines the Core's measure.*
+2. *FB-2 shows that persistence and bias are different things, so simulation strength does not exist.*
+3. *Under the Exploratory Edition's wording, FB-2 gives weak evidence that one quantity drives both indicators (corrected r about .17; upper confidence limit, corrected, about .46).*
+4. *Under the Core Edition's wording, FB-2's strength score is a stated combination of two indicators that need not agree; the equal weights were fixed before data.*
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Sentence | Verdict | Rewrite (if needed) |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own — FB-2 day-2 follow-up (Tarnwick; invented)
 
-____________________________________________________________
+At the end of the first session, **27** of the 90 participants scored 0 on both indices for their final board. On day 2 everyone saw that board again, lightly smudged (high cue overlap), followed by probes. **8 of the 27** named their day-1 predicted harbour on a day-2 probe; **31 of the other 63** did.
 
-____________________________________________________________
+(a) Compute both reentry rates.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+(b) What did the day-1 zero mean under each edition's wording?
 
-____________________________________________________________
+(c) What do the 8 reentries show? Cite Core 3.2.
 
-### My work is complete when
+(d) Did the 19 who showed no reentry resolve their loops?
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(e) Write one bounded sentence under each edition.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Put it at the top of your protocol. Reviewers check whether your conclusions stay in it."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 5 | Student Printout
+1. Which edition says simulation strength "is described only through" its two strands, and which says it is, "at present, inferred from" them?
+2. Under the reflective reading with one quantity and equal loadings, two indicators correlate .25. What is each loading, and what share of each indicator's variance does the quantity account for?
+3. A composite's two parts correlate .02. Name one thing that is wrong with it and one thing that is not.

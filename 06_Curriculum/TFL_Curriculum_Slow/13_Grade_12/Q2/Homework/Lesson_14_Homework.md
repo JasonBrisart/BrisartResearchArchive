@@ -1,79 +1,22 @@
-# Lesson 14 Homework — Scope In Other Frameworks
+# Lesson 14 Homework — The Selby Courier Letters Page
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 14 — Scope In Other Frameworks · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Selby Courier (an invented local newspaper) printed two letters after a public talk about TFL. Use the passages on your Lesson 14 printout (Exploratory Abstract, Exploratory 1.0, Exploratory 5.0, Core 5.4, Core 5.2) and Lesson 1's definition of falsifiable.
 
-Name: ______________________   Date set: ________   Due: ________
+> Letter A: ‘TFL's own text says the loop creates our feeling of being conscious. So TFL has solved the problem of consciousness.’
+>
+> Letter B: ‘TFL contradicts itself about consciousness, so nothing it says can be trusted.’
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Write a reply to Letter A of no more than 80 words. Quote at least two passages, with sections.
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 2 (2 points)
 
-> "Some models state their limits. Many do not. Notice which."
+Write a reply to Letter B of no more than 80 words. Say where the tension actually lies, and why it does not make every TFL claim untrustworthy.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare three outside models' stated limits against TFL's.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares three outside models
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Defending A Rejection**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name the one passage that most directly shows Letter A overreaches, and say why it is that passage.

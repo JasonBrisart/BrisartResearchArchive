@@ -1,32 +1,16 @@
-# Lesson 27 Home Activity — Walking The Circle
+# Lesson 27 Home Play — Three Cushions
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "What happened gives you the next guess."
+You need: a soft toy (the guesser) and three cushions on the floor in a ring.
 
-## 2. Do this together
+1. Cushion 1 is "guess", cushion 2 is "find out", cushion 3 is "guess again". (This is how the class shows a guessing circle.)
+2. The child carries the soft toy to cushion 1. The grown-up says: "Teddy guesses the cupboard has the blue cup in it."
+3. Walk to cushion 2 and open a cupboard together to find out what is really there.
+4. Walk to cushion 3: "What does Teddy guess now?" Then carry the toy back to cushion 1 and go round once more.
 
-Today in class: small groups walk the triangle twice, saying a real thing at each spot.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You came back to the start. It goes round."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guesses. There is nothing to write down.

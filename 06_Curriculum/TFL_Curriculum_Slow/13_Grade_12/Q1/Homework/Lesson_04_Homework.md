@@ -1,79 +1,22 @@
-# Lesson 4 Homework — Absence Is Not Disconfirmation
+# Lesson 4 Homework — "The Night Pilot"
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 4 — Absence Is Not Disconfirmation · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+"The Night Pilot" is an invented radio play. Its main character, a harbour pilot, guides a cargo ship into port through a foggy night and expects, all the way, that the fog will lift before the harbour mouth. A reviewer wrote this paragraph about the play:
 
-Name: ______________________   Date set: ________   Due: ________
+> S1 ‘Before the voyage, the harbour board's notice is read out: if the ship arrives late, the pilot loses the harbour contract. The pilot's expectation that the fog will lift lingers from that moment on, and the notice explains why.’ S2 ‘The expectation lingered for the whole crossing, which shows how strongly he felt it, and that is why it lingered.’ S3 ‘It lingered because the fog bank kept shifting, so he could never see the harbour lights clearly.’ Closing line: ‘Whatever the pilot expected, the play shows that the expectations that last are always the strongly felt ones.’
 
----
+Definitions (Lesson 4): a **circular explanation** infers a cause from the very outcome it then uses the cause to explain; an **independent trace** is a record of a variable obtained without using the outcome it is meant to explain.
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 4 ended on, from memory:
+Classify S1, S2 and S3 as **circular**, **independent trace** or **not an E(t) explanation**, and give the reason for each.
 
-> "A null licenses one sentence: this design did not detect it under these conditions."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Rewrite the circular sentence so that its claim about how strongly the expectation was felt rests on an independent trace. Say when the trace is taken.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Judge four null results for whether they falsify, given the design described.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student distinguishes at least three correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Making A Condition Fire**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Explain why the reviewer's closing line, argued the way the paragraph argues, could never be shown wrong by anything in the play.

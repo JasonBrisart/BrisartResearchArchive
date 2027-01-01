@@ -1,79 +1,30 @@
-# Lesson 9 Homework — Pointing At Evidence
+# Lesson 9 Homework — Beach Day
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
-**Follows:** Lesson 9 — Pointing At Evidence · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read the words to you. Use our class rule, the pointing test: can you point at it in the picture?
 
----
+> **Picture card — Beach Day.** Iris and Wade are on the sand at Gull Bay. Iris walks to the edge of the water holding a red bucket and a spade. Wade sits under a big striped umbrella. He wears a sun hat and holds a bottle of sun cream. His eyes are open. A crab sits on a rock.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 9 ended on, from memory:
+Adult reads: "Claim: Iris expected to build a sandcastle. What can you point at?"
+Child does: circle it in the list or write it.
 
-> "If you cannot point at it, it is not evidence yet."
+bucket and spade · crab · umbrella · rock
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Adult reads: "Claim: Wade expected a hot, sunny day. What can you point at?"
+Child does: write or draw one thing.
 
-____________________________________________________________
+______________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Four of their own claims, each given pointable evidence or crossed out.
+Adult reads: "Claim: Wade was tired. Can you point at it?"
+Child does: circle one.
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has four evidenced claims or a justified crossing-out
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Strong And Weak Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**yes** / **no — not evidence yet**

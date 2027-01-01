@@ -1,82 +1,67 @@
-# Lesson 14 Student Printout: A Reply Is Not an Ending - Repair
+# Lesson 14 Printout — A Reply Is Not an Answer Yet
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+> **For the adult.** The child does not read or write. Read every card twice in the puppet's voice. Cards (classroom convention): nodding-head card = the answer is yes; shaking-head card = the answer is no; ear card = "they heard, but did not say yes or no yet." Test every line with one question: did the words say yes or no?
 
-## What I think before the lesson
+## Card template (cut out; keep all year)
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+- **Ear card** — a large ear drawn inside a circle. One per child.
 
-## Words I need today
+## Sorting mat
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| Nodding head (yes) | Shaking head (no) | Ear (not yet) |
+|---|---|---|
+| [space] | [space] | [space] |
 
-## Follow-along notes
+## Opening problem
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: Momo the monkey digging in the sandbox with a spade; Pip the penguin standing beside her, speaking.]
 
-## Worked example : we do this together
+Pip asks Momo: "Can I dig with you?"
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "A **reply** is what a friend says or does back. A **not-yet reply** is words back that do not say yes or no yet."
 
+## Worked example
 
+| Momo's words | Card |
+|---|---|
+| M1 "I heard you." | ear (not yet) |
+| M4 "Yes, come and dig." | nodding head (yes) |
+| M5 "Not today." (Gus said ear — it says no) | shaking head (no) |
 
-### Example one
+## Practice (together)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Momo's words | Card |
+|---|---|
+| M2 "Let me think." | [card] |
+| M3 "Maybe after snack." | [card] |
+| M6 "Hmm." | [card] |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Momo asks Tavi: "Will you hold my kite string?"
 
-## My own work
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Tavi's words | Card |
+|---|---|
+| T1 "Wait a minute." | [card] |
+| T2 "Oh!" | [card] |
+| T3 "Okay, yes." | [card] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Rosa asks Pip: "Will you carry the cups?"
 
-## Carry forward
+| Pip's words | Card |
+|---|---|
+| E1 "Let me finish my drink." | [card] |
+| E2 "No, they're too heavy." | [card] |
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: T1 ____ T2 ____ T3 ____  Used shake for "wait"? ____
+> Heard "maybe" as yes? ____
+> Exit ticket: 1 ____ 2 ____

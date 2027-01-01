@@ -1,214 +1,112 @@
-# Lesson 6 Student Printout — Reading Your Own Sampling
+# Lesson 6 Printout — You See What You Sample
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> The Larkfield Library has a webcam pointed at the library cat's basket. It takes one picture every 10 minutes. Every picture from 2:00 to 3:00 shows the cat asleep in the basket.
 
----
+Was the cat in the basket the whole hour? What is the longest it could have been out without the camera showing it?
 
-## Today's question
+______________________________________________________________________
 
-**Reading Your Own Sampling: students interpret a sampling log within its limits?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Sampled log**: a record that shows only some windows, taken at a fixed spacing.
+- **Sampling interval**: the number of windows from one sampled window to the next.
 
-My first answer to today's question:
+**Sampling rules** (classroom conventions, not manuscript values). A schedule is written *every k windows from window s*, with s no later than window k.
+- (i) A gap of k or more windows is always caught: any k windows in a row contain one sampled window.
+- (ii) A gap shorter than k windows **may** be missed: it can fall wholly between two sampled windows.
+- (iii) A recurrence is visible in a log only if the log shows A, then a sample without A, then A again.
 
-____________________________________________________________
+What the Core asks for: "For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle." (Core 3.3). Any record "would need some way of keeping recurrence of content, ambiguity-sensitive response, and shifts in affective intensity conceptually in view" (Core 4.4). The Core does not say how often to look.
 
-____________________________________________________________
+## Worked example — Marek's morning and two logs
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Sim A ‘the *Heron* will come round the bend next’. Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none (classroom convention, not a manuscript value).
 
-Why:
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | A | A | A | — | — | — | A | A | A | A | A | A | A | A | — | A | A |
 
-____________________________________________________________
+Full record: gaps in windows 7–9 (3 windows) and window 18 (1 window). Recurrences at windows 10 and 19: **2**.
 
-## Words I need today
+| Log | Schedule | Sampled windows | Log reads | Gaps the log shows | Recurrences visible | True gaps it missed |
+|---|---|---|---|---|---|---|
+| P | every 4 from window 4 | 4, 8, 12, 16, 20 | A, —, A, A, A | 1 (at window 8) | 1 | window 18 |
+| Q | every 4 from window 2 | 2, 6, 10, 14, 18 | A, A, A, A, — | 1 (at window 18, the last sample) | 0 | windows 7–9 |
 
-**revision** — a simulation being modified after contradiction.
+Both true gaps are shorter than 4, so either could be missed — and each log misses one. Neither log is wrong: each shows only the windows it looked at.
 
-My own example: ____________________________________________________________
+**Not like this:** ‘Log Q shows A in windows 2, 6, 10 and 14, so A was active without a break from window 2 to window 14.’ Windows 7–9 were never looked at, and the full record has a gap there.
 
-**suppression** — a simulation being pushed aside rather than deleted.
+## Practice (with your partner) — Cormac's log, partly completed
 
-My own example: ____________________________________________________________
+Cormac Dunne runs the hand car wash behind the Larkfield petrol station. Sim A ‘the jet pump will lose pressure before the queue clears’.
 
-**recurrence** — previously identified content reappearing after absence.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | A | — | A | A | A | A | — | — | A | A | A | A |
 
-My own example: ____________________________________________________________
+Log, every 3 windows from window 1:
 
+| Sampled window | 1 | 4 | 7 | 10 | 13 |
+|---|---|---|---|---|---|
+| Sim(t) | A | A | A | | |
 
-## Follow-along notes
+*The full record has __ gaps (windows __) and __ recurrences (windows __).*
 
-Last lesson ended on this sentence: "Now you have data with a known rate."
+*The log shows __ gap(s) and __ recurrence(s).*
 
-Today's idea, in my teacher's words:
+*The log missed the gap at window(s) __, which is __ window(s) long, shorter than the interval of __.*
 
-____________________________________________________________
+*The gap at windows 10–11 is also shorter than 3, but it was caught because __________________.*
 
-____________________________________________________________
+## On your own — Sunniva's record
 
-Today's idea, in my own words:
+Sunniva Holt rings the treble bell at St Bede's Church. Sim A ‘the treble bell's rope will slip off its wheel during the practice’.
 
-____________________________________________________________
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | — | — | — | — | A | A | — | A | A | A | A | A | — | A | A |
 
-____________________________________________________________
+Log R1: every 3 windows from window 3. Log R2: every 6 windows from window 6.
 
-One thing this idea does **not** cover:
+(a) Write both logs.
 
-____________________________________________________________
+| Log | Sampled windows | Log reads |
+|---|---|---|
+| R1 | | |
+| R2 | | |
 
-## Worked example — we do this together
+(b) Give the full record's gaps and recurrences.
 
-The case: A recurrence claim supported by an observed absence at a checkpoint.
+______________________________________________________________________
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+(c) For each log: the gaps it shows, the recurrences visible, and the true gaps it missed.
 
-Why this is a valid example:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## Guided practice
+(d) R2's first sample falls inside the 4-window gap. Why does R2 still show no recurrence?
 
-### Example one
+______________________________________________________________________
 
-The case: A classification stated with its detection floor.
+(e) Which interval could the ringing master rely on to catch any gap of 4 windows? Why?
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A recurrence claim from a schedule too coarse to see the gap.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write up their own log with the classification and its explicit limit.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Record: A A — A A A A A — A A A. Write the log for every 4 windows from window 4.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. How many recurrences does the log show? How many does the full record have? __________
 
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A result without its rate is not interpretable."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 6 | Student Printout
+3. Sampling every 4 windows always catches a gap of ____ or more windows.

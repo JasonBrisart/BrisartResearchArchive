@@ -1,81 +1,69 @@
-# Lesson 8 Activity Sheet — The Guessing Chart
+# Lesson 8 Printout — Finding Guesses In A Story
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Print and cut out the page cards for the three stories and the tokens (one set of three tokens per child).
+2. **Opening problem** (Show): read "Dot's Busy Morning", then lay the four pages in a row.
+3. **Key idea** (say it): in a story too, there is a clue, a guess, and finding out. The guess page comes before the find-out page.
+4. **Worked example:** "Dot's Busy Morning" — ear on page 1 (and page 3), thought bubble on page 2, eye on page 4. **Non-example:** calling page 4 the guess page because it shows the boot.
+5. **Practice:** "Bumble's Knock", tokens placed together.
+6. **On your own:** "The Whistle In The Den", one token per child, then a reorder turn.
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Tokens to cut out
 
-The Guessing Chart?
+**Thought-bubble token** (guess) — a small white cloud. **Ear token** (clue) — a small ear with sound lines. **Eye token** (find out) — a small open eye.
 
-## Before we start — ask this
+## Story 1 — Dot's Busy Morning (4 page cards)
 
-"What did we say at the end last time?" (The answer was: Two people can guess different things. Nobody is in trouble.)
+| Page | Picture | Words the adult reads |
+|---|---|---|
+| 1 | Dot by the pond, turning round; a big "SPLASH" shape in the water | Dot hears a splash. |
+| 2 | Dot with a thought bubble showing a fish | "A fish!" says Dot. |
+| 3 | One small boot on the grassy bank | Dot sees one of Pip's boots on the bank. |
+| 4 | Pip on one foot, lifting a dripping boot out of the water; Dot watching | "My boot slipped in!" says Pip. |
 
-Draw what they say:
+## Story 2 — Bumble's Knock (4 page cards)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Page | Picture | Words the adult reads |
+|---|---|---|
+| 1 | The blue door of the Little House; "KNOCK KNOCK" beside it; Pip inside | Knock, knock! Pip hears it. |
+| 2 | Pip with a thought bubble showing Bumble | "It's Bumble!" says Pip. |
+| 3 | The closed blue door; "QUACK!" beside it | Pip hears a quack. |
+| 4 | The door open; Dot on the step, waving | Pip opens the door. It is Dot! |
 
-## Our word today
+## Story 3 — The Whistle In The Den (3 page cards)
 
-**guess** — saying what you think happens next.
+| Page | Picture | Words the adult reads |
+|---|---|---|
+| 1 | Dot outside a cave-like den; musical whistle lines coming out | Dot hears a whistle from Bumble's den. |
+| 2 | Dot with a thought bubble showing a steaming kettle | "The kettle is boiling!" says Dot. |
+| 3 | Inside the den: Bumble with puckered lips, whistling, music notes around him | Dot looks in. Bumble is whistling a song. |
 
-Ask for one example. Draw it:
+## Exit ticket (adult asks, child points)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+1. "Dot's Busy Morning": which page is the guess page?
+2. "The Whistle In The Den": which page is the find-out page?
 
-## Do this together
+## Drawing space (optional, after the lesson; one sheet per child)
 
-Today in class: build a class tally of every guess made this quarter, using the kept drawings.
+The child may draw Dot's guess from "Dot's Busy Morning" inside the cloud: what Dot thought made the splash. The adult writes underneath what the child says about the drawing (for example, "Dot's guess: a fish — she said it before she saw the boot"). Nothing here is scored. The drawing is about Dot, never about the child's own guesses.
 
-At home, do the same thing once, with something you have at home.
+| Dot's guess (draw inside a large cloud outline) |
+|---|
+| (drawing space) |
 
-Draw what happened:
+Adult's note of what the child said: ______________________________
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "We guessed every single time we met. Next time: what happens when a guess goes wrong."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 8 | Activity Sheet
+| Child | Story | Token placed | Page chosen | Comment |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

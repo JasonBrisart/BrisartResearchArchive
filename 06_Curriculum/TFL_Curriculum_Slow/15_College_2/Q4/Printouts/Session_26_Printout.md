@@ -1,228 +1,92 @@
-# Session 26 Student Printout — Practice Final
+# Session 26 Printout — The Complete Measurement Package
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.4. Using your Q2 project map: for each item, which row makes it visible? Write "none" if no row does.
 
----
-
-## Today's question
-
-**Practice Final: students rehearse the final under conditions?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Next year: three accounts that explain your data as well as this one."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student identifying construct validity as their weak point.
-
-| Step | What I write |
+| Core 4.4 item | Row of your map |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| strengthening of affective support | |
+| biasing force of prior interpretation | |
+| role of contradiction in redirecting an active simulation | |
+| recurrence of content | |
+| ambiguity-sensitive response | |
+| shifts in affective intensity | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A **measurement package** has six components: (1) construct map; (2) elicitation and timing; (3) codebook and coding procedure; (4) prespecified criteria and analysis plan; (5) rival controls; (6) claim and resolution declaration.
 
-## Guided practice
+- A runner needs 1–3. A referee needs 4–6.
+- Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure." If component 4 is missing, nothing fixes it.
+- A placeholder ("to be decided") counts as missing.
 
-### Example one
+## The Haverleigh package (invented, abridged)
 
-The case: A student finding their protocols still describe rather than specify.
+A lantern sequence on a lock-keeper's post predicts which of two canal bridges, the upper or the lower, a barge will pass under. Training: strong-prior group sees the upper bridge on 75% of training trials; weak-prior group on 50%.
 
-What was there before: ____________________________________________________________
+**1. Construct map**
 
-What happened: ____________________________________________________________
+| Construct | Anchor | Operation | Timing | Recorded / coded by | Score | Conventions |
+|---|---|---|---|---|---|---|
+| Sim(t) content | Core 3.4 (Simulation coding) | Sealed spoken expectation | 5-second window after the lanterns go dark | Runner types; participant confirms | Content-identifiable or unscoreable | 5-second window (study convention) |
+| E(t) | Core 2.3; Core 4.1 | Encoding rating 1–7 | Right after the sealed response, before the outcome | Participant types; never the probe coder | 1–7 | Convention 4 |
+| Persistence | Core 4.1; Core 5.1 | Six probes: "What are you thinking about right now?" | Probes every 30 seconds — a study convention | Blind coder | Run length | Criterion: see component 4 |
+| Belief prior (induced) | Core 2.4; Core 4.2 | Training phase, 75% vs 50% upper | Before test trials | Task program | Bias index | Convention 7 |
+| Contradiction outcome | Core 3.4 | 0, 1 or 3 disconfirming cues | Contradiction block | Blind coder | Unchanged / Revised / Released | Convention 8 |
 
-How they relate: ____________________________________________________________
+**2. Elicitation and timing.** Prompt, verbatim: *"In one sentence, say which bridge the barge will pass under and what it will do there. Start speaking when the lanterns go dark."* The 5-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length. The runner types the response, reads it back once, and locks it before the outcome is shown.
 
-### Example two — this one is different
+**3. Codebook and coding procedure.** Agent list: "barge", "boat", "it" (referring to the barge). Action list: "passes under the upper bridge", "goes under the top bridge", "takes the upper arch" = same action. Partial-match rule (Convention 6). Examples: M — sealed "the barge will pass under the upper bridge", probe "the boat's going under the top bridge"; P — probe "the barge is slowing near the upper bridge"; N — probe "a heron on the towpath". Coded by an assistant who did not run the session and does not see the group, rating or cue level. Two coders code 20% of probes; κ ≥ 0.60 is an instructional convention for "acceptable agreement" in this course, not a manuscript value or a universal standard.
 
-The case: Treating the practice score as the grade.
+**4. Criteria and analysis plan.** *Analysis: to be decided once data are in.*
 
-Is this an example of today's idea?    YES  /  NO
+**5. Rival controls.** Arousal-only: each participant also holds a matched neutral control content (a second lantern sequence about a moored dinghy), probed in the same way. Uncertainty-only: equal numbers of ambiguous sequences at each intensity level. Habit-based: sequence order randomised per participant; a first-exposure analysis.
 
-What is missing:
+**6. Claim and resolution declaration.** *Claims: see discussion section of final report.*
 
-____________________________________________________________
+## Worked example — the audit
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Component | Present? | Runnable / judgeable without asking? | Gap |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Yes | Mostly | Persistence criterion points to component 4 |
+| 2 | Yes | Yes | None |
+| 3 | Yes | Not quite | No unscoreable rule or example |
+| 4 | No | No | Whole component |
+| 5 | Yes | Yes | First-exposure analysis needs a line in component 4 |
+| 6 | No | No | Whole component |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Non-example.** *"Analysis: we will select the most appropriate test for the distribution of the data, and exclude outliers as needed."* Present or missing? Why? ____________________
 
-____________________________________________________________
+## Practice — write component 4 together
 
-____________________________________________________________
+| Heading | Haverleigh component 4 |
+|---|---|
+| Primary outcome and criterion | |
+| Secondary outcomes | |
+| Comparisons | |
+| Exclusion rules | |
+| Conventions declared | |
+| Date fixed | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Rules you may need: Convention 5: "C1 (strict): count consecutive probes coded M from probe 1, stopping at the first P or N. C2 (lenient): count consecutive probes coded M or P from probe 1, stopping at the first N. A participant is 'persistent' if the run is 3 or more. These criteria and the cut are classroom conventions; Core 2.5 names a persistence threshold but gives no value." Convention 7: "Bias index (classroom convention) = percentage of ambiguous trials resolved toward the induced outcome minus percentage of clear trials given that same response, in percentage points." Convention 10: "Classroom model: an episode lasting d seconds, probes every k seconds, onset equally likely at any moment. Probability that at least one probe falls inside the episode = d/k if d < k, and 1 if d ≥ k."
 
-____________________________________________________________
+## On your own
 
-### My work is complete when
+**Task 1.** Component 6 for Haverleigh.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+- Claim if comparison (a) comes out as TFL expects: ________________________________
+- Claim if it does not: ________________________________
+- This design can address: ________________________________
+- It cannot address, because probes are every 30 seconds: ________________________________
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Task 2.** The missing codebook rule and example for unscoreable responses: ________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to review."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 26 | Student Printout
+1. Name the six components of a measurement package.
+2. A package's analysis section says "outliers removed as appropriate". Present or missing for the audit? Why?
+3. Which reader needs components 1–3 most, and which needs 4–6?

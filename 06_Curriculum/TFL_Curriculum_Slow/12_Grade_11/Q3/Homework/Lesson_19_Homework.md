@@ -1,79 +1,18 @@
-# Lesson 19 Homework — Selection Effects
+# Lesson 19 Homework — The Logbook Problem
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 19 — Selection Effects · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Netherby Shell Game study (invented).** Participants predict which of three shells hides a bead. A round is a repeat if the participant names the same shell again in the next round. The game's own tally records every round: 90 rounds, 18 repeats. An observer kept a "highlights sheet" of rounds that stood out: 24 rounds, 15 repeats. The observer's report says: *In the Netherby game, participants stuck with their last answer most of the time.*
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (2 points)
 
----
+Compute the repeat rate in the full record, on the highlights sheet, and in the rounds left off the sheet. Show the working for the last one.
 
-## 1. Recall *(1 point)*
+## Task 2 (2 points)
 
-Write the sentence Lesson 19 ended on, from memory:
+Explain how the highlights sheet produced its rate. Then write an inclusion rule for the next Netherby study that would prevent the problem.
 
-> "You selected without meaning to. Everybody does."
+## Task 3 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Audit their own historical logs for selection bias and estimate its direction.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a direction for the bias in their own logs
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **The Adversarial Audit**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The observer replies: *I only left out the boring rounds, so what I kept is accurate.* Answer in one or two sentences.

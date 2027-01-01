@@ -1,214 +1,98 @@
-# Lesson 25 Student Printout — What The Model Refuses
+# Lesson 25 Printout — Where TFL Stops
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the Larkfield market the potato stall weighs sacks on a hanging spring balance. Its label reads: *Hang from a fixed hook. Read only when the pan is still. The spring inside does the weighing.*
 
----
+(a) On a gusty morning the pan swings and the needle jumps between 2 kg and 7 kg. Is the balance wrong about how heavy the sack is? ______________________
 
-## Today's question
+(b) In still air the needle settles at 4 kg. Can that reading be used? ______________________
 
-**What The Model Refuses: students state the exclusions and why they exist?**
+(c) A stallholder takes the spring out and hangs the pan from a rope. Is it still a spring balance? ______________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **boundary condition** — A condition Core 3.4 says must hold for TFL to apply.
+- **defining condition** — One of the five conditions Core 3.4 says must be preserved for an account to remain TFL: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release.
 
-My first answer to today's question:
+**Core 3.4 in three moves**
 
-____________________________________________________________
+1. *Where TFL applies.* "TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop." Then: "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited." (Core 3.4)
+2. *What these conditions rest on* — the four structural requirements (Core 3.4 table):
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what this model refuses to explain."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A rejection naming the timescale boundary.
-
-| Step | What I write |
+| Element | Conceptual requirement |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Temporal cycle | Processing unfolds in repeatable bounded cycles. |
+| Simulation coding | Active content must remain distinguishable at the conceptual level. |
+| Affective persistence | Intensity influences whether a simulation continues. |
+| Contradiction handling | Mismatch can trigger revision or release of the active simulation. |
 
-Why this is a valid example:
+3. *What makes an account TFL at all.* "The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release." and "If these conditions are removed, the resulting account no longer preserves TFL as described here." (Core 3.4)
 
-____________________________________________________________
+**Two questions, two kinds of answer**
 
-## Guided practice
+| Question | Possible answers |
+|---|---|
+| Does TFL reach this case? | applies · or the condition that falls away (chaotic input · absent simulation content · extreme physiological disruption · contradiction cannot meaningfully alter the loop) → reach limited |
+| Is this altered account still TFL? | still TFL as described · or "no longer preserves TFL as described here" |
 
-### Example one
+The Core does not say which example breaks which condition. *Contradiction cannot meaningfully alter the loop* is our reading for a simulation that no input in a record could disagree with. Stories about a body in trouble are always invented; we never use these words about a real person.
 
-The case: A rejection naming the level-of-analysis boundary.
+Conventions (classroom convention, not a manuscript value): windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale.
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+**Fully worked.** At 03:10 on a stormy night the Larkfield flood alarm goes off while Marek Doyle is on duty at the lock. He expects: ‘the upstream gate will hold’. In every window that follows, sirens wail from both banks, the floodlights strobe, the radio carries three voices at once, the cottage phone rings and rain drums on the roof — all together, changing faster than anyone could write down.
 
-How they relate: ____________________________________________________________
+| Ask | Answer for Marek |
+|---|---|
+| Is a specific simulation stated? | Yes: ‘the upstream gate will hold’. |
+| Could each window's input be compared with it (agrees, contradicts, unclear)? | No: every window is many unrelated signals at once, none about the gate. |
+| Does the account describe a body badly disrupted (not just a strong feeling)? | No. |
+| Could anything that comes in contradict it? | In principle, but no window lets a contradiction be marked. |
+| **Decision** | **chaotic input** → "the framework's explanatory reach becomes limited" (Core 3.4). Not ‘TFL is wrong’; not ‘Marek has no simulation’. |
 
-### Example two — this one is different
+**Contrast.** In the school hall Tobi Fenwick watches the club robot approach the blue marker. He expects: ‘the robot will turn left at the blue marker’. Window by window: the robot slows; its left wheel stops; it starts to turn. E(t) 6. A specific simulation is stated, each input can be marked, E(t) can govern whether it carries on, and the robot could turn right instead. **Decision: applies.**
 
-The case: A rejection stating only that it feels outside.
+**Partly completed.** Fill the empty cells.
 
-Is this an example of today's idea?    YES  /  NO
+| Case | Condition that falls away (or "applies") | Reason |
+|---|---|---|
+| (b) At noon on a mild day Elif Sander eats her lunch on the orchard bench. The account of this hour states no expectation of any kind: it says she ‘was not expecting anything about the orchard, the weather or the press’. | ______ | No simulation is stated, so there is nothing for a later window to be compared against. |
+| (c) In the invented adventure story *The Long Ridge*, a climber has been trapped on a ledge for two days without water. The story says he is dizzy, confused and keeps losing track of where he is. | extreme physiological disruption | ______ |
+| (d) Hester Vale, keeper of Larkfield Clock Tower, expects: ‘the tower will still be standing in 300 years’. Her E(t) is 8. | ______ | ______ |
 
-What is missing:
+## Practice
 
-____________________________________________________________
+Frame for each reason:
 
-What would have to change for it to count:
+> The condition in doubt is ______ because ______.
+> Core 3.4's words: "______".
 
-____________________________________________________________
+Check before you write ‘falls away’: *Am I only saying the feeling is strong?* A strong feeling is what the second boundary condition needs; it never puts a case outside TFL by itself.
 
-## My own work
+## On your own
 
-**Instructions.** Write formal rejections for three invalid proposals with the boundary named.
+For each version, name the defining condition it removes (or write "none"), then say whether it is still TFL as described. The first row is done for you.
 
-Use your own material. Do not use my examples or your teacher's.
+| Version | Defining condition removed (or "none") | Still TFL as described? |
+|---|---|---|
+| V0: This version records only an overall ‘alertness score’ in each window and never says what is expected. | distinguishable simulation content | No — "no longer preserves TFL as described here" (Core 3.4) |
+| V1: In this version every simulation fades after exactly three windows, whatever E(t) is. | | |
+| V2: In this version contradiction never changes the active simulation: whatever comes in, the same simulation stays. | | |
+| V3: In this version E(t) is coded from 0 to 10. | | |
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+V1 and V3 are both about E(t). Why is one still TFL as described and the other not?
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Saying what it is not for is understanding it better, not less."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 25 | Student Printout
+1. Name the three examples Core 3.4 gives of its conditions falling away. ______________________
+2. Quinn Abara expects ‘the 07:52 will arrive on time’. On the platform the fire alarm, the tannoy, two train horns and a car alarm sound together, window after window. Applies, or which condition falls away? ______________________
+3. A version of TFL: *when input is unclear, the reading is picked at random, whatever earlier cycles have built up.* Which defining condition does it remove? Is it still TFL as described? ______________________

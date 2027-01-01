@@ -1,82 +1,59 @@
-# Lesson 7 Student Printout: Before the Reveal - Integrate
+# Lesson 7 Printout — Helping Gus Fix a Mix-Up
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** You tell each story, then read Gus's retelling. The child checks Gus's words against the cards, moves cards, and helps retell. Always say: "Gus mixed it up; let's help." No child plays Gus.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+"Tavi found a pebble — cloud, eye or question?" "Tavi said yes to Pip — cloud, eye or question?"
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+The adult says: "To **retell** is to tell the story again, saying only what the story said and showed."
 
-## Follow-along notes
+## Worked example — the swing story
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Card 1 | Card 2 | Card 3 |
+|---|---|---|
+| [Picture: Momo the monkey pointing at the high swing. Words: "I think Pip will want the high swing."] ☁ | [Picture: Pip the penguin walking to the swings] | [Picture: Pip sitting on the low swing; the high swing empty] 👁 |
 
-## Worked example : we do this together
+Gus retells: "Momo guessed the low swing, and Pip picked the low swing."
+Fixed: "Momo guessed the high swing. Pip sat on the low swing. It was different." (⚪🔺)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Gus tries again: "… because he was scared of the high one." → nothing shows that: leave it out.
 
-## Guided practice
+## Practice — the bell story (together)
 
+| Card 1 | Card 2 |
+|---|---|
+| [Picture: Rosa the rabbit at the snack stand. Words: "The bell will ring soon."] | [Picture: the puppets playing in the sandbox. The page ends.] |
 
+Gus put the 👁 eye card on Rosa's words and said, "The bell rang soon."
+Fix it: [card for Rosa's words]  [card for "the bell rang"]
 
-### Example one
+## On your own — the pine cones
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Guess | What happened |
+|---|---|
+| [Picture: Tavi under the big tree. Words: "I think Momo will find 2 pine cones."] [card] | [Picture: Momo holding up 3 pine cones] [card] |
+| [shape card between] | |
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Gus retells: "Tavi guessed 3 pine cones, and Momo found 3 pine cones — the same!"
+Help retell: "Tavi guessed ___. Momo found ___. It was ___."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Card 1 | Card 2 |
+|---|---|
+| [Picture: Momo. Words: "I think Rosa will pour the juice."] | [Picture: Rosa pouring water from a clear jug] |
 
-## Carry forward
+Gus retells: "Momo guessed water, and Rosa poured water."
+"Point to what Gus mixed up." "Same or different?"
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Pine cones: found the mix-up ____  cards placed ____  shape card ____
+> Exit ticket: 1 ____ 2 ____
+> Agreed with Gus at first? ____

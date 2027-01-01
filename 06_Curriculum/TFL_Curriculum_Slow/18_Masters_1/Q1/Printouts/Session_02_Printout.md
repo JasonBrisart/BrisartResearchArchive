@@ -1,228 +1,114 @@
-# Session 2 Student Printout — Capturing Sim(t) At Research Standard
+# Session 2 Printout — Reading the Multitrait–Multimethod Matrix
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: write the Exploratory 3.7 phrase that defines the arousal-only system.
 
----
+______________________________________________________________
 
-## Today's question
+## Study LC-M — the measures (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-**Capturing Sim(t) At Research Standard: students build a contamination-resistant elicitation protocol with reliability?**
+N = 120 participants, each doing the Lantern Corridor Task. Three traits — **I** affective intensity, **A** arousal, **U** uncertainty — each measured by two methods — **R** rating, **B** behavioural or sensor index.
 
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "I will keep your marked draft until Session 16."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A protocol naming two blind coders and the agreement measure.
-
-| Step | What I write |
+| Measure | What is recorded |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| IR | After the sealed prediction and before the door opens: "How strongly do you feel about this prediction right now?" (1–7) |
+| AR | At the same moment: "How keyed-up do you feel right now?" (1–7) |
+| UR | At the same moment: "How unsure are you which door?" (1–7) |
+| IB | Pupil dilation when the predicted door's colour flashes on a later probe screen, minus dilation to the other two colours (content-locked) |
+| AB | Mean skin-conductance level across the walk, not locked to any content |
+| UB | Time from the lanterns dimming to the typed prediction |
 
-Why this is a valid example:
+If IR measured nothing but arousal, which cell in its row would be largest? ______________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+- **multitrait–multimethod (MTMM) matrix** — a correlation table of several constructs each measured by several methods.
+- **monotrait–heteromethod correlation** — the same construct measured by two methods; convergent evidence.
+- **heterotrait–monomethod correlation** — two constructs measured by the same method; inflated by shared method.
+- **method variance** — score variation produced by the way of measuring rather than by the construct.
+- Heterotrait–heteromethod correlations (two constructs, two methods) are the baseline for how related the constructs themselves are.
 
-### Example one
+**Convention 6 (MTMM reading rule):** "Discriminant support requires the convergent (monotrait–heteromethod) correlation to exceed every heterotrait correlation involving that measure." Differences under .05 are called ‘marginal’ (a difference of exactly .05 is a narrow pass).
 
-The case: A worked example of a response the coding rule cannot score.
+**Row-reading procedure:** find the measure's convergent cell → list every other correlation in the measure's row and column → compare each with the convergent cell.
 
-What was there before: ____________________________________________________________
+## The LC-M matrix (reliabilities in brackets)
 
-What happened: ____________________________________________________________
+| | IR | AR | UR | IB | AB | UB |
+|---|---|---|---|---|---|---|
+| IR | (.82) | | | | | |
+| AR | .58 | (.79) | | | | |
+| UR | .31 | .27 | (.76) | | | |
+| IB | .41 | .29 | .09 | (.71) | | |
+| AB | .33 | .62 | .11 | .36 | (.80) | |
+| UB | .10 | .08 | .49 | .12 | .15 | (.68) |
 
-How they relate: ____________________________________________________________
+**Cell-type key.** Convergent: IR–IB, AR–AB, UR–UB. Heterotrait–monomethod: IR–AR, IR–UR, AR–UR (ratings); IB–AB, IB–UB, AB–UB (sensor/behaviour). Heterotrait–heteromethod: IR–AB, IR–UB, AR–IB, AR–UB, UR–IB, UR–AB.
 
-### Example two — this one is different
+## Worked example — the intensity rating, IR
 
-The case: A protocol stating that responses will be coded for content.
+1. Convergent: IR–IB = .41.
+2. Heterotrait correlations involving IR: IR–AR .58, IR–UR .31 (monomethod); IR–AB .33, IR–UB .10 (heteromethod).
+3. .41 beats .31, .33 and .10 but not .58: difference −.17. **Fail.**
+4. Intensity–arousal across methods: IR–AB .33 and AR–IB .29, mean .31. By rating twice: .58. Extra .27 = method variance.
+5. A study using IR to show that stakes moved affective intensity could not tell that from "stakes moved arousal": the arousal-only account stays open at the level of measurement.
 
-Is this an example of today's idea?    YES  /  NO
+**Non-example.** Comparing .41 only with the heteromethod cells (.33, .10), because "monomethod correlations are inflated anyway", and declaring a pass. Convention 6 says *every* heterotrait correlation; the monomethod cell is where the problem shows.
 
-What is missing:
+## Practice — all six measures
 
-____________________________________________________________
+| Measure | Convergent r | Heterotrait r involving it | Largest | Difference | Verdict (pass / marginal / fail) |
+|---|---|---|---|---|---|
+| IR | | | | | |
+| AR | | | | | |
+| UR | | | | | |
+| IB | | | | | |
+| AB | | | | | |
+| UB | | | | | |
 
-What would have to change for it to count:
+| Trait pair | R–R | B–B | The two heteromethod r | Their mean | R excess | B excess |
+|---|---|---|---|---|---|---|
+| Intensity–arousal | | | | | | |
+| Intensity–uncertainty | | | | | | |
+| Arousal–uncertainty | | | | | | |
 
-____________________________________________________________
+Which measure should carry the extrapolation link in a Core 4.1 study, and why? ______________________________
 
-## My own work
+## On your own — Study LC-M2 (Tarnwick; invented)
 
-**Instructions.** Write the full protocol with prompt, timing, scoring, scorer knowledge, and three worked examples.
+The team re-collects with a redesigned intensity rating, **IR\***: beneath an image of the predicted door, participants drag a marker along a line to answer "How strongly is this door's outcome felt right now?" New sample, N = 80.
 
-Use your own material. Do not use my examples or your teacher's.
+| | IR\* | AR | IB | AB |
+|---|---|---|---|---|
+| IR\* | (.74) | | | |
+| AR | .34 | (.80) | | |
+| IB | .46 | .27 | (.70) | |
+| AB | .30 | .60 | .37 | (.79) |
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+(a) Apply Convention 6 to IR\* and to IB.
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+(b) Estimate the rating method's excess for the intensity–arousal pair and compare it with LC-M.
 
-____________________________________________________________
+(c) What does the redesign change for the arousal-only account, and what does it leave open?
 
-____________________________________________________________
+(d) Give one reason other than the redesign why the intensity–arousal rating correlation could have dropped.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Passages for the discussion
 
-____________________________________________________________
+- How the Core limits affect's role — "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting." (Core 2.3)
+- The Core's gloss on `E(t)` — "The affective intensity associated with the present cycle, functioning as the condition under which a simulation is maintained, weakened, or released." (Core 2.1, first table)
+- The Exploratory gloss on `E(t)` — "Affective-autonomic intensity at the current moment" (Exploratory 3.1, table)
+- The Core's demand on any reading — "The model is intended to be read in a way that keeps content-specific recurrence distinct from generic autonomic activation." (Core 4.1, closing paragraph)
+- What distinguishes TFL from the simpler accounts — "affective intensity that is not reducible to sensory uncertainty or nonspecific arousal" (Exploratory 3.7, second sentence)
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Under which wording does AB, the skin-conductance level, look like a candidate measure of `E(t)` — and does it survive? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The unscoreable example forces you to confront unusable data."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 2 | Student Printout
+1. In LC-M, which correlation decides the intensity rating's verdict, and what type of cell is it?
+2. A measure X has convergent r = .45 and heterotrait correlations .43, .20 and .12. Verdict under Convention 6?
+3. What does it indicate when heterotrait–monomethod correlations stand well above the heterotrait–heteromethod ones?

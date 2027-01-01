@@ -1,214 +1,70 @@
-# Lesson 7 Student Printout — Determinism Objections
+# Lesson 7 Printout — Objections That Miss
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+At the invented Harbour Town Debate Club, a speaker says: *"Your classroom model gives the same `F(t)` every time for the same inputs. So according to TFL, Tamsin has no free will."*
 
-## Today's question
+Write the best reply you can (two minutes).
 
-**Determinism Objections: students evaluate objections to conditional determinism?**
+______________________________________________________________________
 
-## What I think before the lesson
+______________________________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Aim an objection before you judge it. Three possible targets: **the Core**, **the classroom model**, or **something neither addresses**.
 
-____________________________________________________________
+**Five-step frame**
+1. **Claim** — what exactly does the objection say?
+2. **Target** — the Core, the classroom model, or something neither addresses?
+3. **Check** — does the target actually say what is attacked? (section or convention code)
+4. **Verdict** — lands, misses, or partly lands.
+5. **Consequence** — if it lands, what would have to change, and in what?
 
-____________________________________________________________
+Useful Core sentences:
+- TFL "does not attribute agency, volition, goals, or selfhood to internal processes" (Core 5.4).
+- The compact form "commits the framework to nothing beyond what has already been described" (Core 2.5).
+- "Affective state is deliberately absent from this relation." (Core 2.5)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example — O1
 
-Why:
+*"Same inputs, same output — so people have no free will."*
 
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Variability comes from parameters, measurement, or inputs. Not from randomness."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An objection about free will, which misses the stated claim.
-
-| Step | What I write |
+| Step | Work |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Claim | The fixed result of the classroom calculation shows that people lack free will, and TFL says so. |
+| Target | The Core ("TFL says so"), but the objection rests on a property of the classroom model that the Core does not state. |
+| Check | Conditional determinism belongs to the classroom model. Core 5.4: TFL does not attribute volition to internal processes. The Core takes no position on free will. |
+| Verdict | **Misses.** |
+| Consequence | Nothing in TFL or the model needs to change. |
 
-Why this is a valid example:
+**Non-example:** *"Objections don't apply to TFL because it is only a theory."* No claim, no target, no check: it would excuse TFL from every objection.
 
-____________________________________________________________
+## Practice — O2 and O3 (with a partner)
 
-## Guided practice
+Starters: *"Its target is ___ because ___."* / *"It lands / misses because ___ (section or convention)."*
 
-### Example one
+| Card | Objection | Claim | Target | Check | Verdict | Consequence |
+|---|---|---|---|---|---|---|
+| O2 | "TFL is wrong to promise repeatability." | | | | | |
+| O3 | "Real inputs never repeat exactly, so the property can never be checked outside the classroom." | | | | | |
 
-The case: An objection about measurement, which does land.
+## On your own — O4, O5, O6
 
-What was there before: ____________________________________________________________
+| Card | Objection | Claim | Target | Check | Verdict | Consequence |
+|---|---|---|---|---|---|---|
+| O4 | "Weights might drift between cycles." | | | | | |
+| O5 | "Two groups got different answers, so the model isn't deterministic." | | | | | |
+| O6 | "The model leaves `E(t)` out, so it can't explain why the expectation in Tamsin's case is carried over after the horn stops." | | | | | |
 
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Accepting a free-will objection as refuting the architecture.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Assess three objections for whether they actually target the stated claim.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Hint for O6: does it have two halves?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most objections to determinism are not objections to this one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 7 | Student Printout
+1. Name the three possible targets of an objection. ______________________________
+2. *"The classroom model's 0–10 scale is arbitrary."* Target and verdict, one line. ______________________________
+3. Which Core section says TFL does not attribute volition to internal processes? ________

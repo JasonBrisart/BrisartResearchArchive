@@ -1,79 +1,31 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — The Wenlow Review Set
+**Grade 12** · Falsification and Scope · **Quarter 4** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two review items on new invented cases. Each is tied to the error codes from the Lesson 31 printout: if you lose a mark here, the code beside the task tells you which lesson or routine to use before the final.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (3 points)
 
----
+*Codes N and V.*
 
-## 1. Recall *(1 point)*
+**Wenlow pier-light study** (invented). Target claim, Core 4.1 persistence: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations." Invented participants predict whether a pier light will next flash once or twice; everyone sees it through the same sea mist. A correct prediction earns 1 token or 10 tokens, set by the task program from a schedule fixed before the session. Persistence is the course's run count over 12 windows; the trace is an invented 0–10 index recorded in each window and averaged (classroom conventions, not manuscript values).
 
-Write the sentence Lesson 31 ended on, from memory:
+| Group | Persistence (windows) | Trace |
+|---|---|---|
+| 1 token | 4, 3, 5, 4, 5 | 3, 4, 3, 3, 3 |
+| 10 tokens | 5, 4, 4, 5, 4 | 5, 4, 5, 4, 5 |
 
-> "Now you know whether the gates would pass."
+Rules (classroom conventions): **check** — the test is entered only if the 10-token mean trace is at least 2.0 above the 1-token mean; otherwise *test not entered*. **Condition** — met if the 10-token mean persistence is no more than 1.0 window above the 1-token mean (equal counts as met). **Verdict words** — *condition met — counts against the target claim in this test, under these conventions*; *condition not met — the target claim survives this test*; *test not entered — the design did not create the condition the claim is about*.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(a) Apply the rules in order — check first — and give the verdict in the verdict words, with the numbers.
+(b) A reader writes: ‘The 10-token group hardly persisted longer, so Core 4.1 is falsified here.’ Correct this in one sentence.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+*Codes S and G.*
 
-## 2. The task *(2 points)*
+A leaflet for the invented Wenlow Leisure Centre's *Quiet Mind* class says: ‘Our class uses TFL: your loops want to be closed, and our breathing exercises close them, so worries stop coming back.’
 
-A full practice final, self-marked, with both gates checked first.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student knows whether they would currently pass the gates
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(a) Rule on whether TFL covers this use, quoting the Core 5.4 sentence that decides it.
+(b) Rewrite ‘your loops want to be closed’ in mechanistic terms, with no wants or choices, and name the Core 5.4 words that require the rewrite.

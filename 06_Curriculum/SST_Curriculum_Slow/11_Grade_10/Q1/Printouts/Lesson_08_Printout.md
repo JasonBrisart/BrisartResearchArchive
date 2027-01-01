@@ -1,83 +1,68 @@
-# Lesson 8 Student Printout: Predicted Versus Observed Feedback - Review
+# Lesson 8 Printout — Signed Error Is Not Valence
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does an error score mean?
+Compute ε for each card, then sort the cards into "good news" and "bad news".
 
-## What I think before the lesson
+| Card | Predicted (F̂) | Observed (F) | ε | Good news or bad news? |
+|---|---|---|---|---|
+| A | 9 | 7 | | |
+| B | 1 | 3 | | |
+| C | 2 | 0 | | |
+| D | 6 | 8 | | |
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+Which cards could reasonably go in either pile, and why? ________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **valence**: whether feedback is favorable or unfavorable: on the warmth scale, above 5 favorable, below 5 unfavorable, 5 neutral (classroom convention C1).
+- **disconfirmatory feedback**: feedback that does not match the prediction, in either direction (non-zero error); the term is from SST 2.2.
 
-## Follow-along notes
+SST 2.2: feedback cues "are decoded and assessed for congruence with the predicted outcome." "The system is especially sensitive to disconfirmatory feedback, which may suggest that the internal model of self-presentation or social role is inaccurate".
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Two questions: **Is F warm or cold?** (valence: look at F only) and **Is F above or below F̂?** (sign of ε).
 
-## Worked example : we do this together
+**Grid** (write event letters or numbers in the cells)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Valence of F \ sign of ε | ε > 0 | ε = 0 | ε < 0 |
+|---|---|---|---|
+| favorable (F > 5) | | | |
+| neutral (F = 5) | | | |
+| unfavorable (F < 5) | | | |
 
-## Guided practice
+## Worked example — Saffi
 
+| Event | F̂ | F | ε | Valence | Grid cell |
+|---|---|---|---|---|---|
+| Saffi expects strong praise for her wiring; the team is pleased but not delighted | 9 | 7 | −2 | favorable | favorable, ε < 0 |
+| Saffi expects the team to dismiss her idea; the team is cool but asks one question about it | 1 | 3 | +2 | unfavorable | unfavorable, ε > 0 |
 
+Both are disconfirmatory. With α = 0.5 (classroom convention), the first moves Saffi's state down by 1, the second up by 1.
 
-### Example one
+## Practice — Saffi
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Event | F̂ | F | ε | Valence | Disconfirmatory? |
+|---|---|---|---|---|---|
+| Saffi expects a neutral nod for a routine update; gets a neutral nod | 5 | 5 | | | |
+| Saffi expects lukewarm interest in her budget; the team is openly bored | 4 | 2 | | | |
 
-### Example two : this one is different
+This event is ______ (valence) because F = ___; its error is ______ because F is ______ the prediction.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Tavi
 
-## My own work
+| Event | F̂ | F | ε | Valence | Grid cell | Disconfirmatory? |
+|---|---|---|---|---|---|---|
+| 1. Tavi expects a cold reception for a new bowing plan; the section is neutral | 3 | 5 | | | | |
+| 2. Tavi expects very warm thanks for extra rehearsal notes; the section is mildly warm | 8 | 6 | | | | |
+| 3. Tavi expects a cold response to a seating change; the section ignores Tavi entirely | 2 | 0 | | | | |
+| 4. Tavi expects mild coolness about a tempo choice; the section is warm | 4 | 7 | | | | |
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which event would most mislead someone who reads only the sign of ε? ________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. F̂ = 7, F = 5. ε = ____  valence = ________  disconfirmatory? ____
+2. F̂ = 2, F = 3. ε = ____  valence = ________

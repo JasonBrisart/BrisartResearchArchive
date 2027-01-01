@@ -1,228 +1,68 @@
-# Lesson 7 Student Printout — Completing The Map
+# Lesson 7 Printout — Ambiguity as a Dial
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+What did you see at blur 2? ______________ At blur 8? ______________
 
----
+Which version would let an expectation pull your reading one way or the other? Why?
 
-## Today's question
+## Key idea
 
-**Completing The Map: students produce a map every line of which is executable?**
+Core 4.1 (persistence): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
-## What I think before the lesson
+Core 4.1 (bias under ambiguity): "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
 
-Answer this **before** your teacher explains anything.
+Persistence needs ambiguity **fixed** across conditions. Bias needs ambiguity to **exist**.
 
-My first answer to today's question:
+- **Ambiguity level** — in the Lantern Task, the blur level 0–10 set by the task program for a round (Convention 5).
+- **Held constant** — kept at the same level in every condition being compared, so it cannot explain a difference between them.
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Naming how your criterion could be gamed is what stops you gaming it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A map returning zero questions from one of two markers.
-
-| Step | What I write |
+| Classroom convention, not a manuscript value | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Convention 5 — Ambiguity | The task's blur (or frost, cover, fog, visibility) level 0–10 is the ambiguity level; "high" = 5 or more, "low" = 4 or less. |
 
-Why this is a valid example:
+A **control trial** has no prediction: the card appears at a blur level and the participant names the card they see.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+24 participants × 25 control trials per blur level = 600 trials per level.
 
-### Example one
+| Blur level | Correct | Accuracy |
+|---|---|---|
+| 2 | 552 / 600 | 92% |
+| 5 | 366 / 600 | 61% |
+| 8 | 204 / 600 | 34% |
 
-The case: A map revised after the first marker and confirmed by the second.
+Accuracy falls as blur rises, so blur works as an ambiguity setting. Guessing one card in 36 would be right about 3% of the time: blur 8 is ambiguous, not unreadable.
 
-What was there before: ____________________________________________________________
+**Non-example.** All high-stake rounds at blur 8, all low-stake rounds at blur 2. Longer persistence at high stakes could be the blur's doing. Not a test.
 
-What happened: ____________________________________________________________
+## Practice
 
-How they relate: ____________________________________________________________
+Repair the schedule (40 rounds) so ambiguity is held constant.
 
-### Example two — this one is different
-
-The case: A map declared complete after one reader had no questions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rebuild the map and have two people mark it independently.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Blur 2 | Blur 8 | Total |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Low stake (1 point) | | | |
+| High stake (5 points) | | | |
+| Total | | | 40 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Methods sentence: ______________________________________________
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+Priya's draft: "On each round, participants choose their own blur level from 0 to 10 before the stake is shown, so they play at a comfortable difficulty."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Is ambiguity a setting the researcher controls here?
+2. Name one way ambiguity could end up moving with persistence or stake.
+3. What does a participant who always picks blur 0 do to the bias prediction?
+4. Fix the draft.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is what executable means."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 7 | Student Printout
+1. Control trials at blur 4: 420 correct out of 600. Accuracy?
+2. In a draft, high-stake rounds averaged blur 6 and low-stake rounds averaged blur 3. What is wrong for a test of the Core 4.1 persistence prediction?
+3. Write one sentence saying how ambiguity is held constant in a two-stake design with blur levels 3 and 7.

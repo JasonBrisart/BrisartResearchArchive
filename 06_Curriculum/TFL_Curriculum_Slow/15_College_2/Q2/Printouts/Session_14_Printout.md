@@ -1,228 +1,84 @@
-# Session 14 Student Printout — The Midterm Review
+# Session 14 Printout — The Measurement Map and the Dry Run
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the Calder Ridge draft map below. Is anything missing? You have two minutes. Number of gaps found: ____
 
----
+## Key idea
 
-## Today's question
+Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
-**The Midterm Review: students consolidate the first half?**
+- **measurement map** — a table that gives, for each construct, its manuscript anchor, operation, timing, who records and codes it, its score or criterion, and the conventions it uses.
+- **dry run** — running a protocol on a scripted, invented participant packet to find gaps, with no real participant.
+- **question log** — the runner's record of every point where they had to ask or guess while running someone else's protocol.
 
-## What I think before the session
+Runner's rules: use only the page; when the page does not decide, do not decide — log the question, the packet line and the map cell. Author's rule: answer every logged question with a line on the map.
 
-Answer this **before** your teacher explains anything.
+## Calder Ridge draft map (invented)
 
-My first answer to today's question:
+| Construct | Manuscript anchor | Operation | Timing | Who records / who codes | Score or criterion | Conventions used |
+|---|---|---|---|---|---|---|
+| Sim(t) content | Core 3.4 (Simulation coding) | One-sentence spoken expectation at the grey screen; probe responses coded M/P/N against it | Expectation sealed at the grey screen; probes every 30 seconds | Recorded by session runner; coded | M/P/N per probe | probe interval 30 s (study convention) |
+| E(t) | Core 2.3; Core 4.1 | Intensity rating 1–7, *How intense is this expectation right now?* | | Rating recorded by research assistant who never codes probes | 1–7 | E-rating scale (study convention) |
+| Persistence | Core 4.1; Core 5.1 | C1 run from probe 1; C2 secondary | from probe 1 | Probe coder | Persistent = run ≥ 3 | criteria and cut (classroom conventions) |
+| Bias under ambiguity | Core 4.2 | Ambiguous and clear test trials after a training phase (80% of training clips end with the van passing first) | After the probe block | Session runner records choices | Bias index | bias index (classroom convention) |
+| Contradiction outcome | Core 3.4; Core 1.0 | 0, 1 or 3 disconfirming cues, then one probe; code Unchanged / Revised / Released | After the bias block | Probe coder, blind to cue level | Continuity by level | cue levels (study convention); 5 s response window |
 
-____________________________________________________________
+## Packet C-07 (scripted, invented participant)
 
-____________________________________________________________
+**Part 1 — Calder Ridge clip 4 (staked).**
+- Sealed expectation: *the tractor turns into the farm lane before the van passes.*
+- Intensity rating: 5, entered after probe 2 (assistant's note: *arrived late*).
+- P1 *tractor turns into the lane* (2 s after the chime) · P2 *the tractor waits at the junction* (3 s) · P3 *something on the road* (2 s) · P4 *tractor turns in, van passes after* (6 s) · P5 *thinking about the van's colour* (1 s) · P6–P8 no response.
+- Contradiction phase: 3 cues against the expectation; next probe *the van will go first after all*.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Part 2 — Signal Hill-format test block.**
+- Training: 40 trials, west on 32.
+- Ambiguous trials (8): W, W, E, W, W, W, E, W. On trial 5 the participant says *east — no, west*.
+- Clear trials (8): four west-signalling answered W, W, W, E; four east-signalling answered E, E, W, E.
+- After the block: 3 cues against "west"; next probe *the cart's coming to the east gate*.
 
-Why:
+## Worked example — row 1 on Part 1
 
-____________________________________________________________
+| Packet line | My question | Map cell |
+|---|---|---|
+| P2 *the tractor waits at the junction* | M, P or N? | no partial-match rule anywhere |
+| (all probes) | Who codes, and do they know clip 4 is staked? | Sim(t) — who |
+| P3 *something on the road* | N, or excluded? | no exclusion rule |
+| P4 at 6 s | Does it count? Is "5 s" a TFL value? | window unlabelled, contradiction row only |
 
-## Words I need today
+## Practice — question log for the rest of the map (Part 1)
 
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "You are not the test. The person who runs it is."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A review touching Session 3 and Session 12 equally.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A cohort identifying construct validity as its weakest area.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A review covering only the last four sessions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review covering the constraint, confabulation, Sim(t), E(t), and validity.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Packet line | My question | Map cell | Repair line |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own — Signal Hill rows (bias; contradiction outcome)
 
-____________________________________________________________
+| Construct | Manuscript anchor | Operation | Timing | Who records / who codes | Score or criterion | Conventions used |
+|---|---|---|---|---|---|---|
+| Bias under ambiguity | | | | | | |
+| Contradiction outcome | | | | | | |
 
-____________________________________________________________
+Partner's question log on my rows (run on Part 2):
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Packet line | Question | Map cell |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+My repair line for the most consequential question:
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The midterm covers everything up to here."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 14 | Student Printout
+1. Which column of the seven would have exposed the Calder Ridge E(t) gap at a glance?
+2. Write the repair line for unscoreable responses.
+3. Define *question log*.

@@ -1,79 +1,38 @@
-# Lesson 17 Homework — Break It On Purpose
+# Homework 17 — The Bramble Farm Gate
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 17 — Break It On Purpose · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story twice, then each line in the left column. The child points, circles, draws or says the answer; write spoken answers word for word. Drawing or saying earns the same as writing.
 
----
+Two classroom tools (not part of the manuscripts): the **surprise grid** (for each possible result, would each character be surprised?) and the **surprise frame** `___ expected ___. Then ___.`
 
-## 1. Recall *(1 point)*
+**The story.** On Bramble Farm, Freya the fox remembers that the big field gate is always open in the morning. Last night, Olive the otter saw the gate being shut and tied with rope. In the morning, Freya and Olive walk to the gate together.
 
-Write the sentence Lesson 17 ended on, from memory:
+## Task 1 — The surprise grid (2 points)
 
-> "The surprise is our tool."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three more breaks. Each written up as: I was surprised because I expected ___.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three completed surprise frames
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Wrong And Traced Well**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "If the gate is open, would Freya be surprised? Would Olive?" Then: "If the gate is shut, would Freya be surprised? Would Olive?" | Circles yes or no in each box. |
 
-You may revise and resubmit this once.
+| Possible result | Would Freya be surprised? | Would Olive be surprised? |
+|---|---|---|
+| The gate is open | yes / no | yes / no |
+| The gate is shut | yes / no | yes / no |
+
+## Task 2 — The surprise frame (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| The gate is shut. One of them stops and stares. Finish the surprise frame for her: "___ expected ___. Then ___." | Says it or draws it. |
+
+Adult writes the child's words: ______________________________________
+
+## Task 3 — Her source (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| Where did her expectation come from? | Says it. |
+
+Adult writes the child's words: ______________________________________

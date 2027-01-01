@@ -1,214 +1,97 @@
-# Lesson 4 Student Printout — The Chain
+# Lesson 4 Printout — The Story Circle
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Line 1: *"Captain Pebble's walnut-shell boat bumped into a sleeping swan."*
 
----
+Line 2, choice (a): *"The swan woke up and hissed at the walnut shell."*
+Line 2, choice (b): *"Once upon a time there was a giant who loved soup."*
 
-## Today's question
+Which line 2 carries on from line 1? ______ What does it pick up? ______________________
 
-**The Chain: students physically demonstrate inheritance and feel its cost?**
+## Key idea
 
-## What I think before the lesson
+- **chain:** a run of moments in which each one starts from what the one before handed on.
+- The Story Circle is a game. It is a model of a chain: our sentences stand in for moments.
+- A **break** is a row that picks up nothing from the row above. Nothing from before the break reaches the rows after it.
+- A model fits in some ways and not in others. Look for where it does not fit.
 
-Answer this **before** your teacher explains anything.
+**Rules of the game.** Groups of six. The story is always about Captain Pebble, an invented toy-boat captain. Read only the last sentence. Add one sentence that carries on from it. Fold the paper so the next player sees only your sentence.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+**The demonstration record**
 
-____________________________________________________________
+| Row | Sentence | What it picks up from the row above |
+|---|---|---|
+| 1 | Captain Pebble set sail across the duck pond in his walnut-shell boat. | (row 1: the start) |
+| 2 | Halfway across, a duck swam up and quacked at the walnut-shell boat. | the walnut-shell boat |
+| 3 | The quack was so loud that Captain Pebble dropped his telescope overboard. | the quack |
+| 4 | He leaned over the side to fish the telescope out with his oar. | the telescope |
+| 5 | The oar knocked against a lily pad, and a frog jumped onto the deck. | the oar |
+| 6 | The frog sat down on the deck and stared at Captain Pebble. | the frog |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+No break: every row picks up a particular thing from the row above.
 
-Why:
+**Not this:** if row 4 were *"Once upon a time there was a king who lived in a castle"*, it would pick up nothing from row 3. That is a break, even though the game carried on.
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+**Chain table A — round 1**
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Row | Sentence (short form is fine) | What it picks up from the row above |
+|---|---|---|
+| 1 | | (row 1: the start) |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
 
-My own example: ____________________________________________________________
+**Chain table B — round 2**
 
-**inherit** — what the new moment receives from the one before it.
+| Row | Sentence (short form is fine) | What it picks up from the row above |
+|---|---|---|
+| 1 | | (row 1: the start) |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
 
-My own example: ____________________________________________________________
+Frame: "Row ___ picks up '___' from row ___." If a row picks up nothing, write "nothing — break".
 
-**chain** — a run of moments each beginning from the one before.
+Which row broke the chain in round 2? ______ What happened to the rows after it? ______________________
 
-My own example: ____________________________________________________________
+## On your own
 
+**The Friday round record** (another invented group)
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "The inheritance column is the trace."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A chain that breaks at the seventh person.
-
-| Step | What I write |
+| Row | Sentence |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Captain Pebble's boat sprang a tiny leak near the front. |
+| 2 | He plugged the leak with a cork from his coat pocket. |
+| 3 | The cork held, but when he reached into the pocket again his map was gone. |
+| 4 | Without the map, he steered towards the tallest reed he could see. |
+| 5 | Once upon a time there was a king who loved pancakes. |
+| 6 | The king's cook made a pancake as big as a cartwheel. |
 
-Why this is a valid example:
+1. The chain breaks at row ______ because ______________________________________________
 
-____________________________________________________________
+2. Does anything from rows 1–4 reach row 6? ______
 
-## Guided practice
+3. **The game and TFL**
 
-### Example one
-
-The case: The planted disruption being immediately obvious to the group.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A chain rescued by the teacher before it breaks.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Two rounds; the second with a student instructed to add something unrelated.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| In the game… | In TFL's idea… |
+|---|---|
+| | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. In the Story Circle, who decides what is passed on? ______________ In TFL's idea, who decides? ______________
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Carrying forward is automatic. You noticed it because you did it on purpose."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 4 | Student Printout
+2. Which row breaks this chain? ______
+Row 1: "The kite string snapped." · Row 2: "The kite floated over the fence." · Row 3: "Once upon a time a frog lived in a well." · Row 4: "The frog wanted to see the sky."

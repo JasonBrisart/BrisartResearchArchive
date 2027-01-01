@@ -1,83 +1,76 @@
-# Lesson 4 Student Printout: Record What Happened - Transfer
+# Lesson 4 Printout — Building a Response Record
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+Rosa found this sticky note in the Post's box:
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+> "Can I have one?" — smiled.
 
-## Words I need today
+Mr Lindqvist wants to check it later. What can't he tell from this note?
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Response record:** a table that lists, for each response, the time, who responded, what they responded to, the exact words and the other channels, with no meanings added.
+- **Response record columns (classroom convention):** Time | Who | To what | Exact words | Voice, face, actions, timing. Meanings never go in these columns.
 
-## Worked example : we do this together
+Name each channel you write. Write **not recorded** for a channel the story does not give.
+Every response gets a row, even one with no words.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## The passage
 
-## Guided practice
+> Issue 1 of *The Pebble Bay Post* came out on a Friday. Rosa handed out copies at the Room 4B door from 8:45 to 8:55.
+> 1. At 8:46 Lena from Room 4A took a copy. She read the front page as she walked. She said loudly, "Who took the lunchbox?!"
+> 2. At 8:48 Rosa gave Mr Pike, the caretaker, a copy. He said, "I'll read it at break," and folded it into his pocket.
+> 3. At 8:50 Sami from Room 3C took two copies. He said, "One's for my brother."
+> 4. At 8:52 Ms Varga read the headline. She laughed and said, "Theo, you'll have to tell me the ending."
+> 5. At 8:54 Rosa held out a copy to Ollie from Room 5A. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
 
+## Worked example
 
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:46 | Lena (Room 4A) | the front page of Issue 1, which she was reading | "Who took the lunchbox?!" | voice: loud · actions: took a copy, read the front page as she walked · timing: spoke while reading · face: not recorded |
 
-### Example one
+**Not a good row:**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:54 | Ollie | Issue 1 | — | didn't like the paper |
 
-### Example two : this one is different
+"Didn't like" is a meaning. The words cell should say "none — said nothing". The box of recorders is missing.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:48 | | | | |
+| 8:50 | | | | |
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:52 | | | | |
+| 8:54 | | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Rosa's helper wrote this row:
 
-## Carry forward
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:47 | a Room 4A pupil | Issue 1 | "Cool!" | excited |
 
-“We can now distinguish ____. Next we need to know ____.”
+1. Which cell breaks the rule? Why?
 
-## After this lesson, I can
+______________________________________________
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. What should that cell say if the helper saw nothing else?
+
+______________________________________________

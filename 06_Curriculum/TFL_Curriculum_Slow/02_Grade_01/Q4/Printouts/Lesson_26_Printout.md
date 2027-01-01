@@ -1,210 +1,57 @@
-# Lesson 26 Student Printout — Checking Your Own
+# Lesson 26 Printout — It Goes Around
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Checking Your Own: students audit their own complete trace?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can do the whole thing now."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Finding a missing because in your own trace.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Lulu expected yellow. The bead was under purple! Bruno wants to play again. What new thing can Lulu remember now?" | Says or points to the purple cup. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Round** — one go of notice, remember, expect, find out.
 
-## Guided practice
+What you find out in one round goes into the Remember box of the next round.
 
-### Example one
+## Worked example — Lulu's cup game
 
-The case: Finding a step that reasons from the outcome.
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Round 1 | Three cups (yellow, green, purple), upside down. | Yesterday the bead was under yellow. | The bead is under yellow. | The bead is under purple. ⬇ |
+| Round 2 | Three cups again. | ⬅ Last round the bead was under purple. | The bead is under purple. | The bead is under purple. |
 
-What was there before: ____________________________________________________________
+Not this: Round 2 Remember — "Yesterday the bead was under yellow." That forgets round 1.
 
-What happened: ____________________________________________________________
+## Practice (together) — Pip's marble ramp
 
-How they relate: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Round 1: Pip expected the marble to roll to the bottom. It stopped halfway, at the bump! Round 2: the marble is at the top again. What does Pip remember now? What might he expect?" | Points to where the pebble goes. Says the Remember card with the frame. |
 
-### Example two — this one is different
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Round 1 | The marble is at the top of the ramp. | Marbles roll all the way down ramps. | The marble will roll to the bottom. | It stops halfway, at the bump! |
+| Round 2 | The marble is at the top again. | | | |
 
-The case: Reading it through and declaring it fine.
+Frame: "Last round, the marble ___."
 
-Is this an example of today's idea?    YES  /  NO
+## On your own — Nia's bus window
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "On Monday Nia expected her driver's window to slide open easily. It was stuck! On Tuesday she reaches for the window again. Draw or say what Nia remembers on Tuesday. Then draw an arrow from Monday's Find out to Tuesday's Remember." | Draws or says the Remember card (adult may write it). Draws the arrow. May also draw Tuesday's Expect. |
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Self-audit against a four-point checklist, with one repair made.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Monday | Nia's paw is on the window handle. | The window always slides open easily. | It will slide open easily. | It is stuck! |
+| Tuesday | Nia's paw is on the window handle again. | | | It slides open easily. |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can check your own work now."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 26 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Put the pebble where Lulu's round 1 find-out goes next." | Places the pebble or points. |
+| 2. "Is a round one go of notice, remember, expect, find out?" | Says or circles: yes · no |

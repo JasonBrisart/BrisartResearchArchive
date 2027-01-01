@@ -1,79 +1,24 @@
-# Session 19 Homework — Resolution And Claim Scale
+# Session 19 Homework — Non-Report Measures and Their Assumptions
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 19 — Resolution And Claim Scale · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Tavistock non-report proposals (invented).** In the Tavistock harbour-buoy task, participants watch a clip of a buoy light flashing in a sequence; the clip stops and, at a cue, they say aloud which colour will flash next. Their spoken expectation is recorded and sealed. A planning group proposes three measures that are not reports.
 
-Name: ______________________   Date set: ________   Due: ________
+1. Blink rate dropping during the clip, as a measure of E(t).
+2. Time from the cue to the start of speaking, as a measure of simulation strength.
+3. A "rest-period reactivation signal" (invented) recorded in a quiet minute after each block, as a measure of Minfo(t), justified by Exploratory 2.1: "Compressed, accelerated reactivation of prior sequences during quiet wakefulness and rest is the substrate through which simulations gain their specific, situationally appropriate content rather than remaining generic anticipations."
 
----
+A **bridging assumption** is an assumption linking an observable to a construct that the observation itself cannot check.
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Session 19 ended on, from memory:
+For measure 1, state the bridging assumption, two other things that could move the observable, and one separate observation that would check the assumption.
 
-> "It is not modesty. It is what makes your result interpretable."
+## Task 2 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For measure 2, state the bridging assumption and two other things that could move the observable. Then use Core 5.1's wording to say what start time would have to be shown to track before it could count as a measure of simulation strength.
 
-____________________________________________________________
+## Task 3 (4 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write a resolution declaration naming conclusions not licensed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every declaration names real excluded conclusions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 20 is **Complementary Measures**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+For measure 3: state the bridging assumption; quote the Exploratory 5.0 phrase that pulls against Exploratory 2.1; say what Core 5.4 adds; and write the claim the group could still make from the signal.

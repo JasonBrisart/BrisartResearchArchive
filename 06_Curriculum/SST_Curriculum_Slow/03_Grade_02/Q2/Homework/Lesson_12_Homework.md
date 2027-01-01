@@ -1,37 +1,33 @@
-# Lesson 12 Homework: What the Story Says - Transfer
+# Lesson 12 Homework — Benny's Red Bead
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult: read the story and each question aloud. You may act it with two cups and a button. The child points or says; you may write down what the child says. Class rule: a character knows something only if the story shows that character seeing it or hearing it.
 
-## 1. Recall *(1 point)*
+**The story.** Benny the beaver put his red bead in the jar. Cora the crow watched. Then Cora flew to the bakery to buy bread. While Cora was at the bakery, Benny moved the bead from the jar to the hollow log. Cora flew back. She wanted to look at the red bead.
 
-Recall the distinction from memory: Ask: What words did the second puppet say? Do we know whether the turn will happen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Where will Cora look first?" | Points to the jar or the log picture, or says it. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+🫙 jar · 🪵 hollow log
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Why will Cora look there? What did Cora see? Did Cora see or hear the bead move?" | Says why. |
+
+Child's answer (adult writes): ______________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Who knows the bead is in the hollow log?" | Says the name. |
+
+Child's answer (adult writes): ______________

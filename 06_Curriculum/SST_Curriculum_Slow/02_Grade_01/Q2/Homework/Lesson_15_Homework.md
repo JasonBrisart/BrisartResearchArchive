@@ -1,37 +1,32 @@
-# Lesson 15 Homework: Changing a Guess - Integrate
+# Lesson 15 Homework — Rumble and the Frog
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child circles. From class: **the place** is where the story happens; the same guess can match in one place and not in another. Each place gets its own mark.
 
-## 1. Recall *(1 point)*
+**Story.** Rumble the Hippo puts up a guess card: "The frog will sing loudly."
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: the bathroom at bath time; Rumble in a bubbly bath, lots of splashing; the frog on the bath edge singing with its mouth wide open] In the bathroom at bath time, with lots of splashing, the frog sings loudly.
 
-## 2. The task *(2 points)*
+[Picture: the bedroom at bedtime; the lights low; little fish asleep in a bowl; the frog on the windowsill singing with its mouth nearly closed] In the bedroom at bedtime, with the lights low and the little fish asleep, the frog sings softly.
 
-Draw the first guess, the new clue, and the next guess in order. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child circles |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a. "Rumble's guess in the bathroom." | match / not a match |
+| b. "Rumble's guess in the bedroom." | match / not a match |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (2 points)
 
+| Adult reads | Child circles one |
+|---|---|
+| "Why are the marks different?" | [the place was different] / [the frog is grumpy] / [Rumble is a bad guesser] |
+
+## Task 3 (1 point)
+
+| Adult reads | Child circles |
+|---|---|
+| "Which guess card fits the bedroom?" | "The frog will sing loudly." / "The frog will sing softly." |

@@ -1,46 +1,42 @@
-# Portfolio Guide: The SST Proposal
+# Portfolio Guide
+**Grade 9** · The SST Proposal · **Quarter 1–4** · **32 lessons of 50 minutes**
 
-## Outcome
-Reconstruct the proposed loop and identify its evidential gaps.
+The Grade 9 portfolio shows how a student's reasoning about SST grew over the year. It holds work students have already done; nothing new is set for it, and it adds no marks to any assessment.
 
-## Activity
-Retain an initial record, a labeled revision, a successful transfer, an indeterminate case, an assessment with feedback, and a bounded final conclusion. Add a short index explaining how each artifact demonstrates the level outcome.
+## What goes in
 
-## Released vocabulary
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Quarter | Project piece | Revised item |
+|---|---|---|
+| 1 | [Q1 Project — An Annotated Map of the SST Loop](../Q1/Project/Q1_Project.md) | One item from the [Q1 Quiz](../Q1/Quiz/Q1_Quiz.md) or [Q1 Test](../Q1/Test/Q1_Test.md), revised |
+| 2 | [Q2 Project — A Worked Loop Notebook](../Q2/Project/Q2_Project.md) | One item from the [Q2 Quiz](../Q2/Quiz/Q2_Quiz.md) or [Q2 Test](../Q2/Test/Q2_Test.md), revised |
+| 3 | [Q3 Project — Evidence Audit of the Kestrel Season File](../Q3/Project/Q3_Project.md) | One item from the [Q3 Quiz](../Q3/Quiz/Q3_Quiz.md) or [Q3 Test](../Q3/Test/Q3_Test.md), revised |
+| 4 | [Q4 Project — A Bounded Verdict on One SST Claim](../Q4/Project/Q4_Project.md) | One item from the [Q4 Quiz](../Q4/Quiz/Q4_Quiz.md) or [Q4 Test](../Q4/Test/Q4_Test.md), revised |
 
-## Practice case 1: Affective Role Simulation
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
+Optional: one Extension task per quarter ([Extension](Extension.md)), if the student wants it reviewed.
 
-Task: Create a fictional case with these three fields. Separate explicit information from theoretical interpretation.
+## How to present a revised item
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+Each revised item is one page with four parts:
 
-## Practice case 2: Possible Role Revision
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
+1. **The original answer**, copied unchanged, with the marks it received.
+2. **The error, named.** The key's element the answer missed, and its code if it is one of M1–M8 (for example, ‘M3: I wrote 0 for a missing value’). The [Reteaching routines](Reteaching.md) list the codes.
+3. **The revised answer**, written fresh.
+4. **One sentence on the change in the reasoning**, about the item, not about the student: for example, ‘The revision keeps the record's gap as a gap instead of reading it as disapproval.’
 
-Task: Create one revision case and one no-revision case. State how later behavior would be observed.
+Good choices for revision are items where the error was in reasoning rather than a slip: an overclaim repaired into a bounded conclusion, a missing value handled, a convention declared, a rival stated so that it predicts something different.
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+## How the portfolio is reviewed
 
-## Practice case 3: Repeated Congruence and Proposed Stabilization
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
+The portfolio is reviewed for reasoning only, against three questions:
 
-Task: Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient.
+- **Source accuracy.** Is every quotation word for word, with its section? Is every symbol used with its Appendix B.1 meaning?
+- **Declared conventions.** Is every number the manuscript does not give (the feedback scale, f(S) = S, each α, the congruent-run threshold, compression rules, the variability score) labelled as a classroom convention where it is used?
+- **Bounded conclusions.** Does each conclusion say what the record or source supports, name its limit, and claim nothing more? Is every claim about SST kept separate from any claim about a person?
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+Review is written feedback against these three questions. No grade is given for the portfolio, and no credit is given for agreeing with SST.
 
-## Self-check and recovery
-The record separates facts from interpretations, includes a new application, and leaves a genuine unknown open. If not, use the reteaching activity before another case. Keep the original response.
+## What never goes in
 
-## Scope
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+- Nothing personal: no diary, mood log, account of the student's own feedback, expectations, friendships or identity, and no personal reflection of any kind.
+- No analysis of any real person, including classmates, family or public figures. Every case in the year is invented and stays that way.
+- No clinical label attached to anyone.

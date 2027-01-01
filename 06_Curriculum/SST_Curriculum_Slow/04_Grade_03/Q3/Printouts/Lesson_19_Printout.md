@@ -1,83 +1,62 @@
-# Lesson 19 Student Printout: One Character, Different Contexts - Compare
+# Lesson 19 Printout — A Role or a Label?
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> A. In Thursday drum class, Juniper is a beginner.
+> B. Juniper is bad at music.
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+What is different about A and B? ______________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- A **label** is a word that describes a whole character as if it were true in every setting and at every time.
+- **Test:** 1. Does it name a setting (where and when)? 2. Does it say a job or part there — or describe the whole character?
+- **Repair a label:** write the setting, the time, and what happened (something a camera could record).
+- If the story gives no line for the label, write: "The story does not show what this label came from."
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Label: "Tobias is shy." It came from: at Wednesday Story Hour in Week 1, Tobias read in a quiet voice.
 
-## Worked example : we do this together
+Repair: **"At Wednesday Story Hour in Week 1, Tobias read in a quiet voice."**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not a repair: "At Wednesday Story Hour in Week 1, Tobias was shy." ("was shy" is still a label word.)
 
-## Guided practice
+## Practice — the *Kettle Square Gazette* children's page
 
+This is a ______ because it names / does not name a setting and it says ______.
 
+| Sentence | Role or label? | Why? |
+|---|---|---|
+| 1. On Sundays, Dot is the Kestrels' scorekeeper. | | |
+| 2. Tobias is shy. | | |
+| 3. At the Saturday market, Tobias sells painted stones. | | |
+| 4. Juniper is bossy. | | |
+| 5. In Thursday drum class, Juniper is a beginner. | | |
+| 6. Juniper is bad at music. | | |
+| 7. At Wednesday Story Hour, Tobias is the reader. | | |
+| 8. Dot is the best helper in Kettle Square. | | |
 
-### Example one
+## On your own — repair three labels
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Where the labels came from:
+- Sunday Kestrels practice, Week 1: Juniper shouted "Mine!" and caught the ball.
+- Thursday Drum Class, Week 1: Juniper played the beat too fast twice.
+- The Gazette gives no line for sentence 8.
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Label | Where and when? | What happened (camera)? | Label word gone? |
+|---|---|---|---|
+| 4. Juniper is bossy. | | | ☐ |
+| 6. Juniper is bad at music. | | | ☐ |
+| 8. Dot is the best helper in Kettle Square. | | | ☐ |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Role or label? "Dot is careless." ______ · "At the Sunday Kestrels, Dot keeps the score." ______
+2. "Dot is careless" came from: "Saturday Market, Week 1: at 11:00, Dot dropped the market notebook in a puddle." Repair the label.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

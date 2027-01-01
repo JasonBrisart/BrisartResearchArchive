@@ -1,79 +1,27 @@
-# Session 9 Homework — Arousal As A Rival In Disguise
+# Session 9 Homework — The Juniper Yard Means Table
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
-**Follows:** Session 9 — Arousal As A Rival In Disguise · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Juniper Yard study**: participants watch clips of crates being loaded onto carts and seal an expectation about which cart each crate goes to. Each participant holds a **target** expectation (a clip with a points stake) and a **control** expectation (a clip with no stake). Recurrence is the number of 6 probes coded M. Each pair is run twice: after a quiet minute, and after a 30-second burst of a loud yard bell. The target clip lasts 22 seconds; the control clip lasts 12 seconds.
 
-Name: ______________________   Date set: ________   Due: ________
+| Mean recurrences out of 6 | Target | Control |
+|---|---|---|
+| After a quiet minute | 3.0 | 2.5 |
+| After the bell burst | 4.5 | 4.0 |
 
----
+## Task 1 — Read the table (3 points)
 
-## 1. Recall *(1 point)*
+Compute the arousal effect for each content and the target–control gap at each level.
 
-Write the sentence Session 9 ended on, from memory:
+## Task 2 — The rival's prediction (3 points)
 
-> "This is the arousal rival appearing as a measurement problem."
+State what the arousal-only account predicts for this design, and say how far the table fits that prediction.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — The control (2 points)
 
-____________________________________________________________
+Something about the control content weakens any conclusion from the gap. Name it and explain what it could produce on its own.
 
-____________________________________________________________
+## Task 4 — Before any conclusion (2 points)
 
-## 2. The task *(2 points)*
-
-Add a separate activation index and state how the two measures are distinguished.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every instrument has a separate activation index
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 10 is **Construct Validity**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name two further pieces of information or design changes the Juniper Yard team needs before saying anything about content-specific recurrence.

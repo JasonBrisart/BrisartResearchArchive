@@ -1,79 +1,32 @@
-# Lesson 7 Homework — Auditing Conditions
+# Lesson 7 Homework — The Stenning Lamp Study
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 7 — Auditing Conditions · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Stenning lamp study** (invented). Before each window, participants predict whether a signal lamp will next show white or yellow. The lamp is seen **clear** or **misted** (misted = more ambiguous). Each correct prediction earns **2 points or 20 points**, set by the task program. Stakes × lamp, 8 participants per cell; persistence counted as in the course (C3). Means:
 
-Name: ______________________   Date set: ________   Due: ________
+| Cell | Mean trace | Mean persistence (windows) |
+|---|---|---|
+| Clear, 2 points | 3.1 | 3.0 |
+| Clear, 20 points | 6.0 | 3.4 |
+| Misted, 2 points | 3.3 | 5.5 |
+| Misted, 20 points | 5.9 | 7.3 |
 
----
+Conditions declared before the study (classroom conventions; course tools):
 
-## 1. Recall *(1 point)*
+- **Check (C5):** at each lamp level, the test is entered only if the 20-point mean trace is at least 2.0 above the 2-point mean trace.
+- **Persistence condition**, applied at each lamp level: met if the 20-point mean persistence is no more than 1.0 window above the 2-point mean (equal counts as met).
+- **D-U, against uncertainty-only:** with the check passed at each lamp level, met if (i) at each lamp level the stakes effect is no more than 1.0 window (equal counts as met), and (ii) at each stake the misted mean is more than 1.0 window above the clear mean.
+- **Words (C7):** condition met — counts against the target claim in this test, under these conventions; condition not met — the target claim survives this test; test not entered — the design did not create the condition the claim is about.
 
-Write the sentence Lesson 7 ended on, from memory:
+## Task 1 (2 points)
 
-> "The author saying it fires is not evidence that it does."
+Give the stakes effect at each lamp level and the lamp effect at each stake.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Give the outcome of the persistence condition at each lamp level, and of D-U, with the reason for each.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Audit a partner's four conditions and trace each pathway.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student traces pathways rather than accepting assertions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Falsification Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name one rival this study cannot be used against, and the record it would need before a distinctiveness condition could be written against that rival.

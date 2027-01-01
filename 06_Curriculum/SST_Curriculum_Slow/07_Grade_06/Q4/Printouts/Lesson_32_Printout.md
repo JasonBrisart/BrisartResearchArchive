@@ -1,83 +1,32 @@
-# Lesson 32 Student Printout: What Remains Unknown? - Review
+# Lesson 32 Printout — Final Assessment Cover Sheet
 
-**07_Grade_06** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **45 minutes** · **50 points**
 
-## Today's question
+Name: ______  Date: ______
 
-When is a loop incomplete?
+This sheet is read aloud at the end of Lesson 31. Write your name and the date, then hand it in. In Lesson 32 it will be on your desk, with your final paper face down beneath it, and writing begins as soon as your teacher says begin.
 
-## What I think before the lesson
+## Before you begin
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+- Write your name and the date above now. When the final begins, write your name on the first page of the paper too.
+- You need a pen and a pencil. No notes, printouts or other papers.
+- The warmth scale, every table and every quotation you need are printed in the paper. Quotations are in a quotation box: choose the one that fits and copy it with its section.
 
-## Words I need today
+## How the paper works
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- The paper has one invented case — a storytime volunteer at the invented Riverside Library — and seven items. Most items use ideas from more than one part of the year. The points for each item are printed beside it.
+- Before each item, ask yourself which lessons it needs.
+- Show your working. Marks are given for each step, so a correct step still earns marks even if a later step goes wrong.
+- No marks are given for agreeing with SST or for whether any expectation turned out right. A well-argued disagreement can earn full marks.
 
-## Follow-along notes
+## During the final
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- The teacher can read any item to you word for word. The teacher cannot explain an item or say whether an answer is right.
+- Items continue overleaf. Check every page.
+- Time calls: ‘15 minutes left’ and ‘5 minutes left’.
 
-## Worked example : we do this together
+## At the end
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
-
-## Guided practice
-
-
-
-### Example one
-
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
-
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+- You have 45 minutes, from ‘begin’ to the finish time written on the board.
+- When you hear ‘Pens down’, stop writing and leave the paper face down.
+- Answers are not discussed until the papers are marked.

@@ -1,37 +1,15 @@
-# Lesson 23 Homework: A Job for This Game - Integrate
+# Lesson 23 Home Play — Teddy Asks to Drive
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, two chairs for a pretend car.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Tell the child: "Teddy has been the passenger in the car game three times."
+2. Sam says: "I think Teddy will be the passenger again."
+3. Teddy says: "Today, can I drive?"
+4. Play the game with Teddy driving. "Was Sam's guess the same or different? Does Teddy have to be the passenger?"
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a guess that uses what happened before is still a guess. A **job** is what a character does in this game; today's game can give a different job.

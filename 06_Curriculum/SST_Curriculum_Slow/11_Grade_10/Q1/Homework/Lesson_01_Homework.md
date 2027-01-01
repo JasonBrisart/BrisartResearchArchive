@@ -1,37 +1,24 @@
-# Lesson 1 Homework: What Was Actually Communicated? - Record
+# Lesson 1 Homework — Mei's Robotics Demos
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Mei is an invented member of an invented school robotics team. Use the B.1 symbols from the Lesson 1 printout. Warmth is on a 0–10 scale (classroom convention, not a manuscript value).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Before her first demonstration, Mei pictures her team as keen on demos and expects warmth 8. The team's recorded response is 5.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Write S_1 (in words), F̂_1, F_1 and ε_1. Show the subtraction.
 
-## 2. The task *(2 points)*
+## Task 2 (1 point)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Preserve a first response before discussion; mark the exact story statements used.
+At the second demonstration Mei expects warmth 3 and the recorded response is 6. Compute ε_2 and say whether the feedback came in above or below the prediction.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (2 points)
 
-## 3. Explain it *(1 point)*
+A teammate labels the symbols in Task 1 like this:
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+> *The −3 is the Abstract's E(t), because "error" and E both start with e. And the change Mei makes to her picture afterwards, ΔS_t, is the Abstract's R(t), the role change.*
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Identify the problem with each half of this note. For each, name the manuscript section (the Abstract or B.1) your answer relies on.

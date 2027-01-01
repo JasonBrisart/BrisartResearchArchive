@@ -1,83 +1,83 @@
-# Lesson 1 Student Printout: State the Prediction - Record
+# Lesson 1 Printout — Expect or Hope?
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+Listen to the story about Bun and Shelby. Answer out loud.
+(a) What was Bun's first guess? (b) What did the story show? (c) What new clue changed Bun's next guess? (d) What does the story not tell us yet?
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+- An **expectation** is a sentence that says what someone thinks will happen, said before it happens.
+- A **hope** is what someone wants to happen.
+- Some sentences are **neither**: they are about now or about the past.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Ask two questions about every card:
+1. Is it about something that will happen? If no → **Neither**.
+2. Does it say what the speaker **thinks** will happen (→ **Expect**) or what the speaker **wants** (→ **Hope**)?
 
-## Follow-along notes
+## The market at 8:45 am, Saturday 1 — speech-bubble cards
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Cut out the cards.
 
-## Worked example : we do this together
+| Card | Who says it | Words |
+|---|---|---|
+| 1 | Juniper the badger (lemonade, stall 4) | "I think about 20 cups of lemonade will sell before noon. Last Saturday 18 sold." |
+| 2 | Tobias the hedgehog (painted stones) | "I hope someone picks my blue stone." |
+| 3 | Old Fennick the tortoise (market manager) | "The bell will ring at 9:00, like every Saturday." |
+| 4 | Dot the mouse (notebook keeper) | "I want a sunny day." |
+| 5 | Juniper | "Lemonade is yellow." |
+| 6 | Tobias | "I think Mrs Plum will smile when she sees my new blue stones." |
+| 7 | Marisol the heron (bell-ringer) | "I wish my bell were louder." |
+| 8 | Dot | "The pigeons will come for crumbs at 11:00." |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| Card | Question 1: about what will happen? | Question 2: thinks or wants? | Mat |
+|---|---|---|---|
+| 1 | Yes — cups selling before noon | "I think … will sell" — thinks | **Expect** |
+| 2 | Yes — someone picking a stone | "I hope" — wants | **Hope** |
+| 5 | No — it is true now | — | **Neither** |
 
+"Last Saturday 18 sold" is about the past. It is Juniper's reason. Card 1 still goes on Expect.
 
+## Practice
 
-### Example one
+Sort cards 3, 4 and 6 with your partner. Use a frame for each:
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+- "Card __ says what ______ thinks will happen, so it goes on Expect."
+- "Card __ says what ______ wants, so it goes on Hope."
+- "Card __ is not about something that will happen, so it goes on Neither."
 
-### Example two : this one is different
+| Card | Mat | Frame |
+|---|---|---|
+| 3 | | |
+| 4 | | |
+| 6 | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+1. Sort cards 7 and 8. Write the frame for one of them.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Card | Mat | Frame |
+|---|---|---|
+| 7 | | |
+| 8 | | |
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+2. Dot hopes for a sunny day. Which sentence could be Dot's **expectation** about the weather? Circle one.
+   (A) "I would love some sunshine."
+   (B) "I think the clouds will clear before the 9:00 bell."
+   (C) "Sunny days are the best."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write **Expect**, **Hope** or **Neither**.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Who says it | Words | Expect, Hope or Neither? |
+|---|---|---|
+| Juniper | "I wish the fountain were closer to my stall." | |
+| Marisol | "The fountain will switch on at 10:00." | |
+| Old Fennick | "Stall 4 is next to the fountain." | |

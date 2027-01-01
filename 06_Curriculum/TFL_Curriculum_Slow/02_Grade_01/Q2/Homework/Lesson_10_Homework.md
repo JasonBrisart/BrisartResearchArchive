@@ -1,79 +1,23 @@
-# Lesson 10 Homework — Because Everywhere
+# Lesson 10 Homework — Freya And The Cows
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 10 — Because Everywhere · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read the story aloud, then each task. The child points, circles, says (you write the words down exactly) or writes a word.
 
-Name: ______________________   Date set: ________   Due: ________
+**Story.** It is late in the afternoon at Bramble Farm, and the sky is getting dark. Freya the fox hears the farmer's long whistle. Freya remembers that the cows always come in from the field when the farmer whistles. Freya says, "The cows will come in now." Olive the otter asks, "How did you know?" Freya says, "I just knew."
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 10 ended on, from memory:
-
-> "It works in every lesson, not only this one."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Four cross-subject expectations completed with because.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student completes four from other subjects
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Finding The Source**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Circle the because that is empty." | Circles one. |
 
-You may revise and resubmit this once.
+[the farmer whistling]     ["I just knew"]     [the cows in the field]
+
+## Task 2 (3 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Knew from what? Finish: Freya expects the cows to come in because ___." | Says or writes the end of the sentence. |
+
+Adult writes the child's words: ______________________________________

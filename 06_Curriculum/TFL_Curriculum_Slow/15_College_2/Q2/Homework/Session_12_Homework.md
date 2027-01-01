@@ -1,79 +1,29 @@
-# Session 12 Homework — The Measurement Map
+# Session 12 Homework — The Mossgiel Shuttle-Gate Task
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
-**Follows:** Session 12 — The Measurement Map · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Mossgiel shuttle-gate task**: a timetable board flickers and the participant says whether the airport shuttle will arrive at gate A or gate B. Training: the strong-prior group sees the shuttle arrive at gate B on 75% of training trials; the weak-prior group on 50%. Test, without feedback: 40 ambiguous and 40 clear trials per group (the clear trials are 20 signalling A and 20 signalling B).
 
-Name: ______________________   Date set: ________   Due: ________
+| Group | Ambiguous answered "B" | Clear answered "B" |
+|---|---|---|
+| Strong prior (75% B) | 29/40 | 23/40 |
+| Weak prior (50% B) | 21/40 | 19/40 |
 
----
+Bias index (classroom convention) = percentage of ambiguous trials resolved toward the induced outcome minus percentage of clear trials given that same response, in percentage points. Percentages to one decimal place.
 
-## 1. Recall *(1 point)*
+## Task 1 — Compute (4 points)
 
-Write the sentence Session 12 ended on, from memory:
+Give both percentages and the bias index for each group.
 
-> "That is what executable means."
+## Task 2 — A reported figure (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+The Mossgiel report says: *The strong-prior group showed 22.5 points of bias (72.5% against 50%).* Explain what is wrong with this figure.
 
-____________________________________________________________
+## Task 3 — Bounded conclusion (2 points)
 
-____________________________________________________________
+Write two sentences comparing the groups, including one thing the design cannot show.
 
-## 2. The task *(2 points)*
+## Task 4 — A rival reading (2 points)
 
-Build the map and have two classmates mark unrunnable lines independently.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** at least one marker returns zero questions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 13 is **The External Run**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Describe how a habit-based account could explain some of the strong group's "B" answers, and say how far the clear trials protect the index against it.

@@ -1,214 +1,118 @@
-# Lesson 21 Student Printout — Reporting The Result
+# Lesson 21 Printout — Results Before Interpretation
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+A. "Start-8 runs took a mean of 5.3 rolls; start-5 runs took a mean of 2.2 rolls."
+B. "Start-8 runs lasted longer because the higher E held the gate open."
 
-## Today's question
+Which is a result? ______ What is the other one? ______________________
 
-**Reporting The Result: students report a result without interpreting it?**
+## Key idea
 
-## What I think before the lesson
+- A **results section** is the part of a report that states what was observed (counts, means, ranges), with no explanation of why.
+- In: number of runs per condition · the outcome definition in one phrase · mean, median, range · comparisons of observed numbers.
+- Out: *because, proves, shows that, confirms, as TFL predicts, clearly* · judging words such as *short, only, just*.
+- **Mean** = sum ÷ number of runs. **Median** = middle value in order (with 20 runs, average the 10th and 11th). **Range** = smallest to largest.
 
-Answer this **before** your teacher explains anything.
+## The Class 10C dataset (invented)
 
-My first answer to today's question:
+Gate Box rules card (Lesson 17); count = the number of the roll on which E first fell below 4 (crossing roll counted). No run reached the 30-roll stop.
 
-____________________________________________________________
+**Start 5**
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Recorded as you go is the only kind that counts."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A results section stating counts and observations only.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A section cleaned of the word clearly.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A results section explaining what the numbers mean.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a results section with no interpretive language, peer-marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Run | Faces in order | E after each roll | Count |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 4 | 3 | 1 |
+| 2 | 6, 6, 1, 4, 2 | 6, 7, 6, 4, 3 | 5 |
+| 3 | 4 | 3 | 1 |
+| 4 | 5 | 3 | 1 |
+| 5 | 3, 5 | 4, 2 | 2 |
+| 6 | 3, 5 | 4, 2 | 2 |
+| 7 | 5 | 3 | 1 |
+| 8 | 2, 5 | 4, 2 | 2 |
+| 9 | 3, 6, 3, 3 | 4, 5, 4, 3 | 4 |
+| 10 | 3, 3 | 4, 3 | 2 |
+| 11 | 3, 6, 2, 3 | 4, 5, 4, 3 | 4 |
+| 12 | 5 | 3 | 1 |
+| 13 | 2, 4 | 4, 2 | 2 |
+| 14 | 4 | 3 | 1 |
+| 15 | 5 | 3 | 1 |
+| 16 | 2, 3 | 4, 3 | 2 |
+| 17 | 5 | 3 | 1 |
+| 18 | 6, 2, 6, 6, 4, 1, 5 | 6, 5, 6, 7, 5, 4, 2 | 7 |
+| 19 | 5 | 3 | 1 |
+| 20 | 6, 4, 1 | 6, 4, 3 | 3 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Start 8**
 
-____________________________________________________________
+| Run | Faces in order | E after each roll | Count |
+|---|---|---|---|
+| 1 | 2, 4, 4 | 7, 5, 3 | 3 |
+| 2 | 2, 2, 2, 1, 3 | 7, 6, 5, 4, 3 | 5 |
+| 3 | 5, 1, 4 | 6, 5, 3 | 3 |
+| 4 | 5, 5, 6, 6, 6, 6, 1, 4, 3, 1 | 6, 4, 5, 6, 7, 8, 7, 5, 4, 3 | 10 |
+| 5 | 5, 1, 3, 3 | 6, 5, 4, 3 | 4 |
+| 6 | 1, 6, 3, 5, 2, 2 | 7, 8, 7, 5, 4, 3 | 6 |
+| 7 | 4, 1, 3, 2 | 6, 5, 4, 3 | 4 |
+| 8 | 6, 6, 5, 1, 4, 6, 1, 4 | 9, 10, 8, 7, 5, 6, 5, 3 | 8 |
+| 9 | 5, 2, 6, 2, 4 | 6, 5, 6, 5, 3 | 5 |
+| 10 | 1, 6, 5, 5, 6, 5 | 7, 8, 6, 4, 5, 3 | 6 |
+| 11 | 4, 4, 1 | 6, 4, 3 | 3 |
+| 12 | 6, 5, 4, 1, 4 | 9, 7, 5, 4, 2 | 5 |
+| 13 | 2, 3, 2, 4 | 7, 6, 5, 3 | 4 |
+| 14 | 6, 4, 3, 1, 3, 5 | 9, 7, 6, 5, 4, 2 | 6 |
+| 15 | 2, 2, 1, 5 | 7, 6, 5, 3 | 4 |
+| 16 | 2, 1, 4, 6, 2, 2 | 7, 6, 4, 5, 4, 3 | 6 |
+| 17 | 6, 1, 1, 4, 6, 1, 5 | 9, 8, 7, 5, 6, 5, 3 | 7 |
+| 18 | 1, 6, 4, 3, 6, 3, 1, 4 | 7, 8, 6, 5, 6, 5, 4, 2 | 8 |
+| 19 | 5, 3, 1, 6, 3, 4 | 6, 5, 4, 5, 4, 2 | 6 |
+| 20 | 4, 5, 2 | 6, 4, 3 | 3 |
 
-____________________________________________________________
+## Worked example — start 5
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Count | 1 | 2 | 3 | 4 | 5 | 7 |
+|---|---|---|---|---|---|---|
+| Runs | 9 | 6 | 1 | 2 | 1 | 1 |
 
-____________________________________________________________
+Sum = 9 + 12 + 3 + 8 + 5 + 7 = 44. Mean = 44 ÷ 20 = 2.2 rolls. Median = 2 (10th and 11th values are both 2). Range = 1 to 7.
 
-### My work is complete when
+Results sentence: "Across 20 runs from start 5, counting the roll on which E first fell below 4, the mean was 2.2 rolls (median 2, range 1 to 7); 9 of the 20 runs ended on the first roll."
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Not a results sentence: "Start-5 runs were short, with a mean of 2.2 rolls — only a third as long as the start-8 runs."
 
-## Compare with a partner
+## Practice — start 8
 
-My partner's idea:
+| Count | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| Runs | | | | | | | | |
+| Count × runs | | | | | | | | |
 
-____________________________________________________________
+Sum = ______ Mean = ______ Median = ______ Range = ______
 
-The strongest difference between our answers:
+Comparison sentence: ________________________________________________
 
-____________________________________________________________
+## On your own — Team Gannet's paragraph
 
-One question we still have:
+> "Our results prove that a higher starting E keeps the simulation going: start-8 runs lasted a mean of 5.3 rolls and start-5 runs only 2.2 rolls, because affect holds the gate open, just as TFL predicts. Start-5 runs were short, from 1 to 7 rolls, and start-8 runs ranged from 3 to 10. Clearly, strong emotions make thoughts last about three times longer."
 
-____________________________________________________________
+Rewrite as a results paragraph. Keep every observation; remove every interpretation; fix anything the data do not support.
 
-## What my work showed
+________________________________________________
 
-My evidence showed:
+________________________________________________
 
-____________________________________________________________
+**If you finish:** summaries for your own records from Lesson 20.
 
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Condition | Runs | Mean | Median | Range |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A reader must be able to disagree with your conclusion from your results."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 21 | Student Printout
+1. Counts 3, 4, 4, 6, 8. Mean ______ Median ______ Range ______
+2. Underline the interpretation: "The mean was 5.0 rolls, which shows the gate is hard to close."

@@ -1,79 +1,31 @@
-# Lesson 18 Homework — The Peer Run
+# Lesson 18 Homework — Protocol R
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 18 — The Peer Run · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+Team Rook wrote this protocol for timing a toy car rolling down a ramp. It is invented; you do not need to run it.
 
----
+> **Protocol R — Timing a toy car down a ramp**
+> 1. Prop the ramp up on some books.
+> 2. Let the car go from the top.
+> 3. Time it with a stopwatch until it reaches the bottom.
+> 4. Do it a few times.
+> 5. Write down the time.
 
-## 1. Recall *(1 point)*
+## Task 1 — Find three gaps (3 points)
 
-Write the sentence Lesson 18 ended on, from memory:
+For three different lines, say what two careful readers could do differently. One point per gap.
 
-> "The questions they had to ask are the gaps in your method."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Run a partner's investigation and return a full clarification list.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives a clarification list
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Repairing A Method**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | What two careful readers could do differently |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| | |
+| | |
+| | |
 
-You may revise and resubmit this once.
+## Task 2 — Repair two lines (2 points)
+
+Rewrite two of the lines from Task 1 so that the two readers you described would now act the same way. One point per line.
+
+1. ______________________________________________
+2. ______________________________________________

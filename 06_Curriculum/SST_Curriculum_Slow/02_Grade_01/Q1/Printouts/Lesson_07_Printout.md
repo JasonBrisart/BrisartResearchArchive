@@ -1,82 +1,75 @@
-# Lesson 7 Student Printout: Before the Reveal - Integrate
+# Lesson 7 Printout — Check the Guess Board
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. The child points, places pegs or cards, or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+[Picture: Ms Tully the tortoise puppet holding an open cookie tin full of raisin cookies; Benny the bear and Lulu the llama beside her.]
 
-## Words I need today
+Adult reads: The tin is opened: raisin cookies. Benny says, "I knew it was raisins!" Lulu says, "I guessed jam!"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: say whether we know that Benny and Lulu guessed before the tin was opened.
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The **Guess Board** is the board where guesses are put up before anyone finds out.
 
-## Worked example : we do this together
+Class rule: **A guess goes on the Guess Board before anyone finds out. If it was not on the board before, it is not a guess on our record.**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the cookie tin
 
-## Guided practice
+| BEFORE: the Guess Board | AFTER: the tin opens |
+|---|---|
+| [pinned card: Pip — raisin cookies] | [an open tin of raisin cookies] |
+| [pinned card: Zara — jam cookies] | Benny: "I knew it was raisins!" — no card: not a guess on our record |
+| | Lulu: "I guessed jam too!" — no card: not a guess on our record |
+| | Pip: "My card said raisins." |
 
+| Card on the board | Mark |
+|---|---|
+| Pip — raisin cookies | match |
+| Zara — jam cookies | not a match |
 
+Not right: pinning Benny's card up *after* the tin opened. A card put up after the reveal goes in the bin [a card in a bin]: it is not a guess on our record.
 
-### Example one
+## Practice — the toy garage
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| BEFORE: the Guess Board | AFTER: the garage door opens |
+|---|---|
+| [pinned card: Lulu — the red car] | [a toy fire engine in the garage] |
+| [pinned card: Benny — the fire engine] | Zara: "I knew it would be the fire engine!" |
+| | Benny: "My card said fire engine." |
 
-### Example two : this one is different
+Adult reads: for Lulu, Benny and Zara, "Is there a card on the board from before?"
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Child does: puts a peg on each card that is on the board, then lays a mark card next to it.
 
-## My own work
+| Character | Card on the board from before? (peg) | Mark |
+|---|---|---|
+| Lulu | | |
+| Benny | | |
+| Zara | | |
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — the sticker sheet
 
-### My work is complete when
+| BEFORE: the Guess Board | AFTER: the sheet is turned over |
+|---|---|
+| [pinned card: Zara — a dragon] | [a dragon sticker] |
+| [pinned card: Lulu — a king] | Pip: "I knew it would be a dragon! Put my card up now." |
+| | Lulu: "My card said king." |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Adult reads: (a) "Point to the characters who have a card on the board from before." (b) "Lay a mark card next to each card on the board." (c) "Can Pip's card go up now?"
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Child does: points, lays mark cards, and says yes or no for (c).
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+[Picture: a Guess Board with one card: Benny — a blue ball. Next to it, an open box with a blue ball inside.]
 
-## Carry forward
+Adult reads: 1. The board shows only Benny's card: "a blue ball". The box opens: a blue ball. Zara says, "I guessed blue too!" Who has a guess on our record? 2. What mark does Benny's card get?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: points to Benny or Zara (or both), then holds up a mark card.

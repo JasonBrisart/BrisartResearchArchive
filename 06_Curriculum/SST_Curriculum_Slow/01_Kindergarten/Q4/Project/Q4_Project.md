@@ -1,25 +1,50 @@
-# Quarter 4 Project: What Happened?
+# Quarter 4 Project — My Careful-Ending Picture Book
 
-**Target outcome:** Describe the event actually shown and leave an unknown ending open.
+**Kindergarten** · What Happened? · **Quarter 4** · **Set in Lesson 25, due after Lesson 30** · **25 points**
 
-## The task
-Create a new fictional case or hypothetical design integrating **Another Setting** and **A Careful Story Ending**. Do not collect real-person information.
+Child: ______  Adult: ______
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Make two setting cards and place a stated expectation beneath each.
-3. Apply the second distinction: Tell a three-sentence fictional story with an expectation, an event, and one unanswered question.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+**Set:** Lesson 25 (Goodbye — the adult shows the cover and first page). **Play sessions:** two 10-minute small-group book-making sessions at centre time, after Lesson 27 and after Lesson 29 — nothing is scored in them. **Due:** one one-to-one "reading" of the book to the adult, about 6 minutes, in the play-time blocks after Lesson 30. Only that sitting is scored, from the adult's notes on this child alone.
 
-## Product
-A shown/not-shown sorting portfolio.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+**The task in plain words (the adult says):** "We are making a picture book about Gigi and Pablo. You put the cards in the book and tell me what happens. At the end, you read the book to me — by telling it."
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+The adult scribes everything. The child places cards, points, says, and shows the adult where to cut a strip. The child may draw in the book if they wish; drawing is never scored.
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+## The supplied story (invented)
+
+**Characters:** Gigi the giraffe (she, purple cloud) and Pablo the parrot (he).
+
+**Page 1 — Breezy Hill Bubble Day.** Place card: a grassy hill with a windsock and a low wooden fence. Gigi says, "I think Pablo's bubble will float over the fence, because it's windy on the hill." Picture: Pablo's bubble pops in the grass before it reaches the fence.
+
+**Page 2 — Lakeside Pier.** Place card: a wooden pier over the water, gulls on the posts. Gigi says, "I think Pablo wants to fish, because we're on the pier." Picture: Pablo throws crumbs to the gulls; the fishing rod lies untouched on the pier.
+
+**Page 3 — Bubble days.** A bead string for "Did Pablo blow bubbles on bubble day?": first bubble day **green**, second bubble day **green**, third bubble day **white**. Gigi says, "Pablo always blows bubbles on bubble day."
+
+**Page 4 — The long ending.** A paper strip in three parts (the adult reads each): "Gigi's bubble floated" / "up to the moon" / "and Pablo will never blow bubbles again." Picture beside it: Gigi's bubble floating just above the grass.
+
+**Page 5 — The last page.** Picture: Pablo on Breezy Hill asks Gigi, "Shall we come back tomorrow?" Then a blank page: the story ends.
+
+**Cards the child uses:** two purple clouds; two eye cards; one same card and two different cards; the "stays / changes" mat; guess cards in cloud outlines (a bubble wand, a fishing rod); the bead string; the question card; an uncut copy of the page 4 strip (the adult cuts with safety scissors).
+
+## Steps
+
+**Play session 1 (after Lesson 27, small group).** The adult reads pages 1–3. The group glues the pictures into their books and tries the clouds, eye cards, guess cards and beads together. Nothing is recorded or scored.
+
+**Play session 2 (after Lesson 29, small group).** The adult reads pages 4–5. The group trims a shared class copy of the page 4 strip together and glues the page 5 pictures in. Each child's own page 4 strip stays uncut for the reading. Nothing is recorded or scored.
+
+**The one-to-one reading (due; about 6 minutes; a small table with a low screen).** The child "reads" the book to the adult, page by page, by telling it. On each page the adult asks only these questions, once each, and writes what the child places and says:
+1. Pages 1–2: "Put Gigi's cloud, the eye card and a same or different card on each page." Then: "Put each piece on the mat: what stays the same on both pages, and what changes?"
+2. "Put each guess card on its place. Why did Gigi guess the fishing rod?"
+3. Page 3: "Gigi says Pablo always blows bubbles on bubble day. Is she right? Why?"
+4. Page 4: "Point to each part the picture did not show, and I will cut it off."
+5. Page 5: "Put a card on the last page, and tell me a careful ending." (After Lesson 30 the frame is not read; the child says both halves in their own words.)
+
+The adult uses only the "Show me again" rule (say it once and read the same words again; no other help).
+
+## What is handed in
+
+The book (5 pages plus the blank page), with the cards glued or clipped in place and the adult's scribed words from the one-to-one reading.
+
+## Never scored
+
+The play sessions, drawing, colouring, neatness, cutting, speaking fluency or accent, the language the child uses, and anything the child says about themselves. No guess of the child's own is recorded. Whether Gigi's guesses were the same or different earns nothing; only the child's reasoning about the story does.

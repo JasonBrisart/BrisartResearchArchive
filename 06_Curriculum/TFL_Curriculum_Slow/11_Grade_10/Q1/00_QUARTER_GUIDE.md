@@ -1,108 +1,69 @@
-# Quarter 1 — Establish
+# Quarter 1 — The Gate
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **8 lessons of 50 minutes**
 
-**Grade 10** · The Gate and the Guarantees
-**Lessons 1–8** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Students begin from Grade 9's integration relation and add the second relation Core 2.5 states beside it, in which E(t) alone appears. They meet a Core 2.1 table that seems to put affect back into integration and learn to report a source tension honestly. They read Core 2.3's exclusive gating claim word by word, then resolve the apparent clash between Core 2.3 (affect does not alter integration weighting) and Core 4.1 ("stronger bias under ambiguity") by tracing the persistence route across two cycles. They ask what observation would separate an inside-the-cycle effect from an across-cycle one, find that neither edition puts a ceiling on E(t), learn to read the three regimes from multi-window records, and end by comparing TFL's gate with invented architectures that wire affect into integration. All cases are invented (Harrow Quay ferry terminal, Tiller Lab tables); every number not in the manuscripts is a labelled classroom convention.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_Where_E_Lives.md` | Lesson 1 — Where E(t) Lives |
-| `Lesson_02_Exclusive_Gating.md` | Lesson 2 — Exclusive Gating |
-| `Lesson_03_Bounded_Persistence.md` | Lesson 3 — Bounded Persistence |
-| `Lesson_04_The_Gate_Under_Pressure.md` | Lesson 4 — The Gate Under Pressure |
-| `Lesson_05_The_Mediation_Defence.md` | Lesson 5 — The Mediation Defence |
-| `Lesson_06_Designing_The_Deciding_Test.md` | Lesson 6 — Designing The Deciding Test |
-| `Lesson_07_Gating_In_Other_Accounts.md` | Lesson 7 — Gating In Other Accounts |
-| `Lesson_08_The_Gating_Review.md` | Lesson 8 — The Gating Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [1 — Two Relations, Not One](Lesson_01_Two_Relations_Not_One.md) | Where does E(t) appear in the Core's formal statement, and where is it absent? | Entry check; the persistence relation beside the integration relation; F computed twice with only E changed |
+| [2 — The Table That Disagrees](Lesson_02_The_Table_That_Disagrees.md) | When two Core passages disagree about affect, which governs, and how do we say so honestly? | Source tension 1; judging three invented study guides; the five-part disclosure note |
+| [3 — What the Gate Denies](Lesson_03_What_The_Gate_Denies.md) | What exactly does "functions exclusively as a persistence condition" rule out? | Exclusive gating and the two denials; four-bin claim sorting, including errors Core 2.3 does not cover |
+| [4 — Bias Through Persistence](Lesson_04_Bias_Through_Persistence.md) | Core 4.1 says affect produces stronger bias under ambiguity. Does that contradict the gate? | Two-cycle, two-version calculation; the persistence route; shift = 0.2 × (carried − fresh) |
+| [5 — Within or Across?](Lesson_05_Within_Or_Across.md) | What observation would show affect acting inside a cycle rather than through persistence? | Discriminating observation; separating evidence against Core 2.3 from evidence against Core 4.1; conventions fixed before data |
+| [6 — Is E(t) Bounded?](Lesson_06_Is_E_Bounded.md) | Do the manuscripts put a ceiling on affective intensity, and what would adding one buy and cost? | Searching for a claim that is not there; escalation and fading series with and without an added bound; circular inference of E |
+| [7 — Three Regimes](Lesson_07_Three_Regimes.md) | How do we tell rapid resolution, sustained recurrence and escalation apart in a record? | Classifying 8-window traces with the course's three-column reading of Core 3.1; a trace too short to classify; what each edition actually says about escalation |
+| [8 — Other Ways to Wire Affect](Lesson_08_Other_Ways_To_Wire_Affect.md) | How would a model that lets affect into integration behave differently from TFL's gate? | Transfer to invented architectures; naming the broken denial; the first-cycle separating observation; quarter consolidation |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 1 | `Lesson_01_Where_E_Lives.md` | Where E(t) Lives | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_Exclusive_Gating.md` | Exclusive Gating | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Bounded_Persistence.md` | Bounded Persistence | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_The_Gate_Under_Pressure.md` | The Gate Under Pressure | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_The_Mediation_Defence.md` | The Mediation Defence | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Designing_The_Deciding_Test.md` | Designing The Deciding Test | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Gating_In_Other_Accounts.md` | Gating In Other Accounts | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Gating_Review.md` | The Gating Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+| Quiz | After Lesson 4, in its own short period | 15 minutes | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test | After Lesson 8, in its own period | 50 minutes | 46 | [Q1 Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Project — The Gate Brief | Set in Lesson 1, due at the start of the lesson after Lesson 8 | about 3 hours outside class | 25 | [Q1 Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
+| Homework | After each lesson | about 25 minutes | 5 each | linked from each lesson |
 
-## Run it in this order
+## Reading
 
-| Step | Do this | Open |
+Teachers read these sections in full before the quarter; students work from the passages printed on the printouts.
+
+| Section | Used in | Why |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: Where E(t) Lives | `Lesson_01_Where_E_Lives.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: Exclusive Gating | `Lesson_02_Exclusive_Gating.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Bounded Persistence | `Lesson_03_Bounded_Persistence.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: The Gate Under Pressure | `Lesson_04_The_Gate_Under_Pressure.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: The Mediation Defence | `Lesson_05_The_Mediation_Defence.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Designing The Deciding Test | `Lesson_06_Designing_The_Deciding_Test.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Gating In Other Accounts | `Lesson_07_Gating_In_Other_Accounts.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Gating Review | `Lesson_08_The_Gating_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 2.1 Core Variables (both tables) | Lessons 1, 2 | The declared variables; the first table's "Persistence control only — not an integration input" and the second table's sentence that includes affect (source tension 1) |
+| Core 2.2 Loop Structure | Lesson 2 | "affective intensity is registered" — the non-example of a tension |
+| Core 2.3 Affective Salience as Gain Control | Lessons 3, 4, 5, 8 | Exclusive gating and the two denials |
+| Core 2.4 Belief as Structural Prior | Lesson 8 (extension) | Belief, not E, constrains retrieval |
+| Core 2.5 Core Integration and Persistence Structure | Lessons 1, 2, 4, 6, 8 | Both relations; "only as a notational summary"; the named parameters with no numbers (source tension 2) |
+| Core 3.1 Stability, Recurrence, and Escalation | Lessons 6, 7 | The three regimes and their three defining dimensions |
+| Core 3.3 Conditions of Discernibility | Lessons 5, 6 | Affective intensity traceable "in principle" |
+| Core 3.4 Variable Closure and Boundary Conditions | Lessons 1, 6, 8 | Closure; "bounded cycles" (not a bound on E) |
+| Core 4.1 Affective Salience and Persistent Thought | Lessons 4, 5 | The persistence and bias predictions |
+| Exploratory 2.2, 2.3, 2.4, 3.1 | Lessons 2, 3, 4 | The Exploratory Edition agrees that affect is not an integration argument; "what recurs is content that was already fixed by integration" |
+| Exploratory 3.4 Stability, Escalation, and Resolution | Lessons 6, 7 | Escalation wording ("or") and closure conditions, taught as that edition's claims |
 
+## Materials to prepare
 
-## The pivot lesson of this quarter
+- Printed copies of Core 2.1–2.5, 3.1, 3.3, 3.4 and Exploratory 3.4 from the package's Sources folder (one per pair) for Lessons 2 and 6.
+- The two Core 2.5 relations on the board for Lesson 1, the second line covered.
+- Lesson 3 claim cards cut into slips (one set per pair).
+- Calculators for Lessons 1, 4 and 8; two pen colours for Lesson 4; highlighters for Lesson 5; coloured pencils for Lesson 7.
+- Q1 Project sheet for Lesson 1.
 
-**Lesson 5 — The Mediation Defence.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Printing
 
-## Do not move on until
-
-- **Lesson 1:** every student writes both and states which variables appear where
-- **Lesson 2:** every student states all three denials
-- **Lesson 3:** every student names a violating observation
-- **Lesson 4:** every student writes a specific deciding observation
-- **Lesson 5:** every student states what would settle it
-- **Lesson 6:** every student attempts the distinguishing line
-- **Lesson 7:** every student marks a divergence for at least two accounts
-- **Lesson 8:** the class marks at least four correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Lesson | Print per student | Also |
 |---|---|---|
-| 1 | treat the two relations as one undifferentiated system | Draw the separation: integration left, persistence right, no E(t) crossing. |
-| 2 | state the gating role without the exclusivity | Ask for the three denials explicitly by name. |
-| 3 | state the property without the reason | Ask the consequence: what could it then explain? Everything. Is that good? |
-| 4 | resolve the argument in the framework's favour | Leave it unresolved: if the room cannot specify it, position three wins for now. |
-| 5 | accept the defence without testing it | Pose the charge directly and require an answer. |
-| 6 | omit the distinguishing line | Require an attempt even if weak. A blank is not work. |
-| 7 | assume all accounts agree with TFL | Supply one that plainly disagrees. |
-| 8 | state gating without exclusivity | Require all three denials every time. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 1 | [Printout](Printouts/Lesson_01_Printout.md), [Homework](Homework/Lesson_01_Homework.md), [Q1 Project](Project/Q1_Project.md) | Board relations |
+| 2 | [Printout](Printouts/Lesson_02_Printout.md), [Homework](Homework/Lesson_02_Homework.md) | Core 2.1–2.5 per pair |
+| 3 | [Printout](Printouts/Lesson_03_Printout.md), [Homework](Homework/Lesson_03_Homework.md) | Card slips per pair |
+| 4 | [Printout](Printouts/Lesson_04_Printout.md), [Homework](Homework/Lesson_04_Homework.md) | — |
+| Quiz | [Q1 Quiz](Quiz/Q1_Quiz.md) | — |
+| 5 | [Printout](Printouts/Lesson_05_Printout.md), [Homework](Homework/Lesson_05_Homework.md) | — |
+| 6 | [Printout](Printouts/Lesson_06_Printout.md), [Homework](Homework/Lesson_06_Homework.md) | Core 2.5, 3.1, 3.3, Exploratory 3.4 per pair |
+| 7 | [Printout](Printouts/Lesson_07_Printout.md), [Homework](Homework/Lesson_07_Homework.md) | — |
+| 8 | [Printout](Printouts/Lesson_08_Printout.md), [Homework](Homework/Lesson_08_Homework.md) | — |
+| Test | [Q1 Test](Test/Q1_Test.md) | — |

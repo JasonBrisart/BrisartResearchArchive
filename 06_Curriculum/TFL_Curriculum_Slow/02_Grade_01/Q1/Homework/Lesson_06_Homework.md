@@ -1,79 +1,35 @@
-# Lesson 6 Homework — Expectations You Never Made
+# Lesson 6 Homework — Freya's Haystack Morning
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
-**Follows:** Lesson 6 — Expectations You Never Made · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story aloud and stop where it says STOP. At each stop, ask: "What does Freya expect right now?" The child says or draws; you may write the words. Use only what the story has told so far.
 
----
+**Freya's Haystack Morning**
 
-## 1. Recall *(1 point)*
+Freya the fox sees Olive the otter carrying a ladder to the big haystack; Freya remembers that Olive always climbs up and throws hay down for the cows. **[STOP 1]** Olive climbs up and hay comes tumbling down. Then Freya hears the yard gate squeak. She remembers that the gate squeaks when the farm horse is led in. **[STOP 2]**
 
-Write the sentence Lesson 6 ended on, from memory:
+## Task 1 (2 points)
 
-> "When your expectation is right, you do not notice it."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Hunt three unnoticed expectations, each with how they know it was there.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student applies the break test
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Comparing Expectations**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "STOP 1. What does Freya expect right now?" | Says or draws. |
 
-You may revise and resubmit this once.
+______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "STOP 2. What does Freya expect right now?" | Says or draws. |
+
+______________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "At STOP 1, did Freya expect the horse? Why or why not?" | Says yes or no and why. |
+
+______________________________

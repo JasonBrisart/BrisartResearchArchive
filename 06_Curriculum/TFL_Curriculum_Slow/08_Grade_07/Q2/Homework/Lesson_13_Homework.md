@@ -1,79 +1,25 @@
-# Lesson 13 Homework — Pooling The Class
+# Lesson 13 Homework — Iris Cole's Seed Trays
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 13 — Pooling The Class · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A record-keeper at the Fernmouth Allotments wrote 16 invented cards about Iris Cole's simulations while she sowed seed trays in spring. Every card was prospective and judged. Sorted with the cut-off (long-running = a run of 4 windows or more; short-lived = 3 or fewer; classroom convention, not a manuscript value):
 
-Name: ______________________   Date set: ________   Due: ________
+| | accurate | inaccurate | row total |
+|---|---|---|---|
+| **long-running** | 2 | 5 | 7 |
+| **short-lived** | 6 | 3 | 9 |
 
----
+**Row-rate rule** (classroom convention, not a manuscript value): row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 13 ended on, from memory:
+Give both row rates as a fraction and a percent.
 
-> "The pooled numbers are harder to argue with than yours alone."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+A classmate writes: 'The long-running rate is 2 out of 8 = 25%, because 8 cards were accurate.' What did the classmate divide by, and why is it not the row rate?
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Build the pooled class matrix and compute the proportion in each cell.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class has a pooled matrix with all four cells populated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **What Would Have Changed My Mind**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one bounded conclusion about this table: say what it shows and one thing it does not show.

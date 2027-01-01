@@ -1,79 +1,27 @@
-# Session 22 Homework — Final Revision
+# Session 22 Homework — Two Studies, Two Editions
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 22 — Final Revision · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-22 (two invented studies).** Use the reach procedure from Session 22 (tag → Core check: excluded, silent or overlapping → design limits → symmetry) and clean copies of both editions. Quote the manuscripts exactly, with section numbers.
 
-Name: ______________________   Date set: ________   Due: ________
+**WG-22a.** A study team says its Weir Gauge study tests 'TFL's escalation dynamics'. Each participant forms a sealed prediction of the band the next surge will reach. Over six further cycles the participant then sees either **partial views** (mist that never shows whether the band was reached) or **contradicting views** (a clear view showing the surge reaching a different band). After each cycle the participant rates unease about the prediction (1–7).
 
----
+| Condition | Mean unease, cycle 1 | Mean unease, cycle 6 |
+|---|---|---|
+| Partial views | 3.2 | 4.1 |
+| Contradicting views | 3.3 | 2.4 |
 
-## 1. Recall *(1 point)*
+**WG-22b.** A second team builds a software agent with the declared variables, a persistence rule and a belief-like prior. They report that the agent 'shows persistence, escalation, delayed reentry and contradiction-driven revision', and write that this 'demonstrates TFL in an artificial system'.
 
-Write the sentence Session 22 ended on, from memory:
+## Task 1 — WG-22a (4 points)
 
-> "That is the portfolio."
+Tag the claim the partial-view result bears on. Do the Core check, naming the Core passage on the same topic and its condition. Say what the partial-view result does and does not bear on, and what a flat partial-view result would have counted against.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — WG-22b (3 points)
 
-____________________________________________________________
+Tag the claim. Do the Core check, using Core 4.6's second paragraph. Give one design limit and say what a positive and a negative result from this one agent could and could not show.
 
-____________________________________________________________
+## Task 3 — Headlines (3 points)
 
-## 2. The task *(2 points)*
-
-Final revision with a complete change log.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every unanswered question from rehearsal is addressed
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 23 is **Portfolio Submission**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite each team's headline so that it carries an edition tag and claims no more than its reach. Then state the symmetry principle in one sentence of your own.

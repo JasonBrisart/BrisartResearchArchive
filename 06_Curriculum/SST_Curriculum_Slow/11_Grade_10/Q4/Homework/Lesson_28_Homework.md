@@ -1,37 +1,26 @@
-# Lesson 28 Homework: Persistence Despite Contradiction - Transfer
+# Lesson 28 Homework — Mei's Robotics Record, Two Coders
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Mei is an invented member of an invented robotics team. Five feedback events from team meetings were recorded (warmth scale 0–10 and f(S) = S, both classroom conventions, not manuscript values). Two coders, A and B, coded the intensity of each event from meeting notes without seeing ΔS.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Event | ε | ΔS | Coder A | Coder B |
+|---|---|---|---|---|
+| 1 | 6 | 3.0 | H | H |
+| 2 | −4 | −1.0 | L | H |
+| 3 | −8 | −4.0 | H | H |
+| 4 | 2 | 0.5 | L | L |
+| 5 | 8 | 2.0 | L | L |
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Recall the distinction from memory: What if feedback does not produce revision? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Compute the five update ratios and the inter-rater agreement.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Compute α_H and α_L (mean ratio of each coder's H rounds and L rounds) for Coder A and for Coder B.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (2 points)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The team's invented newsletter wants to report one α_H and one α_L. Write what the report should say about the weighting contrast, and propose one step, decided before anyone looks at ΔS, for handling the coders' disagreement.

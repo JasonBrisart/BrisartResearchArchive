@@ -1,83 +1,70 @@
-# Lesson 3 Student Printout: State the Prediction - Compare
+# Lesson 3 Printout — Written Before or After?
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What was expected before the outcome?
+The club's raffle is drawn on Sunday at 3:00 pm.
 
-## What I think before the lesson
+- Card A, written Sunday 1:45 pm: *Kofi's ticket will not win.*
+- Card B, written Sunday 3:20 pm: *I expected Kofi's ticket not to win.*
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+Both say the same thing. Which one could show what was expected? ______ Why? ____________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- A **before-record** is an expectation written down, with its time, before the outcome was known.
+- A **hindsight version** is an expectation written or changed after the outcome was known.
+- **Cannot tell**: the entry has no time, or its outcome was already partly showing when it was written.
 
-## Follow-along notes
+Find two times. **Time 1:** when the entry was written. **Time 2:** when *its* outcome became known.
+Time 1 before Time 2 → before-record. Time 1 after Time 2 (or changed after) → hindsight version.
+The word "expected" does not decide it. Only the times do.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Friday timeline**
 
-## Worked example : we do this together
+| Time | What happens |
+|---|---|
+| 6:00 pm | box office opens |
+| 7:00 pm | curtain up, Act 1 (box office closes; tickets counted) |
+| about 7:10 pm | lighting cue 4 |
+| about 7:15 pm | Oskar's candle line |
+| 7:35–7:50 pm | interval |
+| 7:50 pm | Act 2 begins |
+| about 8:00 pm | the lighthouse goes dark |
+| 8:10 pm | show ends |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Fully worked.** Entry 1, **4:15 pm**, Nell: *About 30 tickets will be sold by curtain up.*
+Time 1 = 4:15 pm. Time 2 = 7:00 pm (tickets counted). 4:15 is before 7:00 → **before-record**.
 
+**Not this:** Entry 6, **9:05 pm**, Kofi: *I expected the crowd to be small.*
+Time 1 = 9:05 pm. Time 2 = 7:00 pm (crowd counted). 9:05 is after → **hindsight version**, even though it says "expected".
 
+**Partly completed.** Entry 2, **5:30 pm**, Dev: *Spotlight cue 4 will come on late; the switch has been sticky.*
+Time 1 = ______. Time 2 = ______ (look at the timeline). Mark: ______
 
-### Example one
+## Practice — the club logbook, Friday
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Entry | Written | Text | When was its outcome known? | Mark | Reason (use both times) |
+|---|---|---|---|---|---|
+| 3 | 6:50 pm | Bea: *At least 10 people at the box office will say they saw the poster.* (Bea was standing next to the box office.) | | | |
+| 4 | 7:20 pm | Ines: *In Act 2, the front row will gasp when the lighthouse goes dark.* | | | |
+| 5 | 8:30 pm | Oskar: *I expected the candle line to get a big laugh.* | | | |
 
-### Example two : this one is different
+## On your own — the logbook, Saturday matinee (starts 2:00 pm, ends 3:10 pm; the storm scene is in Act 1)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Entry | Written | Text | Mark | Reason |
+|---|---|---|---|---|
+| a | 1:40 pm | Kofi: *The children will boo the storm.* | | |
+| b | (no time) | Bea: *Half the seats will be empty.* | | |
+| c | 1:30 pm, then changed at 3:30 pm | Dev: *The beam will flicker ~~twice~~ three times.* | original "twice": ______ · changed card: ______ | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+The Sunday show starts at 6:00 pm and ends at 7:10 pm. Mark each and give both times.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. **5:15 pm**, Nell: *The house will be fuller than Saturday.* ______ because ______
+2. **7:40 pm**, Ines: *I expected Sunday to be our best show.* ______ because ______

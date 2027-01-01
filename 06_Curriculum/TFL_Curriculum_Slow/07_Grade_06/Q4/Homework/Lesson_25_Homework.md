@@ -1,79 +1,29 @@
-# Lesson 25 Homework — Persistence Named
+# Lesson 25 Homework — The Five Column Trace
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 25 — Persistence Named · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Kit is a deckhand on the Harbourtown ferry. The ferry is coming alongside the pier and Kit must throw the mooring line over a bollard. Use windows of 200 ms (classroom convention, not a manuscript value) and the E(t) scale low / medium / high (classroom convention, not a manuscript value).
 
-Name: ______________________   Date set: ________   Due: ________
+> Kit has long held that a line thrown into the wind always falls short.
+> **Window 1 (0.0–0.2 s).** The bollard is 4 m away and a gusty wind is blowing from the bow. Kit remembers that on Tuesday's crossing the line fell into the water at this pier. Kit expects the line to fall short of the bollard. Kit feels only a little tense. Kit coils an extra loop of line.
+> **Window 2 (0.2–0.4 s).** The wind drops for a moment; the bollard is 3.5 m away. Kit still expects the line to fall short of the bollard. Kit's tension rises to a moderate level. Kit throws harder than usual.
+> **Window 3 (0.4–0.6 s).** The line is in the air, curving toward the bollard. Kit now expects the line to land over the bollard. Kit's tension stays at the same moderate level. Kit gets ready to pull the line tight.
 
----
+## Task 1 — The belief prior (1 point)
 
-## 1. Recall *(1 point)*
+Write the belief-prior line that goes above the table.
 
-Write the sentence Lesson 25 ended on, from memory:
+Belief prior: ______________________________________________
 
-> "Persistence is the proper word."
+## Task 2 — The rows (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 (0.0–0.2 s) | | | | | |
+| 2 (0.2–0.4 s) | | | | | |
+| 3 (0.4–0.6 s) | | | | | |
 
-____________________________________________________________
+## Task 3 — The E(t) column (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Rewrite Grade 1 sticking work using persistence and identify E(t) in each case.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student uses persistence correctly in three sentences
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **The Five Column Trace**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Fill the E(t) column using the narration's words. Then check: does any Sim(t) or F(t) cell give a feeling as its reason? If so, fix it.

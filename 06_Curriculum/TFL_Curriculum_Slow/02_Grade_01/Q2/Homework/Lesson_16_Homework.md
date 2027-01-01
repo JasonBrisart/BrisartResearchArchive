@@ -1,79 +1,33 @@
-# Lesson 16 Homework — The Because Review
+# Lesson 16 Homework — Freya And The Duck Pond
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 16 — The Because Review · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read the cards aloud in the order shown. Ask for each one, "Did it happen before Freya expected, or after?" The child crosses out, points or says; write down what the child says.
 
-Name: ______________________   Date set: ________   Due: ________
+It is a cold day at Bramble Farm. **Freya the fox expects the duck pond to be frozen.**
 
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 16 ended on, from memory:
-
-> "Next time: what happens when an expectation is wrong."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with three deliberately unsourced expectations to catch and fix.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class catches all three
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Break It On Purpose**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Card |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A | Freya gets to the pond and slides on the ice. |
+| B | This morning Freya saw icicles on the barn roof. |
+| C | Last cold morning, the duck pond was frozen. |
 
-You may revise and resubmit this once.
+## Task 1 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Cross out the card that cannot be a source." | Crosses out A, B or C. |
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Why can't that card be a source?" | Says why. |
+
+Adult writes the child's words: ______________________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Point to a card that is a real source." | Points to one card. |

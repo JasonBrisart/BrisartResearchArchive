@@ -1,600 +1,138 @@
 # Lesson 29 — Explaining Right Now
-
 **Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Explaining Right Now: students explain the combined moment to somebody else? |
-| **Core concept** | Explaining the combined moment tests whether the student holds the combination or only the three-part list. |
-| **Student outcome** | Students explain the combined moment to somebody else. |
-| **Previous lesson** | Lesson 28 — What Happens To The Moment |
-| **Next lesson** | Lesson 30 — The Year In Reconstructions |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten minutes |
-| **Student printout** | `Printouts/Lesson_29_Printout.md` |
-| **Homework** | `Homework/Lesson_29_Homework.md` |
+| **Question** | Can you correct a wrong explanation and explain the moment card on a new case? |
+| **By the end** | Students find each error in a fictional newcomer's paragraph, say why it is wrong, write a corrected sentence that does not swap in a new error, and write a five-sentence explanation of the moment card using a new case with the feeling kept in the feeling box. |
+| **Source** | Teacher background: Core 2.1 Core Variables; Core 2.3 Affective Salience as Gain Control; Core 2.5 Core Integration and Persistence Structure. |
+| **Before** | [Lesson 28 — What Happens To A Moment?](Lesson_28_What_Happens_To_A_Moment.md) |
+| **After** | [Lesson 30 — Moments In Old Stories](Lesson_30_Moments_In_Old_Stories.md) |
+| **Student material** | [Printout](Printouts/Lesson_29_Printout.md) · [Homework](Homework/Lesson_29_Homework.md) |
+| **Materials** | The printout (Finn's paragraph; the three-step correction frame; Bo's story; the five-sentence frame; exit ticket); Finn's paragraph on the board, each sentence on its own strip and numbered 1–4; a blank moment card with feeling box on the board |
+| **Timing** | Opening Problem 5 · Mini-Lesson 8 · Workshop 14 · Discussion 5 · Exit and Close 3 = 35 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Explaining the combined moment tests whether the student holds the combination or only the three-part list. The listener's question locates the gap.
+All year students have built, taken apart and checked moment cards. Today they *explain* them, by doing two things a good explainer does: correcting someone else's wrong explanation precisely, and giving a short correct explanation on a fresh case.
 
-**Why students need it now.** This grade owns one idea: that experience arrives already combined, and can be decomposed afterwards.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Finn is a fictional pupil, new to Brookfield Primary, who has heard about moment cards but got four things wrong. Each error is one of the year's predicted misconceptions: right now is just what you see (M1); line 5 is the other lines joined with "and" (M2); the feeling is a fourth part (M4); everyone at one event has the same moment (M3). A correction earns its place only if it says *what* is wrong, *why*, and gives a better sentence — and the better sentence must not swap one error for another (the commonest slip is moving the feeling *into* line 5).
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that right now is just what I am seeing. That belief is corrected here and nowhere else in the
-quarter.
+The moment card is our classroom recording format; the manuscripts do not give it. The feeling box is a classroom convention, not a manuscript value: the manuscripts give no scale for feeling; its values are low, medium and high.
 
-**Where it sits in the curve.** Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
+**What the Core says (teacher only).** Right now corresponds to the integrated current state, formed from sensory evidence, retrieved memory and predictive simulation: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` (Core 2.5), a relation "offered only as a notational summary" (Core 2.5). Affect is outside it: "Affective state is deliberately absent from this relation." (Core 2.5); "Affective intensity functions exclusively as a persistence condition." (Core 2.3). Sensory evidence is "the information available from the environment during the current cycle" (Core 2.1), and two characters in different places take in different information, which is why Finn's sentence 4 is wrong. Students hear none of these terms.
 
-**What depends on it.** Lesson 30 — The Year In Reconstructions — opens by assuming this lesson's closing sentence is already held.
+**The misunderstanding this lesson exists to prevent:** "Correcting means saying it's wrong." A correction without a reason and a better sentence teaches the newcomer nothing, and a "fix" that moves the feeling into line 5 keeps M4 alive.
 
-## Teacher concept guide
+## Opening Problem (5 minutes)
 
-### Plain-language explanation
+Put Finn's paragraph on the board, one numbered strip per sentence (also on the printout):
 
-Explaining the combined moment tests whether the student holds the combination or only the three-part list. The listener's question locates the gap.
+> (1) Right now is just what you see. (2) You write it as noticed, remembered and expected with "and" between them. (3) The feeling is the fourth part you add in. (4) Everyone at the school play had the same moment.
 
-### How this is stated at this grade
+Say: "Finn is new at Brookfield Primary. He wrote this to explain moment cards. How many of his sentences are wrong? Put a cross by each one on your printout." Give one minute, then take answers.
 
-Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
+- "Only sentence 3." Ask: "Sentence 1: is right now only what you see? What else goes into it?" Keep asking sentence by sentence.
+- "Two." Same: go sentence by sentence.
+- "All four." Correct. "Today we fix them properly."
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Carry forward, integrated state, all notation.
+## Mini-Lesson (8 minutes)
 
-### Why the concept matters
+Script: "A proper correction has three steps. **Finn says** — copy his words. **That is wrong because** — the reason, using what we know about cards. **A better sentence** — one that is true, with no new mistake. Watch me do sentence 1."
 
-The whole grade rests on that experience arrives already combined, and can be decomposed afterwards. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+### Worked example
 
-### Two concrete examples
-
-1. A listener asks whether everyone has the same right now.
-2. A listener asks what happens when you are asleep.
-
-### One non-example
-
-Reporting that the listener understood it immediately.
-
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-Where the student's understanding runs out.
-
-### What this activity does not establish
-
-Whether the explanation was accurate.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Step | Sentence 1 |
 |---|---|
-| Explaining the combined moment tests whether the student holds the combination or only the three-part list. | Framework-derived, appropriate at this grade |
-| Where the student's understanding runs out. | What this specific activity can show |
-| Whether the explanation was accurate. | Explicitly outside what this activity establishes |
+| Finn says | "Right now is just what you see." |
+| That is wrong because | right now combines three parts, not one. What you notice is only line 2. Two characters can notice exactly the same thing and have different moments, because they remember different things. |
+| A better sentence | "Right now is the one moment a person is having, made by combining what they notice, what they remember and what they expect." |
 
-## What students should already know
+Point out: the better sentence is the definition of right now, word for word. "When you have the exact definition, use it."
 
-**Prerequisite.** The content of Lesson 28 — What Happens To The Moment — specifically: students confront the open question of what happens next.
+### Non-example
 
-**How it was taught.** Through the activity: each student writes and seals an answer, dated, for Grade 4 Lesson 1
+A correction of sentence 3 written by Jonah:
 
-**Quick check.** Ask for the closing sentence of Lesson 28. An adequate response carries the idea in any wording.
-
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 28: each student writes and seals an answer, dated, for Grade 4 Lesson 1, in miniature, using one example only. Then ask for the sentence again.
-
-## Vocabulary and notation
-
-### right now
-
-| | |
+| Step | Sentence 3 |
 |---|---|
-| **Teacher definition** | everything combined into the moment you are actually having. |
-| **Student wording** | Everything combined into the moment you are actually having. |
-| **Correct example** | A listener asks whether everyone has the same right now. |
-| **Non-example** | Reporting that the listener understood it immediately. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for everything combined into the moment you are actually having." |
+| Finn says | "The feeling is the fourth part you add in." |
+| That is wrong because | it isn't a part. |
+| A better sentence | "The feeling goes in line 5 with the right now." |
 
-### combine
+It follows the three steps, so it looks complete. But the reason is too thin to help Finn, and the better sentence swaps one error for another: the feeling does not go in line 5 either. It goes in the feeling box, beside the card, and is not used to build line 5.
 
-| | |
-|---|---|
-| **Teacher definition** | three things arriving together as one. |
-| **Student wording** | Three things arriving together as one. |
-| **Correct example** | A listener asks whether everyone has the same right now. |
-| **Non-example** | Reporting that the listener understood it immediately. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for three things arriving together as one." |
+## Workshop (14 minutes)
 
-### decompose
+### Guided practice
 
-| | |
-|---|---|
-| **Teacher definition** | taking a moment apart to see what built it. |
-| **Student wording** | Taking a moment apart to see what built it. |
-| **Correct example** | A listener asks whether everyone has the same right now. |
-| **Non-example** | Reporting that the listener understood it immediately. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for taking a moment apart to see what built it." |
+Correct sentences 2 and 3 together, with the frame on the printout. Students write; the teacher writes on the board after each step.
 
+Expected:
 
-Do not introduce terminology from later grades. Carry forward, integrated state, all notation.
+| Step | Sentence 2 | Sentence 3 |
+|---|---|---|
+| Finn says | "You write it as noticed, remembered and expected with 'and' between them." | "The feeling is the fourth part you add in." |
+| That is wrong because | that is a list, and it fails the list test. Line 5 is one combined thing, not lines 2–4 joined by commas or "and". | the feeling is not one of the parts that builds the moment. How strong the feeling was goes in the feeling box, beside the card, and is not used to build line 5. |
+| A better sentence | "Line 5 says the noticed, remembered and expected parts as one combined thing." | "How strongly the character feels goes in the feeling box — low, medium or high — and not in line 5." |
 
-## Materials and preparation
+Accept other better sentences that are true and complete. Do not accept for sentence 3 any sentence that puts the feeling in line 5 or calls it the reason for line 4.
 
-**Teacher materials.** Notebooks; Chart paper; A partly obscurable object and cloth; Printed five-line templates; A timer.
+### Independent application
 
-**Student materials.** One copy of `Printouts/Lesson_29_Printout.md` per student.
+Alone, on the printout: (A) correct sentence 4 with the three steps; (B) explain the moment card in five sentences using Bo's story.
 
-**Prior student data required.** Work produced in Lesson 28, kept in the student's folder.
+*Bo, who is 8, is at the Elm Road zebra crossing on Monday at 3:30 with his scooter. He sees the orange beacon flashing and a blue van slowing down. He knows cars and vans must stop for people waiting at a zebra crossing. He expects the van to stop. He feels a bit nervous. "Van's stopping — I can cross," he thinks.*
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+Five-sentence frame: (1) Right now is … (2) Bo noticed … (3) Bo remembered … (4) Bo expected … (5) So Bo's right now was "…", and his feeling, …, goes in the feeling box, not in line 5.
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+Expected for the teacher:
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+- (A) Finn says "Everyone at the school play had the same moment." Wrong because people in different places notice different things (backstage you can see a prop crack; in the front row you might only see the curtain wobble), and people can remember different things, so their moments differ. Better: "People at the same event can have different moments, because they notice or remember different things."
+- (B) (1) Right now is the one moment a person is having, made by combining what they notice, what they remember and what they expect. (2) Bo noticed the orange beacon flashing and a blue van slowing down. (3) Bo remembered that cars and vans must stop for people waiting at a zebra crossing. (4) Bo expected the van to stop. (5) So Bo's right now was "Van's stopping — I can cross", and his feeling, a bit nervous (medium, from the Lesson 6 word table), goes in the feeling box, not in line 5.
+- The feeling box is "medium" for "a bit nervous" (Lesson 6 word table: "a bit" → medium); "low" or "high" is not accepted. Not accepted in sentence 5: "He was nervous so he expected the van to stop" (the feeling given as the reason for line 4).
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+## Discussion (5 minutes)
 
-## Student printout
+1. "Jonah fixed sentence 3 as 'The feeling goes in line 5.' Is it fixed?"
+   *Expected reasoning:* No. It swaps one error for another. The feeling goes in the feeling box, beside the card, and is not used to build line 5.
+   *Common wrong answer:* "Yes, because now it isn't a fourth part any more."
+   *Response:* "Where is line 5 made from?" (Lines 2, 3 and 4.) "Is the feeling one of those?" (No.) "So where does it go?" Point to the box on the board.
+2. "Finn's sentence 4 is about the school play. What would you ask Finn to check before he writes it again?"
+   *Expected reasoning:* Ask him where each person was and what they noticed and remembered. Someone backstage and someone in the front row notice different things, so their cards can differ from line 2 down.
+   *Common wrong answer:* "Ask him which play it was."
+   *Response:* "Would knowing the play's name tell us whether two people had the same moment? What *would*?" (Where they were; what they noticed; what they remembered.)
+3. "Someone corrects Finn's sentence 1 as 'Right now is what you see and hear.' Is that better?"
+   *Expected reasoning:* A little, but still wrong: seeing and hearing are both noticing. It still leaves out remembering and expecting.
+   *Common wrong answer:* "Yes, because it adds hearing."
+   *Response:* "Which line of the card does 'see and hear' go on?" (Line 2 only.) "So it's still just one part."
 
-**File.** `Printouts/Lesson_29_Printout.md`
+## Exit and Close (3 minutes)
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+**Exit ticket** (on the printout). Fix each sentence in one better sentence.
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+1. "Line 5 is the noticed line written again."
+2. "If a character feels very excited, you write 'very excited' on line 5."
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+**Answers**
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+1. Any true version of: line 5 is one combined thing made from the noticed, remembered and expected parts (not just one of them).
+2. Any true version of: "very excited" goes in the feeling box (high), not on line 5. A sentence that says the feeling is the reason for line 4 earns no credit.
 
-**Collected.** Yes, at the end of the session.
+Close: "You can now spot a wrong explanation and give a right one. Next lesson we take the card somewhere new: stories that are hundreds of years old."
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
+## Support and extension
 
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
+- **Support:** a word bank for the "That is wrong because" step: *list test · combined · one thing · feeling box · different place · different remembering · noticed is only line 2*. Students who cannot start pick one word and build the reason from it.
+- **Support:** for the five sentences, students first fill a moment card for Bo, then turn each line into a sentence. Sentence 1 may be copied from the definition on the printout.
+- **Extension:** Write a sixth wrong sentence Finn *might* write, one that is wrong in a new way not in his paragraph (for example "Line 3 is what will happen next"), then correct it with the three steps. The new error must be about the card, not about a person.
 
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
+## Homework notes
 
-## Complete teaching sequence
+Homework: [Lesson 29 Homework](Homework/Lesson_29_Homework.md) — Lou's letter. 5 points.
 
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next year you find out. I am not telling you today."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: today you teach it."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Where the student's understanding runs out.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Explaining the combined moment tests whether the student holds the combination or only the three-part list. You just saw that when say: today you teach it.
-> Last time we said: Next year you find out. I am not telling you today. This is the next part of that.
-> It matters because noticing, remembering, and expecting combine into one moment"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** right now, combine, decompose.
-
-**What students must not infer.** Whether the explanation was accurate.
-
-### 4. Worked example
-
-**The example.** A listener asks whether everyone has the same right now.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A listener asks whether everyone has the same right now. — which demonstrates where the student's understanding runs out.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the explanation was accurate.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A listener asks what happens when you are asleep. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Reporting that the listener understood it immediately. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Each student explains right now to a buddy and records one question asked.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Where the student's understanding runs out.
-- *Not licensed.* Whether the explanation was accurate.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Where the student's understanding runs out.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Where the student's understanding runs out.
-- *Not licensed.* Whether the explanation was accurate.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Explaining the combined moment tests whether the student holds the combination or only the three-part list`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Right now is what you notice, plus what you remember, plus what you expect.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "The question is the useful output."
-
-**Why this sentence matters.** It is the opening question of Lesson 30, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Right now is just what I am seeing"
-
-**What the student says or does.** Right now is just what I am seeing — usually while otherwise engaging well.
-
-**Why it is understandable.** Perception feels direct and unconstructed.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show an ambiguous stimulus and collect differing reports.
-
-**Say this.** "Right now is what you notice, plus what you remember, plus what you expect."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "The combination sentence is a list"
-
-**What the student says or does.** The combination sentence is a list — usually while otherwise engaging well.
-
-**Why it is understandable.** Students rewrite the three parts with commas and call it combined.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Refuse the list and ask what the moment added up to.
-
-**Say this.** "That is three things with commas. Give me the one thing."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Everybody here has the same right now"
-
-**What the student says or does.** Everybody here has the same right now — usually while otherwise engaging well.
-
-**Why it is understandable.** The shared setting implies shared experience.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Put two reconstructions of the same event side by side.
-
-**Say this.** "The event was shared. The moment was not."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the five-line template with the final line pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a reconstruction from somebody else's point of view.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Carry forward, integrated state, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_29_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 28 — What Happens To The Moment |
-| **Leads to** | Lesson 30 — The Year In Reconstructions |
-
-**Transition in.** Lesson 28 established students confront the open question of what happens next. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students explain the combined moment to somebody else. Lesson 30 assumes it and builds students review the year using their own work.
+- **Task 1 (3 points, 1 per error):** for each of Lou's three errors, the point needs both the reason and a better sentence.
+  - (a) "Line 5 is where you write what the person sees." — Wrong: what the person sees is line 2; line 5 combines noticed, remembered and expected. Better: "Line 5 is the one combined moment, made from lines 2, 3 and 4."
+  - (b) "If two people stand in the same spot they always have the same right now." — Wrong: they can remember different things (or notice different things), so their moments can differ. Better: "Two people in the same spot can have different moments if they remember different things."
+  - (c) "When a person is very scared, you write 'very scared' on line 5 because it's the biggest part." — Wrong: the feeling is not a part and does not go in line 5. Better: "'Very scared' goes in the feeling box as high."
+- **Task 2 (2 points):** Tess's line 5: one combined thing (1) that uses the deep snow and the shut school (1), for example "Deep snow — no school today, sledge time!" A list ("I see snow and I remember school shuts and I expect no school") earns 0 for the first point.

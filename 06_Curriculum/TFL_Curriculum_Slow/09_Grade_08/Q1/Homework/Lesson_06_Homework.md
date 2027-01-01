@@ -1,79 +1,44 @@
-# Lesson 6 Homework — Reading Your Own Sampling
+# Lesson 6 Homework — You See What You Sample
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 6 — Reading Your Own Sampling · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Pippa Lowe runs the tea urn at the Larkfield Village Show. This is an invented record of the Sim(t) column. Sim A: ‘the urn will run dry before the prize-giving’.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | — | — | — | A | A | A | A | A | A | — | A | A | A | A |
 
----
+A helper keeps a sampled log: every 3 windows from window 2.
 
-## 1. Recall *(1 point)*
+Sampling rules (classroom conventions, not manuscript values): (i) a gap of k or more windows is always caught when sampling every k windows from a window no later than k; (ii) a gap shorter than k windows may be missed; (iii) a recurrence is visible in a log only if the log shows A, then a sample without A, then A again.
 
-Write the sentence Lesson 6 ended on, from memory:
+## Task 1 — The log (1 point)
 
-> "A result without its rate is not interpretable."
+Write the helper's log.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Sampled window | | | | | |
+|---|---|---|---|---|---|
+| Sim(t) | | | | | |
 
-____________________________________________________________
+## Task 2 — The full record (2 points)
 
-____________________________________________________________
+Give every gap of A in the full record (windows and length), and every recurrence.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Write up their own log with the classification and its explicit limit.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 — What the log shows (1 point)
 
-**Your teacher is looking for:** every student states the limit alongside the classification
+How many gaps and recurrences does the log show? Which true gap did it miss?
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 4 — Correct the helper (1 point)
 
-____________________________________________________________
+The helper says: ‘Every 3 windows catches every gap.’ Correct this, using a rule and Pippa's record.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Improving The Sampling**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

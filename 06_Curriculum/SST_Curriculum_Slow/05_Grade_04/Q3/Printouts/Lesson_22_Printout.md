@@ -1,83 +1,66 @@
-# Lesson 22 Student Printout: Sampling External Feedback - Repair
+# Lesson 22 Printout — Different Is Not Bad
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What reaches the learner’s record?
+## Opening problem
 
-## What I think before the lesson
+> Amara's card (Thursday 3:00 pm): "Three people will laugh at the new cartoon at the door."
+> Friday, Issue 5 hand-out: 9 people laughed.
+> A reader's sentence: "Amara's cartoon got a worse response than expected."
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+Find two things wrong with the reader's sentence.
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Kind of mismatch:** the way a response differed: more than expected, fewer than expected, or a different kind of response.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Kinds of mismatch (classroom convention):** *more than expected* · *fewer than expected* · *a different kind of response*. Never "good", "bad", "failed".
 
-## Worked example : we do this together
+Word bin — never use: ~~good~~ ~~bad~~ ~~better~~ ~~worse~~ ~~failed~~
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+The cards were written on Thursday at 3:00 pm. Issue 5 went out at the Room 4B door on Friday.
 
+| Card | Record | Kind | Gap |
+|---|---|---|---|
+| Amara: "Three people will laugh at the new cartoon at the door." | 9 people laughed | **more than expected** | more than expected by 6 |
+| Rosa: "We'll hand out all 40 copies before the bell." | 31 handed out by the bell | **fewer than expected** | fewer than expected by 9 |
 
+**Not right:** "Rosa got a bad response." The record does not say "bad". Fair: "Before the bell, 31 copies were handed out — fewer than Rosa expected by 9."
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Record | Kind | Gap |
+|---|---|---|---|
+| Juniper: "Readers will say the word search is fun." | A reader asked, "Can you make one about space?" | | |
+| Felix: "Mr Pike will ask for a photo of the new bike shed." | Mr Pike asked for two photos of the bike shed | | |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Card | Record | Kind | Gap |
+|---|---|---|---|
+| Theo: "Ms Varga will say 'Well done.'" | Ms Varga asked, "When is the next issue?" | | |
+| Mr Lindqvist: "Ten readers will write letters." | 4 letters came in | | |
 
-## My own work
+Rewrite each sentence. Say only the kind, and the gap for numbers.
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(a) "Juniper failed."
 
-### My work is complete when
+______________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(b) "Amara's cartoon got a worse response than expected."
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Expected 15 letters, recorded 20. Kind and gap? ______________________
+2. Expected "Readers will clap"; a reader asked, "Who drew this?" Kind? ______________________
+3. Rewrite: "The puzzle got a terrible response — 3 answers, not 8."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

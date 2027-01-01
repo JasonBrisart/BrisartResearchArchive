@@ -1,79 +1,43 @@
-# Lesson 4 Homework — The Sampling Problem
+# Lesson 4 Homework — Persistence or Recurrence
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 4 — The Sampling Problem · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Joss Harlow is a judge at the Larkfield Kite Festival. This is an invented record of the Sim(t) column only.
 
-Name: ______________________   Date set: ________   Due: ________
+Sim A: ‘the red box kite will win the height prize’. Sim B: ‘the wind will drop before the final round’.
 
----
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | B | B | A | A | A | A | — | A | A | — | A |
 
-## 1. Recall *(1 point)*
+Definitions:
+- **Persistence run**: the number of consecutive windows in which the same identifiable Sim(t) stays active.
+- **Gap**: one or more consecutive windows in which a simulation that was active before is not active.
+- **Recurrence**: the same identifiable simulation becoming active again after a gap (our working definition; the manuscripts do not define the word exactly).
 
-Write the sentence Lesson 4 ended on, from memory:
+Counting conventions (classroom conventions, not manuscript values): count windows inclusively; a recurrence needs A, then a gap of at least one window, then A; a gap at the end of a record is not a recurrence; a window with B or — is a window in which A is not active.
 
-> "Your sampling rate sets a floor on what you can find."
+## Task 1 — Runs (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Give every persistence run of A, with its windows and its length.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 2 — Recurrences (2 points)
 
-Design a sampling schedule and state the shortest gap it could detect.
+How many recurrences of A are there? For each one, give its window and the length of the gap before it.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student states a minimum detectable gap
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — Find the error (1 point)
 
-____________________________________________________________
+Joss's assistant writes: ‘A recurred at window 5.’ Explain in one or two sentences why that is wrong.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Running The Sampling**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

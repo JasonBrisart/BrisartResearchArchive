@@ -1,19 +1,15 @@
-# Lesson 3 Home Activity: Before the Reveal - Compare
+# Lesson 3 Home Play — The Toy's Two Moves
 
-**00_PreK** · Quarter 1 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored, nothing to return.
 
-## 1. Remember together
-Ask: What did the puppet guess? What card was actually inside?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**For a grown-up at home.** You need one soft toy.
 
-## 2. Do this together
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+1. Make the toy do two moves, for example a bow and then a spin.
+2. Say: "Copy the toy exactly — the same moves, the same number."
+3. Now *you* copy the toy, but add one extra move at the end (a hop).
+4. Ask: "Did the toy do that?" Let the child find the extra move.
+5. Swap: the child makes the toy do two moves, and you copy them exactly.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Nothing is right or wrong to report. The game is about showing only what was seen.

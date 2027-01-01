@@ -1,83 +1,79 @@
-# Lesson 29 Student Printout: Repeated Congruence and Proposed Stabilization - Audit
+# Lesson 29 Printout — A Rival Model for the Same Numbers
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-When might a pattern count as stable?
+Nadia's four tours (Lesson 28). Conventions: feedback scale −3 to +3, f(S) = S, α = 0.5 (classroom conventions, not manuscript values).
 
-## What I think before the lesson
+| t | ? | F̂_t | F_t | ε_t | ΔS_t | next ? |
+|---|---|---|---|---|---|---|
+| 1 | −1 | −1 | 1 | 2 | 1 | 0 |
+| 2 | 0 | 0 | 1 | 1 | 0.5 | 0.5 |
+| 3 | 0.5 | 0.5 | 2 | 1.5 | 0.75 | 1.25 |
+| 4 | 1.25 | 1.25 | 2 | 0.75 | 0.375 | 1.625 |
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+> *Analyst 1:* ‘The ? column is Nadia's identity simulation as a guide.’
+> *Analyst 2:* ‘The ? column is only Nadia's estimate of how weekend visitors react to the lamp-room talk.’
 
-## Words I need today
+Which analyst does the table support better? Reason (point to the table): ______________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+- A **rival model** is a different model that computes the same numbers from the same rule but gives the symbols a different meaning.
+- A shared table cannot favour either model. Only an observation on which the two meanings expect different things can.
+- SST states no prediction about guides, hosts or announcers. When we say what ‘SST's reading’ expects, we are inferring from SST 3.4: "feedback from one context is integrated across time, producing a temporally cumulative identity model". Label it: *inference from SST 3.4*.
+- SST's text also points the other way. SST 2.1 says the engine generates "a forward-facing simulation of expected emotional outcomes based on context". Read that way, SST expects a fresh forecast in a new context, just as the rival does. So a new-audience observation separates the rival only from the **carry-over reading** of SST (from 3.4), not from SST as a whole.
+- A discriminating observation separates the two named models. It does not prove either.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Pell, Radio Kestrel (Lesson 14): S_2..S_6 = 1, 0.5, 0.75, 0.875, 0.9375. Rival: playlist-learning model.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| | SST reading | Playlist-learning model |
+|---|---|---|
+| What S_t means | Pell's identity simulation as host (B.1) | Pell's estimate of callers' reaction to this playlist |
+| Observation | The station replaces the playlist; the archivist codes Pell's stated expectation before the first new-playlist show | Same |
+| What it expects | Near 0.9375 (inference from SST 3.4) | No carry-over; need not be near 0.9375 |
 
-## Guided practice
+**Not like this:** ‘Run two more shows with the old playlist and see which fits better.’ Both models compute the same two rows.
 
+## Practice
 
+Nadia: SST reading versus audience-learning model.
 
-### Example one
+Starters: *Under SST's reading S_t means …* · *Under the audience-learning model S_t means …* · *In the new observation, SST's reading (inferred from SST 3.4) expects … whereas the rival expects …*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | SST reading | Audience-learning model |
+|---|---|---|
+| What S_t means | | |
+| Observation | | |
+| What it expects | | |
 
-### Example two : this one is different
+Rate each candidate observation.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Candidate observation | Discriminating? | Why |
+|---|---|---|
+| A fifth weekend adult tour, coded by the coordinator | | |
+| Nadia's stated expectation before her first school-group tour | | |
+| The coordinator's code for visitor response on the school-group tour | | |
+| Whether Nadia was told anything about school groups beforehand | | |
 
-## My own work
+## On your own
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Dov, Larch Hill Choir, three April rehearsals in the church hall. The choir librarian codes the section's response F = 0, 0, 1. S_1 = 1, α = 0.5, f(S) = S (classroom conventions). Rival: a room-acoustics model, in which S_t is only Dov's estimate of how the section responds to his note-giving in this hall.
 
-### My work is complete when
+(a) Compute the table (t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1}).
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(b) What S_t means in each model: ______________________________
 
-## Compare with a partner
+(c) One discriminating observation, and what each model expects (label the SST side): ______________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(d) One observation that would not discriminate, and why: ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. What do the two models for Nadia share, and what do they differ on? ______________________________
+2. Which discriminates: (a) a fifth weekend adult tour; (b) her stated expectation before her first school-group tour? ______
+3. Why do more weekend tours not help? ______________________________

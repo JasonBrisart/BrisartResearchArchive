@@ -1,79 +1,25 @@
-# Lesson 21 Homework — Silence Is Not Denial
+# Lesson 21 Homework — Routing Corin's Questions
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 21 — Silence Is Not Denial · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented lighthouse keeper **Corin** waits for the supply boat through a foggy evening (0 = the boat is certainly not arriving now, 10 = certainly arriving now). Destinations: integration relation · persistence rule · belief prior · Core 3.1 regimes · silent.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Route six questions (3 points)
 
----
+| # | Question | Destination | Passage (section + a few words) |
+|---|---|---|---|
+| 1 | What does Corin's F(t) combine? | | |
+| 2 | After the radio went quiet, what decides whether Corin's boat expectation continues into the next cycle? | | |
+| 3 | Why did a faint engine sound in the fog get read as ‘boat arriving’? | | |
+| 4 | Over the long evening, did the expectation resolve quickly, keep recurring, or escalate? | | |
+| 5 | How many seconds long was each of Corin's cycles? | | |
+| 6 | Was Corin's F(t) right about whether the boat was coming? | | |
 
-## 1. Recall *(1 point)*
+## Task 2 — Mentioning is not answering (2 points)
 
-Write the sentence Lesson 21 ended on, from memory:
+For question 5, a classmate wrote: *‘Core 2.1 answers it: TFL operates across discrete temporal windows.’* Explain why that passage does not answer question 5, and give the correct routing.
 
-> "Silence is not denial. Different thing entirely."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Sort eight statements into denied, unaddressed, and asserted.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student sorts at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **Parameters In Other Models**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

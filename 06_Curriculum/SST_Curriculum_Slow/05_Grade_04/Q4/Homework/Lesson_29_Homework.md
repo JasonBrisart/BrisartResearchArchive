@@ -1,37 +1,30 @@
-# Lesson 29 Homework: Cases SST Does Not Yet Resolve - Audit
+# Lesson 29 Homework — The Plant Sale
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Story map (classroom convention):** four boxes — Expect · Response · Compare · Next try. Fill each box only from the story. An empty box is written "not stated in the story". When Expect is not stated, Compare is written "cannot compare — no stated expectation".
+**Compare labels:** match · mismatch · not enough information. For a number, say "more than expected by …" or "fewer than expected by …".
 
-## 1. Recall *(1 point)*
+Hazel helps at the school plant sale on Saturdays.
 
-Recall the distinction from memory: Where should an explanation stop? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> On Friday Hazel wrote: "We will sell all 20 tomato plants by lunch."
+> On Saturday, 14 tomato plants were sold by lunch. A customer asked, "Can you put prices on the pots?"
+> The next Saturday, Hazel put a price label on every pot.
 
-## 2. The task *(2 points)*
+## Task 1 — Hazel's story map (4 points)
 
-Write a scope statement and identify evidence needed to examine stabilization. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Box | Entry |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Expect | |
+| Response | |
+| Compare | |
+| Next try | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Another helper (1 point)
 
+Another helper sold 8 pots of herbs. The story never says what he expected.
+What goes in his Compare box?
+
+______________________________________________

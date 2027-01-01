@@ -1,79 +1,40 @@
-# Lesson 6 Homework — Where Variability Comes From
+# Lesson 6 Homework — Why Two Runs Differ
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 6 — Where Variability Comes From · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**Setting (invented).** The Harbour Town lock gate. Oskar, an invented lock-keeper's assistant, expects the gate to open. Scale (classroom convention, not a manuscript value): 0 = "the gate is certainly not opening now", 10 = "certainly opening now".
 
----
+Reference run: codes (`Input(t)`, `Minfo(t)`, `Sim(t)`) = (6, 3, 7), scale 0–10, weights (0.4, 0.4, 0.2), working 2.4 + 1.2 + 1.4, `F(t)` = 5.0.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 6 ended on, from memory:
+For each second run, name the source of the difference (codes, scale, weights or arithmetic) and say whether it is a Core 4.6 permitted adaptation (name the item, on the course's reading of Core 4.6) or an error. If it is an error, give the corrected value.
 
-> "Variability comes from parameters, measurement, or inputs. Not from randomness."
+| Pair | Second run | Source | Core 4.6 item, or error and corrected value |
+|---|---|---|---|
+| i | codes (6, 5, 7), scale 0–10, weights (0.4, 0.4, 0.2), working 2.4 + 2.0 + 1.4, `F(t)` = 5.8 | | |
+| ii | codes (6, 3, 7), scale 0–10, weights (0.2, 0.4, 0.4), working 1.2 + 1.2 + 2.8, `F(t)` = 5.2 | | |
+| iii | codes (60, 30, 70), scale 0–100, weights (0.4, 0.4, 0.2), working 24 + 12 + 14, `F(t)` = 50 | | |
+| iv | codes (6, 3, 7), scale 0–10, weights (0.4, 0.4, 0.2), working 3.0 + 1.2 + 1.4, `F(t)` = 5.6 | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+Which of the four differences tells us something about Oskar? Explain in one sentence.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 (2 points)
 
-List the three sources of variability and give an example of each.
+A fifth run differs from the reference run in **two** places at once: codes (8, 3, 7) and weights (0.2, 0.4, 0.4), with `F(t)` = 5.6.
 
-Use material nobody chose for you. Not the example worked through in class.
+(a) Compute the two in-between runs: reference weights with the new codes, and new weights with the reference codes.
 
-**Your teacher is looking for:** every student lists all three sources with examples
+(b) A classmate says: *"The codes caused 0.8 of the difference and the weights caused the rest."* Using your two in-between runs, explain why the difference cannot be split up like this, and say what the diagnosis should report instead.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Determinism Objections**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

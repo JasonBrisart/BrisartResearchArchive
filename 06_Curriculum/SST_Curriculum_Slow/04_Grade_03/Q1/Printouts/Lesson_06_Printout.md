@@ -1,83 +1,77 @@
-# Lesson 6 Student Printout: Record What Happened - Repair
+# Lesson 6 Printout — What Happened or What It Meant?
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+Tobias was fetching more stones at 10:15. Which sentence could he check by watching a video of the moment?
+- A. "Mrs Plum put the blue stone down."
+- B. "Mrs Plum hated the blue stone."
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+**At the Painted Stones Table** — Saturday 1
+1. At 10:15 Mrs Plum the rabbit came to the Painted Stones table.
+2. She picked up a blue stone and turned it over.
+3. Her eyebrows went up.
+4. She said in a quiet voice, "Hmm. Is this one heavy?"
+5. She put the blue stone down.
+6. At 10:20 she bought a green stone.
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **What happened**: something you could see or hear.
+- **What it meant**: an idea about why it happened or what it shows.
+- **Camera test (classroom convention, not from SST):** "Could a camera see or hear it? If yes, it is what happened. If no, it is what it meant."
+- Ideas are allowed. They go under "What it might mean", never in the four record boxes.
 
-## Follow-along notes
+## Sentence strips (cut out)
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+1. Mrs Plum put the blue stone down.
+2. Mrs Plum hated the blue stone.
+3. She said, "Is this one heavy?"
+4. She was being polite.
+5. She bought the green stone.
+6. She thinks Tobias paints badly.
+7. Her eyebrows went up.
+8. She was surprised.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Sentence | Could a camera see or hear it? | Mat |
+|---|---|---|
+| 1 | Yes — her hand puts it on the table. | What happened |
+| 2 | No — a camera can't see hating. | What it meant |
+| 8 | No — the camera sees eyebrows go up; "surprised" is one idea about why. | What it meant |
 
-## Guided practice
+## Practice
 
+Say: "The camera (can / can't) see or hear ___."
 
+| Sentence | Camera? | Mat |
+|---|---|---|
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+1. Sentence 7: What happened or What it meant? ______________
 
-### Example two : this one is different
+2. Rewrite each "meant" sentence using only what a camera could catch.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Meant sentence | What the camera caught |
+|---|---|
+| 2. Mrs Plum hated the blue stone. | |
+| 6. She thinks Tobias paints badly. | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Marisol at the 9:00 bell, Saturday 1. Write **Happened** or **Meant**. If a sentence has both, split it.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Sentence | Happened or meant? |
+|---|---|
+| Marisol rang the bell three times. | |
+| Marisol was proud of her bell. | |
+| Marisol rang the bell to wake everyone up. | |

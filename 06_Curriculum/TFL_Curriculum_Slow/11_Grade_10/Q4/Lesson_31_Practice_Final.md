@@ -1,600 +1,162 @@
 # Lesson 31 — Practice Final
-
-**Grade 10** · The Gate and the Guarantees · **Quarter 4** · **50 minutes**
-
-## Lesson at a glance
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
 | | |
 |---|---|
-| **Central question** | Practice Final: students rehearse the final under conditions? |
-| **Core concept** | The practice final locates gaps while there is time to close them. |
-| **Student outcome** | Students rehearse the final under conditions. |
-| **Previous lesson** | Lesson 30 — The Year In Designs |
-| **Next lesson** | Lesson 32 — Final Assessment |
-| **Materials** | Lab books; whiteboard access |
-| **Preparation** | fifteen to twenty minutes |
-| **Student printout** | `Printouts/Lesson_31_Printout.md` |
-| **Homework** | `Homework/Lesson_31_Homework.md` |
+| **Question** | Which ideas of the year are secure, and which need another pass? |
+| **By the end** | Students have worked part of a 50-point practice paper under time, marked it against the key, sorted every lost mark into an error type, and used the item-to-lesson map to list the lessons to revisit before the final. |
+| **Source** | The year's sections, as mapped item by item: Core 2.1, 2.3, 2.5, 3.1, 3.2, 3.4, 4.1, 4.4, 4.6, 5.4; Exploratory 1.0, 4.6 |
+| **Before** | [Lesson 30 — The Year in One Case](Lesson_30_The_Year_In_One_Case.md) |
+| **After** | [Lesson 32 — Final Assessment](Lesson_32_Final_Assessment.md) |
+| **Student material** | [Printout](Printouts/Lesson_31_Printout.md) · [Homework](Homework/Lesson_31_Homework.md) |
+| **Materials** | Printout (Rowan's answer for the Opening problem; the full practice paper, Items 1–10; error-type table; item-to-lesson map); practice key (the *Practice paper answers* section below, printed for the Discussion segment); calculators; a clock visible to all; seating plan for Lesson 32 |
+| **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The practice final locates gaps while there is time to close them. Self-marking converts the score into a review list.
+The final (Lesson 32, in the period after the Q4 test) has ten items on new cases, one item type per strand of the year. This lesson rehearses those item types on different cases, under time, and then does the part that makes practice useful: sorting each lost mark by *why* it was lost and sending it back to the lesson that teaches the fix.
 
-**Why students need it now.** This grade owns one idea: exclusive gating, the guarantee set, and reproducible investigation design.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The practice paper carries the final's 50 points; one period is too short for all of it. In class: Item 1 is the worked example, Items 2 and 3 are guided, and Items 5, 8 and 9 (16 points) are sat under time in 15 minutes. Items 4, 6, 7 and 10 (19 points) are for practice at home with the key (not collected); the scored homework is separate.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that e(t) colours everything. That belief is corrected here and nowhere else in the
-quarter.
+The error types (on the printout):
 
-**Where it sits in the curve.** Investigation design. A method must be reproducible by a peer without asking the author a question.
+| Code | Error type | Back to |
+|---|---|---|
+| C | Calculation or carry-over slip (wrong threshold test, arithmetic) | Lessons 1, 4, 30 |
+| A | Affect placed inside integration, or affect given no effect at all | Lessons 2, 3, 4, 29 |
+| S | Wrong or missing section; quotation not exact | the lesson that taught the section |
+| L | Edition or convention label missing (Exploratory claim or classroom number stated as TFL) | Lessons 10, 13, 25, 29 |
+| H | Held-constant condition missing from a counter-observation, or factors confounded | Lessons 14, 28 |
+| B | Conclusion not bounded (no conditions, no *does not show*) | Lessons 23, 26 |
+| D | Method detail missing (outcome definition, stop rule, crossing roll) | Lessons 17, 18 |
+| R | Interpretation inside a results sentence (explaining or judging words where only observed values belong) | Lessons 21, 22 |
 
-**What depends on it.** Lesson 32 — Final Assessment — opens by assuming this lesson's closing sentence is already held.
+Review plans are built from these codes and item results, never from how anyone feels about the subject. Nothing in this lesson is scored; agreeing with TFL earns nothing on the practice paper or the final.
 
-## Teacher concept guide
+**The misunderstanding this lesson prevents:** reading a lost mark as a vague gap in knowledge, when it is almost always one nameable error (a code on the table below) that one particular lesson repairs.
 
-### Plain-language explanation
+## Opening Problem (7 minutes)
 
-The practice final locates gaps while there is time to close them. Self-marking converts the score into a review list.
+Show Rowan's answer (invented) to a calculation item: cycle 2 Input 4, Minfo 5, carried Sim 6, E(1) = 7, threshold 4.
 
-### How this is stated at this grade
+> Rowan: F(2) = 0.5×4 + 0.3×5 + 0.2×6 + 0.1×7 = 2.0 + 1.5 + 1.2 + 0.7 = 5.4. E adds to F because it is high.
 
-Investigation design. A method must be reproducible by a peer without asking the author a question.
+Ask: *What mark would you give for 4 points (2 for F, 2 for the route), and what error code?*
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The three rival accounts by name, operationalisation as a formal requirement.
+Expected: F should be 2.0 + 1.5 + 1.2 = 4.7. Rowan added E as a fourth input: code A. Award 0 for F (wrong model, not a slip) and 0 for the route (states the opposite of Core 2.3). Some students will offer 1 mark for correct arithmetic; respond that the arithmetic serves a model the Core rules out ("Affective state is deliberately absent from this relation", Core 2.5), so the error is conceptual and goes back to Lessons 2–4.
 
-### Why the concept matters
+## Mini-Lesson (11 minutes)
 
-The whole grade rests on exclusive gating, the guarantee set, and reproducible investigation design. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Script: *The final is 50 points in 50 minutes: about a minute a point. Ten items, each a type you know. Read the points: a 6-point item wants several separate elements, so set them out separately. Every calculation shows the line it came from. Every source claim names its section. Every number we invented is labelled as a convention.*
 
-### Two concrete examples
+*Then the marking rule that matters most: no marks for agreeing with TFL, none for a prediction coming out right, full marks possible for a well-argued disagreement.*
 
-1. A student identifying the three denials as their weak point.
-2. A student finding they cannot produce violating observations.
+Walk the item-to-lesson map on the printout (Item 1 → Lessons 1, 4; Item 2 → 2; Item 3 → 3, 5; Item 4 → 6, 7; Item 5 → 9, 11; Item 6 → 12, 15; Item 7 → 13, 14; Item 8 → 18, 21; Item 9 → 23, 26; Item 10 → 10, 15).
 
-### One non-example
+### Worked example
 
-Treating the practice score as the grade.
+Practice Item 1 (6 points), set out as a full-mark answer.
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Brindle Street post office (invented). Cycle 2: Input 8, Minfo 2. Condition A: E(1) = 6; Condition B: E(1) = 3. Cycle-1 simulation 3; fresh simulation for cycle 2 is 7. Conventions: weights 0.5/0.3/0.2, threshold 4.
 
-### What this activity is intended to show
+| Element | Working | Marks |
+|---|---|---|
+| Carry-over decisions | A: 6 ≥ 4 → Sim 3 carried. B: 3 < 4 → fresh Sim 7 | 2 |
+| F(2) in each condition | A: 4.0 + 0.6 + 0.6 = 5.2. B: 4.0 + 0.6 + 1.4 = 6.0 | 2 |
+| Route | E(1) is in neither F calculation; it changed F(2) by 0.8 only by deciding which simulation entered cycle 2 (persistence route; Core 2.3, 2.5) | 2 |
 
-Where each student is weakest.
+Point out: higher E gave the *lower* F here, because the carried simulation had the lower value. The route has no built-in direction.
 
-### What this activity does not establish
+### Non-example
 
-The final grade.
+*A: F(2) = 5.2; B: F(2) = 6.0. B is higher because lower E lets the loop update.* Both numbers are right, so 2 + 2 of the marks would be earned if the decisions were shown, but the route sentence is wrong: lower E did not *update* anything inside integration; it released the old simulation, so the fresh one entered. 0 for the route.
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+## Workshop (20 minutes)
 
-### Scope boundary for this lesson
+### Guided practice
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Items 2 and 3 together (about 5 minutes), using the item frames on the printout.
 
-### Epistemic status reminder
+- Item 2 frame: *Passage 1 (Core 2.1, first table) says … ; Passage 2 (Core 2.1, second table) says … ; the course reads … because Core 2.3 / 2.5 say …*
+- Item 3 frame: *Pattern … counts against Core 2.3 because at cycle 1 … ; Pattern Y bears on … instead.*
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Answers are in *Practice paper answers* below.
 
-### Framework doctrine versus teaching inference
+### Independent application
 
-| Statement | Status |
-|---|---|
-| The practice final locates gaps while there is time to close them. | Framework-derived, appropriate at this grade |
-| Where each student is weakest. | What this specific activity can show |
-| The final grade. | Explicitly outside what this activity establishes |
+Timed, 15 minutes, no talking: Items 5, 8 and 9 (16 points). Announce the time at 10 and 14 minutes. Students who finish early start Item 4. Answers are in *Practice paper answers* below.
 
-## What students should already know
+## Discussion (8 minutes)
 
-**Prerequisite.** The content of Lesson 30 — The Year In Designs — specifically: students review the year through their own designs.
+Hand out the printed practice answers. Students mark Items 5, 8 and 9 in a different-coloured pen, then fill the error-type table: for each lost mark, one code and one lesson.
 
-**How it was taught.** Through the activity: compare an early and a late design and write what improved
+1. *Which code appeared most in Item 9?*
 
-**Quick check.** Ask for the closing sentence of Lesson 30. An adequate response carries the idea in any wording.
+   *Expected reasoning:* Usually B: correct percentages, then a conclusion with no *does not show* clause, or a claim that the table confirms how the factors combine.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 30: compare an early and a late design and write what improved, in miniature, using one example only. Then ask for the sentence again.
+   *Common wrong answer:* ‘C, I got a percentage wrong.’
 
-## Vocabulary and notation
+   *Response:* Check whether the error carried forward; under error-carried-forward a slip costs one mark, an unbounded conclusion costs two.
 
-### exclusive gating
+2. *In Item 5, is ‘not TFL’ enough for the verdict marks?*
 
-| | |
-|---|---|
-| **Teacher definition** | E(t) governs persistence only and contributes to nothing else. |
-| **Student wording** | E(t) governs persistence only and contributes to nothing else. |
-| **Correct example** | A student identifying the three denials as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for e(t) governs persistence only and contributes to nothing else." |
+   *Expected reasoning:* No: the marks need the defining condition lost (the possibility of contradiction-driven revision or release) and the structural requirement (contradiction handling), with Core 3.4. A strong answer also says why Variant N's release rule does not save it: the release is triggered by agreement, so no route is left by which contradiction revises or releases anything.
 
-### bounded persistence
+   *Common wrong answer:* ‘Yes, the verdict is what counts.’
 
-| | |
-|---|---|
-| **Teacher definition** | E(t) is bounded and cannot escalate without limit. |
-| **Student wording** | E(t) is bounded and cannot escalate without limit. |
-| **Correct example** | A student identifying the three denials as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for e(t) is bounded and cannot escalate without limit." |
+   *Response:* A verdict without its condition is a guess the marker cannot check.
 
-### guarantee
+3. *An Item 8 results sentence says 'the mean was 4.0, which shows high starts last longer'. Code?*
 
-| | |
-|---|---|
-| **Teacher definition** | something the architecture commits to. |
-| **Student wording** | Something the architecture commits to. |
-| **Correct example** | A student identifying the three denials as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for something the architecture commits to." |
+   *Expected reasoning:* R (interpretation inside a results sentence; also no comparison condition exists in the item). Back to Lesson 21. B is for a conclusion with no conditions or *does not show*; a results sentence should hold no conclusion at all.
 
+   *Common wrong answer:* ‘No code, the mean is right.’
 
-Do not introduce terminology from later grades. The three rival accounts by name, operationalisation as a formal requirement.
+   *Response:* The results sentence element is lost for interpretation, not arithmetic.
 
-## Materials and preparation
+## Exit and Close (4 minutes)
 
-**Teacher materials.** Lab books; Whiteboard access; Printed guarantee sheets; A timer.
+**Exit ticket**
+1. Name three lessons to reread before the final and, beside each, the error code on your marked items that points to it.
+2. Which practice items are for home (not collected)?
 
-**Student materials.** One copy of `Printouts/Lesson_31_Printout.md` per student.
+**Answers**
+1. Three lessons whose codes appear on the student's marked items (checked against the map; which three is the student's choice and is not scored).
+2. Items 4, 6, 7 and 10; the key is in the handout.
 
-**Prior student data required.** Work produced in Lesson 30, kept in the student's folder.
+Close and final setup: *The next period is the final. Seats are on the plan by the door. Bring a pen and calculator. The conventions card is printed with the paper; no notes. Fifty minutes, fifty points, ten items.*
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+## Support and extension
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+- **Support:** for students who lost marks mostly to code A, a two-line card to keep beside every calculation item: *F uses Input, Minfo, Sim only. E decides which Sim.* For code S, the section finder from Lesson 29.
+- **Extension:** write a new 5-point item of the Item 4 type (regime + bound) on a fresh invented trace, with its element-level key and one common error. Swap with a partner and mark each other's.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+## Homework notes
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+Tonight's 5-point homework uses a fresh invented case (the Gullhaven ferry desk) and covers three item types the class did not sit under time.
 
-## Student printout
+- Task 1 (2 points): *The loop is not confined to a single individual; groups drift toward shared expectations and moods.* Exploratory-only (1): the Exploratory Edition's fourth founding commitment (Exploratory 1.0) and social synchronization (Exploratory 4.6); the Core says TFL does not on its own explain collective cognition (Core 5.4) (1).
+- Task 2 (2 points): counter-observation for the Core 4.1 persistence prediction: two versions of the desk case with ambiguity held constant (same Input and Minfo values) (1); the higher-E simulation is carried for fewer successive windows than the lower-E one (1).
+- Task 3 (1 point): replacing the 0–10 Input scale with a count of people at the desk, mapped onto 0–10 is permitted: feature mappings or equivalent measurement channels (Core 4.6) (1).
 
-**File.** `Printouts/Lesson_31_Printout.md`
+## Practice paper answers
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+**Item 1 (6).** See Worked example: decisions (2), A 5.2 and B 6.0 (2), route (2).
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+**Item 2 (4).** Passage 1: "Persistence control only — not an integration input" (1). Passage 2: "The current state reflects the best available integration of input, memory, simulation, and affect." (1). The course follows Passage 1 (1) because Core 2.3 says affect "does not contribute representational content to the integrated state" and Core 2.5 says "Affective state is deliberately absent from this relation" — the explicit rule statements, while the second table is an illustrative summary (1). Accept any reason that cites 2.3 or 2.5.
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+**Item 3 (5).** Pattern X counts against Core 2.3 (2): high-E and low-E already differ by 1.8 at cycle 1 (above the 1.0 cut-off, a classroom convention), before any simulation can have been carried, so affect would be acting within the cycle, against the two denials (2). Pattern Y (no difference at any cycle) bears on the Core 4.1 bias-under-ambiguity prediction, not on Core 2.3 (1).
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+**Item 4 (5).** Escalation (1): the simulation recurs every window while E rises 6 → 10 and the mismatch stays high (1). The cap does not end it (1): E stays at 10 ≥ 4, so the simulation is carried every cycle (1). The cap is an added bound, not in either edition (1).
 
-**Collected.** Yes, at the end of the session.
+**Item 5 (5).** Defining condition lost: the possibility of contradiction-driven revision or release (2) — Variant N still releases simulations, but agreement triggers the release and contradiction never revises or releases anything. Structural requirement lost: contradiction handling, "Mismatch can trigger revision or release of the active simulation." (1). Verdict: not TFL as described (1), because Core 3.4 says that if the defining conditions are removed "the resulting account no longer preserves TFL as described here" (1). Common error: "still TFL, because it still has a release rule" — the condition is revision or release *driven by contradiction*, and Variant N has no such route.
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
+**Item 6 (5).** (a) Permitted: task materials (Core 4.6) (2). (b) Overclaim (1); neither edition gives a number of cycles for fading; Core 2.5 names "conditions of fading" without values, and Core 3.1 includes sustained recurrence and escalation (2).
 
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
+**Item 7 (5).** Held constant: ambiguity (same input clarity in both conditions) (2). Observation: the higher-affective-support simulation is maintained across fewer successive windows than the lower one (2). Why it counts: Core 4.1 says the model "is expected to maintain that simulation across more successive windows" when affective support increases with ambiguity held constant (1).
 
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
+**Item 8 (6).** Gap (2): any one of — whether the crossing roll counts; what happens on a 6 at E = 10; a stop rule if E never falls below 4. Mean (4 + 2 + 6 + 3 + 5 + 4)/6 = 24/6 = 4.0 (1). Range 2–6 (1). Results sentence with no interpretation, e.g. *Six runs from start E 7 took a mean of 4.0 rolls (range 2–6) for E to first fall below 4.* (2).
 
-## Complete teaching sequence
+**Item 9 (5).** Percentages 60%, 20%, 40%, 20% (1). Cue difference intense +40, mild +20 (1); intensity difference high cue +20, low cue 0; interaction 20 points (1). Bounded conclusion: what was found under which conditions (1) and one thing not shown — form of the dependence, E(t) not measured, invented data, small n (1).
 
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next year: measurement properly, and three rivals by name."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: same as the real one."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Where each student is weakest.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The practice final locates gaps while there is time to close them. You just saw that when say: same as the real one.
-> Last time we said: Next year: measurement properly, and three rivals by name. This is the next part of that.
-> It matters because e(t) is a gate, not an ingredient — and the architecture does not promise everything resolves"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** exclusive gating, bounded persistence, guarantee.
-
-**What students must not infer.** The final grade.
-
-### 4. Worked example
-
-**The example.** A student identifying the three denials as their weak point.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student identifying the three denials as their weak point. — which demonstrates where each student is weakest.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The final grade.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student finding they cannot produce violating observations. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Treating the practice score as the grade. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A full practice final, self-marked.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Where each student is weakest.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "E(t) colours everything" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The practice final locates gaps while there is time to close them`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: The narrowness is what makes it testable.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Now you know what to review."
-
-**Why this sentence matters.** It is the opening question of Lesson 32, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "E(t) colours everything"
-
-**What the student says or does.** E(t) colours everything — usually while otherwise engaging well.
-
-**Why it is understandable.** Most intuitive accounts of emotion say exactly that.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the exclusive claim, then require the refuting observation.
-
-**Say this.** "The narrowness is what makes it testable."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "The architecture promises everything resolves"
-
-**What the student says or does.** The architecture promises everything resolves — usually while otherwise engaging well.
-
-**Why it is understandable.** Models are assumed to be tidy.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show that convergence is conditional with three stated conditions.
-
-**Say this.** "A universal guarantee would be far less defensible."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A guarantee is a strength claim"
-
-**What the student says or does.** A guarantee is a strength claim — usually while otherwise engaging well.
-
-**Why it is understandable.** Students read guarantees as advertising.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Require the violating observation for every guarantee.
-
-**Say this.** "A guarantee you cannot violate on paper is a slogan."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the guarantee set with the first violating observation worked.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to argue the mediation defence is an unfalsifiable rescue.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The three rival accounts by name, operationalisation as a formal requirement.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_31_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 30 — The Year In Designs |
-| **Leads to** | Lesson 32 — Final Assessment |
-
-**Transition in.** Lesson 30 established students review the year through their own designs. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students rehearse the final under conditions. Lesson 32 assumes it and builds students demonstrate the year's outcomes.
+**Item 10 (4).** (a) Core (1), Core 4.4 (1): any empirical translation "would need some way of making visible three broad functional tendencies" (read with Lesson 15's line 6). (b) Exploratory-only (1): Exploratory 1.0 fourth commitment or Exploratory 4.6; Core 5.4 excludes collective cognition (1).

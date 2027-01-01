@@ -1,79 +1,40 @@
-# Lesson 17 Homework — Opening The Prediction
+# Lesson 17 Homework — Marit's Tide-Gauge Card
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 17 — Opening The Prediction · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the invented Harbour Town tide gauge, the harbour-master's assistant **Marit** checks whether the tide is high enough for the 8:05 ferry. A group built this model card for Marit's case (0 = ‘the tide is certainly too low’, 10 = ‘the tide is certainly high enough’). Every number and rule on the card is a classroom convention, not a manuscript value.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 17 ended on, from memory:
-
-> "You made a real prediction and checked it. That is the method."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare the sealed prediction with what they now know and write what would have pointed them right.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares their sealed prediction with current understanding
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Parameters Need Observables**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Rule | Marit model card |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| G1 | A simulation is carried into the next cycle only while E(t) stays above 7 |
+| G2 | F(t) = 0.25·Input(t) + 0.25·Minfo(t) + 0.5·Sim(t) |
+| G3 | In every cycle with no reinforcement, E(t) is multiplied by 0.8 |
+| G4 | When the gauge reading is unclear (Input(t) between 4 and 6), Sim(t) is formed in the direction of the long-standing view that spring tides are always high enough |
+| G5 | 0.1·E(t) is added to F(t) so that affect counts in the current state |
+| G6 | F(t) is reported as a whole number |
 
-You may revise and resubmit this once.
+## Task 1 — Audit the card (3 points)
+
+For each rule, write the Core 2.5 dimension it sets, or "none".
+
+| Rule | Dimension it sets, or "none" |
+|---|---|
+| G1 | |
+| G2 | |
+| G3 | |
+| G4 | |
+| G5 | |
+| G6 | |
+
+## Task 2 — What is missing (1 point)
+
+Which Core 2.5 dimension does no rule on Marit's card set?
+
+______________________________________________________________________
+
+## Task 3 — Worse than missing (1 point)
+
+One rule does not just set no dimension: it goes against a sentence in the Core. Name the rule and give the Core sentence (with its section) that it goes against.
+
+______________________________________________________________________

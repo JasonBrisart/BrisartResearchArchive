@@ -1,228 +1,96 @@
-# Lesson 30 Student Printout — The Year In Measurement
+# Lesson 30 Printout — One Study End to End
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## The task — the Weir Gate Card Game (invented)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Players predict the next card's suit and rank from a 24-card deck: four suits (anchors, bells, crowns, drums), each with ranks 1–6. The card is first shown edge-on at a visibility setting 0–10 (in this game the number rises as the card turns further edge-on: 0 = face-on and clear, 10 = fully edge-on), then face-on. Each round is worth 1 or 6 points. There is no side card in the game as described.
 
----
+## Opening problem
 
-## Today's question
+Which one of the four rule cards can this game, exactly as described, never tell apart from the TFL card? Why?
 
-**The Year In Measurement: students review the year through their own maps?**
+________________________________________________
 
-## What I think before the lesson
+## Conventions card (classroom conventions, not manuscript values)
 
-Answer this **before** your teacher explains anything.
+- **Convention 4:** one round = one window.
+- **Convention 5:** the ambiguity setting 0–10 is the ambiguity level; high = 5 or more, low = 4 or less.
+- **Convention 6:** coders agree on at least 80% before codes are used.
+- **Convention 7 (course rule):** from the round where a coded prediction first appears, count the immediately following rounds with the identical code; stop at the first different code; partial matches count as different; "uncodeable" ends a run; only the run from first appearance counts.
+- **Convention 8 (rule cards, classroom statements):** TFL — target recurs if E ≥ 4; side card never recurs because of E. Uncertainty-only — target recurs if ambiguity ≥ 5; E plays no role; side card never recurs. Arousal-only — if E ≥ 4, target **and** side card recur; if E < 4, neither. Habit-based — target recurs if written in 3 or more earlier rounds; side card never recurs.
+- **Convention 9:** the seven lines of a measurement map — window; simulation content; persistence; affective intensity; ambiguity level; ambiguity-sensitive response; contradiction.
+- **Convention 10:** a gap under 10 percentage points, or under 0.5 rounds, is "little or no difference".
+- **For Weir Gate rule cards only (a classroom convention for this design):** 1 point → E = 2; 6 points → E = 7.
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+One page, five parts: **map** (executable) · **prediction table** (a separating cell for each rival) · **confound controls** · **persistence rule** (written first) · **results-to-rung table** (written before the data, including results that would count against the prediction).
 
-____________________________________________________________
+## Worked example — Cloudline (stake 1 or 3 tokens, set by the host from a fixed schedule; 1 token → E 2, 3 tokens → E 7, for this example; side card added)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+A recap of the Lesson 8 game, whose map you have already built: only the prediction table is new.
 
-Why:
+| Cell | E | Frost | Prior writes | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|---|---|---|
+| W1 | 7 | 2 | 0 | target | none | target + side | none |
+| W2 | 2 | 8 | 0 | none | target | none | none |
+| W3 | 2 | 2 | 5 | none | none | none | target |
 
-____________________________________________________________
+W1 separates TFL from all three; W2 from uncertainty-only; W3 from habit-based.
 
-## Words I need today
+**Non-example:** a table with only *TFL* and *Arousal-only* target columns — identical in every cell, because the side card was left out.
 
-**testability constraint** — the framework applies only where all variables can be measured.
+## Practice — the Weir Gate measurement map
 
-My own example: ____________________________________________________________
+| Line | Operational definition | Who records it | When | Rule for its value |
+|---|---|---|---|---|
+| 1 Window | | | | |
+| 2 Simulation content | | | | |
+| 3 Persistence | | | | |
+| 4 Affective intensity | | | | |
+| 5 Ambiguity level | | | | |
+| 6 Ambiguity-sensitive response | | | | |
+| 7 Contradiction | | | | |
 
-**operationalise** — specify how a variable will actually be measured.
+Addition to the game: ________________________________________________
 
-My own example: ____________________________________________________________
+## On your own
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
+**(a) Prediction table** — mark the separating cell for each rival.
 
-My own example: ____________________________________________________________
+| Cell | E | Visibility | Prior writes | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
 
+Separates TFL from uncertainty-only: ____ · from arousal-only: ____ · from habit-based: ____
 
-## Follow-along notes
+**(b) Two confound controls**
 
-Last lesson ended on this sentence: "Most people assume measurement is the easy part."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Lesson 2 map beside a Lesson 27 one.
-
-| Step | What I write |
+| Control | Confound it removes |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| | |
+| | |
 
-Why this is a valid example:
+**(c) Results-to-rung table** (assume the controls held)
 
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing their early maps described intentions.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reviewing only the most recent map.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare the Lesson 2 map with the latest and write what changed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Possible result | Highest rung licensed, and the sentence it allows |
+|---|---|
+| Longer runs after 6-point rounds at both visibility levels; side-card recurrence little or no different | |
+| Longer runs after 6-point rounds and more side-card recurrence after 6-point rounds | |
+| Little or no difference in runs at either visibility level | |
+| Any result, but the manipulation check shows little or no difference | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Which line of the Weir Gate map would fail if the rating were collected after the face-on card? Name the problem.
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Name the cell in your table that separates TFL from the arousal-only card, and the column that does the separating.
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: falsification, scope, and a capstone you defend."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 30 | Student Printout
+   ________________________________________________

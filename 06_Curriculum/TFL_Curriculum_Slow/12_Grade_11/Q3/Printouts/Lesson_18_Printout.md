@@ -1,228 +1,65 @@
-# Lesson 18 Student Printout — Intensity And Ambiguity
+# Lesson 18 Printout — Within Each Level
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Calder Street open-play log (invented, 200 rounds; participants chose their own stakes). High-stake rounds: 54 repeats of 100 (54%). Low-stake rounds: 31 of 100 (31%). Tomas says the 23-point gap shows that high stakes keep predictions going. What would you need to know before agreeing?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Intensity And Ambiguity: students separate the two variables that usually move together?**
+- **Repeat round:** a round whose prediction is written again, identically, in the next round. Repeat rate = repeat rounds ÷ rounds.
+- **Stratify:** compare conditions separately within each level of a third variable, then compare those within-level differences with the overall difference.
+- Four steps: cell rates → overall rates and gap → gap within each level → compare, using Convention 10.
+- Convention 5 (classroom convention, not a manuscript value): blur 5 or more is high (HB), 4 or less is low (LB).
+- Convention 10 (classroom convention, not a manuscript value): a difference of less than 10 percentage points between two rates, or less than 0.5 rounds between two mean persistence runs, is reported as "little or no difference".
+- Possible outcomes: the gap shrinks, survives, or appears only after stratifying.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The seventh one ruined your Grade 7 logs and nobody noticed at the time."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A manipulation varying intensity at fixed ambiguity.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A design tracing both variables independently.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A manipulation where both rise together unnoticed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Redesign one manipulation so intensity varies independently of ambiguity.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | High blur (HB) | Low blur (LB) | Overall |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| High stake (HE) | 48 of 80 = 60% | 6 of 20 = 30% | 54 of 100 = 54% |
+| Low stake (LE) | 11 of 20 = 55% | 20 of 80 = 25% | 31 of 100 = 31% |
+| Gap (HE − LE) | 5 points | 5 points | 23 points |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Both within-level gaps: little or no difference. The overall gap is mostly a blur difference (80 of 100 high-stake rounds at HB; 80 of 100 low-stake rounds at LB).
 
-____________________________________________________________
+Not a stratified comparison: HE-HB (60%) against LE-LB (25%). Both stake and blur differ.
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Same table, the other question: is the **blur** gap real once the stake is held fixed?
 
-____________________________________________________________
+| Overall blur gap (HB − LB) | Blur gap within HE | Blur gap within LE | Convention 10 verdict for each | Survives, shrinks or appears? |
+|---|---|---|---|---|
+| | | | | |
 
-### My work is complete when
+Bounded conclusion: ______________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Which rival's rule card predicts this pattern best?
 
-## Compare with a partner
+______________________________________________
 
-My partner's idea:
+## On your own
 
-____________________________________________________________
+Second Calder Street open-play log (invented, 200 rounds, a later open-play day).
 
-The strongest difference between our answers:
+| | High blur (HB) | Low blur (LB) | Overall |
+|---|---|---|---|
+| High stake (HE) | 42 repeats of 60 rounds = ___% | 14 of 40 = ___% | ___ of ___ = ___% |
+| Low stake (LE) | 18 of 40 = ___% | 12 of 60 = ___% | ___ of ___ = ___% |
+| Gap (HE − LE) | | | |
 
-____________________________________________________________
+Survives, shrinks or appears? ______________
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Bounded conclusion: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "This is the confound most designs miss."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 18 | Student Printout
+1. Define stratify.
+2. Within HB: HE 40%, LE 36%. Within LB: HE 22%, LE 19%. Overall gap 18 points. Convention 10 verdict for each within-level gap? What happened to the overall gap?
+3. Why does the 35-point comparison above (HE-HB against LE-LB) not measure intensity?

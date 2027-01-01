@@ -1,228 +1,69 @@
-# Lesson 5 Student Printout — Measuring E(t)
+# Lesson 5 Printout — Intensity Without the Outcome
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+stake shown → prediction written → card appears blurred → reading chosen → card shown clearly
 
----
+Tomas wants a 0–10 "how much did that round matter?" rating. Mark where on the timeline he could collect it. For each place, what could influence the answer?
 
-## Today's question
+## Key idea
 
-**Measuring E(t): students separate intensity from arousal and from the outcome?**
+Core 4.1: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
-## What I think before the lesson
+Exploratory 5.0: "Affective intensity, while defined here as the persistence gain-control variable, is described conceptually rather than computationally"
 
-Answer this **before** your teacher explains anything.
+- **Manipulated variable** — a variable the researcher sets before the outcome happens (for example the stake of a round).
+- **Circular measure** — a measure of one variable that is worked out from the outcome it is supposed to predict.
+- **Manipulation check** — a separate record showing that the manipulation actually changed what it was meant to change.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Knowing the four means you can spot them in anybody's work."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An instrument rating intensity before the outcome is known.
-
-| Step | What I write |
+| Bin | Test |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Manipulated | Set by the researcher before the round's outcome |
+| Contaminated | Collected after the outcome is known, so the outcome can shape it |
+| Circular | Worked out from the outcome it is supposed to predict |
+| Generic correlate | Rises with general activation; not tied to the content of the active simulation (Core 4.1: "generic autonomic activation") |
 
-Why this is a valid example:
+Two questions for any measure: **when** is it taken relative to the outcome? **what** is it worked out from?
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
-
-### Example one
-
-The case: An instrument with a separate arousal channel.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An instrument rating intensity and persistence in one judgement.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit their instrument against three requirements and name an alternative reason for a correlation.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Way | Description | Bin | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | Stake fixed by the program before the round, 1 or 5 points | Manipulated | Set before the outcome |
+| B | 0–10 rating after the reveal, after the participant sees whether they repeated | Contaminated | The outcome can shape it |
+| C | "E was high whenever the prediction persisted" | Circular | Worked out from persistence |
+| D | A pulse counter clipped on during the session | Generic correlate | Not tied to the content; usable only beside other records |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+C cannot test Core 4.1: if high E is defined from persistence, "high E → longer persistence" is true in every dataset.
 
-____________________________________________________________
+**Non-example.** A carefully worded 0–10 scale given straight after each reveal. Contaminated by timing, however honest the answers.
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Calder Street manipulation check (24 participants). Rating of "how much this round matters", collected after the stake was shown and before the card appeared.
 
-____________________________________________________________
+| Stake | Mean pre-card rating (0–10) |
+|---|---|
+| High (5 points) | 6.8 |
+| Low (1 point) | 3.1 |
 
-### My work is complete when
+| What it shows | What it does not show | Why its timing matters |
+|---|---|---|
+| | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Proposal | Bin | Reason |
+|---|---|---|
+| (E) Use the pre-card rating itself as the intensity record | | |
+| (F) At the end of the session, participants rate each of the 40 rounds, 0–10, from a printed list | | |
+| (G) "A round counts as high intensity if the participant wrote the same card again in the next round" | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A student who cannot name one has built the circle into the measurement."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 5 | Student Printout
+1. Sort: "intensity = how long the participant hesitated after seeing the clear card". Bin and reason.
+2. Why can a circular measure never count against Core 4.1's persistence prediction?
+3. A manipulation check gives 6.8 against 3.1. Name one thing it does not show.

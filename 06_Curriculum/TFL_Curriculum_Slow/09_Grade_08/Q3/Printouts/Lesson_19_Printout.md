@@ -1,214 +1,110 @@
-# Lesson 19 Student Printout — Auditing Assumptions
+# Lesson 19 Printout — Hidden Assumptions
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Part A.** The *Larkfield Reader*: ‘More boats used Larkfield Lock this summer than last summer, because the new marina at Ashby opened in May.’ The figures: 1,240 boats this summer, 1,050 last summer, both counted from the lock keeper's logbook.
 
----
+List everything this sentence needs that it does not say.
 
-## Today's question
+______________________________________________
 
-**Auditing Assumptions: students audit somebody else's claim for unstated assumptions?**
+______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **hidden assumption** — An assumption the claim needs but does not state.
 
-My first answer to today's question:
+**Three audit questions**
+1. Where did the evidence come from — a full record or a sample? What could the method have missed?
+2. How was it coded — is the A in one window the same content as the A in another? Was E(t) coded the same way throughout?
+3. Which words reach further than the record — ‘exactly’, ‘every’, ‘short’, ‘complete’, ‘always’, ‘because’?
 
-____________________________________________________________
+Then put every candidate through the **falsity test**: imagine it is false; if the claim would then fail or need narrowing, it is an assumption of the claim. Worries the claim would survive are thrown out.
 
-____________________________________________________________
+**Sampling rules** (classroom convention, not a manuscript value). A sampling schedule is ‘every k windows from window s’. (i) A gap of k or more windows is always caught. (ii) A gap shorter than k windows may be missed. (iii) A recurrence is visible in a log only if the log shows A, then a sample without A, then A again. (iv) A gap seen at one sample between two A samples at windows p and q lies within windows p + 1 to q − 1.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none (classroom convention, not a manuscript value).
 
-Why:
+## Worked example
 
-____________________________________________________________
+**Part B — fully worked.** Quinn Abara's sampled log from Lesson 7, Larkfield Halt. Sim A: ‘the 07:52 will arrive on time’. Sampled every 5 windows from window 5.
 
-## Words I need today
+| Window | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 |
+|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | — | A | A | A | — | A |
 
-**revision** — a simulation being modified after contradiction.
+Pim Castell's report: ‘Quinn's sampled log shows that her simulation came back exactly twice, each time after a short break. Both times it came back because the departure board lit up with the 07:52 again. The log gives a complete picture of her morning.’
 
-My own example: ____________________________________________________________
+| Words in the report | Hidden assumption | If it were false … |
+|---|---|---|
+| ‘came back exactly twice’; ‘a complete picture’ | The log caught every gap. Every 5 can miss a gap of 4 windows or fewer (rule ii). | a gap could hide between two A samples, giving a third return: ‘exactly twice’ and ‘complete picture’ fail. |
+| ‘after a short break’ | The breaks were short. The gap seen at 15 lies in windows 11–19, the one at 35 in 31–39 (rule iv): each 1 to 9 windows long. | a 9-window break is not short: that part fails. |
+| ‘because the departure board lit up’ | The board caused each return. The log holds Sim(t) codes only: no Input(t), no cues, no causes. | the ‘because’ sentence fails; the count could still stand. |
+| ‘her simulation came back’ | The A at every sampled window is the same content (Core 3.4, "Simulation coding"). | if the A at window 20 were a changed version, it was not a return of A. |
 
-**suppression** — a simulation being pushed aside rather than deleted.
+Why the ‘because’ is hidden: the Core says what reentry depends on, and the log records neither of the two things:
+- "Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation." (Core 3.2)
 
-My own example: ____________________________________________________________
+Not hidden assumptions: ‘Pim assumes Quinn's simulation came back’ (that is the report itself) · ‘Pim assumes the 07:52 was not cancelled’ (if it were, no sentence of the report fails).
 
-**recurrence** — previously identified content reappearing after absence.
+**Part C — partly completed.** The *Larkfield Reader*'s ‘Orchard Notes’ column on Elif Sander's frost watch on a night in late March. Sim A: ‘frost will form on the low rows before dawn’. Sampled every 4 windows from window 4; the record ran to window 20.
 
-My own example: ____________________________________________________________
+| Window | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|
+| Sim(t) | A | A | A | A | A |
 
+‘Elif Sander expected frost from the moment she reached the orchard until dawn — every check in her log shows it — and it was the cold that kept the expectation going all night.’
 
-## Follow-along notes
+| Words in the column | Hidden assumption | If it were false … |
+|---|---|---|
+| ‘until dawn’; ‘all night’ | No gap hid between checks: an interval of 4 can miss a gap of up to ___ windows. | |
+| ‘from the moment she reached the orchard’ | | the expectation might have started later than window 1, so that part fails. |
+| ‘it was the cold that kept the expectation going’ | | |
 
-Last lesson ended on this sentence: "The weakest one is where the claim breaks first."
+## Practice
 
-Today's idea, in my teacher's words:
+Frame:
 
-____________________________________________________________
+> The claim says ‘______’. That needs ______, which it never states. If that were false, ______, so the claim would (fail / need narrowing).
 
-____________________________________________________________
+## On your own
 
-Today's idea, in my own words:
+**Part D.** Bastian Kroll, relief station assistant at Larkfield Halt. Sim A: ‘the ticket machine on platform 1 will jam before the 08:10 train’. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale (classroom convention, not a manuscript value).
 
-____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | a queue forms at the ticket machine | A | unclear | 4 |
+| 2 | the machine prints three tickets smoothly | A | contradicts | 5 |
+| 3 | a passenger feeds in a crumpled note | A | unclear | 5 |
+| 4 | the screen flickers | A | agrees | 5 |
+| 5 | Bastian helps a passenger lift a pushchair onto the 07:52 | — | — | 3 |
+| 6 | the queue grows again | A | unclear | 5 |
+| 7 | an engineer passing through says the machine was serviced yesterday | A | contradicts | 6 |
+| 8 | the machine beeps twice | A | unclear | 6 |
+| 9 | a card payment takes a long time | A | unclear | 6 |
+| 10 | the 08:10 is announced | A | unclear | 6 |
 
-____________________________________________________________
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes but gives no numbers): R0 no window marked "contradicts" → the card does not apply · R1 first window marked "contradicts"; fewer than 4 windows after it → too short to classify · R2 after-count = windows after it in which A (not A′) is active · R3 after-count 0 or 1 → rapid resolution · R4 exactly 2 → unclassified · R5 3 or more → escalation if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) a later window is marked "contradicts"; otherwise sustained recurrence.
 
-One thing this idea does **not** cover:
+The Larkfield Halt users' group newsletter: ‘Bastian Kroll's record shows sustained recurrence: his ticket-machine simulation kept going because the queue kept growing, and the label is certain.’
 
-____________________________________________________________
+Find **three** hidden assumptions. For each: the words it sits under, the assumption, and the falsity test.
 
-## Worked example — we do this together
-
-The case: An audit naming an unstated assumption about the sample.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An audit naming an unstated assumption about the method.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An audit returning all four claims as fully stated.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit a partner's four claims and return the unstated assumptions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Words | Hidden assumption | If it were false … |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. ‘Hester's log, sampled every 6 windows, shows her chime simulation came back exactly once on Thursday.’ Write one hidden assumption and its falsity test.
 
-____________________________________________________________
+______________________________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The unstated ones are the ones that break claims."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 19 | Student Printout
+2. Under the same claim, label each hidden assumption or restatement:
+(a) ‘Hester's chime simulation returned one time on Thursday.’ ______
+(b) ‘The A after the gap is the same chime expectation as before it.’ ______

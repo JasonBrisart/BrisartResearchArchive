@@ -1,79 +1,35 @@
-# Lesson 18 Homework — The Third Party Test
+# Lesson 18 Homework — Sharpening A Vague Sim
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 18 — The Third Party Test · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Rhea writes the garden page for the *Harbourtown Gazette*. This is her notebook page for Tuesday; every line is her own.
 
-Name: ______________________   Date set: ________   Due: ________
+> **Tues 5:30 pm.** Still air over the Allotments, mist on the pond. My call: frost will blacken the lettuces on the open beds by dawn Wednesday. Bean seedlings in the cold frame.
 
----
+Remember: **sharpen** means rewrite a vague Sim(t) entry more specifically, using only details the account supplies. If the account gives nothing, write **not given**.
 
-## 1. Recall *(1 point)*
+## Task 1 — Sharpen (2 points)
 
-Write the sentence Lesson 18 ended on, from memory:
+Draft entry: *the plants will suffer.*
+Rewrite it so a second reader could decide whether it came true. Use only details from Rhea's page, and underline the words on the page you used.
 
-> "Checkable by somebody else is the standard."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Sharpen or "not given"? (1 point)
 
-____________________________________________________________
+Draft entry: *spring will be late this year.*
+Write the sharpened entry, or "not given", and say why in one sentence.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 — Find what was invented (2 points)
 
-Apply the third-party test to ten of their own Sim(t) statements.
+A fictional classmate sharpened an entry for Rhea as: *Frost will kill all the bean seedlings in the cold frame by 3 am.*
 
-Use material nobody chose for you. Not the example worked through in class.
+(a) List the details that do not come from Rhea's page.
+(b) Explain why using them is a problem, even though the new entry is easy to check.
 
-**Your teacher is looking for:** every student rejects at least two of their own
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Sharpening Practice**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

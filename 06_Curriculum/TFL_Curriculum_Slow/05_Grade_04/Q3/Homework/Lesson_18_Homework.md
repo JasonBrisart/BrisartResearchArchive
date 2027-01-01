@@ -1,79 +1,35 @@
-# Lesson 18 Homework — Auditing Eight Rows
+# Lesson 18 Homework — The Go-Kart Run
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 18 — Auditing Eight Rows · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lou, a pupil in another class, wrote this trace of Bruno's run on the go-kart track at the Fernhill summer fair.
 
-Name: ______________________   Date set: ________   Due: ________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the start light turns green | ? (the story does not say) | ? (the story does not say) | Green — go! |
+| 2 | the light is green | a yellow kart pulls ahead of him | ? (the story does not say) | ? (the story does not say) | The yellow kart is ahead of me. |
+| 3 | the bit before | the long straight; the yellow kart is still two lengths ahead | ? (the story does not say) | ? (the story does not say) | I'm still two lengths behind the yellow kart. |
+| 4 | two lengths behind the yellow kart | the hay bales at the next corner | ? (the story does not say) | ? (the story does not say) | The hay-bale corner is coming up. |
+| 5 | the hay-bale corner is coming up | he brakes into the corner by the hay bales | ? (the story does not say) | he will overtake on the inside of the hay bales | I'll go round the inside of the hay bales and overtake. |
+| 6 | an orange cone on the track | the yellow kart stays ahead round the corner | ? (the story does not say) | ? (the story does not say) | It stayed ahead — there was no gap on the inside. |
+| 7 | the yellow kart stayed ahead | the chequered flag waving at the finish | ? (the story does not say) | ? (the story does not say) | There's the chequered flag — the race is ending. |
+| 8 | the chequered flag | he crosses the line second | ? (the story does not say) | ? (the story does not say) | Second place, just behind the yellow kart. |
 
----
+Our class rule (audit): "Run the link test on every row from row 2 down. Mark each broken row ✗ with its reason: empty, generic, or not in the row above. Circle the first break. Do not mark a row broken because its expectation was wrong. Audit marks are about the trace, never about the person who wrote it."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 18 ended on, from memory:
+Put ✗ beside every broken row in the table.
 
-> "The first break is where the trace stops being reliable."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the reason for each row you marked.
 
-____________________________________________________________
+Row ______ : ______________________________
 
-____________________________________________________________
+Row ______ : ______________________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Audit a partner's eight-row trace, marking the first break.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives an audited eight-row trace
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Repairing Eight Rows**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Circle the first break in the table.

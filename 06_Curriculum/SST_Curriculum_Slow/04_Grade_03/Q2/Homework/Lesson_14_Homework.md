@@ -1,37 +1,38 @@
-# Lesson 14 Homework: A Role Is Not the Whole Person - Repair
+# Lesson 14 Homework — Bartholomew's Picnic Song
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Reason told**: the story says why something changed. **Reason not told**: the story does not say why.
 
-## 1. Recall *(1 point)*
+Bartholomew the beetle plays the drum at the Leafy Lane picnic every week. Mrs Dewdrop the ladybird comes to listen.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+- Week 1 card: "Mrs Dewdrop will dance when I play the fast song." Record: "Mrs Dewdrop sat down during the fast song." (✗)
+- Week 2 card: "Mrs Dewdrop will dance when I play the slow song." (The card **changed**.)
 
-## 2. The task *(2 points)*
+Here are three different versions of what happened between Week 1 and Week 2.
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+**Version A**: "Bartholomew read his Week 1 notes: 'Mrs Dewdrop sat down during the fast song.' So he wrote 'slow song' on his card."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+**Version B**: "Mr Pollen the bumblebee told Bartholomew, 'The band can only play slow songs this week.' So Bartholomew wrote 'slow song' on his card."
 
-## 3. Explain it *(1 point)*
+**Version C**: "Bartholomew wrote his Week 2 card."
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 1 — Told or not told? (3 points)
 
-## 4. Carry forward *(1 point)*
+Write **reason told** or **reason not told** for each version (1 point each).
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Version | Reason told or reason not told? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| A | |
+| B | |
+| C | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Fix a sentence (2 points)
 
+A reader of Version C wrote: "Bartholomew changed his card because he was embarrassed."
+
+Why is this not fair? (1 point) ____________________________________________
+
+Write a fair sentence for Version C. (1 point) ____________________________________________

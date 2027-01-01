@@ -1,82 +1,91 @@
-# Lesson 12 Student Printout: What the Story Says - Transfer
+# Lesson 12 Printout — No Answer Yet
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+The adult reads every line and acts the puppets. The child points, circles or says.
 
-## What I think before the lesson
+## Opening problem — Benny's tea party
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Benny the bear puppet at the playroom post box holding two reply cards: "Yes!" and "No, I'm busy"] | "Benny sent four invitations to his tea party. Lulu's reply card says 'Yes!' Ms Tully's says 'No, I'm busy.'" | Listens. |
+| [Picture: a sealed envelope lying on the floor behind the post box, with "Zara" on it] | "Zara's invitation fell behind the post box. Nobody has opened it." | Listens. |
+| [Picture: a sealed envelope on Pip's shelf, with "Pip" on it] | "Pip's invitation is on his shelf. It is still closed." | Listens. |
+| | "What did Zara say? What did Pip say?" | Says. |
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| [nodding puppet] **yes** | [head-shaking puppet] **no** | [sealed envelope with a question mark] **no answer yet** |
+|---|---|---|
 
-## Follow-along notes
+**No answer yet:** nobody has replied yet. It is not a yes and it is not a no. We write "no answer yet".
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+In a guess record, no answer yet gets the mark **can't tell yet** [closed box].
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Invitation | What happened | Column |
+|---|---|---|
+| Lulu | reply card "Yes!" | yes |
+| Ms Tully | reply card "No, I'm busy" | no |
+| Zara | fell behind the post box; never read | no answer yet |
+| Pip | unopened on his shelf | no answer yet |
 
-## Guided practice
+yes 1 · no 1 · no answer yet 2 · 1 + 1 + 2 = 4
 
+Benny's Guess Board, marked:
 
+| Benny's card | Reply | Mark |
+|---|---|---|
+| "Lulu will say yes" | yes | [two socks the same] match |
+| "Ms Tully will say yes" | no | [two different socks] not a match |
+| "Zara will say no" | no answer yet | [closed box] can't tell yet |
+| "Pip will say yes" | no answer yet | [closed box] can't tell yet |
 
-### Example one
+Not this: Benny's chart **Yes 1 · No 3**. Zara and Pip did not reply, so they did not say no.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Who wants to paint?
 
-### Example two : this one is different
+[Picture: the Guess Board with Lulu's card "Zara will say yes."; Lulu the llama puppet at the paint table calling out; Pip and Benny nearby; Zara outside the garden door]
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Adult reads: "Lulu calls, 'Who wants to paint?' Pip runs over and ties on an apron. Benny shakes his head and goes back to his blocks. Zara is out in the garden and does not hear."
 
-## My own work
+| Puppet | What we saw or heard | Child circles |
+|---|---|---|
+| Pip | | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
+| Benny | | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
+| Zara | | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Count: yes [ ] · no [ ] · no answer yet [ ] · asked: 3
 
-### My work is complete when
+Lulu's guess card "Zara will say yes." Child circles the mark:
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+[two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
 
-## Compare with a partner
+## On your own — Pip's sandcastle
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+[Picture: the Guess Board with Pip's card "Benny will say yes."; Pip the penguin puppet at the sand tray; Ms Tully nodding; Lulu shaking her head; Benny asleep on the beanbag]
 
-## What my work showed
+Adult reads: "Pip asks, 'Come and help with my sandcastle?' Ms Tully says, 'Yes, I'd love to.' Lulu shakes her head and says, 'No, thank you.' Benny is asleep on the beanbag and has not heard."
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Puppet | Child circles |
+|---|---|
+| Ms Tully | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
+| Lulu | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
+| Benny | [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark] |
 
-## Check myself
+Count: yes [ ] · no [ ] · no answer yet [ ] · asked: 3
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Pip's guess card "Benny will say yes." Child circles the mark:
+
+[two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child points |
+|---|---|
+| 1. "Ms Tully asks Zara, 'Can you water the bean plant?' Zara says, 'Yes.'" | yes / no / no answer yet |
+| 2. "Benny leaves a note for Lulu: 'Swap stickers?' Lulu has not found the note." | yes / no / no answer yet |
+| 3. "Pip asks Ms Tully, 'Can I feed the fish?' Ms Tully nods and hands him the fish food." | yes / no / no answer yet |

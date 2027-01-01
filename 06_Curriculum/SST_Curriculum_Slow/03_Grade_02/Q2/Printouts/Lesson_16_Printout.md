@@ -1,82 +1,76 @@
-# Lesson 16 Student Printout: Two Different Guesses - Review
+# Lesson 16 Printout — The Bean Pot Story
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every page aloud. You sort, circle and point.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+Pip: "I think the parcel will come by Day 4." It comes on Day 2. Match or not a match?
 
-## Words I need today
+| Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Day 6 | Day 7 |
+|---|---|---|---|---|---|---|
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea — our Quarter 2 rules
 
-## Follow-along notes
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. (Guessed only for a character's guess with guess words: I think, I bet, maybe.)
+- **Who-saw-it rule:** A character knows something only if the story shows that character seeing it or hearing it.
+- **Check words:** Match — every part of the guess is what the story showed. Not a match — one part or more is different from what the story showed. Can't tell yet — the story has not shown it yet. Check the shown parts first.
+- **Fair retelling:** ___ guessed ___ because ___. The story showed ___.
+- **"By Day 7"** means on Day 7 or before.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## The Bean Pot story
 
-## Worked example : we do this together
+**Page 1.** On Day 1, Moss and Pip planted a bean in a pot on the shelf. The seed packet said, "Sprouts in 3 to 10 days." Moss said, "I think it will sprout by Day 3." Pip said, "I think it will sprout by Day 7, and it will have two leaves."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Page 2.** Day 3. Moss and Pip looked in the pot. There was no sprout.
 
-## Guided practice
+**Page 3.** Day 5. Pip was at the library. Hazel moved the pot from the shelf to the windowsill. There was a small green sprout. A paper label stuck in the soil hid its leaves.
 
+**Page 4.** Day 6. Pip came back from the library. Hazel asked, "Will it grow beans?"
 
+*The story stops.*
 
-### Example one
+## Worked example
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card or question | Answer |
+|---|---|
+| "Moss and Pip planted a bean on Day 1." | Shown |
+| Moss: "I think it will sprout by Day 3." | Guessed |
+| Check Moss | not a match |
+| Fair retelling | "Moss guessed a sprout by Day 3 because the packet said 3 to 10 days. The story showed no sprout on Day 3." |
 
-### Example two : this one is different
+## Practice — the rest of the Bean Pot story
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Card or question | Your answer |
+|---|---|
+| "On Day 3 there was no sprout." | Shown · Guessed · Not told |
+| "Hazel moved the pot to the windowsill." | Shown · Guessed · Not told |
+| Pip: "I think it will sprout by Day 7, and it will have two leaves." | Shown · Guessed · Not told |
+| "The plant grew beans." | Shown · Guessed · Not told |
+| Check Pip's guess | match · not a match · can't tell yet |
+| On Day 6, where will Pip look for the pot first? | [shelf] · [windowsill] |
 
-## My own work
+## On your own — The Lost Glove
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Page 1.** Hazel put her red glove on the radiator to dry. Pip watched. Pip said, "I think it will be dry by lunchtime."
+**Page 2.** Pip went out to play. Moss moved the glove to the coat peg.
+**Page 3.** At lunchtime the glove on the coat peg was dry. Hazel said, "Where is my glove?"
+**Page 4.** Pip came in from play. *The story stops.*
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Question | Your answer |
+|---|---|
+| Where will Pip say the glove is? | [radiator] · [coat peg] |
+| Check Pip's guess "dry by lunchtime" | match · not a match · can't tell yet |
+| "Moss moved the glove to the coat peg." | Shown · Guessed · Not told |
+| "Hazel found her glove." | Shown · Guessed · Not told |
+| One thing we don't know | ______________ (the adult may write) |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Hazel guessed the bus would come by 9:30 and be red. It came at 9:20; the picture of the bus is covered.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: match · not a match · can't tell yet
+2. Which part can we check? the time · the colour

@@ -1,600 +1,166 @@
 # Lesson 9 — Taking A Moment Apart
-
 **Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Taking A Moment Apart: students decompose a described moment into three parts? |
-| **Core concept** | Decomposition runs the reconstruction backwards. |
-| **Student outcome** | Students decompose a described moment into three parts. |
-| **Previous lesson** | Lesson 8 — The Right Now Review |
-| **Next lesson** | Lesson 10 — Checking Forwards |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | Given only right now, can we find the three parts that built it? |
+| **By the end** | Students take a right-now line and the story around it and fill lines 2, 3 and 4 of the moment card, each from words in the story; they keep any feeling in the feeling box and never copy line 5 into lines 2–4. |
+| **Source** | Teacher background: Core 2.5 Core Integration and Persistence Structure; Core 2.1 Core Variables. |
+| **Before** | [Lesson 8 — Checking A Moment Card](../Q1/Lesson_08_Checking_A_Moment_Card.md) |
+| **After** | [Lesson 10 — Checking Forwards](Lesson_10_Checking_Forwards.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) · [Q2 Project](Project/Q2_Project.md) (set today) |
+| **Materials** | The printout (Priya's line 5 on its own; Priya's Monday paragraph; Milo's and Hazel's stories with blank cards; exit ticket). A large moment card drawn on the board with lines 1–5 and the feeling box to its right. Three sticky notes labelled NOTICED, REMEMBERED, EXPECTED. Copies of the Q2 Project sheet. |
+| **Timing** | Opening Problem 5 · Mini-Lesson 8 · Workshop 14 · Discussion 5 · Exit and Close 3 = 35 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Decomposition runs the reconstruction backwards. The test of a decomposition is whether the parts would actually produce the described moment.
+In Quarter 1 students built moment cards forwards: from a story they filled lines 2, 3 and 4, then wrote line 5 as one combined thing. The moment card is our classroom recording format; the manuscripts do not give it. This quarter runs the card backwards. Students are handed line 5 and the story, and they find the three parts that built it. We call that **decompose**: take a right-now line apart to find the noticed, remembered and expected parts that built it.
 
-**Why students need it now.** This grade owns one idea: that experience arrives already combined, and can be decomposed afterwards.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Teacher background. Core 2.5 states the relation compactly as `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` and adds that "Affective state is deliberately absent from this relation." In class words: right now is formed from what is noticed, remembered and expected, and the feeling is not one of the things combined. Core 2.1 describes the three parts: sensory evidence is "the information available from the environment during the current cycle"; retrieved memory is "the background information the system brings forward to help interpret what is happening now"; predictive simulation is "the internally generated expectation of what may happen next". The manuscripts describe the integration going one way only. They describe no procedure for working back from a current state to its parts. Decomposing is a classroom activity for checking that students understand what a moment is made of. Core 2.5 says its compact form "is offered only as a notational summary", so nothing in this lesson should suggest a formula that can be run backwards.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that right now is just what I am seeing. That belief is corrected here and nowhere else in the
-quarter.
+The misunderstanding this lesson exists to prevent: students treat line 5 as the source and chop its words into lines 2–4 ("Noticed: the 7 is late"). That gives back the conclusion, not the parts. The parts come from the story; line 5 only tells us what to look for.
 
-**Where it sits in the curve.** Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
+## Opening Problem (5 minutes)
 
-**What depends on it.** Lesson 10 — Checking Forwards — opens by assuming this lesson's closing sentence is already held.
+Write only this on the board (it is also at the top of the printout):
 
-## Teacher concept guide
+> Priya, Monday morning, at the Oak Street stop. Right now: "The 7 is late today — it'll come soon, but I'll be later than usual."
 
-### Plain-language explanation
+Ask: "What did Priya notice? What did she remember? What did she expect?" Take three or four answers and write them in pencil beside the board card.
 
-Decomposition runs the reconstruction backwards. The test of a decomposition is whether the parts would actually produce the described moment.
+- "She noticed the bus was late." Ask: "Can you *see* lateness? What would she actually see or hear?" Leave it in pencil.
+- "She remembered the bus is usually on time." Reasonable, but ask: "How do we know? We have only one line."
+- "She expected to be told off at school." Ask: "Where does it say that?" Nowhere yet.
 
-### How this is stated at this grade
+Then: "We have been guessing from one line. Line 5 tells us what to look for. The story tells us what is really there. Let us read the story."
 
-Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
+## Mini-Lesson (8 minutes)
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Carry forward, integrated state, all notation.
+Script: "Last quarter we built cards forwards: parts first, right now last. Today we go backwards. When we take a right-now line apart to find the noticed, remembered and expected parts that built it, we **decompose** it. Line 5 is the clue. The story is the evidence. We take every part from the story."
 
-### Why the concept matters
+Write the four steps beside the board card:
 
-The whole grade rests on that experience arrives already combined, and can be decomposed afterwards. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+1. Read line 5. Underline the pieces that hint at parts.
+2. Find in the story what the character takes in **now** (sees, hears, smells, touches, tastes) — line 2.
+3. Find what comes from **before** — line 3.
+4. Find what the character thinks **will happen next** — line 4. Any feeling goes in the feeling box, not in a line.
 
-### Two concrete examples
+### Worked example
 
-1. Parts that plausibly produce the stopping and looking up.
-2. Two different decompositions that both work.
+Read Priya's paragraph aloud (printout):
 
-### One non-example
+> It was Monday morning. Priya stood at the Oak Street stop with her school bag. She looked down the road: no red bus, just an empty road. The clock above the stop said 8:22. Priya did not need to read the timetable — she knew the number 7 was due at 8:15. "It'll be here in a few minutes," she thought. "The 7 is late today — it'll come soon, but I'll be later than usual."
 
-Parts that would have produced a completely different behaviour.
+Work it with the class, placing a sticky note on each line as it is filled.
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-That moments can be analysed backwards into parts.
-
-### What this activity does not establish
-
-That the recovered parts are the real ones.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Line | |
 |---|---|
-| Decomposition runs the reconstruction backwards. | Framework-derived, appropriate at this grade |
-| That moments can be analysed backwards into parts. | What this specific activity can show |
-| That the recovered parts are the real ones. | Explicitly outside what this activity establishes |
+| 1 Who and when | Priya at the Oak Street stop, Monday morning, when the stop clock says 8:22 |
+| 2 Noticed | an empty road with no red bus; the stop clock says 8:22 |
+| 3 Remembered | the number 7 is due at 8:15 |
+| 4 Expected | the bus will come in a few minutes |
+| 5 Right now | "The 7 is late today — it'll come soon, but I'll be later than usual." |
 
-## What students should already know
+Feeling box: not given — the story does not say how strongly she felt, so the box stays empty.
 
-**Prerequisite.** The content of Lesson 8 — The Right Now Review — specifically: students consolidate the quarter's reconstruction work.
+Show how each underlined piece of line 5 was traced: "late" came from putting 8:22 (noticed) beside 8:15 (remembered) — 7 minutes after the timetable time; "it'll come soon" came from line 4; "later than usual" also needs the 8:15 she remembered. No line copies line 5's words.
 
-**How it was taught.** Through the activity: review with six reconstructions marked for list-versus-combination
+### Non-example
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+Show this decomposition of the same line:
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: review with six reconstructions marked for list-versus-combination, in miniature, using one example only. Then ask for the sentence again.
-
-## Vocabulary and notation
-
-### right now
-
-| | |
+| Line | |
 |---|---|
-| **Teacher definition** | everything combined into the moment you are actually having. |
-| **Student wording** | Everything combined into the moment you are actually having. |
-| **Correct example** | Parts that plausibly produce the stopping and looking up. |
-| **Non-example** | Parts that would have produced a completely different behaviour. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for everything combined into the moment you are actually having." |
+| 2 Noticed | the 7 is late |
+| 3 Remembered | it'll come soon |
+| 4 Expected | Priya felt cross |
 
-### combine
+Ask what is wrong. Lines 2 and 3 are chopped out of line 5: "late" is something Priya worked out, not something she could see, and "it'll come soon" is about what will happen, not about before. Line 4 is a feeling: feelings go in the feeling box, never in line 4 — and the story never says she felt cross anyway. Every line has to come from the story.
 
-| | |
+## Workshop (14 minutes)
+
+### Guided practice
+
+Milo (printout). Read together:
+
+> On Saturday Milo climbed the hill by the Brookfield Park pond with his red kite. Down by the pond, the reeds were bent flat by the wind. Milo knew that when the reeds bent flat, the wind was strong enough to lift his kite. He was sure the kite would go straight up the first time he let go. "Great kite wind — up it goes first try!"
+
+Support written on the printout beside the blank card: "Line 2: Milo sees ___ (now)." "Line 3: Milo knew ___ (before)." "Line 4: Milo was sure ___ (next)."
+
+Expected decomposition:
+
+| Line | |
 |---|---|
-| **Teacher definition** | three things arriving together as one. |
-| **Student wording** | Three things arriving together as one. |
-| **Correct example** | Parts that plausibly produce the stopping and looking up. |
-| **Non-example** | Parts that would have produced a completely different behaviour. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for three things arriving together as one." |
+| 1 Who and when | Milo on the hill by the pond, Saturday, as he gets ready to let go of the kite |
+| 2 Noticed | the reeds by the pond bent flat by the wind |
+| 3 Remembered | when the reeds bend flat, the wind is strong enough to lift his kite |
+| 4 Expected | the kite will go straight up the first time he lets go |
+| 5 Right now | "Great kite wind — up it goes first try!" |
 
-### decompose
+If a pair writes "Noticed: great kite wind", ask: "Can Milo see 'great'? What did he actually see?"
 
-| | |
+### Independent application
+
+Hazel (printout). Students decompose alone:
+
+> On Saturday morning Hazel walked to bed 4 in the community garden. The tomato plants were drooping, and the soil around them was dry and cracked. It had not rained all week, she remembered. She was sure that by the afternoon the leaves would hang down even lower. "Bed 4 is thirsty — water it before the sun gets high."
+
+Expected answer for the teacher:
+
+| Line | |
 |---|---|
-| **Teacher definition** | taking a moment apart to see what built it. |
-| **Student wording** | Taking a moment apart to see what built it. |
-| **Correct example** | Parts that plausibly produce the stopping and looking up. |
-| **Non-example** | Parts that would have produced a completely different behaviour. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for taking a moment apart to see what built it." |
+| 1 Who and when | Hazel at bed 4, Saturday morning |
+| 2 Noticed | the tomato plants drooping; the soil dry and cracked |
+| 3 Remembered | it had not rained all week |
+| 4 Expected | by the afternoon the leaves will hang down even lower |
+| 5 Right now | "Bed 4 is thirsty — water it before the sun gets high." |
 
+Accept "the plants are drooping" alone for line 2. Do not accept "bed 4 is thirsty" for line 2 (that is line 5's conclusion) or "water it" for line 4 (that is what Hazel decides, inside line 5, not what she expects to happen).
 
-Do not introduce terminology from later grades. Carry forward, integrated state, all notation.
+## Discussion (5 minutes)
 
-## Materials and preparation
+1. "In the opening we guessed Priya remembered 'the bus is usually on time'. The story says she knew it was due at 8:15. Which do we write, and why?"
+   *Expected reasoning:* "Due at 8:15", because that is what the story says. Our guess was close but it was ours, not the story's.
+   *Common wrong answer:* "Either — they mean the same."
+   *Response:* "Does 'usually on time' tell us the time? Could we work out that she is 7 minutes late from it?" No — the story's words carry the 8:15, and line 5 needs it.
+2. "Why is 'the 7 is late' not Priya's noticed line, even though it is true?"
+   *Expected reasoning:* She cannot see lateness. She sees an empty road and a clock saying 8:22, and she remembers 8:15. "Late" is what she gets when they combine — it belongs in line 5.
+   *Common wrong answer:* "Because it is too short."
+   *Response:* "Make it longer: 'the 7 is very late today'. Is it a noticed thing now?" Still no: it is still worked out, not seen.
+3. "Hazel decides to water bed 4. Is 'water it' her expected line?"
+   *Expected reasoning:* No. Expected is what she thinks will happen next (the leaves hanging lower). Deciding to water is part of her combined right now.
+   *Common wrong answer:* "Yes, because it is about the future."
+   *Response:* "Is watering something she thinks will happen to her, or something she is going to do because of everything else?" Point to where "water it" sits: in line 5.
 
-**Teacher materials.** Notebooks; Chart paper; A partly obscurable object and cloth; Printed five-line templates; A timer.
+## Exit and Close (3 minutes)
 
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
+**Exit ticket** (on the printout).
 
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
+> Sam stood backstage at a Monday rehearsal. The director clapped twice. Sam remembered that two claps meant "places, please". He was sure the curtain would open in a moment. "Two claps — to my place by the props table!"
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+1. Line 2 (noticed).
+2. Line 3 (remembered).
+3. Line 4 (expected).
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+**Answers**
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+1. The director clapping twice.
+2. Two claps mean "places, please".
+3. The curtain will open in a moment.
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+Close: "Today we went backwards from line 5 and took every part from the story. But how do we know the parts we found really build the line? Next lesson we test that with a check you will use all quarter."
 
-## Student printout
+Hand out the Q2 Project sheet ("The Class Trip to Hilltop Farm"): read the task aloud, point out that it is due at the Q2 test, and that moments 1–3 can be started after today.
 
-**File.** `Printouts/Lesson_09_Printout.md`
+## Support and extension
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+- **Support:** give the three sticky-note labels as cards. Students read the story with a finger under each sentence and hold up the card that matches it before writing; sentences that match no card (setting, feelings) are left alone. For students who copy line 5, cover line 5 with a strip of paper while they search the story, and uncover it only to check.
+- **Extension:** "Line 5 of Priya's card says 'later than usual'. Which two lines do you need together to get 'later'?" (Lines 2 and 3: the 8:22 she sees and the 8:15 she remembers.) Then: "Write a new Remembered line that would change line 5 to 'Right on time!' and say what the clock would then have to show." (For example, remembered "on Mondays the 7 comes at 8:25"; the clock showing 8:22 would then mean the bus is not late yet. Accept any pair that is consistent.)
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+## Homework notes
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+"Della and the Blue Patch" (5 points).
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next time: taking a moment apart on purpose."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: she walked in, stopped, and looked at the ceiling. Ask what the three parts were."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That moments can be analysed backwards into parts.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Decomposition runs the reconstruction backwards. You just saw that when say: she walked in, stopped, and looked at the ceiling.
-> Last time we said: Next time: taking a moment apart on purpose. This is the next part of that.
-> It matters because noticing, remembering, and expecting combine into one moment"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** right now, combine, decompose.
-
-**What students must not infer.** That the recovered parts are the real ones.
-
-### 4. Worked example
-
-**The example.** Parts that plausibly produce the stopping and looking up.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Parts that plausibly produce the stopping and looking up. — which demonstrates that moments can be analysed backwards into parts.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** That the recovered parts are the real ones.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. Two different decompositions that both work. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Parts that would have produced a completely different behaviour. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Decompose six described moments; several answers are plausible for each.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That moments can be analysed backwards into parts.
-- *Not licensed.* That the recovered parts are the real ones.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That moments can be analysed backwards into parts.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That moments can be analysed backwards into parts.
-- *Not licensed.* That the recovered parts are the real ones.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Decomposition runs the reconstruction backwards`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Right now is what you notice, plus what you remember, plus what you expect.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "You can work backwards to the three things that built it."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Right now is just what I am seeing"
-
-**What the student says or does.** Right now is just what I am seeing — usually while otherwise engaging well.
-
-**Why it is understandable.** Perception feels direct and unconstructed.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show an ambiguous stimulus and collect differing reports.
-
-**Say this.** "Right now is what you notice, plus what you remember, plus what you expect."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "The combination sentence is a list"
-
-**What the student says or does.** The combination sentence is a list — usually while otherwise engaging well.
-
-**Why it is understandable.** Students rewrite the three parts with commas and call it combined.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Refuse the list and ask what the moment added up to.
-
-**Say this.** "That is three things with commas. Give me the one thing."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Everybody here has the same right now"
-
-**What the student says or does.** Everybody here has the same right now — usually while otherwise engaging well.
-
-**Why it is understandable.** The shared setting implies shared experience.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Put two reconstructions of the same event side by side.
-
-**Say this.** "The event was shared. The moment was not."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the five-line template with the final line pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a reconstruction from somebody else's point of view.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Carry forward, integrated state, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Right Now Review |
-| **Leads to** | Lesson 10 — Checking Forwards |
-
-**Transition in.** Lesson 8 established students consolidate the quarter's reconstruction work. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students decompose a described moment into three parts. Lesson 10 assumes it and builds students verify a decomposition by running it forwards.
+- **Task 1 (3 points, 1 per line).** Line 2: the rain is now a thin drizzle and a patch of blue sky shows over the church (either detail earns the point). Line 3: last Saturday the rain stopped soon after the blue patch came. Line 4: the rain will stop in a few minutes.
+- **Task 2 (1 point).** "Very excited" is a feeling the story gives, so it goes in the feeling box as high ("very" → high), not in line 4, because a feeling is not an expected line. The point needs the feeling box and the reason; accept a missing or wrong value only if the reason is right (the value is practice, not scored here).
+- **Task 3 (1 point).** "Blue sky coming" is not something Della notices: she notices a patch of blue sky, and "coming" is worked out from what she remembers. Accept any answer that says it is line 5's combined thing, not what she sees.

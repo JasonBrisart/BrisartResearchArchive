@@ -1,37 +1,26 @@
-# Lesson 31 Homework: Operationalize a Claim - Integrate
+# Lesson 31 Homework — Marking Student R
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The item below is about Rafe, an invented chess-club member. Warmth scale 0–10 and f(S) = S are classroom conventions, not manuscript values.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> *Item: S_1 = 4. F_1 = 9 (coded H), F_2 = 6 (coded L). (a) Run the fixed-α rule with α = 0.5. (b) Run the intensity-weighted rule with α_H = 0.6, α_L = 0.2 (classroom convention).*
 
-## 1. Recall *(1 point)*
+An invented student, Student R, wrote:
 
-Recall the distinction from memory: What could be measured? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> *(a) S_2 = 6.5, S_3 = 6.25.*
+> *(b) ΔS_1 = 0.6 × 5 = 3, so S_2 = 7. Then ε_2 = 6 − 4 = 2, so S_3 = 7 + 0.2 × 2 = 7.4.*
+> *The intensity rule fits better, so SST is right.*
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Find the error in part (b) and give the correct ε_2 and S_3.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (1 point)
 
-## 3. Explain it *(1 point)*
+Classify that error as arithmetic, convention, source or reasoning, and write the fix in one line.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Explain why the last sentence earns no marks. Give two separate reasons.

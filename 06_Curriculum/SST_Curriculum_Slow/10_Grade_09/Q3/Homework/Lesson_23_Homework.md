@@ -1,37 +1,22 @@
-# Lesson 23 Homework: Affectively Weighted Feedback - Integrate
+# Lesson 23 Homework — Interpretation, Prediction and Example
+**Grade 9** · The SST Proposal · **Quarter 3** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 3 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The Pennock Street Market newsletter (invented) printed a short piece about its traders, copying the three-part layout of SST's applications (interpretation, prediction, example). It is about invented market traders, not about SST's own sections. Its three sentences are printed below in a shuffled order.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+- (i) ‘Picture a cheese seller whose first joke about mature cheddar gets a laugh, and who now greets every customer with it.’
+- (ii) ‘A trader's expectation that a joke will be welcomed grows each time customers laugh, until joking becomes part of how the trader sees the job.’
+- (iii) ‘Traders whose first jokes are met with laughter will open more sales with a joke in their second month than traders whose first jokes are met with silence.’
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Label each sentence as the interpretation, the prediction or the example of the piece, with a one-line reason for each.
 
-## 2. The task *(2 points)*
+## Task 2 (1 point)
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+The market office keeps a sheet for each trader. Describe one record the office could keep that would count against the prediction. Keep the prediction's conditions.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Explain why sentence (i) is not evidence for the piece's claim.

@@ -1,79 +1,43 @@
-# Lesson 22 Homework — When An Assumption Fails
+# Lesson 22 Homework — When an Assumption Fails
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 22 — When An Assumption Fails · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Leona Varley is the engineer at the invented Saltby water tower. Sim A: ‘the pump will cut out before the tank is full’. She made a log of her record, sampling every 4 windows from window 4, and wrote a report from it.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|
+| Sim(t) | A | A | — | A |
 
----
+Leona's report claims:
+- (a) ‘The pump simulation came back exactly once.’
+- (b) ‘The pump simulation was active in every window from 1 to 6.’
+- (c) ‘The pump simulation came back at least once.’
 
-## 1. Recall *(1 point)*
+Later the full record was checked. The first sheet, with windows 1 and 2, has been lost; the rest is clear:
 
-Write the sentence Lesson 22 ended on, from memory:
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | ? | ? | A | A | A | A | — | A | A | A | — | — | — | A | A | A |
 
-> "Some claims survive. Some collapse entirely."
+**The consequence check** (classroom convention, not a manuscript value). (1) Still true exactly as worded? → survives. (2) If not, do the new facts mark out a part where it still holds — windows still seen, or a condition it never stated? → narrows (same words, with that limit). (3) Otherwise → collapses. A limit chosen only to rescue a claim does not count; changing a claim's words makes a new claim.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — The three claims (3 points)
 
-____________________________________________________________
+For each claim, give the window evidence and say whether it survives, narrows or collapses.
 
-____________________________________________________________
+(a) ______________________________________________
 
-## 2. The task *(2 points)*
+(b) ______________________________________________
 
-For three claims, state what survives if the weakest assumption fails.
+(c) ______________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 2 — Narrowing done properly (2 points)
 
-**Your teacher is looking for:** every student states what survives for three claims
+(i) Write the narrowed form of the claim that narrows.
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+(ii) A classmate says: ‘Claim (a) narrows to “came back at least once”.’ Explain why that is not a narrowing.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Audited Claim**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

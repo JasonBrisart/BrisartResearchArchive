@@ -1,214 +1,90 @@
-# Lesson 2 Student Printout — The Persistence Condition
+# Lesson 2 Printout — A Threshold With No Number
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle."
+>
+> *Arlo Penn, tram Line 2. Window 1 of his expectation "the tram ahead will be held at Mill Junction": he is described as **tense**.*
 
----
+Will Arlo's expectation be carried into window 2? Use only the Core sentence and the record.
 
-## Today's question
+______________________________________________________________________
 
-**The Persistence Condition: students read and decode the persistence relation?**
+## Key idea
 
-## What I think before the lesson
+Core 2.5 **names** a persistence threshold but gives it **no value**. Its compact form "is offered only as a notational summary" (Core 2.5). Core 4.6 permits adapting "parameter values". So we choose numbers and label them.
 
-Answer this **before** your teacher explains anything.
+- **coding scale**: a classroom convention that turns a described level into a number; this year E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case).
+- **persistence threshold**: the level of E(t) at or above which a simulation is carried into the next window; Core 2.5 names it but gives no value.
 
-My first answer to today's question:
+**Conventions box**
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Writing it afterwards costs you the whole data point."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Sim(t+1) equals Sim(t) if E(t) exceeds theta.
-
-| Step | What I write |
+| | Wording |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C1 | E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case). (classroom convention, not a manuscript value) |
+| C2 | The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value) |
+| C3 | A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value) |
+| C6 | One window is treated as 200 ms; seconds = windows × 0.2. (classroom convention, not a manuscript value) |
 
-Why this is a valid example:
+- The window where E(t) drops below θ **is still in the run**. It just does not carry the simulation out.
+- If the record stops while E(t) is still at or above θ, write "at least *n* windows in this record".
 
-____________________________________________________________
+## Worked example — Arlo
 
-## Guided practice
+`Sim(t)`: "the tram ahead will be held at Mill Junction". θ = 5.
 
-### Example one
+Coding card, Arlo's shift (classroom convention, not a manuscript value): 0 no intensity described · 2 calm · 4 watchful · 5 uneasy · 6 tense · 7 very tense · 8 alarmed · 10 the sharpest alarm in his shift account (a cyclist crossing the rails at Beacon Stop earlier that morning).
 
-The case: A translation reading: it carries over if it mattered enough.
+| Window | Described | E(t) coded | At or above θ = 5? | Active in this window? | Carried into the next? |
+|---|---|---|---|---|---|
+| 1 | alarmed | 8 | yes | yes (forms here) | yes |
+| 2 | very tense | 7 | yes | yes | yes |
+| 3 | tense | 6 | yes | yes | yes |
+| 4 | uneasy | 5 | yes (at) | yes | yes |
+| 5 | watchful | 4 | no | yes (carried in from 4) | no |
 
-What was there before: ____________________________________________________________
+**Run = 5 windows. 5 × 0.2 = 1.0 s** (classroom convention, not a manuscript value).
 
-What happened: ____________________________________________________________
+Not this: *"Run = 4, because window 5 is below the threshold."* Window 5 is active (carried in from window 4); it just does not carry the simulation out.
 
-How they relate: ____________________________________________________________
+## Practice — Priya (partly completed)
 
-### Example two — this one is different
+Priya Desai, cheese seller at the Saturday market. `Sim(t)`: "the cheese wire will snap on the next cut". θ = 5.
 
-The case: Reading the relation aloud without decoding theta.
+Coding card, Priya's morning (classroom convention, not a manuscript value): 0 no intensity described · 3 settled · 5 edgy · 6 nervous · 8 very nervous · 10 the strongest moment in her morning account (a stack of crates toppling at 8:10).
 
-Is this an example of today's idea?    YES  /  NO
+| Window | Described | E(t) coded | At or above θ? | Active? | Carried into the next? |
+|---|---|---|---|---|---|
+| 1 | nervous | 6 | yes | yes (forms) | yes |
+| 2 | nervous | 6 | yes | yes | |
+| 3 | edgy | | | yes | |
+| 4 | settled | | | | |
 
-What is missing:
+*The simulation is active in window __ because E(__) = __ is at or above θ. It is not carried out of window __ because E(__) = __ is below θ. Run = __ windows = __ s at 200 ms (classroom convention, not a manuscript value).*
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+**(a)** Felix Moreau, 12, at Fernmouth Junior Chess Club. `Sim(t)`: "the clock will be pressed before I write my move". θ = 5.
+Coding card, Felix's game (classroom convention, not a manuscript value): 0 no intensity described · 2 relaxed · 4 a little uneasy · 7 anxious · 10 the strongest moment in his game account (his flag nearly falling in the last round).
+Window 1: *a little uneasy*.
 
-____________________________________________________________
+E(1) = ____  Carried into window 2? ____  Run = ____ window(s) = ____ s
 
-## My own work
+**(b)** Priya, later that morning. `Sim(t)`: "the next customer will ask to taste the blue cheese". Windows 1–3 described *edgy*, *edgy*, *nervous*; the record ends after window 3. Use Priya's card. θ = 5.
 
-**Instructions.** Write the relation from memory five times and translate it twice.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+E(t) = ____, ____, ____   Run = ________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. E(t) by window: 7, 5, 6, 2. θ = 5. Which windows carry the simulation forward? What is the run?
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
+2. Fill the label: "θ = 5 ( ____________________________________ )."
 
-____________________________________________________________
+3. A record ends after window 3 with E(3) = 6 and θ = 5. How do we write the run?
 
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If it mattered enough, it carries over."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 2 | Student Printout
+   ______________________________________________________________________

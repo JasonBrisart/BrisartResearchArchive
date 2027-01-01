@@ -1,600 +1,173 @@
 # Lesson 28 — The Honest Write-Up
-
 **Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | The Honest Write-Up: students write a result with limits, confounds, and alternatives stated? |
-| **Core concept** | An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations. |
-| **Student outcome** | Students write a result with limits, confounds, and alternatives stated. |
-| **Previous lesson** | Lesson 27 — Resolution And Claim Scale |
-| **Next lesson** | Lesson 29 — Explaining Measurement |
-| **Materials** | Lab books; printed measurement map templates |
-| **Preparation** | twenty minutes |
-| **Student printout** | `Printouts/Lesson_28_Printout.md` |
-| **Homework** | `Homework/Lesson_28_Homework.md` |
+| **Question** | What does a results-and-limits section owe its reader? |
+| **By the end** | Students write four paragraphs for a completed invented study — results, limitations (each with its consequence), confounds addressed, and alternative explanations — and revise an overclaiming abstract to the claim scale the study licenses. |
+| **Source** | Core 4.5 Distinguishing Criteria; Core 4.6 Scope of Empirical Specification; Core 5.2 Limits of Introspective Report |
+| **Before** | [Lesson 27 — How Far the Claim Reaches](Lesson_27_How_Far_The_Claim_Reaches.md) |
+| **After** | [Lesson 29 — Critiquing a Study Report](Lesson_29_Critiquing_A_Study_Report.md) |
+| **Student material** | [Printout](Printouts/Lesson_28_Printout.md) · [Homework](Homework/Lesson_28_Homework.md) |
+| **Materials** | Printout (Dr Mensah's draft abstract; the Lantern-B design facts and results table; the four-paragraph frame with headings; the limitation table; the Rushmere Signal Lamp Study for the independent write-up; exit ticket). The Q4 quiz follows this lesson in its own short period. |
+| **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations. The alternatives are the most frequently omitted.
+A study's write-up is where all the year's tools meet the reader. Results must report what was recorded and nothing more. Limitations must say what the design cannot show — and why. The confounds the design *did* control must be named so a reader can check them. Alternative explanations that the data leave open must be stated in their fairest form. And the headline must sit on the claim-scale rung the study licenses (Lesson 27).
 
-**Why students need it now.** This grade owns one idea: operationalisation, the three rival accounts, and confound control.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+**Limitation:** a feature of a study's design or data that restricts what it can show, stated together with its consequence.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that my data fits the framework, so it supports it. That belief is corrected here and nowhere else in the
-quarter.
+The second half of the definition is the point of the lesson. ‘The sample was small’ is a feature; it becomes a limitation only when the consequence is attached (for example, ‘so one or two participants with very long runs could move a cell mean by several tenths of a round, and the result cannot be generalised beyond these 20 participants’).
 
-**Where it sits in the curve.** Multi-source synthesis. Conflicting evidence reconciled explicitly, and rival explanations stated in their strongest form.
+Three manuscript passages frame what an honest write-up owes. Core 4.6 says the account "does not fix a single observational scheme, exclusion logic, or comparison procedure" — so every scheme, rule and exclusion in a write-up is the researchers' own and must be stated. Core 4.5 says TFL "is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts" — so a write-up says which of those the design separated and which it did not. Core 5.2 says "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own" — so a write-up names which kinds of record it read together.
 
-**What depends on it.** Lesson 29 — Explaining Measurement — opens by assuming this lesson's closing sentence is already held.
+**Today's study** — Lantern-B, Ashcombe Lab (invented). Dr Kofi Mensah ran a second Lantern study with 20 participants (A01–A20).
 
-## Teacher concept guide
-
-### Plain-language explanation
-
-An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations. The alternatives are the most frequently omitted.
-
-### How this is stated at this grade
-
-Multi-source synthesis. Conflicting evidence reconciled explicitly, and rival explanations stated in their strongest form.
-
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Prespecified analysis plans as a formal requirement, gate compliance.
-
-### Why the concept matters
-
-The whole grade rests on operationalisation, the three rival accounts, and confound control. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
-
-### Two concrete examples
-
-1. A write-up containing all four elements.
-2. A write-up naming two genuine alternatives.
-
-### One non-example
-
-A write-up with results and limits but no alternatives.
-
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-That honest reporting has stateable components.
-
-### What this activity does not establish
-
-Whether the result is correct.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Design fact | Lantern-B |
 |---|---|
-| An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations. | Framework-derived, appropriate at this grade |
-| That honest reporting has stateable components. | What this specific activity can show |
-| Whether the result is correct. | Explicitly outside what this activity establishes |
+| Stake | 1 or 5 points, set by the program from a schedule fixed in advance, shown before each prediction |
+| Ambiguity | blur 2 or 8 (Convention 5) |
+| Session order | the same for all 20 participants: low stake at blur 2, low stake at blur 8, high stake at blur 2, high stake at blur 8 (10 rounds per block) |
+| Cards | fresh deck in every block, so every prediction was novel |
+| Side card | shown, but its recurrence was not recorded |
+| Coding | two coders, both blind to condition; agreement 88% |
+| Persistence | course rule (Convention 7), written before the study |
+| Manipulation check | pre-card rating of "how much this round matters": high stake 6.9, low stake 3.0 |
 
-## What students should already know
+| Mean persistence run | Blur 2 | Blur 8 |
+|---|---|---|
+| High stake | 1.9 | 2.2 |
+| Low stake | 1.2 | 1.6 |
+| Stake gap | 0.7 | 0.6 |
 
-**Prerequisite.** The content of Lesson 27 — Resolution And Claim Scale — specifically: students match what they claim to what they observed.
+Both stake gaps are 0.5 rounds or more, so by Convention 10 (a classroom convention) both are reported as differences. Coder agreement (88%) meets Convention 6 (at least 80%).
 
-**How it was taught.** Through the activity: write a resolution declaration naming the conclusions their design does not license
+Two things the design did not do: it left one session order for everybody (high-stake blocks always came after low-stake blocks — the confound of Lesson 17), and it did not record the side card (so the arousal-only card, which predicts that target and side card both recur after high stakes, cannot be told apart from the TFL card). Because of the unaddressed confound, the highest licensed rung is rung 1.
 
-**Quick check.** Ask for the closing sentence of Lesson 27. An adequate response carries the idea in any wording.
+**The misunderstanding this lesson prevents:** that a limitation section is a list of modest-sounding phrases ("small sample", "more research is needed") rather than a statement of what the reader must not conclude, and why.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 27: write a resolution declaration naming the conclusions their design does not license, in miniature, using one example only. Then ask for the sentence again.
+## Opening Problem (7 minutes)
 
-## Vocabulary and notation
+Put Dr Mensah's draft abstract (invented) on the board:
 
-### testability constraint
+> ‘Lantern-B confirms TFL's affective gate.’
 
-| | |
-|---|---|
-| **Teacher definition** | the framework applies only where all variables can be measured. |
-| **Student wording** | The framework applies only where all variables can be measured. |
-| **Correct example** | A write-up containing all four elements. |
-| **Non-example** | A write-up with results and limits but no alternatives. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the framework applies only where all variables can be measured." |
+Give pairs the design-fact table and ask: *Before you believed this sentence, what would you need to know? List three questions, and answer each from the table.*
 
-### operationalise
+Likely questions and answers:
+- *Did the stake actually change how much the round mattered?* Yes: manipulation check 6.9 versus 3.0.
+- *Was ambiguity held constant in each comparison?* Yes: stake is compared within blur 2 and within blur 8.
+- *Was anything else different between high- and low-stake rounds?* Yes: high-stake blocks always came later in the session.
+- *Could general arousal explain it?* Cannot tell: the side card was not recorded.
 
-| | |
-|---|---|
-| **Teacher definition** | specify how a variable will actually be measured. |
-| **Student wording** | Specify how a variable will actually be measured. |
-| **Correct example** | A write-up containing all four elements. |
-| **Non-example** | A write-up with results and limits but no alternatives. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for specify how a variable will actually be measured." |
+What to do with answers: if a pair asks only about sample size, ask what a larger sample would and would not fix (it would not fix the session order). Keep the list on the board for the Workshop.
 
-### uncertainty-only
+## Mini-Lesson (11 minutes)
 
-| | |
-|---|---|
-| **Teacher definition** | persistence reflects unresolved ambiguity. |
-| **Student wording** | Persistence reflects unresolved ambiguity. |
-| **Correct example** | A write-up containing all four elements. |
-| **Non-example** | A write-up with results and limits but no alternatives. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for persistence reflects unresolved ambiguity." |
+Script: *A write-up owes the reader four things, in four paragraphs. Results: numbers, conditions, and the conventions used to get them — no explaining words. Limitations: each one a feature plus its consequence. Confounds addressed: what the design controlled, so a reader can check it. Alternatives: the fairest other accounts the data leave open, and what would tell them apart. Then the headline goes on the highest rung the study licenses.*
 
+Write the definition of *limitation* on the board.
 
-Do not introduce terminology from later grades. Prespecified analysis plans as a formal requirement, gate compliance.
+### Worked example
 
-## Materials and preparation
+**Results paragraph for Lantern-B.**
 
-**Teacher materials.** Lab books; Printed measurement map templates; Printed differential tables; A timer.
+> ‘Twenty participants (A01–A20) completed 40 rounds each. Persistence runs were counted by the course rule (Convention 7), fixed before the study. At blur 2, mean runs were 1.9 after high-stake rounds and 1.2 after low-stake rounds (gap 0.7); at blur 8, 2.2 and 1.6 (gap 0.6). Both gaps meet the 0.5-round reporting threshold (Convention 10, a classroom convention). Pre-card ratings of how much the round mattered averaged 6.9 for high-stake and 3.0 for low-stake rounds. Two coders blind to condition agreed on 88% of responses (Convention 6 requires at least 80%).’
 
-**Student materials.** One copy of `Printouts/Lesson_28_Printout.md` per student.
+What makes it a results paragraph: every sentence reports a recorded value with its condition; conventions are named; no word explains (‘because’, ‘shows that’, ‘the gate’).
 
-**Prior student data required.** Work produced in Lesson 27, kept in the student's folder.
+### Non-example
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+> ‘Limitations: the sample was small, only one task was used, and more research is needed.’
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+Three features, no consequences. ‘More research is needed’ is true of every study and tells the reader nothing. The worst problem in Lantern-B — the single session order — is missing altogether. A reader finishing this paragraph still does not know what *not* to conclude.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+## Workshop (20 minutes)
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+### Guided practice
 
-## Student printout
+The limitations paragraph, together. Printout table headings: *feature · consequence · what it restricts*.
 
-**File.** `Printouts/Lesson_28_Printout.md`
+| Feature | Consequence | What it restricts |
+|---|---|---|
+| One session order: high-stake blocks always came after low-stake blocks | Stake is confounded with position in the session (practice, tiredness, familiarity with the task all rise later) | The stake gaps cannot be attributed to stake alone |
+| Side-card recurrence not recorded | The arousal-only card predicts the same target pattern as the TFL card; without the side card the two cannot be told apart | No statement that general arousal has been ruled out |
+| 20 participants, one task, one lab | A few unusual participants could move a cell mean; no independent sample | No claim above rung 1 about the task, other tasks, or minds |
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+Model paragraph built from the table (read aloud once complete):
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+> ‘Every participant played the blocks in the same order, with both high-stake blocks last, so stake was confounded with position in the session; the stake gaps may reflect practice or tiredness as well as stake. Side-card recurrence was not recorded, so the design cannot separate the TFL rule card from the arousal-only card. With 20 participants in one task, the results describe this sample only.’
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+### Independent application
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+Lantern-B has been worked through together; the independent write-up is on a second invented study, printed on the printout, so that no paragraph can be copied from the guided work.
 
-**Collected.** Yes, at the end of the session.
+**Rushmere Lab, the Signal Lamp Study (invented).** Sixteen participants (RM01–RM16) predict which lamp on a panel of six will light next; a lamp is coded colour + position (for example "amber 3"). Each round is worth 1 or 3 points, set by the program from a schedule fixed before the session; participants never choose it. The lamp is first seen through a smoked screen (smoke 2 or smoke 7, the screen maker's labels; no control trials were run), then lights fully. Stake is crossed with smoke; the four block orders are counterbalanced so each block type comes in each position equally often. Every block uses a fresh panel of lamp colours, so every prediction starts unwritten. A small white lamp in the corner flashes every round and is never the target; whether it is written as a prediction is recorded every round. Two coders, blind to condition, agree on 91% of responses; the persistence rule (Convention 7) was written before the study. Manipulation check (0–10, after the points are shown and before the lamp is seen): 5.8 in 3-point rounds, 3.6 in 1-point rounds.
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
+| Mean persistence run | Smoke 2 | Smoke 7 |
+|---|---|---|
+| 3-point rounds | 1.5 | 2.3 |
+| 1-point rounds | 0.9 | 1.5 |
 
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
+The white lamp was written as a prediction in 0.1 rounds on average after 3-point rounds, and the same after 1-point rounds, at both smoke levels. The lab's draft abstract: *‘Rushmere confirms that higher stakes make everyone's predictions persist.’*
 
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
+Students write, alone: (1) the *confounds addressed* paragraph; (2) the *alternatives* paragraph (each account, how it would produce the result, and what in the study checks it); (3) a revised abstract at the highest rung the study licenses. Frame headings only on the printout.
 
-## Complete teaching sequence
+Expected answers:
+1. **Confounds addressed:** block order counterbalanced, so practice and tiredness are spread evenly over both stakes; smoke the same for both stakes at each level (crossed design); fresh lamp colours in every block, so every prediction was novel (the habit-based card predicts no recurrence for novel predictions); the white lamp recorded every round; coders blind to condition with 91% agreement (meets Convention 6); persistence rule written before the study; manipulation check collected before the lamp was seen, so the outcome could not contaminate it.
+2. **Alternatives:** (a) *arousal-only account* (Core 4.5): would produce longer target runs after 3-point rounds *and* more white-lamp predictions; white-lamp predictions stayed at 0.1 after both stakes, so the data do not leave it open. (b) *uncertainty-only account*: predicts the same runs at both stakes at any one smoke level, so it cannot produce stake gaps of 0.6 and 0.8; its own prediction, longer runs at the higher smoke level at both stakes, matches the smoke comparison (0.9 to 1.5 and 1.5 to 2.3), but the smoke levels were never checked with control trials, so that comparison stays unverified. (c) *habit-based account*: predicts no recurrence of novel predictions, and every prediction was novel. A strong answer adds one unlisted alternative and its check, for example practice (checked by the counterbalanced order).
+3. **Revised abstract:** ‘In the Rushmere Signal Lamp Study (16 participants, course conventions), 3-point rounds were followed by longer persistence runs than 1-point rounds at both smoke levels (gaps 0.6 and 0.8 rounds), while white-lamp recurrence did not differ (0.1 and 0.1); this is consistent with the Core 4.1 persistence prediction in this task. The smoke levels were not checked with control trials, so the difference between them is reported for this sample only.’ (rung 4 for the stake comparison: each rival has its separating record and no confound or selection problem bears on the stake comparison; rung 1 for the smoke comparison). Accept a rung-1 abstract that argues the unchecked smoke levels bear on the stake comparison, if the argument is given. "Confirms" and "everyone" earn nothing.
 
-### 1. Opening retrieval
+The contrast with Lantern-B is the point to draw out in the Discussion: the same kind of result licenses rung 1 in one study and rung 4 in the other, because of what each design controlled.
 
-Ask: "What did we say at the end last time?" The answer was:
+## Discussion (8 minutes)
 
-> "Observing at one scale and concluding at another is the commonest error in this area."
+1. *Does a long limitations section make a study look weak?*
 
-**Expected response.** Any wording carrying that idea.
+   *Expected reasoning:* It makes the study readable. Each limitation tells the reader exactly which conclusion not to draw; without it, readers draw the overclaim themselves. A study with an honest limitation can still license a rung-1 result.
 
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
+   *Common wrong answer:* ‘Yes, you should keep it short so people trust the result.’
 
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
+   *Response:* Ask what a reader of the original abstract would wrongly believe about session order. The limitation protects the reader, and the study.
 
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
+2. *Is ‘the side card was not recorded’ a limitation or an alternative explanation?*
 
-### 2. Hook
+   *Expected reasoning:* Both, in different paragraphs. The feature (no side-card record) is a limitation; the account it leaves open (arousal-only) is the alternative. The limitation says what the design cannot do; the alternative says what else could have produced the result.
 
-**Exact wording.** "Say: everything you know about being honest with a result. In one document."
+   *Common wrong answer:* ‘It's just a limitation — the arousal account is ruled out by the manipulation check.’
 
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
+   *Response:* The manipulation check shows that the stake changed how much the round mattered; the arousal-only account *agrees* that high stakes raise activation. It is the side card that would separate them.
 
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
+3. *Is ‘further research is needed’ ever an acceptable limitation?*
 
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
+   *Expected reasoning:* Only when it names the research and the consequence it addresses — for example, ‘a counterbalanced replication is needed before the stake gap can be attributed to stake rather than session order’.
 
-**Time.** Five to eight minutes.
+   *Common wrong answer:* ‘Yes, it's a standard sentence.’
 
-**Target observation.** That honest reporting has stateable components.
+   *Response:* Standard is not informative. Ask which research, to settle what.
 
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
+## Exit and Close (4 minutes)
 
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
+**Exit ticket**
+1. Turn this feature into a limitation: *‘Lantern-B coders saw 88% agreement.’* — or say why it is not one.
+2. Which rung does Lantern-B license for its stake result, and why not higher?
 
-### 3. Explain the concept
+**Answers**
+1. Not a limitation: 88% meets Convention 6 (at least 80%), and coders were blind. (Accept a limitation only if it adds a consequence of the 12% disagreement, for example that disagreements were resolved without a stated rule.)
+2. Rung 1. Rung 4 needs a separating condition for each rival and no unaddressed confound: the side card was not recorded and the session order is an unaddressed confound.
 
-Say something close to this, in your own voice:
+Close: *Next lesson you meet a report that does every one of these things badly, and you write the fair version.* The Q4 quiz is in its own short period after this lesson.
 
-> "An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations. You just saw that when say: everything you know about being honest with a result.
-> Last time we said: Observing at one scale and concluding at another is the commonest error in this area. This is the next part of that.
-> It matters because a result consistent with everything discriminates nothing"
+## Support and extension
 
-Then state the limit explicitly:
+- **Support:** a three-column strip for every limitation: *feature · so … · therefore we cannot say …*. For the alternatives paragraph, a reminder of the four rule cards (Convention 8) with the side-card column highlighted.
+- **Extension:** redesign Lantern-B so that its write-up could license a rung-4 sentence. List each change, the limitation it removes, and the cost (session length, number of blocks). Then write the rung-4 sentence the redesign would allow if the stake gaps held — and the result that would make it read "counts against" instead.
 
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
+## Homework notes
 
-**Terminology to introduce here.** testability constraint, operationalise, uncertainty-only.
+The homework uses the Redwell Chime Study (invented): 18 participants (W01–W18) predict which of six chimes sounds next; each chime is first heard through a muffling cover (muffle level 2 or 8); stake 1 or 3 tokens, crossed with muffle level; fresh chime set each block; side chime tracked; order counterbalanced; **one coder, who knew each round's stake**. Mean runs: muffle 2 high 1.8, low 1.1; muffle 8 high 2.1, low 1.5; side chime 0.3 and 0.3.
 
-**What students must not infer.** Whether the result is correct.
-
-### 4. Worked example
-
-**The example.** A write-up containing all four elements.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A write-up containing all four elements. — which demonstrates that honest reporting has stateable components.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the result is correct.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A write-up naming two genuine alternatives. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A write-up with results and limits but no alternatives. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A complete write-up with results, limits, confounds, and alternatives.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That honest reporting has stateable components.
-- *Not licensed.* Whether the result is correct.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That honest reporting has stateable components.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That honest reporting has stateable components.
-- *Not licensed.* Whether the result is correct.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `An honest write-up contains the result, its limits, the confounds addressed, and the alternative explanations`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Consistency is not evidence for.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "That is what an honest result looks like."
-
-**Why this sentence matters.** It is the opening question of Lesson 29, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "My data fits the framework, so it supports it"
-
-**What the student says or does.** My data fits the framework, so it supports it — usually while otherwise engaging well.
-
-**Why it is understandable.** Fitting feels like confirmation.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Apply the three rivals to the same data.
-
-**Say this.** "Consistency is not evidence for."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Measuring intensity means asking how strongly somebody felt"
-
-**What the student says or does.** Measuring intensity means asking how strongly somebody felt — usually while otherwise engaging well.
-
-**Why it is understandable.** The obvious instrument conflates several things.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show that rating both at once guarantees correlation by construction.
-
-**Say this.** "If they are one judgement, the correlation is an artefact."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "The rivals are easy to knock down"
-
-**What the student says or does.** The rivals are easy to knock down — usually while otherwise engaging well.
-
-**Why it is understandable.** Students build strawmen without noticing.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Have somebody who prefers the rival check the statement.
-
-**Say this.** "If you operationalise the rival, you will operationalise it to lose."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the measurement map with one line worked as an example.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a published claim in any field that fails the constraint.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Prespecified analysis plans as a formal requirement, gate compliance.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_28_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 27 — Resolution And Claim Scale |
-| **Leads to** | Lesson 29 — Explaining Measurement |
-
-**Transition in.** Lesson 27 established students match what they claim to what they observed. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students write a result with limits, confounds, and alternatives stated. Lesson 29 assumes it and builds students explain why measurement is hard here to somebody else.
+- **Task 1 (2 points):** feature: the coder knew the stake (1); consequence: ambiguous responses could be coded as repeats more often in high-stake rounds, inflating the gap; the gap cannot be separated from coding bias (1). Accept a second coder/agreement point as part of the consequence.
+- **Task 2 (2 points):** one alternative (1) with the observation that would check it (1). Acceptable: coder expectation (recode blind and compare); arousal-only (already checked: side chime 0.3 vs 0.3 — a student who says so earns the check point); a practice or order account only if the student notes order was counterbalanced and explains why it is still open (otherwise 0 for the check).
+- **Task 3 (1 point):** ‘Redwell proves stakes control thought’ rewritten at rung 1 with the coding limitation, e.g. ‘In this Redwell sample, higher-stake rounds were followed by longer runs at both muffle levels; because the coder knew the stake, coding bias cannot be ruled out.’

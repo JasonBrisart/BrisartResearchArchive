@@ -1,108 +1,73 @@
-# Quarter 2 — Build
+# Quarter 2 — Persistence Is Not Accuracy
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **8 lessons of 45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy
-**Lessons 9–16** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 1 measured how long a simulation stays active. Quarter 2 asks a separate question of the same kind of record: did the simulation come true? Because the manuscripts never use the word "accuracy", the quarter first builds it as a classroom term — a checkable entry, a separate outcome record, and an entry written before the outcome was known (Lessons 9–10). It then builds the year's central argument from Core 2.3 and 2.5: E(t) decides whether a simulation is carried forward and adds nothing to what it predicts, so how long a simulation persisted is not, by itself, evidence that it was accurate (Lesson 11). Students test how that argument sits beside a record — the sixteen-card Fernmouth Casebook — with a four-box table and row rates, including how fragile a small difference is (Lessons 12–13). They open the two awkward boxes, long-running but wrong and short-lived but right, using Core 4.1's bias under ambiguity, time order, and a claim that belongs to the Exploratory Edition only (Lessons 14–15). The quarter ends by separating E(t) from a character's stated sureness (Lesson 16). Every record is invented; no student data are collected.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_09_Two_Separate_Properties.md` | Lesson 9 — Two Separate Properties |
-| `Lesson_10_The_Four_Box_Study.md` | Lesson 10 — The Four Box Study |
-| `Lesson_11_The_Strongest_Cell.md` | Lesson 11 — The Strongest Cell |
-| `Lesson_12_The_Other_Diagonal.md` | Lesson 12 — The Other Diagonal |
-| `Lesson_13_Pooling_The_Class.md` | Lesson 13 — Pooling The Class |
-| `Lesson_14_What_Would_Change_My_Mind.md` | Lesson 14 — What Would Have Changed My Mind |
-| `Lesson_15_Intensity_Is_Not_Confidence.md` | Lesson 15 — Intensity Is Not Confidence |
-| `Lesson_16_The_Distinction_Review.md` | Lesson 16 — The Distinction Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [9 — Did It Come True?](Lesson_09_Did_It_Come_True.md) | How do we decide whether a `Sim(t)` entry was accurate? | Accuracy, outcome record and "cannot be judged"; the all-parts accuracy rule; the identifiability rule recalled; Casebook cards C1–C8 and problem cards X1–X4 |
+| [10 — Written Before The Outcome](Lesson_10_Written_Before_The_Outcome.md) | Can an entry written after the outcome be used to judge accuracy? | Prospective and back-filled entries; the same-minute boundary; Marisol's gauge notebook: 3/5 = 60% versus 6/8 = 75% |
+| [11 — Why The Core Keeps Them Apart](Lesson_11_Why_The_Core_Keeps_Them_Apart.md) | Why does the Core give no reason to think a long-running simulation is a right one? | The year's argument from premise cards (Core 2.3, 2.5 and the accuracy rule), two distractors, and a flawed "it lasted, so it was right" argument |
+| [12 — The Four Box Table](Lesson_12_The_Four_Box_Table.md) | If we sort episodes by run and by accuracy, are all four boxes used? | The four-box table and the labelled 4-window cut-off; all sixteen Casebook cards sorted (5 · 4 / 3 · 4) |
+| [13 — Comparing Row Rates](Lesson_13_Comparing_Row_Rates.md) | Are long-running episodes accurate more often, and how much would that show? | Row rates (5/9 = 56%, 3/7 = 43%); a one-card fragility check (both 50%); a bounded conclusion |
+| [14 — Long Running And Wrong](Lesson_14_Long_Running_And_Wrong.md) | How can a wrong simulation last so long? | Three separate questions (why it lasted, what it did to unclear readings, whether it was right); bias under ambiguity (Core 4.1); Core 5.1 |
+| [15 — Short Lived And Right](Lesson_15_Short_Lived_And_Right.md) | Why did a correct simulation stop so soon — and which explanation does the record support? | Time order rules out "being right ended it"; testing explanations against E(t); the discriminating record; Exploratory 3.4 kept edition-labelled |
+| [16 — Intensity Is Not Confidence](Lesson_16_Intensity_Is_Not_Confidence.md) | Is "how intense" the same as "how sure"? | Confidence defined and kept out of the E(t) column; six moments where the two point the same or opposite ways; a mislabelled column repaired |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+Before Lesson 9: [Lesson 8 — Checking A Run Calculation](../Q1/Lesson_08_Checking_A_Run_Calculation.md). After Lesson 16: [Lesson 17 — What Would Count Against It?](../Q3/Lesson_17_What_Would_Count_Against_It.md).
+
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 9 | `Lesson_09_Two_Separate_Properties.md` | Two Separate Properties | `Printouts/Lesson_09_Printout.md` | `Homework/Lesson_09_Homework.md` |
-| 10 | `Lesson_10_The_Four_Box_Study.md` | The Four Box Study | `Printouts/Lesson_10_Printout.md` | `Homework/Lesson_10_Homework.md` |
-| 11 | `Lesson_11_The_Strongest_Cell.md` | The Strongest Cell | `Printouts/Lesson_11_Printout.md` | `Homework/Lesson_11_Homework.md` |
-| 12 | `Lesson_12_The_Other_Diagonal.md` | The Other Diagonal | `Printouts/Lesson_12_Printout.md` | `Homework/Lesson_12_Homework.md` |
-| 13 | `Lesson_13_Pooling_The_Class.md` | Pooling The Class | `Printouts/Lesson_13_Printout.md` | `Homework/Lesson_13_Homework.md` |
-| 14 | `Lesson_14_What_Would_Change_My_Mind.md` | What Would Have Changed My Mind | `Printouts/Lesson_14_Printout.md` | `Homework/Lesson_14_Homework.md` |
-| 15 | `Lesson_15_Intensity_Is_Not_Confidence.md` | Intensity Is Not Confidence | `Printouts/Lesson_15_Printout.md` | `Homework/Lesson_15_Homework.md` |
-| 16 | `Lesson_16_The_Distinction_Review.md` | The Distinction Review | `Printouts/Lesson_16_Printout.md` | `Homework/Lesson_16_Homework.md` |
+| Quarter 2 Quiz (Hugo Lam's bakery records) | its own short period after Lesson 12 | 15 minutes | 20 | [Q2 Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
+| Quarter 2 Test (the Gull Island ferry office: Leona Quist and Sami Ortiz) | its own period after Lesson 16 | 45 minutes | 46 | [Q2 Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
+| Quarter 2 Project — The Gull Island Deck (24 cards: Pip Gallo, Thea Brand, Moss Kerr) | set in Lesson 9; due after Lesson 16, before the test | out of class, about two hours across the quarter | 25 | [Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
+| Homework after each lesson (new invented cases: Fernmouth Allotments and Library) | after Lessons 9–16 | about 20 minutes each | 5 each | linked from each lesson |
 
-## Run it in this order
+Every paper prints the rules and source sentences its items need. No item scores a student's own guess, feeling or experience, and no point depends on which way a table comes out.
 
-| Step | Do this | Open |
-|---|---|---|
-| 1 | Set the quarter project | `Project/Q2_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_09_Printout.md` |
-| 3 | Teach Lesson 9: Two Separate Properties | `Lesson_09_Two_Separate_Properties.md` |
-| 4 | Decide on homework | `Homework/Lesson_09_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_10_Printout.md` |
-| 6 | Teach Lesson 10: The Four Box Study | `Lesson_10_The_Four_Box_Study.md` |
-| 7 | Decide on homework | `Homework/Lesson_10_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_11_Printout.md` |
-| 9 | Teach Lesson 11: The Strongest Cell | `Lesson_11_The_Strongest_Cell.md` |
-| 10 | Decide on homework | `Homework/Lesson_11_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_12_Printout.md` |
-| 12 | Teach Lesson 12: The Other Diagonal | `Lesson_12_The_Other_Diagonal.md` |
-| 13 | Decide on homework | `Homework/Lesson_12_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q2_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_13_Printout.md` |
-| 16 | Teach Lesson 13: Pooling The Class | `Lesson_13_Pooling_The_Class.md` |
-| 17 | Decide on homework | `Homework/Lesson_13_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_14_Printout.md` |
-| 19 | Teach Lesson 14: What Would Have Changed My Mind | `Lesson_14_What_Would_Change_My_Mind.md` |
-| 20 | Decide on homework | `Homework/Lesson_14_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_15_Printout.md` |
-| 22 | Teach Lesson 15: Intensity Is Not Confidence | `Lesson_15_Intensity_Is_Not_Confidence.md` |
-| 23 | Decide on homework | `Homework/Lesson_15_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_16_Printout.md` |
-| 25 | Teach Lesson 16: The Distinction Review | `Lesson_16_The_Distinction_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_16_Homework.md` |
-| 27 | Collect the project | `Project/Q2_Project.md` |
-| 28 | **Quarter 2 test** | `Test/Q2_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+## Reading
 
+Core sections used this quarter (teacher reading; students meet the quoted sentences on their printouts):
 
-## The pivot lesson of this quarter
+- **Core 2.1 Core Variables** — the `Sim(t)` definition; E(t) as "the felt intensity attached to the current cycle" (Lessons 9, 11, 16); the second table, only as the limit of Lesson 11's argument ("When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely."), taken up in Lesson 21.
+- **Core 2.3 Affective Salience as Gain Control** — "Affective intensity functions exclusively as a persistence condition." and "It does not contribute representational content to the integrated state and does not alter integration weighting." (Lessons 11–15).
+- **Core 2.5 Core Integration and Persistence Structure** — "Persistence of Sim(t) into the next cycle depends on E(t)"; "Affective state is deliberately absent from this relation." (Lessons 11, 14, 15).
+- **Core 3.4 Variable Closure and Boundary Conditions** — the "Simulation coding" row, behind the identifiability rule (Lesson 9).
+- **Core 4.1 Affective Salience and Persistent Thought** — the Bias under ambiguity bullet (Lesson 14).
+- **Core 5.1 Quantifying Simulation Strength** and **Core 5.2 Limits of Introspective Report** (Lessons 10, 14, 16).
+- **Exploratory 3.4 Stability, Escalation, and Resolution** — the closure condition "when it is externally confirmed through matched sensory input or an affectively recognized equivalent event", always as the Exploratory Edition's claim (Lesson 15).
 
-**Lesson 13 — Pooling The Class.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+Classroom conventions used this quarter, each labelled where it is used: the coding scale for E(t) (0–10), θ = 5 and the run-counting rule (from Quarter 1), 200 ms per window for converting runs to seconds (Lesson 15 only), the identifiability rule (from Grade 6), the accuracy rule (Lesson 9), the prospective rule (Lesson 10), the 4-window cut-off (Lesson 12), and the row-rate rule (Lesson 13). The manuscripts give none of these numbers or rules.
 
-## Do not move on until
+## Materials to prepare
 
-- **Lesson 9:** every student finds at least three of the four combinations
-- **Lesson 10:** every student has all four cells populated
-- **Lesson 11:** every student writes about at least two entries from that cell
-- **Lesson 12:** every student compares E(t) across both diagonals
-- **Lesson 13:** the class has a pooled matrix with all four cells populated
-- **Lesson 14:** every student has three genuine disconfirming conditions
-- **Lesson 15:** every student has ten entries rated on both scales
-- **Lesson 16:** the class marks at least six correctly
+- **Lesson 9:** Quarter 2 project sheets, one per student, to hand out in Exit and Close.
+- **Lesson 10:** a board clock face (or two coloured pens per student for the time comparison).
+- **Lesson 11:** one envelope per pair with the six argument cards cut out (P1, P2, P3, C, D1, D2 — from the printout).
+- **Lesson 12:** one set of the sixteen Casebook cards, cut up, per group of three; a large four-box frame on the board.
+- **Lesson 13:** optional calculators; a percent strip for denominators 7, 8 and 9 for students who need it.
+- **Lesson 14:** three coloured pens or highlighters per student.
+- **Lesson 15:** a long paper strip (or board space) for the C2 timeline.
+- **Lesson 16:** two strips of coloured card per student marked INTENSITY and SURENESS.
+- **Quiz and test:** one paper per student; the keys stay with the teacher.
 
-## Errors to expect this quarter
+## Printing
 
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 9 | treat the definitions as two names for the same thing | Require all four combinations: if they were the same, two would be impossible. |
-| 10 | sort from memory rather than the log | Require the log on the desk. Refuse unsourced entries. |
-| 11 | dismiss those entries as unusual | Count them: that is a quarter of the class data. |
-| 12 | find no accurate-faded entries | Offer categories: doors, timetables, routine outcomes. |
-| 13 | assume the pooled data will match their own | Compare individual to pooled explicitly. They usually differ. |
-| 14 | write a condition that could never occur | Test it: could that actually happen in your data? |
-| 15 | rate both identically | Find a case where they diverge and put it on the board. |
-| 16 | hedge the statement | Require the clean sentence, written, from every student. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| Lesson | Print |
+|---|---|
+| 9 | Lesson 9 printout (one per student); Homework 9; the Quarter 2 project sheet (one per student) |
+| 10 | Lesson 10 printout; Homework 10 |
+| 11 | Lesson 11 printout (one per student, plus one per pair to cut into cards); Homework 11 |
+| 12 | Lesson 12 printout (one per student, plus one per group of three to cut into sixteen cards); Homework 12 |
+| 13 | Lesson 13 printout; Homework 13 |
+| 14 | Lesson 14 printout; Homework 14 |
+| 15 | Lesson 15 printout; Homework 15 |
+| 16 | Lesson 16 printout; Homework 16 |
+| Quiz period (after Lesson 12) | Q2 Quiz, one per student |
+| Test period (after Lesson 16) | Q2 Test, one per student |

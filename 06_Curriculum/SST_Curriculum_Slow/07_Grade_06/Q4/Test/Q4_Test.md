@@ -1,35 +1,107 @@
 # Quarter 4 Test
 
-**07_Grade_06** · SST: Expectations Meet Feedback · **Total: 46 points**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **45 minutes** · **46 points**
 
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+Answer every item; show your working, and give the section number beside every quotation you use. Every quotation you need is printed on this paper.
 
-## Before you start
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+Classroom conventions used in this paper (not values from the manuscript): difference = observed minus expected; size = the difference without its sign; average size = total size ÷ number of comparable rows; *toward* = the next card moved in the direction of the last observed score, *away* = it moved the opposite way, *stayed* = same number.
 
-**1.** What does an error score mean? Use this invented case: On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2. *(4 points)*
+**Quotation box.** When an item asks for the manuscript's words, choose the right quotation from this box and copy it exactly, with its section. Some quotations are not needed for any item.
 
-**2.** Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+- "When the prediction error approaches zero over successive iterations" (SST Appendix B.3)
+- "presents a coherent and empirically grounded model of identity formation through affective feedback loops" (SST 5.0)
+- "it has not yet been validated through direct neural tracing studies" (SST 5.1)
+- "The recursive simulation-feedback loop proposed here is consistent with activity in areas such as the medial prefrontal cortex, anterior cingulate, and entorhinal cortex" (SST 5.1)
+- "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" (SST 5.1)
+- "it does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3)
+- "SST currently emphasizes real-time feedback synchronization but underrepresents the role of autobiographical memory in simulation persistence." (SST 5.4)
+- "Current SST formulations are based on predominantly Western psychological models and affective assumptions." (SST 5.6)
+- "This appendix outlines experimental designs to empirically test the predictions of Simulation Synchronization Theory (SST)." (SST Appendix C)
 
-**3.** Create a contrasting non-example for predicted versus observed feedback. Explain the decisive difference and what remains unknown. *(4 points)*
+**1.** The SST manuscript gives two lists of five. Read both, then answer (a)–(c). *(5 points)*
 
-**4.** What does an error score mean? Use this invented case: On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2. *(4 points)*
+| SST Abstract | SST sections 2.1–2.5 |
+|---|---|
+| "Simulation, Role, Environmental feedback, Feedback valence, and Affective weight" (SST Abstract) | 2.1 Affective Simulation Engine · 2.2 Real-Time Feedback Sampling · 2.3 Prediction Error Detection · 2.4 Role Recalibration · 2.5 Synchronization Stabilization |
 
-**5.** Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(4 points)*
+(a) Pair one name from the Abstract with one section, point to the words that suggest the pair, and say why the pair is still a guess.
+(b) Why can the two lists not be paired with certainty? Give two reasons.
+(c) When you write about "the parts of SST", what should you do with the two lists?
 
-**6.** Create a contrasting non-example for predicted versus observed feedback. Explain the decisive difference and what remains unknown. *(4 points)*
+**2.** Tavi is the soloist in the invented Wexley community choir. Before each of five concerts Tavi writes the warmth expected from the first audience member to reach the door afterwards; a choir member, Pru, scores the response. *(5 points)*
 
-**7.** When is a loop incomplete? Use this invented case: A compliment precedes a new role choice, but no prior expectation is recorded. *(4 points)*
+| Concert | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Expected | 3 | 3 | 4 | 2 | 3 |
+| Observed | 2 | 4 | 4 | 3 | 3 |
+| Observed minus expected | −1 | +1 | 0 | +1 | 0 |
 
-**8.** Audit the case for missing fields. Write one bounded conclusion and one overclaim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record. *(4 points)*
+(a) Which SST part could the "Expected" row stand in for?
+(b) Which SST part could the "Observed" row stand in for? Write one thing that row shows and one thing it does not show.
+(c) Does the "Observed minus expected" row show SST's affective prediction error? Explain.
+(d) Name one part of SST's loop that no row in this ledger shows.
 
-**9.** Create a contrasting non-example for what remains unknown?. Explain the decisive difference and what remains unknown. *(2 points)*
+**3.** Dara works at the invented Pier Street kite shop. Before each of five Saturday mornings Dara writes the warmth expected from the first customer. *(6 points)*
 
-**10.** When is a loop incomplete? Use this invented case: A compliment precedes a new role choice, but no prior expectation is recorded. *(2 points)*
+| Saturday | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Expected | 4 | 2 | 2 | 3 | 3 |
+| Observed | 2 | 2 | 3 | 3 | 5 |
 
-**11.** Audit the case for missing fields. Write one bounded conclusion and one overclaim. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate. *(2 points)*
+(a) Label the change in Dara's card after Saturdays 1, 2, 3 and 4 (toward, away or stayed).
+(b) Dara's card changed after Saturday 3. Give one thing this ledger cannot tell you about why it changed, and name one record that would help.
 
-**12.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(8 points)*
+**4.** Opal is a ticket robot at the north gate of the invented Heronsgate Park miniature railway. Its twin, Flint, works at the park's busier south gate. Here are their sizes of mismatch. *(6 points)*
+
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Opal (north gate) | 2 | 1 | 0 | 0 | — | — | — | — |
+| Flint (south gate) | 1 | 2 | 1 | 1 | 0 | 0 | 1 | 0 |
+
+A visitor's blog says: *Opal synchronized after only four rounds, just as Appendix B.3 says, but Flint still hasn't — so Opal's loop is the better one.*
+
+(a) Using B.3's words from the quotation box, explain why neither record can show that a robot has synchronized.
+(b) Find the average size for the first half and for the second half of each record. Show the division.
+(c) Give one reason the blog's comparison of Opal with Flint is not fair.
+(d) Rewrite the blog's sentence as a bounded conclusion about both records.
+
+**5.** Hollis runs taster sessions for groups at the invented Brackenfield climbing centre. The centre's desk uses a three-step **chat scale** (classroom convention, not a value from the manuscript): 1 = says nothing back · 2 = answers when Hollis asks · 3 = asks Hollis questions. At the desk, after meeting each group and before the session starts, Hollis writes the step she expects; at the end a desk assistant scores the group. *(6 points)*
+
+| Session | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Expected | 1 | 3 | 2 | 2 | 3 | 1 | 2 | 3 | 3 | 2 |
+| Observed | 1 | 3 | 2 | 1 | 3 | 1 | 2 | 3 | 2 | 2 |
+
+A visitor's review says: *Eight matches out of ten — Hollis's expectations follow every group closely.*
+
+(a) How many matches? Name the sessions that do not match.
+(b) Someone suggests a rival: *the groups were nearly all alike, so any fixed guess would have matched.* Use the ledger to show that this rival does not fit.
+(c) Write a different rival explanation (not SST's) that the ledger does **not** rule out, and say why it would produce this same ledger.
+(d) Describe a discriminating observation for your rival in (c), and say what each explanation predicts.
+
+**6.** Sort each statement into one column — **SST proposes**, **SST reports a test result**, **our classroom ledger shows**, or **the manuscript says this is not yet done** — then answer (b) and (c). *(7 points)*
+
+- (i) "The simulation engine adapts by updating the internal model of self-in-context." (SST 2.4)
+- (ii) "SST outlines structured observational cases and offers testable predictions across social behavior and identity dynamics" (SST Abstract)
+- (iii) "Expanding SST cross-culturally will be vital to increasing its universality and explanatory depth" (SST 5.6)
+- (iv) "identity coherence can be measured by tracking emotional prediction accuracy, feedback congruence, and simulation stability across contexts" (SST 6.0)
+- (v) In Flint's record in item 4, rounds 5 and 6 were matches.
+- (vi) "Future studies using techniques with higher temporal resolution—such as EEG or MEG—may better isolate prediction error signals during social feedback processing" (SST 5.2)
+
+(b) Which column is empty? Say what that shows about SST, and what it does not show.
+(c) SST 5.0 and SST 5.1 are both in the quotation box. Explain how they might sit together, or why they pull against each other, quoting both with their sections.
+
+**7.** The invented Westbrook school newsletter printed two sentences about SST. For each, say what it claims beyond its support, copy the words from the quotation box that limit it (with the section), and rewrite it as a bounded claim. *(6 points)*
+
+- (a) *SST explains how every pupil remembers each school trip they have ever been on: its loop stores each piece of feedback for good.*
+- (b) *SST has found its loop in the medial prefrontal cortex, so scientists now know where in the brain it happens.*
+
+**8.** An invented magazine article says: *Appendix C of SST reports that participants' error signals shrank.* *(5 points)*
+
+(a) What does Appendix C actually contain? Copy the right quotation from the quotation box, with its section.
+(b) Which word in the article's sentence is the problem, and why?
+(c) Write a corrected sentence.

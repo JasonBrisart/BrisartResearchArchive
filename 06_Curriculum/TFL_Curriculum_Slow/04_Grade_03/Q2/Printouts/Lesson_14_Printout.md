@@ -1,214 +1,82 @@
-# Lesson 14 Student Printout — Decomposing Your Own
+# Lesson 14 Printout — When The Story Leaves A Gap
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+Jonah is a pretend Grade 3 student. We are checking his cards.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> On a rainy Saturday morning Ivy climbed to the top of the slide in Brookfield Park, holding her shoes in one hand. At the bottom of the slide was a big brown puddle. She was sure she would land right in the middle of it. "Feet first, shoes off — splash!"
 
-## Today's question
+| Line | Jonah wrote | Finger on the words? |
+|---|---|---|
+| 1 Who and when | Ivy at the top of the slide, rainy Saturday morning | |
+| 2 Noticed | a big brown puddle at the bottom of the slide | |
+| 3 Remembered | she remembered splashing at the seaside last summer | |
+| 4 Expected | she will land right in the middle of the puddle | |
+| 5 Right now | "Feet first, shoes off — splash!" | |
 
-**Decomposing Your Own: students decompose a moment they had themselves?**
+## Key idea
 
-## What I think before the lesson
+**Question mark (?):** the mark we write on a line when the story does not tell us that part; we never fill it with a guess.
 
-Answer this **before** your teacher explains anything.
+- Write "?" in place of the line, with nothing beside it.
+- Not "? maybe …" (a guess). Not "nothing" (the story doesn't say nothing).
+- Only where the story is silent. If the story tells a line, keep it.
+- **Hint:** if the story shows an action that points to a line but does not say it, the line is not a gap. Keep it, only as much as the hint shows, and write "hint" beside it.
+- Never use line 5 to fill lines 2, 3 or 4.
 
-My first answer to today's question:
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5. If any of lines 2–4 is "?", write **"forward check: not complete — line n is ?"** instead of pass or fail.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "One wrong part breaks the whole thing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A three-line self-decomposition that survives a partner's check.
-
-| Step | What I write |
+| Line | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 Who and when | Ivy at the top of the slide, rainy Saturday morning |
+| 2 Noticed | a big brown puddle at the bottom of the slide |
+| 3 Remembered | ~~she remembered splashing at the seaside last summer~~ ? |
+| 4 Expected | she will land right in the middle of the puddle |
+| 5 Right now | "Feet first, shoes off — splash!" |
 
-Why this is a valid example:
+Forward check: not complete — line 3 is ?
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+> On his second visit to Lily's garden, Rafi heard a scratching sound behind the garden shed. He remembered Lily telling him that Biscuit always hides behind the shed. "Biscuit's hiding — I'll go and say hello."
 
-### Example one
+For each line ask: can I put my finger on the words?
 
-The case: A student reporting the difficulty of selecting.
+| Line | |
+|---|---|
+| 1 Who and when | Rafi in Lily's garden, his second visit, when he hears the scratching |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Biscuit's hiding — I'll go and say hello." |
 
-What was there before: ____________________________________________________________
+Forward check: ______________________________
 
-What happened: ____________________________________________________________
+## On your own
 
-How they relate: ____________________________________________________________
+> At 8:00 on Monday, Hazel opens the community-garden gate. She stops, wrinkles her nose and hurries to the compost heap. "Not again — lid on, quick!" she thinks.
 
-### Example two — this one is different
+Mark each of Jonah's lines **told**, **hint** or **?**. A hint is an action that points to the line: keep the line, but only as much as the hint shows. Never use line 5 to fill lines 2–4.
 
-The case: A paragraph of narrative offered as a decomposition.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three self-decompositions, each checked forwards by a partner.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Jonah wrote | Told, hint or ? | Your line |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Hazel, Monday 8:00, at the garden gate | | |
+| 2 Noticed | a fox smell coming from the compost heap | | |
+| 3 Remembered | a fox was seen by the compost last Thursday | | |
+| 4 Expected | the fox will come back tonight | | |
+| 5 Right now | "Not again — lid on, quick!" | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Forward check: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> Hazel saw a snail on the lettuce in bed 2. She was sure it would eat a hole in the leaves by morning. "Snail on the lettuce — move it to the hedge!"
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your own moments are harder because you were in them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 14 | Student Printout
+1. Which line gets "?"? ______
+2. Forward check: ______________________________
+3. Someone wrote "? — she remembered snails like lettuce". What is wrong? ______________________________

@@ -1,214 +1,72 @@
-# Lesson 20 Student Printout — Chains In Other Subjects
+# Lesson 20 Printout — Is It Like A Relay?
+**Grade 4** · Carry Forward · **Quarter 3** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+"Carrying forward is just like a relay race."
 
----
+One way that is true: ______________________________________________
 
-## Today's question
+One way it might not be true: ______________________________________
 
-**Chains In Other Subjects: students find carry-forward in non-TFL material?**
+## Key idea
 
-## What I think before the lesson
+- **analogy:** a comparison with something familiar that fits in some ways and not in others.
+- Test every analogy with the same four questions. Then compare with TFL's row.
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**carry forward** — the moment you just had becomes the start of the next.
-
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Repairs cascade. Fixing the first often fixes the rest."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A six-row trace of a historical sequence.
-
-| Step | What I write |
+| Question | TFL's idea |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| What is handed on? | the specific part of one moment's right now that the next moment starts from |
+| What is new at each step? | something new to notice, combined with what is remembered and expected into a new right now |
+| Is it chosen? | no — nobody chooses it; it is part of every moment |
+| Where does it fit or fail? | (this is the row we compare against) |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
+| | Relay baton |
+|---|---|
+| What is handed on? | the baton — the same baton every time |
+| What is new at each step? | a fresh runner; nothing is added to the baton |
+| Is it chosen? | yes — each runner passes it on purpose |
+| Where does it fit or fail TFL's idea? | **Fits:** each leg starts from the handover. **Fails:** it is chosen; and what is passed never changes. |
 
-## Guided practice
+**Not how to use an analogy:** "Carrying forward is a relay race. So in TFL's idea a character chooses what to hand on." The analogy fails on "Is it chosen?", so we cannot carry that part over.
 
-### Example one
+## Practice
 
-The case: A six-row trace of a scientific process.
+**The Fernhill Cricket Club scoreboard.** The scoreboard shows the running total. It shows 12. In the next over the batters score 4 runs, and the scorer changes the board to 16. In the over after that they score 6, and the board shows 22.
 
-What was there before: ____________________________________________________________
+Check: 12 + 4 = ____   16 + 6 = ____   If the scorer started from zero every over, the board would show ____ and then ____.
 
-What happened: ____________________________________________________________
+| | Cricket scoreboard |
+|---|---|
+| What is handed on? | |
+| What is new at each step? | |
+| Is it chosen? | |
+| Where does it fit or fail TFL's idea? | |
 
-How they relate: ____________________________________________________________
+Frames: "What is handed on is ___." · "What is new is ___." · "It fits because ___; it fails because ___."
 
-### Example two — this one is different
+## On your own
 
-The case: A trace of this lesson's material in a different notebook.
+**Dominoes.** 20 dominoes stand in a line. You push the first; each one knocks over the next until all 20 are down.
 
-Is this an example of today's idea?    YES  /  NO
+**Cake recipe.** The cook beats butter and sugar in a bowl. Step 2: add two eggs. Step 3: add flour. Step 4: add milk. At each step the bowl from the step before is carried on and something new goes in.
 
-What is missing:
+| | Dominoes | Cake recipe |
+|---|---|---|
+| What is handed on? | | |
+| What is new at each step? | | |
+| Is it chosen? | | |
+| Where does it fit or fail TFL's idea? | | |
 
-____________________________________________________________
+Which of the four analogies fits TFL's idea best? ______________________
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A six-row inheritance trace on material from another subject.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Which question shows where even that one fails? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The tool works on anything that happens in order."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 20 | Student Printout
+1. Which question in the analogy table shows where the line of dominoes fails TFL's idea? ______________________
+2. Give one way the cricket scoreboard fits TFL's idea. Use its numbers. ______________________________________

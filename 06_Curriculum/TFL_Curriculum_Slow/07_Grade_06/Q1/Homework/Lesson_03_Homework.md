@@ -1,79 +1,36 @@
-# Lesson 3 Homework — What E(t) Does Not Do
+# Lesson 3 Homework — Sim And F
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 3 — What E(t) Does Not Do · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+Dale writes the weather column for the Harbourtown Gazette. It is 10 a.m. and he is at the newsroom window. Four entries describe this moment:
 
----
+- (a) dark clouds are banking over the headland and the barometer is falling
+- (b) last time clouds came from that direction, rain arrived within an hour
+- (c) rain will reach the harbour before noon
+- (d) clouds building, barometer falling, rain within the hour last time, rain by noon expected — rewrite the forecast now
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 3 ended on, from memory:
+a. Which entry is Sim(t)? ______ *(1 point)*
 
-> "E(t) decides survival, not content. Most important sentence this year."
+b. Which entry is F(t)? ______ *(1 point)*
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Ten minutes later, the barometer starts rising and the clouds thin. Dale still remembers entry (b).
 
-____________________________________________________________
+a. Write a new Sim(t) for this moment. *(1 point)*
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Write the constraint in their own words and find a supporting example.
+b. Write a new F(t) that brings together what Dale is taking in, what he remembers, what he now expects, and the state he is now in. *(1 point)*
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student has written the constraint with an example
+## Task 3 (1 point)
 
-____________________________________________________________
+Explain in one sentence why entry (d) is not a Sim(t).
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **Mapping Other People's Moments**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

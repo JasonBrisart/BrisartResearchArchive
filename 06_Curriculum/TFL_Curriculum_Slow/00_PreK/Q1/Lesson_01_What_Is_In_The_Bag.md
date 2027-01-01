@@ -2,589 +2,110 @@
 
 **Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | What Is In The Bag: children say a guess out loud before an object is revealed? |
-| **Core concept** | A guess is a thing a person produces before they find out. |
-| **Student outcome** | Children say a guess out loud before an object is revealed. |
-| **Previous lesson** | None. First lesson of the year. |
-| **Next lesson** | Lesson 2 — You Knew Already |
-| **Materials** | A cloth or bag to hide objects; familiar picture books |
-| **Preparation** | about two minutes |
-| **Student printout** | `Printouts/Lesson_01_Printout.md` |
-| **Homework** | `Homework/Lesson_01_Homework.md` |
+| **Question** | What is a guess? |
+| **By the end** | Each child holds up the thought-bubble card (or says "guess") when Pip names a thing before Bumble opens the Mystery Bag, and keeps it down when Bumble names a thing he is already holding up. |
+| **Source** | Teacher background: Core 2.1 Core Variables (the predictive simulation bullet) |
+| **Before** | None — this is the first lesson of the year. |
+| **After** | [Lesson 2 — Before We Find Out](Lesson_02_Before_We_Find_Out.md) |
+| **Student material** | [Printout](Printouts/Lesson_01_Printout.md) · [Homework](Homework/Lesson_01_Homework.md) |
+| **Materials** | Pip (grey mouse hand puppet, red scarf) and Bumble (brown bear puppet); Bumble's Mystery Bag (a cloth drawstring bag); a wooden spoon, a toy car, a pine cone; the thought-bubble card and the three object picture cards (Printout, cards A–D); for the readiness look, a spoon and a cup; the Guessing Box for Nell's project (a shoebox with a hand hole) to show at Goodbye |
+| **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** A guess is a thing a person produces before they find out. Children this age make guesses constantly but have never been told that the thing they are doing has a name. This lesson gives it one.
+A guess is what someone says is there, or will happen, before they find out. That is the whole definition the children meet this year, and the adult uses it word for word. What makes something a guess is *when* it is said — before finding out — not whether it turns out right. Pip guesses "a ball!" three times today and is never right; every one of those is still a guess, and the adult greets each one warmly.
 
-**Why students need it now.** This grade owns one idea: that a guess exists at all, and that surprise is what a wrong guess feels like.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Teacher background. The Core describes the predictive simulation as "the internally generated expectation of what may happen next" (Core 2.1). The children's word "guess" is the spoken, outside version of that idea: the puppet shows what it is expecting before the bag opens. Nothing in today's lesson depends on how a guess is made; Lessons 3 and 4 take that up.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that guessing means saying something silly. That belief is corrected here and nowhere else in the
-quarter.
+The thought-bubble card is our classroom way of showing a puppet's guess (classroom convention). The adult holds the cloud-shaped card beside the puppet while the puppet's guess is "in the air", then lowers it when the bag opens.
 
-**Where it sits in the curve.** Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+The one misunderstanding this lesson exists to prevent: "a guess is only a guess if it is right" — or worse, "a wrong guess is a silly answer". Children hear right/wrong praise all day. Here Pip is wrong every time and the adult cheers every guess, so the children see that guessing and being right are separate.
 
-**What depends on it.** Lesson 2 — You Knew Already — opens by assuming this lesson's closing sentence is already held.
+**Project set today.** At Goodbye, show the empty Guessing Box and say only that Nell the hen will come and play box games with each child, one at a time, in the coming weeks. The project page explains the game; do not run it today.
 
-## Teacher concept guide
+## Gather (2 minutes)
 
-### Plain-language explanation
+Sing the hello song ("Hello Pip, hello Bumble, hello everyone"). While singing, do the readiness look (unscored, for the adult's planning only):
 
-A guess is a thing a person produces before they find out. Children this age make guesses constantly but have never been told that the thing they are doing has a name. This lesson gives it one.
+- (a) Put a spoon and a cup on the mat and ask, "Where is the spoon?" Watch who points.
+- (b) Have Pip hold the pine cone for the song, then ask, "What is Pip holding?" Watch who points or says.
 
-### How this is stated at this grade
+If a child does not yet do (b), seat that child beside the adult and offer two picture cards to point to in every game today.
 
-Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+## Show (3 minutes)
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
+### Worked example
 
-### Why the concept matters
+1. Bumble turns his back and puts the wooden spoon into the Mystery Bag. He pulls the string tight and holds the bag up.
+2. Pip leans in and says, "A ball!"
+3. The adult holds the thought-bubble card next to Pip's head: "Pip said 'a ball' before Bumble opened the bag. That is a guess. A guess is what someone says is there, or will happen, before they find out."
+4. Bumble opens the bag and lifts out the wooden spoon. The adult lowers the thought-bubble card.
+5. The adult, cheerfully: "A spoon! Pip guessed a ball. It was a spoon. Pip still made a guess — he said it before the bag was open. Hooray for Pip's guess!"
 
-The whole grade rests on that a guess exists at all, and that surprise is what a wrong guess feels like. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Answer stated to the children: Pip's "a ball!" was a guess, because he said it before the bag was opened.
 
-### Two concrete examples
+### Non-example
 
-1. A child shakes the bag and says "a ball" before it is opened.
-2. A child hears keys jingle and says "keys" without seeing them.
+Bumble holds the spoon up in the air, looks at it and says, "A spoon." The adult keeps the thought-bubble card down: "Bumble is holding the spoon. He can see it. He is not guessing — he is telling us what he has."
 
-### One non-example
+Why it is not a guess: nothing was hidden. Bumble said it while the spoon was in plain sight, so there was nothing left to find out.
 
-A child opens the bag, looks, and then says "it is a ball" — that is knowing, not guessing.
+## Play (6 minutes)
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Guided practice
 
-### What this activity is intended to show
+Bumble puts the toy car into the bag. Pip says, "A ball!" The adult asks, "Did Pip say it before the bag opened?" and invites one child to hold up the thought-bubble card beside Pip. Bumble opens the bag: a toy car.
 
-That children produce answers before evidence arrives.
+Support written out:
+- Adult: "Pip said ___ before the bag opened. Is that a guess?" Children: "Guess!" (or thumbs up).
+- Adult: "It was a car, not a ball. Was it still a guess?" Children: "Yes!" If a child says "No, he was wrong", the adult says, "He was not right this time. He still guessed, because he said it before he found out."
 
-### What this activity does not establish
+### Independent application
 
-That guesses are usually correct, or that guessing is a skill being trained.
+Each child gets one short scene of their own and shows, with the thought-bubble card (up or down), whether the puppet's words are a guess. Alternate the scenes so each child has to decide:
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+| Turn | What the adult acts | Expected answer |
+|---|---|---|
+| Child 1 | Bumble puts the pine cone in the bag; Pip says "a ball!"; then the bag opens | Card up — a guess (said before the bag opened) |
+| Child 2 | Bumble takes the pine cone out, holds it up, says "a pine cone" | Card down — not a guess (he could see it) |
+| Child 3 | Bumble puts the spoon in the bag; Pip says "a spoon!"; then the bag opens | Card up — a guess, and it happened to be right; right or not right does not change that it was a guess |
+| Child 4 | Bumble holds up the toy car and says "a car" | Card down — not a guess |
 
-### Scope boundary for this lesson
+Repeat in the same order for larger groups. Once every child has had a turn, children may each take one turn guessing what Bumble has hidden (unscored play; the adult does not record children's own guesses).
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Adult notes: write the child's name and "up/down" for their turn on the printout's Adult notes box.
 
-### Epistemic status reminder
+## Talk (2 minutes)
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+**Prompt 1.** "Pip said 'a ball' and it was a car. Did Pip do a good guess?"
+- *Expected reasoning:* Yes — he said it before the bag opened, so it was a guess; being wrong does not stop it being a guess.
+- *Common wrong answer:* "No, it was a bad guess, it was a car."
+- *Response:* "It was not right this time. But Pip said it before he found out, so it was a real guess. Guesses can be right or not right — they are still guesses. Let's cheer Pip's guess."
 
-### Framework doctrine versus teaching inference
+**Prompt 2.** "Bumble held up the car and said 'a car'. Was that a guess?"
+- *Expected reasoning:* No — Bumble could see the car; he said it after it was out.
+- *Common wrong answer:* "Yes, because he was right."
+- *Response:* "He was right, and it was still not a guess, because the car was not hidden. A guess comes before you find out."
 
-| Statement | Status |
-|---|---|
-| A guess is a thing a person produces before they find out. | Framework-derived, appropriate at this grade |
-| That children produce answers before evidence arrives. | What this specific activity can show |
-| That guesses are usually correct, or that guessing is a skill being trained. | Explicitly outside what this activity establishes |
+## Goodbye (2 minutes)
 
-## What students should already know
+**Exit ticket** (each child answers one; pointing or the card counts)
+1. Pip says "a car!", then Bumble opens the bag. Thought-bubble card up or down?
+2. Bumble pulls out the pine cone, looks at it and says "a pine cone". Up or down?
 
-**Prerequisite.** Nothing. A child needs only to answer a spoken question.
+**Answers**
+1. Up — a guess; Pip said it before the bag opened.
+2. Down — not a guess; Bumble could see it.
 
-**How it was taught.** It is assumed on entry rather than taught here.
+Closing sentence: "A guess is what someone says before they find out." Show the empty Guessing Box: "Nell the hen will come to play box games with us soon." Next lesson Pip and Bumble play a hiding game where the order matters: guess first, or look first?
 
-**Quick check.** No check required.
+## Support and extension
 
-**If the prerequisite is missing.** Not applicable.
+- **Support.** For a child who freezes, offer just the two moves: "Card up for a guess, card down for no guess." Let the child hold Pip's paw while Pip guesses, so the child sees Pip "say it" before the bag moves. For a child who says "wrong!" at every reveal, use Child 3's scene twice (Pip guesses right) and then once wrong, asking the same question each time: "Did he say it before the bag opened?"
+- **Extension.** Bumble puts the spoon in the bag and pulls it out halfway, so the handle shows. Pip looks at the handle and *then* says "a spoon!" Ask: "Was that a guess? What could Pip see?" (Not a guess: Pip could already see the handle, so he was telling what he saw. Finding out had started before he spoke.) Accept "he saw the stick part". Then put the spoon right back in, close the bag, and let Pip say "a spoon!" again: now it is a guess, because nothing is showing. This prepares Lesson 2's peek rule, which is all-or-nothing: if the puppet saw it before saying it, it is not a guess.
 
-## Vocabulary and notation
+## Homework notes
 
-### guess
-
-| | |
-|---|---|
-| **Teacher definition** | saying what you think happens next. |
-| **Student wording** | Saying what you think happens next. |
-| **Correct example** | A child shakes the bag and says "a ball" before it is opened. |
-| **Non-example** | A child opens the bag, looks, and then says "it is a ball" — that is knowing, not guessing. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for saying what you think happens next." |
-
-### surprise
-
-| | |
-|---|---|
-| **Teacher definition** | when something different happened than you guessed. |
-| **Student wording** | When something different happened than you guessed. |
-| **Correct example** | A child shakes the bag and says "a ball" before it is opened. |
-| **Non-example** | A child opens the bag, looks, and then says "it is a ball" — that is knowing, not guessing. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for when something different happened than you guessed." |
-
-### again
-
-| | |
-|---|---|
-| **Teacher definition** | it happens over and over and does not stop. |
-| **Student wording** | It happens over and over and does not stop. |
-| **Correct example** | A child shakes the bag and says "a ball" before it is opened. |
-| **Non-example** | A child opens the bag, looks, and then says "it is a ball" — that is knowing, not guessing. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for it happens over and over and does not stop." |
-
-
-Do not introduce terminology from later grades. Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
-
-## Materials and preparation
-
-**Teacher materials.** A cloth or bag to hide objects; Familiar picture books; A noisemaker or audio source; Drawing paper and crayons; One small object to pass around.
-
-**Student materials.** One copy of `Printouts/Lesson_01_Printout.md` per student.
-
-**Prior student data required.** None.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Circle or carpet space for the whole session.
-
-**Timing.** Hook 3 minutes · Explain 3 minutes ·
-Work 6 minutes · Check and discussion 2 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_01_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** No — this is an adult-led sheet and stays with the family.
-
-**Portfolio.** Teacher keeps a sample for the observation record.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-This is the first lesson of the year, so there is nothing to retrieve. Instead ask: "What do you think this course is about?" Take three answers and write them where they can be revisited at the end of the year. Do not correct them.
-
-### 2. Hook
-
-**Exact wording.** "Shake a closed bag with something familiar inside. Ask what is in here. Take every answer without judging any of them."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Two to three minutes.
-
-**Target observation.** That children produce answers before evidence arrives.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "A guess is a thing a person produces before they find out. You just saw that when shake a closed bag with something familiar inside.
-> This is where we start.
-> It matters because your brain is already guessing what happens next"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** guess, surprise, again.
-
-**What students must not infer.** That guesses are usually correct, or that guessing is a skill being trained.
-
-### 4. Worked example
-
-**The example.** A child shakes the bag and says "a ball" before it is opened.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A child shakes the bag and says "a ball" before it is opened. — which demonstrates that children produce answers before evidence arrives.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** That guesses are usually correct, or that guessing is a skill being trained.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A child hears keys jingle and says "keys" without seeing them. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A child opens the bag, looks, and then says "it is a ball" — that is knowing, not guessing. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Run the bag five times with different familiar objects. Every child says a guess before each reveal.
-
-**Required amount.** One completed item, spoken or drawn.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Six minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That children produce answers before evidence arrives.
-- *Not licensed.* That guesses are usually correct, or that guessing is a skill being trained.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That children produce answers before evidence arrives.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That children produce answers before evidence arrives.
-- *Not licensed.* That guesses are usually correct, or that guessing is a skill being trained.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** Say back today's word.
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Guessing means saying something silly" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `A guess is a thing a person produces before they find out`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: See? That was a guess too. A good one.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Next time I will hide something else and you will guess again."
-
-**Why this sentence matters.** It is the opening question of Lesson 2, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-**At this grade** student work is spoken, drawn, or physically demonstrated rather than written. Record what the child says.
-
-## Misconceptions and corrections
-
-### 1. "Guessing means saying something silly"
-
-**What the student says or does.** Guessing means saying something silly — usually while otherwise engaging well.
-
-**Why it is understandable.** Nobody has told them a guess is real, so they treat it as a joke answer.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about something they will certainly get right. 'What happens if I let go of this?'
-
-**Say this.** "See? That was a guess too. A good one."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Being wrong means I did something bad"
-
-**What the student says or does.** Being wrong means I did something bad — usually while otherwise engaging well.
-
-**Why it is understandable.** At this age a wrong answer reads as a rule broken.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Model it. Guess aloud, be wrong on purpose, be delighted.
-
-**Say this.** "I was wrong! That is my favourite part."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "I only guess when you ask me to"
-
-**What the student says or does.** I only guess when you ask me to — usually while otherwise engaging well.
-
-**Why it is understandable.** A correct guess is invisible, so guessing feels like it happens on request.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Stop mid-activity and ask what is behind them. They answer without looking.
-
-**Say this.** "Nobody looked. Everybody knew. It was already in there."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Offer a choice of two rather than an open question.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the child to set up the guessing game for a partner.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_01_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Nothing. First lesson of the year. |
-| **Leads to** | Lesson 2 — You Knew Already |
-
-**Transition in.** This lesson opens the year.
-
-**Transition out.** This lesson establishes children say a guess out loud before an object is revealed. Lesson 2 assumes it and builds children discover they had a guess without being asked for one.
+Home play (optional, about 5 minutes, nothing to mark, nothing returned): a grown-up hides a hairbrush under a tea towel and a soft toy "guesses" what is under it before the towel is lifted. The child decides whether the toy's words came before the towel was lifted. No answer is collected.

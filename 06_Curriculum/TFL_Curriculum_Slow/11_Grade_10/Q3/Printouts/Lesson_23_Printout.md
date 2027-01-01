@@ -1,214 +1,91 @@
-# Lesson 23 Student Printout — The Defended Investigation
+# Lesson 23 Printout — What the Model Cannot Show
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+10C results: start 8, mean 5.3 rolls; start 5, mean 2.2 rolls.
+A student writes: "This supports TFL's prediction that stronger affective support keeps a simulation going for longer."
 
-## Today's question
+Before anyone rolled a die, could you have predicted that start 8 would last longer? How?
 
-**The Defended Investigation: students present an investigation and defend its method?**
+________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- A property is **built in by construction** when the model has it because its rules put it there, so running the model cannot test it.
+- A **bounded conclusion** is a conclusion that states what was found, under which conditions, and what it does not show.
+- Hedging ("suggests", "may") is not a bound. The bound is the "does not show" part.
+- Core 2.5 names a persistence threshold and conditions of fading but gives no values. Our threshold (4) and die rule are classroom conventions.
 
-My first answer to today's question:
+**Average change in E per roll**
 
-____________________________________________________________
+| Faces | Change | Faces × change |
+|---|---|---|
+| 1, 2, 3 | −1 | 3 × (−1) = −3 |
+| 4, 5 | −2 | 2 × (−2) = −4 |
+| 6 | +1 | 1 × (+1) = +1 |
+| Total over 6 faces | | −6 |
 
-____________________________________________________________
+Average change = −6 ÷ 6 = −1 per roll.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Long-run averages fixed by the rules** (crossing roll counted): start 5 ≈ 2.234 rolls; start 8 ≈ 5.265 rolls. Class 10C: 2.2 and 5.3.
 
-Why:
+**What a real test would need (Core 4.4):** "Any later empirical translation of TFL would need some way of making visible three broad functional tendencies: the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation. By the same token, any observational rendering would need some way of keeping recurrence of content, ambiguity-sensitive response, and shifts in affective intensity conceptually in view."
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+Overreaching: "This proves strong emotions make thoughts last."
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Naming what you cannot see makes what you can see interpretable."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A presentation including the blind spots unprompted.
-
-| Step | What I write |
+| Part | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| What was found | Start 8: mean 5.3 rolls; start 5: mean 2.2 rolls; 20 runs each; crossing roll counted. |
+| Under which conditions | Gate Box: E 0–10, threshold 4, die rule −1/−2/+1, cap 10 — classroom conventions. |
+| What it does not show | Anything about emotions or thoughts; no support for Core 4.1, because longer runs from higher starts are built into the die rule. |
 
-Why this is a valid example:
+Not bounded, only hedged: "These results suggest that strong emotions may help thoughts last longer."
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+Overreaching: "The threshold is 4."
 
-### Example one
+| Part | |
+|---|---|
+| What was found | |
+| Under which conditions | |
+| What it does not show | |
 
-The case: A reproducibility question answered with the peer-run evidence.
+Revised: ________________________________________________
 
-What was there before: ____________________________________________________________
+**The Core 4.4 test.** For each thing Core 4.4 names, can a Gate Box record make it visible?
 
-What happened: ____________________________________________________________
+| Core 4.4 names | Visible in a Gate Box record? | Why |
+|---|---|---|
+| the strengthening of affective support | | |
+| the biasing force of prior interpretation | | |
+| the role of contradiction in redirecting an active simulation | | |
+| recurrence of content | | |
+| ambiguity-sensitive response | | |
+| shifts in affective intensity | | |
 
-How they relate: ____________________________________________________________
+## On your own
 
-### Example two — this one is different
+1. Overreaching: "Our investigation confirms the gate claim." Revise it.
 
-The case: A presentation of method and result only.
+   ________________________________________________
 
-Is this an example of today's idea?    YES  /  NO
+2. Bounded conclusion for your investigation (if you have no runs, practise on Class 10C's results). Name at least one property built in by construction and at least one Core 4.4 tendency a Gate Box record cannot make visible.
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-minute presentation with three questions taken, one on reproducibility.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | |
+|---|---|
+| What was found | |
+| Under which conditions | |
+| What it does not show (include one Core 4.4 tendency) | |
+| Built in by construction | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: how you would measure any of this properly."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 23 | Student Printout
+1. One property of the Gate Box built in by construction, and why running the box cannot test it: ______________________
+2. Which part is missing? "In the Gate Box with threshold 4 and our die rule, start-8 runs averaged 5.3 rolls and start-5 runs 2.2 over 20 runs each." ______________________

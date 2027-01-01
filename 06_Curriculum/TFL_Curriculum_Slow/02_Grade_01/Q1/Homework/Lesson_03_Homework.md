@@ -1,79 +1,27 @@
-# Lesson 3 Homework — Expecting The Ordinary
+# Lesson 3 Homework — Freya's Red Wagon
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
-**Follows:** Lesson 3 — Expecting The Ordinary · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: the **break test** asks "If the opposite happened, would they be surprised?" If yes, they were expecting something. Read each part aloud; the child says or draws, and you may write what the child says.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 3 ended on, from memory:
-
-> "You expect hundreds of things a day without noticing."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Hunt five routine expectations: doors, stairs, lights, the bell, the floor.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists five routine expectations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **Expecting At School**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Every day Freya the fox pulls her red wagon across the yard. The wheels turn and the wagon rolls. Freya never says anything about the wheels. If the opposite happened — the wheels did not turn — would Freya be surprised? What did Freya expect?" | Circles yes or no. Says or draws what Freya expected. |
 
-You may revise and resubmit this once.
+Would Freya be surprised? &nbsp; YES &nbsp; NO
+
+Freya expected: ______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Under Freya's wagon there is an old sticker. Freya has never looked at it. If the sticker peeled off, would Freya be surprised? What does that tell us?" | Circles yes or no and says what it tells us. |
+
+Would Freya be surprised? &nbsp; YES &nbsp; NO
+
+What it tells us (adult writes): ______________________________

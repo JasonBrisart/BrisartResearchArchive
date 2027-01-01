@@ -1,83 +1,72 @@
-# Lesson 2 Student Printout: What Was Actually Communicated? - Explain
+# Lesson 2 Printout — Scales Before Subtraction
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Which part of feedback is explicit?
+Hollis predicted 4. The club gave 6. What is the error? ______
 
-## What I think before the lesson
+Now the record: Hollis, an invented member of a public-speaking society, predicted the club would rate her speech **4 stars out of 5**. The club secretary logged the club's response as **warmth 6 on a 0–10 scale**.
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+Was the club's response above or below Hollis's prediction? ______ Why? ___________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **compatible scales**: two quantities are on compatible scales when they use the same units, range and direction, so subtracting them is meaningful.
+- **reverse-coded scale**: a scale on which a higher number means less of the quantity of interest (for example a "coldness" scale used for warmth).
 
-## Follow-along notes
+Check before you subtract: **same units? same range? same direction?**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Classroom conventions (not manuscript values):
+- **C1.** Warmth 0–10 (0 = coldest, 10 = warmest, 5 = neutral midpoint).
+- **C2.** Stars to warmth: (stars − 1) × 2.5.
 
-## Worked example : we do this together
+| Stars | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Warmth (C2) | 0 | 2.5 | 5 | 7.5 | 10 |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Mirror scale: warmth = 10 − coldness (only when the record states that the scales mirror each other).
 
-## Guided practice
+## Worked example — Hollis
 
+1. Check: units differ, ranges differ, direction same → not compatible.
+2. Convert the prediction (C2): (4 − 1) × 2.5 = 7.5.
+3. ε = F − F̂ = 6 − 7.5 = **−1.5**. The response was 1.5 below the prediction.
 
+Not this: 6 − 4 = +2 (mixed units; wrong size and wrong sign).
 
-### Example one
+## Practice — Tavi, a later sectional
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Tavi predicted **2 stars out of 5**. The orchestra manager logged the section's response as **warmth 4**.
 
-### Example two : this one is different
+| Question | Answer |
+|---|---|
+| Same units? | |
+| Same range? | |
+| Same direction? | |
+| Conversion declared | |
+| ε = F − F̂ | |
+| Above or below the prediction? | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Tavi, another sectional
 
-## My own work
+Tavi predicted **warmth 6** (0–10). The orchestra manager's form logged the section's response as **coldness 2** on a 0–10 coldness scale. The form states: coldness 0 = warmth 10 (the coldness scale is the warmth scale run backwards).
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Question | Answer |
+|---|---|
+| Same units? | |
+| Same range? | |
+| Same direction? | |
+| Conversion declared | |
+| ε = F − F̂ | |
+| Above or below the prediction? | |
 
-### My work is complete when
+What does the naive subtraction 2 − 6 say, and why is it wrong? ___________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+If you finish: what could you say about ε if the form had **not** stated that the scales mirror each other? ________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. A prediction of 5 stars meets observed warmth 7. Convert with C2 and compute ε. ____________________
+2. Convert coldness 7 (mirror scale) to warmth. ______

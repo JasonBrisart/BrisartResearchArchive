@@ -1,83 +1,84 @@
-# Lesson 13 Student Printout: Avoid Reconstructing the Prediction Afterward - Audit
+# Lesson 13 Printout — Putting Feedback on a Scale
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-How can hindsight change a record?
+Two volunteers wrote about the same visitor group at Mesa's door.
 
-## What I think before the lesson
+> Volunteer 1: "Really friendly."
+> Volunteer 2: "Quite friendly."
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+Do they agree? agree / disagree / can't tell
 
-## Words I need today
+Because: ______________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+**Mesa** is an invented greeter robot at the main door of the invented Harbour Science Museum. Two volunteers, observer A and observer B, record how each visitor group responds to Mesa's "Hello! Welcome to the museum."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Scale**: numbered steps for recording one kind of response.
+- **Anchor**: the description that fixes what a step means.
 
-## Worked example : we do this together
+**Warmth scale** (classroom convention, not a value from the manuscript)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Score | Anchor |
+|---|---|
+| 1 | walks past without stopping |
+| 2 | stops but says nothing |
+| 3 | short polite reply |
+| 4 | smiles and chats briefly |
+| 5 | laughs, asks a question and stays over a minute |
 
-## Guided practice
+- Write the score **and** the anchor words that match.
+- No matching anchor → "cannot score". No in-between scores.
+- A score records one moment's response, not the person.
 
+## Worked example
 
+**Fully worked.** "A family laughs at Mesa's hello, asks Mesa where the whale skeleton is, and stays about 2 minutes."
 
-### Example one
+| Anchor words for 5 | In the description? |
+|---|---|
+| laughs | yes: "laughs at Mesa's hello" |
+| asks a question | yes: "asks Mesa where the whale skeleton is" |
+| stays over a minute | yes: "about 2 minutes" |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Score: **5** (laughs; asks a question; stays about 2 minutes, over a minute).
 
-### Example two : this one is different
+**Partly completed.** "Two adults stop; one says 'Hi, robot!' and they walk on."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Matching anchor words: ______________________ Score: ___
 
-## My own work
+**Cannot be scored:** "A teenager seemed to really like Mesa." → *4.5* is wrong twice: "seemed to like" matches no anchor, and there is no 4.5.
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## Practice
 
-### My work is complete when
+**Part B.** Starter: "The description says ______, which matches anchor ___ (______)."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| # | Description | Anchor words that match | Score |
+|---|---|---|---|
+| G1 | A teenager walks past Mesa without slowing down. | | |
+| G2 | Two adults stop; one says "Hi, robot!" and they walk on. | | |
+| G3 | A boy stops in front of Mesa, stares at its screen and says nothing, then leaves. | | |
 
-## Compare with a partner
+## On your own
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Part C.**
 
-## What my work showed
+| # | Description | Anchor words that match | Score |
+|---|---|---|---|
+| I1 | A woman smiles at Mesa and chats with it about the weather for about 20 seconds. | | |
+| I2 | A grandfather stops, nods, and says "Thank you" when Mesa says hello. | | |
+| I3 | A man looks at his phone and walks past Mesa without stopping. Observer A notes: "probably in a hurry." | | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Where does observer A's note about I3 go in the record? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Score each with the anchor words, or write "cannot score".
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "A girl laughs, asks Mesa 'Can you dance?', and stays nearly 3 minutes." ______________
+2. "A couple stops in front of Mesa, looks at it, and says nothing." ______________
+3. "A visitor was charmed by Mesa." ______________

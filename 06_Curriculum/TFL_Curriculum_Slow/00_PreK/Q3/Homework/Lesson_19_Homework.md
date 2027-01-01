@@ -1,32 +1,16 @@
-# Lesson 19 Home Activity — Why Did That Stick
+# Lesson 19 Home Play — Two Paper Hearts
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "That is sticking. It kept going without you playing it."
+You need: two soft toys, one big and one small paper heart, and something wrapped in a tea towel or paper so only its shape shows (for example a wooden spoon).
 
-## 2. Do this together
+1. Both toys feel the shape and make the same guess: "A stick!"
+2. Give one toy the big heart ("this toy cares a lot about its guess") and the other the small heart.
+3. Play three short turns. The big-heart toy says "a stick!" every turn; the small-heart toy says it only on the first turn.
+4. Ask the child: "Which toy kept saying its guess?" and then: "Did the big heart change what that toy guessed?" (No — both guessed a stick.)
 
-Today in class: each child gives a reason for their own stuck item.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "It stuck because it mattered to you."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The hearts belong to the toys. There is nothing to write down.

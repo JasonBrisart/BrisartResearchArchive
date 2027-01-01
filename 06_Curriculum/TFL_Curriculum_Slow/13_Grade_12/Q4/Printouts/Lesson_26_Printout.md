@@ -1,228 +1,111 @@
-# Lesson 26 Student Printout — The Mock Defence
+# Lesson 26 Printout — The Strongest Case for Testing It
+**Grade 12** · Falsification and Scope · **Quarter 4** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Westmere Debating Society** debates the motion *TFL is not worth testing*. Two opening speeches:
 
----
+- **Proposer:** ‘TFL is not worth testing because it is obviously wrong: feelings just don't work like that.’
+- **Opposer:** ‘TFL is worth testing because its author says it is falsifiable, and that settles it.’
 
-## Today's question
+Would the serious supporters of each side sign their own speaker's sentence as their best case? Give one reason for each, and one sentence from the text that each speaker could have used instead.
 
-**The Mock Defence: students rehearse the defence against four roles?**
+| Speech | Would its own side sign it? Why? | Better sentence from the text (with section) |
+|---|---|---|
+| Proposer | | |
+| Opposer | | |
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Steelman** (recalled from Grade 9): the strongest version of the opposing case, one its supporters would sign.
 
-My first answer to today's question:
+**Weighing card** (course tool, not in either edition). Five moves, in order:
 
-____________________________________________________________
+1. **Steelman** — would each side's supporters sign its strongest point as written?
+2. **Locate** — is each point about testability, coherence, scope or status?
+3. **Clash** — do the two strongest points contradict each other, or can both be true?
+4. **Motion** — which point bears on the motion's exact words?
+5. **Bound** — say what the judgement does not show, and what would change it.
 
-____________________________________________________________
+No side is scored. The weighing and the bound are.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+**A steelman point (Core 4.6).** "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." (Core 4.6)
 
-____________________________________________________________
+What it lets a tester do: hold a defender to the rival comparison after a failed test.
 
-## Words I need today
+> ‘TFL is worth testing because the Core forbids the very adaptations a defender would need to escape a failed rival comparison (Core 4.6), so a locked test against a named rival (Core 4.5) can count against it.’ — Supporters of testing would sign this.
 
-**falsification condition** — a result that would be inconsistent with the claim.
+**Spoiled by one clause:**
 
-My own example: ____________________________________________________________
+> ‘… so a locked test against a named rival (Core 4.5) will show that TFL beats it.’ — A forecast of the result. Supporters of testing would not sign it: a test worth running has an open outcome.
 
-**circularity** — a claim built so that no result could contradict it.
+## Practice
 
-My own example: ____________________________________________________________
+### For-testing passage sheet
 
-**invalid application** — a use of the framework outside what it models.
+- Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint, and it does not require additional latent stages beyond these components."
+- Core 3.4: "If these conditions are removed, the resulting account no longer preserves TFL as described here."
+- Core 4.1: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+- Core 4.5: "TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts."
+- Core 4.6: (above, in the worked example)
+- Core 5.1: "Where neither of these remains visible, the notion loses its interpretive footing within the present account."
+- Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
+- Core 5.4: "It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes."
+- Core 6.1: "TFL is therefore best understood as a constrained, falsifiable component within a broader cognitive framework."
 
-My own example: ____________________________________________________________
+### Steelman grid
 
+| # | Point | Passage (section) | What it lets a tester do | Would supporters of testing sign it? |
+|---|---|---|---|---|
+| 1 | Declared variables and closure | | | |
+| 2 | Directional predictions under stated conditions | | | |
+| 3 | Named rivals | | | |
+| 4 | Forbidden adaptations | | | |
+| 5 | Stated limits | | | |
+| 6 | Self-description ("constrained, falsifiable") | | | |
 
-## Follow-along notes
+### Weighing the Westmere motion
 
-Last lesson ended on this sentence: "The gate check is the same one I will run."
+Strongest for-testing point (today): ____________________ Strongest point against (your Lesson 25 grid): ____________________
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence answering the scope referee's challenge directly.
-
-| Step | What I write |
+| Move | Your answer |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Locate | |
+| Clash | |
+| Motion | |
+| Bound | |
 
-Why this is a valid example:
+Judgement on the motion (class draft):
 
-____________________________________________________________
+______________________________________________________________________
 
-## Guided practice
+______________________________________________________________________
 
-### Example one
+## On your own
 
-The case: A recorded list of three unanswered questions.
+The invented **Garnet Hill Philosophy Society** debates the motion *The Exploratory Edition's predictions are not worth testing.* Write a weighed, bounded judgement of 120–150 words, using all five moves. Name the edition in every claim you make.
 
-What was there before: ____________________________________________________________
+Passage sheet for this motion:
 
-What happened: ____________________________________________________________
+- Exploratory 4.3: "Over time, transient self-referential simulations become durable components of self-concept."
+- Exploratory 4.4: "This predicts that vicarious exposure to an equivalent event measurably reduces recurrence of a matched simulation, in a manner distinguishable from mere forgetting or distraction."
+- Exploratory 4.6: "This predicts measurable convergence of expectation or affect within groups exposed to a shared ambiguous situation, beyond what independent, uncoupled loops would produce."
+- Exploratory 5.0: "The predictions stated in Section 4 — identity convergence under repeated self-referential confirmation, recurrence reduction through observational closure, group-level synchronization of expectation and affect, and simulation dominance under reduced contradiction input — define the framework's primary empirical program."
+- Exploratory Abstract: "TFL treats this recursive integration as the generative substrate of felt experience itself."
+- Core 5.4: TFL does not "on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience."
 
-How they relate: ____________________________________________________________
+______________________________________________________________________
 
-### Example two — this one is different
+______________________________________________________________________
 
-The case: A defence restating the design when challenged.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Present for eight minutes and defend for eight; record every unanswered question.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. On its own, is *Core 6.1 calls TFL constrained* a strong point for testing TFL? One sentence.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The questions you could not answer are your revision list."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 26 | Student Printout
+2. Add one bound to the judgement ‘The Core is worth testing.’

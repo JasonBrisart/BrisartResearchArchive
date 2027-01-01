@@ -1,79 +1,40 @@
-# Lesson 10 Homework — Where The Chain Came From
+# Lesson 10 Homework — The Long Jump
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 10 — Where The Chain Came From · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Our class rule (before the trace): row 1's Handed on comes from before the trace: write what the story says happened just before, or "? (the story does not say)". If the story shows an earlier moment, add it as row 0.
 
-Name: ______________________   Date set: ________   Due: ________
+**The story opens like this:**
 
----
+> Orla landed in the sand pit at the Fernhill Primary sports field. Before anyone had picked up the tape measure, she turned to the judge and smiled.
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 10 ended on, from memory:
+Using only the opening, what goes in row 1's Handed on?
 
-> "Your trace has a beginning. The chain does not."
+______________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Here is an earlier paragraph from the same story:**
 
-____________________________________________________________
+> On her run-up, Orla looked down at the white take-off board. Her take-off foot landed right on the board, not over the edge. "That jump will count," she thought.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Write row 0.
 
-Add two rows above the original first row, working backwards.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 0 | | | | | |
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (1 point)
 
-**Your teacher is looking for:** every student extends a trace backwards by two rows
+Write row 1's Handed on now.
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+## Task 4 (1 point)
 
-____________________________________________________________
+Why is row 1 not where Orla's chain began?
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Two Chains At Once**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

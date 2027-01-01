@@ -1,79 +1,22 @@
-# Lesson 29 Homework — Explaining The Guarantees
+# Lesson 29 Homework — Explaining the Gate Accurately
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Guarantees · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Kittiwake School science club (invented) has made a poster about TFL. Three of its sentences:
 
-Name: ______________________   Date set: ________   Due: ________
+> K1. TFL says an old expectation will always come back when the situation matches.
+> K2. TFL explains how long-term memories are stored.
+> K3. According to the Core, the belief prior works across cycles and is not a separate stage in each cycle.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Is K1 accurate or an overclaim? If it is an overclaim, write an accurate replacement sentence and name the section that settles it.
 
-Write the sentence Lesson 29 ended on, from memory:
+## Task 2 (2 points)
 
-> "The refusals surprise people more than the promises."
+Is K2 accurate or an overclaim? If it is an overclaim, write an accurate replacement sentence, and name the Core section that settles it.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Explain to a buddy; record the hardest question.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records the hardest question
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Designs**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Is K3 accurate or an overclaim? Give the section that supports your answer.

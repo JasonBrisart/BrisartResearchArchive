@@ -1,82 +1,63 @@
-# Lesson 16 Student Printout: A Reply Is Not an Ending - Review
+# Lesson 16 Printout — The Whole Conversation
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+> **For the adult.** The child does not read or write. Act each conversation once with the puppets before any card is touched. Story strip (classroom convention): boxes read left to right; "first" is the left box. Cards (classroom convention): nodding-head = yes; shaking-head = no; ear = "they heard, but did not say yes or no yet"; an action that gives what was asked = nodding head; a look alone = question card.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+[Picture: Momo the monkey on the low swing, turning to Tavi the tortoise — the last page of "The Swing Question" from Lesson 4.]
 
-## Words I need today
+"Momo asked, 'Will you push me on the swing?' The page ended. Today the story keeps going."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The adult says: "The ask goes first. Then whatever comes next, in order. The ear card goes on a not-yet reply; the nodding-head card goes on the answer, wherever it comes."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — Momo's swing, continued
 
-## Worked example : we do this together
+| Box 1 | Box 2 | Box 3 |
+|---|---|---|
+| S1 Momo asks Tavi: "Will you push me on the swing?" | S2 Tavi: "Let me put my bucket down." — ear | S3 Tavi puts his bucket down and pushes the swing — nodding head |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+"First Tavi replied. Then he answered yes by pushing."
 
-## Guided practice
+## Practice (together) — Rosa's helper
 
+Cards (shuffled on the table):
+- **R1** Rosa asks Pip: "Will you be my snack-stand helper?"
+- **R2** Pip: "Let me finish my tower."
+- **R3** Rosa sits on the bench and waits.
+- **R4** Pip puts the last block on his tower.
+- **R5** Pip walks to the stand and puts on the helper apron.
 
+| Box 1 | Box 2 | Box 3 | Box 4 | Box 5 |
+|---|---|---|---|---|
+| [card] | [card] [label] | [card] | [card] | [card] [label] |
 
-### Example one
+## On your own — Momo's kite
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Cards (shuffled):
+- **K1** Tavi asks Momo: "Can I fly your kite?"
+- **K2** Momo: "Let me tie the string."
+- **K3** Tavi waits on the bench.
+- **K4** Momo hands Tavi the kite.
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Box 1 | Box 2 | Box 3 | Box 4 |
+|---|---|---|---|
+| [card] | [card] [label] | [card] | [card] [label] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Cards (shuffled): **Y1** Rosa asks Tavi: "Will you wipe the table?" · **Y2** Tavi wipes the snack-stand table.
 
-## Carry forward
+| Box 1 | Box 2 |
+|---|---|
+| [card] | [card] [label] |
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Kite: order ____ ear on K2 ____ nod on K4 ____
+> Took the not-yet reply for the answer? ____
+> Exit ticket: 1 ____ 2 ____

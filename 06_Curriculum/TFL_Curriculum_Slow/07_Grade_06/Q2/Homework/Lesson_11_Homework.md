@@ -1,79 +1,32 @@
 # Lesson 11 Homework — Counting Windows
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 11 — Counting Windows · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two invented moments from Harbourtown:
+- At the junior tennis final, Kofi sprints from the umpire's chair to the net to collect a ball. The sprint takes **3 seconds**.
+- At the school play rehearsal, Tam stands in the dark waiting for the ‘lights up’ cue. The wait lasts **9 seconds**.
 
-Name: ______________________   Date set: ________   Due: ________
+Show your working: units first, then the division.
 
----
+## Task 1 — Count at 200 ms (2 points)
 
-## 1. Recall *(1 point)*
+Use one window = 200 ms (classroom convention, not a manuscript value).
 
-Write the sentence Lesson 11 ended on, from memory:
+Kofi's sprint: ______ ÷ ______ = ______ windows
 
-> "The numbers get large very fast."
+Tam's wait: ______ ÷ ______ = ______ windows
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Count at 250 ms (2 points)
 
-____________________________________________________________
+Another class uses one window = 250 ms (classroom convention, not a manuscript value).
 
-____________________________________________________________
+Kofi's sprint: ______ ÷ ______ = ______ windows
 
-## 2. The task *(2 points)*
+Tam's wait: ______ ÷ ______ = ______ windows
 
-Window estimates for five activities of different lengths, with arithmetic shown.
+## Task 3 — Which window? (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+At 200 ms, which window holds the moment 3.7 seconds into Tam's wait? Show the division.
 
-**Your teacher is looking for:** every student shows the arithmetic for five estimates
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Inside One Window**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

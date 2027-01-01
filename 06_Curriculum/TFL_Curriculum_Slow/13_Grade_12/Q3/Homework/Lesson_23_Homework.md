@@ -1,79 +1,29 @@
-# Lesson 23 Homework — Confirmatory And Exploratory
+# Lesson 23 Homework — Reviewing a Design
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 23 — Confirmatory And Exploratory · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 24.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Read Core 4.6 Scope of Empirical Specification again. One of its sentences lists what adaptations may change; another lists what they may not eliminate. Copy the sentence a team would cite to show that a change a reviewer requested is permitted, and the sentence a reviewer would cite to object that a change removes something every rendering of TFL must keep.
 
-## 1. Recall *(1 point)*
+## Team Grebe's plan (invented)
 
-Write the sentence Lesson 23 ended on, from memory:
+> **Team Grebe — Tidemark reading task — plan (undated)**
+> 1. Target claim (Core 4.2, Simulation constraint): "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+> 2. Participants: 20 invented participants, two groups of 10.
+> 3. Building the prior: over 24 trials, the strong-prior group sees the tide rising on 21; the weak-prior group on 13.
+> 4. Test: 10 tide-gauge pictures, shown clearly to both groups; each participant says whether each gauge shows the tide rising or falling.
+> 5. Measure: the number of gauges read as "rising" (0–10).
+> 6. Decision rule: condition met if the strong-prior group reads no more than 10% more gauges as rising than the weak-prior group.
+> 7. Exclusions: readings are counted only for participants the session leader judges to have understood the task.
 
-> "Prespecify the confirmatory test, label everything else, report both."
+## Task 2 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write a one-sentence summary of what the plan tests and how. Then write **two major points**, each with its location, why it matters, and a requested change.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Mark every planned analysis as confirmatory or exploratory before any data exist.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every planned analysis is marked in advance
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Capstone Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write **one minor point**, with its location and a requested change.

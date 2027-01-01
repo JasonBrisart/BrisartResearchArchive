@@ -1,228 +1,105 @@
-# Lesson 2 Student Printout — What Falsification Requires
+# Lesson 2 Printout — Four Tests for a Condition
+**Grade 12** · Falsification and Scope · **Quarter 1** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Saltcote Weather Station (invented) claims: **‘On mornings with dawn fog, the fog clears by 10:00 whenever the 08:00 wind speed is at least 15 km/h.’**
 
----
+Write one observation that would show this claim wrong.
 
-## Today's question
+________________________________________________
 
-**What Falsification Requires: students state the four requirements of a falsification condition?**
+## Key idea
 
-## What I think before the lesson
+**The four tests** (course tool, not in either edition). A falsification condition passes the four tests if it is:
 
-Answer this **before** your teacher explains anything.
+1. **in advance** — written before results are seen;
+2. **observable** — it names something a record could show;
+3. **producible** — the planned design could actually produce it;
+4. **inconsistent** — the claim, as written, forbids it under the stated conditions.
 
-My first answer to today's question:
+A claim of the form *whenever A, B* forbids only **A and not-B**. It says nothing about mornings without A.
 
-____________________________________________________________
+| | B: cleared by 10:00 | not B: still fog at 10:00 |
+|---|---|---|
+| **A:** dawn fog, 08:00 wind at least 15 km/h | allowed | **forbidden** |
+| **not A:** dawn fog, 08:00 wind under 15 km/h | allowed | allowed |
 
-____________________________________________________________
+## The station's records
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The season plan, dated **28 April** (before the first morning of the season), keeps three records every morning:
 
-Why:
+- the **06:00 visibility reading** (the station calls it *dawn fog* when visibility is under 1 km);
+- the **08:00 wind speed**;
+- the **10:00 visibility reading**.
 
-____________________________________________________________
+The station keeps **no** camera images. Candidates (1)–(3) and (5)–(8) were written in the season plan; candidate (4) was written on **3 July**, after its writer had read the June log.
 
-## Words I need today
-
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Argue against it as well as you argue for it. That is the year."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A condition naming a specific observation with controls.
-
-| Step | What I write |
+| # | Candidate condition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (1) | ‘On a morning with dawn fog and an 08:00 wind of 18 km/h, the 10:00 visibility reading is still under 1 km.’ |
+| (2) | ‘Fog that has not cleared yet.’ |
+| (3) | ‘On a morning with dawn fog and an 08:00 wind of 10 km/h, the 10:00 visibility reading is still under 1 km.’ |
+| (4) | ‘On two or more June mornings with dawn fog and an 08:00 wind of at least 15 km/h, the 10:00 visibility was under 1 km.’ |
+| (5) | ‘On a calm morning (08:00 wind 4 km/h) with dawn fog, the fog has cleared by 10:00.’ |
+| (6) | ‘The fog chose to stay past 10:00.’ |
+| (7) | ‘On a morning with dawn fog and an 08:00 wind of 20 km/h, the 10:00 camera image of the harbour mouth shows fog.’ |
+| (8) | ‘The condition is met if, on any morning of the season with dawn fog and an 08:00 wind of at least 15 km/h, the 10:00 visibility reading is under 1 km.’ |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
+| Test | Candidate (1) | Candidate (3) |
+|---|---|---|
+| In advance | yes — season plan, 28 April | yes |
+| Observable | yes — three named readings | yes |
+| Producible | yes — all three are kept every morning | yes |
+| Inconsistent | yes — 18 km/h is at least 15: A and not-B | **no** — 10 km/h is under 15: not-A, which the claim does not cover |
+| **Result** | **passes all four** | **fails inconsistent** |
 
-## Guided practice
+**Non-example.** Candidate (5) feels like strong evidence against the claim, but it sits in the *not A, B* cell: "whenever" makes strong wind enough to clear fog, not the only thing that does. It fails **inconsistent**.
 
-### Example one
+## Practice
 
-The case: A condition stated before any data collection.
+For each candidate, name every test it fails (or write "passes all four") with the reason. Then repair each failing candidate so it passes.
 
-What was there before: ____________________________________________________________
+| # | Tests failed, and why | Repair |
+|---|---|---|
+| (2) | | |
+| (4) | | |
+| (6) | | |
+| (7) | | |
+| (8) | | |
 
-What happened: ____________________________________________________________
+## On your own
 
-How they relate: ____________________________________________________________
+The Saltcote bus company (invented) claims: **‘The 17:40 Saltcote bus reaches the quay before the 18:20 ferry departs whenever it leaves the depot on time.’**
 
-### Example two — this one is different
+Three logs exist: the **depot gate log** (time each bus leaves), the **quay stop log** (time each bus arrives) and the **harbour office log** (the actual departure time of each sailing).
 
-The case: A condition reading: if we find no support for the claim.
+(a) The claim does not define ‘on time’ or ‘before the 18:20 ferry departs’. Write the reading you will use for each, with a reason.
 
-Is this an example of today's idea?    YES  /  NO
+________________________________________________
 
-What is missing:
+________________________________________________
 
-____________________________________________________________
+(b) Write two conditions that pass all four tests.
 
-What would have to change for it to count:
+________________________________________________
 
-____________________________________________________________
+________________________________________________
 
-## My own work
+________________________________________________
 
-**Instructions.** Write four falsification conditions, one per framework claim.
+(c) Write one condition that fails exactly one test, and name the test.
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The invented claim: ‘Whenever the Saltcote harbour gate is shut, no boat enters the inner basin.’
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Notice the controls. Without them an alternative explains it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 2 | Student Printout
+1. Which test does ‘a boat enters the inner basin while the gate is open’ fail? ____________
+2. Which test does ‘the basin will not look right after the gate shuts’ fail? ____________
+3. ‘A boat enters the inner basin while the gate is shut’ is written into the harbour's plan, but the harbour keeps no record of when the gate is shut. Which test fails? ____________

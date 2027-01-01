@@ -1,214 +1,88 @@
-# Lesson 26 Student Printout — One Part Changes Everything
+# Lesson 26 Printout — Change One Part
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
----
-
-## Today's question
-
-**One Part Changes Everything: students test what happens when each part is varied?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "One part changed and the whole moment changed with it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Varying only the remembering and describing the resulting moment.
-
-| Step | What I write |
+| Base card | Mr Okafor |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 Who and when | Mr Okafor, Wednesday 7:30, at the oven in Crumb & Co., when the oven bell rings |
+| 2 Noticed | the oven bell ringing at 12 minutes |
+| 3 Remembered | ordinary rolls take 12 minutes |
+| 4 Expected | golden rolls on the tray |
+| 5 Right now | "Rolls are ready — out they come." |
 
-Why this is a valid example:
+Only line 2 changes to: **a burning smell from the oven, before the bell**.
 
-____________________________________________________________
+What would Mr Okafor's right now be? ______________________________________
 
-## Guided practice
+## Key idea
 
-### Example one
+**Our class rule for a what-if card:** Change one line. Copy the other lines word for word. Rewrite line 5 so it combines the new set.
 
-The case: Varying only the noticing and describing the difference.
+If only one line is different, that line made line 5 different. If two lines change at once, we cannot tell which one did it.
 
-What was there before: ____________________________________________________________
+**Support still counts.** A what-if line is our change, so it has no support from the story. The copied lines keep their grades. A weak line can be tested with a what-if: does line 5 still fit what the character did next? An action that fits is still only a hint, so the line stays weak. Strong needs the story's own words or a record.
 
-What happened: ____________________________________________________________
+## Worked example
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Varying two parts and reporting one combined result.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three thought experiments, one per part, each with the resulting moment.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Base card | What-if A: change line 2 | What-if B: change line 3 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Mr Okafor, Wednesday 7:30, when the oven bell rings | same | same |
+| 2 Noticed | the oven bell ringing at 12 minutes | **a burning smell from the oven, before the bell** | the oven bell ringing at 12 minutes |
+| 3 Remembered | ordinary rolls take 12 minutes | ordinary rolls take 12 minutes | **today's tray is big rolls, which take 20 minutes** |
+| 4 Expected | golden rolls on the tray | golden rolls on the tray | golden rolls on the tray |
+| 5 Right now | "Rolls are ready — out they come." | "Burning — out now, while they're still golden!" | "Bell's early — leave them in till they're golden." |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this (what-if C):** line 2 changed to the burning smell **and** line 3 changed to the big rolls. Line 5 changed — but was it the smell or the 20 minutes? We cannot tell.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+Change only line 4 of Mr Okafor's base card to: **the tray will stick to the oven shelf**.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| What-if D | Mr Okafor |
+|---|---|
+| 1 Who and when | (copy) |
+| 2 Noticed | (copy) |
+| 3 Remembered | (copy) |
+| 4 Expected | the tray will stick to the oven shelf |
+| 5 Right now | (use the bell, the 12 minutes and the sticking tray in one thing) |
 
-____________________________________________________________
+Which line made line 5 different from the base card? ______
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Hazel is the adult volunteer at the Brookfield community garden. The garden tap is off on Mondays.
 
-## Compare with a partner
+Monday, 9:00. Hazel picks up the watering can at bed 4. The can is empty. She knows the garden tap is off on Mondays. She glances at the water butt by the shed. "Empty can on a tap-off Monday — fetch water from the butt," she thinks.
 
-My partner's idea:
+| Base card | Hazel | Support | Grade |
+|---|---|---|---|
+| 1 Who and when | Hazel, Monday 9:00, at bed 4, when she picks up the watering can | "Monday, 9:00." | — |
+| 2 Noticed | the watering can is empty | "The can is empty." | strong |
+| 3 Remembered | the garden tap is off on Mondays | "She knows the garden tap is off on Mondays." | strong |
+| 4 Expected | she will have to fetch water from the water butt | "She glances at the water butt by the shed." | weak |
+| 5 Right now | "Empty can on a tap-off Monday — fetch water from the butt." | her thought | strong |
 
-____________________________________________________________
+Change one line in each what-if card. Copy the other lines word for word. Rewrite line 5.
 
-The strongest difference between our answers:
+| | What-if A: line 2 becomes "the watering can is full to the top" | What-if B: line 3 becomes "the garden tap was mended and now runs every day" | What-if C: line 4 becomes "she will have to leave bed 4 dry today" |
+|---|---|---|---|
+| 1 Who and when | | | |
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 4 Expected | | | |
+| 5 Right now | | | |
+| Which line made line 5 different? | | | |
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Next, Hazel walks to the water butt and fills the can. Which line 5 fits what she did: the base card's or what-if C's? ______________ Is line 4 now strong? Why? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Sam's base card at the Wednesday dress rehearsal of "The Lost Lantern": 1 Sam, Wednesday evening, backstage, when the stage lights dim · 2 the stage lights dimming · 3 the lights dim just before Act 2 · 4 the actors will walk on · 5 "Act 2 — lantern ready!"
 
-____________________________________________________________
+1. A what-if card changes only line 3. Which lines are copied word for word? ______________
+2. Another what-if card changes line 2 **and** line 4. Can it tell us what the new line 2 does to line 5? Why?
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The parts are not independent of each other."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 26 | Student Printout
+______________________________________________

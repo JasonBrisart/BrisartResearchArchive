@@ -1,79 +1,29 @@
-# Session 4 Homework — Persistence Criterion And Sampling
+# Session 4 Homework — The Choices the Core Leaves Open
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
-**Follows:** Session 4 — Persistence Criterion And Sampling · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset BR-4 (a study team's reanalysis; invented).** The team re-scores time-stamped Bell Rope recordings from 52 participants. Probes every 15 seconds — a study convention — four per trial. Effect = bonus-minus-ordinary mean persistence run, in probes. The team's usual answer window is 5 seconds; the reanalysis also uses 10 seconds. The 5-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules in use (Convention 4): "Strict: only a probe naming the same predicted outcome counts as a match. Lenient: a probe naming the same event with a different or unspecified outcome also counts. Both are study conventions." Persistence run = consecutive matched probes from the first; a run below the threshold scores 0. Convention 7: ‘Significant’ means p < .05 two-sided in that cell; the conclusion is stated conditioned on the decisive choice.
 
----
+| Window | Strict, ≥ 2 | Strict, ≥ 3 | Lenient, ≥ 2 | Lenient, ≥ 3 |
+|---|---|---|---|---|
+| 5 s | .36 (p .01) | .11 (p .38) | .42 (p .004) | .15 (p .24) |
+| 10 s | .40 (p .006) | .13 (p .30) | .45 (p .002) | .17 (p .18) |
 
-## 1. Recall *(1 point)*
+## Task 1 — Reading the grid (3 points)
 
-Write the sentence Session 4 ended on, from memory:
+Mark the significant cells. For each of the three choices (window, rule, threshold), list the pairs of cells that differ in that choice only and say how many flip across p < .05. Name the decisive choice.
 
-> "Your sampling interval sets a floor on what you can see."
+## Task 2 — The conditioned claim (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the claim the team may make, conditioned on the decisive choice. Then give one interpretation of what the dependence on this choice could mean for the bonus effect, with its reason.
 
-____________________________________________________________
+## Task 3 — Why the manuscripts cannot settle it (2 points)
 
-____________________________________________________________
+Explain, quoting the relevant Core 2.5 words, why neither edition can tell the team which setting of the decisive choice is right. Distinguish the study's setting from the parameter the Core names.
 
-## 2. The task *(2 points)*
+## Task 4 — What the grid did not vary (2 points)
 
-Complete both specifications and name one way the criterion could be adjusted post hoc.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a post-hoc vulnerability and what prevents it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 5 is **Matching Claim Scale To Resolution**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name two open choices that BR-4 held fixed and say what that means for how far the conditioned claim reaches.

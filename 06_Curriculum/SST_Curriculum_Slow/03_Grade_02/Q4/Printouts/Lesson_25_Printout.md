@@ -1,82 +1,54 @@
-# Lesson 25 Student Printout: A Job for This Game - Record
+# Lesson 25 Printout — A Job Brings Its Expectations
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+*The adult reads every row aloud and acts each game. You fill the tables, circle marks and say the frame.*
 
-## What I think before the lesson
+## Part A — Opening problem
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+Pip has a shopkeeper badge and a goalkeeper badge. Say the Grade 1 frame for each: "In the ___ game, Pip is the ___."
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **game job** is the part a character plays in one game.
 
-## Follow-along notes
+A job comes with what the character **expects the others to do** — in that game.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Frame: "In the ___ game, ___ is the ___, so ___ expects ___."
 
-## Worked example : we do this together
+Check a response only along its own row.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Part B — Worked example: Hazel's three games
 
-## Guided practice
+| Game | Hazel's job | So Hazel expects the others to… | Response shown | Match? |
+|---|---|---|---|---|
+| pretend bus | bus driver | show a ticket when they get on | Pip showed his ticket. | match |
+| pretend library | librarian | use quiet voices | Moss shouted, "Found it!" | not a match |
+| hide-and-seek | seeker | stay hidden until they are found | Pip ran out before Hazel found him. | not a match |
 
+## Part C — Practice: Pip's three games
 
+| Game | Pip's job | So Pip expects the others to… | Response shown | Match? (circle) |
+|---|---|---|---|---|
+| pretend shop | shopkeeper | | Moss paid with a pretend coin. | match · not a match |
+| walking to the library | line leader | | Hazel walked ahead of him. | match · not a match |
+| football | goalkeeper | | Moss passed it back when he called "Mine!" | match · not a match |
 
-### Example one
+Say it: "In the ___ game, Pip is the ___, so Pip expects ___. The response was ___: (a match / not a match)."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Part D — On your own: Moss's three games
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Game | Moss's job | So Moss expects the others to… | Response shown | Match? (circle) |
+|---|---|---|---|---|
+| pretend café | waiter | | Pip ordered a pretend pancake from the menu. | match · not a match |
+| pretend road | crossing guard | | Hazel walked across while the STOP sign was up. | match · not a match |
+| relay race | team captain | | Pip passed the baton to the next runner. | match · not a match |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+In the pretend vet game, Hazel is the vet, so she expects the pet owners to bring their pets to the table. Moss brought her toy cat to the table.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: match · not a match
+2. In the pretend shop game, Hazel is a customer. Does "bring pets to the table" belong in the shop game? yes · no

@@ -1,83 +1,79 @@
-# Lesson 17 Student Printout: One Character, Different Contexts - Record
+# Lesson 17 Printout — What Is a Role?
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> Wednesday, 3:30 pm, Kettle Square Library: Tobias sat in the big reading chair and read *Pond Tales* aloud.
+> Saturday, 9:30 am, Saturday Market: Tobias sold a green stone at the Painted Stones table.
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+Is Tobias a reader or a seller? ______________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- A **setting** is where and when something happens.
+- A **role** is the job or part a character has in one setting.
+- **Role sentence (classroom convention, not from SST):** "In [setting], [name] is the [role]."
+- Every role needs a story line that shows it. If a character is not on a setting's page, write **not in this setting**.
 
-## Follow-along notes
+## Story pages — Week 1 in Kettle Square
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Page 1 — Wednesday Story Hour (3:30–4:00 pm, Kettle Square Library)**
+1. At 3:30, Mr Lark rang the little library bell and the four ducklings sat on the rug.
+2. Tobias sat in the big reading chair and read the first page of *Pond Tales* aloud.
+3. Mr Lark held up the pictures after each page.
 
-## Worked example : we do this together
+**Page 2 — Thursday Drum Class (4:00–4:45 pm, Kettle Square Hall)**
+4. Before 4:00, Tobias carried the six drums out of the cupboard and set them in a circle.
+5. Ms Quill played a beat and said, "Beginners, copy me."
+6. Juniper copied the beat on the small drum.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Page 3 — Saturday Market (Kettle Square)**
+7. At stall 4, Juniper poured lemonade and took the coins.
+8. Dot sat beside her and wrote each sale in the market notebook.
+9. At the Painted Stones table, Tobias sold a green stone.
 
-## Guided practice
+**Page 4 — Sunday Kestrels practice (10:00–11:00 am, Kettle Square Park)**
+10. Juniper stood in the goal and caught the ball.
+11. Dot wrote the score on the scoreboard: 1–0.
+12. Mr Bramble blew his whistle at 11:00.
 
+## Worked example
 
+Page 1: Tobias reads the book to the others (line 2).
 
-### Example one
+**In Wednesday Story Hour, Tobias is the reader (line 2).**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Juniper and Dot are not on page 1 → **not in this setting**.
 
-### Example two : this one is different
+Not a role sentence: "Tobias is the reader." (Where? When? The setting is missing.)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice — the role chart
 
-## My own work
+Write a role and a line number in each box, or "not in this setting".
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| | Wednesday Story Hour | Thursday Drum Class | Saturday Market | Sunday Kestrels |
+|---|---|---|---|---|
+| **Tobias** | reader (line 2) | | | |
+| **Juniper** | | | | |
+| **Dot** | | | | |
 
-### My work is complete when
+In ______________________, Tobias is the ______________________ (line ___).
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Finish the Juniper and Dot rows. Then write one role sentence for each.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+In ______________________, Juniper is the ______________________ (line ___).
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+In ______________________, Dot is the ______________________ (line ___).
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. "Thursday, 4:45 pm, Kettle Square Hall: Tobias put the six drums back in the cupboard." Write a role sentence for Tobias.
 
-## Carry forward
+______________________________________________________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. A friend wrote: "Juniper is the goalkeeper." What part of a role sentence is missing? ______________________

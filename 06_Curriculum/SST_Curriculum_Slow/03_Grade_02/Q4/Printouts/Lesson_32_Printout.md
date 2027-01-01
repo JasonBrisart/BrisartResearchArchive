@@ -1,82 +1,31 @@
-# Lesson 32 Student Printout: A Careful Story Ending - Review
+# Lesson 32 Printout — Final Set-Up Sheet: The Item 5 Flaps
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+*For the adult: prepare one set per child before Lesson 32. Every other picture the final needs is printed on the final paper itself; this sheet holds only the two paper flaps for item 5. Nothing on this sheet is scored.*
 
-## What I think before the lesson
+## Flap B — for item 5, picture (b)
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+| ✂ Flap B (plain card) |
+|---|
+| Tape it **all the way round** over the boat in picture (b). It is never lifted: the clock at half past 2 stays visible beside it. |
 
-## Words I need today
+## Flap C — for item 5, picture (c)
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| ✂ Flap C (plain card) | Under flap C |
+|---|---|
+| Tape it **along the top edge only**, over the clock in picture (c), so a child can lift it. The band in hats stays visible beside it. | Before taping, draw or stick a clock showing **4 o'clock** in the space the flap covers. |
 
-## Follow-along notes
+## Check before the lesson
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| On each child's paper | ✓ |
+|---|---|
+| Flap B taped all round over the boat in item 5 (b) | |
+| Flap C taped along the top over the clock in item 5 (c); 4 o'clock underneath | |
+| Name written on the paper | |
 
-## Worked example : we do this together
-
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
-
-## Guided practice
-
-
-
-### Example one
-
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
-
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult notes | |
+|---|---|
+| Papers prepared (number) | |

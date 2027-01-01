@@ -1,37 +1,28 @@
-# Lesson 1 Homework: State the Prediction - Record
+# Lesson 1 Homework — Captain Barnaby's Boat Trip
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Captain Barnaby the pelican takes visitors on a boat trip. Before the boat leaves the harbour, he says some sentences.
 
-## 1. Recall *(1 point)*
+Use the two questions from class. Is the sentence about something that will happen? If not, write **Neither**. If it is, does the captain say what he **thinks** will happen (**Expect**) or what he **wants** (**Hope**)?
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Sort the sentences (3 points)
 
-## 2. The task *(2 points)*
+Write **Expect**, **Hope** or **Neither** for each sentence.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Captain Barnaby says | Expect, Hope or Neither? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "I think the boat will reach Seal Island at 10:30." | |
+| "I hope the sea stays calm." | |
+| "My boat is called the Blue Gull." | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Find the expectation (2 points)
 
+Captain Barnaby also says, "I hope the dolphins jump today." Which sentence below is an **expectation** about the dolphins? Circle it (1 point). Then finish the sentence to say why (1 point).
+
+(A) "I want the dolphins to come close."
+(B) "I think the dolphins will swim beside the boat at the reef."
+
+I chose ___ because ________________________________________________.

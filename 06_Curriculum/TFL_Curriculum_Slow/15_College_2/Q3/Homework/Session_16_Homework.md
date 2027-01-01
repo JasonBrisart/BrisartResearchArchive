@@ -1,79 +1,22 @@
 # Session 16 Homework — The Measurement Critique
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 16 — The Measurement Critique · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Quarrendon methods excerpt (invented).** Read the excerpt. Sentences are lettered.
 
-Name: ______________________   Date set: ________   Due: ________
+> (A) We tested whether higher intensity at encoding keeps the footbridge-light expectation active across more probes. Participants watched 16 clips of a pedestrian footbridge whose warning light was about to change; each clip stopped before the change and the participant typed, into a sealed form, what the light would do next. Intensity was rated 1–7 at encoding by a research assistant who did not code probes. (B) To make sure everyone was alert, all participants did two minutes of step exercise before the encoding block; afterwards, eight probes (one every 30 seconds) asked what they were thinking about, and only footbridge content was coded. (C) Our codebook had two codes, Match and No match; responses such as "something will change" were coded Match, because they refer to the light. (D) Because some participants mistyped, the sealed forms were reopened after each clip's outcome was shown so participants could correct typos.
 
----
+Use the critique chain: claim → construct → operation → threat → consequence → repair.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Session 16 ended on, from memory:
+State Quarrendon's claim as the authors state it, and name the TFL construct(s) it concerns with a Core section for each.
 
-> "Critique the measurement, not the framework. Different jobs."
+## Task 2 (6 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Sentences B, C and D each contain a threat. For each one: name the threat and quote the words that show it (1 point), then give its consequence for the claim and a specific repair (1 point).
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Produce a written critique naming at least six specific measurement failures.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every critique names at least six specific failures
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 17 is **What The Study Could Legitimately Claim**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Suppose two of the three threats are repaired. Which remaining threat would leave the claim most exposed, and why?

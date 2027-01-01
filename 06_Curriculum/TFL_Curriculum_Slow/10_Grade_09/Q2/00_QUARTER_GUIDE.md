@@ -1,108 +1,68 @@
-# Quarter 2 — Build
+# Quarter 2 Guide — Closure and the Trace
+**Grade 9** · The Formal System · **Quarter 2** · **8 lessons of 50 minutes**
 
-**Grade 9** · The Formal System
-**Lessons 9–16** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Students first locate TFL's closure commitment in the Core and the Exploratory Edition and check explanations against it (Lesson 9). They test proposed extra factors for absorption into the declared variables and the belief prior (Lesson 10), then show by calculation that a free extra term lets a model fit any record, so it can no longer be contradicted (Lesson 11). They weigh whether closure's boundary conditions are principled or convenient and write a bounded verdict (Lesson 12). The classroom model then gains a persistence threshold and a release rule, both labelled as classroom conventions. Students trace five cycles (Lesson 13), find and cite rule breaks in a flawed trace (Lesson 14), repair it and follow carried errors (Lesson 15), and turn a correct trace into a bounded conclusion (Lesson 16). Through the quarter they keep three things apart: what the Core says, what the classroom model adds, and what neither says.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_09_Variable_Closure.md` | Lesson 9 — Variable Closure |
-| `Lesson_10_The_Absorption_Exercise.md` | Lesson 10 — The Absorption Exercise |
-| `Lesson_11_The_Cost_Of_Adding.md` | Lesson 11 — The Cost Of Adding |
-| `Lesson_12_Closure_Versus_Convenience.md` | Lesson 12 — Closure Versus Convenience |
-| `Lesson_13_Tracing_With_The_Relation.md` | Lesson 13 — Tracing With The Relation |
-| `Lesson_14_Breaking_A_Trace.md` | Lesson 14 — Breaking A Trace |
-| `Lesson_15_Repairing_A_Trace.md` | Lesson 15 — Repairing A Trace |
-| `Lesson_16_The_Closure_Review.md` | Lesson 16 — The Closure Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
-
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 9 | `Lesson_09_Variable_Closure.md` | Variable Closure | `Printouts/Lesson_09_Printout.md` | `Homework/Lesson_09_Homework.md` |
-| 10 | `Lesson_10_The_Absorption_Exercise.md` | The Absorption Exercise | `Printouts/Lesson_10_Printout.md` | `Homework/Lesson_10_Homework.md` |
-| 11 | `Lesson_11_The_Cost_Of_Adding.md` | The Cost Of Adding | `Printouts/Lesson_11_Printout.md` | `Homework/Lesson_11_Homework.md` |
-| 12 | `Lesson_12_Closure_Versus_Convenience.md` | Closure Versus Convenience | `Printouts/Lesson_12_Printout.md` | `Homework/Lesson_12_Homework.md` |
-| 13 | `Lesson_13_Tracing_With_The_Relation.md` | Tracing With The Relation | `Printouts/Lesson_13_Printout.md` | `Homework/Lesson_13_Homework.md` |
-| 14 | `Lesson_14_Breaking_A_Trace.md` | Breaking A Trace | `Printouts/Lesson_14_Printout.md` | `Homework/Lesson_14_Homework.md` |
-| 15 | `Lesson_15_Repairing_A_Trace.md` | Repairing A Trace | `Printouts/Lesson_15_Printout.md` | `Homework/Lesson_15_Homework.md` |
-| 16 | `Lesson_16_The_Closure_Review.md` | The Closure Review | `Printouts/Lesson_16_Printout.md` | `Homework/Lesson_16_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q2_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_09_Printout.md` |
-| 3 | Teach Lesson 9: Variable Closure | `Lesson_09_Variable_Closure.md` |
-| 4 | Decide on homework | `Homework/Lesson_09_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_10_Printout.md` |
-| 6 | Teach Lesson 10: The Absorption Exercise | `Lesson_10_The_Absorption_Exercise.md` |
-| 7 | Decide on homework | `Homework/Lesson_10_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_11_Printout.md` |
-| 9 | Teach Lesson 11: The Cost Of Adding | `Lesson_11_The_Cost_Of_Adding.md` |
-| 10 | Decide on homework | `Homework/Lesson_11_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_12_Printout.md` |
-| 12 | Teach Lesson 12: Closure Versus Convenience | `Lesson_12_Closure_Versus_Convenience.md` |
-| 13 | Decide on homework | `Homework/Lesson_12_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q2_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_13_Printout.md` |
-| 16 | Teach Lesson 13: Tracing With The Relation | `Lesson_13_Tracing_With_The_Relation.md` |
-| 17 | Decide on homework | `Homework/Lesson_13_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_14_Printout.md` |
-| 19 | Teach Lesson 14: Breaking A Trace | `Lesson_14_Breaking_A_Trace.md` |
-| 20 | Decide on homework | `Homework/Lesson_14_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_15_Printout.md` |
-| 22 | Teach Lesson 15: Repairing A Trace | `Lesson_15_Repairing_A_Trace.md` |
-| 23 | Decide on homework | `Homework/Lesson_15_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_16_Printout.md` |
-| 25 | Teach Lesson 16: The Closure Review | `Lesson_16_The_Closure_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_16_Homework.md` |
-| 27 | Collect the project | `Project/Q2_Project.md` |
-| 28 | **Quarter 2 test** | `Test/Q2_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [Lesson 9 — Variable Closure](Lesson_09_Variable_Closure.md) | What exactly does the closure commitment say, and what does it not say? | The closure checklist; four closure statements across two editions; added variable vs latent stage; closure as a claim about the model, not the world |
+| [Lesson 10 — Absorb or Add](Lesson_10_Absorb_Or_Add.md) | Can a proposed new factor be expressed through what is already declared? | The absorption test with three verdicts; mappings must respect the Core 2.1 definitions |
+| [Lesson 11 — What an Extra Variable Costs](Lesson_11_What_An_Extra_Variable_Costs.md) | What does a model lose if a free extra variable is allowed? | Solving for a free term; testable claim; testability and closure as separate checks |
+| [Lesson 12 — Principled or Convenient?](Lesson_12_Principled_Or_Convenient.md) | Is closure a principled limit or a convenient way of dodging awkward cases? | Core 3.4 boundary conditions; three classroom criteria; the classroom identifiability test; a two-sided bounded verdict |
+| [Lesson 13 — Tracing Five Cycles](Lesson_13_Tracing_Five_Cycles.md) | How does the classroom model carry a state and a simulation across cycles? | Rules T1–T3; persistence threshold 5 and release rule as conventions (source tension 2); first multi-cycle trace |
+| [Lesson 14 — Find the Broken Rule](Lesson_14_Find_The_Broken_Rule.md) | Where does a flawed trace break the rules, and which rule exactly? | Auditing a trace; rule break vs a value following from an earlier error; Core commitments vs conventions |
+| [Lesson 15 — Repair and Re-run](Lesson_15_Repair_And_Rerun.md) | How far does an early error travel, and which errors change the result? | Carried error; partial repairs; a final value cannot certify a trace |
+| [Lesson 16 — What a Trace Can Show](Lesson_16_What_A_Trace_Can_Show.md) | What can we honestly conclude from a trace? | Four checks for a statement; ranking overclaims; bounded conclusion vs empty caution |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quiz | After Lesson 12, in its own short period | 15 minutes | 20 | [Q2 Quiz](Quiz/Q2_Quiz.md) | [Q2 Quiz Key](Quiz/Q2_Quiz_KEY.md) |
+| Test | After Lesson 16, in its own period | 50 minutes | 46 | [Q2 Test](Test/Q2_Test.md) | [Q2 Test Key](Test/Q2_Test_KEY.md) |
+| Project — Trace, Vary, Audit | Set in Lesson 9; due after Lesson 16, before the test | Home and class work across the quarter | 25 | [Q2 Project](Project/Q2_Project.md) | [Q2 Project Rubric](Project/Q2_Project_RUBRIC.md) |
+| Homework | After every lesson | About 25 minutes each | 5 each | Linked from each lesson | Answers in each lesson's Homework notes |
 
-**Lesson 13 — Tracing With The Relation.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Reading
 
-## Do not move on until
+Teachers read these sections in full before the quarter; students meet them as quotations printed on the printouts.
 
-- **Lesson 9:** every student names a falsifiability cost for at least two proposals
-- **Lesson 10:** every student marks at least one as partly and justifies it
-- **Lesson 11:** every student names an absorbed result for at least two proposals
-- **Lesson 12:** every student tests three excluded variables
-- **Lesson 13:** every student has specific inheritance in cycles two to five
-- **Lesson 14:** every student cites the propagation rule rather than noting a gap
-- **Lesson 15:** every student repairs and classifies four traces
-- **Lesson 16:** the class handles at least seven of ten correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | Why |
 |---|---|---|
-| 9 | treat closure as stubbornness | Run the cost argument concretely with their own proposed variable. |
-| 10 | force every variable into full absorption | Praise partial answers: partly is accurate for attention. |
-| 11 | state the cost abstractly | Require the specific absorbed result, named. |
-| 12 | accept either position without testing | Require the test: name the excluded variable that threatens the gating claim. |
-| 13 | produce five well-written independent cycles | Cover all columns but the carried-in one and ask what remains. |
-| 14 | say only that a row is missing something | Require the citation: which rule does that break? Name it. |
-| 15 | rewrite rather than repair | Require the original to remain visible underneath. |
-| 16 | state closure without its cost | Require the cost every time closure is mentioned. |
+| Core 1.0 Introduction (the fourth central commitment) | Lessons 9, 11 | "rather than from unspecified latent stages": the latent-stage half of closure |
+| Core 2.1 Core Variables (list, both tables) | Lessons 9, 10 | "fully defined by this declared variable set together with a belief-based prior constraint"; the definitions that license absorption |
+| Core 2.2 Loop Structure | Lessons 13, 15 | Propagation: the integrated state carried forward as a prior |
+| Core 2.3 Affective Salience as Gain Control | Lesson 14 | Why `E(t)` may not enter the F line (rule T1) |
+| Core 2.4 Belief as Structural Prior | Lessons 10, 14 | The belief prior as a cross-cycle constraint, not an integration argument |
+| Core 2.5 Core Integration and Persistence Structure | Lessons 10, 13–16 | The integration relation and persistence rule; a persistence threshold named without a value (source tension 2) |
+| Core 3.1 Stability, Recurrence, and Escalation | Lesson 13 | What a trace's columns make visible |
+| Core 3.4 Variable Closure and Boundary Conditions | Lessons 9–12, 14 | Closure; boundary conditions; "explanatory reach becomes limited"; the "Simulation coding" requirement |
+| Core 4.6 Scope of Empirical Specification | Lesson 16 | A rendering is "one illustrative expression of the framework" |
+| Core 5.4 Scope and Interpretive Limits | Lesson 16 | Limits on what a trace can be said to show |
+| Core 6.1 Closing Statement | Lesson 11 | TFL described as "falsifiable" |
+| Exploratory 3.6 Variable Closure and Boundary Conditions | Lesson 9 | The Exploratory Edition's closure sentence, reported as that edition's |
 
-## Honest data rule
+## Materials to prepare
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+- Lesson 9: one set of the six Tamsin explanation cards per pair (cut from the printout); one Q2 project sheet per student.
+- Lesson 10: Core 2.1 definition strips for students who need support.
+- Lesson 11: calculators; a 0–10 number line on the board.
+- Lesson 12: highlighters in two colours.
+- Lessons 13–16: calculators; the tracing rules card enlarged on the board; two pen colours for Lesson 14; the "arrow sheet" (Lesson 15 Support) for students who need it; the five statements from Lesson 16 cut into strips per group.
+
+## Printing
+
+| Lesson | Print per student | Also |
+|---|---|---|
+| 9 | [Lesson 9 Printout](Printouts/Lesson_09_Printout.md), [Lesson 9 Homework](Homework/Lesson_09_Homework.md) | [Q2 Project](Project/Q2_Project.md); card sets per pair |
+| 10 | [Lesson 10 Printout](Printouts/Lesson_10_Printout.md), [Lesson 10 Homework](Homework/Lesson_10_Homework.md) | Definition strips (support) |
+| 11 | [Lesson 11 Printout](Printouts/Lesson_11_Printout.md), [Lesson 11 Homework](Homework/Lesson_11_Homework.md) | — |
+| 12 | [Lesson 12 Printout](Printouts/Lesson_12_Printout.md), [Lesson 12 Homework](Homework/Lesson_12_Homework.md) | Quiz papers for the following period |
+| 13 | [Lesson 13 Printout](Printouts/Lesson_13_Printout.md), [Lesson 13 Homework](Homework/Lesson_13_Homework.md) | — |
+| 14 | [Lesson 14 Printout](Printouts/Lesson_14_Printout.md), [Lesson 14 Homework](Homework/Lesson_14_Homework.md) | — |
+| 15 | [Lesson 15 Printout](Printouts/Lesson_15_Printout.md), [Lesson 15 Homework](Homework/Lesson_15_Homework.md) | Arrow sheets (support) |
+| 16 | [Lesson 16 Printout](Printouts/Lesson_16_Printout.md), [Lesson 16 Homework](Homework/Lesson_16_Homework.md) | Statement strips per group; test papers for the following period |

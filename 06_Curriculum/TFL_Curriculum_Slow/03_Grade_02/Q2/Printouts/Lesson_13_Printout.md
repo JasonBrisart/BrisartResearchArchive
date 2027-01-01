@@ -1,214 +1,72 @@
-# Lesson 13 Student Printout — Evidence Somebody Else Can Check
+# Lesson 13 Printout — Can Someone Else Check It?
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads: "There is a toy car in this box. I know, because I looked."
+Child does: say how you could check.
 
-## Today's question
+## Key idea
 
-**Evidence Somebody Else Can Check: students test whether a partner can verify their evidence?**
+> **Our class rule:** Good evidence is something another person could look at too.
 
-## What I think before the lesson
+Two bins: **someone else can check** (two pairs of eyes) · **only the speaker** (one head with a thought bubble).
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+Claim: **Hollis Bakery sold out of jam buns last Saturday.**
 
-____________________________________________________________
+> **Picture card — Pip's Drawing.** Pip's crayon drawing of the bakery window, with a card in it saying "Sold out". Ms Ama saw the same card in the window on Saturday.
 
-____________________________________________________________
+> **Picture card — Sales Board.** Mr Hollis's chalk board on the bakery wall on Monday. It still says "Jam buns: 0 left".
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Collecting first stops you deciding first."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A partner points at the timetable and confirms it.
-
-| Step | What I write |
+| Evidence | Bin |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Dot: "I just know." | only the speaker |
+| Pip's drawing of the "Sold out" card | someone else can check |
+| Moss: "I dreamed it." | only the speaker |
+| The chalk board, "Jam buns: 0 left" | someone else can check |
 
-Why this is a valid example:
+## Practice
 
-____________________________________________________________
+Claim: **Biscuit ate all his carrot at lunchtime.**
 
-## Guided practice
+> **Picture card — Biscuit's Bowl.** A photo on the class tablet, timed 1 o'clock. Biscuit's food bowl is empty.
 
-### Example one
+> **Picture card — Feeding Chart.** The chart on Biscuit's cage. It says "Lunch: carrot — all gone ✓". The lunch helper ticked it.
 
-The case: A partner cannot find the thing being pointed at.
+| Evidence | Someone else can check | Only the speaker |
+|---|---|---|
+| a. Pip: "I just know he did." | | |
+| b. The 1 o'clock photo of the empty bowl | | |
+| c. The feeding chart ticked "all gone" | | |
+| d. Moss: "I felt it in my tummy." | | |
 
-What was there before: ____________________________________________________________
+Sentence helper: "Someone else could check this because they could look at ___."
 
-What happened: ____________________________________________________________
+## On your own
 
-How they relate: ____________________________________________________________
+Claim: **Ms Ama read *The Big Blue Whale* at story time.**
 
-### Example two — this one is different
+> **Picture card — Story Chair.** *The Big Blue Whale* lies on the story chair. A bookmark is in the last page.
 
-The case: Accepting evidence because the partner seems sure.
+> **Picture card — Library Notice Board.** The story-time list says "Thursday: *The Big Blue Whale*".
 
-Is this an example of today's idea?    YES  /  NO
+Child does: tick one column for each piece of evidence.
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student checks a partner's three evidence items.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Evidence | Someone else can check | Only the speaker |
+|---|---|---|
+| 1. The book on the story chair, bookmark in the last page | | |
+| 2. Dot: "I remember it in my head." | | |
+| 3. The story-time list on the notice board | | |
+| 4. Pip: "I'm sure, sure, sure." | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Adult reads. Child does: point at a bin.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Evidence somebody else cannot check is not finished."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 13 | Student Printout
+1. "I had a feeling it would be sold out."
+2. A photo of the empty jam-bun tray.

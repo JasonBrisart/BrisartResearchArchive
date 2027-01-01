@@ -1,214 +1,126 @@
-# Lesson 8 Student Printout — The Right Now Review
+# Lesson 8 Printout — Checking A Moment Card
+**Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+| Moment card | Card D | Feeling box |
+|---|---|---|
+| 1 Who and when | Hazel, Saturday 2:00, when the garden gate creaks | low |
+| 2 Noticed | the garden gate creaking | |
+| 3 Remembered | Rafi said he would come at 2:00 to help | |
+| 4 Expected | she will see Rafi | |
+| 5 Right now | "That'll be Rafi — gloves out for two." | |
 
----
+Is this card done right? One thing I would check: ______________________________
 
-## Today's question
+## Key idea
 
-**The Right Now Review: students consolidate the quarter's reconstruction work?**
+The checklist:
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Even the boring moments are built out of three things."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A final line correctly marked as combined.
-
-| Step | What I write |
+| # | Checklist question |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | **One instant?** Line 1 names one "when", not a stretch. |
+| 2 | **Noticed is now?** Line 2 holds only what is taken in at that instant. |
+| 3 | **Remembered is from before?** Line 3 holds something from before that helps with now. |
+| 4 | **Feeling in the box only?** No feeling in line 5, and the feeling is never the reason for line 4. |
+| 5 | **Line 5 passes the list test?** "Does line 5 say one combined thing, or is it lines 2–4 joined by commas or 'and'?" |
 
-Why this is a valid example:
+The checklist checks the card, not the character. It never asks whether the expectation came true.
 
-____________________________________________________________
+When a card fails: name the question number, say what is wrong, write the fix.
 
-## Guided practice
+## Worked example
 
-### Example one
+**Hazel's Saturday at the community garden.**
 
-The case: A final line correctly marked as a list.
+At 9:00 Hazel picks up the watering can and finds it empty. She remembers that the garden tap by the shed works every day except Monday. She expects to fill the can in a minute. She feels calm. "Empty — quick trip to the tap," she thinks.
 
-What was there before: ____________________________________________________________
+At 10:30 Hazel sees that one tomato in bed 4 has gone soft and split. She remembers that the tomatoes in bed 4 were red and ripe last week. She expects more of them to split if they are not picked. She feels a bit worried. "Pick them today, before they all split," she thinks.
 
-What happened: ____________________________________________________________
+At 12:00 a gust of wind knocks the bean poles in bed 6 sideways. She remembers that last year the beans fell over in a wind and snapped. She expects the beans to snap. She feels very worried. "Tie the poles up before the beans snap!" she thinks.
 
-How they relate: ____________________________________________________________
+At 2:00 Hazel hears the garden gate creak. She remembers that Rafi said he would come at 2:00 to help. She expects to see Rafi. She feels relaxed. "That'll be Rafi — gloves out for two," she thinks.
 
-### Example two — this one is different
+| Moment card | Card A | Feeling box |
+|---|---|---|
+| 1 Who and when | Hazel, Saturday 9:00, when she picks up the empty watering can | low |
+| 2 Noticed | the watering can is empty | |
+| 3 Remembered | the tap by the shed works every day except Monday | |
+| 4 Expected | she will fill the can in a minute | |
+| 5 Right now | "The can is empty and the tap works today and I will fill it." | |
 
-The case: Marking by how long the sentence is.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six reconstructions marked for list-versus-combination.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Question | Yes or no | If no, what is wrong | Fix |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 One instant? | yes | | |
+| 2 Noticed is now? | yes | | |
+| 3 Remembered is from before? | yes | | |
+| 4 Feeling in the box only? | yes | | |
+| 5 List test? | **no** | line 5 is lines 2, 3 and 4 joined by "and" | line 5: "Empty — quick trip to the tap." |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not a fault:** "Card D is wrong, because it might not be Rafi at the gate." The checklist does not ask whether the expectation came true. Card D passes all five.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+| Moment card | Card B | Feeling box |
+|---|---|---|
+| 1 Who and when | Hazel, Saturday 10:30, when she looks at bed 4 | medium |
+| 2 Noticed | the tomatoes in bed 4 were red last week | |
+| 3 Remembered | the tomatoes were ripe | |
+| 4 Expected | more will split if they are not picked | |
+| 5 Right now | "Pick them today, before they all split." | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Hint for line 2: could Hazel take this in at 10:30 with her eyes, ears, nose, hands or tongue?
 
-____________________________________________________________
+| Question | Yes or no | If no, what is wrong | Fix |
+|---|---|---|---|
+| 1 One instant? | | | |
+| 2 Noticed is now? | | | |
+| 3 Remembered is from before? | | | |
+| 4 Feeling in the box only? | | | |
+| 5 List test? | | | |
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Moment card | Card C | Feeling box |
+|---|---|---|
+| 1 Who and when | Hazel, Saturday 12:00, when the wind knocks the bean poles sideways | |
+| 2 Noticed | the bean poles in bed 6 knocked sideways | |
+| 3 Remembered | last year the beans fell over in a wind and snapped | |
+| 4 Expected | the beans will snap | |
+| 5 Right now | "Very worried — tie the poles up!" | |
 
-## Compare with a partner
+Card C:
 
-My partner's idea:
+| Question | Yes or no | If no, what is wrong | Fix |
+|---|---|---|---|
+| 1 One instant? | | | |
+| 2 Noticed is now? | | | |
+| 3 Remembered is from before? | | | |
+| 4 Feeling in the box only? | | | |
+| 5 List test? | | | |
 
-____________________________________________________________
+Card D (from the opening problem):
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Question | Yes or no | If no, what is wrong | Fix |
+|---|---|---|---|
+| 1 One instant? | | | |
+| 2 Noticed is now? | | | |
+| 3 Remembered is from before? | | | |
+| 4 Feeling in the box only? | | | |
+| 5 List test? | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+| Moment card | A card about Dev | Feeling box |
+|---|---|---|
+| 1 Who and when | Dev at chess club | medium |
+| 2 Noticed | Mei's queen moving next to his king | |
+| 3 Remembered | a queen next to a king can give check | |
+| 4 Expected | Mei will say "check" | |
+| 5 Right now | "Check coming — move my king." | |
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: taking a moment apart on purpose."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 8 | Student Printout
+1. Which checklist question does this card fail? ______
+2. Write the fix: ______________________________________
+3. Which checklist question would catch a line 5 that says "Very cross — move my king"? ______

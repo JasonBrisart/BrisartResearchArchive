@@ -1,79 +1,32 @@
-# Lesson 3 Homework — Same Input, Different Moment
+# Lesson 3 Homework — One Doorbell, Two Flats
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 3 — Same Input, Different Moment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Fern and Basil live in the two flats at number 8 Elm Road. They share one front door and one doorbell. On Wednesday at 4:00 the doorbell rings.
 
-Name: ______________________   Date set: ________   Due: ________
+| Line | Fern | Basil |
+|---|---|---|
+| 1 Who and when | Fern, Wednesday 4:00, upstairs flat, when the doorbell rings | Basil, Wednesday 4:00, downstairs flat, when the doorbell rings |
+| 2 Noticed | the doorbell ringing at number 8 | the doorbell ringing at number 8 |
+| 3 Remembered | she ordered a parcel that is due today | children from across the road ring doorbells and run off |
+| 4 Expected | a delivery driver with her parcel | nobody there when the door is opened |
+| 5 Right now | "My parcel — I'll run down!" | |
 
----
+## Task 1 (1 point)
 
-## 1. Recall *(1 point)*
+Which line is the same on both cards? ______
 
-Write the sentence Lesson 3 ended on, from memory:
+## Task 2 (2 points)
 
-> "The event was shared. The moment was not."
+Which line is the first one that is different? ______
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+What does each of them have on that line?
 
-____________________________________________________________
+Fern: ____________________  Basil: ____________________
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
+Write Basil's line 5. It must be one combined thing and fit his card.
 
-Two students' templates side by side; the class identifies the differing line.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class locates the differing line as the remembering
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **Right Now Somewhere Else**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

@@ -1,79 +1,25 @@
-# Lesson 4 Homework — Expecting At School
+# Lesson 4 Homework — The Apple Barrel
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
-**Follows:** Lesson 4 — Expecting At School · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: a **surprise** is when what happens is not what someone expected. The surprise frame is "___ expected ___. Then ___." The first blank is what the character *thought*; the second is what *happened*. Read aloud; the child says or draws, and you may write the words.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 4 ended on, from memory:
-
-> "Your whole day is full of them."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Each student marks three points on their own day line and writes the expectation at each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three dated expectations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Expecting At Home**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya the fox goes to the apple barrel. It is always full of apples. She lifts the lid and jumps back — the barrel is full of pears! Finish the frame: Freya expected ___. Then ___." | Says or draws each blank. |
 
-You may revise and resubmit this once.
+Freya expected ______________________. Then ______________________.
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Next to it is the plum barrel. Olive the otter lifts its lid. It is full of plums, as always. Olive does not jump. Did Olive expect anything? How do you know?" | Circles yes or no; says how they know. |
+
+YES &nbsp; NO
+
+How do you know? (adult writes): ______________________________

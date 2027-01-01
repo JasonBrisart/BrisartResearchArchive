@@ -1,214 +1,88 @@
-# Lesson 27 Student Printout — Judging Arguments
+# Lesson 27 Printout — Judging with Conclusions Hidden
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Verdict 1: ‘Do not add fatigue to the model.’ Verdict 2: ‘Add a fatigue marker to the model.’
+Which *argument* is better? ______________________________________________________
 
----
+Two invented judges scored four arguments on this proposal with every conclusion visible. Judge 1 had already decided that fatigue should stay out of the model; Judge 2 had already decided that a fatigue marker should go in. Argument R ends ‘add a fatigue marker’.
+Predict: whose score for R will be higher? ______________ On which parts of an argument *should* their scores differ at all? ______________________________________________
 
-## Today's question
+## Key idea
 
-**Judging Arguments: students evaluate structural arguments by criteria?**
+Fold each argument's bottom strip under before reading. Score criteria 1–4 with the conclusion hidden. Unfold, then score criterion 5 on whether the conclusion **follows and is bounded** — never on whether you agree.
 
-## What I think before the lesson
+**Criteria card** (classroom judging scale, 0–2 each)
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You should be able to argue both. That is the test."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An argument ranked highly for naming its own costs.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An argument ranked low for asserting without costing.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An argument ranked highly because its conclusion is appealing.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Judge six arguments against three criteria and rank them.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Criterion | 2 | 1 | 0 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1. Change stated | Exactly what is added and where | Vague | None |
+| 2. Manuscript position | Exact Core quote, right section, applied to the right point | Quote misapplied, or position without a quote | Missing or invented |
+| 3. Permitted or not | Core 4.6 level or Core 3.4 condition used correctly | Verdict with a weak or partly wrong reason | Missing |
+| 4. Testability | Says what records could still contradict the changed model, or why none could | Mentions testability without saying how it changes | Missing, or claims no cost where there is one |
+| 5. Bounded conclusion | Follows, names conventions, says what is not shown | Follows but not bounded | Does not follow, or overclaims |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Quotes the arguments use: Core 2.1 "The model is fully defined by this declared variable set together with a belief-based prior constraint" · Core 3.4 "It does not extend beyond the declared variables" · Core 3.4 "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited." · Core 2.1: E(t) is "the felt intensity attached to the current cycle".
 
-____________________________________________________________
+## Worked example — Argument W (proposal: remove the rounding in the release rule)
 
-____________________________________________________________
+> 1. On release, Sim(t+1) is set to F(t) itself (e.g. 7.8) instead of the nearest whole number (8); nothing else changes.
+> 2. The Core says nothing about rounding: Core 2.5 gives no numbers, and the rounding rule is classroom convention C4.
+> 3. It is a change to a classroom convention only, so it sits at the level of "parameter values" or "coding labels" (Core 4.6); no Core 3.4 defining condition is touched.
+> 4. Testability is unchanged: the rule is fixed before the run, so a record can contradict the new run exactly as it could the old one.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+✂ - - - - - fold here - - - - -
 
-____________________________________________________________
+> 5. So rounding should be removed from the course.
 
-### My work is complete when
+Scores: 2, 2, 2, 2 | then 5 → 1 (follows but not bounded). Total 9.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## Practice — Arguments P and Q (proposal: add a fatigue variable)
 
-## Compare with a partner
+> **Argument P.** (1) Add fatigue inside the bracket as a fourth argument, Fat(t), with its own weight w4. (2) Tired people clearly take in the world differently, so a model of thinking without fatigue is incomplete. (3) Adding detail is always allowed. (4) A fourth weight just adds detail; nothing is lost.
 
-My partner's idea:
+✂ - - - - - fold here - - - - -
 
-____________________________________________________________
+> (5) So the Core should add fatigue as a fourth argument.
 
-The strongest difference between our answers:
+> **Argument Q.** (1) Fatigue does not need adding. (2) Fatigue is a feeling, so it is already E(t), and E(t) is outside integration: "Affective state is deliberately absent from this relation." (Core 2.5) (3) So nothing new is introduced.
 
-____________________________________________________________
+✂ - - - - - fold here - - - - -
 
-One question we still have:
+> (5) So fatigue never makes any difference to the loop, and the proposal should be rejected.
 
-____________________________________________________________
+Sentence starter: Criterion __ gets __ because the argument says ‘…’.
 
-## What my work showed
+## On your own — Arguments R and S
 
-My evidence showed:
+> **Argument R.** (1) Add fatigue to the classroom model not as an argument but as a boundary flag: when a case description records severe fatigue, the run is marked ‘outside reach’ and not traced. Nothing inside the bracket or the persistence rule changes. (2) Core 3.4: "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited." (3) The flag decides which task materials the model is applied to — "task materials" (Core 4.6) — and removes no defining condition of Core 3.4. (4) A flag could become a way to escape awkward records, like Lesson 11's free term. So the flag must be set from the case description before the trace is run, never after a mismatch; set that way, every traced record can still contradict the model.
 
-____________________________________________________________
+✂ - - - - - fold here - - - - -
 
-The pattern I found was:
+> (5) Under the classroom conventions, adding a fatigue flag set in advance is a permitted adaptation that keeps the model testable; it shows nothing about how fatigue affects anyone and does not add a variable to TFL.
 
-____________________________________________________________
+> **Argument S.** (1) Add Fat(t) as a fourth argument of integration with weight w4. (2) Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint"; Core 3.4: "It does not extend beyond the declared variables". (3) No Core 4.6 level covers a new variable, so it is not permitted; closure is broken. (4) A fourth free weight means even more weight sets fit any record (Lesson 8), so the weights become harder to pin down.
 
-One result that did not fit was:
+✂ - - - - - fold here - - - - -
 
-____________________________________________________________
+> (5) Therefore fatigue has no effect on thinking, and TFL proves it.
 
-This supports the limited conclusion that:
+**Score grid**
 
-____________________________________________________________
+| Argument | 1 Change | 2 Position | 3 Permitted | 4 Testability | 5 Conclusion (after unfolding) | Total /10 | Did unfolding tempt me to change 1–4? |
+|---|---|---|---|---|---|---|---|
+| P | | | | | | | |
+| Q | | | | | | | |
+| R | | | | | | | |
+| S | | | | | | | |
 
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Ranking, strongest first: ____ ____ ____ ____
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Good arguments cost things honestly. Weak ones assert."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 27 | Student Printout
+1. Score on criterion 4 only, with a reason: ‘The new tide term is chosen after each record, but that's fine because the Core allows parameter values.’ ______
+2. Better evidence of a strong argument: (a) its conclusion matches mine; (b) each quote supports the exact point it is attached to. ____
+3. Why is criterion 5 the only one scored after unfolding? ______________________________

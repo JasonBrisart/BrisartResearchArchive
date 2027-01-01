@@ -1,81 +1,56 @@
-# Lesson 11 Activity Sheet — The Sound That Stops
+# Lesson 11 Printout — The Song That Stops
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Keep a drum (or upturned tin), a cup of water with a spoon (or a squeaky duck toy), a rice shaker and a small bell within reach.
+2. Practise Pip's sway before class: left on each boom, right on each tap. On the stop, sway right once more, then wobble.
+3. The song cards below are for the adult to hold up; children point to them.
 
-## Today's question
+## Opening problem
 
-The Sound That Stops?
+"Pip thought there would be a puddle, but… what was there?" (leaves).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Surprise is how we catch a guess.)
+When a song stops early, a puppet's extra sway shows what it was guessing would come, even if nobody said a guess.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Song card: "Bumble's Drum Song" — [big drum: boom] [big drum: boom] [small stick: tap], four rounds.
+Round 5: [boom] [boom] [empty space]. Picture: Pip swaying toward the empty space, then wobbling.
+"Pip thought there would be a tap, but the drum stopped."
 
-## Our word today
+Non-example card: [Bumble holding up one finger: "Last one!"] [boom] [boom] [tap] [drum put down]. Pip stops with the drum: nothing went missing.
 
-**guess** — saying what you think happens next.
+## Practice
 
-Ask for one example. Draw it:
+Song card: Dot's song — [duck: quack] [duck: quack] [water drops: splash], three rounds.
+Round 4: [quack] [quack] [empty space]. Picture: Dot nodding down, then wobbling.
+Starter: "Dot nodded for… Dot was guessing…"
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own
 
-## Do this together
+| Sound maker | Round | Missing sound when the child stops early |
+|---|---|---|
+| Rice shaker | shake, shake, knock | knock |
+| Small bell | ring, ring, tap | tap |
+| Hands | clap, clap, stamp | stamp |
 
-Today in class: three more breaks.
+Pointing space: [Pip swaying once more] — the child points here to show what gave Pip's guess away.
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. Bumble's clapping card: [clap] [clap] [knock] ×3, then [clap] [clap] [empty space].
+2. Two pictures: [Pip's hand moving to knock, then wobbling] [Bumble's face]. The child points.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "When your guess is right you never notice it."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 11 | Activity Sheet
+| Child | Sound maker | Said what Pip was guessing | Pointed to Pip's extra move | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |

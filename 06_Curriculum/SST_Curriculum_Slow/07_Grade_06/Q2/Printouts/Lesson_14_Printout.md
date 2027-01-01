@@ -1,83 +1,93 @@
-# Lesson 14 Student Printout: Avoid Reconstructing the Prediction Afterward - Repair
+# Lesson 14 Printout — Two Observers, One Moment
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-How can hindsight change a record?
+| Group | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Observer A | 4 | 3 | 5 | 2 | 3 |
+| Observer B | 4 | 2 | 5 | 3 | 2 |
 
-## What I think before the lesson
+Which observer is the better one? ______________ Because: ______________________________
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Observer agreement**: how often two observers give the same score to the same moment. Write it as a count out of the number of moments: for example 2 of 5 (2/5).
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- Disagreements that cluster on one boundary → the **anchors** need repair.
+- Disagreements that are scattered, or an observer who could not see or hear → an **observing** problem; record it, and do not use that score.
 
-## Follow-along notes
+**Warmth scale as used in Lesson 13** (classroom convention, not a value from the manuscript): 1 walks past without stopping · 2 stops but says nothing · 3 short polite reply · 4 smiles and chats briefly · 5 laughs, asks a question and stays over a minute.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+**Part A. Fully worked.**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Group | Description | A | B | Same? |
+|---|---|---|---|---|
+| 1 | A teenager smiles and chats with Mesa for about 30 seconds about the dinosaur room. | 4 | 4 | yes |
+| 2 | A man stops, looks at Mesa's screen for a few seconds, gives a small wave, and walks on. | 3 | 2 | no |
+| 3 | A family laughs, asks Mesa two questions and stays nearly two minutes. | 5 | 5 | yes |
+| 4 | A woman stops and says "Oh — hello" very quietly, then leaves. | 2 | 3 | no |
+| 5 | A boy stops, nods, and says "mm". | 3 | 2 | no |
 
-## Guided practice
+Agreement: **2 of 5**. Every disagreement is 2 against 3. The anchors do not say whether a wave, a whisper or "mm" is a reply. → Repair anchors 2 and 3.
 
+**Not a repair:** "Observers should try harder, and when they disagree we will use 2.5." Nothing the observers read has changed, and 2.5 is not a step.
 
+**Repaired warmth scale, used from now on** (classroom convention, not a value from the manuscript)
 
-### Example one
+| Score | Anchor |
+|---|---|
+| 1 | walks past without stopping |
+| 2 | stops, looks, no words |
+| 3 | says at least one word back |
+| 4 | smiles and chats briefly |
+| 5 | laughs, asks a question and stays over a minute |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+**Part B. Partly completed: re-score with the repaired anchors.** Starter: "Did the group say at least one word back? ______, so the score is ___."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Group | Repaired A | Repaired B | Same? |
+|---|---|---|---|
+| 1 | 4 | 4 | yes |
+| 2 | | | |
+| 3 | 5 | 5 | yes |
+| 4 | | | |
+| 5 | 2 ("mm" is not a word) | 3 ("mm" is a word back) | |
 
-## My own work
+New agreement: ___ of 5
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+What should the record say about group 5? ______________________________________________
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Part C.** Another morning, observers C and D used the repaired anchors.
 
-## Compare with a partner
+| Group | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Time | 10:52 | 11:01 | 11:12 | 11:17 | 11:25 | 11:40 |
+| Observer C | 1 | 3 | 4 | 5 | 2 | 3 |
+| Observer D | 1 | 3 | 2 | 3 | 2 | 3 |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**D's note:** "From 11:10 to 11:20 I stood behind the information stand. I could see people stop at Mesa but could not see faces or hear what they said."
 
-## What my work showed
+(a) Agreement: ___ of ___
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(b) Do the disagreements cluster on one boundary? ______________________________
 
-## Check myself
+(c) Scale problem or observing problem? What should the record say for the groups that disagree?
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Observers E and F, five groups: E 2, 4, 1, 3, 5 · F 2, 4, 1, 4, 4.
 
-## Carry forward
+1. Agreement: ___ of ___
+2. Where do the disagreements cluster, and which anchor would you look at?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

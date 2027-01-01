@@ -1,83 +1,74 @@
-# Lesson 10 Student Printout: Affectively Weighted Feedback - Explain
+# Lesson 10 Printout — Intensity, Valence and Surprise
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+- **Card A:** At the end of the concert run-through the whole section cheers loudly for Tavi's solo, exactly as Tavi expected. (F̂ = 9, F = 9)
+- **Card B:** Tavi expected praise; the stand partner says quietly, 'that was wrong'. (F̂ = 8, F = 3)
 
-## What I think before the lesson
+Which is the more emotional piece of feedback? Which should get more weight under SST 3.2? Why?
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST 3.2 says "emotionally intense or unexpected feedback carries greater weight". To test that, each feedback event gets three separate codes.
 
-## Follow-along notes
+| Property | Definition | Code it from |
+|---|---|---|
+| **valence** | Whether feedback is favorable or unfavorable: on the warmth scale, above 5 favorable, below 5 unfavorable, 5 neutral (classroom convention C1, not a manuscript value). | F_t alone |
+| **intensity** | How strongly feedback is delivered, coded L (low) or H (high) from the case description, separately from its valence (classroom convention C6, not a manuscript value). | the words describing the delivery |
+| **surprise** | The size of the error regardless of sign: \|ε_t\|. | ε_t = F_t − F̂_t |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Intensity coding rule (classroom convention C6).** H if the delivery is described as loud, sharp, sustained or emphatic (raised voice, shouting, cheering or groaning aloud, stopping the rehearsal to say it). L if it is described as quiet, calm, brief or murmured. Never use the warmth number or the error to decide intensity.
 
-## Worked example : we do this together
+SST 5.3 says SST "does not predict the valence or intensity of emotional responses in a universal way", which is why the coding rule has to be declared.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Card 3: *Tavi expected praise; the stand partner says quietly, 'that was wrong'.* F̂ = 8, F = 3.
 
+- Valence: F = 3 is below 5, so **unfavorable**.
+- Intensity: "says quietly", so **L**.
+- Surprise: ε = 3 − 8 = −5, so surprise = **5**.
 
+## Practice
 
-### Example one
+Code one column at a time (all valence first, then intensity, then surprise).
+Frame: *Valence comes from F = __; intensity from the words "__"; surprise = |__ − __| = __.*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Cut along the lines to make cards for sorting.
 
-### Example two : this one is different
+| Card | Description | F̂ | F | Valence | Intensity | ε | Surprise |
+|---|---|---|---|---|---|---|---|
+| 1 | The conductor calmly says 'fine' after the run-through; Tavi expected exactly that. | 5 | 5 | | | | |
+| 2 | The section cheers loudly for Tavi's solo, as Tavi expected. | 9 | 9 | | | | |
+| 3 | Tavi expected praise; the stand partner says quietly, 'that was wrong'. | 8 | 3 | unfavorable | L | −5 | 5 |
+| 4 | The conductor shouts 'Brilliant, Tavi!' across the hall; Tavi expected mild approval. | 6 | 10 | | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+| Card | Description | F̂ | F | Valence | Intensity | ε | Surprise |
+|---|---|---|---|---|---|---|---|
+| 5 | Players groan loudly at Tavi's new bowing marks, as Tavi expected they would. | 2 | 2 | | | | |
+| 6 | Tavi expected a cool silence; the stand partner murmurs 'nice entry'. | 4 | 7 | | | | |
+| 7 | The conductor stops the rehearsal and says sharply, 'Second violins, that was a mess'; Tavi expected a neutral run. | 5 | 1 | | | | |
+| 8 | Tavi expected warm thanks for the extra sectional; one player shrugs, 'it's okay'. | 8 | 5 | | | | |
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Counter-case.** Card 1 is neutral, L, surprise 0 (F̂ 5, F 5). Invent a new card that differs from card 1 in **exactly one** of the three codes.
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Description | F̂ | F | Valence | Intensity | Surprise | Which code changed? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Code: *The conductor shouts 'too slow again!', exactly as Tavi expected.* F̂ = 3, F = 3.
+   Valence ______ Intensity ______ Surprise ______
+2. F̂ = 7, F = 4. Surprise = ______
+3. True or false, with a reason: a feedback value of F = 0 must be coded H.
+   ______________________________________________

@@ -1,79 +1,38 @@
-# Lesson 23 Homework — Sorting What Stuck
+# Homework 23 — The Rope Swing
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 23 — Sorting What Stuck · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each line in the left column aloud. The child circles or says the answer; write spoken answers word for word.
 
----
+**A change that shows** (a classroom tool, not part of the manuscripts): the character would be surprised by it if she expected that thing, and it changes **only that one thing**.
 
-## 1. Recall *(1 point)*
+**The question.** Every afternoon on Bramble Farm, Freya the fox runs to the rope swing on the old oak tree and sits straight on it: it always hangs down low. We want to know: does Freya expect the swing to hang down low enough to sit on?
 
-Write the sentence Lesson 23 ended on, from memory:
-
-> "It stuck because it mattered."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Two-column sort of six real expectations, each marked R or W.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student answers whether R or W decides the column
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Wrong Is Useful Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Change |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A | Loop the rope up high on a branch and tie a red ribbon on it. |
+| B | Leave the swing as it is. |
+| C | Loop the rope up high on a branch. |
+| D | Put a new bench under the tree. |
 
-You may revise and resubmit this once.
+## Task 1 — Choose (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| Which change would show whether Freya expects the swing to hang down low? | Circles **A**, **B**, **C** or **D**. |
+
+## Task 2 — Why not A? (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| If Freya is surprised by change A, why can't we tell what she expected? | Says why. |
+
+Adult writes the child's words: ______________________________________
+
+## Task 3 — What it shows (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| Finish: "If Freya is surprised by your change, it shows she expected ___." | Says it. |

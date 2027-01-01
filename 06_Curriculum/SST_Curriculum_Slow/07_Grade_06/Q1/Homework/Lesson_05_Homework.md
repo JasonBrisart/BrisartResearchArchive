@@ -1,37 +1,31 @@
-# Lesson 5 Homework: Record What Happened - Audit
+# Lesson 5 Homework — The Ice Rink Announcer
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Zara is the invented announcer at Northgate Ice Rink. On Saturday she will tell the same joke over the speakers ("Why don't penguins skate? They prefer to slide!") at two sessions:
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
-
-## 1. Recall *(1 point)*
-
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Session | Who is on the ice |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Saturday 10 am | about 40 children aged 5–9 with parents watching at the barrier |
+| Saturday 8 pm | about 60 adults, music playing |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Zara's card: *The skaters will laugh at my joke.*
 
+## Task 1 — Why can't it be settled? (1 point)
+
+____________________________________________
+
+## Task 2 — Write one card per context (3 points)
+
+Each card needs the setting and time, the audience, and a "what counts" line.
+
+10 am card: ____________________________________________
+
+8 pm card: ____________________________________________
+
+## Task 3 — Wrong record? (1 point)
+
+The 10 am record says *lots of giggles near the barrier*. Zara says this proves her 8 pm card came true. Is she right? Why?
+
+____________________________________________

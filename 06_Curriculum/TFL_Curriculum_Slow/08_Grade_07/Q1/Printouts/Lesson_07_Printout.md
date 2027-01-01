@@ -1,214 +1,83 @@
-# Lesson 7 Student Printout — What Makes A Good Entry
+# Lesson 7 Printout — The Technical Word
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+(i) *The persistent rain closed the Fernmouth market.*
+(ii) *Otto's simulation persisted from window 2 to window 5.*
 
----
+What is persisting in each? How would you measure how long?
 
-## Today's question
+______________________________________________________________________
 
-**What Makes A Good Entry: students distinguish strong from weak log entries?**
+## Key idea
 
-## What I think before the lesson
+- **persistence** (from Grade 6): a simulation staying active from one window into the next.
+- **technical term**: a word the course uses with one fixed meaning, which may differ from its everyday meaning.
 
-Answer this **before** your teacher explains anything.
+**Two-question test**
+1. Is the thing that lasts a `Sim(t)`?
+2. Is the lasting counted in windows?
+Both yes → **technical**. Otherwise → **everyday**.
 
-My first answer to today's question:
+Core 5.4: TFL is a "local mechanistic framework describing short-timescale recursive integration". "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols."
 
-____________________________________________________________
+The course never uses its technical term to describe a person's character, and never applies TFL to a real person.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Rated afterwards, it is contaminated by knowing the outcome."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A checkable timestamped entry ranked highest.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An unfalsifiable entry ranked lowest.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An entry ranked highly because the prediction was dramatic.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rank eight entries by quality and justify the top and bottom.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Sentence | Q1: a `Sim(t)`? | Q2: counted in windows? | Sense |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Otto's simulation persisted from window 2 to window 5. | yes | yes (run 4) | technical |
+| The persistent rain closed the Fernmouth market. | no (rain) | no (hours) | everyday |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Rewrite of the everyday one: *The rain that kept falling all morning closed the Fernmouth market.*
 
-____________________________________________________________
+Not this: *Felix's persistent simulations show that he is a determined player.* It starts technical but ends with a claim about Felix's character (everyday sense). Keep only the technical part: *Felix's simulation "my opponent will castle" persisted for 4 windows at θ = 5.*
 
-____________________________________________________________
+## Sentence strips (cut out)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| | |
+|---|---|
+| **1** The persistent rain closed the Fernmouth market. | **2** Priya is a persistent seller. |
+| **3** Otto's simulation persisted from window 2 to window 5. | **4** Nell kept thinking about the barge all week. |
+| **5** Marisol's Sim(t) was carried into window 4. | **6** Newspaper headline: *Persistent worries need a doctor.* |
+| **7** Arlo's Sim(t) "the depot gate will be open" persisted for 3 windows at θ = 5. | **8** Felix persisted with the same opening for the whole tournament. |
 
-____________________________________________________________
+## Practice — sentences 2, 4, 5
 
-### My work is complete when
+| # | Q1 | Q2 | Sense | Why |
+|---|---|---|---|---|
+| 2 | | | | |
+| 4 | | | | |
+| 5 | | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — sentences 6, 7, 8
 
-## Compare with a partner
+| # | Q1 | Q2 | Sense | Why |
+|---|---|---|---|---|
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
 
-My partner's idea:
+Rewrite two everyday sentences from the strips without *persist* or *persistent*:
 
-____________________________________________________________
+Sentence ___: ______________________________________________________________
 
-The strongest difference between our answers:
+Sentence ___: ______________________________________________________________
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Word bank: *kept, went on, lasted, carried on, all morning, every game, did not stop*
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Technical or everyday? *Otto's Sim(t) "the ramp will lower first" was active in windows 1–3 at θ = 5.* ____________
 
-____________________________________________________________
+2. Technical or everyday? *The persistent fog delayed the ferry all morning.* ____________ Rewrite it without the word:
 
-2. Give one example of your own.
+   ______________________________________________________________________
 
-____________________________________________________________
+3. Give the two questions of the test.
 
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what you are aiming for."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 7 | Student Printout
+   ______________________________________________________________________

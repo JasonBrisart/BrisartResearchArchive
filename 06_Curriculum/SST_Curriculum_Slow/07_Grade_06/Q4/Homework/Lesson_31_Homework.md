@@ -1,37 +1,34 @@
-# Lesson 31 Homework: What Remains Unknown? - Integrate
+# Lesson 31 Homework — Sol the Market Juggler
 
-**07_Grade_06** · Quarter 4 · **Points: 5**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **20 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Due before the Final Assessment. Sol juggles at the invented Stonebridge market. Before each of four rounds Sol writes the warmth expected from the first person who stops at the end of the act; a stall-holder scores the response on the warmth scale.
 
-## 1. Recall *(1 point)*
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Round | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Expected | 2 | 3 | 4 | 3 |
+| Observed | 3 | 3 | 2 | 3 |
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Write observed minus expected for each round. Then give the number of matches, the total size and the average size. Show your working.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (1 point)
 
-## 3. Explain it *(1 point)*
+Label the change in Sol's card after round 1 and after round 3: toward, away or stayed. Write the three numbers you compared each time (expected, observed, next card).
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (1 point)
 
-## 4. Carry forward *(1 point)*
+Write one bounded conclusion about Sol's four rounds.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 4 (1 point)
 
-## How this is marked
+The market noticeboard says: *Sol's ledger proves SST, because the manuscript calls SST "empirically grounded" (SST 5.0).* Use the error-check routine from class: name the lesson whose idea this breaks and say that idea, quoting the section of SST that limits the claim (with its number); then write a corrected, bounded sentence.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| Name (Lesson) | Say (the idea, with a quotation and section) | Fix (corrected sentence) |
+|---|---|---|
+| | | |

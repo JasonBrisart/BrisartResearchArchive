@@ -1,37 +1,41 @@
-# Lesson 21 Homework: A Job for This Game - Audit
+# Lesson 21 Homework — Coco the Koala's Six Days
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child counts, makes tally marks, circles or says; you may write for them. Today's idea: we cut the tries into two equal halves — the **first half** and the **last half** — count the **matches** in each half, say which half had more, and always add "The story does not tell us about next time."
 
-## 1. Recall *(1 point)*
+Story: "Every day at the zoo, Coco the Koala guesses, 'The keeper will bring eucalyptus leaves at noon.' Here are Coco's marks for six days."
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a koala in a tree; a keeper below carrying a bundle of leaves]
 
-## 2. The task *(2 points)*
+| Day | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Mark | not a match [two different socks] | match [two socks the same] | not a match [two different socks] | match [two socks the same] | match [two socks the same] | match [two socks the same] |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 1 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Six days: the first half is days 1, 2, 3 and the last half is days 4, 5, 6. Make a tally mark for each match in each half." | Makes tally marks; says the numbers. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+| | First half (days 1–3) | Last half (days 4–6) |
+|---|---|---|
+| Matches (tally) | | |
 
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Which half had more matches?" | Circles one. |
+
+first half · last half
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Which sentence is careful? A: 'Coco will always be right now.' B: 'In the last three days, more of Coco's guesses matched. The story does not tell us about next week.'" | Circles A or B. |
+
+A · B

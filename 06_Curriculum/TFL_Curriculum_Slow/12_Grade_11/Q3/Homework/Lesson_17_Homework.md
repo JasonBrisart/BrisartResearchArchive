@@ -1,79 +1,18 @@
-# Lesson 17 Homework — Confounds
+# Lesson 17 Homework — What Else Changed?
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 17 — Confounds · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Mossbank Marble Run Study (invented).** Participants predict which of four lanes a marble will roll down. There are 30 trials in 6 blocks of 5 trials. A correct prediction earns 1 marble (low reward) or 3 marbles (high reward). In the draft design, trials 1–15 are all low-reward and use the practice marbles; trials 16–30 are all high-reward and use a new set of shinier marbles. The draft result: participants repeated their previous lane prediction more often in high-reward trials.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (2 points)
 
----
+Name two confounds in the draft. For each, give the mechanism by which it could produce more repetition in high-reward trials without the reward doing anything.
 
-## 1. Recall *(1 point)*
+## Task 2 (2 points)
 
-Write the sentence Lesson 17 ended on, from memory:
+Write two block orders for the 6 blocks (use L and H), one for each half of the participants, so that across all participants each condition has the same mean block position. Show the calculation.
 
-> "The seventh one ruined your Grade 7 logs and nobody noticed at the time."
+## Task 3 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Complete a seven-row confound table with a control and residual risk for each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student addresses all seven rows with reasons
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Intensity And Ambiguity**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which fix does the marble problem need, counterbalancing or holding constant? Give the reason in one sentence.

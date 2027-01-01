@@ -1,214 +1,88 @@
-# Lesson 10 Student Printout — The Absorption Exercise
+# Lesson 10 Printout — Absorb or Add
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dev (an invented student) writes: *The fog at Pier 3 matters so much that TFL should add a sixth variable, Fog(t), coded 0–10 for fog thickness each cycle.*
 
----
+Does TFL need `Fog(t)`? Write one reason for and one reason against.
 
-## Today's question
+For: ___________________________________________________________
 
-**The Absorption Exercise: students test whether a proposed variable can be absorbed?**
+Against: _______________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Absorption:** Expressing a proposed factor entirely through the declared variables and the belief prior.
 
-My first answer to today's question:
+A mapping counts only if the factor fits the Core's definition of the item. The Core 2.1 definitions:
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Closure trades explanatory reach for the ability to be wrong."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A proposal fully absorbable into Input(t) weighting.
-
-| Step | What I write |
+| Item | Core 2.1 definition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| `Input(t)` | "the information available from the environment during the current cycle." |
+| `Minfo(t)` | "previously stored context that becomes relevant again in the present cycle." |
+| `Sim(t)` | "the internally generated expectation of what may happen next." |
+| `E(t)` | "the felt intensity attached to the current cycle." |
+| `F(t)` | "the unified outcome of the current cycle." |
+| Belief prior | "a stabilized, affectively reinforced constraint on retrieval and simulation under ambiguity, operating across cycles rather than within any single one." |
 
-Why this is a valid example:
+Three verdicts:
 
-____________________________________________________________
+| Verdict | Meaning |
+|---|---|
+| Absorbed | Fits fully into checklist items, by the Core's definitions. Nothing added. |
+| Partly absorbed | Maps onto checklist items only with a link the Core does not state. Label the link as ours. |
+| Not absorbed — reach limited | A situation Core 3.4 names: "chaotic input, absent simulation content, or extreme physiological disruption". There "the framework's explanatory reach becomes limited". |
 
-## Guided practice
+Three questions: What does the factor do? Which item does that job, by definition? Does the mapping need a link the Core does not give?
 
-### Example one
+## Worked example
 
-The case: Attention marked partly absorbable, with the residue named.
+Factor: *thickness of the fog.*
 
-What was there before: ____________________________________________________________
+| Question | Answer |
+|---|---|
+| What does it do in the episode? | Makes the ferry invisible and the horn faint: less clear evidence about departure. |
+| Which checklist item does that job? | `Input(t)` — fog changes the information available from the environment this cycle. |
+| Any link the Core does not give? | No. |
+| Verdict | Absorbed into `Input(t)`. |
 
-What happened: ____________________________________________________________
+Not absorption: *Ferry luck can be absorbed into `Input(t)`, because luck is part of the situation.* Luck is not sensed in the current cycle, so this only relabels it. It still adds a variable.
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+Factor cards:
 
-The case: A proposal forced into full absorption to keep the model tidy.
+1. Thickness of the fog *(worked above)*
+2. The printed timetable Tamsin read last week, now remembered
+3. A long-standing view that Harbour Town ferries are punctual
+4. Where Tamsin's attention is pointed (at the horn, or at the departure board)
+5. Severe exhaustion: an invented deckhand on Pier 3 has been awake for thirty hours and is swaying and unable to follow a conversation
 
-Is this an example of today's idea?    YES  /  NO
+| Factor | What it does | Checklist item | Core definition that licenses the mapping | Link the Core does not give (if any) | Verdict |
+|---|---|---|---|---|---|
+| 2 | | | | | |
+| 3 | | | | | |
 
-What is missing:
+## On your own
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Attempt absorption on four proposals, marking each yes, no, or partly.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Factor | What it does | Checklist item | Core definition that licenses the mapping | Link the Core does not give (if any) | Verdict |
+|---|---|---|---|---|---|
+| 4 | | | | | |
+| 5 | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. *A gust of wind carries the horn sound away.* Verdict and checklist item.
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. *A deckhand remembers that the ferry was cancelled last winter in similar fog.* Verdict and checklist item.
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
+3. Why is *ferry luck goes into `Input(t)`* not a real absorption? One sentence.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Partly is a real answer. Forcing it either way is not."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 10 | Student Printout
+   _______________________________________________________________

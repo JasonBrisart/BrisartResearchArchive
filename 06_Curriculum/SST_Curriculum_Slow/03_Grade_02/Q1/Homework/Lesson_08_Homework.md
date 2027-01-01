@@ -1,37 +1,29 @@
-# Lesson 8 Homework: Before the Reveal - Review
+# Lesson 8 Homework — Ada's Garden Search
 
-**03_Grade_02** · Quarter 1 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*An adult reads everything aloud. The child writes numbers or places small counters, points or says; the adult may write the child's answers.*
 
-## 1. Recall *(1 point)*
+A gardener hides a toy ladybird somewhere in the garden. Ada the ant searches. The garden map goes left to right:
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| gate | tree | pond | shed | hedge |
+|---|---|---|---|---|
+| | | | | |
 
-## 2. The task *(2 points)*
+Ada's tries, in order: the gate ("Cold"), the pond ("Warmer"), the tree ("Colder"). She has not found it yet.
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+Class rule: Warmer means closer than the last try. Colder means farther than the last try. Hot means found it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Record the tries (2 points)
 
-## 3. Explain it *(1 point)*
+Put 1, 2 and 3 on the map in the order Ada tried.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Why colder? (2 points)
 
-## 4. Carry forward *(1 point)*
+Why did the gardener say "Colder" at the tree? Child says why.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Which way next? (1 point)
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+After "Colder" at the tree, which way should Ada go: back toward the gate, or back past the pond? Child points.

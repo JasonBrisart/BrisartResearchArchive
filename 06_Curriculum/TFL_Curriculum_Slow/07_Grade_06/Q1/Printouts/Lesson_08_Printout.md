@@ -1,214 +1,98 @@
-# Lesson 8 Student Printout — The Five Names Review
+# Lesson 8 Printout — Two Maps, One Moment
 
-**Grade 6** · Naming The System · **Quarter 1**
+**Grade 6** · Naming The System · **Quarter 1** · **45 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Two maps of Kofi's net-cord serve:
 
-## Today's question
+- Map 1 — Minfo(t): *the umpire's let rule*
+- Map 2 — Minfo(t): *a serve that clips the net and lands in is replayed*
 
-**The Five Names Review: students consolidate the five variables?**
+Do these maps disagree? ______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**supported entry** — a map entry that can be pointed to in the words of the account.
 
-My first answer to today's question:
+Kinds of difference: (1) one row, different content · (2) one item moved between two rows · (3) different wording, same content — *not* a disagreement.
 
-____________________________________________________________
+**Settling routine**
 
-____________________________________________________________
+1. Line up the two maps row by row.
+2. Tick rows that say the same thing (even in different words).
+3. Circle each real difference and name the variable(s).
+4. Quote the account's words for that item.
+5. Decide which entry is supported. If neither is, write the supported entry — or *not given*.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The account decides — not the person, not the longer map, not a vote.
 
-Why:
+## Worked example
 
-____________________________________________________________
+> *Round three of the inter-school quiz bowl final. The quizmaster reads, "Which planet…" and pauses to turn her card. On the screen behind her, Lena sees a picture of a planet circled by wide rings. She remembers the rule the quizmaster read out at the start: a wrong buzz loses 5 points. She expects that Saturn will be the answer. Her heart is racing. All of it comes together: thumb resting on the buzzer, ready to press the moment the question ends.*
 
-## Words I need today
+| Variable | Rory | Anya |
+|---|---|---|
+| Input(t) | quizmaster reads "Which planet…" and pauses; picture of a ringed planet on the screen; a wrong buzz loses 5 points | quizmaster reads "Which planet…" and pauses; picture of a planet circled by wide rings |
+| Minfo(t) | not given | a wrong buzz loses 5 points |
+| Sim(t) | Saturn will be the answer | I'll get it right |
+| F(t) | ringed planet on screen, wrong buzz costs 5, Saturn expected — thumb on the buzzer, ready to press when the question ends | the same |
+| E(t) (persistence only) | high | high |
 
-**Input(t)** — sensory evidence available in the current window.
+E(t) is recorded as low / medium / high (classroom convention, not a manuscript value).
 
-My own example: ____________________________________________________________
+Decisions: the 5-point rule is remembered ("She remembers the rule…") → Minfo(t), as Anya has it. Sim(t): "She expects that Saturn will be the answer" → Rory's entry. *I'll get it right* is not in the account.
 
-**Minfo(t)** — retrieved memory content active in the window.
+Not an example of settling: "Anya's sounds more confident." "Rory wrote more." "Most of us agreed with Rory."
 
-My own example: ____________________________________________________________
+## Practice
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+Fill in the settling table for Lena, then write the corrected map.
 
-My own example: ____________________________________________________________
+| Difference (row or rows) | Real or wording? | Words in the account | Supported entry | Whose map had it? |
+|---|---|---|---|---|
+| planet picture (Input) | | | | |
+| 5-point rule (Input vs Minfo) | | | | |
+| Sim(t) | | | | |
 
+**Corrected map — Lena, round three.** Belief prior: ______________
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Same event, different maps, and the difference is traceable."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An item correctly sorted as Minfo(t) because it came back.
-
-| Step | What I write |
+| Variable | Entry |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Input(t) | |
+| Minfo(t) | |
+| Sim(t) | |
+| F(t) | |
+| E(t) (persistence only) | |
 
-Why this is a valid example:
+## On your own
 
-____________________________________________________________
+> *8:09 at the Pier Road stop. The fog has thinned. Mara sees a bus with 12 lit on its display stop at the lights about 50 m away. She remembers that the 12 leaves Pier Road at 8:10. She expects the bus to pull in within a minute. She is relaxed. It all comes together: pass out of her pocket, step to the kerb.*
 
-## Guided practice
+| Variable | Map X | Map Y |
+|---|---|---|
+| Input(t) | bus showing 12 stopped at the lights about 50 m away | a number 12 bus waiting at the lights, 50 m off |
+| Minfo(t) | the 12 leaves Pier Road at 8:10 | the 12 leaves Pier Road at 8:10 |
+| Sim(t) | the bus will pull in within a minute | the bus will pull in within a minute |
+| F(t) | 12 at the lights, leaves at 8:10, pulling in soon — pass out, step to the kerb | the bus will pull in within a minute |
+| E(t) (persistence only) | high | low |
 
-### Example one
+| Difference (row) | Real or wording? | Words in the account | Supported entry | Whose map had it? |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-The case: An item correctly sorted as Sim(t) because it concerns the next moment.
+Corrected map (write each row):
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An item sorted by which name sounds more impressive.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with twelve items sorted into the five variables.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Input(t) ______________ · Minfo(t) ______________ · Sim(t) ______________ · F(t) ______________ · E(t) ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Map 1 Sim(t): *the light will be red before I reach the line*. Map 2 Sim(t): *I'll stop safely*. The account: "She expects the light to be red before she reaches the line."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: how fast this runs."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 8 | Student Printout
+1. Real disagreement or wording difference? ______________
+2. Which is supported? Quote: ______________________________________________
+3. One reason *I'll stop safely* fails: ______________________________________________

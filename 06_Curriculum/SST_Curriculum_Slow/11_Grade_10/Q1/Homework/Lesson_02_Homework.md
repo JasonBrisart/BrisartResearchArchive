@@ -1,37 +1,20 @@
-# Lesson 2 Homework: What Was Actually Communicated? - Explain
+# Lesson 2 Homework — Oskar's Stage Crew
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Oskar is an invented member of an invented school stage crew. Use C1 (warmth 0–10) and C2 (stars to warmth: (stars − 1) × 2.5); both are classroom conventions, not manuscript values.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Before the first technical rehearsal, Oskar predicted the crew's response to his scene-change plan would be **1 star out of 5**. The stage manager logged the crew's response as **warmth 3**.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Check compatibility (units, range, direction), convert, compute ε, and say whether the response was above or below the prediction.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+At the next rehearsal Oskar predicted **warmth 9**. The crew chief logged the crew's response on a 0–10 **coldness** scale as **4**; the form states the coldness scale is the warmth scale run backwards. Convert and compute ε.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A crewmate converted *both* numbers in Task 1 with C2: the prediction to (1 − 1) × 2.5 = 0, and the logged response to (3 − 1) × 2.5 = 5, giving ε = 5 − 0 = 5. In one or two sentences, explain what went wrong.

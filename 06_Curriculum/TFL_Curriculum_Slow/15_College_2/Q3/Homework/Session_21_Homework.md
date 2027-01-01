@@ -1,79 +1,22 @@
-# Session 21 Homework — The Complete Protocol
+# Session 21 Homework — Writing the Referee Report
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 21 — The Complete Protocol · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Vauxhall Stairs short report (invented).**
 
-Name: ______________________   Date set: ________   Due: ________
+> Twenty-four participants watched 10 clips of the river rising at the Vauxhall Stairs; each clip stopped before the water reached a marked step, and participants typed into a sealed, time-stamped form which step it would reach. Before each clip they also memorised a neutral control item (a street name), so that control content unrelated to the river could be probed in the same series. Two coders blind to condition and hypothesis coded eight probes after each clip (κ = 0.64). Our analysis plan, fixed before data collection, named the lenient criterion C2 (consecutive probes coded Match or Partial from probe 1) as primary. We report the strict criterion C1 instead, because it gave the clearer result: target runs exceeded control runs by a mean of 1.4 probes under C1. These results show how participants construct a narrative of the evening's tide.
 
----
+Use the referee-report structure: summary in the authors' terms, major concerns, minor concerns, requested analyses, recommendation.
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Session 21 ended on, from memory:
+Write a summary of the report in the authors' terms (four to six sentences) that the authors would accept as accurate.
 
-> "That is a measurement package. Next year it gets adjudicated."
+## Task 2 (4 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write two major concerns. For each: what the report does, why the main claim cannot be licensed unless it is fixed, and the fix. Quote a Core section where it applies.
 
-____________________________________________________________
+## Task 3 (3 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Assemble the complete package and swap for a full audit.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every package contains all six components
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 22 is **Defending The Protocol**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Give your recommendation (accept, minor revision, major revision or reject) with reasons that follow from your concerns, and one sentence on what the report would contribute once revised.

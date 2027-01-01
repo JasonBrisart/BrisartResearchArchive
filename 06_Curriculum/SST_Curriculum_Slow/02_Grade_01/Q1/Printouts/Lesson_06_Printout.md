@@ -1,82 +1,69 @@
-# Lesson 6 Student Printout: Before the Reveal - Repair
+# Lesson 6 Printout — Where a Guess Comes From
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. The child points, draws lines, places cards or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+[Picture: a basket with a black-and-white stripy tail poking out; Lulu the llama puppet looking at it.]
 
-## Words I need today
+Adult reads: Lulu says, "I think it's a toy tiger." The lid is lifted: a toy zebra.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: say what Lulu saw before she guessed, and whether her guess was a match.
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **clue** is something a character saw, heard or smelled in the story before guessing.
 
-## Worked example : we do this together
+Go back to *before* the guess. Draw a line from the guess to the clue. If there is no clue in the story, point to the closed book: **the story doesn't tell**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+A clue does not decide the mark. What happened decides the mark.
 
-## Guided practice
+## Cards (cut out)
 
+| ✂ saw | ✂ heard | ✂ smelled | ✂ the story doesn't tell |
+|---|---|---|---|
+| [an eye] | [an ear] | [a nose] | [a closed book] |
 
+Mark cards: [two socks the same] match · [two different socks] not a match · [a closed box] can't tell yet
 
-### Example one
+## Worked example — Lulu's basket
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Clue (before) | | Guess | What happened | Mark |
+|---|---|---|---|---|
+| [a stripy tail poking out] — saw | ——— line ——— | [speech bubble: a toy tiger] | [a toy zebra] | not a match |
 
-### Example two : this one is different
+Not right: a line from Lulu's guess to the toy zebra. The zebra is what happened, not the clue.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice — clue lines
 
-## My own work
+Adult reads: each little story. Then "Let's go back to before the guess. What did the story show? Eye, ear or nose — or nothing?"
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Child does: draws a line from each guess to its clue, or to the closed book; then lays a mark card.
 
-### My work is complete when
+| Clues | | Guesses | What happened | Mark |
+|---|---|---|---|---|
+| [an orange-scented paper bag, a nose sniffing] | | Benny: "I think it's keys." | [a bell] | |
+| [a closed book] | | Pip: "I think it's an orange." | [an orange] | |
+| [a small box with jingle lines] | | Benny (looking at the shut green box): "I think it's a toy car." | [a toy boat] | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own — Zara and the umbrella
 
-## Compare with a partner
+[Picture: the playroom door with a dripping umbrella beside it; Zara the zebra puppet looking at it. The window has its curtains shut.]
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Adult reads: Zara sees a wet umbrella by the door. She says, "I think it is raining outside." The story stops before anyone looks out of the window.
 
-## What my work showed
+Child does: draws a line from Zara's guess to her clue, lays a clue card (saw, heard, smelled, or the story doesn't tell), and lays a mark card.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Clue | | Guess | Clue card | Mark |
+|---|---|---|---|---|
+| [a wet umbrella] | | Zara: "I think it is raining outside." | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: 1. Lulu hears a "quack" behind the curtain and says, "I think it's a duck." What is her clue? 2. Pip looks at a shut drawer and says, "I think there's a pencil." What is his clue?
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: points to the eye, ear, nose or closed-book card for each.

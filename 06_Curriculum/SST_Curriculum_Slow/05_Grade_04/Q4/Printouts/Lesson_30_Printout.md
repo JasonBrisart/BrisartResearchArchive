@@ -1,83 +1,79 @@
-# Lesson 30 Student Printout: Cases SST Does Not Yet Resolve - Repair
+# Lesson 30 Printout — Saying Only What the Story Shows
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Where should an explanation stop?
+## Opening problem
 
-## What I think before the lesson
+> "Lena always reads the Post first thing."
 
-A fictional character behaves differently in two settings with no longitudinal or clinical information.
-My first answer, before explanation: __________________________________
+Which word says more than our records show? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Overclaim:** a sentence that says more than the story or the records show.
 
-## Follow-along notes
+| Type | What the sentence does |
+|---|---|
+| inside feeling | says what a character felt inside, from what they did |
+| person label | turns one action or comment into what a character *is* |
+| taken meaning as fact | treats how a listener took it as what the speaker meant |
+| silence as a no | reads a zero or nothing as "didn't like it" |
+| always or never | turns a few records into a rule for all time |
+| cause | turns "came before" into "made it happen" |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Rewrite frame:** "The record shows ___ (with a clue or number). The story does not say ___."
+Keep what is true. Add nothing new.
+**Labels for a zero (classroom convention):** response recorded · no response when people could respond · nobody could respond · not recorded.
 
-## Worked example : we do this together
+## The newsletter
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> **The Post's Big Year** — Room 4A newsletter
+> 1. Amara was hurt by the sticky notes.
+> 2. Mr Lindqvist thinks Theo is a bad writer.
+> 3. Nobody liked the Issue 2 crossword on Monday.
+> 4. Felix is always wrong about the photo wall.
+> 5. Mr Lindqvist made Theo cut his story.
+> 6. Juniper made the crossword harder because of one card.
 
-## Guided practice
+## What the story shows
 
+- Amara said, "I read the four by the door." Two of those four notes were about small words. In Issue 3 her words were 6 mm high. In Issue 2 they were 3 mm.
+- Theo told Juniper, "He thinks my writing is bad." Mr Lindqvist later said, "The front page only fits 150 words; your story has 230."
+- On Monday the puzzle box had 0 answers. The library was locked all day for a book delivery.
+- Felix's photo wall: on the 7 Fridays that were recorded, his expectation matched 3 times. One Friday was not recorded.
+- Theo cut his story from 230 to 148 words. He told Felix, "I cut the bit about the stapler collection because it didn't fit the box."
+- One unsigned card said, "Too easy! Make it harder." Juniper's Issue 4 crossword had 12 clues and a hard bonus clue.
 
+## Worked example
 
-### Example one
+Sentence 1: "Amara was hurt by the sticky notes."
+- **Type:** inside feeling.
+- **Rewrite:** "Amara read the four notes by the door. Two were about small words. In Issue 3 her words were 6 mm high instead of 3 mm. The story does not say how she felt."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not a repair:** "We don't know anything about Amara." It throws away what the record shows.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Sentence | Type | Rewrite |
+|---|---|---|
+| 2. Mr Lindqvist thinks Theo is a bad writer. | | |
+| 3. Nobody liked the Issue 2 crossword on Monday. | | |
 
-## My own work
+## On your own
 
-Write a scope statement and identify evidence needed to examine stabilization. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Sentence | Type | Rewrite |
+|---|---|---|
+| 4. Felix is always wrong about the photo wall. | | |
+| 5. Mr Lindqvist made Theo cut his story. | | |
+| 6. Juniper made the crossword harder because of one card. | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> "Ollie doesn't like the Post."
 
-## Carry forward
+The record: at Issue 1, at 8:54, Rosa held out a copy to Ollie. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which type of overclaim is it? ______________________________________________
+2. Rewrite it. ______________________________________________

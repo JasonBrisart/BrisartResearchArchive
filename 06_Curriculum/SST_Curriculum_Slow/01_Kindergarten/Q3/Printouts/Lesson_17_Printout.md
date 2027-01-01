@@ -1,82 +1,77 @@
-# Lesson 17 Student Printout: Changing a Guess - Record
+# Lesson 17 Printout — A Reason for the New Guess
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+> **For the adult.** The child does not read or write. You read and act every line with the puppets; the child places cards, points and says. Use the cloud, eye, same and different cards the child already has (Lesson 2–5 printouts). Next-guess rule (classroom convention): "A new guess that uses what the story showed or said last time is a sensible next guess. Asking the character is sensible too. A new guess that says the old guess again, with nothing new from the story, does not use what happened." Reason frame: "___'s new guess is ___, because the story showed ___."
 
-## What I think before the lesson
+## New templates (keep all quarter)
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+**The two-row day strip.** A strip of paper with two rows of three boxes. Row 1 has **one sun** drawn at the left edge (Day 1); row 2 has **two suns** (Day 2). In each row: box 1 = the guess, box 2 = the shape card, box 3 = what happened.
 
-## Words I need today
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | | | |
+| ☀☀ | | | |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**The asking card.** A speech bubble with a large question mark inside. It means "the character could ask".
 
-## Follow-along notes
+## Opening problem — the slide
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Picture A:** the red slide, dry, with a big sun in the sky.
+- Rosa said before we looked: "I think the slide is wet." Same card or different card?
 
-## Worked example : we do this together
+[Space for the shape card]
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "When something different happens, a character can **try again** and guess again. A good new guess uses what the story showed or said — and we can say why."
 
+## Worked example — Pip and Momo, two days
 
+- **Picture B:** Momo running, playing tag. **Picture B2:** the same tag picture (a second copy). **Picture C** and **Picture D:** Momo digging in the sandbox with a spade (the same picture twice). **Picture P:** Momo painting at an easel.
 
-### Example one
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | blue cloud on B (tag) | different ⚪🔺 | eye on C (digging) — Momo: "I want to dig." |
+| ☀☀ | blue cloud on D (digging) — chosen from B2, D, P | same ⚪⚪ | eye on C again — Momo: "Yes, let's dig." |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+"Pip's new guess is dig, because the story showed Momo saying 'I want to dig.'" (B2 = the old guess again; P = nothing the story showed.)
 
-### Example two : this one is different
+## Practice — Momo and Pip by the slide (together)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+- **Picture E:** Pip at the top of the red slide. **Picture E2:** the same slide picture. **Picture F** and **Picture G:** Pip sitting in the sandbox holding a bucket (twice). **Picture H:** a toy boat on the pond.
+- Day 1: Momo says "I think Pip wants to go down the red slide." Pip walks past the slide and sits in the sandbox with a bucket, saying nothing.
+- Day 2: Momo guesses again — choose from E2, G and H.
 
-## My own work
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | [yellow cloud] | [card] | [eye card] |
+| ☀☀ | [yellow cloud] | | |
 
-Draw the first guess, the new clue, and the next guess in order. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Frame (adult says): "Momo's new guess is ___, because the story showed ___."
 
-### My work is complete when
+## On your own — Tavi and Rosa
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+- **Picture I:** a red ball. **Picture J:** a hoop. **Picture J2:** the same hoop (a second copy, for the new guess). **Picture K:** a kite. Plus the asking card.
+- Tavi says: "I think Rosa wants the red ball." Rosa picks up the hoop and spins it on her arm. Tavi wants to try again.
 
-## Compare with a partner
+| Guess | Same or different | What happened | Tavi's new guess |
+|---|---|---|---|
+| [green cloud] | [card] | [eye card] | [put a picture or the asking card here] |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+"Why?" — "because the story showed ___."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+- **Picture L:** a green bucket. **Picture M:** a spade. **Picture M2:** the same spade (a second copy). **Picture N:** a kite.
+- Momo says "I think Tavi wants the green bucket." Tavi says "I want the spade."
+- "Hold up the card that goes between." "Point to a new guess that uses the story, and finish: because Tavi said ___."
 
-## Carry forward
+[Pointing space]
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: cloud ____ eye ____ shape card ____ new guess ____ (asking card? ____)
+> Reason the child gave: ________________________________ From the story? ____
+> Exit ticket: shape card ____ new guess ____ reason ____

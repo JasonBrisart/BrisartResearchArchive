@@ -1,214 +1,198 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tobi Fenwick, Larkfield Robotics Club. Sim A: ‘the robot will turn left at the blue marker’.
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the robot sets off towards the blue marker | A | agrees | 4 |
+| 2 | the robot veers right, away from the marker | A | contradicts | 6 |
+| 3 | the robot stops; one wheel spins | A | unclear | 6 |
+| 4 | a club member lifts the robot back onto the track | A | unclear | 5 |
+| 5 | the robot sets off again | A | unclear | 5 |
 
-## Today's question
+(a) What was the outcome after the window-2 contradiction? ______________________
 
-**Practice Final: students rehearse the final under conditions?**
+(b) Can the regime rule card classify this record yet? Which regimes are already ruled out? ______________________
 
-## What I think before the lesson
+(c) Inside or scope limit: ‘Which part of Tobi's brain held the simulation?’ ______________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- An **element table** splits an item into the separate things that earn points. Mark each element, not the whole answer.
+- **Error carried forward:** a later step that is right for your own earlier wrong number keeps its point.
+- No point is ever given for agreeing with TFL or for a record coming out one way.
+- Give every lost point **one label**:
 
-____________________________________________________________
+| Label | What the lost point shows | Routine (Reteaching file) |
+|---|---|---|
+| M1 | a contradiction treated as deleting the simulation; the outcome read from the wrong window | Next-window cards |
+| M2 | persistence and recurrence mixed up | Gap ruler |
+| M3 | ‘the log shows no gap, so there was none’ | Two windows on one street |
+| M4 | the belief prior made to override clear input | Clear or cloudy? |
+| M5 | the belief prior written as a number in each window | Rulebook, not a throw |
+| M6 | a regime label used to describe a person | Record, not resident |
+| M7 | a restatement called an assumption, or a worry listed as one | Imagine it false |
+| M8 | a limit read as TFL being wrong; a scope part skipped | A map's edge |
+| S | a slip: a rule step missed, A′ counted as A, a window miscounted, a quotation without its section | redo the item with the printed rule, one step at a time |
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+*Sample (3 points, not on the paper).* Ffion Reece's invented sampled log, every 3 windows from window 3, over 12 windows: w3 A, w6 —, w9 A, w12 A. Pim Castell's claim: ‘Ffion's simulation went away exactly once, for exactly three windows.’ (a) Where could the gap seen at window 6 lie, and how long could it be? (b) Which part of the claim does the log not show? (c) Write a bounded version of the claim.
 
-Why:
+Pim's answer: *(a) Somewhere between windows 4 and 8, so 1 to 5 windows long. (b) Nothing — the log shows one gap. (c) Ffion's simulation went away once, for 1 to 5 windows.*
 
-____________________________________________________________
+| Element | Points | Pim |
+|---|---|---|
+| (a) within windows 4–8 (sampling rule iv), 1 to 5 windows long | 1 | 1 |
+| (b) ‘exactly once’ is not shown: a gap of up to 2 windows could hide between w9 and w12 (rule ii); ‘exactly three windows’ is not shown either | 1 | 0 → M3 |
+| (c) a bounded version: at least one gap, somewhere in windows 4–8, 1 to 5 windows long; shorter gaps could be hidden elsewhere | 1 | 0 → M3 |
 
-## Words I need today
+Pim: 1 out of 3. Routine: Two windows on one street.
 
-**revision** — a simulation being modified after contradiction.
+**Not how to mark:** ‘I got the gap right, so 3 out of 3.’ Marking by impression skips the elements, finds no label, and gives no next step.
 
-My own example: ____________________________________________________________
+## Practice
 
-**suppression** — a simulation being pushed aside rather than deleted.
+### The practice paper — Glenhollow Lantern Parade · 18 minutes · 20 points
 
-My own example: ____________________________________________________________
+All cases are invented. Felix Ward is a marshal at the Glenhollow Lantern Parade.
 
-**recurrence** — previously identified content reappearing after absence.
+**Time plan:** minute 0–1 read the rule boxes · item 1 about 2½ minutes · item 2 about 3½ · item 3 about 3 · item 4 about 3 · item 5 about 4 · minute 17–18 check. Show each rule-card step; write the section beside every quotation.
 
-My own example: ____________________________________________________________
+**Rule boxes** (classroom conventions, not manuscript values, unless a section is given)
+- Windows are numbered 1, 2, 3 …; neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale.
+- Match marks: "agrees" (the input fits the active simulation), "contradicts" (the input disagrees with it), "unclear" (the input fits more than one reading), "—" (no simulation is active, so nothing can be contradicted).
+- Content codes: A = the original simulation; A′ = a changed version that answers the same question differently; B, C … = simulations that answer a different question; — = no simulation recorded.
+- Next-window outcome rule: after a contradiction, look at the next window only: the same content → kept; A′ → revised; no A or A′ → let go.
+- Runs, gaps, recurrences: count windows inclusively. A recurrence needs A, then a gap of at least one window, then A. A gap at the end of a record is not a recurrence.
+- Sampling rules: a sampling schedule is "every k windows from window s". (i) A gap of k or more windows is always caught. (ii) A gap shorter than k windows may be missed. (iii) A recurrence is visible in a log only if the log shows A, then a sample without A, then A again. (iv) A gap seen at one sample between two A samples at windows p and q lies within windows p + 1 to q − 1.
+- Regime rule card (Core 3.1 names the regimes and what they are defined by but gives no numbers). R0: no window marked "contradicts" → the card does not apply. R1: find the first window marked "contradicts"; if fewer than 4 windows follow it → too short to classify. R2: after-count = windows after the first contradiction in which A (not A′) is active. R3: after-count 0 or 1 → rapid resolution. R4: after-count exactly 2 → unclassified. R5: after-count 3 or more → escalation if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked "contradicts"; otherwise sustained recurrence.
+- Two-step check: (1) does the sentence say what the claim says, so each is true exactly when the other is? → restatement; (2) falsity test: imagine the sentence is false — if the claim would then fail or need narrowing, the sentence is an assumption of the claim.
+- Two-column ranking: column 1 "How much of the claim needs it" (all / part / little); column 2 "Reason to doubt it" (high / some / low, with the reason written). Weakest = needed by all of the claim with the highest doubt.
+- Scope rule: a case is inside TFL's reach only if S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold (predictive content distinguishable, affective intensity can plausibly govern persistence, contradiction can meaningfully alter the loop); S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. A failed S1 or S2 → reach limited (Core 3.4); a failed S3 → scope limit (Core 5.4). If S1 fails, S2 cannot be checked.
+- Core 5.4 (part): "nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience."
 
+**1.** *The lantern-makers' van.* *(3 points)*
 
-## Follow-along notes
+Before the parade Felix expects: ‘the lantern-makers' van will park by the bandstand’ (A). B is ‘the brass band will line up at the bandstand’.
 
-Last lesson ended on this sentence: "Next year: the equations, and why one variable is missing from them."
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the van's indicator flashes as it nears the green | A | agrees | 4 |
+| 2 | the van slows beside the bandstand railings | A | agrees | 4 |
+| 3 | the van drives past the bandstand and parks at the far gate | A | (a) ______ | 6 |
+| 4 | a steward waves the brass band towards the bandstand | B | (not asked) | 5 |
 
-Today's idea, in my teacher's words:
+Three Core sentences: Core 1.0, "contradiction redirects the loop through revision or suppression"; Core 3.4, "Mismatch can trigger revision or release of the active simulation."; Core 4.1, "the loop shifts toward simulation revision rather than simple disappearance".
 
-____________________________________________________________
+(a) Mark the Match cell for window 3. (b) Kept, revised or let go? Use the next-window rule and give the reason. (c) Which word in the three Core sentences names an outcome like the one in (b)? Copy it with its section.
 
-____________________________________________________________
+______________________________________________________________________
 
-Today's idea, in my own words:
+**2.** *The Kiln Street barrier.* *(4 points)*
 
-____________________________________________________________
+Felix's full record for A, ‘the crowd barrier on Kiln Street will need moving before the dragon lantern passes’:
 
-____________________________________________________________
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | A | A | — | — | A | A | A | A | A | A | A | — | A | A | A |
 
-One thing this idea does **not** cover:
+Sampling schedule: one sample every 4 windows, starting at window 4. (a) Write down the log. (b) How many gaps and recurrences does the log show? (c) How many does the full record have? (d) Which sampling rule explains the difference?
 
-____________________________________________________________
+______________________________________________________________________
 
-## Worked example — we do this together
+**3.** *The dragon and the swan.* *(4 points)*
 
-The case: A student identifying the assumption audit as their weak point.
+Felix's A: ‘the dragon lantern will reach Glenhollow Bridge before the swan lantern’. E(t) was coded after the parade by a steward, from Felix's radio calls: ‘fine’ 3, ‘busy’ 4, ‘tense’ 5, ‘very tense’ 6.
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the radio: the swan lantern has left the green first | A | contradicts | 3 |
+| 2 | lights and drums behind the market hall | A | unclear | 4 |
+| 3 | a tall shape in the crowd on Kiln Street, too far off to tell | A | unclear | 4 |
+| 4 | a steward radios: ‘Swan is twenty metres ahead of the dragon’ | A | contradicts | 5 |
+| 5 | torch smoke hides the street | A | unclear | 6 |
+| 6 | the band stops; a cheer somewhere near the bridge | A | unclear | 6 |
 
-Why this is a valid example:
+Classify the record with the regime rule card. Show each step.
 
-____________________________________________________________
+______________________________________________________________________
 
-## Guided practice
+**4.** *What the claim rests on.* *(4 points)*
 
-### Example one
+Claim: ‘Felix's item 3 record shows escalation.’
 
-The case: A student finding they list restatements rather than assumptions.
+- (a) ‘The E(t) codes in item 3 mean the same thing in every window.’
+- (b) ‘Under the rule card, the item 3 record has an after-count of 3 or more, a rise of at least 2, and a later contradiction.’
+- (c) ‘The steward's radio message in window 4 really did disagree with Felix's simulation.’
 
-What was there before: ____________________________________________________________
+(i) Label each sentence assumption or restatement, using the two-step check. (ii) Complete the two-column ranking for the assumptions and name the weakest, with its reason.
 
-What happened: ____________________________________________________________
+| Assumption | How much of the claim needs it | Reason to doubt it |
+|---|---|---|
+| | | |
+| | | |
 
-How they relate: ____________________________________________________________
+Weakest: ______ because ______________________________________________
 
-### Example two — this one is different
+**5.** *The crowd and the swan.* *(5 points)*
 
-The case: Treating the practice score as the grade.
+The parade programme says: ‘All along Kiln Street, the crowd expected the giant swan lantern to come last.’ In the event the dragon lantern came last. The organisers ask: *Was the crowd's expectation revised when the dragon came last?*
 
-Is this an example of today's idea?    YES  /  NO
+(a) Which parts of the scope rule fail? Give a reason for each. (b) Give the decision with its label or labels. (c) Write one question about the evening that would be inside, and name a part of the rule it meets that the organisers' question failed.
 
-What is missing:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-What would have to change for it to count:
+## On your own
 
-____________________________________________________________
+After marking, fill the error grid.
 
-## My own work
-
-**Instructions.** A full practice final, self-marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Item | Points lost | Label for each lost point | Routine |
 |---|---|---|---|
-| 1 | | | |
 | 2 | | | |
 | 3 | | | |
+| 4 | | | |
+| 1 and 5 (returned by the teacher) | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+My most frequent label: ______ Routine: ______________________
 
-____________________________________________________________
+## Marking sheet — items 2 to 4 (separate page; handed out when the paper ends)
 
-____________________________________________________________
+**Item 2 (4 points)**
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Element | Points |
+|---|---|
+| (a) log: w4 A, w8 A, w12 A, w16 A | 1 |
+| (b) the log shows 0 gaps and 0 recurrences (or what matches the log written in (a)) | 1 |
+| (c) full record: 2 gaps (windows 6–7; window 15) and 2 recurrences (windows 8 and 16) | 1 |
+| (d) rule (ii): a gap shorter than 4 windows may be missed, with at least one missed gap placed between two samples | 1 |
 
-____________________________________________________________
+**Item 3 (4 points)**
 
-### My work is complete when
+| Element | Points |
+|---|---|
+| R1: first contradiction window 1; 5 windows follow, so it can be classified | 1 |
+| after-count 5 (A in windows 2–6) | 1 |
+| rise 6 − 3 = 3, and a later contradiction (window 4) | 1 |
+| escalation (or the label that follows from your own after-count and rise) | 1 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+**Item 4 (4 points)**
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Element | Points |
+|---|---|
+| (i) (a) assumption, (b) restatement, (c) assumption — all three right (two right: 1 point) | 2 |
+| (ii) weakest: (a) | 1 |
+| (ii) reason: needed by all of the claim (the rise decides escalation versus sustained recurrence), and the doubt stated (codes made afterwards, by one person, from words) | 1 |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to review."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 31 | Student Printout
+1. How many points is Section C of the final worth, and by which minute should you reach its end? ______________________
+2. Name two rule cards the final prints for you. ______________________
+3. A marked answer says: ‘The log shows A in every sample, so the simulation never went away.’ Which label and which routine fit? ______________________

@@ -1,82 +1,51 @@
-# Lesson 26 Student Printout: A Job for This Game - Explain
+# Lesson 26 Printout — Two Jobs, One Moment
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+*The adult reads every line aloud and acts each game. You fill the rows and circle marks.*
 
-## What I think before the lesson
+## Opening problem
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+Hazel is the bus driver. Moss is the ticket seller. Pip climbs on, shows his ticket and stands by the door. Was that a match?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Two characters, two jobs, one moment: each job expects its own thing.
 
-## Follow-along notes
+One row per job. One mark per row — even for the same response. The game gets no mark.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — the pretend bus
 
-## Worked example : we do this together
+| Character | Job | Expects the passenger to… | Response shown | Match? |
+|---|---|---|---|---|
+| Moss | ticket seller | show a ticket | Pip showed his ticket and stayed standing. | match |
+| Hazel | bus driver | sit down before she drives | Pip showed his ticket and stayed standing. | not a match |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice — the pretend café
 
-## Guided practice
+Pip is the cook. Hazel is the waiter. Customer Moss says, "A pancake, please!" and writes nothing on the order pad.
 
+| Character | Job | Expects the customer to… | Response shown | Match? (circle) |
+|---|---|---|---|---|
+| Pip | cook | | | match · not a match |
+| Hazel | waiter | | | match · not a match |
 
+Say it: "For the ___ job it was (a match / not a match), because ___ expects ___."
 
-### Example one
+## On your own — football at playtime
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Moss is the goalkeeper. She expects her team to pass the ball back to her when she calls "Mine!" Pip is the team captain. He expects the team to pass the ball to him so he can shoot. Hazel has the ball. Moss calls, "Mine!" Hazel passes the ball to Pip.
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Character | Job | Expects the team to… | Response shown | Match? (circle) |
+|---|---|---|---|---|
+| Moss | | | | match · not a match |
+| Pip | | | | match · not a match |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+In the pretend hairdresser game, Hazel is the hairdresser and expects customers to sit still. Moss is at the desk and expects customers to pay before they leave. Pip sat still, then left without paying.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Hazel's job: match · not a match
+2. Moss's job: match · not a match

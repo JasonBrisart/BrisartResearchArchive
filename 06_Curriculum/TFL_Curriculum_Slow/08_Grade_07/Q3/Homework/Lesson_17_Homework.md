@@ -1,79 +1,34 @@
-# Lesson 17 Homework — Contradiction Mechanics
+# Lesson 17 Homework — Iris's Bean-Row Cards
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 17 — Contradiction Mechanics · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Iris Cole keeps a plot at the Fernmouth Allotments. Her invented record cards about the bean rows have not been sorted yet. Nobody has looked at them. Each card will have a run (counted with θ = 5, a classroom convention, not a manuscript value) and an accuracy label.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules you need (classroom conventions, not manuscript values): Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. Row rate = accurate in the row ÷ episodes in the row.
 
----
+A **counter-result** is a result, stated before the records are examined, that would count against a claim. Label a proposed counter-result **genuine** (it could turn up and everyone would agree whether it had), **vague** (readers could not agree whether it had turned up) or **impossible** (it could never turn up in records of this kind).
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 17 ended on, from memory:
+Claim: *In Iris's bean-row cards, long-running cards are accurate more often than short-lived ones.*
 
-> "Revision. Suppression. Not deletion."
+Label each proposed counter-result and give a reason.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Proposed counter-result | Label | Reason |
+|---|---|---|
+| (a) The long-running row rate is the same as or lower than the short-lived row rate. | | |
+| (b) The cards turn out disappointing for Iris. | | |
+| (c) A card turns out both accurate and inaccurate. | | |
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Claim: *Every one of Iris's frost cards written before the morning frost check is accurate.*
 
-## 2. The task *(2 points)*
+1. Write a genuine counter-result for this claim.
 
-Plot the class percentages and write what the recovery shows.
+   ____________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+2. When must your counter-result be written, and why?
 
-**Your teacher is looking for:** every student has a plot showing drop and recovery
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Counting The Breaks**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+   ____________________________________________________________

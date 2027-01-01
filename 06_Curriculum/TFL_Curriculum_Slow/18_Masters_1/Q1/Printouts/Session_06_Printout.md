@@ -1,228 +1,93 @@
-# Session 6 Student Printout — Can You Estimate The Weights
+# Session 6 Printout — What Report Can Carry
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: which of these passages could a questionnaire bear on — Core 5.2, Core 5.4, the Exploratory Abstract (second paragraph), Exploratory 5.0 (second paragraph)?
 
----
+______________________________________________________________
 
-## Today's question
+## Study FB-R (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-**Can You Estimate The Weights: students determine honestly whether their design can recover parameters?**
+25 invented participants × 8 Ferry Board trials = 200 trials. After each prediction and a short filler interval, a probe asks "Is your prediction still on your mind?" (yes / no). Then a heavily smudged board appears; behaviour is *congruent* if it is read as the predicted harbour. There is no intensity measure.
 
-## What I think before the session
+| | Behaviour congruent | Behaviour not congruent | Total |
+|---|---|---|---|
+| Report yes | 72 | 68 | 140 |
+| Report no | 18 | 42 | 60 |
+| Total | 90 | 110 | 200 |
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- **report–behaviour agreement** — the proportion of trials on which report and ambiguity-sensitive behaviour give the same verdict. Read it against chance: κ = (Pₒ − Pₑ) / (1 − Pₑ), with Pₑ from the two margins.
+- **testability class** — for a claim: (a) testable with behaviour plus report plus an intensity correlate, (b) reachable by report alone and so weak (Core 5.2), (c) not reachable by any design in this course.
 
-____________________________________________________________
+**Class rule.** If the claim asserts persistence, recurrence, reentry, bias or retrieval — things behaviour can show — or affect's part in them: **(a)**. If its content is only how something feels or seems, so report is the only access: **(b)**. If it asserts what experience, consciousness or subjectivity *is* or how it arises, so every pattern of behaviour, report and intensity would look the same whether it is true or false: **(c)**. Split compound sentences and class each part.
 
-____________________________________________________________
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Source tension 5.** Exploratory Abstract: "TFL treats this recursive integration as the generative substrate of felt experience itself." Exploratory 5.0: the framework "does not explain why awareness exists or how subjectivity arises". Core 5.4: "It does not explain what consciousness is, why awareness exists, or how subjectivity arises".
 
-Why:
+## Worked example — FB-R
 
-____________________________________________________________
+| Quantity | Working | Value |
+|---|---|---|
+| Report yes | 140 / 200 | 70.0% |
+| Behaviour congruent | 90 / 200 | 45.0% |
+| Agreement | (72 + 42) / 200 | 57.0% |
+| Chance agreement | .70 × .45 + .30 × .55 | 48.0% |
+| κ | (.57 − .48) / (1 − .48) | .17 |
+| Congruent when report is yes | 72 / 140 | 51.4% |
+| Congruent when report is no | 18 / 60 | 30.0% |
 
-## Words I need today
+Report carries some information about behaviour, but agreement is only a little above chance. The third strand — an intensity correlate — is missing.
 
-**executable** — runnable by a competent stranger with no clarification.
+**Non-example.** *Agreement of 57% is more than double the 25% chance rate for four harbours, so report tracks behaviour well.* Wrong baseline: 25% is the chance of picking one harbour; chance agreement between these two verdicts is 48.0%.
 
-My own example: ____________________________________________________________
+## Practice — six claim cards
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+1. Core 4.1, "Bias under ambiguity": "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
+2. Exploratory Abstract: "TFL treats this recursive integration as the generative substrate of felt experience itself."
+3. Core 3.2: "Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
+4. Exploratory 2.4: "which is why imagined futures and remembered pasts share so much of their phenomenal texture"
+5. Exploratory 3.2: "producing a forward simulation that may operate beneath conscious notice or may be explicitly imagined"
+6. Exploratory 1.0: "Whether it survives into that next cycle at all is governed separately by how much affective charge it carries" … "The felt sense of a continuous, coherent stream of experience is what this recursive carry-over feels like from the inside."
 
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Put it at the top of your protocol. Reviewers check whether your conclusions stay in it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A feasibility statement declaring estimation infeasible with the reason.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A list of claims that survive without weight estimates.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A proposal to estimate weights by regression on collinear predictors.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the feasibility statement listing which claims survive without the weights.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Part (if split) | Class | Section-cited reason |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Starter for (c): Every pattern of behaviour, report and intensity would look the same whether this is true or false, because ______________.
 
-____________________________________________________________
+## On your own — FB-R2: the same trials split by stakes (Tarnwick; invented)
 
-____________________________________________________________
+| High stakes (100 trials) | Congruent | Not congruent |
+|---|---|---|
+| Report yes | 44 | 36 |
+| Report no | 6 | 14 |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Low stakes (100 trials) | Congruent | Not congruent |
+|---|---|---|
+| Report yes | 28 | 32 |
+| Report no | 12 | 28 |
 
-____________________________________________________________
+(a) For each table: report rate, behaviour rate, agreement, chance agreement, κ.
 
-### My work is complete when
+(b) Compare the stakes effect on report with the stakes effect on behaviour.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+(c) Which strand must a test of Core 4.1's "Bias under ambiguity" bullet rest on, and what does the comparison suggest report is tracking?
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) What would an intensity correlate add?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most course designs cannot. Declaring it is the correct answer."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 6 | Student Printout
+1. A table of 100 trials: report yes & congruent 30, yes & not 10, no & congruent 20, no & not 40. Agreement, chance agreement and κ?
+2. Class this claim: *Predictions made under high stakes feel sharper to the person making them.*
+3. Which section says report "cannot bear the full interpretive weight of the model on its own"?

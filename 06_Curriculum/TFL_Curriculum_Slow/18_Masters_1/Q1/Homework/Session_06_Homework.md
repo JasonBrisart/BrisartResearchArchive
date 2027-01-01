@@ -1,79 +1,30 @@
-# Session 6 Homework — Can You Estimate The Weights
+# Session 6 Homework — What Report Can Carry
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
-**Follows:** Session 6 — Can You Estimate The Weights · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset BR-6 (a study team's data; invented).** 30 invented participants × 6 Bell Rope trials = 180 trials. After each prediction and a filler interval, a probe asks "Is your prediction still on your mind?" (yes / no). Then a blurred climb is shown in which the rope cannot be seen clearly; behaviour is *congruent* if the participant judges the climber to be on the predicted rope.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Behaviour congruent | Behaviour not congruent |
+|---|---|---|
+| Report yes | 54 | 36 |
+| Report no | 27 | 63 |
 
----
+Use the testability classes from Session 6: (a) testable with behaviour plus report plus an intensity correlate; (b) reachable by report alone and so weak (Core 5.2); (c) not reachable by any design in this course. Split compound claims and class each part.
 
-## 1. Recall *(1 point)*
+## Task 1 — The numbers (3 points)
 
-Write the sentence Session 6 ended on, from memory:
+Compute the report rate, the behaviour rate, report–behaviour agreement, chance agreement and κ. Then compute the congruent rate after ‘yes’ and after ‘no’, and compare the second with the chance rate for three ropes.
 
-> "Most course designs cannot. Declaring it is the correct answer."
+## Task 2 — What the table shows (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Say what BR-6 shows and does not show about report, quoting the limit Core 5.2 places on it, and name the strand BR-6 is missing.
 
-____________________________________________________________
+## Task 3 — Classing four claims (5 points)
 
-____________________________________________________________
+Class each claim, giving the section or reason that settles it. Claim 4 must be split.
 
-## 2. The task *(2 points)*
-
-Write the feasibility statement listing which claims survive without the weights.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states honestly whether estimation is feasible
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 7 is **The Map Assembled**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+1. Exploratory 2.3: "High-salience content is more likely to survive from one cycle into the next, more readily reactivated after a quiet interval, and more resistant to extinction than low-salience content carrying the same informational payload."
+2. Exploratory 4.7: "The character of conscious experience is determined by the balance between sensory contradiction and internally generated simulation."
+3. From the study team's discussion section: *Bonus-round predictions feel sharper to the participants who make them.*
+4. From the same discussion section: *Bonus predictions persist across more probes, and that persistence is what the participants' sense of suspense consists of.*

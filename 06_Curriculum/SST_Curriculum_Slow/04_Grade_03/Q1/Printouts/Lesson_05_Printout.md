@@ -1,83 +1,59 @@
-# Lesson 5 Student Printout: Record What Happened - Audit
+# Lesson 5 Printout — Recording a Response
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+Tobias's card: "Mrs Plum will smile when she first sees the blue stones on Saturday morning."
+Dot wants to write the moment below so that Tobias can check his card later. What should she write?
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+**At the Painted Stones Table** — Saturday 1
+1. At 10:15 Mrs Plum the rabbit came to the Painted Stones table.
+2. She picked up a blue stone and turned it over.
+3. Her eyebrows went up.
+4. She said in a quiet voice, "Hmm. Is this one heavy?"
+5. She put the blue stone down.
+6. At 10:20 she bought a green stone.
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- A **response** is what another character actually says or does back.
+- A **record** is what happened, written down so someone else can check it.
+- **Four-box record (classroom convention, not from SST):** "Words · Voice · Face · Actions — with the time beside it."
+- Copy the exact words in speech marks. Write only what the story shows.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Time | Words | Voice | Face | Actions |
+|---|---|---|---|---|
+| 10:15–10:20 | "Hmm. Is this one heavy?" | quiet | eyebrows went up | picked up the blue stone, turned it over; put it down; bought a green stone at 10:20 |
 
-## Worked example : we do this together
+Not a record: "10:15 Mrs Plum didn't like the blue one." No line says that, so nobody could check it.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice
 
-## Guided practice
+> 8:55 — Old Fennick stopped at stall 4. He said slowly, "Your sign is upside down." He blinked twice. He pointed at the sign with his walking stick and walked on to the bakery cart.
 
+Say: "Line __ tells us ___."
 
+| Time | Words | Voice | Face | Actions |
+|---|---|---|---|---|
+| | | | | |
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+> 11:35 — Marisol stopped at the Painted Stones table. She said in a cheerful voice, "These green ones look like leaves!" She smiled. She picked up two green stones and held them up to the light. Then she put them back.
 
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Time | Words | Voice | Face | Actions |
+|---|---|---|---|---|
+| | | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> 9:20 — A gosling ran to stall 4 and shouted, "Lemonade, please!" Its eyes were wide. It put a coin on the table.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Time | Words | Voice | Face | Actions |
+|---|---|---|---|---|
+| | | | | |

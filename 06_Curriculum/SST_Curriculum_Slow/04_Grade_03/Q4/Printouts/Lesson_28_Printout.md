@@ -1,83 +1,70 @@
-# Lesson 28 Student Printout: More Than One Interpretation - Transfer
+# Lesson 28 Printout — What Changed?
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+Tobias's card on Wednesday 2 is the same as on Wednesday 1. So did Tobias change *nothing* after the ducklings left early? Read lines 1–7.
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+**Story Hour, Wednesdays 1–3** (3:30–4:00 pm)
 
-## Words I need today
+1. Wednesday 1, 3:25. Tobias wrote his card: "The ducklings will stay until 4:00."
+2. Wednesday 1. Tobias read *The Longest Snail* from the reader's chair. At 3:45 the ducklings left the rug.
+3. Wednesday 1, 3:55. Tobias said to Mr Lark, "I'm the Story Hour reader."
+4. Wednesday 2, 3:25. Tobias wrote his card: "The ducklings will stay until 4:00."
+5. Wednesday 2. Tobias picked a shorter book, *Snail's Short Trip*, and read it from the reader's chair.
+6. Wednesday 2. The ducklings stayed until 3:50.
+7. Wednesday 2, 3:55. Tobias said to Mr Lark, "I'm the Story Hour reader."
+8. Wednesday 3, 3:25. Tobias wrote his card: "The ducklings will stay until Mrs Mallard comes."
+9. Wednesday 3. Tobias sat at the front of the rug, close to the ducklings, to read.
+10. Wednesday 3. Mrs Mallard came at 3:55. The ducklings stayed on the rug until then.
+11. Wednesday 3, 3:58. Tobias said to Mr Lark, "I'm the reader who picks short books."
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Change chart**: a chart with three columns — expectation, action, words about self — each marked changed, stayed the same, or not told, with the story line that shows it.
+- **Change chart (classroom convention, not from SST):** three columns — Expectation · Action · Words about self — each marked "changed", "stayed the same" or "not told", with the story line.
+- Compare each try with the try just before. Write the two lines you compared.
+- No line for that column on this try (or the one before)? Write **not told**.
+- The chart shows *what* changed. It does not show *why*.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+| | Expectation | Action | Words about self |
+|---|---|---|---|
+| W1 → W2 | stayed the same (lines 1, 4) | changed (lines 2, 5) | stayed the same (lines 3, 7) |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not acceptable: "After Wednesday 1, Tobias changed." Which column? Which lines?
 
-## Guided practice
+## Practice
 
+| | Expectation | Action | Words about self |
+|---|---|---|---|
+| W2 → W3 | | | |
 
+Does the chart tell us *why* Tobias changed his card on Wednesday 3? ______________
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Old Fennick, Saturdays 8 and 9**
 
-### Example two : this one is different
+1. Saturday 8, 12:30. Old Fennick wrote his card: "The stall-holders will put their tables away by 1:00."
+2. Saturday 8. At 1:00 three tables were still out in the rain.
+3. Saturday 8. Fennick said, "I'm the market manager, and I keep things tidy."
+4. Saturday 8. Fennick did not ring any bell before packing-up time.
+5. Saturday 9, 12:30. Fennick wrote his card: "The stall-holders will put their tables away by 1:15."
+6. Saturday 9. At 12:45 Fennick walked round the market ringing a hand bell.
+7. Saturday 9. At 1:10 every table was away.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| | Expectation | Action | Words about self |
+|---|---|---|---|
+| S8 → S9 | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Dot's card on Saturday 8: "Mr Lark will buy a bookmark." Dot's card on Saturday 9: "Mr Lark will buy a bookmark." On Saturday 8 and Saturday 9, Dot said nothing about herself.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Expectation, Saturday 8 → Saturday 9: ______________
+2. Words about self, Saturday 8 → Saturday 9: ______________

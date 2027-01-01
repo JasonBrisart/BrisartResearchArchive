@@ -1,32 +1,15 @@
-# Lesson 9 Home Activity — The Story Stop
+# Lesson 9 Home Play — The Rhyme That Stops
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Choose a soft toy to be "the guesser". Say a little rhyme that ends with the same word three times, for example:
 
-Ask: "What did we say at the end last time?" The answer was: "We guessed every single time we met. Next time: what happens when a guess goes wrong."
+> The cat sat on the mat. The dog sat on the mat. The hen sat on the mat. The duck sat on the…
 
-## 2. Do this together
+Stop before the last word. Ask the child: "What does Teddy guess comes next?" Let the child help the toy say its guess ("mat!") before you finish the line. Then finish it.
 
-Today in class: read with five stops.
+Try once more with a new rhyme of your own where the same word comes back each time.
 
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Next time I am going to tell it wrong on purpose."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+That is all. There is nothing to write down and nothing to bring to school.

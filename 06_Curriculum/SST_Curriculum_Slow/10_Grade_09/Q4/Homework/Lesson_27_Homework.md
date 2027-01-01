@@ -1,37 +1,27 @@
-# Lesson 27 Homework: Carrying a Revised Expectation Forward - Compare
+# Lesson 27 Homework — Status Before Story
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Use the quotations on your Lesson 27 printout and the manuscript. Every answer is about the manuscript. Do not name or describe any real person.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Two status rows (2 points)
 
-## 1. Recall *(1 point)*
+In class you tabulated four sections about clinical conditions. Complete the same four columns for two applications that are not about clinical conditions.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Section | What it proposes (exact words) | Kind of sentence | What the manuscript reports about testing (with a section) |
+|---|---|---|---|
+| SST 4.3 | | | |
+| SST 4.6 | | | |
 
-## 2. The task *(2 points)*
+## Task 2 — Two rewrites (2 points)
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Rewrite each invented comment as a claim about the text (section, what the manuscript says, status with a section, no person).
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+> *Comment E:* ‘SST has worked out how identity falls apart in people with schizophrenia.’ (Hint: SST 5.5.)
 
-## 3. Explain it *(1 point)*
+> *Comment F:* ‘Scientists have confirmed SST's explanation of dissociation using the DES-II.’
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Two sentences, one manuscript (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+SST 1.0 says SST "has immediate implications for understanding identity disorders, social anxiety, conformity, and the formation of group-based identities." In one or two sentences, explain why this does not change the status you gave in Task 1. Use another section of SST.

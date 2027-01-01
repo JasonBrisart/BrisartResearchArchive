@@ -1,79 +1,36 @@
-# Lesson 22 Homework — Repairing A Reconstruction
+# Lesson 22 Homework — The Window Cleaner
+**Grade 3** · Right Now · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 3**
-**Follows:** Lesson 22 — Repairing A Reconstruction · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Kit, a pupil in another class, made a card about Hilda the window cleaner and marked two hidden gaps. Repair them.
 
-Name: ______________________   Date set: ________   Due: ________
+> At 10:00 on Wednesday Hilda, the window cleaner, is soaping the big front window of Brookfield Library. A drop of rain lands on her arm, then another. "Rain always streaks a fresh-washed window," she remembers. She puts the lid on her bucket. "Rain's here — stop now, come back tomorrow," she thinks.
 
----
+| Moment card | Kit's line | Kit's support |
+|---|---|---|
+| 1 Who and when | Hilda, Wednesday 10:00, at the library window, when the rain starts | "At 10:00 on Wednesday Hilda, the window cleaner, is soaping the big front window" |
+| 2 Noticed | drops of rain on her arm | "A drop of rain lands on her arm, then another." |
+| 3 Remembered | rain streaks a fresh-washed window | (empty) **hidden gap** |
+| 4 Expected | the rain will last all day | (empty) **hidden gap** |
+| 5 Right now | "Rain's here — stop now, come back tomorrow." | "Rain's here — stop now, come back tomorrow," she thinks. |
 
-## 1. Recall *(1 point)*
+**Repair:** fix a line by finding its support or changing it to a question mark, then doing the forward check again.
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 1 (2 points)
 
-> "A question mark is a legitimate repair."
+Repair line 3. Write what goes in its support box.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+Repair line 4. What does line 4 say now?
 
-## 2. The task *(2 points)*
+______________________________________________
 
-Repair every marked line, either with evidence or a question mark.
+## Task 3 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Write the forward check for the repaired card.
 
-**Your teacher is looking for:** every student repairs every marked line
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Full Reconstruction**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

@@ -1,214 +1,87 @@
-# Lesson 27 Student Printout — Fixing A Table
+# Lesson 27 Printout — Fixing A Chart
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** Story card F, then the chart row.
 
-## Today's question
+> **Story card F — The Bird Bath.**
+> Class 2 looks out at the school garden. Dot sees that the bird bath is full to the brim. Dot thinks, "The birds will come to drink." She fetches the bird-spotting card.
 
-**Fixing A Table: students repair a checked table?**
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Dot** | the bird bath is full to the brim | ? | "The birds will come to drink." | she fetches the bird-spotting card |
 
-## What I think before the lesson
+Pip wants to write "she remembered the birds drinking there yesterday" in the Remembered box.
 
-Answer this **before** your teacher explains anything.
+**Child does:** Say yes or no, and why.
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+Our class rule for fixing: **Read the note. Find the words in the story. Write what the story says in the right box. If the story does not say, write ? — never a better guess.**
 
-____________________________________________________________
+Some faults we can fill from the story. Some we can only mark with **?**.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+> **Story card G — The Paint Pots.**
+> It is art time. Dot sees that the lids are off the paint pots. She remembers that the paint left open on Friday went hard. Dot thinks, "The paint will be too hard to use." She fetches the water jug. Pip sees the paint shining on the brushes. Pip thinks, "We can paint straight away." He puts on his apron.
 
-____________________________________________________________
+Kit's chart:
 
-## Words I need today
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the paint shining on the brushes | he remembered painting a rainbow | "We can paint straight away." | he puts on his apron |
+| **Dot** | the lids are off the paint pots | the paint left open on Friday went hard | the lids are off | Dot always knows about paint |
 
-**compare** — put two things side by side and say how they differ.
+Difference: Pip expects they can paint straight away, but Dot expects the paint will be too hard to use.
 
-My own example: ____________________________________________________________
+Cause: They expect different things because Pip noticed the paint shining on the brushes, and Dot noticed the lids were off and remembered the hard paint on Friday.
 
-**evidence** — the thing you point at to show your answer is right.
+**Note 1.** Row Dot, column Expected: "the lids are off" is wrong because that is what she noticed, not what she expects.
+**Fix:** Dot's Expected box says "The paint will be too hard to use."
 
-My own example: ____________________________________________________________
+## Practice
 
-**change** — when an expectation is different the second time.
+**Adult reads** each note. **Child does:** highlight the words in Story card G, then write the fix.
 
-My own example: ____________________________________________________________
+**Note 2.** Row Dot, column Evidence: "Dot always knows about paint" is wrong because you cannot point at it in the story.
+Fix: ______________________________
 
+**Note 3.** Row Pip, column Remembered: "he remembered painting a rainbow" is wrong because the story does not say what Pip remembered.
+Fix: ______________________________
 
-## Follow-along notes
+The story says ______, so the box says ______. / The story does not say, so the box says ?.
 
-Last lesson ended on this sentence: "Read the columns. Find the gaps."
+## On your own
 
-Today's idea, in my teacher's words:
+**Adult reads:** Story card H twice, then Sami's chart. "Three parts are circled. Fix each one."
 
-____________________________________________________________
+> **Story card H — The Puddle Walk.**
+> Class 2 walks to the park. Pip sees a big puddle on the path. He remembers his boots kept his feet dry last time. Pip thinks, "I can jump in!" He runs at the puddle. Dot pushes the measuring stick into the puddle. The water comes up to the knee mark. Dot thinks, "I will get wet." She walks round on the grass.
 
-____________________________________________________________
+Sami's chart:
 
-Today's idea, in my own words:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | a big puddle on the path | his boots kept his feet dry last time | "I can jump in!" | **(circled)** Pip says he is brave |
+| **Dot** | the water comes up to the knee mark on the measuring stick | **(circled)** she remembered falling in the sea at Saltby | "I will get wet." | she walks round on the grass |
 
-____________________________________________________________
+**(circled)** Difference: Pip expects he can jump in. Dot expects she will get wet.
 
-____________________________________________________________
+Cause: They expect different things because Pip remembered his boots kept his feet dry, and Dot noticed the water came up to the knee mark.
 
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A row crossed out because no evidence exists.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A row repaired by adding the missing memory.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A row defended without being changed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Repair every noted row, including at least one crossed out.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Child does:**
+1. Pip's Evidence: ______________________________
+2. Dot's Remembered: ______________________________
+3. Difference: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Crossing out is a fix."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 27 | Student Printout
+1. A box says "Pip remembered his birthday". The story does not say what Pip remembered. Fix: ______
+2. An Evidence box says "Dot is very clever". The story says "Dot hangs up her coat." Fix: ______

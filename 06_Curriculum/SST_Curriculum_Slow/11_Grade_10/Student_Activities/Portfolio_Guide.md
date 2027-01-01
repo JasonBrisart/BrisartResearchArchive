@@ -1,46 +1,31 @@
-# Portfolio Guide: Affective Weight and Persistence
+# Portfolio Guide
+**Grade 10** · Affective Weight and Persistence · **Quarters 1–4** · **Built across the year**
 
-## Outcome
-Separate valence, significance, surprise, credibility, and persistence.
+The portfolio collects the year's best reasoning on invented records. It is reviewed for reasoning only: calculations, declared conventions, exact sources and bounded conclusions. Nothing personal goes in, and no entry asks for, or is judged on, anyone's own feelings, predictions or experiences.
 
-## Activity
-Retain an initial record, a labeled revision, a successful transfer, an indeterminate case, an assessment with feedback, and a bounded final conclusion. Add a short index explaining how each artifact demonstrates the level outcome.
+## What goes in
 
-## Released vocabulary
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Quarter | Project product | One revised assessment item |
+|---|---|---|
+| 1 | [The Film Club Casebook](../Q1/Project/Q1_Project.md): the completed update table, the conventions list and the one-page bounded conclusion | One item from the [Q1 Quiz](../Q1/Quiz/Q1_Quiz.md) or [Q1 Test](../Q1/Test/Q1_Test.md), rewritten after marking |
+| 2 | [Ines and the Harbour Juniors: Which Rule Fits?](../Q2/Project/Q2_Project.md): the ratio table, the rule comparison and the two-paragraph report | One item from the [Q2 Quiz](../Q2/Quiz/Q2_Quiz.md) or [Q2 Test](../Q2/Test/Q2_Test.md), rewritten after marking |
+| 3 | [A Persistence Audit](../Q3/Project/Q3_Project.md): the calculation table, the decay fit and the one-page audit | One item from the [Q3 Quiz](../Q3/Quiz/Q3_Quiz.md) or [Q3 Test](../Q3/Test/Q3_Test.md), rewritten after marking |
+| 4 | [Model Card for a Weighted Update](../Q4/Project/Q4_Project.md): the calculation sheet and the one-page model card | One item from the [Q4 Quiz](../Q4/Quiz/Q4_Quiz.md) or [Q4 Test](../Q4/Test/Q4_Test.md), rewritten after marking |
 
-## Practice case 1: What Was Actually Communicated?
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
+## How to choose and revise an item
 
-Task: Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty.
+1. Choose an item where marks were lost for a reason you can now name: an arithmetic slip, a convention used without being declared, a quotation that was not word for word, or a reasoning error (a change read as a weight, a fit read as confirmation, an immediate change read as persistence).
+2. Staple the marked original to the revision.
+3. Write the revision in full, using the key's element table as the checklist.
+4. Add a two-line note: *the element I lost*, and *what I changed and why*. The note is about the reasoning in the item, not about how the work felt.
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+## How the portfolio is reviewed
 
-## Practice case 2: Repeated Congruence and Proposed Stabilization
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
+The teacher reads the portfolio at the end of Quarter 4 against four questions, and writes one comment for each:
 
-Task: Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient.
+- **Calculation.** Are states, errors, ratios, retention and SSE computed correctly, with every step shown?
+- **Conventions.** Is every classroom convention (scale, f, α values, intensity codes, missing-round rule, decay, band, grid) declared as a convention, and never attributed to SST?
+- **Sources.** Are quotations from the manuscript word for word with their sections, and are the tensions met this year (6, 8, 9; 10 briefly in Lesson 4) stated accurately?
+- **Bounded conclusions.** Does each conclusion say what the record supports, what it does not, and the next observation that would decide?
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
-
-## Practice case 3: Operationalize a Claim
-A hypothetical design records significance separately from immediate and delayed expectation ratings.
-
-Task: Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations.
-
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
-
-## Self-check and recovery
-The record separates facts from interpretations, includes a new application, and leaves a genuine unknown open. If not, use the reteaching activity before another case. Keep the original response.
-
-## Scope
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+The review earns no extra points, and no entry is marked up or down for agreeing or disagreeing with SST.

@@ -1,83 +1,78 @@
-# Lesson 6 Student Printout: Match, Mismatch, or Insufficient Information - Repair
+# Lesson 6 Printout — There, or Noticed?
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+> On Monday morning Mr Pike painted the bench outside Room 4B and put a sign on it: "Wet paint". At 10:30 Theo sat on the bench.
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Did Theo see the sign? How do you know?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Available response:** a response that was there for the character to find.
+- **Noticed response:** a response the story shows the character saw, heard or read.
+- **There or noticed (classroom convention):** "A response can explain a character's next step only if the story shows the character noticed it, or gives another way it reached them."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+If the story does not show it was noticed, write **not shown**, not "no".
+"Could explain" does not mean "was the reason".
 
-## Worked example : we do this together
+## The feedback wall
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> Nine sticky notes about Amara's cartoon "The Pond Ducks Go to Lunch", the week after Issue 2.
+>
+> **Bottom row, by the door:** "Funny ducks!" · "Make the words bigger" · "I like the hats" · "Words too small to read"
+>
+> **Top row:** "More ducks please" · "Can the duck have a name?" · "Too many words" · "Draw the pond too" · "Best page!"
+>
+> Amara said to Rosa, "I read the four by the door."
+>
+> In Issue 3, Amara's cartoon had bigger words (6 mm high instead of 3 mm). One duck now had a name: "Captain Quack".
 
-## Guided practice
+## Worked example
 
+| Note | Available? | Noticed? |
+|---|---|---|
+| "Funny ducks!" | yes | yes |
+| "Make the words bigger" | yes | yes |
+| "I like the hats" | yes | yes |
+| "Words too small to read" | yes | yes |
+| "More ducks please" | yes | not shown |
+| "Can the duck have a name?" | yes | not shown |
+| "Too many words" | yes | not shown |
+| "Draw the pond too" | yes | not shown |
+| "Best page!" | yes | not shown |
 
+9 available. 4 noticed.
 
-### Example one
+**Not fair:** "Amara named the duck because a note asked her to." The story does not show she noticed that note.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+**Change 1: bigger words.**
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+This change could be explained by ______________________________
 
-## My own work
+because the story shows she noticed it: ______________________________
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Change 2: the duck named "Captain Quack".**
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Which note is about a name? ______________________________
+2. Was it noticed? ______________________________
+3. Can it explain the change, from what the story shows? Why? ______________________________
+4. What would the story need to show? ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Juniper found three notes in the puzzle box with the crossword answers: A "Use bigger squares", B "Add a joke", C "Put the answers on page 4". Juniper said, "I only read the one about the answers." In Issue 3, the answers were on page 4.
 
-## Carry forward
+1. How many notes were available? ____ How many were noticed? ____
+2. Could note A explain any change? Why or why not?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

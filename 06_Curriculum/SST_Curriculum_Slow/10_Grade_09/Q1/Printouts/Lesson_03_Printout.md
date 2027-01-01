@@ -1,83 +1,88 @@
-# Lesson 3 Student Printout: Affective Role Simulation - Compare
+# Lesson 3 Printout — Available, Sampled and Interpreted Feedback
+**Grade 9** · The SST Proposal · **Quarter 1** · **50 minutes**
 
-**10_Grade_09** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+Radio Kestrel (invented), Pell's first request show. At 19:40 Pell says on air: ‘Right — fewer stories, more songs.’ A listener message saying *Too much talking tonight* arrived at 20:41.
 
-## What I think before the lesson
+Did the 20:41 message cause Pell's change at 19:40? ______ Why? ______________________________________________
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+"As interaction occurs, real-time emotional cues—tone, expression, timing, and behavior—are sampled from the environment. These are decoded and assessed for congruence with the predicted outcome." (SST 2.2)
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Term | Definition |
+|---|---|
+| available feedback | Responses that exist in the situation, whether or not anyone notices them. |
+| sampled feedback | The part of the available feedback that the record shows actually reached the person. |
+| interpreted feedback | What the record says the person took the sampled feedback to mean. |
 
-## Follow-along notes
+**Rule:** to explain a change at time T, feedback must have been sampled before T. If the record does not give a meaning, write ‘not recorded’.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — Radio Kestrel inbox, show 1 (19:00–20:30)
 
-## Worked example : we do this together
+| Msg | Arrived | Text | On Pell's screen during the show? | Narrator says Pell took it as |
+|---|---|---|---|---|
+| 1 | 19:04 | Lovely to hear a new voice | yes | ‘they liked it’ |
+| 2 | 19:12 | Please play more requests, less chat | yes | a complaint |
+| 3 | 19:20 | Can you play Harbour Lights? | yes | skimmed |
+| 4 | 19:31 | Great show so far | yes | ‘they liked it’ |
+| 5 | 19:48 | Is the request line working? | yes | skimmed |
+| 6 | 20:15 | Shout-out to the night shift at the depot | yes | skimmed |
+| 7 | 20:41 | Too much talking tonight | no (after sign-off) | — |
+| 8 | 20:44 | Missed the start, was it good? | no (after sign-off) | — |
+| 9 | 20:52 | Bring back the old host | no (after sign-off) | — |
+| 10 | 20:58 | Thanks for playing my request! | no (after sign-off) | — |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Available feedback | Sampled feedback (during show 1) | Interpreted feedback |
+|---|---|---|
+| 10 messages (1–10) | 6 messages (1–6) | 3 with a recorded meaning: 1 and 4 ‘they liked it’; 2 a complaint. Messages 3, 5, 6: sampled, meaning not recorded |
 
-## Guided practice
+Messages that could help explain the 19:40 change: only those sampled before 19:40 (1–4). The candidate is message 2. Message 7 agrees with the change but cannot explain it.
 
+**Not like this:** ‘Pell cut the chat because of messages 2 and 7.’ Message 7 was available but not sampled until after the show.
 
+## Practice
 
-### Example one
+1. Pell read messages 7–10 on the Monday after the show. For show 2, which layer are they in? ______________________________
+2. Messages 3, 5 and 6 were skimmed. Sampled or not? ______ Interpreted column: ______________________________
+3. SST 2.2: "The system is especially sensitive to disconfirmatory feedback". Does show 1 show this?
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+   The record shows ______________________________________________.
 
-### Example two : this one is different
+   To show "especially sensitive" we would also need ______________________________________________.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Larch Hill Choir
 
-## My own work
+Dov is the new section leader. After rehearsal 1, members post comment slips in a box. The choir librarian hands Dov slips 1–4 before rehearsal 2; slips 5–7 stay in the box until the following week. At rehearsal 2, Dov halves the warm-up.
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Slip | Text | Given to Dov before rehearsal 2? | Narrator says Dov took it as |
+|---|---|---|---|
+| 1 | Nice to sing the round again | yes | not stated |
+| 2 | Warm-up went on a bit | yes | a complaint that the warm-up ran long |
+| 3 | Could we have the parts earlier? | yes | not stated |
+| 4 | Clear beat, thank you | yes | praise |
+| 5 | Too cold in the hall | no | — |
+| 6 | Warm-up far too long! | no | — |
+| 7 | Loved the new piece | no | — |
 
-### My work is complete when
+(a)
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Available feedback | Sampled feedback (before rehearsal 2) | Interpreted feedback |
+|---|---|---|
+| | | |
 
-## Compare with a partner
+(b) Which slip could help explain the shorter warm-up? ______
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(c) Why can slip 6 not explain it, even though it says the same thing? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+At Saltgate Lighthouse Museum (invented), 6 visitor comment cards were posted on Tuesday. The volunteer coordinator gave the new guide 2 of them before her 15:00 tour and the rest on Wednesday.
 
-## Carry forward
+1. Available on Tuesday: ______ Sampled before the 15:00 tour: ______
+2. A card given on Wednesday says *The tour started late*. Could it explain a change in her 15:00 Tuesday tour? Why?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

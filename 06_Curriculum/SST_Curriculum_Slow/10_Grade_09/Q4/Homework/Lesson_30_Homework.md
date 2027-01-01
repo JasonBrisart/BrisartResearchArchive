@@ -1,37 +1,23 @@
-# Lesson 30 Homework: Repeated Congruence and Proposed Stabilization - Repair
+# Lesson 30 Homework — A Verdict on Integration Across Contexts
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Claim: SST 3.4: "SST posits that feedback from one context is integrated across time, producing a temporally cumulative identity model. The lateral entorhinal cortex is implicated in such temporal integration processes (Tsao et al., 2018), allowing for stable trait-like roles to emerge from repeated interactions."
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Invented two-line record (codes on the feedback scale −3 to +3, a classroom convention, not a manuscript value; ε is the code minus Teodor's stated expectation, listed in time order for each place):
 
-## 1. Recall *(1 point)*
+> Fenwick Chess Club, four inter-club home matches, Teodor as announcer, coded by the club secretary: ε = 1, 0, −1, 0.
+> Village fete, four afternoons, Teodor on the fete microphone, coded by the fete organiser: ε = −2, −1, −1, 0.
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Write the five parts of a bounded verdict on SST 3.4, in four tasks. One or two sentences per part.
 
-## 2. The task *(2 points)*
+## Task 1 — What it proposes (1 point)
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 2 — What the formal model adds (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 — What evidence the manuscript reports (1 point)
 
-## 3. Explain it *(1 point)*
+## Task 4 — What would count against it, and where your verdict stops (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write one or two sentences for each of the two parts.

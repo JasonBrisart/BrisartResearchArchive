@@ -1,214 +1,75 @@
-# Lesson 24 Student Printout — The Change Review
+# Lesson 24 Printout — The Game Where Nothing Changed
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Moss's cup game (Bea's fair plan, 8 rounds).
 
-## Today's question
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Moss guessed | red | red | red | red | red | red | red | red |
+| Button was under | red | red | red | red | blue | blue | blue | blue |
+| Surprise? | | | | | | | | |
 
-**The Change Review: students consolidate the quarter's work on change?**
+Note on the record: "Rounds 5–8: Moss was facing the window."
 
-## What I think before the lesson
+**Adult reads:** "Dot says, 'The game didn't work. Let's rub it out.' Should we?"
+**Child does:** shows thumbs up or thumbs down, then says one reason.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+A **result** is what the record shows, even when it is not what anyone expected.
 
-____________________________________________________________
+Our class rules:
+- **A result that does not fit is still a result. We keep it.**
+- **"The chart shows ___. It does not show ___."**
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- Surprises: rounds 5, 6, 7, 8. No change round.
+- "The chart shows Moss guessed red in all 8 rounds, with four surprises. It does not show why he kept guessing red."
+- Maybe he could not see the cup lifted (the note). Maybe he has a usually idea, "buttons are always under red". Maybe the game was too short.
+- To help tell them apart: play again with Moss facing the cups.
+- Not OK: "The chart shows Moss is stubborn." (You cannot point at "stubborn".)
 
-Why:
+## Practice
 
-____________________________________________________________
+Dot's coin game. The record has no notes.
 
-## Words I need today
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Dot guessed | left | left | left | left | left | left | left |
+| Coin was in | left | left | left | right | right | right | right |
+| Surprise? | | | | | | | |
 
-**compare** — put two things side by side and say how they differ.
+1. Fair plan? **yes / no**
+2. Mark the surprises. Change round: ______ (write "none" if there is none)
+3. "The chart shows ______. It does not show ______."
+4. "Maybe ______." "Maybe ______."
 
-My own example: ____________________________________________________________
+## On your own
 
-**evidence** — the thing you point at to show your answer is right.
+Pip's box game. Note on the record: "Rounds 5–9: the box was opened behind the screen, so Pip could not see which box held the ball."
 
-My own example: ____________________________________________________________
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Pip guessed | spotty | spotty | spotty | spotty | spotty | spotty | spotty | spotty | spotty |
+| Ball was in | spotty | spotty | spotty | spotty | stripy | stripy | stripy | stripy | stripy |
 
-**change** — when an expectation is different the second time.
+**Child does:** circles **keep** or **not OK** for each sentence.
+- (a) "The chart shows Pip guessed spotty in all 9 rounds." **keep / not OK**
+- (b) "The chart shows Pip never changes his mind about anything." **keep / not OK**
+- (c) "The game was no good, so we should rub it out." **keep / not OK**
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A trial that did nothing tells you something."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student cites the pooled figure and produces the sheet.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student corrects a number by checking the record.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Quoting a remembered figure with no sheet.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review using the term's pooled numbers and tallies.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Which reason does the note point to? ______
+What replay would check it? ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+A bag game: an apple was in the bag in rounds 1–3 and an orange in rounds 4–6. Pip guessed "apple" in all 6 rounds.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: the table that holds all of it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 24 | Student Printout
+1. **Adult reads:** "Finish the frame." **Child does:** "The chart shows ______. It does not show ______."
+2. **Adult reads:** "A game where nothing changed is no use." **Child does:** circles **true / not true**.

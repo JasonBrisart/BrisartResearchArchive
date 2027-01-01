@@ -1,37 +1,20 @@
-# Lesson 32 Homework: Operationalize a Claim - Review
+# Lesson 32 Homework — Juno's Two Paths (due at the debrief)
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Juno is an invented member of an invented debate club. Use the warmth scale 0–10 and f(S) = S (classroom conventions, not manuscript values). S_1 = 1. At the first club meeting the feedback is F_1 = 6, coded H; at the second, F_2 = 5, coded L.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+(a) Run the fixed-α rule with α = 0.4: give ε_1, S_2, ε_2, S_3.
+(b) Run the intensity-weighted rule with α_H = 0.6 and α_L = 0.2 (classroom convention): give ΔS_1, S_2, ε_2, ΔS_2, S_3.
+(c) Give the update ratio ΔS ÷ ε for each round under each rule.
 
-Recall the distinction from memory: What could be measured? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+The club's invented newsletter writes:
 
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+> *Juno's record proves her α is high, so she is a sensitive debater.*
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Rewrite it as an accurate, bounded statement. Say what Task 1 actually produced, and cite SST 5.1 or the status of SST Appendix C.3 accurately.

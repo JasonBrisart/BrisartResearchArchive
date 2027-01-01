@@ -1,214 +1,92 @@
-# Lesson 17 Student Printout — Opening The Prediction
+# Lesson 17 Printout — Five Dimensions, One Model
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Our rules card** (every number and rule here is a classroom convention, not a manuscript value)
 
----
-
-## Today's question
-
-**Opening The Prediction: students check their Lesson 1 sealed prediction about E(t)'s absence?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: the sealed prediction comes back."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A sealed prediction that the absence was an oversight, now corrected.
-
-| Step | What I write |
+| Code | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C1 | Input(t), Minfo(t), Sim(t) and F(t) are coded 0–10 (Harbour Town: 0 = ‘the ferry is certainly not leaving now’, 10 = ‘the ferry is certainly leaving now’). E(t) has its own 0–10 scale. |
+| C2 | F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t); weights at least 0, adding to 1, fixed for a run |
+| C3 | Persistence threshold θ = 5: if E(t) ≥ 5, Sim(t+1) = Sim(t) |
+| C4 | Release: if E(t) < 5, Sim(t+1) = F(t) rounded to the nearest whole number (halves round up) |
+| T1 | Integration by C2 only; E(t) never appears in F(t) |
+| T2 | Persistence and release by C3 and C4 |
+| T3 | No other term may be added |
 
-Why this is a valid example:
+**Core 2.5, first paragraph (exact text)**
 
-____________________________________________________________
+> TFL is governed by a minimal parameter structure. Relative integration weights determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window. A persistence threshold determines whether a simulation remains active into the next cycle. Conditions of fading govern how quickly affective support and simulation strength diminish when the loop is not reinforced, while conditions of revision determine how strongly contradiction redirects the active simulation. Together, these define the controllable dimensions of the model without introducing new components.
 
-## Guided practice
+Does our rules card cover all of the "controllable dimensions"? Circle: **yes / no**. One reason:
 
-### Example one
+______________________________________________________________________
 
-The case: A sealed prediction that came close, with the reasoning identified.
+## 2. Key idea
 
-What was there before: ____________________________________________________________
+**Core 2.5, second paragraph (exact text)**
 
-What happened: ____________________________________________________________
+> Taken together, these dimensions include relative influence in integration, a persistence boundary for simulation carry-over, conditions of fading, conditions of revision, and a belief-based constraint on retrieval and simulation under ambiguity.
 
-How they relate: ____________________________________________________________
+**Core 3.3 (exact text, part)**
 
-### Example two — this one is different
+> Three interpretive dimensions are especially important for understanding how the loop unfolds: the point at which affective support is sufficient to carry a simulation forward, the pace at which unsupported continuity diminishes across windows, and the degree to which contradiction redirects the loop toward revision or release. These dimensions clarify the model's internal organization rather than adding new stages to it.
 
-The case: Dismissing one's earlier self as having been foolish.
+**parameter** — One of the controllable dimensions the Core lists in 2.5: relative integration weights, persistence threshold, conditions of fading, conditions of revision, belief-based constraint.
 
-Is this an example of today's idea?    YES  /  NO
+The Core gives **no value** for any parameter. A model card **audits** well when you can say, for each rule, which dimension it sets (or "none"), and which dimensions no rule sets.
 
-What is missing:
+## 3. Worked example — auditing our own card
 
-____________________________________________________________
+| Rule | Dimension it sets | Reason |
+|---|---|---|
+| C2 weights | Relative integration weights | Sets how strongly each integration input contributes |
+| C3 θ = 5 | Persistence threshold | Decides whether Sim(t) stays active into the next cycle |
+| C4 release | None on its own | Says what replaces a released simulation; triggered by E(t), not by contradiction |
+| C1 scale | None | Coding label (Core 4.6) |
+| Halves round up | None | Calculation convention |
 
-What would have to change for it to count:
+**No rule sets:** conditions of fading · conditions of revision · belief-based constraint.
 
-____________________________________________________________
+## 4. Practice — the Quay Group card
 
-## My own work
+All values are classroom conventions.
 
-**Instructions.** Compare the sealed prediction with what they now know and write what would have pointed them right.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Rule | Quay Group card | Dimension it sets, or "none" | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Q1 | F(t) = 0.4·Input(t) + 0.4·Minfo(t) + 0.2·Sim(t) | | |
+| Q2 | θ = 6: if E(t) ≥ 6, Sim(t+1) = Sim(t) | | |
+| Q3 | If a harbour notice contradicts the departure expectation, Sim(t+1) is lowered by 3 points | | |
+| Q4 | Results are shown to one decimal place | | |
+| Q5 | With no reinforcement, E(t+1) = E(t) − 2 | | |
+| Q6 | A ‘harbour atmosphere’ number from 0 to 10 is added to F(t) | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Frames: ‘Rule ___ sets ___ because Core 2.5 says it '___'.’ · ‘Rule ___ sets no dimension because ___.’
 
-____________________________________________________________
+Dimension(s) no Quay Group rule sets: ___________________________
 
-____________________________________________________________
+## 5. On your own — the Lantern Group card
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+All values are classroom conventions.
 
-____________________________________________________________
+| Rule | Lantern Group card | Dimension it sets, or "none" | Reason |
+|---|---|---|---|
+| L1 | F(t) = 0.2·Input(t) + 0.5·Minfo(t) + 0.3·Sim(t) | | |
+| L2 | When Input(t) is between 4 and 6 (an ambiguous horn), Minfo(t) is taken only from mornings that fit the long-held view that Harbour Town ferries are punctual | | |
+| L3 | θ = 4 | | |
+| L4 | All values are coded 0–100 instead of 0–10 | | |
+| L5 | E(t) × 0.1 is added to w1 each cycle | | |
 
-### My work is complete when
+Dimension(s) no Lantern Group rule sets: ___________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+One of these rules contradicts a Core sentence. Which, and which sentence? ___________________________
 
-## Compare with a partner
+## 6. Exit ticket
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You made a real prediction and checked it. That is the method."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 17 | Student Printout
+1. Name the five dimensions Core 2.5 lists.
+   ______________________________________________________________________
+2. Rule: ‘halves round up’. Which dimension, if any? ______________________
+3. Rule: ‘with no reinforcement, E(t) falls by 1 each cycle’. Which dimension? ______________________

@@ -1,214 +1,69 @@
-# Lesson 16 Student Printout — The Window Review
+# Lesson 16 Printout — Windows In Other Systems
+**Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Three system cards (all invented):
 
----
+- **Weather station.** The Harbourtown weather station on the harbour wall records wind, rain and pressure once every 10 minutes *(station settings sheet)*.
+- **Video game.** The Tide Runner video game draws 30 frames every second *(game settings menu)*.
+- **Traffic light.** The Mill Road crossing light runs a full green–amber–red cycle every 90 seconds *(Harbourtown traffic office timing plan)*.
 
-## Today's question
+For each system, how do we know how long one cycle is?
 
-**The Window Review: students consolidate the temporal window?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- Many systems update in cycles. Usually someone **states** the cycle length, and you can look it up.
+- TFL runs in "bounded cycles of updating" (Core 2.1), but neither edition gives a length. Our 200 ms is a **classroom convention**.
+- Update rate and the duration of one event are different quantities in every system.
+- **Do not borrow:** another system's stated number cannot fill the gap in the manuscripts.
 
-My first answer to today's question:
+Five questions for any system: **cycle length · stated by · update rate · one event · cycles in that event**
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most claims only need discreteness. Worth knowing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A statement correctly marked as confusing the two.
-
-| Step | What I write |
+| Question | Weather station |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Cycle length | 10 minutes |
+| Stated by | the station's settings sheet (stated) |
+| Update rate | 60 ÷ 10 = 6 logs per hour |
+| One event | a storm lasting 2 hours |
+| Cycles in that event | 120 minutes ÷ 10 = 12 logs |
 
-Why this is a valid example:
+**Not like this:** *The Tide Runner video game runs at 30 frames per second, so TFL windows must be 1/30 of a second.* This borrows the game's stated number. Nothing in the manuscripts connects the two.
 
-____________________________________________________________
+## Practice (partly completed)
 
-## Guided practice
+| Question | Video game |
+|---|---|
+| Cycle length | 1 frame = ______ s |
+| Stated by | |
+| Update rate | ______ frames per second |
+| One event | a jump lasting 5 s |
+| Cycles in that event | 4 × ______ = ______ frames |
 
-### Example one
+A player says the jump lasted one frame because each frame is 1/30 s. Which Lesson 12 error is that? ______________________
 
-The case: A statement correctly marked as sound.
+## On your own
 
-What was there before: ____________________________________________________________
+| Question | Mill Road traffic light | TFL |
+|---|---|---|
+| Cycle length | | |
+| Stated by | | |
+| Update rate | ______ cycles per hour | ______ windows per second (under the convention) |
+| One event | the amber phase, about 3 s | Bram's Sim(t) ‘the ball will go to my left’, active windows 4–10 |
+| Cycles in that event | | |
 
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Marking by whether the number sounds plausible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with eight statements marked correct or confused.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Complete: The weather station, game and traffic light all have cycle lengths that are ______________ by ______________. TFL's cycle length is ______________, so ______________________________________________.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A harbour buoy light flashes once every 5 seconds (stated by the harbour office). How many flashes in one minute? ______
+2. Is that cycle length stated or a convention? ______ Is TFL's? ______
+3. What is wrong with: *The buoy flashes every 5 s, so TFL windows are probably about that long.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: the rule about what counts as a Sim(t)."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 16 | Student Printout
+   ______________________________________________________________

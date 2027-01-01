@@ -1,228 +1,75 @@
-# Lesson 8 Student Printout — The Measurement Review
+# Lesson 8 Printout — The Measurement Map
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Draft line: "Intensity: measure how they feel."
 
----
+Write every question someone would have to ask before they could carry it out.
 
-## Today's question
+## Key idea
 
-**The Measurement Review: students consolidate measurement?**
+- **Measurement map** — a seven-line table giving, for each line in Convention 9, the exact operational definition, who records it, when, and the rule for its value.
+- **Executable line** — a line of a measurement map that a peer can carry out from the page without asking a question.
 
-## What I think before the lesson
+Every line answers four things: **What** is recorded · **Who** records it · **When** · **Rule** for its value.
 
-Answer this **before** your teacher explains anything.
+### Conventions card (classroom conventions, not manuscript values)
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "That is what executable means."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A vague Sim(t) line correctly identified.
-
-| Step | What I write |
+| Convention | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 4 — Window | One round (or turn) of a task = one window. No window length in milliseconds. |
+| 5 — Ambiguity | Blur (or frost, cover, fog, visibility) level 0–10 is the ambiguity level; "high" = 5 or more, "low" = 4 or less. |
+| 6 — Coding agreement | Two coders must agree on at least 80% of responses before codes are used; below that, the scheme is refined and all responses recoded. |
+| 7 — Persistence run | From the round where a coded prediction first appears, count the immediately following rounds in which the identical code is written; stop at the first round with a different code. A partial match counts as different. "Uncodeable" ends a run. Only the run that begins at the code's first appearance is counted. |
+| 9 — Measurement map | (1) window; (2) simulation content (coding scheme); (3) persistence (rule); (4) affective intensity (independent of the outcome); (5) ambiguity level; (6) ambiguity-sensitive response; (7) contradiction (what counts as a contradicting reveal and what is recorded next). |
 
-Why this is a valid example:
+## Worked example — the Lantern Task map
 
-____________________________________________________________
+| Line | Operational definition | Who records | When | Rule for its value |
+|---|---|---|---|---|
+| 1 Window | One round = one window; 40 rounds | Program logs round number | Every round | Round number 1–40 |
+| 2 Simulation content | The card written on the round sheet | Participant writes; Tomas and Priya code separately | Written after the stake, before the card; coded after the session | Lantern scheme rules 1–7; colour + number or "uncodeable"; at least 80% agreement, otherwise refine and recode all |
+| 3 Persistence | Course-rule persistence run | Priya, from the agreed codes | After coding | Convention 7; written in the protocol before data collection |
+| 4 Affective intensity | Stake 1 or 5 points from a schedule fixed in advance (20 each, random order); 0–10 rating of "how much this round matters" as manipulation check | Program; participant on tablet | Stake before the prediction; rating after the stake, before the card | Stake: low / high. Rating: 0–10 |
+| 5 Ambiguity level | Blur 2 or 8; each in 10 high-stake and 10 low-stake rounds | Program | Before the round | Convention 5; control trials checked first |
+| 6 Ambiguity-sensitive response | Reading clicked while the card is blurred | Program logs; coder scores | During the blurred display | Congruent if same colour as the written prediction; incongruent if not; unscored if neither reading has that colour |
+| 7 Contradiction | Round whose clear card's code differs from the written code | Coder | After coding | Next round: same code / changed code / uncodeable |
 
-## Guided practice
+**Non-example.** "Affective intensity: E(t), on a 0–10 scale." Names the variable, not a procedure: who, when, from what?
 
-### Example one
+## Practice
 
-The case: A map audited and three unrunnable lines found.
+**Cloudline** (invented board game): players C1–C6 forecast the next weather card before it is turned — sun, cloud, rain or storm, strength 1–3 (for example "rain 2"). The card is first shown through a frosted sleeve (frost level 0–10), then turned face up. Each turn, a forecast token stake of 1 or 3 is in play.
 
-What was there before: ____________________________________________________________
+Draft Cloudline map:
+- Line 1 Window: "One turn = one window (Convention 4). The host numbers turns 1–30 on the turn sheet."
+- Line 3 Persistence: "See if the forecast sticks."
+- Line 4 Affective intensity: "Measure how they feel."
 
-What happened: ____________________________________________________________
+Rewrite lines 3 and 4. The game rules do not say who sets the stake. Your line 4 must say who sets it, when, and from what.
 
-How they relate: ____________________________________________________________
+| Line | What | Who | When | Rule |
+|---|---|---|---|---|
+| 3 Persistence | | | | |
+| 4 Affective intensity | | | | |
 
-### Example two — this one is different
+## On your own
 
-The case: A map passed with a vague Sim(t) line.
+Write lines 2, 5, 6 and 7 of the Cloudline map. Swap with a partner, who fills in the last column.
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six maps audited for executability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Line | What | Who | When | Rule | Partner: "executable" or the question I would have to ask |
+|---|---|---|---|---|---|
+| 2 Simulation content | | | | | |
+| 5 Ambiguity level | | | | | |
+| 6 Ambiguity-sensitive response | | | | | |
+| 7 Contradiction | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: three other explanations for everything you find."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 8 | Student Printout
+For each line, write "executable" or the question you would have to ask.
+1. "Line 7: record what happens after a surprise."
+2. "Line 5: frost 2 or frost 8, set by the host from a schedule written before the game, each level in half of the 1-token and half of the 3-token turns."
+3. "Line 2: code the forecast."

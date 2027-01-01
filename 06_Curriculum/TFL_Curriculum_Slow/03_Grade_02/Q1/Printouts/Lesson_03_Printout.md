@@ -1,214 +1,76 @@
-# Lesson 3 Student Printout — Comparing Three
+# Lesson 3 Printout — Different Clues
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Comparing Three: students extend comparison beyond a pair?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Different memories cause different expectations."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Comparing A with B, then B with C.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "On sports day Mr Reyes always says: 'If it rains, we go inside.' Pip and Dot both remember this rule. Pip says, 'We will go inside soon.' Dot says, 'We will finish the race outside.' How can that happen?" | Says an idea. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A **clue** is something a character notices that helps them expect.
+Two characters can remember the same thing and still expect different things, if they notice different clues.
 
-## Guided practice
+Cause sort (our class rule, so far): **different clue** · **different memory**
 
-### Example one
+## Worked example — the sports field
 
-The case: Naming two differences from three answers.
+> **Picture card F — Sports field from above.** The school building is at the top of the picture, with dark grey clouds behind its roof. The gate is just below the school. Pip stands at the gate, facing up towards the school. The field stretches down the page; at the bottom, over the far end of the field, the sky is blue. Dot stands on the start line in the middle of the field, facing down towards the blue sky, with her back to the school.
 
-What was there before: ____________________________________________________________
+| | Pip | Dot |
+|---|---|---|
+| Where? | at the gate, facing the school | on the start line, facing the field |
+| Can see | dark clouds behind the roof | blue sky over the field |
+| Remembers | "If it rains, we go inside." | "If it rains, we go inside." |
+| Expects | we will go inside soon | we will finish the race outside |
 
-What happened: ____________________________________________________________
+They expect different things because **Pip noticed** dark clouds behind the school roof and **Dot noticed** blue sky over the field. Cause: **different clue**.
 
-How they relate: ____________________________________________________________
+Not a different clue: Pip and Moss both see the same clouds, but Moss remembers that last year the clouds blew past. That is a **different memory**.
 
-### Example two — this one is different
+## Practice (together) — the hall
 
-The case: Trying to state one difference that covers all three.
+> **Picture card G — The hall.** The hall is a big room with its double doors shut. Inside, chairs are set out in rows. On the left wall is a window; Pip looks in through it. Outside the doors is the corridor; Dot stands there, next to a stack of blue PE mats by the doors.
 
-Is this an example of today's idea?    YES  /  NO
+Both remember: "PE mats come out for PE. Chairs come out for assembly."
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "Write P where Pip stands and D where Dot stands. Fill in the table. Circle the cause." | Marks P and D; writes or points; circles. |
 
-____________________________________________________________
+| | Where? | Can notice | Clue | Expects |
+|---|---|---|---|---|
+| Pip | | | | |
+| Dot | | | | |
 
-What would have to change for it to count:
+Pip can see ______________ but he can't see ______________.
 
-____________________________________________________________
+Cause: &nbsp; different clue &nbsp; · &nbsp; different memory
 
-## My own work
+## On your own — the library door
 
-**Instructions.** A three-way comparison with two differences named.
+> **Picture card H — The library door.** The library is at the top of the picture. Its door has a sign saying "Closed". Next to the library window is a bike rack with a red bicycle. A queue stretches from the window, round the corner of the building. Pip is at the front of the queue, by the window. Moss is at the back, round the corner, where the wall hides the bike rack but the door is in view.
 
-Use your own material. Do not use my examples or your teacher's.
+Both remember: "The library opens when Ms Ama arrives." The red bicycle is Ms Ama's.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Adult reads | Child does |
+|---|---|
+| "Write P where Pip stands and M where Moss stands. Write each one's clue and what each one expects. Circle the cause." | Marks, writes or says, circles. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| | Clue | Expects |
+|---|---|---|
+| Pip | | |
+| Moss | | |
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Cause: &nbsp; different clue &nbsp; · &nbsp; different memory
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "More than two can be compared, but you compare them in pairs."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 3 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Pip and Dot remember the same rule but stand in different places. Circle the cause." | Circles: different clue · different memory |
+| 2. "What was Dot's clue on the sports field?" | Says it. |

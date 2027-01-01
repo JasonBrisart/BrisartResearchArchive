@@ -1,37 +1,38 @@
-# Lesson 18 Homework: Affective Role Simulation - Explain
+# Lesson 18 Homework — Crumb at the Bakery Counter
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Crumb is an invented robot at the counter of the invented Larkspur Bakery. Before each customer group reaches the counter, Crumb's program writes an expected warmth score. A helper records what the group did.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+| Row | Expected warmth (before) | Observed (helper's record) |
+|---|---|---|
+| 1 | 4 | 4 |
+| 2 | 3 | not recorded (power cut, helper's tablet off) |
+| 3 | 2 | 3 |
+| 4 | 3 | bought 2 loaves |
+| 5 | 5 | 5 |
+| 6 | 3 | 2 |
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Label each row (3 points)
 
-## 2. The task *(2 points)*
+Write match, mismatch or cannot tell for each row, and the rule (1, 2 or 3) that decided it.
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+| Row | Label | Rule |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Count and explain (2 points)
 
-## 3. Explain it *(1 point)*
+Matches: ____  Mismatches: ____  Cannot tell: ____
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Row 4 has a number in it. Explain why it is still not a match or a mismatch.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+_______________________________________________________________

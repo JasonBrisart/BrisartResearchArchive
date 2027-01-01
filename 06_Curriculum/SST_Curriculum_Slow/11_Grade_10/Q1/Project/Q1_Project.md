@@ -1,25 +1,44 @@
-# Quarter 1 Project: Affective Weight and Persistence
+# Q1 Project — The Film Club Casebook
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 points**
 
-**Target outcome:** Separate valence, significance, surprise, credibility, and persistence.
+Name: ______________________  Date set: Lesson 1  Due: after Lesson 8, before the Q1 Test
 
 ## The task
-Create a new fictional case or hypothetical design integrating **What Was Actually Communicated?** and **Predicted Versus Observed Feedback**. Do not collect real-person information.
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty.
-3. Apply the second distinction: Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+You will run the SST Appendix B.2 update by hand on an invented eight-screening record for Noor, who has just taken over introducing the films at the invented Fenwick School Film Club. Each round is a Friday screening: Noor introduces the film, and the club secretary records how warmly the members respond. You will declare every convention you use, test what happens when a missing screening is read the wrong way, separate the sign of an error from the valence of the feedback, and write a one-page bounded conclusion about what your table does and does not show.
 
-## Product
-A variable-separation and measurement proposal.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+## The record (invented)
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+Starting state S_1 = 1. α = 0.5.
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+| Screening t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| F_t (warmth 0–10) | 5 | 7 | — (cancelled: projector broken) | 10 | 6 | 2 | 6 | 8 |
+| Secretary's note | polite, neutral | members welcoming | no screening | loud applause for the introduction | mildly warm | members cold after the film started late | mildly warm | warm |
+
+Conventions to use (all classroom conventions, not manuscript values): C1 warmth 0–10 with 5 neutral; C3 f(S) = S; C4 α = 0.5; C5 no feedback sampled means no update, S carries over.
+
+## Steps
+
+You can do each step once the lesson in brackets has been taught.
+
+1. **Symbols (Lesson 1).** Above your table, write what S_t, F_t, F̂_t, ε_t, ΔS_t and α each stand for, using SST Appendix B.1's descriptions.
+2. **Conventions (Lessons 2, 3, 6, 7).** List every convention the calculation needs (scale, f, α, the missing-round rule). For each, write one sentence on why it is needed (what SST Appendix B leaves unspecified) and say that it is a classroom convention.
+3. **The table (Lessons 3–4).** For every screening, record S_t, F̂_t, F_t, ε_t, ΔS_t and S_{t+1}. Finish with S_9.
+4. **Missing round compared (Lesson 7).** Redo screenings 3 and 4 reading the blank as F = 0. Report S_4 and S_5 under that reading, the difference from your C5 values, and which reading the secretary's note supports.
+5. **Valence versus sign (Lesson 8).** Find a screening in the record where the feedback was favorable but the error was negative. Then pick a second screening that makes the same point another way: for example, one with the same valence but the opposite error sign. For each, give the valence (C1), the error and its sign, and one sentence on what each tells you. Finish with one sentence on what the pair shows about valence and error sign.
+6. **Bounded conclusion (all lessons).** One page. Say what your table shows about Noor's state under these conventions; what it does not show about how anyone actually responds to feedback; one convention your numbers depend on and how a different choice would change them; and what the manuscript itself says about its status. Quote at least one manuscript section exactly, with its section number (for example SST Appendix B.2, SST 2.3 or SST 5.1).
+
+## What to hand in
+
+- The completed table (Step 3) with the symbol key (Step 1) above it.
+- The conventions list (Step 2).
+- The missing-round comparison (Step 4).
+- The two valence-and-sign entries (Step 5).
+- The one-page bounded conclusion (Step 6).
+
+## What is never scored
+
+- Whether you agree with SST or think its update rule is a good description of people.
+- Personal material of any kind: the project is about the invented record only, so leave out experiences of feedback, films, clubs or performing.
+- Handwriting or presentation beyond being readable.

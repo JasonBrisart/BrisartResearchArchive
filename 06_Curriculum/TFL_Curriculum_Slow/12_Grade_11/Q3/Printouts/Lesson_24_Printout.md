@@ -1,228 +1,72 @@
-# Lesson 24 Student Printout — The Confound Review
+# Lesson 24 Printout — The Adjudicating Design
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Can you find one Lantern round (stake, blur, prior writes of the target) in which all four rule cards give different outputs?
 
----
+Round tried: __________________  Outputs: TFL ______ U ______ R ______ H ______
 
-## Today's question
+## Key idea
 
-**The Confound Review: students consolidate confound control?**
+- **Adjudicating design:** a design whose four rule-card predictions all differ in at least one prespecified condition, with confounds controlled.
+- Read pair by pair: for each of the six pairs of accounts, at least one prespecified condition gives the two cards different outputs. No two columns may match in every row.
+- A card's output is one of three: **target only**, **target and side**, **neither**.
+- "Familiar" must be created by the design (for example, three recorded copy rounds per card before the block).
+- Controls: counterbalanced order · every round logged, inclusion rule fixed · blind coding · Convention 7 written in advance · ambiguity control trials · manipulation check with a criterion set in advance.
 
-## What I think before the lesson
+**Rule cards (Convention 8: classroom statements, not manuscript rules)**
+- TFL card: target recurs next round if E ≥ 4; the side card never recurs because of E.
+- Uncertainty-only card: target recurs if ambiguity ≥ 5; E plays no role; side card never recurs.
+- Arousal-only card: if E ≥ 4, the target **and** the side card both recur; if E < 4, neither.
+- Habit-based card: target recurs if it has been written in 3 or more earlier rounds; E and ambiguity play no role; side card never recurs.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+Lantern, E = 2 (low stake) or 7 (high stake) by Convention 3 (classroom convention).
 
-____________________________________________________________
+| Condition | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| C1: high stake, blur 2, fresh (fewer than 3 prior writes) | target only | neither | target and side | neither |
+| C2: low stake, blur 8, fresh (fewer than 3 prior writes) | neither | target only | neither | neither |
+| C3: low stake, blur 2, familiar | neither | neither | neither | target only |
 
-____________________________________________________________
+Every pair differs somewhere: TFL–U (C1, C2) · TFL–R (C1) · TFL–H (C1, C3) · U–R (C1, C2) · U–H (C2, C3) · R–H (C1, C3).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Not adjudicating: stake × blur, all fresh, side card shown but not coded. The TFL and arousal columns match in every row.
 
-Why:
+## Practice: design for Lockgate
 
-____________________________________________________________
+**Lockgate (invented).** Players predict which of four gates (A–D) the next token opens. Tokens arrive partly covered (cover level 0–10). Each round is worth 1 or 4 points. A side token is shown every round. For the rule cards: 1 point is E = 2, 4 points is E = 7 (classroom convention, following Convention 3); cover 5 or more is high ambiguity (Convention 5, classroom convention).
 
-## Words I need today
+| Condition (points, cover, fresh or familiar) | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-**testability constraint** — the framework applies only where all variables can be measured.
+Pair check: TFL–U ____ TFL–R ____ TFL–H ____ U–R ____ U–H ____ R–H ____
 
-My own example: ____________________________________________________________
+| Control | Lesson | Our line |
+|---|---|---|
+| Order counterbalanced | 17 | |
+| Nothing else moves with the stake | 17, 18 | |
+| Every round logged; inclusion rule fixed | 19 | |
+| Blind coding | 20 | |
+| Persistence rule written in advance | 6 | |
+| Ambiguity control trials | 7 | |
+| Manipulation check with criterion | 5, 22 | |
+| Four gates: chance repeats allowed for | 24 | |
 
-**operationalise** — specify how a variable will actually be measured.
+## On your own: the panel
 
-My own example: ____________________________________________________________
+Present your design in two minutes. Note here the panel question your design answers least well:
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: what would make you abandon this."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A confound dismissed with an adequate reason.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An uncontrolled confound found in a peer design.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A confound dismissed as obviously not applicable.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six designs audited for the seven confounds.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: measuring things nobody has measured yet."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 24 | Student Printout
+1. Write the panel question your design answers least well, and your group's best answer to it, in four sentences or fewer.
+2. Why can no single condition make all four rule cards give different outputs?

@@ -1,79 +1,29 @@
-# Lesson 8 Homework — The Falsification Review
+# Lesson 8 Homework — Team Ouzel's Report
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 8 — The Falsification Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Team Ouzel** (an invented research team) ran a marble-chute task: before each window, participants predict whether a marble will leave the left or the right chute; the chute junction is **misted for everyone**. Each correct prediction earns **1 or 5 points**, set by the task program. Five participants per group; 12 windows after the first prediction.
 
-Name: ______________________   Date set: ________   Due: ________
+**Declared plan** (dated before the sessions): persistence run (C3: from the window of the first prediction, count the immediately following windows with the identical prediction, 0–12); check (C5): the 5-point mean trace at least 2.0 above the 1-point mean, otherwise ‘test not entered’; rule (C6): condition met if the 5-point mean persistence is no more than 1.0 window above the 1-point mean (equal counts as met); nobody is left out. Outcome words (C7): condition met — counts against the target claim in this test, under these conventions; condition not met — the target claim survives this test.
 
----
+| Group | Persistence runs | Traces |
+|---|---|---|
+| 1 point | 2, 3, 12, 3, 2 | 3, 2, 3, 3, 4 |
+| 5 points | 4, 5, 5, 3, 5 | 6, 5, 6, 7, 6 |
 
-## 1. Recall *(1 point)*
+Ouzel's report, written after the results: ‘Because one 1-point participant's run of 12 is an outlier, we compared medians instead of means, and we also report the result without that participant. Either way, the 5-point group persisted clearly longer: the persistence prediction survives.’
 
-Write the sentence Lesson 8 ended on, from memory:
+## Task 1 (2 points)
 
-> "Next time: where the framework does not apply at all."
+Identify the two changes made after the results. Give each one's Core 4.6 category (choose from: parameter values, coding labels, exclusion logic, comparison procedure).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+(a) Work out the result under the declared plan: the check, the two means, and the outcome in C7 words.
 
-____________________________________________________________
+(b) Work out the result after each change, and say whether each change, on its own, reverses the declared outcome.
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Review with eight conditions judged against the four requirements.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class judges at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **The Exclusion Set**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write the one sentence about the result that Ouzel's report must contain.

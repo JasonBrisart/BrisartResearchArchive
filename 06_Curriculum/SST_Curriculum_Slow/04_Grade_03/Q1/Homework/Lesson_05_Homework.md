@@ -1,37 +1,21 @@
-# Lesson 5 Homework: Record What Happened - Audit
+# Lesson 5 Homework — Duck Pond Boat Hire
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Four-box record (classroom convention, not from SST):** "Words · Voice · Face · Actions — with the time beside it." Copy the exact words. Write only what the story shows.
 
-## 1. Recall *(1 point)*
+Read the moment.
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> At 3:10 a young otter asked for a red boat. The boat-hire keeper, an old moorhen, said in a gruff voice, "Red boats are out. Blue one?" She frowned. She pointed to a blue boat and handed the otter two oars.
 
-## 2. The task *(2 points)*
+## Task 1 — The keeper's response in four boxes (4 points)
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+| Words | Voice | Face | Actions |
+|---|---|---|---|
+| | | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — The time (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+At what time did this happen? ________

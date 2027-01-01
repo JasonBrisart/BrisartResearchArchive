@@ -1,79 +1,30 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — Gemma at the Book Sale
+**Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+On Saturday at 10:00 Gemma, who is 9, is at the Brookfield Library book sale. She sees a sign, "All books 20p", next to a box of animal books. She knows she has 40p in her pocket. She expects she will take home an animal book. She feels quite pleased. "40p, 20p books — two animal books coming home!" she thinks.
 
-Name: ______________________   Date set: ________   Due: ________
+**Rules.** Feeling box: low, medium or high; it is not used to build line 5. "calm" → low · "quite", "a bit" → medium · "very", "so", "really" → high. What-if card: change one line, copy the others word for word, rewrite line 5.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Fill lines 2 and 3 of Gemma's card.
 
-Write the sentence Lesson 31 ended on, from memory:
-
-> "Now you know what to review."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A full practice final, self-marked against the key.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies one area to review
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Moment card | Gemma |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | Gemma, Saturday 10:00, at the library book sale, when she sees the sign |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | she will take home an animal book |
+| 5 Right now | "40p, 20p books — two animal books coming home!" |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+What goes in Gemma's feeling box? ______________
+
+## Task 3 (2 points)
+
+Change only line 3 to: **she has 20p in her pocket**. Write the new line 5.
+
+5 Right now: ______________________________________________

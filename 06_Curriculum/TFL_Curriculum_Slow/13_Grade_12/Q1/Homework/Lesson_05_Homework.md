@@ -1,79 +1,25 @@
-# Lesson 5 Homework — Making A Condition Fire
+# Lesson 5 Homework — The Garrow Study
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 5 — Making A Condition Fire · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Garrow study** (invented). Before each window, participants predict whether a signal lamp will next show amber or blue. The lamp is **dim for both groups**. A correct prediction is worth 1 token or 10 tokens; the program fixes each participant's stake before the session. The team declared, before the session, the course conditions below.
 
-Name: ______________________   Date set: ________   Due: ________
+| Group | Persistence runs (windows) | Intensity traces (0–10) |
+|---|---|---|
+| 1 token | 3, 2, 4, 3 | 4, 5, 4, 5 |
+| 10 tokens | 6, 5, 5, 6 | 5, 6, 6, 5 |
 
----
+Declared rules (classroom conventions and course tools, not manuscript values): **C5** — the test is entered only if the high-stakes group's mean trace is at least 2.0 above the low-stakes group's; otherwise ‘test not entered’. **C6** — the persistence condition is met if the high-stakes mean persistence is no more than 1.0 window above the low-stakes mean (equal to 1.0 counts as met). **C7** — condition met: counts against the target claim in this test, under these conventions; condition not met: the target claim survives this test; test not entered: the design did not create the condition the claim is about.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 5 ended on, from memory:
+Compute the mean persistence and the mean trace for each group.
 
-> "A condition that cannot fire is decoration."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Apply C5. Is the test entered?
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Demonstrate a firing pathway for each of their four conditions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student demonstrates a pathway for at least three
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Conditions For Other Claims**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The Garrow team's summary says: ‘Our result supports the persistence prediction: the 10-token group persisted 2.5 windows longer.’ Is this summary licensed by the declared rules? Explain, and write the sentence the summary should contain instead.

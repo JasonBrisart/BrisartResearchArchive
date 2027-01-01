@@ -1,82 +1,77 @@
-# Lesson 23 Student Printout: Another Setting - Integrate
+# Lesson 23 Printout — When a Response Is Unclear
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+For the adult: read everything aloud. The child says meanings (you write them in the bubbles), points to a check word, and chooses a next try.
 
-## What I think before the lesson
+## Opening problem — Pip's rocket
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Pip says, 'I think Moss will say she likes my rocket.' He holds up his rocket drawing: 'Look, Moss!' Moss shrugs and walks to the sink. Was that a match or not a match?" | Says an answer and why. |
 
-## Words I need today
+Picture: a fox in a green cap holding up a rocket drawing at the Art Table; a turtle in yellow boots with paint all over her flippers, shrugging, walking towards a sink.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**unclear response** — a response that could mean more than one thing.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Can't tell yet** — the story has not shown it yet, so we cannot say match or not a match.
 
-## Worked example : we do this together
+Class rule: **Match. Not a match. Can't tell yet** — the story has not shown it yet: the reveal is hidden or missing, a part is not shown, or the response could mean more than one thing.
+"This response could mean more than one thing, so we can't tell yet."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Three steps:
+1. Say **two or more meanings**.
+2. Mark it **can't tell yet**.
+3. Choose a next try that **finds out** (ask, or wait).
 
-## Guided practice
+## Worked example — Pip's rocket
 
+| Step | |
+|---|---|
+| Response (shown) | Moss shrugs and walks to the sink. |
+| Meaning 1 | She is busy. |
+| Meaning 2 | She isn't sure what to say. |
+| Meaning 3 | She needs to wash the paint off first. |
+| Check word | **Can't tell yet** |
+| Next try that finds out | Pip asks, "Do you want to see it after?" |
 
+Not this: "Not a match — Moss doesn't like Pip's rocket." (It picks one meaning.)
 
-### Example one
+## Practice (together) — the sand tray
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Adult reads | Child does |
+|---|---|
+| "Moss says, 'I think Hazel will say yes.' Moss asks, 'Hazel, do you want to build a sandcastle in the sand tray?' Hazel says, 'Hmm,' and keeps drawing in her notebook." | Says meanings, the check word and a next try. |
 
-### Example two : this one is different
+- It could mean ______________________. Or it could mean ______________________.
+- This response could mean more than one thing, so we **can't tell yet**.
+- A next try that finds out is ______________________.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — the dinosaur joke
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| "Hazel says, 'I think Pip will laugh.' Hazel says, 'What do you call a sleeping dinosaur? A dino-snore!' Pip looks at the floor." Then (a), (b), (c). | (a) Says two meanings. (b) Points to a check word. (c) Chooses a next try and says why. |
 
-Make two setting cards and place a stated expectation beneath each. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(a) Meaning bubbles: &nbsp; ( ______________________ ) &nbsp;&nbsp; ( ______________________ )
 
-### My work is complete when
+(b) Check word: &nbsp; MATCH &nbsp; NOT A MATCH &nbsp; CAN'T TELL YET
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(c) Next try:
 
-## Compare with a partner
+| A. Hazel asks, "Did you get it?" | B. Hazel says, "You're no fun," and walks off. | C. Hazel waits a moment and watches what Pip does next. |
+|---|---|---|
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Circle: &nbsp; A &nbsp; B &nbsp; C &nbsp;&nbsp; Why? ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| 1. "Hazel shows Pip a beetle in a jar. Pip steps back. Is that response clear or unclear? Give two things it could mean." 2. "Hazel shows Moss the beetle. Moss says, 'Wow! Can I hold the jar?' Clear or unclear?" | Says the answers. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. CLEAR &nbsp; UNCLEAR &nbsp; Meanings: ______________ / ______________ &nbsp;&nbsp; 2. CLEAR &nbsp; UNCLEAR

@@ -1,83 +1,70 @@
-# Lesson 13 Student Printout: A Role Is Not the Whole Person - Audit
+# Lesson 13 Printout — Trying Again
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+Tobias's card, **Saturday 1**: "Mrs Plum will buy a blue stone."
+Record: "10:20 Mrs Plum bought a green stone."
+Tobias's card, **Saturday 2**: "Mrs Plum will buy a green stone."
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+What mark does Saturday 1 get? ______ What is different about Tobias's next card? ______________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Next expectation**: the expectation the character says before the next try.
+- **Changed**: it is different from the one before. **Stayed the same**: it is the same.
+- Compare card with card. Neither "changed" nor "stayed the same" is good or bad.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Saturday | Card | Mark | Next card | Changed or stayed the same? |
+|---|---|---|---|---|
+| 1 | "Mrs Plum will buy a blue stone." | ✗ — "10:20 Mrs Plum bought a green stone." | "Mrs Plum will buy a green stone." | Changed (blue → green) |
 
-## Worked example : we do this together
+"After a ✗ on Saturday 1, Tobias's next card changed."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not fair: "Tobias's card changed because he was upset." The story does not say he was upset or why he changed it.
 
-## Guided practice
+## Practice
 
+| Saturday | Card | Record | Mark | Next card | Changed or stayed the same? |
+|---|---|---|---|---|---|
+| 2 | "Mrs Plum will buy a green stone." | "10:30 Mrs Plum bought a green stone." | | "Mrs Plum will buy a green stone." | |
+| 3 | "Mrs Plum will buy a green stone." | "10:20 Mrs Plum said, 'Not today, dear,' and bought nothing." | | "Mrs Plum will buy a green stone." | |
+| 4 | "Mrs Plum will buy a green stone." | "10:35 Mrs Plum bought a green stone." | | — (the story ends) | — |
 
+Frame: After a ___ on Saturday ___, Tobias's next card ______________.
 
-### Example one
+Saturday 2: ________________________________________________
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Saturday 3: ________________________________________________
 
-### Example two : this one is different
+Did a ✗ always lead to a change? ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+Dot's card about the pigeons:
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Saturday | Dot's card | Record | Mark | Next card | Changed or stayed the same? |
+|---|---|---|---|---|---|
+| 2 | "The pigeons will come for crumbs at 11:00." | "11:00 The pigeons came for crumbs." | | "The pigeons will come for crumbs at 11:00." | |
+| 3 | "The pigeons will come for crumbs at 11:00." | "11:00 No pigeons. They came at 11:25." | | "The pigeons will come for crumbs at 11:30." | |
 
-### My work is complete when
+Saturday 2: After a ___ on Saturday 2, Dot's next card ______________.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Saturday 3: After a ___ on Saturday 3, Dot's next card ______________.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Marisol's 9:00 card.
+**Saturday 3**: "When I ring the 9:00 bell, eleven animals will clap." Record: "9:00 Nine animals clapped."
+**Saturday 4** card: "When I ring the 9:00 bell, eleven animals will clap."
 
-## Carry forward
+1. Mark for Saturday 3: ______
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Did the next card change or stay the same? ______________
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+3. After a ___ on Saturday 3, Marisol's next card ______________.

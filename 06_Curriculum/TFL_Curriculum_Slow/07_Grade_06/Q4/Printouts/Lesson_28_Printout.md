@@ -1,214 +1,118 @@
-# Lesson 28 Student Printout — Checking The Notation
+# Lesson 28 Printout — Checking The Notation
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lio crews a dinghy in the Harbourtown sailing-club race. One cell from a trace of him: **F(1) = what he saw + remembered + expected + steadiness**
 
----
+Which word should not be there? Which Core sentence says so?
 
-## Today's question
+______________________________________________________________________
 
-**Checking The Notation: students audit a trace for misused notation?**
+## Key idea
 
-## What I think before the lesson
+An **audit** checks a record entry by entry against stated rules and writes a specific fix for each fault. Today the rules are the Core's definitions.
 
-Answer this **before** your teacher explains anything.
+| Symbol | What the Core says it is | Fault it rules out |
+|---|---|---|
+| Sim(t) | "the internally generated expectation of what may happen next" (Core 2.1) | a mood or feeling in the Sim(t) column |
+| F(t) | F(t) = Integration[Input(t), Minfo(t), Sim(t)]; "Affective state is deliberately absent from this relation." (Core 2.5) | F(t) written as a sum that includes a feeling |
+| Input(t) | "the information available from the environment during the current cycle" (Core 2.1) | the previous window's F(t) copied into Input(t) |
+| belief prior | "Cross-cycle constraint, not a momentary variable" (Core 2.1 table) | a "Belief" column with a new entry every window |
 
-My first answer to today's question:
+The Core 2.1 first table, for reference:
 
-____________________________________________________________
+| Term | Symbol | Role |
+|---|---|---|
+| Sensory evidence | Input(t) | Integration input |
+| Retrieved memory content | Minfo(t) | Integration input |
+| Predictive simulation | Sim(t) | Integration input |
+| Affective state | E(t) | Persistence control only — not an integration input |
+| Integrated current state | F(t) | Output of integration |
+| Belief prior | — | Cross-cycle constraint, not a momentary variable |
 
-____________________________________________________________
+Leave correct cells alone: a Sim(t) that changes between windows, or a "not given" cell, is not a fault.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## The narration (Lio in the sailing-club race)
 
-Why:
+> Lio has long held that a dark patch on the water always means a gust is coming.
+> **Window 1.** A dark patch of ripples spreads across the water about 40 m upwind. Lio remembers that at the start, an hour ago, a patch like this hit the boat as a hard gust. He expects a gust to heel the boat over. He feels steady. He leans out over the side.
+> **Window 2.** The patch is closer, but it is hard to tell whether it is ripples from the wind or the shadow of a cloud. He still expects a gust to heel the boat over. His excitement rises. He hooks his feet under the toe strap.
+> **Window 3.** The ripples reach the bow and the sail fills hard. He now expects the boat to tip until the rail touches the water. His excitement is at its peak. He leans fully out.
+> **Window 4.** The rail is about 10 cm above the water. He expects the rail to touch the water in the next moment. His excitement stays at its peak. He eases the sail rope.
 
-____________________________________________________________
+## Rory's trace of Lio (to audit)
 
-## Words I need today
+200 ms windows and low / medium / high E(t) (classroom conventions, not manuscript values).
 
-**Input(t)** — sensory evidence available in the current window.
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) | Belief |
+|---|---|---|---|---|---|---|
+| 1 | dark patch of ripples about 40 m upwind | at the start a patch like this hit the boat as a hard gust | a gust will heel the boat over | what he saw + remembered + expected + steadiness | low | wind is unpredictable |
+| 2 | patch closer; ripples or a cloud shadow, hard to tell | not given | excited | patch closer, unclear, read as a gust to heel us over: feet under the strap | medium | a gust will heel the boat over |
+| 3 | patch closer, unclear, read as a gust to heel us over: feet under the strap | not given | the boat will tip until the rail touches the water | sail filling hard at the bow, tipping to the rail: lean fully out | high | Lio is a strong sailor |
+| 4 | rail about 10 cm above the water | not given | the rail will touch the water in the next moment | rail 10 cm up, touching the water next: ease the sail rope | high | racing is easy in a breeze |
 
-My own example: ____________________________________________________________
+## Worked example — fault 1
 
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It gets harder. Marking it is the honest move."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An audit catching a mood in the Sim(t) column.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An audit catching E(t) described as generating content.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An audit catching only the most obvious of the three.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit a partner's trace for the same three error types.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Fault | Where | Definition broken (section) | Repair |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| a feeling written as a simulation | Sim(2) | Sim(t) is an expectation of what may happen next (Core 2.1) | a gust will heel the boat over |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+"His excitement rises" is the evidence for E(2) = medium, which Rory already has.
 
-____________________________________________________________
+**Not faults:** Sim(3) changes from Sim(2) because the narration says he now expects the rail to touch the water. Minfo(2)–Minfo(4) say "not given" because the narration gives no memory there.
 
-____________________________________________________________
+## Practice — faults 2 and 3
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Frame: "In ___ (cell), Rory wrote ___. The Core defines ___ as ___ (section). The repair from the narration is ___."
 
-____________________________________________________________
+Check your F(1) repair with the F test: does it hold something from the input, the memory and the expectation?
 
-### My work is complete when
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| | F(1) | | |
+| | Input(3) | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
+**Part A — fault 4 in Rory's trace.** Name it, give the definition it breaks, and write the repair.
 
-My partner's idea:
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| | | | |
 
-____________________________________________________________
+**Part B — Anya's trace of Femi.** Femi referees the Harbourtown junior basketball final. Narration:
 
-The strongest difference between our answers:
+> **Window 5.** The shot clock shows 4.0 seconds; the attacking team passes the ball back to half-court. Femi remembers that this team has let the clock run down to zero twice already this game. She expects the clock to reach zero before anyone shoots. Her unease jumps to a moderate level. She lifts the whistle toward her mouth.
+> **Window 6.** The clock shows 3.8 seconds; the ball is passed sideways. She still remembers that the team has run the clock down twice. She still expects the clock to reach zero before anyone shoots. Her unease stays at the same moderate level. She holds the whistle at her lips.
 
-____________________________________________________________
+| Window | Input(t) | E(t) | Minfo(t) | Sim(t) | F(t) |
+|---|---|---|---|---|---|
+| 5 | shot clock at 4.0 s; ball passed back to half-court | medium | the team has run the clock down to zero twice this game | the clock will reach zero before anyone shoots | 4.0 s + ran it down twice + zero coming + unease: whistle up |
+| 6 | clock at 3.8 s; ball passed sideways | medium | the clock will reach zero before anyone shoots | the clock will reach zero before anyone shoots | 3.8 s, sideways pass, ran it down twice, zero before a shot: whistle at her lips |
 
-One question we still have:
+There are three faults and one thing that only looks like a fault.
 
-____________________________________________________________
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
 
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The thing that looks like a fault but is not: ____________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A trace of Hana rowing into the Harbourtown slipway has Sim(3) = "nervous". Name the fault and the section.
 
-____________________________________________________________
+   ____________________________________________________________________
 
-2. Give one example of your own.
+2. A trace has F(2) = "kettle rattling, boil coming: reach for the handle", and Input(3) = "kettle rattling, boil coming: reach for the handle". What is wrong with Input(3)?
 
-____________________________________________________________
+   ____________________________________________________________________
 
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
+3. True or false, with a reason: "A trace in which Sim(t) changes between window 2 and window 3 has a notation fault."
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The E(t) error is the one to watch for."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 28 | Student Printout
+   ____________________________________________________________________

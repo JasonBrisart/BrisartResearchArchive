@@ -1,214 +1,49 @@
-# Lesson 32 Student Printout — Final Assessment
+# Lesson 32 Printout — Final Assessment
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Before you turn your paper over, look at the sample on the board.
 
----
+Sam hears the stage manager call "Places, please!" The story says he expects the curtain to open. It does not say what he remembers. What goes on Sam's line 3? **?**
 
-## Today's question
+## Key idea
 
-**Final Assessment: students demonstrate the year's outcomes?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now you know what to review."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student completes all four items.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student completes the decomposition fully and the rest adequately.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A student who writes at length on reconstruction and omits decomposition.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The final: a full supported reconstruction, a decomposition checked forwards, two viewpoints.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Section | Items | Points | Time |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | 1–3 | 8 | 6 minutes (after 1 minute of instructions) |
+| B | 4–6 | 12 | 8 minutes |
+| C | 7–9 | 18 | 11 minutes |
+| D | 10–11 | 12 | 8 minutes |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Last minute: papers are collected. If you finish early, check that every item has an answer or a "?".
 
-____________________________________________________________
+- The rules you need are printed at the top of each section.
+- You never copy a story out. Underline, or write a few words.
+- If a story does not tell you a line, write **?** — never a guess.
+- When the teacher says the next section, move on.
 
-____________________________________________________________
+## Worked example
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+On any line the story does not tell, **?** is the full-marks answer.
 
-____________________________________________________________
+**Not like this:** "Sam remembered the last show went well." The story does not say it, so it is a guess.
 
-### My work is complete when
+## Practice
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Each section gets about two thirds of a minute a point. In Section C, spend about 4 minutes on each item.
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The final paper is your work alone. Ask only if you do not know what a word means.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*(Handed out after the papers are collected. Not scored.)*
 
-____________________________________________________________
+1. A story says: "Lena heard the school bell ring." It says nothing about what she remembered. What goes on Lena's line 3? ______
+2. Lena's line 3 is "?". What do you write for the forward check?
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: nothing starts from zero."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 32 | Student Printout
+______________________________________________

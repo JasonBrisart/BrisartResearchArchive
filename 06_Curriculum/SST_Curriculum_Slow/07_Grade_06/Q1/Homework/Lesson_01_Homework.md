@@ -1,37 +1,27 @@
-# Lesson 1 Homework: State the Prediction - Record
+# Lesson 1 Homework — The Kite Festival Committee
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Gull Point Kite Festival is on Sunday. On Friday the committee members said the sentences below.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Sort the sentences (3 points)
 
-## 1. Recall *(1 point)*
+Write the bin (expect / hope / wish / neither) and the deciding words. Half a point each; you need both the bin and the deciding words.
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| | Speaker and sentence | Bin | Deciding words |
+|---|---|---|---|
+| a | Marco: *I think the wind will be strong enough to fly the big dragon kite by 11 am.* | | |
+| b | Lou: *I hope the judges like my box kite.* | | |
+| c | Femi: *I wish the field were flatter.* | | |
+| d | Marco: *Last year 40 kites entered.* | | |
+| e | Lou: *The festival will be amazing.* | | |
+| f | Femi: *The car park will be full by 10:30.* | | |
 
-## 2. The task *(2 points)*
+## Task 2 — Split a mixed sentence (2 points)
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Preserve a first response before discussion; mark the exact story statements used.
+Ana, a junior flyer, says: *I'd love to win the junior prize, but I expect to come third.*
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The hope part: ____________________________________________ (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The expectation part: ____________________________________________ (1 point)

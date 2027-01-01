@@ -1,37 +1,34 @@
-# Lesson 7 Homework: Record What Happened - Integrate
+# Lesson 7 Homework — The Allotment Notice Board
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Not told rule (classroom convention, not from SST):** "If the record does not say, write 'not told'. Never write 'no' and never guess."
 
-## 1. Recall *(1 point)*
+At Riverbend Allotments, Mrs Kale the hen (plot 6) pinned this note on the notice board on Monday:
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> "Free bean seeds to share — please write your name below. — Mrs Kale"
 
-## 2. The task *(2 points)*
+By Friday, no names are written under the note. Nobody has spoken to Mrs Kale about it.
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 — The record line (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Who wants the bean seeds? Write the record line (1 point) and say why (1 point).
 
-## 3. Explain it *(1 point)*
+Record line: ______________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Why: ____________________________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 2 — Fix two sentences (3 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Rewrite each sentence so it follows the not told rule (1 point each).
 
-## How this is marked
-
-| Element | Points |
+| Sentence | Fixed sentence |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Nobody wants bean seeds. | |
+| The gardeners said no to Mrs Kale. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Why is an empty space under a note not the same as a "no"? (1 point)
 
+____________________________________________________________________

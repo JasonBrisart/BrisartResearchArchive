@@ -1,37 +1,24 @@
-# Lesson 21 Homework: Affectively Weighted Feedback - Audit
+# Lesson 21 Homework — Feedback Across Contexts and Time
+**Grade 9** · The SST Proposal · **Quarter 3** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 3 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Fenwick Chess Club (invented). Teodor has three roles at the club. Each has its own coder. ε values are on the feedback scale −3 to +3 (classroom convention, not a manuscript value); "—" means the record is missing.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
-
-## 1. Recall *(1 point)*
-
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Context (coder) | ε, occasions 1–4 |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Announcing inter-club away matches (club secretary) | 0, −1, 1, 0 |
+| Junior coaching (junior organiser) | −2, —, −1, 0 |
+| Club newsletter (newsletter editor) | 1, 0, 0, 1 |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 1 (2 points)
 
+Compute the mean error size for each context. Show the sum and the count you divided by.
+
+## Task 2 (2 points)
+
+Write a bounded conclusion (two or three sentences): what do these numbers show, and what do they not show about SST 3.4's claim that "feedback from one context is integrated across time"?
+
+## Task 3 (1 point)
+
+SST 3.4 says "The lateral entorhinal cortex is implicated in such temporal integration processes". Write one sentence on the status of this claim, using SST 5.1.

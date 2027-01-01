@@ -1,214 +1,74 @@
-# Lesson 17 Student Printout — Evidence For A Moment
+# Lesson 17 Printout — Pointing At The Words
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Dev set up the chess board for Tuesday practice. He looked at Mei's side. "Mei always opens with her bishop," he remembered. He moved his knight back one square.
 
----
+Card line: **3 Remembered: Mei opens with her bishop.**
 
-## Today's question
+Which words in the story tell us this line? Copy them.
 
-**Evidence For A Moment: students support a reconstruction with pointable evidence?**
+______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Support:** the evidence for a line: words, actions or records in the story that we can point to.
 
-My first answer to today's question:
+- Copy the story's exact words, in quotation marks.
+- The words must **say** the line, not just sit near it.
+- If nothing in the story says a line, write **?** on that line. Never a guess.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+> On Wednesday afternoon at 2:40, Nora is stamping dates at the Brookfield Library desk. The returns-chute bell rings. Then it rings again, and again — three times in a row. Nora looks up. "Wednesday is when the school class returns its books," she remembers. She pictures a heap of picture books sliding into the chute box. She pushes back her chair. "The school books are back — fetch the big trolley," she thinks.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Moment card | Line | Support (copy the words) |
+|---|---|---|
+| 1 Who and when | Nora, Wednesday 2:40, at the library desk, when the chute bell rings three times | "On Wednesday afternoon at 2:40, Nora is stamping dates at the Brookfield Library desk." "three times in a row" |
+| 2 Noticed | the chute bell ringing three times in a row | "The returns-chute bell rings. Then it rings again, and again — three times in a row." |
+| 3 Remembered | Wednesday is when the school class returns its books | "Wednesday is when the school class returns its books," she remembers. |
+| 4 Expected | a heap of picture books in the chute box | "She pictures a heap of picture books sliding into the chute box." |
+| 5 Right now | "The school books are back — fetch the big trolley." | "The school books are back — fetch the big trolley," she thinks. |
 
-Why:
+**Not like this:** line 3 with the support "Nora looks up." (it does not say anything about Wednesday), or line 4 with "she thinks lots of books are coming" (not copied from the story).
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+> On Tuesday at 4:05, Mei sits down opposite Dev at Brookfield chess club. She sees that Dev has already moved his knight into the middle of the board. "Dev always brings his knight out first," she remembers. She expects his knight to jump at her bishop next. "Guard the bishop — pawn forward," she thinks.
 
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: how do we know any of this is true?"
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A noticing line supported by something others also saw.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A remembering line marked with a question mark.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A remembering line supported by an invented detail.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Add evidence to every line of two reconstructions; unsupported lines get a question mark.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Moment card | Line | Support (copy the words) | Hint |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Mei, Tuesday 4:05, at chess club, when she sees Dev's knight in the middle | | Find the sentence with a time in it. |
+| 2 Noticed | Dev's knight already in the middle of the board | | Find the sentence with *sees*. |
+| 3 Remembered | Dev always brings his knight out first | | Find the sentence with *remembers*. |
+| 4 Expected | his knight will jump at her bishop next | | Find the sentence with *expects*. |
+| 5 Right now | "Guard the bishop — pawn forward." | | Find her thought in quotation marks. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+> On a dry Saturday morning, Ivy, who is 7, is standing under the oak tree in Brookfield Park. She hears a tap-tap-tap high up in the branches. "Woodpeckers tap like that," she remembers from Mr Dunn's park walk. She tips her head back and stares up. "A woodpecker — up there somewhere!" she thinks.
 
-____________________________________________________________
+Fill the card **and** the support column. If the story does not tell a line, write ? on it.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Moment card | Line | Support (copy the words) |
+|---|---|---|
+| 1 Who and when | | |
+| 2 Noticed | | |
+| 3 Remembered | | |
+| 4 Expected | | |
+| 5 Right now | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At 7:00 on Monday morning Mr Dunn walks to the Brookfield Park gate. He sees that it is standing open. "I locked that gate last night," he remembers. He frowns.
 
-____________________________________________________________
+1. Copy the words that support line 3: **Remembered: he locked the gate last night.**
 
-2. Give one example of your own.
+______________________________________________
 
-____________________________________________________________
+2. Is "He frowns." support for line 2, **Noticed: the gate standing open**? Yes or no? Why?
 
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A line you cannot support gets a question mark, not a deletion."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 17 | Student Printout
+______________________________________________

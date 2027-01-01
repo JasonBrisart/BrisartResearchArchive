@@ -1,214 +1,85 @@
-# Lesson 6 Student Printout — Two People, One Event
+# Lesson 6 Printout — Where The Feeling Goes
+**Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Tuesday.** At Brookfield chess club, Dev, who is 9, is playing a practice game against Mei. Dev feels calm: it is only practice. He sees that Mei's bishop is lined up on his knight. He remembers that a bishop can move any distance along a diagonal. He expects Mei to take his knight. "Mei will take my knight — move it now," he thinks.
 
----
+**Friday.** It is the club final, Dev against Mei, and the whole club is watching. Dev feels very nervous. The same thing happens on the board: Mei's bishop is lined up on his knight. He remembers that a bishop can move any distance along a diagonal. He expects Mei to take his knight. "Mei will take my knight — move it now," he thinks.
 
-## Today's question
+What is different about Dev's two moments? ______________________________
 
-**Two People, One Event: students reconstruct the same event from two positions?**
+Which line of the card does that go on? ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Feeling box:** the box beside the moment card where we write how strong the character's feeling was — low, medium or high; it is not used to build line 5.
+- Rule 1: the feeling box never goes into line 5.
+- Rule 2: the feeling is never the reason given for line 4.
+- If you ask what the feeling *does*: a later grade studies that.
 
-My first answer to today's question:
+Choose the value from the story's words (our class convention):
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The closer to the moment, the more you can recover."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: One student could see the door; the other had their back to it.
-
-| Step | What I write |
+| The story says… | Feeling box |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| calm, relaxed, not bothered | low |
+| quite, fairly, a bit | medium |
+| very, so, really | high |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
+| Moment card | Dev, Tuesday | Dev, Friday |
+|---|---|---|
+| 1 Who and when | Dev, Tuesday practice game, when Mei's bishop lines up on his knight | Dev, Friday club final, when Mei's bishop lines up on his knight |
+| 2 Noticed | Mei's bishop lined up on his knight | Mei's bishop lined up on his knight |
+| 3 Remembered | a bishop can move any distance along a diagonal | a bishop can move any distance along a diagonal |
+| 4 Expected | Mei will take his knight | Mei will take his knight |
+| 5 Right now | "Mei will take my knight — move it now." | "Mei will take my knight — move it now." |
+| **Feeling box** | **low** ("calm") | **high** ("very nervous") |
 
-## Guided practice
+**Not like this:**
 
-### Example one
+- Line 5: "Very nervous, move the knight." → The feeling is in line 5. Fix: "Mei will take my knight — move it now." Feeling box: high.
+- Line 4: "Dev was so nervous that he expected Mei to take his knight." → The feeling is given as the reason for line 4. On Tuesday, calm Dev expected the same thing. Fix: "Mei will take his knight." Feeling box: high.
 
-The case: One student had heard the announcement; the other had not.
+## Practice
 
-What was there before: ____________________________________________________________
+For each card write **OK**, or the rule that is broken ("feeling in line 5" or "feeling given as the reason for line 4"). Then write the fix and the feeling box.
 
-What happened: ____________________________________________________________
+| Card | Story words about the feeling | The line to check | OK or rule broken | Fix | Feeling box |
+|---|---|---|---|---|---|
+| A — Sam, show night, when the curtain rope sticks halfway | "Sam felt very worried." | Line 5: "Panicking — tug the rope again!" | | | |
+| B — Kenji, his second Thursday, when the bakery phone rings | "Kenji felt a bit nervous: he had never answered it before." Mr Okafor had told him the early phone call is always the café's bread order. | Line 4: "He was so nervous about getting things wrong that he expected an order." | | | |
+| C — Priya, Saturday 11:55, in Brookfield Library, when Nora rings the closing bell | "Priya felt calm." | Line 5: "Closing bell — book to the desk." Feeling box: low | | | |
 
-How they relate: ____________________________________________________________
+## On your own
 
-### Example two — this one is different
+Mr Dunn walks past the play area in Brookfield Park on a windy Monday. He feels quite worried. He sees the play-area gate swinging open and shut. He remembers that the lock broke on Saturday. He expects the gate to bang all night in the wind. "Gate's loose again — tie it shut with rope," he thinks.
 
-The case: Two reconstructions written together and therefore identical.
+A card someone wrote:
 
-Is this an example of today's idea?    YES  /  NO
+| Moment card | Mr Dunn | Feeling box |
+|---|---|---|
+| 1 Who and when | Mr Dunn, windy Monday, when he passes the play-area gate | |
+| 2 Noticed | the play-area gate swinging open and shut | |
+| 3 Remembered | the lock broke on Saturday | |
+| 4 Expected | because he was worried, he expected the gate to bang all night | |
+| 5 Right now | "Worried — tie the gate." | |
 
-What is missing:
+Fault 1: ______________________  New line ___: ______________________
 
-____________________________________________________________
+Fault 2: ______________________  New line ___: ______________________
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Both reconstruct; compare side by side and name the differing line.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Feeling box: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Milo is on the hill on a gusty Saturday. The story says: "Milo was very excited. His kite climbed higher than ever."
 
-____________________________________________________________
+1. Where does "very excited" go, and what do you write there? ______________________
+2. Someone wrote line 5 as "Excited — let out more string!" Is that allowed? Why? ______________________
+3. Rewrite "Milo was so excited that he expected the kite to climb even higher" as a correct line 4 plus a feeling box.
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One event produces a different moment for everyone in it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 6 | Student Printout
+Line 4: ______________________  Feeling box: ______

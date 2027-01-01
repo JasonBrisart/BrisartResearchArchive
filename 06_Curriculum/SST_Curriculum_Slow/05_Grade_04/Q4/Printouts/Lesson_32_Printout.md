@@ -1,83 +1,39 @@
-# Lesson 32 Student Printout: Cases SST Does Not Yet Resolve - Review
+# Lesson 32 Printout — Final Assessment: Cover Sheet
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes** · **50 points**
 
-## Today's question
+Name: ______  Date: ______
 
-Where should an explanation stop?
+## Before you start
 
-## What I think before the lesson
+- The final has 11 items and 50 points. You have 40 minutes.
+- Your desk has two pencils and an eraser. Nothing else.
+- Raise your hand if you want an item read aloud. Your teacher will read it word for word.
 
-A fictional character behaves differently in two settings with no longitudinal or clinical information.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+Every rule you need is in a box above the item. Read the story box first. Then read the rule. Then answer.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## How to write two kinds of answer
 
-## Follow-along notes
+These show the way to write an answer. They are not about the paper's story.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- If nobody counted, write: **not recorded**. Do not write 0.
+- Write a gap in words: **fewer than expected by 2** or **more than expected by 2**. No plus or minus signs.
 
-## Worked example : we do this together
+## Pace
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- Short labels are quick. Reasons take about a minute a point.
+- Stuck? Put a dot in the margin. Move on. Come back at the end.
+- Your teacher will say when there are 15 minutes left and 5 minutes left.
 
-## Guided practice
+## When you finish
 
+Check every item:
 
+- Did you answer every part?
+- Are exact words in quotation marks?
+- Is every story-map box filled or marked "not stated in the story"?
+- Is every gap in words?
 
-### Example one
-
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
-
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Write a scope statement and identify evidence needed to examine stabilization. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Then read quietly until papers are collected.

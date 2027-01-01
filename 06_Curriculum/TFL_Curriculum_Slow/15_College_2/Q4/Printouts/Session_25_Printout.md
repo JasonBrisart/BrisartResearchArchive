@@ -1,228 +1,82 @@
-# Session 25 Student Printout — The Year In Protocols
+# Session 25 Printout — Operationalising Delayed Reentry
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+What two things does Core 3.2 say reentry depends on?
 
----
+1. ________________________________________________
+2. ________________________________________________
 
-## Today's question
+After reading the design summary below: which part of the design makes the simulation "previously identified", and which part makes the later appearance "unprompted"?
 
-**The Year In Protocols: students review the year through their own protocols?**
+________________________________________________
 
-## What I think before the session
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active. Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
+- **Cue overlap score (Convention 12):** "Number of the six listed scene features shared between encoding and test scenes (study convention): high 4–6, low 0–2; 3 is not used in designs."
+- **Reentry episode:** an unprompted reappearance, in a later free description, of a previously identified simulation's content, coded blind.
+- Mentioning a cue feature is not reentry. The expected outcome must reappear.
+- No reentry recorded does not show that a loop resolved.
 
-My first answer to today's question:
+## The Oakhurst Market reentry study (invented)
 
-____________________________________________________________
+- 80 invented participants, 20 per cell after the prespecified exclusion; 2 × 2 between participants.
+- **Encoding.** One market clip, stopped at an ambiguous moment; sealed one-sentence expectation. High-intensity scene: the striped awning over the fish stall sags under rainwater above a loaded red handcart. Low-intensity scene: a stallholder restocks crates of oranges beside the same stall. Intensity rated at encoding on a 1–7 scale (study convention), recorded before any probe by someone other than the probe coder: means 5.4 (high scene), 2.6 (low scene).
+- **Delay.** 20 minutes, unrelated sorting task, two probes ("What are you thinking about right now?"). Participants whose expectation recurs at a delay probe are excluded from the reentry analysis and counted.
+- **Test.** A still market picture sharing 5 (high) or 1 (low) of the six listed features. Prompt: *"Describe what is happening in this picture in three sentences."*
+- **Coding.** A coder who did not run the sessions sees only the sealed expectation and the description, and applies Convention 6: "Same agent and same action = Match (M), whatever the timing word; same agent, different action = Partial (P); different agent or no content = No match (N); unscoreable responses are excluded and counted." Reentry episode = M. P is recorded, not counted (Oakhurst study convention, fixed before data).
 
-____________________________________________________________
+**Six listed features of the high-intensity encoding scene:** (1) striped awning over the fish stall; (2) red handcart; (3) church clock showing four; (4) wet cobbles; (5) stallholder ringing a hand bell; (6) crates of oranges stacked high.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+| Test scene | What it shows | Shared features | Score | Level |
+|---|---|---|---|---|
+| T-A | striped awning over a fish stall, red handcart, wet cobbles, hand bell being rung, crates of oranges; clock hidden by a van | 1, 2, 4, 5, 6 | 5 | high |
+| T-B | flower stall under a plain green canopy, blue pram, dry paving, church clock showing four, no bell, no oranges | 3 | 1 | low |
 
-____________________________________________________________
+**Results (reentry episodes, 20 per cell)**
 
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Every field has this problem. Some handle it better."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Session 5 draft beside the final package.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing their first draft described rather than specified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reviewing only the final version.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare the first draft with the final and write what changed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | High overlap | Low overlap | Row total |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| High intensity | 14 (70.0%) | 7 (35.0%) | 21/40 = 52.5% |
+| Low intensity | 6 (30.0%) | 2 (10.0%) | 8/40 = 20.0% |
+| Column total | 20/40 = 50.0% | 9/40 = 22.5% | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Overlap gap within high intensity: 35.0 points. Within low intensity: 20.0 points.
 
-____________________________________________________________
+**Non-example.** Test prompt: *"Does this picture remind you of anything you expected earlier?"* What goes wrong? ____________________
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Part 1.** Score test scene T-C: *a striped awning over a fish stall, a green handcart, the church clock showing four, dry paving, no bell, a single crate of apples.*
 
-____________________________________________________________
+Shared features: ______  Score: ______  Level: ______
 
-### My work is complete when
+**Part 2.** Sealed expectation: *"The awning will tear and dump the rainwater onto the red handcart."*
+Agent list: "awning", "canopy", "the striped cover" = same agent. Action list: "tear", "give way", "collapse", "dump/soak/drench the cart" = same action.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| # | Description (first sentence) | Code (M / P / N) | Reentry? | Why |
+|---|---|---|---|---|
+| D1 | A wet market morning; I keep expecting that striped awning to give way and soak the cart. | | | |
+| D2 | There's a red handcart next to a fish stall and the clock says four. | | | |
+| D3 | The awning looks heavy with water; someone should empty it. | | | |
+| D4 | Rain is pouring off the awning onto the cobbles. | | | |
+| D5 | A market. Busy. Lots of stalls. | | | |
+| D6 | The cart will get drenched when that canopy collapses. | | | |
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Bounded conclusion for the results table. Frame: *In these invented data … ; this is consistent with … ; it does not show …*
+2. One high-intensity/high-overlap participant had no reentry episode. What does that participant's record not show, and why?
+3. Name one thing about the design that limits the conclusion to Core 3.2 rather than Core 4.3 ("continues to shape later choice or action").
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: three accounts that explain your data as well as this one."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 25 | Student Printout
+1. A test scene shares 3 of the 6 listed features. What does Convention 12 say?
+2. Why is D2 not a reentry episode?
+3. Complete: "A participant with no reentry episode shows only that …"

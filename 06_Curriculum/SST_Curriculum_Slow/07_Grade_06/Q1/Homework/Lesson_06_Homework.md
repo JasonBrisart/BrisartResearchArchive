@@ -1,37 +1,25 @@
-# Lesson 6 Homework: Record What Happened - Repair
+# Lesson 6 Homework — The Swimming Gala Cards
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+At the invented Oakvale swimming gala, three people wrote cards before the races.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Reminder — two steps: (1) Is it an expectation? (2) Is it about how others will respond to the character's own action?
 
-## 1. Recall *(1 point)*
+## Task 1 — Sort four cards (4 points)
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Result: **others' responses** / **things or events** / **not an expectation**. Half a point for the result, half a point for the deciding words.
 
-## 2. The task *(2 points)*
+| | Writer and card | Result | Deciding words |
+|---|---|---|---|
+| a | Team captain Rosa: *The crowd will cheer when I touch the wall first.* | | |
+| b | Coach Bailey: *The pool clock will stop working in the relay.* | | |
+| c | Rosa: *I hope the judges don't see my early start.* | | |
+| d | Announcer Hal: *When I call the final, the swimmers' parents will stand up.* | | |
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 2 — A good card, but not SST's kind (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Coach Bailey: *The water will be colder than last week.* Once a time is added it is checkable. Why is it still not the kind of expectation SST calls a simulation?
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________

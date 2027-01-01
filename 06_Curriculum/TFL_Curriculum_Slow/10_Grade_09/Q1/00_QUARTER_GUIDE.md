@@ -1,108 +1,76 @@
-# Quarter 1 — Establish
+# Quarter 1 — The Relation and Its Classroom Model
 
-**Grade 9** · The Formal System
-**Lessons 1–8** · **8 lessons**
+**Grade 9** · The Formal System · **Quarter 1** · **8 lessons of 50 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_What_Is_Missing.md` | Lesson 1 — What Is Missing |
-| `Lesson_02_Reading_The_Relation.md` | Lesson 2 — Reading The Relation |
-| `Lesson_03_Weights_And_Behaviour.md` | Lesson 3 — Weights And Behaviour |
-| `Lesson_04_Weight_Cases_In_Depth.md` | Lesson 4 — Weight Cases In Depth |
-| `Lesson_05_Conditional_Determinism.md` | Lesson 5 — Conditional Determinism |
-| `Lesson_06_Where_Variability_Comes_From.md` | Lesson 6 — Where Variability Comes From |
-| `Lesson_07_Determinism_Objections.md` | Lesson 7 — Determinism Objections |
-| `Lesson_08_The_Relation_Review.md` | Lesson 8 — The Relation Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Students meet the Core's declared set — five per-cycle variables and a belief prior that works across cycles — and read the integration relation `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` exactly, finding that `E(t)` is deliberately not one of its arguments and that one Core 2.1 sentence says otherwise (source tension 1). Because the Core gives no numbers (source tension 2), they build a labelled classroom model with weights, compute contributions, and discover that the largest weight need not dominate. They then learn the year's habit of keeping three things apart — what the Core says, what the classroom model adds, what neither says — by placing "same inputs, same output" (conditional determinism) in the classroom model, diagnosing disagreeing runs, and aiming objections at the right target. The quarter closes on underdetermination: one record cannot fix the weights.
 
-## The lessons
+The recurring setting is Harbour Town, an invented ferry port; the main invented character is Tamsin, waiting at Pier 3 for the 8:05 ferry. Every case is invented; no task asks students about themselves.
 
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 1 | `Lesson_01_What_Is_Missing.md` | What Is Missing | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_Reading_The_Relation.md` | Reading The Relation | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Weights_And_Behaviour.md` | Weights And Behaviour | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_Weight_Cases_In_Depth.md` | Weight Cases In Depth | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Conditional_Determinism.md` | Conditional Determinism | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Where_Variability_Comes_From.md` | Where Variability Comes From | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Determinism_Objections.md` | Determinism Objections | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Relation_Review.md` | The Relation Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+## Lessons
 
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: What Is Missing | `Lesson_01_What_Is_Missing.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: Reading The Relation | `Lesson_02_Reading_The_Relation.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Weights And Behaviour | `Lesson_03_Weights_And_Behaviour.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: Weight Cases In Depth | `Lesson_04_Weight_Cases_In_Depth.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Conditional Determinism | `Lesson_05_Conditional_Determinism.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Where Variability Comes From | `Lesson_06_Where_Variability_Comes_From.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Determinism Objections | `Lesson_07_Determinism_Objections.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Relation Review | `Lesson_08_The_Relation_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [1 — Five Variables and a Prior](Lesson_01_Five_Variables_And_A_Prior.md) | What does the Core declare for every cycle, and what role does each part play? | Card sort into the four Core 2.1 role labels; the belief prior as a cross-cycle constraint, not a sixth variable. Project set. |
+| [2 — The Missing Argument](Lesson_02_The_Missing_Argument.md) | Which variables are arguments of integration, and what do we do when two Core passages disagree? | Symbol-by-symbol reading of the relation and the persistence rule; judging study notes; source tension 1 reported with reasons. |
+| [3 — A Classroom Model with Weights](Lesson_03_A_Classroom_Model_With_Weights.md) | How can we calculate with a relation that gives no numbers — and how do we say honestly what we added? | First calculation (conventions C1, C2); valid and invalid weight sets; the label sentence; source tension 2. |
+| [4 — Which Term Dominates](Lesson_04_Which_Term_Dominates.md) | Does the biggest weight decide what the current state mostly reflects? | Contribution tables; the dominant contribution need not sit on the largest weight; extreme weights. |
+| [5 — Same Inputs, Same Output](Lesson_05_Same_Inputs_Same_Output.md) | What does the fixed-weight classroom model guarantee about repeat runs, and is that a TFL claim? | Conditional determinism as a model property; the three-column sort (the Core says / the classroom model adds / neither says). |
+| [6 — Why Two Runs Differ](Lesson_06_Why_Two_Runs_Differ.md) | When two runs of "the same" case disagree, where can the difference come from? | Diagnosing runs (codes → scale → weights → arithmetic); Core 4.6 permitted adaptations versus errors. |
+| [7 — Objections That Miss](Lesson_07_Objections_That_Miss.md) | Which objections to "same inputs, same output" actually land, and on what? | Five-step objection frame; targets and verdicts (lands, misses, partly lands); Core 5.4 on volition. |
+| [8 — One Record, Two Answers](Lesson_08_One_Record_Two_Answers.md) | Can one record tell us the weights? | Testing weights against a record; deriving the fitting condition; underdetermination. |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Q1 Quiz | Its own short period after Lesson 4 | 15 minutes | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Q1 Quiz key](Quiz/Q1_Quiz_KEY.md) |
+| Q1 Test | Its own period after Lesson 8 | 50 minutes | 46 | [Q1 Test](Test/Q1_Test.md) | [Q1 Test key](Test/Q1_Test_KEY.md) |
+| Q1 Project — A Model Card for the Kestrel Valley Model | Set in Lesson 1; due after Lesson 8, before the Q1 Test | about 3 hours over the quarter | 25 | [Q1 Project](Project/Q1_Project.md) | [Q1 Project rubric](Project/Q1_Project_RUBRIC.md) |
+| Homework | After each lesson | about 25 minutes | 5 each | `Homework/` | answers in each lesson's Homework notes |
 
-**Lesson 5 — Conditional Determinism.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Reading
 
-## Do not move on until
+The teacher reads these sections in full before the quarter; students read only the quoted passages, which are printed in the lessons.
 
-- **Lesson 1:** every student has written and sealed a prediction
-- **Lesson 2:** every student reads it aloud as a sentence without the board
-- **Lesson 3:** every student has the dominant term correct in all six
-- **Lesson 4:** every student states a failure mode for each extreme case
-- **Lesson 5:** every student states that the condition is fixed parameters
-- **Lesson 6:** every student lists all three sources with examples
-- **Lesson 7:** every student identifies at least two objections that miss the claim
-- **Lesson 8:** the class marks at least six correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | Why |
 |---|---|---|
-| 1 | assume the absence is an oversight | Flag it as deliberate: it is not a typo. It is a commitment, and it is checkable. |
-| 2 | skip symbols when reading aloud | Restart the read: every symbol, including the subscripts. |
-| 3 | describe a high-w3 case as a kind of person | Correct it every time: that is a structural description, not a person. |
-| 4 | describe extremes as impossible rather than analysing them | Treat them as thought experiments: not real, informative. |
-| 5 | state it without the parameter condition | Supply a counter-case: same input, different weights. Same output? |
-| 6 | attribute variability to randomness in the architecture | Point at the guarantee: the architecture contains no stochastic term. |
-| 7 | accept every objection as landing | Ask what the claim actually says, then compare. |
-| 8 | misplace the subscripts | Require it written from memory, checked by a partner, every session. |
+| Core 2.1 Core Variables (list, first table, second table) | Lessons 1, 2, 5 | The declared set, the role labels, the belief prior's definition, and the second-table sentence behind tension 1 |
+| Core 2.2 Loop Structure | Lesson 2 (extension) | "affective intensity is registered" within a cycle, without being an argument of integration |
+| Core 2.3 Affective Salience as Gain Control | Lessons 2, 3 | "exclusively as a persistence condition"; "does not alter integration weighting" |
+| Core 2.4 Belief as Structural Prior | Lessons 1, 8 | Belief is not an independent stage within each cycle; the Core's own use of "underdetermined" |
+| Core 2.5 Core Integration and Persistence Structure | Lessons 2–8 | The integration relation, the persistence rule, "notational summary", relative integration weights with no values |
+| Core 4.6 Scope of Empirical Specification | Lessons 5, 6, 8 | Permitted adaptations ("parameter values", "coding labels"); no fixed observational scheme; a rendering is "one illustrative expression" |
+| Core 5.3 Generalizability and Individual Differences | Lesson 4 (teacher background) | Between-person differences are framed as persistence, fading and redirection, not weights |
+| Core 5.4 Scope and Interpretive Limits | Lessons 1, 7 | Affect modelled "only in the minimal form required"; no attribution of agency or volition |
+| Core 6.1 Closing Statement | Lesson 7 (discussion) | "falsifiable", as a pointer to Quarter 2 |
 
-## Honest data rule
+Source tensions in this quarter: **tension 1** (affect in the Core 2.1 tables) is taught in Lesson 2 and assessed in Quiz item 3, Test item 3 and Project criterion 4; **tension 2** (no numbers) is taught in Lesson 3 and assessed in Test item 6. Classroom conventions used: **C1** (0–10 coding, meaning stated per case) and **C2** (weighted sum, weights at least 0 and adding to 1, fixed for a run), each labelled "classroom convention, not a manuscript value" where used.
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+## Materials to prepare
+
+- Lesson 1: card set A cut into seven cards, one envelope per pair; the Core 2.1 first table ready to project; copies of the Q1 Project.
+- Lesson 2: highlighters in two colours.
+- Lesson 3: nothing beyond the printout; calculators optional.
+- Lesson 4: coloured pencils for shading the dominant cell.
+- Lesson 5: statement strips S1–S8 cut and in envelopes, one per pair.
+- Lesson 6: run-pair cards a–d, one set per group of three.
+- Lesson 7: objection cards O1–O6 printed large for the board.
+- Lesson 8: calculators optional.
+- Quiz and Test: one paper per student; calculators allowed for the Test, not needed for the Quiz.
+
+## Printing
+
+| Lesson | Print per student | Print per pair or group |
+|---|---|---|
+| 1 | [Printout](Printouts/Lesson_01_Printout.md), [Homework](Homework/Lesson_01_Homework.md), [Q1 Project](Project/Q1_Project.md) | card set A (one per pair) |
+| 2 | [Printout](Printouts/Lesson_02_Printout.md), [Homework](Homework/Lesson_02_Homework.md) | — |
+| 3 | [Printout](Printouts/Lesson_03_Printout.md), [Homework](Homework/Lesson_03_Homework.md) | — |
+| 4 | [Printout](Printouts/Lesson_04_Printout.md), [Homework](Homework/Lesson_04_Homework.md) | — |
+| Quiz | [Q1 Quiz](Quiz/Q1_Quiz.md) | — |
+| 5 | [Printout](Printouts/Lesson_05_Printout.md), [Homework](Homework/Lesson_05_Homework.md) | strips S1–S8 (one set per pair) |
+| 6 | [Printout](Printouts/Lesson_06_Printout.md), [Homework](Homework/Lesson_06_Homework.md) | run-pair cards a–d (one set per group of three) |
+| 7 | [Printout](Printouts/Lesson_07_Printout.md), [Homework](Homework/Lesson_07_Homework.md) | O1–O6 enlarged (one set for the board) |
+| 8 | [Printout](Printouts/Lesson_08_Printout.md), [Homework](Homework/Lesson_08_Homework.md) | — |
+| Test | [Q1 Test](Test/Q1_Test.md) | — |

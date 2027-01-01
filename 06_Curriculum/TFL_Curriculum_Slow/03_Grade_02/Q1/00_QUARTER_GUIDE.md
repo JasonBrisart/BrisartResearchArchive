@@ -1,108 +1,72 @@
-# Quarter 1 — Establish
+# Quarter 1 — Why Two Characters Expect Different Things
 
-**Grade 2** · Comparing and Checking
-**Lessons 1–8** · **8 lessons**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **8 lessons of 30 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_Two_Side_By_Side.md` | Lesson 1 — Two Side By Side |
-| `Lesson_02_Why_They_Differed.md` | Lesson 2 — Why They Differed |
-| `Lesson_03_Comparing_Three.md` | Lesson 3 — Comparing Three |
-| `Lesson_04_Comparing_Across_The_Day.md` | Lesson 4 — Comparing Across The Day |
-| `Lesson_05_Both_Reasonable.md` | Lesson 5 — Both Reasonable |
-| `Lesson_06_When_One_Is_Wrong.md` | Lesson 6 — When One Is Wrong |
-| `Lesson_07_Comparing_With_A_Partner.md` | Lesson 7 — Comparing With A Partner |
-| `Lesson_08_The_Comparison_Review.md` | Lesson 8 — The Comparison Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+In Grade 1 children traced one character's expectation back to what it noticed and remembered. Now two puppets expect different things about the same moment. Children learn to say the difference in one comparison sentence (Lesson 1) and to find its cause: a different memory when both noticed the same thing (Lesson 2), a different clue when they stood in different places (Lesson 3), or, when the clue could mean two things, a different usually idea (Lesson 7). Three characters are compared as three pairs, including two who expect the same thing for different reasons (Lesson 4). Lessons 5 and 6 separate three questions children tend to merge: are the expectations different, is each one reasonable, and has it been checked? Lesson 8 turns children into checkers who find and fix faults in a fictional classmate's comparisons. All work is about puppets, story characters and invented records. The adult reads; the child points, circles, ticks, says or writes one line. Lessons 2 and 5 build on Grade 1 Lesson 5, Lesson 6 on Grade 1 Lessons 18 and 25 (find out), and Lesson 7 on Grade 1 Lesson 14 (Hard To Tell); each adds a named class rule.
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 1 | `Lesson_01_Two_Side_By_Side.md` | Two Side By Side | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_Why_They_Differed.md` | Why They Differed | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Comparing_Three.md` | Comparing Three | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_Comparing_Across_The_Day.md` | Comparing Across The Day | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Both_Reasonable.md` | Both Reasonable | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_When_One_Is_Wrong.md` | When One Is Wrong | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Comparing_With_A_Partner.md` | Comparing With A Partner | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Comparison_Review.md` | The Comparison Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: Two Side By Side | `Lesson_01_Two_Side_By_Side.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: Why They Differed | `Lesson_02_Why_They_Differed.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Comparing Three | `Lesson_03_Comparing_Three.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: Comparing Across The Day | `Lesson_04_Comparing_Across_The_Day.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Both Reasonable | `Lesson_05_Both_Reasonable.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: When One Is Wrong | `Lesson_06_When_One_Is_Wrong.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Comparing With A Partner | `Lesson_07_Comparing_With_A_Partner.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Comparison Review | `Lesson_08_The_Comparison_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [1 — Two Side By Side](Lesson_01_Two_Side_By_Side.md) | How do we say two expectations side by side so the difference shows? | The words *compare* and *difference*; the comparison frame; a list is not a comparison |
+| [2 — Why They Differed](Lesson_02_Why_They_Differed.md) | What made their expectations different? | The word *cause*; the cause frame; same thing noticed, different memory; a fact about a character is not a cause |
+| [3 — Different Clues](Lesson_03_Different_Clues.md) | Can two characters with the same memory still expect different things? | The word *clue*; marking where each character stands; telling a clue cause from a memory cause |
+| [4 — Comparing Three](Lesson_04_Comparing_Three.md) | How do we compare three expectations without mixing them up? | The word *pair*; the pairs rule; the same expectation for different reasons |
+| [5 — Both Reasonable](Lesson_05_Both_Reasonable.md) | Can two different expectations both be sensible? | The word *reasonable*; the reasonable rule; judging each character with their own clue and memory |
+| [6 — Checked Or Not Yet](Lesson_06_Checked_Or_Not_Yet.md) | When can we say an expectation did not match, and does that make it unreasonable? | The words *check* and *not checked yet*; the three-bin check sort; did not match is not the same as not reasonable |
+| [7 — Unclear Clues](Lesson_07_Unclear_Clues.md) | When a clue could mean two things, what tips each character's expectation? | The words *unclear* and *usually idea*; the full cause sort; a clear clue leaves the usually idea nothing to tip |
+| [8 — Fixing A Comparison](Lesson_08_Fixing_A_Comparison.md) | What is wrong with these comparisons, and how do we fix them? | A three-question checklist; fixing only what fails; leaving a sound comparison alone |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Teacher file |
+|---|---|---|---|---|---|
+| Quiz — The Lunch Trolley | Its own short period after Lesson 4 | 15 minutes; own sheet behind a folder screen, every item read aloud twice; items 4(b), 5(b) one-to-one at the conference table, about 4 minutes per child, 100 adult minutes over 3 days | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Ivy, Ben and Rhea | Its own period after Lesson 8 | 30 minutes; own sheet behind a folder screen, every item read aloud twice; items 9–10 one-to-one at the conference table, about 6 minutes per child, 150 adult minutes over 5 days | 46 | [Q1 Test](Test/Q1_Test.md) | [Key](Test/Q1_Test_KEY.md) |
+| Project — Picnic at Willow Meadow | Set in Lesson 1; due at the Q1 test | Centre time and short independent slots in class; nothing goes home | 25 | [Project](Project/Q1_Project.md) | [Rubric](Project/Q1_Project_RUBRIC.md) |
+| Homework | After each lesson | About 10 minutes; an adult reads | 5 each | In `Homework/` | Answers in each lesson's Homework notes |
 
-**Lesson 5 — Both Reasonable.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Reading
 
-## Do not move on until
+Children read no manuscript text. Teachers use these Core Edition sections as background; each lesson's "The idea" quotes the exact words it relies on. The stories are written to illustrate the ideas; they are not evidence that the framework is true of real people.
 
-- **Lesson 1:** every pair states a difference, not just two expectations
-- **Lesson 2:** every student names two different memories
-- **Lesson 3:** every student names at least two differences
-- **Lesson 4:** every student compares two pairs
-- **Lesson 5:** students can state that difference is not error
-- **Lesson 6:** every student sorts three cases correctly
-- **Lesson 7:** every pair names a cause
-- **Lesson 8:** the class completes at least four correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | What it supports |
 |---|---|---|
-| 1 | list both and stop | Ask for the missing sentence. |
-| 2 | name the same memory for both | Ask the harder question: then why did they expect differently? |
-| 3 | try to compare all three at once | Show the pairwise method explicitly. |
-| 4 | compare unrelated things | Require the same topic in both halves of a pair. |
-| 5 | still pick a winner | Remove the option: you may not pick one. |
-| 6 | treat falsified and different as the same | Use the checkability test: could we find out? |
-| 7 | produce identical accounts | Ask what each could not see from where they were. |
-| 8 | omit the cause | Refuse any comparison without a named cause. |
+| Core 1.0 Introduction | Lesson 1 | Each cycle brings together current sensory evidence, retrieved memory and an expectation, so two characters can face one moment and expect different things |
+| Core 2.1 Core Variables | Lessons 1–5, 7, 8 | Sensory evidence and retrieved memory are separate kinds of information (*clue* and *memory* in children's words); the predictive simulation is "the internally generated expectation of what may happen next"; the belief prior row, behind the *usually idea* |
+| Core 2.2 Loop Structure | Lesson 2 | Evidence is sampled and memory brought forward before a simulation is formed |
+| Core 2.4 Belief as Structural Prior | Lessons 5, 7 | A long-held prior "constrains memory retrieval and simulation generation under ambiguity"; the plain *usually idea* stands in for it at this grade |
+| Core 3.4 Variable Closure and Boundary Conditions (Contradiction handling row) | Lesson 6 | A mismatch is information the loop can use, not a verdict on the earlier expectation |
+| Core 4.1 Affective Salience and Persistent Thought (Resolution through contradiction) | Lesson 6 | Background for what follows a mismatch (taught in Quarter 3) |
+| Core 4.2 Belief-Congruent Perception (Retrieval bias and Simulation constraint bullets) | Lesson 7 | Under ambiguous input, expectations shift towards a long-held prior |
 
-## Honest data rule
+Classroom conventions this quarter (each labelled "our class rule" to children and "classroom convention, not a manuscript rule" in teacher text): the comparison frame (Lesson 1); the cause frame and cause sort (Lessons 2, 3, 7); the pairs rule (Lesson 4); the reasonable rule (Lesson 5); the check sort (Lesson 6); the three-question checklist (Lesson 8). No numbers from the framework are used. None of the framework's source tensions is taught at this level.
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+## Materials to prepare
+
+- Puppets: Pip (hedgehog), Dot (mouse), Moss (tortoise). Biscuit the class guinea pig (or Picture cards B and J if he is asleep), his carrot tub, lettuce, and his travel box with a slice of cucumber.
+- Objects: a cardboard door; a cup at the class tap; a hand bell; a crinkly bread bag; the rainbow parachute; a metal tray and wooden spoon (Lesson 7's BANG); a squeaky toy; a mini model for Lesson 3 support (a standing book and a cotton-wool cloud).
+- Card strips: the comparison frame (Lesson 1); the cause frame (Lesson 2); the cause sort, two-choice version (Lesson 3) and full version (Lesson 7); the pairs strips Pip–Dot, Pip–Moss, Dot–Moss (Lesson 4); the reasonable rule (Lesson 5); the three-question checklist (Lesson 8).
+- Hat cards with *Noticed* and *Remembered* pockets for each puppet (Lesson 5); green tick and red cross cards.
+- Three shoebox bins and expectation cards 1–8 with "What happened" flaps (Lesson 6).
+- Two "meaning" cards per unclear clue (Lesson 7).
+- Picture cards A–P are described in full in the printouts; enlarge, or sketch from the description.
+- For the project: one four-page booklet per child (folded A3), with the six-panel story read aloud from the project sheet.
+
+## Printing
+
+| Lesson | Print for each child | Print once for the teacher |
+|---|---|---|
+| 1 | Printout (tap table; library bell sentence; exit ticket) | Picture cards A and B, enlarged; the project sheet |
+| 2 | Printout (parachute table; library cushions sentences) | Picture cards C, D and E, enlarged; the two memory bubbles |
+| 3 | Printout (hall and library door pictures with tables) | Picture card F, enlarged, with the cloud and sky cut-outs |
+| 4 | Printout (two pairs tables) | Picture cards I, J and K, enlarged |
+| 5 | Printout (PE morning and bakery tables) | Picture cards L, M and N; hat cards |
+| 6 | Printout (cards 3–8 and bins table) | Cards 1–8, enlarged, with flaps |
+| 7 | Printout (van table; behind-the-shelf questions) | Picture cards O and P; meaning cards |
+| 8 | Printout (Sami's cards W, X, Y, Z1, Z2 and tables) | Sami's cards, enlarged; the checklist card |
+| Quiz | The quiz paper | Picture cards Q1–Q3, enlarged |
+| Test | The test paper | Picture cards T1–T4, enlarged |
+| Homework | One homework sheet per lesson | — |

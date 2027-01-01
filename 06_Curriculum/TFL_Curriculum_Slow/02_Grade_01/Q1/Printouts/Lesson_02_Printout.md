@@ -1,210 +1,59 @@
-# Lesson 2 Student Printout — Three Parts In A Row
+# Lesson 2 Printout — Notice, Remember, Expect
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Three Parts In A Row: students identify notice, remember, and expect in one moment?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Expect is the word. Next time we line up all three parts."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Noticed the coats, remembered outdoor play, expected to go outside.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip said: 'The bus will come! I see the clock says 3 o'clock! The bus came at 3 o'clock yesterday!' What did Pip say first? Is something funny?" | Points to the card Pip said first. Says what is funny. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Notice** — what someone sees, hears, smells, tastes or touches right now.
+**Remember** — something from before that comes back to help right now.
+**Expect strip** — three boxes in a row: Notice, Remember, Expect.
 
-## Guided practice
+| Notice (yellow) | Remember (blue) | Expect (green) |
+|---|---|---|
+| now | from before, and it helps | next |
 
-### Example one
+## Worked example — Pip at the Hollyhock Lane stop
 
-The case: Noticed the clock, remembered lunch, expected the bell.
+| Notice | Remember | Expect |
+|---|---|---|
+| Picture: a clock showing 3 o'clock. Pip sees the clock. | Picture: the Number 4 bus at the stop, with a "yesterday" sun behind it. The Number 4 bus came at 3 o'clock yesterday. | Picture: the blue Number 4 bus coming round the corner. Pip expects the bus. |
 
-What was there before: ____________________________________________________________
+Not this: Notice — clock at 3 o'clock · Remember — Pip's birthday cake · Expect — the bus. The cake does not help Pip expect the bus.
 
-What happened: ____________________________________________________________
+## Practice (together) — Tess at Fennel's Bakery
 
-How they relate: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Tess hears the oven bell ring." · "Tess remembers the oven bell means the bread is ready." · "Tess expects warm bread on the counter." Which goes first, second, third? | Stands in the line, or points: 1, 2, 3. |
 
-### Example two — this one is different
+Frame: "Tess ___. She remembers ___. So she expects ___."
 
-The case: Noticed the fan, remembered a holiday, expected rain — the three do not connect.
+## On your own — Bruno's kettle
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| Card A: "Bruno expects the kettle to click." · Card B: "Bruno sees the kettle steaming." · Card C: "The kettle clicks off after it steams." | Cuts and glues the cards into the strip, or writes 1, 2, 3 on them. |
 
-What is missing:
+Card A (green): a kettle with a small "click!" star by its switch.
+Card B (yellow): a kettle with steam curling out of its spout; a bear looking at it.
+Card C (blue): a thought cloud showing a kettle with its switch popped up.
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three-column page, four rows about this room, each connecting across.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Notice | Remember | Expect |
+|---|---|---|
+| | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Three parts, every time, in that order."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 2 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Lulu sees rain on the window." | Points to a box. |
+| 2. "Lulu expects puddles in the yard." | Points to a box. |
+| 3. "After rain there were puddles in the yard last time." | Points to a box. |

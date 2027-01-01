@@ -1,228 +1,78 @@
-# Lesson 10 Student Printout — Simulations Are Not Wishes
+# Lesson 10 Printout — The Scope Ruling
+**Grade 12** · Falsification and Scope · **Quarter 2** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented ruling by the Seaholme Science Museum's education officer:
 
----
+> ‘Proposal: “Feeling the Tide” — a gallery showing how TFL explains why the sound of waves feels calming. Ruling: Not TFL.’
 
-## Today's question
+Is the ruling right? Could anyone check it? List everything a checker would need that is missing.
 
-**Simulations Are Not Wishes: students state what a simulation is treated as?**
+## Key idea
 
-## What I think before the lesson
+**scope ruling** — The course's five-part written decision on whether TFL covers a proposed application (C8).
 
-Answer this **before** your teacher explains anything.
+**C8 — Scope ruling** (course tool, not in either edition). Five parts, in this order:
+1. the proposed application in one sentence;
+2. the passages that bear on it, quoted with sections, from both editions where they differ;
+3. the ruling — **in scope**, **excluded** (name the Core 5.4 item), **reach-limited** (name the Core 3.4 condition), **Exploratory-only** (name the section), or **silent**;
+4. where the question belongs instead (e.g. long-term memory research, group-level social research, clinical care — never TFL); for an in-scope part, ‘within TFL’ and the section;
+5. what TFL can still legitimately say about the case, if anything.
 
-My first answer to today's question:
+**Precedence rule for part (3)** (course tool):
+- Start with the Core bin (Lesson 9).
+- Keep it — except when the Core bin is excluded or silent **and** the Exploratory Edition makes a positive claim on the topic that its own 5.0 does not withdraw. Then the value is **Exploratory-only** (name the section), and part (2) still quotes the Core.
+- If the Core bin is in scope and the Exploratory Edition claims more, the value stays in scope; label the extra in part (2).
+- If Exploratory 5.0 also excludes the topic, keep the Core value and note any Exploratory passage that sits against its own 5.0.
 
-____________________________________________________________
+**Split** a proposal that asks two questions with different values: one ruling per part.
 
-____________________________________________________________
+## Passages
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- Core 5.4: “By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures, nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience.”
+- Core 3.4: “TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop.”
+- Core 2.5: “Persistence of Sim(t) into the next cycle depends on E(t)”
+- Core 4.1 (persistence bullet): “When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations.”
+- Core 3.2: “Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active. Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation.”
+- Exploratory 2.1: “The hippocampus does not store static records; it reconstructs.” ... “Within TFL, this reconstructive capacity is what supplies Minfo(t) — the contextually relevant memory content that grounds a given cycle's simulation in something more than raw sensory input.”
+- Exploratory 2.2: “TFL locates this synthesis function at the point where distributed cortical and subcortical signals converge into a single integrated state, denoted F(t).”
+- Exploratory 4.3: “Identity is the convergence of recursively reinforced self-referential simulation.” ... “Over time, transient self-referential simulations become durable components of self-concept.”
+- Exploratory 5.0: “By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures, nor does it on its own explain long-term memory consolidation, developmental trajectories, or the full richness of emotional experience.”
 
-Why:
+## Worked example — proposal (a): ‘Where TFL runs in the brain’
 
-____________________________________________________________
+1. The exhibit would show the part of the brain in which the TFL loop runs.
+2. Core 5.4 “By itself, it does not specify exact neural circuits, anatomical substrates ...”; Exploratory 5.0 the same; but Exploratory 2.1 names the hippocampus and Exploratory 2.2 locates synthesis where “distributed cortical and subcortical signals converge”.
+3. **excluded** — “exact neural circuits, anatomical substrates” (Core 5.4). Exploratory 5.0 withdraws the topic too, so the value stays excluded; flag the tension between Exploratory 2.1–2.2 and Exploratory 5.0 (Lesson 13).
+4. Neuroscience research on memory and prediction. Never TFL.
+5. What any implementation would have to carry: the declared variables and the boundary conditions (Core 3.4) — what is done, not where.
 
-## Words I need today
+**Non-example:** ‘(3) Exploratory-only — Exploratory 2.1 names the hippocampus.’ Wrong: Exploratory 5.0 withdraws the topic, so the Exploratory Edition does not stand behind a location.
 
-**falsification condition** — a result that would be inconsistent with the claim.
+## Practice — proposal (b), the lighthouse room
 
-My own example: ____________________________________________________________
+> ‘Why a keeper's guess that the supply boat will be late keeps returning through a foggy afternoon — and how years of such guesses are stored as a lasting memory of “the boat that is always late”.’
 
-**circularity** — a claim built so that no result could contradict it.
+**Criteria card:** one question or two? (split if two) · part (2) exact, with sections, both editions where they differ · part (3) Core bin first, then precedence, named item/condition/section · part (4) a kind of research, or ‘within TFL’ · part (5) what the Core can say about one simulation, or ‘nothing’ with the reason.
 
-My own example: ____________________________________________________________
+| Part | Ruling 1 — | Ruling 2 — |
+|---|---|---|
+| (1) Application | | |
+| (2) Passages | | |
+| (3) Value | | |
+| (4) Belongs | | |
+| (5) TFL can still say | | |
 
-**invalid application** — a use of the framework outside what it models.
+## On your own — proposal (c), the lifeboat gallery
 
-My own example: ____________________________________________________________
+> ‘How a lifeboat volunteer comes to see herself as “the one who always spots trouble first”.’
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "These are not disclaimers. They are part of the framework."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A statement rewritten without any agency term.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A rewrite replacing wants with generates.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A rewrite replacing wants with hopes.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rewrite six agency-laden statements in non-agentive terms.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Write the full five-part ruling. Then swap with a neighbour and check their parts (2) and (3) against the criteria card.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The moment somebody says the system wants something, it has been misread."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 10 | Student Printout
+1. Name the missing or faulty parts of this ruling: ‘(1) An exhibit on why a cabin steward's guess about the next dinner bell keeps returning. (3) In scope. (5) TFL explains it completely.’
+2. A topic's Core bin is silent, and the Exploratory Edition makes a positive claim on it in one of its numbered sections that its own 5.0 does not withdraw. What is the value in part (3)?

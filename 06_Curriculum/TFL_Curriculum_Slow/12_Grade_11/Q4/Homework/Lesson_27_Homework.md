@@ -1,79 +1,32 @@
-# Lesson 27 Homework — Resolution And Claim Scale
+# Lesson 27 Homework — The Kittiwake Marble Study
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 27 — Resolution And Claim Scale · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Kittiwake Marble Study is invented. 16 participants (K01–K16) predicted the colour of the next marble down a chute. Each marble was first seen through a smoked panel (smoke level 2 or 8, the ambiguity level) before it came into view. Stakes were 1 or 4 counters, set by the program from a schedule fixed before the session and crossed with smoke level. A fresh set of marble colours was used in every block, so every prediction was novel. A side marble sat in a dish every round and was tracked. Coders were blind to condition; block order was counterbalanced. Persistence runs were counted by the course rule.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Smoke 2 | Smoke 8 |
+|---|---|---|
+| 4-counter rounds: mean persistence run | 1.6 | 1.9 |
+| 1-counter rounds: mean persistence run | 1.0 | 1.7 |
 
----
+Side-marble recurrence: 0.4 after 4-counter rounds, 0.4 after 1-counter rounds.
 
-## 1. Recall *(1 point)*
+Use the claim-scale ladder and licensing rule from Lesson 27, and Convention 10.
 
-Write the sentence Lesson 27 ended on, from memory:
+## Task 1 (2 points)
 
-> "Observing at one scale and concluding at another is the commonest error in this area."
+Place each conclusion on the ladder (rung 1–5).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(i) ‘Stakes make predictions last longer in marble games everywhere.’
+(ii) ‘Kittiwake shows how feelings steer thinking.’
+(iii) ‘In this sample at smoke level 2, runs after 4-counter rounds averaged 1.6 against 1.0 after 1-counter rounds.’
+(iv) ‘The result is consistent with the Core 4.1 persistence prediction at smoke 2 but shows little or no difference at smoke 8.’
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Rewrite (i) and (ii) at the highest rung this study licenses.
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Write a resolution declaration naming the conclusions their design does not license.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names real excluded conclusions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **The Honest Write-Up**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name one thing the Kittiwake study does not show, and point to the part of the table or design that tells you so.

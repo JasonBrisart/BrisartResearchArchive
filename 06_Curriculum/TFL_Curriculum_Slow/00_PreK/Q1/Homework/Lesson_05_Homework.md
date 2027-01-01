@@ -1,32 +1,13 @@
-# Lesson 5 Home Activity — The Snack Guess
+# Lesson 5 Home Play — The Waiting Paws
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** A soft toy is "the guesser". You need a soft ball (or a rolled-up pair of socks).
 
-Ask: "What did we say at the end last time?" The answer was: "Guessing first and checking after is how we play."
+1. Sit the toy facing you. Say "Ready, steady, go!" and roll the ball to the toy; help the toy catch it. Do this three times.
+2. The fourth time, say "Ready, steady, go!" and roll nothing. Hold the toy's paws out, waiting.
+3. Ask the child: "The toy didn't say anything. What did it guess was coming?" (The ball.) "What showed us?" (Its paws were out, ready.)
 
-## 2. Do this together
-
-Today in class: each child draws their guess about the next part of the day.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "We will find out if you were right. Being wrong is fine."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+Nothing to write and nothing to return.

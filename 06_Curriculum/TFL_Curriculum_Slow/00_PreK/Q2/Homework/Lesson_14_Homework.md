@@ -1,32 +1,15 @@
-# Lesson 14 Home Activity — Surprised Faces
+# Lesson 14 Home Play — The Toy's Surprised Face
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Draw a surprised face (round eyes, round mouth) on a paper plate and hold it in front of a soft toy.
 
-Ask: "What did we say at the end last time?" The answer was: "You knew what number was coming before I said it."
+Set up a small scene for the toy: put a bowl in front of it and say, "Teddy is having breakfast." Lift a cloth off the bowl to show a toy brick inside.
 
-## 2. Do this together
+Ask the child: "Teddy's face is surprised. What did Teddy think was in the bowl?" Any guess about breakfast is a good answer.
 
-Today in class: children draw their own surprised face, then draw what surprised them.
+Try one more scene of your own (a toy's "bath" that is full of leaves, for example). The face stays the same; the guess changes.
 
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your face does that when something different happened than you guessed."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

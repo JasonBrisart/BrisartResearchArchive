@@ -1,79 +1,33 @@
-# Session 11 Homework — Scope Enforcement In Design
+# Session 11 Homework — Adjustment and Selection in the Postal Sorter Data (PS-11)
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
-**Follows:** Session 11 — Scope Enforcement In Design · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset PS-11** (Postal Sorter Task; a study team; invented). Two parts of one methods report.
 
-Name: ______________________   Date set: ________   Due: ________
+**Part A — a simulated dataset with a known truth.** Arousal raises both rated intensity and persistence. Observed standardised slope of persistence on rated intensity: **.38**. Confounded portion produced by arousal: **.20**. Direct relation: **.18**. The team adjusts for a self-rated arousal item with reliability **.55**. Their summary: *After we controlled for arousal, intensity still predicted persistence, so arousal was controlled and the arousal-only account is excluded.*
 
----
+**Part B — a selection dataset.** 120 cases crossing rated intensity (high or low) with content (practised parcel or novel parcel), 30 per cell, independent in the full sample. The team analyses only participants who mentioned the parcel when asked, after the session, which parcel they remembered. The chance of mentioning it:
 
-## 1. Recall *(1 point)*
+| Chance of mentioning the parcel | Novel parcel | Practised parcel |
+|---|---|---|
+| Low intensity | .10 | .50 |
+| High intensity | .50 | .90 |
 
-Write the sentence Session 11 ended on, from memory:
+Rule you need: "In a single-confounder linear classroom model, adjusting for a confounder measured with reliability r removes r × (the confounded portion); the remainder (1 − r) × portion is residual confounding."
 
-> "Students who cannot say why will build it again."
+## Task 1 — Residual confounding (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Compute what the adjustment removes, the adjusted slope and the residual confounding. Compare the adjusted slope with the direct relation.
 
-____________________________________________________________
+## Task 2 — The selected cases (3 points)
 
-____________________________________________________________
+Compute the expected number of selected cases in each cell, then P(practised | high intensity) and P(practised | low intensity) among the selected. Compare with the full sample and name what the selection did.
 
-## 2. The task *(2 points)*
+## Task 3 — Which selections are colliders? (2 points)
 
-Write a formal rejection of an invalid variant of their own design.
+For each selection rule, say whether it is selection on a collider for intensity and practice, with a one-line reason: (i) analysing only parcels with sharp labels; (ii) analysing only participants who mentioned the parcel afterwards; (iii) analysing only participants whose session was not cut short by a timetable clash.
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 4 — Rewrite the summary (2 points)
 
-**Your teacher is looking for:** every student names why the invalid version was tempting
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 12 is **The Midterm Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite the team's Part A summary so it claims no more than the adjustment can show, and name the kind of design that would do what the summary claims.

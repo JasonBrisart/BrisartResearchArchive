@@ -1,82 +1,70 @@
-# Lesson 4 Student Printout: Changing a Guess - Transfer
+# Lesson 4 Printout — A Clue That Changes Nothing
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+*The adult reads every line aloud. You place marks, choose cards and point.*
 
-## What I think before the lesson
+## Opening problem
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+| crayon | spoon | ball |
+|---|---|---|
 
-## Words I need today
+Adult reads: Pip says, "I think it's the ball." 🟦 Clue: "You hold it in your hand." Does Pip have to change his guess?
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+After every clue, ask: *Is the guess still possible?* Yes → it can stay the same. No → it must change.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Changed:** the next guess is different from the guess before it. **Stayed the same:** the next guess is the same as the guess before it.
 
-## Worked example : we do this together
+When the guess changes, the next guess must fit **every clue so far**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Class rule (change marks): → means the guess changed. = means the guess stayed the same.
 
-## Guided practice
+Cut out your mark cards:
 
+| ✂ = | ✂ = | ✂ = | ✂ → | ✂ → |
+|---|---|---|---|---|
 
+## Worked example — Pip's blue tin
 
-### Example one
+| Clue | Still possible? | Mark | Ladder |
+|---|---|---|---|
+| — | — | — | 🟨 a spoon |
+| 🟦 "You hold it in your hand." | yes | = | a spoon |
+| 🟦 "You can draw with it." | no | → | chalkboard? crayon? → **a crayon** (fits both clues) |
+| 🟩 reveal | | | a crayon |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Hazel's box
 
-### Example two : this one is different
+| Clue | Is "sock" still possible? | Mark | Ladder |
+|---|---|---|---|
+| — | — | — | 🟨 a sock |
+| 🟦 "It is soft." | | | |
+| 🟦 "You wear it on your head." | | | |
+| 🟩 reveal | | | a woolly hat |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Choose the next guess that fits both clues: [helmet]  [woolly hat]  [pillow]
 
-## My own work
+Say it: "After the clue ___, Hazel's guess (stayed the same / changed) because ___. The next guess ___ fits every clue so far."
 
-Draw the first guess, the new clue, and the next guess in order. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Pip's sock
 
-### My work is complete when
+Adult reads: Pip's first guess is a marble. Clue 1: it is small. Clue 2: it is not round. Clue 3: it opens a door.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Clue | Mark | Ladder |
+|---|---|---|
+| — | — | 🟨 a marble |
+| 🟦 "It is small." | | |
+| 🟦 "It is not round." | | |
+| 🟦 "It opens a door." | | |
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+At the change, choose: [key]  [beach ball]  [orange]. Tell the adult which clue each wrong card breaks.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Pip's first guess is a bucket.
+1. 🟦 "You can carry water in it." Hold up = or →.
+2. 🟦 "You drink from it." Point: [cup]  [watering can]

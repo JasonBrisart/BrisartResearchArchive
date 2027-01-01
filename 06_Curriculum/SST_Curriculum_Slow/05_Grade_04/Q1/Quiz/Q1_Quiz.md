@@ -1,23 +1,63 @@
-# Quarter 1 Quiz
+# Quarter 1 Quiz — Willow Park Kite Day
 
-**05_Grade_04** · SST: Responses and Interpretations · **Total: 20 points**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **20 points**
 
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+Answer every item about Kite Day; your teacher will read any item aloud if you ask.
 
-## Before you start
+**The story.** It is Kite Day at Willow Park. Coach Danby runs the kite club. Priya and Marcus are flying kites in the contest.
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+**1.** Priya's kite came down at 11:00. Coach Danby said to her: "Your kite flew high. The tail is tangled." *(5 points)*
 
-**1.** What information is actually available? Use this invented case: The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm. *(4 points)*
+**Exact-words rule (classroom convention):** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
 
-**2.** For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+Four people retold what he said. Write **fair** or **changed** for each.
 
-**3.** Create a contrasting non-example for record what happened. Explain the decisive difference and what remains unknown. *(4 points)*
+| Retelling | Fair or changed? |
+|---|---|
+| (a) Coach Danby said, "Your kite is the best." | |
+| (b) Coach Danby said the tail flew high. | |
+| (c) Coach Danby said Priya's kite flew high and its tail is tangled. | |
+| (d) Coach Danby said Priya's kite flew high. | |
 
-**4.** What information is actually available? Use this invented case: The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm. *(4 points)*
+(e) Choose one retelling you marked **changed**. What did it add, leave out or change?
 
-**5.** For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+Retelling ____ : ______________________________________________
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+**2.** Read the scene. Fill in the five channels. *(5 points)*
+
+**Five channels (classroom convention):** "We record five channels: words, voice, face, actions, timing." Write what someone could see or hear, not what it means.
+
+> Marcus held up his kite. He had taped a torn corner. Coach Danby looked at it for about 10 seconds. Then he said softly, "Hmm. Will the tape hold?" He frowned a little and pressed the tape with his thumb.
+
+| Channel | Seen or heard |
+|---|---|
+| Words | |
+| Voice | |
+| Face | |
+| Actions | |
+| Timing | |
+
+**3.** Priya wrote these notes. Write **O** for observation or **I** for interpretation. *(6 points)*
+
+**Camera-and-microphone test (classroom convention):** "If a camera and a microphone could have caught it, it is an observation."
+
+| Sentence from Priya's notes | O or I? |
+|---|---|
+| (a) Marcus was proud of his kite. | |
+| (b) Marcus's kite went up at 10:40. | |
+| (c) Coach Danby blew his whistle three times. | |
+| (d) Coach Danby was in a hurry. | |
+| (e) The judges liked the green kite best. | |
+| (f) The wind dropped at 11:15 and two kites came down. | |
+
+**4.** Turn this moment into one row of a response record. *(4 points)*
+
+**Response record columns (classroom convention):** Time | Who | To what | Exact words | Voice, face, actions, timing. Meanings never go in these columns.
+
+> At 11:30 Coach Danby handed Priya a blue ribbon. Priya said quietly, "Thank you. Can I keep the string too?" She smiled and tied the ribbon to her kite.
+
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| | | | | |

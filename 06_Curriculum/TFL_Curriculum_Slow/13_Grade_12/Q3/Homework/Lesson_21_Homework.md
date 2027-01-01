@@ -1,79 +1,34 @@
-# Lesson 21 Homework — The Inference Ceiling
+# Lesson 21 Homework — Applying a Locked Rule
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 21 — The Inference Ceiling · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 22.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Read Core 4.5 Distinguishing Criteria. Its second sentence says that TFL's "explanatory value depends on whether persistence, recurrence, ambiguity-driven bias, and contradiction-driven updating remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives."
 
-## 1. Recall *(1 point)*
+A study finds that high-stakes participants held their predictions longer, but it recorded nothing that could separate TFL from the arousal-only account. Using this sentence, say what the study cannot claim.
 
-Write the sentence Lesson 21 ended on, from memory:
+## The Hatherley bell study (invented)
 
-> "Nobody sets out to overclaim. It happens because you have lived with the hypothesis."
+Coded participants H1–H10 predict whether a harbour bell will next ring once or twice. The bell is heard faintly by both groups. A correct prediction earns 1 token or 10 tokens.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Locked rules:** check C5 (test entered only if the 10-token group's mean trace is at least 2.0 above the 1-token group's; otherwise "test not entered"); decision rule C6 (condition met if the 10-token mean run is no more than 1.0 above the 1-token mean; equal counts as met); C12 (a participant with a missing trace is left out of every comparison); runs of 12 kept. C7 verdict words: **condition met** — counts against the target claim in this test, under these conventions; **condition not met** — the target claim survives this test; **test not entered** — the design did not create the condition the claim is about.
 
-____________________________________________________________
+| 1 token | Run | Trace | | 10 tokens | Run | Trace |
+|---|---|---|---|---|---|---|
+| H1 | 3 | 4 | | H6 | 4 | 5 |
+| H2 | 4 | 3 | | H7 | 3 | 6 |
+| H3 | 2 | 4 | | H8 | 4 | 5 |
+| H4 | 3 | 5 | | H9 | 3 | missing |
+| H5 | 3 | 4 | | H10 | 5 | 6 |
 
-____________________________________________________________
+## Task 2 (3 points)
 
-## 2. The task *(2 points)*
+Apply the locked rules in order: name any exclusion and its rule; compute the four means you need; carry out the check.
 
-Ladder their own anticipated result and name the rung they will be tempted to claim.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names the rung they will be tempted to claim
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **The Reverse Ladder**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write the verdict in C7's words, and explain in one sentence why this result is not a counter-observation.

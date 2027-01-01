@@ -1,210 +1,66 @@
-# Lesson 25 Student Printout — Putting It Together
+# Lesson 25 Printout — Finding Out
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Putting It Together: students produce a complete traced expectation unaided?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time we put the whole thing together."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A full trace about the lunch queue.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip watched the spinning top wobble. He expected it to fall over. Then it kept spinning! Where on Pip's strip can we put what really happened?" | Points past the Expect box to where a new box is needed. |
 
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A full trace about the weather at break.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A trace missing the because half.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Two complete traces about real events, unaided.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Notice | Remember | Expect | ? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| The top is wobbling. | Last time it wobbled, it fell over. | It will fall over. | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Key idea
 
-____________________________________________________________
+**Find out** — the fourth box: what really happened.
 
-____________________________________________________________
+| Notice (yellow) | Remember (blue) | Expect (green) | Find out (white) |
+|---|---|---|---|
+| now | from before | next | what really happened |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+The find-out happens **after**. It is never the because.
 
-____________________________________________________________
+## Worked example — Nia's bus at the Hollyhock Lane stop
 
-### My work is complete when
+| Notice | Remember | Expect | Find out |
+|---|---|---|---|
+| Picture: a big puddle by the kerb. Nia sees a big puddle. | Picture: a thought cloud with the bus splashing the bench. Last rainy day, the bus splashed the bench. | Picture: Nia at the wheel, eyes wide. Nia expects a big splash. | Picture: water flying over the bench. A big splash! |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Not this: "Nia expects a big splash **because there was a big splash**." The splash came after.
 
-## Compare with a partner
+## Practice (together) — Tess and the wet slide
 
-My partner's idea:
+| Adult reads | Child does |
+|---|---|
+| 1. "Tess whizzes down faster than ever." · 2. "Tess expects a very fast slide." · 3. "The slide is shiny and wet from the rain." · 4. "Last time the slide was wet, it was extra fast." | Holds up the yellow, blue, green or white card for each sentence. |
 
-____________________________________________________________
+Frame: "Tess notices ___. She remembers ___. She expects ___. She finds out ___."
 
-The strongest difference between our answers:
+## On your own — Bruno's paper aeroplane
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| Card A: "Bruno expects it will fly far." · Card B: "Bruno has folded sharp, pointy wings." · Card C: "Bruno's paper plane with pointy wings flew far last week." · Card D: "The plane hits the wall." | Cuts and glues the cards into the four boxes, or writes A, B, C, D in the boxes. |
 
-One question we still have:
+All four cards are printed on plain white card, so the colour never gives the box away. Card A: a plane zooming across a long room. Card B: Bruno's paws folding a plane with pointy wings. Card C: a plane flying far, with "last week" written above it. Card D: a plane crumpled against a wall.
 
-____________________________________________________________
+| Notice | Remember | Expect | Find out |
+|---|---|---|---|
+| | | | |
 
-## What my work showed
+| Adult reads | Child does |
+|---|---|
+| "Was Bruno surprised?" | Circles a face. |
 
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Surprised face &nbsp;&nbsp;&nbsp;&nbsp; Calm face
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can do the whole thing now."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 25 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Point to the box for what really happened." | Points. |
+| 2. "Nia's bus splashed the bench. Is that a because or a find-out?" | Says or circles: because · find-out |

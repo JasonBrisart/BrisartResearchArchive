@@ -1,214 +1,89 @@
-# Lesson 12 Student Printout — Decomposing A Photograph
+# Lesson 12 Printout — The Wrong Part
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+Mia is a pretend Grade 3 student. We are checking her decompositions.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> On Saturday Milo's red kite dived into the big oak tree in Brookfield Park and stuck fast in the branches. Milo remembered that the last time his kite stuck in the oak, Mr Dunn had got it down with his long pole. Milo also knew the pond was deep near the reeds. He was sure Mr Dunn could get it down again. "Stuck in the oak — I'll fetch Mr Dunn and his pole."
 
-## Today's question
-
-**Decomposing A Photograph: students decompose a moment from a still image?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It works on people in books too."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A decomposition where each part points at something in the image.
-
-| Step | What I write |
+| Line | Mia wrote |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 2 Noticed | the kite stuck fast in the oak branches |
+| 3 Remembered | the pond is deep near the reeds |
+| 4 Expected | Mr Dunn can get it down again |
+| 5 Right now | "Stuck in the oak — I'll fetch Mr Dunn and his pole." |
 
-Why this is a valid example:
+Forward check: pass / fail. Should Mia throw it all away? ______
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Wrong part:** the one line of a card or decomposition that does not match the story or would not help build line 5.
 
-### Example one
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-The case: A decomposition that survives the forward check.
+Wrong-part steps:
 
-What was there before: ____________________________________________________________
+1. Read it forwards. Fail? Then hunt.
+2. Check each line against the story. Is it there?
+3. Check each line against line 5. Does it help build it?
+4. Circle the one line that fails a check (red). Write its reason.
+5. Rewrite only that line, from the story (green). Run the forward check again.
 
-What happened: ____________________________________________________________
+Never change line 5 to fit a wrong line.
 
-How they relate: ____________________________________________________________
+## Worked example
 
-### Example two — this one is different
+Milo: line 2 ✓ story ✓ builds · line 3 ✓ story ✗ builds · line 4 ✓ story ✓ builds.
 
-The case: A decomposition citing a backstory the image does not show.
+**Wrong part: line 3. Reason: would not help build line 5.** Fix: "the last time his kite stuck in the oak, Mr Dunn got it down with his long pole". Forward check: pass.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+> Thirty minutes into Saturday's match, heavy rain began to pour onto the Brookfield Bees' pitch. The referee blew three long blasts on his whistle and waved both teams off. Coach Bell knew that three long blasts meant the match was stopped. She was sure the players would come running to the bench. "Match stopped — everyone to the bench, coats on!"
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three decompositions from three images, each checked forwards.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Mia wrote | In the story? | Helps build line 5? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2 Noticed | the sun came out | | |
+| 3 Remembered | three long blasts mean the match is stopped | | |
+| 4 Expected | the players will come running to the bench | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Wrong part: line ___ Reason: ______________________ Fix: ______________________
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+**Nora**
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+> On a dark winter afternoon the lights in Brookfield Library flickered twice and went dim. Nora remembered that last winter, when the lights flickered like that, the power went off a few minutes later. She was sure the lights were about to go out. "Power cut coming — torches out of the drawer!"
 
-____________________________________________________________
+| Line | Mia wrote | In the story? | Helps build line 5? |
+|---|---|---|---|
+| 2 Noticed | the lights flicker twice and go dim | | |
+| 3 Remembered | last winter the power went off a few minutes after the lights flickered | | |
+| 4 Expected | a book will drop into the chute | | |
 
-### My work is complete when
+Wrong part: line ___ Reason: ______________________ Fix: ______________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+**Ivy**
 
-## Compare with a partner
+> On a rainy Tuesday morning Ivy went to the swings in Brookfield Park. The swing seat was shining with water. Yesterday she had sat on a wet swing and her trousers had got soaked. Ivy liked the slide best of everything in the park. She was sure her trousers would get soaked again if she sat down. "Wet seat — I'll wipe it with my glove first."
 
-My partner's idea:
+| Line | Mia wrote | In the story? | Helps build line 5? |
+|---|---|---|---|
+| 2 Noticed | the swing seat shining with water | | |
+| 3 Remembered | Ivy likes the slide best | | |
+| 4 Expected | her trousers will get soaked if she sits down | | |
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Wrong part: line ___ Reason: ______________________ Fix: ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At the end of Act 1 of a Monday rehearsal, Sam heard the clapping start. He remembered that after Act 1 the crew must carry the big cardboard tree to the back. He was sure the curtain would close in a moment. "Curtain's closing — tree to the back!"
 
-____________________________________________________________
+Decomposition: Noticed "the clapping starts" · Remembered "Sam is 9 years old" · Expected "the curtain will close in a moment".
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can do it with no words at all to go on."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 12 | Student Printout
+1. Wrong part: line ___
+2. Reason: ______________________________
+3. Fix: ______________________________

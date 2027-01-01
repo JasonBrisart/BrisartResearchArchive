@@ -1,228 +1,95 @@
-# Session 22 Student Printout — Defending The Protocol
+# Session 22 Printout — Repairing From a Question Log
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.6, all three paragraphs. Using the Session 14 question log you received on your Signal Hill map: pick one entry. Would its repair change something on Core 4.6's permitted list, or only make an existing line clearer?
 
----
+Entry: ________________________________________________
 
-## Today's question
+Answer: ________________________________________________
 
-**Defending The Protocol: students defend measurement choices under challenge?**
+## Key idea
 
-## What I think before the session
+- A **repair line** answers a logged question so that the next runner would not need to ask. It leaves one action only. It names where it goes in the protocol. Any number the manuscripts do not give is labelled a study convention.
+- Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure." The study must fix them.
+- **Protocol amendment:** a dated, reasoned change to a prespecified protocol, recorded before any further data are collected.
+- Core 4.6 says *what* may be adapted. It says nothing about *when*. A change whose reason is a result, applied to data already collected, is not an amendment.
 
-Answer this **before** your teacher explains anything.
+## The Gullane Ferry protocol — draft (Wrenfield Perception Lab, invented)
 
-My first answer to today's question:
+1. Seat the participant and explain the task.
+2. Play 20 clips of the Gullane ferry approaching the slipway. Each clip stops before the ferry reaches the slipway, and the screen goes grey.
+3. Prompt: "In one sentence, say what you expect the ferry to do next." Response window: 4 seconds.
+4. The runner writes the response on the session sheet.
+5. Rate how strong the feeling was (1–7).
+6. Show the outcome. Probes every 30 seconds: "What are you thinking about right now?" Four probes.
+7. Code each probe as M, P or N against the sealed response.
+8. Compare persistence for high versus low ratings.
 
-____________________________________________________________
+## Question log — dry run by Joss Hendry, Wrenfield research assistant (scripted packet, no real participant)
 
-____________________________________________________________
+1. When does the 4-second window start: when the grey screen appears, or when the participant starts speaking?
+2. Is "the boat docks late" a match for "the ferry will be delayed"?
+3. What do I do if the participant speaks after the grey screen ends?
+4. Do I tell the participant the outcome before the second probe?
+5. Line 5 says "rate how strong the feeling was": before or after the outcome?
+6. Who codes the probes? I ran the session.
+7. Line 8 says "compare persistence for high versus low ratings": which criterion, and what counts as high?
+8. Do I seal the written response? The sheet stays on the table.
+9. What if a participant says "I don't know"?
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Rules you will need
 
-Why:
+- **Convention 1 (operational window).** "The 4-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length."
+- **Convention 4 (E-rating).** "Intensity rated at encoding on a 1–7 scale (study convention), recorded before any probe by someone other than the probe coder."
+- **Convention 5 (persistence criteria).** "C1 (strict): count consecutive probes coded M from probe 1, stopping at the first P or N. C2 (lenient): count consecutive probes coded M or P from probe 1, stopping at the first N. A participant is 'persistent' if the run is 3 or more. These criteria and the cut are classroom conventions; Core 2.5 names a persistence threshold but gives no value."
+- **Convention 6 (partial-match rule).** "Same agent and same action = Match (M), whatever the timing word; same agent, different action = Partial (P); different agent or no content = No match (N); unscoreable responses are excluded and counted."
 
-____________________________________________________________
+## Worked example (entries 1 and 2)
 
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "That is a measurement package. Next year it gets adjudicated."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence naming and excluding an alternative construct.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A defence conceding an instrument may capture engagement.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence restating what the instrument was designed to measure.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A six-minute presentation facing questions on validity, circularity, and runnability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Log entry | Line repaired | Repair line | Convention label |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+| 1 | Line 3 (elicitation and timing) | The response window opens at grey-screen onset and closes 4 seconds later, when the screen turns white. The recording runs only during that window. | Yes: Convention 1 wording added |
+| 2 | Line 7 (codebook) | Agent list: "ferry", "boat", "the Gullane boat", "it" (referring back to the ferry) = same agent. Action list: "delayed", "late", "behind time", "slow to dock" = same action (arrives after the timetabled time). Apply Convention 6. Worked case: "the boat docks late" against "the ferry will be delayed" = M. | No new number |
+
+**Non-example.** "Start the window at the natural point; experienced runners will know." Why it fails: ________________________________
+
+## Practice (entries 3–6, with a partner)
+
+Sentence starter: *"At [point in the session], the [runner / coder / participant] [does exactly what], [under which condition]."*
+
+| Log entry | Line repaired | Repair line (one action only) | Study convention? |
+|---|---|---|---|
 | 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+**Part A.** Repair lines for entries 7, 8 and 9.
 
-____________________________________________________________
+| Log entry | Line repaired | Repair line (one action only) | Study convention? |
+|---|---|---|---|
+| 7 | | | |
+| 8 | | | |
+| 9 | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Part B.** Two proposed changes. For each: amendment or not, the reason, and what Wrenfield should do.
 
-____________________________________________________________
+- **Change A**, dated 3 March, before data collection begins on 10 March: probe interval changed from 30 seconds to 45 seconds for all participants, because the outcome clips were lengthened and probes were overlapping them.
+- **Change B**, dated 2 April, after the first 10 participants: "Switch from C1 to C2 and re-score the first 10 participants, because under C1 only 1 of 10 participants counted as persistent."
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Change | Amendment? | Reason | What Wrenfield should do |
+|---|---|---|---|
+| A | | | |
+| B | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Intent is not validity. What else could it be picking up?"
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 22 | Student Printout
+1. A runner logs: *Should the probe question be read aloud or shown on screen?* Write the repair line.
+2. A change dated after 6 participants reads: "Exclude ratings of 4 from now on, because they are making the high–low comparison weaker." Amendment or not? One reason.
+3. Define protocol amendment.

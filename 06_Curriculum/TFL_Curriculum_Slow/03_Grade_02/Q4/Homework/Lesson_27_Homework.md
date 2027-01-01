@@ -1,79 +1,38 @@
-# Lesson 27 Homework — Fixing A Table
+# Lesson 27 Homework — The Toy Boat
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 27 — Fixing A Table · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+> **Story card — The Toy Boat.**
+> Edie and Pablo put a toy boat on the Elm Park boating pond. Edie sees the wind blowing the reeds towards the jetty. Edie thinks, "The boat will sail to the jetty." She runs to the jetty. Pablo sees the boat's string caught on a stick. Pablo thinks, "The boat will stay here." He sits down on the bank.
 
-## 1. Recall *(1 point)*
+Edie's row in a classmate's chart:
 
-Write the sentence Lesson 27 ended on, from memory:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Edie** | the wind blowing the reeds towards the jetty | she remembered winning a boat race | "The boat will sail to the jetty." | Edie is good at boats |
 
-> "Crossing out is a fix."
+Checking notes:
+- Row Edie, column Remembered: "she remembered winning a boat race" is wrong because the story does not say what Edie remembered.
+- Row Edie, column Evidence: "Edie is good at boats" is wrong because you cannot point at it in the story.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (2 points)
 
-____________________________________________________________
+**Adult reads:** "Fix Edie's Remembered box. Then say why you cannot write a memory there."
 
-____________________________________________________________
+**Child does:** Fix: ______  Why: ______________________
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Repair every noted row, including at least one crossed out.
+**Adult reads:** "Fix Edie's Evidence box. Use the story."
 
-Use material nobody chose for you. Not the example worked through in class.
+**Child does:** Fix: ______________________
 
-**Your teacher is looking for:** every student repairs and crosses out at least one
+## Task 3 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Is Edie's Expected box right?"
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **Tables From Other Subjects**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** Circle **yes** or **no**.

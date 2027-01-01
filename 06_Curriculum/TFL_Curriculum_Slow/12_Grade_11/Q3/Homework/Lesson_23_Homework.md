@@ -1,79 +1,27 @@
-# Lesson 23 Homework — The Adjudicating Design
+# Lesson 23 Homework — Two Labs Disagree
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 23 — The Adjudicating Design · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Ferncastle and Daleview studies (invented).** Two labs ran the same card-prediction game: participants write the card they expect, the card is first shown blurred (blur level 5 in both labs), and each round is worth 1 point or 5 points, set in both labs by the program from a schedule fixed before the session. Persistence is counted by the same prespecified rule in both labs.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Ferncastle | Daleview |
+|---|---|---|
+| Mean persistence run, high versus low stake | 2.0 versus 1.0 | 1.9 versus 1.7 |
+| Manipulation check (0–10 rating before the card), high versus low | 6.5 versus 2.8 | 6.3 versus 3.0 |
+| Coding | Coders could see the condition | Blind |
+| Participants | 22 | 22 |
 
----
+Convention 10 (classroom convention): less than 0.5 rounds between two mean runs is "little or no difference".
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 23 ended on, from memory:
+Apply Convention 10 to each lab's persistence gap, and compare the two manipulation-check gaps.
 
-> "Next year: what would make you abandon this."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Check two candidate explanations of the disagreement against the table: (a) weak manipulation; (b) coding. For each, say whether it is still standing and why.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A six-minute presentation facing one question from each rival advocate.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the four predictions differ from each other
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Confound Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name a resolving observation and say what each possible outcome would show.

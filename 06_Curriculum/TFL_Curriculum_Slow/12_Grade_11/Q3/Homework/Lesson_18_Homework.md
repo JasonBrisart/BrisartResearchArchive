@@ -1,79 +1,23 @@
-# Lesson 18 Homework — Intensity And Ambiguity
+# Lesson 18 Homework — Within Each Level
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 18 — Intensity And Ambiguity · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Wrenfield Dice Log (invented).** In open play, participants predict the next die face and choose whether each round is worth 1 point (LE) or 5 points (HE). The die is first seen through a frosted cup (frost level 0–10). Convention 5 (classroom convention): frost 5 or more is high (HB), 4 or less is low (LB). A repeat round is a round whose prediction is written again, identically, in the next round. Convention 10 (classroom convention): a difference of less than 10 percentage points is "little or no difference".
 
-Name: ______________________   Date set: ________   Due: ________
+| | High frost (HB) | Low frost (LB) |
+|---|---|---|
+| High stake (HE) | 14 repeats of 20 rounds | 36 of 80 |
+| Low stake (LE) | 44 of 80 | 3 of 20 |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Compute the overall repeat rate for HE and for LE, the overall gap, and the Convention 10 verdict on it.
 
-Write the sentence Lesson 18 ended on, from memory:
+## Task 2 (2 points)
 
-> "This is the confound most designs miss."
+Compute the four cell rates and the gap within each frost level, with the Convention 10 verdict on each.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Redesign one manipulation so intensity varies independently of ambiguity.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces an independent manipulation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Selection Effects**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Did the gap survive, shrink or appear after stratifying? Explain in two sentences why the overall numbers looked the way they did.

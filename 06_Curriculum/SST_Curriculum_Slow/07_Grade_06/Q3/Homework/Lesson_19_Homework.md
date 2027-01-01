@@ -1,37 +1,29 @@
-# Lesson 19 Homework: Affective Role Simulation - Compare
+# Lesson 19 Homework — Kelp at the Aquarium
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Kelp is an invented guide robot at the invented Saltmarsh Aquarium. Before each family group reaches the shark tank, Kelp's program writes an expected warmth score. A helper scores what the group did.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+## Task 1 — Differences (3 points)
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Difference = observed minus expected. Write the sign on every difference that is not 0.
 
-## 2. The task *(2 points)*
+| Row | Expected (before) | Observed | Difference |
+|---|---|---|---|
+| 1 | 3 | 4 | |
+| 2 | 5 | 3 | |
+| 3 | 2 | 2 | |
+| 4 | 4 | 1 | |
+| 5 | 3 | 5 | |
+| 6 | 1 | 1 | |
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 — Check the helper (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Another helper wrote **+2** for row 2. Explain the mistake, and write the correct difference with one sentence saying what it means on the warmth scale.
 
-## 3. Explain it *(1 point)*
+_______________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+_______________________________________________________________

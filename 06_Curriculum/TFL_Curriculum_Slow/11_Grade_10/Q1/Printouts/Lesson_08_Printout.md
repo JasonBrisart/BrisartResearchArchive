@@ -1,214 +1,74 @@
-# Lesson 8 Student Printout — The Gating Review
+# Lesson 8 Printout — Other Ways to Wire Affect
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Without calculating: which architecture would let a very tense dispatcher read the same fog report as worse in the very first cycle? ______
 
----
+**Architecture cards** (Model Colour and Model Volume are invented for this lesson; TFL's weights are classroom conventions)
 
-## Today's question
-
-**The Gating Review: students consolidate exclusive gating?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most accounts give affect a wider role. That is the contest."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A statement correctly marked inconsistent with exclusivity.
-
-| Step | What I write |
+| Architecture | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| TFL classroom model | `F = 0.5·Input + 0.3·Minfo + 0.2·Sim`; E(t) only decides carry-over (≥ 4) |
+| Model Colour | `F = 0.4·Input + 0.2·Minfo + 0.2·Sim + 0.2·E` |
+| Model Volume | `F = 0.5·Input + 0.3·Minfo + (0.04·E)·Sim` |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+TFL lets affect influence later states *only* through persistence. In the first cycle, with Input, Minfo and Sim held equal, TFL predicts no high/low difference in F. An architecture that puts E inside integration predicts one.
 
-## Guided practice
+## Worked example
 
-### Example one
+Cycle 1: Input 4, Minfo 6, Sim 8.
 
-The case: A statement correctly marked consistent.
+| Architecture | E = 2 | E = 9 | Difference | Core line broken |
+|---|---|---|---|---|
+| TFL classroom model | 5.4 | 5.4 | 0 | — |
+| Model Colour | 1.6 + 1.2 + 1.6 + 0.4 = 4.8 | 1.6 + 1.2 + 1.6 + 1.8 = 6.2 | 1.4 | denial 1 |
+| Model Volume | | | | |
 
-What was there before: ____________________________________________________________
+**Not a new wiring — Model Echo** (invented): F as in TFL; E decides how long Sim is carried, fading by 2 per cycle. First-cycle F = 5.4 for both E values. A different gate setting, not a breach.
 
-What happened: ____________________________________________________________
+**A conclusion with limits** (use the same three parts in the Gate Brief)
 
-How they relate: ____________________________________________________________
+| Part | Worked example |
+|---|---|
+| What was found | In this invented row, Model Colour's F differed by 1.4 between E = 2 and E = 9 in cycle 1; the classroom model's F was 5.4 for both. |
+| Under which conventions | The weights are ours (0.5/0.3/0.2 and 0.4/0.2/0.2/0.2); other weights would change the size of the gap. |
+| What it does not show | How any real person's affect works, or that TFL is right: the row is invented and both models are rules we wrote. |
 
-### Example two — this one is different
+## Practice
 
-The case: A statement of gating with only one denial.
+Model Volume, same row. Sim weight = 0.04 × E = ___ ; Sim term = ___ × 8 = ___ ; F = ___. Do this for E = 2 and E = 9 and fill the last row above.
 
-Is this an example of today's idea?    YES  /  NO
+## On your own
 
-What is missing:
+Cycle 1: Input 3, Minfo 7, Sim 6. Compare E = 1 with E = 10.
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six statements marked consistent or inconsistent with exclusive gating.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Architecture | E = 1 | E = 10 | Denial broken |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| TFL classroom model | | | |
+| Model Colour | | | |
+| Model Volume | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Separating observation (say what is held equal): ______
 
-____________________________________________________________
+**Quarter summary grid**
 
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Idea | Lesson | One-line statement |
+|---|---|---|
+| Two relations | 1 | |
+| Source tension | 2 | |
+| The two denials | 3 | |
+| Persistence route | 4 | |
+| Discriminating observation | 5 | |
+| Added bound | 6 | |
+| Regime | 7 | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what the architecture actually promises."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 8 | Student Printout
+1. Model Colour, row Input 5, Minfo 5, Sim 5, E = 0 and E = 10: compute both F values.
+2. Which Core 2.3 phrase does Model Colour break?
+3. One sentence: what does a first-cycle gap tell you that a third-cycle gap cannot?

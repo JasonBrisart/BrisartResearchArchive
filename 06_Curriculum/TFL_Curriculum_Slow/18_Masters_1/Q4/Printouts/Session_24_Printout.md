@@ -1,228 +1,138 @@
-# Session 24 Student Printout — The Year In Designs
+# Session 24 Printout — The Methods Appraisal
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 1.0, second paragraph. Number the four commitments; beside each, the HF study (if any) that bears on it.
 
----
+| # | Commitment (Core 1.0) | HF study bearing on it |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
 
-## Today's question
+## The Holloway Fen programme dossier (the Holloway Fen group; invented)
 
-**The Year In Designs: students review the year through their own drafts?**
+Orchard Gate Task: a cart approaches a gate; the participant predicts which of three rows it will enter. *The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.* *Probes every 20 seconds — a study convention.* Persistence run of 2 or more (study convention).
 
-## What I think before the session
+**The group's summary sentence:** *'Across three studies, the Holloway Fen programme supports TFL's central commitments.'*
 
-Answer this **before** your teacher explains anything.
+**HF-1 (site 1, correlational).** 90 participants, 10 trials each; fog and 10-point stakes on every trial. After the sealed prediction and before the outcome: 'how much is riding on this prediction for you?' (1–7). Persistence coded blind, strict rule. Per participant: mean rating (reliability **.52**), mean persistence run (reliability **.74**). **Result:** r = .24 (95% CI [.03, .43]). **Headline:** 'Intensity governs persistence: after correction for attenuation, r = .39.'
 
-My first answer to today's question:
+**HF-2 (site 1, factorial).** 160 participants, between person: stakes (1 / 10 points) × view (clear / fog), 40 per cell. Every trial uses one of the **same eight cart films**. Preregistered with **nine tests** (stakes, fog, interaction × persistence run, bias index on later fog trials, recurrence count); no correction stated. **Arousal check** (1–7): high − low = 1.3, 90% CI [0.8, 1.8].
 
-____________________________________________________________
+| Persistence run | Clear | Fog |
+|---|---|---|
+| 1 point | 1.1 | 1.5 |
+| 10 points | 1.8 | 2.4 |
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Next year you review each other to journal standard."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Session 1 draft beside the final portfolio.
-
-| Step | What I write |
+| Test | p |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| stakes on persistence | .004 |
+| fog on persistence | .012 |
+| stakes on bias | .018 |
+| fog on bias | .027 |
+| stakes on recurrence | .039 |
+| interaction on bias | .044 |
+| interaction on persistence | .12 |
+| fog on recurrence | .31 |
+| interaction on recurrence | .58 |
 
-Why this is a valid example:
+**Headline:** 'Six significant effects support the TFL account of persistence and bias.'
 
-____________________________________________________________
+**HF-3 (site 2, 'replication of HF-1').** 150 participants; HF-1's rating and probe schedule, but persistence coded with the **lenient** partial-match rule. Reliabilities: rating .55, persistence .71. **Result:** r = .33 (95% CI [.18, .47]). **Imaging add-on:** an imaging index of activity in what the group calls 'the convergence site of Exploratory 2.2' was higher on high-rating trials (difference 0.6 units, 95% CI [0.2, 1.0]). **Headline:** 'HF-3 replicates HF-1 and locates the loop's integration site.'
 
-## Guided practice
+## Key idea
 
-### Example one
+Core 1.0: "Its central commitments are fourfold: affective intensity governs whether simulations persist across windows, belief-conditioned retrieval constrains simulation content under ambiguity, contradiction redirects the loop through revision or suppression, and these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages."
 
-The case: A student noticing their first draft described rather than specified.
+For the non-example: Exploratory 2.2, "TFL locates this synthesis function at the point where distributed cortical and subcortical signals converge into a single integrated state, denoted F(t)." Exploratory 5.0: the framework, by itself, "does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures".
 
-What was there before: ____________________________________________________________
+- **methods appraisal** — a memo judging a programme's validity, identification, error control, replication and edition scope, ranking problems by how much each changes the licensed claim.
+- **Claim before / claim after:** for each problem, the claim the dossier makes and the claim that survives. Bigger gap → higher rank.
+- Verdicts go **commitment by commitment** (Core 1.0).
 
-What happened: ____________________________________________________________
+**Convention 5 (reliability and attenuation):** Spearman–Brown r′ = k·r/(1 + (k − 1)·r); k = r′(1 − r)/(r(1 − r′)); round the number of trials or probes up to a whole number. Ceiling √(rₓₓ·r_yy); corrected r = r/√(rₓₓ·r_yy), "an estimate that adds no data".
 
-How they relate: ____________________________________________________________
+**Convention 8 (manipulation check tolerance):** "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)."
 
-### Example two — this one is different
+**Convention 12 (Holm):** α = .05; the family is the set of tests declared in the preregistration. Holm: sort p-values ascending; compare the i-th smallest with α/(m − i + 1); reject until the first failure, then stop.
 
-The case: Reviewing only the submitted version.
+## Worked example — two problems ranked
 
-Is this an example of today's idea?    YES  /  NO
+| | P1: HF-2 arousal confound | P2: HF-1 corrected r |
+|---|---|---|
+| Evidence | [0.8, 1.8] lies outside ±0.5 | ceiling √(.52 × .74) = .62; corrected .24/.62 = .39 |
+| Claim before | 'Higher stakes lengthen persistence because they raise affective intensity' | 'r = .39 between intensity and persistence' |
+| Claim after | 10-point stakes lengthened runs and also raised arousal; arousal-only explains it as well as TFL | r = .24 observed; .39 adds no data |
+| Gap | the attribution (the *why*) is gone | a magnitude shrinks; the association survives |
 
-What is missing:
+**P1 ranks above P2.**
 
-____________________________________________________________
+**Non-example.** *'The most serious problem is the imaging add-on: the 'convergence site' is not established, so the programme's central result is unsupported.'* Why is this a misranking?
 
-What would have to change for it to count:
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-## My own work
+## Practice — the appraisal grid
 
-**Instructions.** Compare the Session 1 draft with the submitted portfolio and write what changed.
+| Study | Validity and measurement | Identification | Error control | Replication | Edition scope |
+|---|---|---|---|---|---|
+| HF-1 | | | | | |
+| HF-2 | | | | | |
+| HF-3 | | | | | |
 
-Use your own material. Do not use my examples or your teacher's.
+Holm on HF-2 (show the thresholds you use): ______________________________________________
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Rank | Problem | Claim it removes |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
+| 7 | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Frame: 'If ___ is real, the sentence ___ must become ___.'
 
-____________________________________________________________
+**Licence, commitment by commitment:**
 
-____________________________________________________________
+1. ______________________________________________________________
+2. ______________________________________________________________
+3. ______________________________________________________________
+4. ______________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — HF-4 arrives (15 minutes, timed)
 
-____________________________________________________________
+**HF-4 (site 1, a year later).** 192 participants, between person: stakes (1 / 10 points) × view (clear / fog), 48 per cell; the same eight cart films; strict rule. Preregistered family of **three** tests (stakes, fog, interaction, all on persistence run), Holm at α = .05. Arousal check: high − low = 0.2, 90% CI [−0.1, 0.4]. **Results:** stakes on persistence d = .36, p = .006; fog p = .03; interaction p = .41.
 
-### My work is complete when
+(a) Holm on HF-4: ______________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+(b) The three most consequential problems for commitment 1 now:
 
-## Compare with a partner
+1. ______________________________________________________________
+2. ______________________________________________________________
+3. ______________________________________________________________
 
-My partner's idea:
+(c) The commitment-1 licence, rewritten:
 
-____________________________________________________________
+______________________________________________________________
 
-The strongest difference between our answers:
+(d) Memo paragraph for the programme director (at most 150 words):
 
-____________________________________________________________
+______________________________________________________________
 
-One question we still have:
+______________________________________________________________
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: judging somebody else's, which is a different skill."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 24 | Student Printout
+1. Which Core 1.0 commitment does the Holloway Fen programme bear on at all?
+2. Name the problem you ranked first and the claim it removes.
+3. Why does the imaging add-on rank last for the Core 1.0 commitments?

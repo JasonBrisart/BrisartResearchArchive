@@ -1,32 +1,13 @@
-# Lesson 10 Home Activity — The Wrong Ending
+# Lesson 10 Home Play — The Silly Last Word
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Sit a soft toy beside you as "the guesser". Say a rhyme the child knows well, such as "Twinkle, twinkle, little star". Stop before the last word and let the child help the toy guess it. Then say a silly word instead ("Twinkle, twinkle, little… sock!").
 
-Ask: "What did we say at the end last time?" The answer was: "Next time I am going to tell it wrong on purpose."
+Help the child tell the toy's surprise: "Teddy thought star, but it was sock!" Any way of saying both words is fine.
 
-## 2. Do this together
+Swap roles: the child changes the last word, and the grown-up tells the toy's surprise.
 
-Today in class: three more wrong endings: a song that stops, a counting skip, a phrase ending wrong.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Surprise is how we catch a guess."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

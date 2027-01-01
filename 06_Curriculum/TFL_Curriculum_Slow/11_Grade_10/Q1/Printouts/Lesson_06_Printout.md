@@ -1,214 +1,73 @@
-# Lesson 6 Student Printout — Designing The Deciding Test
+# Lesson 6 Printout — Is E(t) Bounded?
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*A student writes: "TFL says affective intensity is bounded, so loops can't escalate for ever."* Find the sentence in the manuscripts that says so, or report that you cannot. ______
 
----
+## Key idea
 
-## Today's question
+**Added bound:** an assumption that E(t) cannot exceed a stated maximum; a modelling addition, not a manuscript claim.
 
-**Designing The Deciding Test: students sketch the design that would settle the gating question?**
+Classroom conventions, not manuscript values: threshold 4 (carried if E ≥ 4); escalation +1 per cycle under unresolved contradiction; fading −1 per cycle when not reinforced; optional cap 10.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
+**Escalation**, start 6, +1 per cycle.
 
-My first answer to today's question:
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| E, no bound | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| E, added bound at 10 | 6 | 7 | 8 | 9 | 10 | 10 | 10 | 10 |
+| Carried into next cycle? | yes | yes | yes | yes | yes | yes | yes | yes |
 
-____________________________________________________________
+**Fading**, start 9, −1 per cycle.
 
-____________________________________________________________
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| E | 9 | 8 | 7 | 6 | 5 | 4 | 3 |
+| Carried into next cycle? | yes | yes | yes | yes | yes | yes | no |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+A cap limits how large E gets, not how long it stays above 4.
 
-Why:
+## Practice
 
-____________________________________________________________
+**Part 1 — passage search**
 
-## Words I need today
+| Passage | Does it state a maximum for E(t)? | What does it actually limit or describe? |
+|---|---|---|
+| Core 2.5 parameter list | | |
+| Core 3.1 "escalation under unresolved contradiction" | | |
+| Core 3.3 "the pace at which unsupported continuity diminishes across windows" | | |
+| Core 3.4 "bounded cycles" | | |
+| Exploratory 3.4 "A loop escalates when recurrence, affective intensity, or behavioral pull increases across successive cycles" | | |
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
+**Part 2 — compute.** Escalation from E = 8, +1 per cycle, 5 cycles.
 
-My own example: ____________________________________________________________
+| Cycle | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| E, no bound | | | | | |
+| E, bound at 10 | | | | | |
+| Carried? | | | | | |
 
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
+## On your own
 
-My own example: ____________________________________________________________
+Invented modelling note from the Harrow Quay planning office: *Cap E at 7, so that Ines's model cannot run away.* Trace: start E = 5, +1 per cycle, 6 cycles.
 
-**guarantee** — something the architecture commits to.
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| E, no bound | | | | | | |
+| E, cap at 7 | | | | | | |
+| Carried? | | | | | | |
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Either principled or a rescue. Specifying the evidence decides which."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A sketch proposing high-resolution within-window measurement.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A sketch attempting the distinction and admitting it is incomplete.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A sketch omitting the distinguishing line entirely.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A four-line design sketch including how to distinguish within-window from propagation.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Does the cap stop the simulation being carried? ______
+2. One thing the cap buys: ______
+3. One thing the cap costs: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That fourth line is the hard part and the important one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 6 | Student Printout
+1. Escalation from E = 7, +1 per cycle, 5 cycles, with a cap at 10. Write the series. Is the simulation carried in every cycle?
+2. Fading from E = 6, −1 per cycle. At which cycle is the simulation released?
+3. Complete: "An added bound on E(t) is ______, not ______."

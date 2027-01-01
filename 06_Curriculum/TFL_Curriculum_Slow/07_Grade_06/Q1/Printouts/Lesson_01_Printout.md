@@ -1,214 +1,96 @@
-# Lesson 1 Student Printout — Opening The Questions
+# Lesson 1 Printout — Why Name The Parts
 
-**Grade 6** · Naming The System · **Quarter 1**
+**Grade 6** · Naming The System · **Quarter 1** · **45 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+*Ines opens the Corner Loaf oven door at 6 a.m., as she does every morning. It swings open smoothly, as always. Nobody in the bakery notices anything.*
 
-## Today's question
+a. Ines expected the door to open smoothly. Why did nobody notice that she expected it?
 
-**Opening The Questions: students revisit their sealed Grade 5 questions against this year's syllabus?**
+______________________________________________________________________
 
-## What I think before the lesson
+b. What would have to happen for an onlooker to see that the expectation was there?
 
-Answer this **before** your teacher explains anything.
+______________________________________________________________________
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+One moment holds five different kinds of information. TFL gives each kind its own name. The `(t)` means "in this cycle".
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first lesson of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A question about what decides sticking, answered this year.
-
-| Step | What I write |
+| Plain kind | TFL name |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| coming in now (what is seen, heard, smelled right now) | Input(t) |
+| brought back (remembered from earlier) | Minfo(t) |
+| expected next (what may happen, not yet happened) | Sim(t) |
+| how intense (how strong the moment feels) | E(t) |
+| what it all adds up to (where everything stands, all together) | F(t) |
 
-Why this is a valid example:
+**declared variable** — one of the five named kinds of information that TFL keeps separate in every cycle.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+The final kick of the Harbourtown Under-12s shoot-out.
 
-### Example one
+> **Commentator A:** "Bram just knew."
+>
+> **Commentator B:** "Bram watched the striker step back four paces. He saw her glance at the left corner. He heard the crowd go silent. He saw her hips open to the left as she ran in. He remembered she had shot left in both earlier penalties, and he remembered the coach saying at half-time that this striker looks at the corner she picks. He expected the ball to go low and to his left. He felt the pressure of the last kick, and the pressure grew as she reached the ball. It all came together as one plan: dive left, now."
 
-The case: A question about what sets the threshold, genuinely open.
+Three cards sorted:
 
-What was there before: ____________________________________________________________
+| Card | Phrase | Plain kind | Name | Why |
+|---|---|---|---|---|
+| J | saw her hips open to the left as she ran in | coming in now | Input(t) | he sees it at this moment |
+| I | remembered she had shot left in both earlier penalties | brought back | Minfo(t) | it happened earlier and matters now |
+| B | expected the ball to go low and to his left | expected next | Sim(t) | it has not happened yet; it could turn out true or false |
 
-What happened: ____________________________________________________________
+Not an example: "Bram just knew." It fits no pile, because it does not say what came in, what was remembered or what was expected.
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+Cut out the card strip. Sort the seven cards not yet done into five piles. Then fill in the table.
 
-The case: A question treated as answered because it sounds familiar.
+**Card strip**
 
-Is this an example of today's idea?    YES  /  NO
+| A | B | C | D | E |
+|---|---|---|---|---|
+| heard the crowd go silent | expected the ball to go low and to his left | the pressure grew as she reached the ball | remembered the coach saying at half-time that this striker looks at the corner she picks | watched the striker step back four paces |
 
-What is missing:
+| F | G | H | I | J |
+|---|---|---|---|---|
+| it all came together as one plan: dive left, now | saw her glance at the left corner | felt the pressure of the last kick | remembered she had shot left in both earlier penalties | saw her hips open to the left as she ran in |
 
-____________________________________________________________
+Ask of each card: *When does this come from — now, earlier, or the future? If none of those, is it about intensity or the whole?*
 
-What would have to change for it to count:
+Sentence starter: "This card goes in ______ because it is about ______ (now / before / next / intensity / everything together)."
 
-____________________________________________________________
+| Plain kind | Name | Cards |
+|---|---|---|
+| coming in now | Input(t) | J, ____________ |
+| brought back | Minfo(t) | I, ____________ |
+| expected next | Sim(t) | B, ____________ |
+| how intense | E(t) | ____________ |
+| what it all adds up to | F(t) | ____________ |
 
-## My own work
+## On your own
 
-**Instructions.** Annotate the sealed list against the syllabus and write one sentence on the open one.
+> *Nico moved to Harbourtown at the start of the school year. He is walking to the ferry with a ticket in his hand. He hears the ferry horn sound twice. He sees the barrier lights start flashing orange. He remembers the sign at the ticket office: the barrier closes two minutes after the horn. He expects the barrier to come down before he reaches it. A strong rush of hurry runs through him. It all comes together: he breaks into a run toward the barrier.*
 
-Use your own material. Do not use my examples or your teacher's.
+Underline six phrases. Fill in one row for each.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Phrase | Plain kind | Name |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some get answered this year. One is still open for everybody."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 1 | Student Printout
+1. Which plain kind and name fit "the baker smelled smoke"? ______________________
+2. Which fit "she expected the tray to be burnt"? ______________________
+3. Finish: *Separate names help because* ______________________________________________

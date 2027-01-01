@@ -1,83 +1,96 @@
-# Lesson 21 Student Printout: Affectively Weighted Feedback - Audit
+# Lesson 21 Printout — Feedback Across Contexts and Time
+**Grade 9** · The SST Proposal · **Quarter 3** · **50 minutes**
 
-**10_Grade_09** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+Two invented market stalls record how far off their daily bread order was (loaves ordered minus loaves wanted):
 
-## What I think before the lesson
+| Day | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Stall A | +3 | −3 | +3 | −3 |
+| Stall B | 0 | +1 | 0 | −1 |
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+Which stall's ordering was further off? How could you show it with one number? ______________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**temporal integration** — SST's proposal that "feedback from one context is integrated across time, producing a temporally cumulative identity model" (SST 3.4).
 
-## Follow-along notes
+**Mean error size** = (sum of |ε|) ÷ (number of values). Leave a missing value "—" out of the sum and the count. Never count it as 0.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- The signed mean can be 0 even when every error is large.
+- Per-context averages put contexts side by side. They do not show feedback being carried from one context to another.
 
-## Worked example : we do this together
+SST 3.4: "The lateral entorhinal cortex is implicated in such temporal integration processes (Tsao et al., 2018)". The cited study was not supplied to us.
+SST 5.1: the model "has not yet been validated through direct neural tracing studies".
+SST 5.0: SST "presents a coherent and empirically grounded model".
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Pell in three contexts
 
-## Guided practice
+Codes on the feedback scale −3 to +3 (classroom convention, not a manuscript value). ε = code − stated expectation.
 
+| Context (coder) | Occasion | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Radio, Saturday request shows 10–13 (station archivist) | Stated expectation | +1 | +1 | 0 | +1 |
+| | Code | 0 | +1 | +1 | +1 |
+| Market (market organiser) | Stated expectation | −1 | 0 | 0 | +1 |
+| | Code | +1 | +1 | +1 | +1 |
+| Quiz night (hall secretary) | Stated expectation | +1 | +1 | +1 | 0 |
+| | Code | +1 | +1 | 0 | +1 |
 
+## Worked example — radio
 
-### Example one
+| Line | Values | Result |
+|---|---|---|
+| ε | −1, 0, 1, 0 | |
+| \|ε\| | 1, 0, 1, 0 | sum 2, count 4 |
+| Mean error size | 2 ÷ 4 | 0.5 |
+| Signed mean | 0 ÷ 4 | 0 |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not a finding:** "His mean error size was 1 at the market and 0.5 elsewhere, so the market feedback was integrated into his other roles." Each mean is computed inside one context.
 
-### Example two : this one is different
+## Practice — market and quiz night
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Context | ε | \|ε\| | Mean error size | Signed mean |
+|---|---|---|---|---|
+| Market | | | | |
+| Quiz night | | | | |
 
-## My own work
+Week order: each week went radio (Saturday) → market (Sunday) → quiz night (Wednesday), for four weeks.
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Week | Radio stated expectation | Market ε | Quiz-night stated expectation |
+|---|---|---|---|
+| 1 | +1 | | +1 |
+| 2 | +1 | | +1 |
+| 3 | 0 | | +1 |
+| 4 | +1 | | 0 |
 
-### My work is complete when
+Bounded conclusion frame: "In this record, Pell's mean error size was ___ on radio, ___ at the market and ___ at quiz night. The per-context numbers do not show ______ (SST 3.4). ______."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own — Dov in three contexts
 
-## Compare with a partner
+ε on the feedback scale (classroom convention, not a manuscript value):
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Context | ε, occasions 1–4 | Mean error size |
+|---|---|---|
+| Alto sectional | 1, −1, 0, 2 | |
+| Full choir | 0, —, −1, −2 | |
+| Village fete | −1, 0, 0, 1 | |
 
-## What my work showed
+(b) Two-sentence bounded conclusion about temporal integration:
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________________________
 
-## Check myself
+(c) One status sentence for SST 3.4's neural claim, using SST 5.1:
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Ilse's errors as club treasurer (invented; feedback scale, classroom convention): −2, —, 1, 0.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Mean error size: ______
+2. The (wrong) answer if the missing value were counted as 0: ______
+3. Does this number show anything about temporal integration? ______________________

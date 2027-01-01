@@ -1,214 +1,70 @@
-# Lesson 4 Student Printout — The Gate Under Pressure
+# Lesson 4 Printout — Bias Through Persistence
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
----
-
-## Today's question
-
-**The Gate Under Pressure: students argue three positions on the exclusive gating claim?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Boundedness stops the gate from explaining everything."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A deciding observation involving within-window measurement.
-
-| Step | What I write |
+| Core 2.3 | Core 4.1 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "It does not contribute representational content to the integrated state and does not alter integration weighting." | "stronger affective support produces greater continuity of active content and stronger bias under ambiguity" |
 
-Why this is a valid example:
+Can both be true? Yes / No, because ______
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Persistence route:** the path by which E(t) can affect a later integrated state: E(t) decides whether Sim(t) is carried forward, and the carried Sim then enters the next cycle's integration.
 
-### Example one
+Conventions (classroom conventions, not manuscript values): `F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t)`; Sim(t) carried if and only if E(t) ≥ 4; otherwise the fresh Sim in the table is used.
 
-The case: An honest report that the room could not specify one.
+**Two-column trace template**
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A resolution declaring the framework's position correct.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the deciding observation after all three have presented.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Cycle 1 | Gate (E acts here) | Cycle 2 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Input | | | |
+| Minfo | | | |
+| Sim used | | carried or fresh? | |
+| F | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Worked example
 
-____________________________________________________________
+Cycle 1: Input 4, Minfo 6, Sim 8. Cycle 2: Input 5, Minfo 5, fresh Sim 5.
 
-____________________________________________________________
+| Step | High version: E(1) = 8 | Low version: E(1) = 2 |
+|---|---|---|
+| Cycle 1 integration | F(1) = 2.0 + 1.8 + 1.6 = 5.4 | F(1) = 5.4 |
+| Gate | 8 ≥ 4 → Sim(1) = 8 carried | 2 < 4 → fresh Sim(2) = 5 |
+| Sim used in cycle 2 | 8 | 5 |
+| Cycle 2 integration | F(2) = 2.5 + 1.5 + 1.6 = 5.6 | F(2) = 2.5 + 1.5 + 1.0 = 5.0 |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Difference 0.6 = 0.2 × (8 − 5). E acted at the gate; F moved through the Sim term.
 
-____________________________________________________________
+**Careful:** E(1) = 8 against E(1) = 5 gives F(2) = 5.6 in both, because both carry. That shows the threshold, not "no effect".
 
-### My work is complete when
+## Practice
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| | Cycle 1 | Cycle 2 |
+|---|---|---|
+| Input | 3 | 6 |
+| Minfo | 5 | 4 |
+| Sim (fresh, if not carried) | 7 | 3 |
+| E(1) | Version H: 7 · Version L: 3 | |
 
-## Compare with a partner
+- F(1) = ___ in both versions because ___.
+- In Version H, 7 ___ 4, so Sim(2) = ___ and F(2) = ___.
+- In Version L, 3 ___ 4, so Sim(2) = ___ and F(2) = ___.
 
-My partner's idea:
+## On your own
 
-____________________________________________________________
+Cycle 2: Input(2) = 8, Minfo(2) = 2. Carried simulation from cycle 1 = 2. Fresh simulation = 7. Compare E(1) = 9 with E(1) = 0.
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Decide the gate in each version. ______
+2. Compute F(2) in each version. ______
+3. Which direction has high E(1) moved F(2)? What decided the direction? ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Write that observation down. It returns in Grade 12 and in college."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 4 | Student Printout
+Cycle 2: Input 4, Minfo 6. Carried Sim 10; fresh Sim 5. Compare E(1) = 4 with E(1) = 3.
+1. Which version carries Sim?
+2. F(2) in each version.
+3. In one sentence, name where E acted and where F moved.

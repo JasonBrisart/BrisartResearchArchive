@@ -1,214 +1,128 @@
-# Lesson 27 Student Printout — Rebuilding After Challenge
+# Lesson 27 Printout — Same Deck, Different Convention
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+| Card | Run (θ = 5) | Accuracy |
+|---|---|---|
+| C10 | 3 | inaccurate |
+| C1 | 4 | inaccurate |
+| C3 | 5 | accurate |
 
----
+Which row is each card in?
 
-## Today's question
-
-**Rebuilding After Challenge: students revise an argument after it was challenged?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If it cannot survive this room, it will not survive anywhere."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A revision narrowing the claim after a sample-size challenge.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A revision adding the awkward case back in.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An argument returned unchanged with all challenges dismissed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Revise the argument and mark what changed and why.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Cut-off 3 | Cut-off 4 | Cut-off 5 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| C10 | | | |
+| C1 | | | |
+| C3 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Key idea
 
-____________________________________________________________
+A result is **convention-dependent** when it changes when a classroom convention changes.
 
-____________________________________________________________
+- **New cut-off:** keep every run; re-sort; recount; recompute the row rates.
+- **New threshold:** recompute every run with the new θ first; then sort; recount; recompute.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Conventions:
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value)
+- With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). (classroom convention, not a manuscript value)
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value) — today we also try other cut-offs.
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
 
-____________________________________________________________
+What the sources say about the threshold:
+- Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle."
+- Core 4.6: adaptations are permitted at the level of "parameter values".
+- Core 5.3: between-person variation "may be understood as differences in how readily simulations persist, how quickly they fade".
 
-### My work is complete when
+## The Fernmouth Casebook (16 invented cards; no card is reinforced or replaced)
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Card | Character | Sim(t) | E(1) | Fading rate | Run at θ = 5 | Accuracy |
+|---|---|---|---|---|---|---|
+| C1 | Nell | the barge Kittiwake will reach the lock before 10:00 | 9 | 2 | 4 | inaccurate |
+| C2 | Arlo | the points at Mill Junction will be set to the left track | 3 | 1 | 1 | accurate |
+| C3 | Priya | the 9:00 delivery van will bring two crates, not three | 8 | 1 | 5 | accurate |
+| C4 | Otto | the ferry will dock on the east side of the pontoon | 10 | 2 | 4 | inaccurate |
+| C5 | Marisol | the rain gauge will read more than 4 mm at 12:00 | 4 | 1 | 1 | accurate |
+| C6 | Felix | his opponent will move her bishop next | 6 | 2 | 2 | inaccurate |
+| C7 | Nell | the upstream gate will need two turns of the wheel to free | 7 | 1 | 4 | accurate |
+| C8 | Arlo | passengers at Beacon Stop will be waiting under the shelter | 5 | 3 | 2 | accurate |
+| C9 | Priya | the customer in the green coat will buy the smoked cheddar | 9 | 1 | 6 | inaccurate |
+| C10 | Otto | the mooring rope will reach the bollard on the first throw | 6 | 1 | 3 | inaccurate |
+| C11 | Marisol | the wind vane will point north-west at 15:00 | 8 | 1 | 5 | accurate |
+| C12 | Felix | his opponent's clock will run out before her next move | 10 | 1 | 7 | inaccurate |
+| C13 | Nell | the towpath lamp at bridge 3 will be lit when she passes | 2 | 1 | 1 | inaccurate |
+| C14 | Arlo | the 8:20 tram will leave the depot on time | 9 | 2 | 4 | accurate |
+| C15 | Priya | rain will start before the market closes at 14:00 | 7 | 2 | 3 | inaccurate |
+| C16 | Otto | the fuel gauge will show the tank half full | 8 | 1 | 5 | accurate |
 
-## Compare with a partner
+At θ = 5 and cut-off 4: long-running 5/9 = 56%, short-lived 3/7 = 43%.
 
-My partner's idea:
+## Worked example — cut-off 3 (θ = 5)
 
-____________________________________________________________
+Long-running (run 3 or more): C1, C3, C4, C7, C9, C10, C11, C12, C14, C15, C16 → 11 cards, 5 accurate.
+Short-lived (run 2 or fewer): C2, C5, C6, C8, C13 → 5 cards, 3 accurate.
 
-The strongest difference between our answers:
+| | Accurate | Inaccurate | Row rate |
+|---|---|---|---|
+| Long-running (3 or more) | 5 | 6 | 5/11 = 45% |
+| Short-lived (2 or fewer) | 3 | 2 | 3/5 = 60% |
 
-____________________________________________________________
+The direction has flipped. C10 and C15 (both inaccurate) moved into the long-running row. All four boxes are still used.
 
-One question we still have:
+**Not right:** *Under θ = 6 the table is the same, because the runs are printed on the cards.* (The printed runs were found with θ = 5. A new θ means new runs. C1: E(t) 9, 7, 5 — at θ = 6, E(3) = 5 is below 6, so the run is 3, not 4.)
 
-____________________________________________________________
+## Worked example — partly completed: cut-off 5 (θ = 5)
 
-## What my work showed
+Long-running (run 5 or more): C3 (A), C9 (I), C11 (A), C12 (I), C16 (A) → 5 cards, 3 accurate.
+Short-lived (run 4 or fewer): ______________________________________ → ___ cards, ___ accurate.
 
-My evidence showed:
+| | Accurate | Inaccurate | Row rate |
+|---|---|---|---|
+| Long-running (5 or more) | 3 | 2 | 3/5 = 60% |
+| Short-lived (4 or fewer) | | | |
 
-____________________________________________________________
+## On your own — θ = 6, cut-off 4
 
-The pattern I found was:
+Recompute every run with θ = 6, then sort and compute the row rates.
 
-____________________________________________________________
+| Card | E(t) while active at θ = 6 | Run at θ = 6 | Row (cut-off 4) | Accuracy |
+|---|---|---|---|---|
+| C1 | | | | I |
+| C2 | | | | A |
+| C3 | | | | A |
+| C4 | | | | I |
+| C5 | | | | A |
+| C6 | | | | I |
+| C7 | | | | A |
+| C8 | | | | A |
+| C9 | | | | I |
+| C10 | | | | I |
+| C11 | | | | A |
+| C12 | | | | I |
+| C13 | | | | I |
+| C14 | | | | A |
+| C15 | | | | I |
+| C16 | | | | A |
 
-One result that did not fit was:
+| | Accurate | Inaccurate | Row rate |
+|---|---|---|---|
+| Long-running | | | |
+| Short-lived | | | |
 
-____________________________________________________________
+1. Convention-dependent: which Casebook results changed across the four settings?
 
-This supports the limited conclusion that:
+________________________________________________
 
-____________________________________________________________
+2. Not convention-dependent: which results did not change?
 
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Changing it because somebody made a good point is correct."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 27 | Student Printout
+1. Define *convention-dependent*.
+2. Card C5 has E(1) = 4, fading rate 1. What is its run at θ = 3, and in which row at cut-off 4?
+3. Finish the sentence using the sources: *The Core names a persistence threshold, but …*

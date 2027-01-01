@@ -1,19 +1,15 @@
-# Lesson 1 Home Activity: Before the Reveal - Record
+# Lesson 1 Home Play — Which Cup Hides the Spoon?
 
-**00_PreK** · Quarter 1 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored, nothing to return.
 
-## 1. Remember together
-Ask: What did the puppet guess? What card was actually inside?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**For a grown-up at home.** You need two cups, one spoon and any soft toy. The soft toy is the guesser.
 
-## 2. Do this together
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Preserve a first response before discussion; mark the exact story statements used.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+1. Out of sight, hide the spoon under one cup. Put both cups upside down on the table.
+2. Make the soft toy tap one cup and say, "The spoon is under this one!" Do not lift anything yet.
+3. Ask the child: "Did the toy say it before we lifted the cup, or after?" (Before. That is a guess.)
+4. Lift the cups together and say what is really there.
+5. Play once more. This time lift the cup first, then make the toy say, "It's here!" Ask: "Was that a guess?" (No. The toy said it after the cup was lifted.)
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Whether the toy is right or not does not matter. The game is only about *when* the toy speaks.

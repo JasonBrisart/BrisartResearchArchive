@@ -44,7 +44,7 @@ Sessions 7 and 8 are the pivot pair. Do not compress them. If the term runs shor
 
 None. Any major. No statistics assumed.
 
-Students arriving from K-12 Band D may place into Session 4 or Session 6 using the instrument in `00_START_HERE/PREREQUISITES_AND_PLACEMENT.md`.
+Students arriving from K-12 Band D may place into Session 4 or Session 6 using the instrument in `00_Teaching_Guide/PREREQUISITES_AND_PLACEMENT.md`.
 
 ## Assessment Summary
 
@@ -67,7 +67,7 @@ Students arriving from K-12 Band D may place into Session 4 or Session 6 using t
 
 ## Required Disclosure
 
-Delivered Session 1 and restated at the midterm and final. See `00_START_HERE/EPISTEMIC_STATUS_AND_DISCLOSURE.md`.
+Delivered Session 1 and restated at the midterm and final. See `00_Teaching_Guide/EPISTEMIC_STATUS_AND_DISCLOSURE.md`.
 
 ## What Carries Into Level F
 

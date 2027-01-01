@@ -1,210 +1,60 @@
-# Lesson 27 Student Printout — It Goes Around
+# Lesson 27 Printout — Three Rounds
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**It Goes Around: students show the three parts repeating as a cycle?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can check your own work now."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Cycle two begins from what actually happened in cycle one.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Tray 1 burnt. Tray 2 came out golden. Mr Fennel puts in tray 3. What does he remember now?" | Says or points to tray 2's Find out box. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Join** — the place where the find-out of one round goes into the Remember box of the next round.
 
-## Guided practice
+Three rounds have two joins.
 
-### Example one
+## Worked example — Mr Fennel's three trays
 
-The case: A student points at the join without being asked.
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Tray 1 | The oven is very hot. | Buns burn when it is very hot. | Burnt edges. | Burnt edges. ⬇ join one |
+| Tray 2 | He has turned the oven down. | Tray 1 burnt. | Golden buns. | Golden buns. ⬇ join two |
+| Tray 3 | The oven is on the same setting. | Tray 2 came out golden. | Golden buns. | Golden buns. |
 
-What was there before: ____________________________________________________________
+Not this: three strips about Mr Fennel's morning — the milk float, the telephone and the dark clouds. Nothing moves from one strip to the next, so there are no joins.
 
-What happened: ____________________________________________________________
+## Practice (together) — Tess's three cups of cocoa
 
-How they relate: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Fill the empty boxes with me. What does Tess remember with cup 2? What does she expect? What does she remember with cup 3?" | Says the cards with the frames. Lays or draws the two joins. |
 
-### Example two — this one is different
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Cup 1 | Steam is rising from Tess's cocoa. | Yesterday her cocoa cooled down in a minute. | She can drink it in a minute. | Too hot! It burns her tongue. |
+| Cup 2 | Steam rises from the next cup; Tess blows on it and waits. | | | Just right. |
+| Cup 3 | Steam rises again; Tess blows and waits again. | | Just right after blowing and waiting. | Just right. |
 
-The case: Two complete traces about unrelated events.
+Frames: "Last cup, ___." · "So now Tess expects ___."
 
-Is this an example of today's idea?    YES  /  NO
+## On your own — Pip's three slices of toast
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "Fill slice 2's Remember box and slice 3's Remember box. Then draw the two joins." | Draws or says each Remember card (adult may write). Draws two join lines. |
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Add a second cycle under their Lesson 25 trace, starting from what happened.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Slice 1 | The dial points to "low". | Yesterday's toast on "low" was golden. | Golden toast. | Pale toast. |
+| Slice 2 | Pip turns the dial to "high". | | Darker toast. | Brown toast. |
+| Slice 3 | The dial is still on "high". | | Brown toast. | Brown toast. |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It does not stop."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 27 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Point to join two in Mr Fennel's trays." | Points. |
+| 2. "How many joins in three rounds?" | Says or holds up fingers. |

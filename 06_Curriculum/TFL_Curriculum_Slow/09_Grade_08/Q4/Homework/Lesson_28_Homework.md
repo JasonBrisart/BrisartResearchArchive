@@ -1,79 +1,34 @@
-# Lesson 28 Homework — Defending A Rejection
+# Lesson 28 Homework — Borderline Cases
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 28 — Defending A Rejection · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Talia Moss keeps the invented Brockley Common windmill. Everything here is invented.
 
-Name: ______________________   Date set: ________   Due: ________
+> **Scope rule** (classroom convention, not a manuscript value). A case is inside TFL's reach only if: S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold (predictive content distinguishable, affective intensity can plausibly govern persistence, contradiction can meaningfully alter the loop); S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. How long ago something happened does not by itself decide scope. A failed S1 or S2 → *reach limited (Core 3.4)*; a failed S3 → *scope limit (Core 5.4)*. If S1 fails, S2 cannot be checked. Name every part that fails.
 
----
+Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active."
 
-## 1. Recall *(1 point)*
+Core 5.4 (part): "nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience."
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 1 — The creak in May (3 points)
 
-> "A rejection you cannot defend is just an opinion."
+On 1 April Talia expected: ‘the sails will stick at the top position’. The expectation was not active again until 13 May, when she heard the same creak from the windmill's cap and again expected: ‘the sails will stick at the top position’. **Question asked:** Why did the simulation come back in May?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Apply S1, S2 and S3, say which part someone might doubt and argue it, and give your decision.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Each student defends one rejection against two written challenges.
+## Task 2 — The village's expectation (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+A village newsletter says: ‘Brockley village expected the windmill to be repainted before the summer fair.’ **Question asked:** Was the village's expectation revised when the painters were late?
 
-**Your teacher is looking for:** every student answers both challenges specifically
+Which parts fail? Give your decision with its label or labels.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining The Limits**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

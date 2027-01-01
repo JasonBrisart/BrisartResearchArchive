@@ -1,79 +1,26 @@
-# Session 20 Homework — The Design Portfolio
+# Session 20 Homework — Did the Weir Gauge Result Replicate?
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 20 — The Design Portfolio · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-20 (invented).** A study team's original Weir Gauge study, **WG-O20**, estimated the stakes effect on persistence runs as **d = .66 (SE .22)**. A second team ran a direct replication, **WG-R20**, with the same recordings, mist level, 3-second window, probe schedule, coding rule and analysis, in a larger sample: **d = .21 (SE .09)**. No replication criterion was registered before WG-R20 ran.
 
-Name: ______________________   Date set: ________   Due: ________
+**Convention 14 (pooling and heterogeneity):** w = 1/SE²; pooled = Σw·d/Σw; SE = √(1/Σw); 95% CI = ±1.96·SE; prediction interval for a replication = d_orig ± 1.96·√(SE_orig² + SE_rep²); Q = Σw(d − pooled)², df = k − 1; I² = (Q − df)/Q, 0 if negative. Fixed-effect only.
 
----
+**The three criteria (Session 20):** *significance in both* — each study's 95% CI excludes 0, same direction; *inside the original's CI* — the replication's estimate lies inside the original's 95% CI; *inside the prediction interval* — the replication's estimate lies inside d_orig ± 1.96·√(SE_orig² + SE_rep²).
 
-## 1. Recall *(1 point)*
+Round as Convention 15 says: d, SEs and CIs to two decimals, three where a comparison needs it. Show every step.
 
-Write the sentence Session 20 ended on, from memory:
+## Task 1 — Three criteria (4 points)
 
-> "The gate is executability. Everything else is points."
+Apply each criterion to WG-O20 and WG-R20 with numbers. Then say which criteria agree with each other, and explain why the remaining one disagrees.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Pooling (3 points)
 
-____________________________________________________________
+Compute both weights, the pooled estimate, its SE and its 95% CI. Then explain in one or two sentences why the pooled estimate lies where it does relative to the two studies.
 
-____________________________________________________________
+## Task 3 — The verdict (3 points)
 
-## 2. The task *(2 points)*
+(a) Write a verdict of two or three sentences that names its criterion and reports the two estimates and the pooled estimate.
 
-Assemble all nine components and self-audit against the gate.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every portfolio contains all nine components
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 21 is **Rehearsing The Defence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(b) The second team writes: 'Since no criterion was registered, we will report the one that best reflects our data.' In one or two sentences, say why a criterion should be fixed before a replication runs.

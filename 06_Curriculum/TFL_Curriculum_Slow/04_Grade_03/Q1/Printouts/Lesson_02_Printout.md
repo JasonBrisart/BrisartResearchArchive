@@ -1,214 +1,80 @@
-# Lesson 2 Student Printout — Building Right Now
+# Lesson 2 Printout — The Moment Card
+**Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+These four strips are all about one moment: Priya at the Oak Street bus stop on Tuesday at 8:14.
 
----
-
-## Today's question
-
-**Building Right Now: students name the three inputs that fed one moment?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You have one moment. We take it apart afterwards."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Lines one to three list inputs; line five says the corridor felt too quiet.
-
-| Step | What I write |
+| Strip | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (a) | "The number 7 is red and comes at 8:15." |
+| (b) | "My bus is here — time to step up." |
+| (c) | "A red bus is turning the corner." |
+| (d) | "It is her bus." |
 
-Why this is a valid example:
+Which strip is Priya's right now? ______  How do you know? ______________________________
 
-____________________________________________________________
+Which strip did she take in with her eyes at 8:14? ______  Which did she know from before? ______  Which is about what happens next? ______
 
-## Guided practice
+## Key idea
 
-### Example one
+Our class way of writing a moment is the **moment card**: our five-line record of one moment: 1 who and when, 2 noticed, 3 remembered, 4 expected, 5 right now.
 
-The case: Lines one to three list inputs; line five says I was already braced for a change.
+- **Notice:** take in something that is here now, by seeing, hearing, smelling, touching or tasting.
+- **Remember:** bring back something from before that helps with now.
+- **Expect:** think that something will happen next.
+- **Reconstruct:** build a moment card for a moment that has already happened, using only what the story tells us.
 
-What was there before: ____________________________________________________________
+Line 5 must pass the list test: one combined thing, not lines 2–4 joined by commas or "and".
 
-What happened: ____________________________________________________________
+## Worked example
 
-How they relate: ____________________________________________________________
+Priya, who is 9, takes the number 7 bus to school. On Tuesday at 8:14 she is at the Oak Street stop. She sees a red bus turning the corner. She knows the number 7 is red and comes at 8:15. She thinks it is her bus. "My bus is here — time to step up," she thinks.
 
-### Example two — this one is different
+| Moment card | Priya |
+|---|---|
+| 1 Who and when | Priya, Tuesday 8:14, at the Oak Street stop, when a bus turns the corner |
+| 2 Noticed | a red bus turning the corner |
+| 3 Remembered | the number 7 is red and comes at 8:15 |
+| 4 Expected | it is her bus (it will stop for her) |
+| 5 Right now | "My bus is here — time to step up." |
 
-The case: A final line reading I noticed, remembered, and expected these things.
+**Not like this:** line 1 "Priya" (no when) and line 2 "the number 7 is red and comes at 8:15" (she knows that from before, so it belongs on line 3).
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+Hazel is an adult volunteer at the Brookfield community garden. On Thursday at 10:00 she is weeding bed 4. She looks up and sees dark clouds over the hill. Last week, dark clouds over the hill brought rain within the hour. She expects rain soon. "Rain's coming — no need to carry water today," she thinks.
 
-____________________________________________________________
+| Moment card | Hazel | Hint |
+|---|---|---|
+| 1 Who and when | | Who? Which day and time? Where? When what happens? |
+| 2 Noticed | | What does Hazel see, hear, smell, touch or taste at 10:00? |
+| 3 Remembered | | What does she bring back from before? |
+| 4 Expected | | What does she think will happen next? |
+| 5 Right now | | Copy her one combined thought. |
 
-What would have to change for it to count:
+## On your own
 
-____________________________________________________________
+Nora is the librarian at Brookfield Library. On Monday at 11:05 she is at the front desk. She hears the bell on the returns chute ring. She knows the bell rings when a book drops in. She expects a book to be waiting in the chute box.
 
-## My own work
-
-**Instructions.** Reconstruct one moment from today using the five-line template.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Moment card | Nora |
+|---|---|
+| 1 Who and when | |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | (write one combined thing) |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Mr Dunn, the Brookfield Park keeper, sees a swan step onto the path. He remembers that swans hiss when walkers come close. He expects the swan to hiss at the next walker.
 
-____________________________________________________________
+Write N (noticed), R (remembered) or E (expected).
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Right now is built from three things and arrives as one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 2 | Student Printout
+| Phrase | N, R or E |
+|---|---|
+| 1 swans hiss when walkers come close | |
+| 2 a swan stepping onto the path | |
+| 3 the swan will hiss at the next walker | |

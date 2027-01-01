@@ -1,83 +1,85 @@
-# Lesson 15 Student Printout: A Role Is Not the Whole Person - Integrate
+# Lesson 15 Printout — Different Responders, Different Responses
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+**Saturday 5.** Juniper has a new mint lemonade. At 8:50 she said: "Everyone will like the mint lemonade."
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+Records:
+- "9:40 Fennick finished his cup and said, 'Fresh!'"
+- "10:05 Mrs Plum bought a cup and said, 'Just one today.'"
+- "10:50 The goslings ran to the fountain. What happened to their cups is not written."
 
-## Words I need today
+What one mark should Juniper's card get? ______________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Responder**: the character who gives a response.
+- One mark cannot hold different responses. Make **one row per responder**.
+- If the card's action can be seen or heard, keep that action in each row.
+- If it can't (like "like"), only the character can say what she expects.
+- A responder with no record still gets a row: **?**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+At 8:55 Dot said, "We can't check 'like'. Who will do what?" So Juniper wrote three cards.
 
-## Guided practice
+| Responder | Expectation (Juniper's words) | Record | Mark |
+|---|---|---|---|
+| Old Fennick | "Fennick will finish his cup." | "9:40 Fennick finished his cup and said, 'Fresh!'" | ✓ |
+| Mrs Plum | "Mrs Plum will ask for another cup." | "10:05 Mrs Plum bought a cup and said, 'Just one today.'" | ✗ |
+| The goslings | "The goslings will finish their cups." | "10:50 The goslings ran to the fountain. What happened to their cups is not written." | ? |
 
+"1 out of the 2 tries that could be checked; 1 try can't tell."
 
+Not fair: "Juniper's card: ✗, because Mrs Plum didn't ask for another cup." That gives Mrs Plum's mark to everyone.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Saturday 6.** At 11:55 Marisol said: "Everyone will look up when I ring the noon bell."
 
-### Example two : this one is different
+Records: "12:00 Tobias looked up and waved." · "12:00 Dot kept writing and did not look up." · Nothing is written about Old Fennick at noon.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Responder | Expectation (Marisol's action, one row each) | Record | Mark |
+|---|---|---|---|
+| Tobias | | | |
+| Dot | | | |
+| Old Fennick | | | |
 
-## My own work
+Tally: ___ out of the ___ tries that could be checked; ___ try can't tell.
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Saturday 4.** At 9:50 Tobias said: "Everyone who stops at my table will pick up a stone."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Records:
+- "10:35 Mrs Plum stopped, picked up a green stone and bought it."
+- "10:45 The goslings stopped at the table and pointed at the stones. They did not pick any up."
+- "11:00 Old Fennick stopped at the table. The page does not say what he did next."
 
-## Compare with a partner
+| Responder | Expectation | Record | Mark |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tally: ___ out of the ___ tries that could be checked; ___ try can't tell.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+**Saturday 6.** At 9:00 Dot said: "Everyone will read Juniper's new price sign."
+Records: "9:10 Mrs Plum stopped and read the sign." · "9:15 Old Fennick walked past without looking at the sign."
 
-## Carry forward
+1.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Responder | Record | Mark |
+|---|---|---|
+| | | |
+| | | |
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Why can't Dot's card get one mark? ________________________________________________

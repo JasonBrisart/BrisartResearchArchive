@@ -1,83 +1,77 @@
-# Lesson 2 Student Printout: State the Prediction - Explain
+# Lesson 2 Printout — Making an Expectation Checkable
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What was expected before the outcome?
+Ines's card from Lesson 1: *Opening night will be fun.*
+On Friday at 8:10 pm Ines says "I was right." Dev says "You were wrong." What record could settle it?
 
-## What I think before the lesson
+____________________________________________
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+A **checkable expectation** is an expectation that says who, what, when, and what would count as it happening, so a later record can show whether it did.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Who | What | When | What counts |
+|---|---|---|---|
+| whose response, or which thing | the response or event | the moment or time span | the line that settles yes or no |
 
-## Follow-along notes
+The four parts are a classroom convention, not a value from the manuscript. Numbers alone are not enough: the line in *what counts* must be on a *what* that someone could see or count (*at least 20 will enjoy it* cannot be settled). A rewrite is the class's version — mark it "rewrite" and keep the author's idea.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Club facts:** *The Paper Lighthouse* · 40 seats · Friday show 7:00–8:10 pm · Saturday matinee · Sunday show.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Fully worked.** Nell's card: *The audience will like it.*
 
-## Guided practice
+| Part | Original | Missing? | Rewrite |
+|---|---|---|---|
+| Who | "the audience" | which show's audience? | the people in the 40 seats on Friday |
+| What | "like it" | liking cannot be seen directly | clap |
+| When | — | missing | when Act 1 ends |
+| What counts | — | missing | at least 20 people clap |
 
+Rewrite: **On Friday, when Act 1 ends, at least 20 of the people in the 40 seats will clap.**
+Check: two people count clappers at the end of Act 1. 26 → came true; 14 → did not. Both counters reach the same answer.
 
+**Not this:** Kofi's card *At least 25 people will buy programmes.* It has a number, but no *when*: 18 bought on Friday, 41 across all three shows. The record gives two answers. Missing part: **when**.
 
-### Example one
+**Partly completed.** Bea's card: *The poster will get attention.*
+Facts: the poster went up on the community hall noticeboard on Monday at 8 am; the front desk keeps a tally of people who ask about the play.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Part | Filled in for you | You complete |
+|---|---|---|
+| Who | people who see the noticeboard | — |
+| What | — | |
+| When | between Monday 8 am and Thursday 5 pm | — |
+| What counts | — | |
 
-### Example two : this one is different
+Frame: Between/At ______, ______ will ______; it counts if ______.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Rewrite: ____________________________________________
 
-## My own work
+## Practice
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Sort these *what* words into the two columns: **clap · like · ask · enjoy · point · notice · leave · love · laugh out loud**
 
-### My work is complete when
+| A record could show it | A record could not show it directly |
+|---|---|
+| | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Dev's card: *The lights will work.*
+Facts: Friday's show runs 7:00–8:10 pm. The lighting plan has 12 cues. Dev keeps a cue sheet and ticks each cue that comes on when he presses it.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Who | What | When | What counts |
+|---|---|---|---|
+| | | | |
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Rewrite: ____________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which part is missing? *On Friday, before the end of Act 2, people in the front row will laugh.* ______
+2. Which part is missing? *At least 10 children will put up their hands when Oskar asks the audience where the light went.* ______

@@ -1,83 +1,74 @@
-# Lesson 21 Student Printout: Sampling External Feedback - Audit
+# Lesson 21 Printout — Checking Part by Part
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What reaches the learner’s record?
+## Opening problem
 
-## What I think before the lesson
+> Amara's card: "The duck cartoon will make children laugh and one of them will ask for a copy."
+> Record: Amara was at the stall from 10:00 to 12:00. 6 children laughed at the cartoon. Nobody asked for a copy. After 12:00: not recorded.
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+Match or mismatch? ______________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Part-by-part check:** splitting an expectation with "and" into parts and checking each part on its own.
 
-## Follow-along notes
+**Split rule (classroom convention):** "Split an expectation at 'and'. Check each part on its own. Each part counts as its own row."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
 
-## Worked example : we do this together
+Part of the time missing? Ask: could what happened in the missing time change the answer? If yes → **not enough information**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+The Fair ran from 10:00 to 1:00. Amara recorded from 10:00 to 12:00 only.
 
+| Part | Expected | Evidence | Could the missing time change the answer? | Label |
+|---|---|---|---|---|
+| 1 | The duck cartoon will make children laugh. | 6 children laughed | No. They already laughed. | **match** |
+| 2 | One of them will ask for a copy. | Nobody asked, 10:00–12:00. After 12:00 not recorded. | Yes. A child could ask after 12:00. | **not enough information** |
 
+**Not right:** "Amara's card: mismatch — nobody asked for a copy." One label for the whole card loses the laughing part.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Mr Lindqvist's card: "The hall will be busy by eleven and Rosa will run out of copies."
+Record: No headcount was taken in the hall. At 1:00, 16 copies were left.
 
-### Example two : this one is different
+Frame: Part __ expected ______. The record shows ______. Label: ______, because ______.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Part | Expected | Evidence | Label and reason |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
 
-## My own work
+## On your own
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Theo's card: "Ms Varga will read my interview and say it's funny."
+Record: At 10:20 Ms Varga read the interview and said, "Very clear writing, Theo."
 
-### My work is complete when
+| Part | Expected | Evidence | Label and reason |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Count all six parts from today (Amara, Mr Lindqvist, Theo).
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Match | Mismatch | Not enough information |
+|---|---|---|
+| | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Rosa's card: "Mr Pike will come to the stall and take two copies."
+Record: Mr Pike came to the stall at 11:40 and took one copy.
 
-## Carry forward
+1. Split the card.
 
-“We can now distinguish ____. Next we need to know ____.”
+Part 1: ______________________ Part 2: ______________________
 
-## After this lesson, I can
+2. Label each part. If a part is a mismatch with numbers, give its gap.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

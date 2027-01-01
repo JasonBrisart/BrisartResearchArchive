@@ -1,39 +1,63 @@
-# Lesson 13 Activity Sheet: Changing a Guess - Audit
+# Lesson 13 Printout — A Clue Before the Guess
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+## For the adult
 
-## Before we start : ask this
+1. Make the clue spot: a small card with a magnifying-glass picture, placed just left of the BEFORE box.
+2. Make Dot's flag on a stick (up = open, down = closed), Bo's moon sign and sun sign, and Rumi's lights-on and lights-off cards.
+3. Cut out the clouds and frames below.
+4. The child points and places. Nothing is read or written by the child.
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Dot's stall comes out from behind the adult's back with the flag up.
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "A clue is something we see before the guess that helps us guess."
 
-## Do this together
+## Worked example — Dot's flag
 
-Draw the first guess, the new clue, and the next guess in order.
+| Clue spot | BEFORE (cloud) | AFTER (frame) |
+|---|---|---|
+| [Picture: Dot's stall with its flag up] | [Picture: Dot handing a bun across the counter] | [Picture: Pip the penguin taking a bun] |
+| [Picture: Dot's stall with its flag down] | [Picture: Dot behind the counter shaking her head, mouth open: "Come back later"] | [Picture: Dot saying "Come back later, Pip!"] |
 
-Before card: __________________  After card: __________________
+Non-example: [Picture: Pip holding a bun] — Gus calls it a clue; it goes in AFTER.
 
-## Was it what you thought?
+## Practice — Bo's door
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+Clue: [Picture: the blue door with a moon sign hanging on it]
 
-## Tell somebody
+Clouds: [Picture: Bo opening the door in pyjamas, yawning] · [Picture: Bo opening the door holding the red ball]
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Frame: [Picture: Bo in pyjamas at the open door, yawning]
 
-## Say it back
+## On your own — Rumi's bus
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Clue cards: [Picture: Rumi's bus at the stop, headlights on] · [Picture: Rumi's bus, headlights off]
+
+Clouds: [Picture: Rumi opening the bus door] · [Picture: Rumi's bus driving past the stop]
+
+Frame (adult): [Picture: Rumi at the open door: "Hop on!"]
+
+| Clue spot | BEFORE | AFTER |
+|---|---|---|
+| [space] | [space] | [space] |
+
+## Exit ticket
+
+1. Flag down: point to Pip's guess.
+2. Thumbs up or down: is the bun in Pip's wing a clue?
+
+## Adult notes
+
+| Child | Clue card in the clue spot | Guess that fits the clue | Touched the clue as the help | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

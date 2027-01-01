@@ -1,37 +1,34 @@
-# Lesson 22 Homework: Sampling External Feedback - Repair
+# Lesson 22 Homework — Sprig's Week at the Botanic Garden
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Sprig is an invented welcome robot at the gate of the invented Thornbury Botanic Garden. Before each group arrives, Sprig's program writes an expected warmth score; a volunteer scores the group with the warmth anchors.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+| Round | Expected | Observed | Difference |
+|---|---|---|---|
+| 1 | 3 | 3 | |
+| 2 | 2 | 3 | |
+| 3 | 4 | 2 | |
+| 4 | 3 | 3 | |
+| 5 | 3 | 4 | |
+| 6 | 4 | 4 | |
+| 7 | 2 | 2 | |
+| 8 | 3 | 1 | |
+| 9 | 3 | not recorded (volunteer at lunch) | |
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Differences (2 points)
 
-## 2. The task *(2 points)*
+Fill in the difference column (observed minus expected, with signs). For round 9, write what belongs there.
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 2 — Matches and sizes (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Comparable rows: ____  Matches: ____ out of ____
 
-## 3. Explain it *(1 point)*
+Total size: ____  Average size: ____ (show your division)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Direction (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Rows above expected: ____ (which rounds? ______)  Rows below expected: ____ (which rounds? ______)

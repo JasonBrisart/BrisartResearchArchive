@@ -1,32 +1,16 @@
-# Lesson 26 Home Activity — What Happened, Then What
+# Lesson 26 Home Play — Who Is At The Door?
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "The guessing does not stop. It keeps going round."
+You need: a soft toy (the guesser) and a door (a room door is fine; a grown-up knocks on the other side).
 
-## 2. Do this together
+1. Knock. The soft toy guesses who is knocking: "It's the teddy!"
+2. Open the door together to find out. Maybe it is the teddy, maybe it is a different toy held up by the grown-up.
+3. Ask the child: "Was the toy right this time, or was it a surprise? What will the toy guess next time?" If it matched, the toy can keep its guess. If it was a surprise, the toy changes its guess.
+4. Play three knocks, sometimes the same toy, sometimes a different one.
 
-Today in class: three-step chains: guess, find out, guess again.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "What happened gives you the next guess."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guesses. There is nothing to write down.

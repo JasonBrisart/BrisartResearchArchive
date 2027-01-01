@@ -1,214 +1,81 @@
-# Lesson 18 Student Printout — How Many Breaks
+# Lesson 18 Printout — Counting Surprises On A Chart
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Pip watches the Number 5 bus pass the school window at 8:30 every morning. From day 4 there were road works and a yellow sign.
 
-## Today's question
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pip expected | on time | on time | on time | on time | on time | on time | late | late | late | late |
+| Happened | on time | on time | on time | late | late | late | late | late | late | late |
+| Surprise? | | | | | | | | | | |
 
-**How Many Breaks: students count contradictions needed for a durable change?**
+**Adult reads:** "Moss says Pip changed on day 4, because that's when the sign went up. On which day did Pip start expecting late?"
+**Child does:** puts a finger on Pip's row and points to the day.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **chart** is a record that writes down what was expected and what happened each time, so we can count instead of guess.
 
-My first answer to today's question:
+Our class rules:
+- **A surprise is a time when the Happened box is different from the Expected box.**
+- **The change day is the first day the Expected box is different from the day before. Count the surprises from the start of the chart, or from the last change day, up to the day before the change day.**
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+The bus chart above, finished:
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Surprise? | | | | X | X | X | | | | |
 
-Why:
+- Surprises: days 4, 5, 6.
+- Change day: **day 7** (Pip's row: on time on day 6, late on day 7).
+- Surprises before the change day: **3**.
+- "Pip's change day was day 7, after three surprises."
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+Dot expects to find Ms Ama's book trolley by the library door. A new carpet was laid by the door, so from day 4 the trolley stood in the back corner.
 
-**compare** — put two things side by side and say how they differ.
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Dot expected | door | door | door | door | door | corner | corner | corner | corner |
+| Happened | door | door | door | corner | corner | corner | corner | corner | corner |
+| Surprise? | | | | | | | | | |
 
-My own example: ____________________________________________________________
+**Child does:**
+1. Says "same" or "different" for each day. Puts an X in the Surprise box when different.
+2. Finds the change day on Dot's row: day ______
+3. Counts the X's before it: ______ surprises.
 
-**evidence** — the thing you point at to show your answer is right.
+Sentence: "Dot's change day was day ______, after ______ surprises."
 
-My own example: ____________________________________________________________
+## On your own
 
-**change** — when an expectation is different the second time.
+Moss expects the music-room window to be open each morning. From day 3 a note on it said "Please keep shut."
 
-My own example: ____________________________________________________________
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Moss expected | open | open | open | open | open | open | shut | shut |
+| Happened | open | open | shut | shut | shut | shut | shut | shut |
+| Surprise? | | | | | | | | |
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "One break did not change it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A pooled figure of two to three breaks.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A pair whose tally shows the change on break three.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A reported number with no tally sheet behind it.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three-break trial in pairs, class numbers pooled.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Child does:**
+1. Marks every surprise with an X.
+2. Change day: day ______   Surprises before it: ______
+3. Circles the better sentence: **"Moss took ages."** / **"Moss changed on day 7 after four surprises."**
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Pip expected: is the cloakroom tap dripping? | dry | dry | drip | drip | drip |
+| Happened | dry | drip | drip | drip | drip |
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "We counted instead of guessing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 18 | Student Printout
+1. **Adult reads:** "Which day is the change day?" **Child does:** writes or points: day ______
+2. **Adult reads:** "How many surprises came before it?" **Child does:** writes ______

@@ -1,19 +1,13 @@
-# Lesson 30 Home Activity: A Careful Story Ending - Repair
+# Lesson 30 Home Play — Two Buttons, Not Always
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What matched? What do we still not know?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, two buttons, a sofa or cushion.
 
-## 2. Do this together
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
-
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+**Play.**
+1. A grown-up at home makes the toy jump on the cushion. The child puts a button down. Again: jump, button.
+2. The grown-up says: "The toy ALWAYS jumps!"
+3. "How many buttons?" The child counts: two. Say together: "We saw it two times. We don't know about next time."
+4. Find out: the toy sits still. "Not always!"

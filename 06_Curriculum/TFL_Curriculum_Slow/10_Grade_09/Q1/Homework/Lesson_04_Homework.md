@@ -1,79 +1,32 @@
-# Lesson 4 Homework — Weight Cases In Depth
+# Lesson 4 Homework — Which Term Dominates
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 4 — Weight Cases In Depth · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**Setting (invented).** The Harbour Town drawbridge. Pim, an invented deckhand, listens for the warning that the bridge is about to lift. Scale (classroom convention, not a manuscript value): 0 = "the bridge is certainly not lifting now", 10 = "certainly lifting now". Coded cycle: `Input(t)` = 1, `Minfo(t)` = 4, `Sim(t)` = 9.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Weights (0.5, 0.3, 0.2) (classroom convention). Complete the table, give `F(t)`, and name the dominant contribution.
 
-Write the sentence Lesson 4 ended on, from memory:
+| Input | Value | Weight | Contribution |
+|---|---|---|---|
+| `Input(t)` | 1 | 0.5 | |
+| `Minfo(t)` | 4 | 0.3 | |
+| `Sim(t)` | 9 | 0.2 | |
+| `F(t)` | | | |
 
-> "Extremes tell you what each term is doing."
+Dominant contribution: ______________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (1 point)
 
-____________________________________________________________
+A classmate says: *"w1 is the biggest weight, so `Input(t)` dominates."* Explain in one or two sentences why this is wrong here.
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Four extreme cases analysed, with what each would fail at.
+Change the weights to (0.8, 0.1, 0.1). Give the three contributions and say which is dominant now.
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states a failure mode for each extreme case
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Conditional Determinism**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,214 +1,111 @@
-# Lesson 5 Student Printout — Running The Sampling
+# Lesson 5 Printout — Delayed Reentry
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Hester Vale keeps Larkfield Clock Tower. On Monday at 2:55, climbing the stairs, she hears the bell rope creak and expects: the 3 o'clock chime will stick on the second stroke. The chime rings cleanly. By the evening she is busy with other things, and the expectation does not come back that day. On Tuesday at 2:57 the rope creaks again on the stairs, and she expects: the 3 o'clock chime will stick on the second stroke.
 
----
+Is Tuesday's expectation the same simulation as Monday's, or a new one? What might have brought it back?
 
-## Today's question
+______________________________________________________________________
 
-**Running The Sampling: students collect sampled data on one of their own expectations?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Delayed reentry.** Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active."
 
-My first answer to today's question:
+**What it depends on.** Core 3.2: "Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
 
-____________________________________________________________
+**Cue overlap**: how closely what is present at a later moment matches what was present when the simulation was first active (Core 3.2 "degree of cue overlap at reactivation").
 
-____________________________________________________________
+**Which way?** The course reads "depend on" the way the rest of the Core points: more intensity and more overlap make a return more expected. Core 2.1 (illustrative table): "When intensity remains elevated, a simulation is more likely to continue; when it weakens, the simulation is more likely to fade."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Ordering rule** (classroom convention, not a manuscript value): one episode's return is more expected than another's only when the first is **at least as high on both** conditions and **higher on at least one**. If each episode is higher on a different condition, the Core gives no rule and no numbers for weighing them: **the Core cannot order them.**
 
-Why:
+E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale (classroom convention, not a manuscript value).
 
-____________________________________________________________
+## Worked example — Hester's four episodes
 
-## Words I need today
+In each invented episode, A was first active on Monday with the E(t) shown, and was not active again that day.
 
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Your sampling rate sets a floor on what you can find."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A five-checkpoint log with all entries timestamped.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A log showing the expectation absent at checkpoint three.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A log completed at the end of the day from memory.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-checkpoint sampling log run across a full day.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Episode | E(t) attached to A on Monday | Tuesday's cue at 2:57 | Cue overlap |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 8 | the same creak of the bell rope on the stairs | high |
+| 2 | 8 | a door bangs in the library below | low |
+| 3 | 2 | the same creak of the bell rope on the stairs | high |
+| 4 | 2 | a door bangs in the library below | low |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+- 1 against 2: same intensity, higher overlap → 1. 1 against 3: higher intensity, same overlap → 1. 1 against 4: higher on both → 1. **Episode 1 is the most expected.**
+- 4 is lower than every other episode on one condition and no higher on the other. **Episode 4 is the least expected.**
+- 2 against 3: 2 is higher on intensity, 3 on overlap. **The Core cannot order them.**
 
-____________________________________________________________
+**Not like this:** ‘Episode 2 is more expected than episode 3, because 8 − 2 = 6 points is a bigger difference than high against low.’ That puts E(t) points and overlap on one scale. Core 3.2 gives no exchange rate between them.
 
-____________________________________________________________
+## Practice (with your partner) — Osric's episodes, partly completed
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Osric Penhale is the organist at St Bede's Church, Larkfield. On the first Sunday of the month he expected: the low C pedal pipe will keep sounding after the last hymn. The expectation was not active again that week. Four invented versions of the next Sunday:
 
-____________________________________________________________
+| Episode | E(t) attached to A on the first Sunday | Next Sunday's cue | Cue overlap |
+|---|---|---|---|
+| P | 9 | the vestry kettle whistles | low |
+| Q | 4 | the same hiss from the pedal board | high |
+| R | 9 | the same hiss from the pedal board | high |
+| S | 9 | a similar hiss from the heating pipes | some |
 
-### My work is complete when
+| Pair | Intensity | Cue overlap | Can the Core order them? | More expected |
+|---|---|---|---|---|
+| R and P | same (9, 9) | high against low | yes | R |
+| R and S | | | | |
+| S and P | | | | |
+| R and Q | | | | |
+| Q and P | | | | |
+| Q and S | | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Which episode is the most expected? ______  Can the Core name a least expected episode? Explain.
 
-## Compare with a partner
+______________________________________________________________________
 
-My partner's idea:
+## On your own — Delphine's episodes
 
-____________________________________________________________
+Delphine Arkell is a counter clerk at Larkfield Post Office. Her earlier simulation: the parcel scale will jam at the 2 kg mark. Five invented versions of a later morning:
 
-The strongest difference between our answers:
+| Episode | E(t) attached to A when it was first active | Later cue | Cue overlap |
+|---|---|---|---|
+| V1 | 8 | the same clunk from the parcel scale | high |
+| V2 | 8 | the shop doorbell rings | low |
+| V3 | 5 | a similar clunk from the franking machine | some |
+| V4 | 2 | the same clunk from the parcel scale | high |
+| V5 | 2 | the shop doorbell rings | low |
 
-____________________________________________________________
+(a) Which episode is the most expected, and which the least? Give the comparison that shows each.
 
-One question we still have:
+______________________________________________________________________
 
-____________________________________________________________
+(b) List every pair the Core cannot order. For each, say which condition favours which episode.
 
-## What my work showed
+______________________________________________________________________
 
-My evidence showed:
+______________________________________________________________________
 
-____________________________________________________________
+(c) There are 10 pairs. How many can the Core order? ______
 
-The pattern I found was:
+(d) The post-office manager says: ‘Score overlap high = 3, some = 2, low = 1, add it to E(t), and rank them.’ What does that add that the Core does not give?
 
-____________________________________________________________
+______________________________________________________________________
 
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Core 3.2 says reentry depends on two things. Name them.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. Episode X: E(t) 7, low cue overlap. Episode Y: E(t) 3, high cue overlap. Can the Core order them? Why or why not?
 
-____________________________________________________________
+______________________________________________________________________
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you have data with a known rate."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 5 | Student Printout
+3. Which record shows delayed reentry under Core 3.2's definition? (a) A active in windows 1–9 without a break. (b) A in windows 1–3, not active in windows 4–20, A again in window 21. ______

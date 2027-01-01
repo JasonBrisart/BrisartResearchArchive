@@ -1,82 +1,73 @@
-# Lesson 23 Student Printout: A Job for This Game - Integrate
+# Lesson 23 Printout — Not Always the Lookout
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+> **For the adult.** The child does not read or write. A guess that uses what happened before still gets the cloud card; today's job is what today's game shows (eye card). Job badges (classroom convention): "The badge is for this game. When the bell rings 3 times, the game is over and badges go back in the basket."
 
-## What I think before the lesson
+## New templates
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+**"Last games" strip:** a strip of two or three small boxes, each with a tiny bell drawn above it (each game ended with the bell). **Today box:** one larger box beside it, split into guess · shape card · what happened.
 
-## Words I need today
+**New badges:** **lookout** (a telescope) · **ship-steerer** (a ship's wheel) · **bun-seller** (a bun on a plate) · **sand-carrier** (a bucket full of sand). New for the bakery game: **baker** (a chef's hat). Reuse **digger**, **racer**, **starter**, and for the opening problem **tent-builder** and **astronaut** (Lessons 21–22).
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Pip's two games
 
-## Follow-along notes
+**Pictures:** camping game, space game. **Badges:** tent-builder, astronaut.
+"In the camping game Pip pegged the tent. In the space game Pip climbed into the rocket. Put Pip's badges on the games. In how many games was Pip the astronaut?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "A guess can use what happened before. It is still a guess. Today's game shows today's job."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the pirate ship
 
-## Guided practice
+| Last game 1 | Last game 2 | Last game 3 |
+|---|---|---|
+| Tavi: lookout | Tavi: lookout | Tavi: lookout |
 
+| Today: guess | Same or different | Today: what happened |
+|---|---|---|
+| Momo's yellow cloud on the lookout badge — "I think Tavi will be the lookout again." | different ⚪🔺 | eye on the ship-steerer badge — "Today I want to steer the ship." |
 
+"Tavi was the lookout in the last 3 games. Today he steers."
 
-### Example one
+## Practice — the bakery game (together)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Last game 1 | Last game 2 |
+|---|---|
+| Pip: bun-seller | Pip: bun-seller |
 
-### Example two : this one is different
+| Today: guess | Same or different | Today: what happened |
+|---|---|---|
+| [Rosa's pink cloud] — "I think Pip will sell the buns again." | [card] | [eye card] — "Today I want to bake." |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — the sandbox game
 
-## My own work
+| Last game 1 | Last game 2 |
+|---|---|
+| [badge] | [badge] |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Today: guess | Same or different | Today: what happened |
+|---|---|---|
+| [Tavi's green cloud] — "I think Rosa will dig again." | [card] | [eye card] — "Today I want to carry the sand." |
 
-### My work is complete when
+Badges: digger (two), sand-carrier.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Exit ticket — the pond race
 
-## Compare with a partner
+| Last game 1 | Last game 2 |
+|---|---|
+| Pip: racer | Pip: racer |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Today: guess | Today: what happened |
+|---|---|
+| [Momo's yellow cloud] — "I think Pip will race again." | [eye card] — "Today I want to say Go!" |
 
-## What my work showed
+"Does Pip have to be the racer?"
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: last games ____ cloud ____ eye ____ shape card ____ said the revised sentence ____
+> Exit ticket: cloud ____ eye ____ "does not have to" ____
+> What the child said: ________________________________

@@ -1,214 +1,91 @@
-# Lesson 23 Student Printout — The Audited Claim
+# Lesson 23 Printout — Conditions the Core States
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Part A.** Three sentences from the Larkfield Library laptop-loan sheet:
 
----
+(1) ‘Laptops can be borrowed only by members with a library card.’
+(2) ‘Most laptops come back within a week.’
+(3) ‘We keep the laptops on the second shelf behind the desk.’
 
-## Today's question
+Which says *when the rule applies at all*? ______ Which says *what the library expects to happen*? ______ Which is *an arrangement the library chose*? ______
 
-**The Audited Claim: students produce a claim with evidence, assumptions, and limits?**
+## Key idea
 
-## What I think before the lesson
+- **stated condition** — A condition the Core itself says must hold for its account, or one of its notions, to apply.
+- **prediction** — what the Core says it *expects to happen* once its account applies (‘is expected to’).
+- **classroom convention** — a rule this course made so that records can be read; always labelled ‘classroom convention, not a manuscript value’.
 
-Answer this **before** your teacher explains anything.
+**Two sorting questions**
+1. Whose words are these? Ours → **classroom convention**.
+2. If they are the Core's: do they say *when the account (or one of its notions) applies* → **stated condition**; or *what is expected to happen once it applies* → **prediction**?
 
-My first answer to today's question:
+Decide by what the sentence does, not by one word. A prediction can begin with ‘When’.
 
-____________________________________________________________
+The Core states its conditions in words, never in numbers. Core 3.1 names the three regimes and what defines them but gives no numbers, so every number on our rule card is a classroom convention.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Part B — fully worked.**
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Some claims survive. Some collapse entirely."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A five-part claim audited and repaired.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A claim whose limits name what the method could not detect.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A four-part claim with the limits omitted.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-part audited claim, swapped for audit and repaired.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Whose words? | When it applies, or what is expected? | Sort |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| **1.** "TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop." (Core 3.4) | the Core's | when it applies (‘applies only where’) | **stated condition** |
+| **2.** "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations." (Core 4.1) | the Core's | what is expected (‘the model is expected to’) — the ‘When’ does not make it a condition | **prediction** |
+| **3.** ‘A record shows escalation only if E(t) rises by 2 or more.’ | ours (the rule card) | — | **classroom convention** |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Part C — partly completed.**
 
-____________________________________________________________
+| Card | Whose words? | When it applies, or what is expected? | Sort |
+|---|---|---|---|
+| **4.** "For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle." (Core 3.3) | the Core's | | |
+| **5.** "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure." (Core 4.2) | | what is expected | |
+| **6.** "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior. Where neither of these remains visible, the notion loses its interpretive footing within the present account." (Core 5.1) | | | |
+| **7.** ‘E(t) is coded from 0 (no affective intensity) to 10 (very high).’ | | | |
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Frame:
 
-____________________________________________________________
+> Whose words? ______. If the Core's: does it say when the account applies, or what is expected? ______. So it is a ______.
 
-### My work is complete when
+Card 6 is about one *notion* inside the account (simulation strength), not the whole account. The definition of stated condition covers both.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
+**Part D.**
 
-My partner's idea:
+**(1) Sort cards 8–10.**
 
-____________________________________________________________
+| Card | Sort | Reason |
+|---|---|---|
+| **8.** "Such differences remain meaningful only if the same underlying content and affective tendencies can still be followed with reasonable consistency." (Core 5.3) *(‘Such differences’: differences in how readily simulations persist, how quickly they fade, and how strongly contradiction redirects them.)* | | |
+| **9.** ‘Sample a record every 4 windows.’ | | |
+| **10.** ‘A record needs at least 4 windows after its first contradiction before it can be classified.’ | | |
 
-The strongest difference between our answers:
+**(2) Write.**
 
-____________________________________________________________
+(a) Before any regime label is given, which stated condition from cards 1–10 must a record meet? Quote it with its section, and say which columns of our record layout (Window, Input(t), Sim(t), Match, E(t)) answer to it.
 
-One question we still have:
+______________________________________________
 
-____________________________________________________________
+______________________________________________
 
-## What my work showed
+(b) Why does the classroom need conventions at all, when the Core states its own conditions?
 
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Sort each card and give the reason in a few words.
 
-____________________________________________________________
+1. "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely." (Core 2.1) ______
 
-2. Give one example of your own.
+2. ‘After a contradiction, look at the next window only to decide kept, revised or let go.’ ______
 
-____________________________________________________________
+3. In one sentence: what is the difference between a stated condition and a prediction?
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year the equations arrive and all of this gets written down precisely."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 23 | Student Printout
+______________________________________________

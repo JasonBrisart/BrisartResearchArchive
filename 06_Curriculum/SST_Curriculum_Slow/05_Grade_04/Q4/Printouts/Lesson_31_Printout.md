@@ -1,83 +1,123 @@
-# Lesson 31 Student Printout: Cases SST Does Not Yet Resolve - Integrate
+# Lesson 31 Printout — Practice Final: Fox Lane Lunchtime Radio
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Where should an explanation stop?
+## Opening problem
 
-## What I think before the lesson
+(a) Ms Coll said, "Nice jingle." Arlo told Nia, "She said the jingle was the best part." Fair or changed?
 
-A fictional character behaves differently in two settings with no longitudinal or clinical information.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+(b) Show 1: the listener tally sheet is blank because nobody was at the door to count. What goes in the record?
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+(c) Nia expected: "Ten people will send a request." The record says: "The hall was full." Can these be compared?
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+______________________________________________
 
-## Worked example : we do this together
+## Key idea — how the final works
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- 50 points in 40 minutes. About 35 minutes are for writing.
+- Short labels are quick. Reasons take about a minute a point.
+- Every rule you need is printed in a box above the item.
+- Read the story first. Then the rule. Then answer.
+- Stuck? Put a dot in the margin. Move on. Come back.
 
-## Guided practice
+## Worked example
 
+> Nia slid the volume down. She said quietly, "Sorry!" She looked at Ms Coll. She spoke straight away.
 
+| Channel | Seen or heard |
+|---|---|
+| Words | "Sorry!" |
+| Voice | quiet |
+| Face | looked at Ms Coll |
+| Actions | slid the volume down |
+| Timing | spoke straight away |
 
-### Example one
+**Not a good answer:** "Show 4: +1, a good show." Use words, not signs: "more than expected by 1". "Good" is a judgement.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice paper — 15 points, 14 minutes
 
-### Example two : this one is different
+**The story.** Fox Lane School has a lunchtime radio show every Friday. Nia and Arlo are the DJs. Ms Coll is their adviser. Listeners put request cards in a box.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**1.** After Show 1, Ms Coll said to the DJs: "Great songs. The talking was too fast." *(3 points)*
 
-## My own work
+**Exact-words rule (classroom convention):** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
 
-Write a scope statement and identify evidence needed to examine stabilization. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Write **fair** or **changed**.
 
-### My work is complete when
+| Retelling | Fair or changed? |
+|---|---|
+| (a) Ms Coll said the songs were too fast. | |
+| (b) Ms Coll said the songs were great and the talking was too fast. | |
+| (c) Ms Coll said, "The show was too fast." | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**2.** Write **O** (observation) or **I** (interpretation). *(3 points)*
 
-## Compare with a partner
+**Camera-and-microphone test (classroom convention):** "If a camera and a microphone could have caught it, it is an observation."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Sentence | O or I? |
+|---|---|
+| (a) Nia was nervous on the microphone. | |
+| (b) On Show 2, Arlo spoke for 4 minutes before the first song. | |
+| (c) Ms Coll tapped her watch twice. | |
 
-## What my work showed
+**3.** The Show 3 request cards were thrown away before anyone counted them. *(2 points)*
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+**Not-recorded rule (classroom convention):** "When nobody recorded, write 'not recorded' — never 'no' or 0. Before reading a zero, ask: Could anyone respond? Was anyone recording?" Labels: response recorded · no response when people could respond · nobody could respond · not recorded.
 
-## Check myself
+Write the entry for Show 3: ______________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Why is it not 0? ______________________________________________
+
+**4.** On Monday Ms Coll told the DJs, "Pick songs nobody has played on the show before." On Show 2, Arlo played a song with only drums. Ms Coll raised her eyebrows and said, "Hmm, bold choice." Then she moved the song to the end of the list. *(3 points)*
+
+**Possible-meaning rule (classroom convention):** "Every possible meaning needs a 'because' that points to a clue in the story."
+
+Write two different meanings of "Hmm, bold choice", each with a clue.
+
+Meaning A: ______________________ because ______________________
+
+Meaning B: ______________________ because ______________________
+
+**5.** Nia wrote down how many request cards she expected for each show. *(4 points)*
+
+**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
+**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n". A match has no gap. No plus or minus signs.
+
+| Show | Expected | Recorded | Label | Gap (if any) |
+|---|---|---|---|---|
+| 1 | 6 | 4 | | |
+| 2 | 6 | 6 | | |
+| 3 | 8 | not recorded | | |
+| 4 | 8 | 9 | | |
+
+## Error analysis (Discussion)
+
+More of the Fox Lane story:
+
+> After Show 2, Ms Coll said to Arlo, "Keep the talking short." The next week, the show was cut from 20 minutes to 15 minutes. On Show 3, Arlo talked for 2 minutes before the first song.
+
+Which idea did each answer miss?
+
+1. "Show 3: 0 requests, so listeners didn't like the show." ______________________
+2. "'Hmm, bold choice' means Ms Coll hated the song." ______________________
+3. "Show 4 was 1 fewer than expected." ______________________
+4. "Arlo shortened his talk because Ms Coll told him to." ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. How many points is the final, and how long? ______________________
+2. Where on the final do you find the rule an item needs? ______________________
 
-## Carry forward
+---
 
-“We can now distinguish ____. Next we need to know ____.”
+**Answers for items 1–3 — fold this strip under. Open it only when your teacher says.**
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+- **1.** (a) changed (L1) · (b) fair (L1) · (c) changed (L1)
+- **2.** (a) I (L3) · (b) O (L3) · (c) O (L3)
+- **3.** not recorded (L5) · nobody counted the cards, so we cannot say 0; 0 would mean they were counted and there were none (L5)

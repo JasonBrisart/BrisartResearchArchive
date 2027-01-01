@@ -1,79 +1,32 @@
-# Lesson 3 Homework — The Inheritance Column
+# Lesson 3 Homework — Una's Hopscotch
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 3 — The Inheritance Column · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lou, a fictional pupil, wrote this trace of Una playing hopscotch in the Fernhill Primary playground. The grid has squares 1 to 8. You must hop over the square your stone is on.
 
-Name: ______________________   Date set: ________   Due: ________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | her stone lands on square 5 | you must hop over the square with the stone | she must hop over 5 | My stone is on 5 — I have to hop over 5. |
+| 2 | my stone is on 5 | she hops 1, 2, 3, 4 and jumps from 4 to 6 | ? (the story does not say) | she will hop on to 7 and 8 | Jumped from 4 to 6, over the stone — now 7 and 8. |
+| 3 | the last moment | she wobbles on 7 and her other foot nearly touches the ground | a foot down means you are out | she might be out | Wobbling on 7 — if my foot touches, I'm out. |
+| 4 | scared | she steadies herself and lands on 8 | ? (the story does not say) | she will turn round and pick up the stone on the way back | Steady on 8 — turn round and pick up the stone on 5 on the way back. |
+| 5 | steady on 8 | standing on 6, she bends and picks up the stone from 5 | ? (the story does not say) | she will hop out to the start | Got the stone from 6 — hop out home. |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Write **specific** or **generic** for each Handed on entry (½ point each).
 
-Write the sentence Lesson 3 ended on, from memory:
+Row 2 "my stone is on 5": ________ · Row 3 "the last moment": ________ · Row 4 "scared": ________ · Row 5 "steady on 8": ________
 
-> "The inheritance column is the trace."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Choose one generic entry. Rewrite it as a specific entry, using words from the Right now of the row above.
 
-____________________________________________________________
+Row ___ : ______________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+The story might say Una was scared. Explain why "scared" is still not a good Handed on entry.
 
-Trace one real episode across four moments; only the inheritance column is checked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** rows two to four inherit specific content from the row above
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **The Chain**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

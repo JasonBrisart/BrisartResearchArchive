@@ -1,37 +1,45 @@
-# Lesson 9 Homework: Match, Mismatch, or Insufficient Information - Record
+# Lesson 9 Homework — The Model Boat Regatta Notes
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Coldwater Pond Model Boat Regatta had a judge who wrote notes, and a volunteer who took numbered photos. Use only what is written below.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Judge's notes**
 
-## 1. Recall *(1 point)*
+(a) The dragon boat stayed on the water for 11 minutes.
+(b) The crowd loved the dragon boat.
+(c) The tug boat's rudder snapped at 2:15 pm.
+(d) The judges were unfair to the tug boat.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Photo log**
 
-## 2. The task *(2 points)*
-
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Photo | What it shows |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | Dragon boat on the water, clock on the tent reads 1:04 pm |
+| 2 | Dragon boat reaching the jetty, clock reads 1:15 pm |
+| 3 | About 30 people standing on the bank beside the dragon boat; several are holding up phones to take photos |
+| 4 | Tug boat drifting, broken rudder, clock reads 2:15 pm |
+| 5 | Results board: tug boat placed fourth; judges' score sheet shows 6, 7, 6 |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 1 (2 points)
 
+Mark each of the judge's notes O (observation) or I (interpretation).
+
+(a) ___ (b) ___ (c) ___ (d) ___
+
+## Task 2 (2 points)
+
+Rewrite (b) and (d) as observations. Use only what the photo log shows, and give the photo number.
+
+(b) ______________________________________________ (photo ___)
+
+(d) ______________________________________________ (photo ___)
+
+## Task 3 (1 point)
+
+Suppose the photo log had a sound clip in which 20 people say "I love the dragon boat!" Would the judge's sentence (b) then be an observation? Write the observation the record would then contain, and say whether (b) itself changes.
+
+______________________________________________
+
+______________________________________________

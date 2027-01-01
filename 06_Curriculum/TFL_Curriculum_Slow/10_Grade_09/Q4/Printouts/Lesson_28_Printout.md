@@ -1,214 +1,81 @@
-# Lesson 28 Student Printout — Defending Under Challenge
+# Lesson 28 Printout — Answering a Challenge
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Notice.** The 8:05 ferry always leaves on time.
+> **Challenge.** It left late on two mornings last month.
 
----
-
-## Today's question
-
-**Defending Under Challenge: students defend a structural argument against classmates?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Good arguments cost things honestly. Weak ones assert."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence answering the cost challenge directly.
-
-| Step | What I write |
+| Reply | Answers the point? (yes / no) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (i) ‘The 8:05 always leaves on time.’ | |
+| (ii) ‘Both late mornings had harbour fog warnings; on every morning without a warning it left on time.’ | |
+| (iii) ‘True. The notice should say it leaves on time on mornings without a fog warning.’ | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+An **engaging response** is a reply to a challenge that answers the specific point raised.
+- **Restating** repeats the original claim without touching the point. It never answers.
+- **Conceding and bounding** accepts the point and narrows the conclusion to what survives.
 
-## Guided practice
+Two steps: **underline the point** → **reply to that point** (defend it, or concede and bound).
 
-### Example one
+## Worked example — a challenge to Cass's argument
 
-The case: A defence conceding a point and narrowing the argument.
+Cass's argument: dropping the rounding step at release (so `Sim(t+1)` = F(t) to one decimal) changes only a classroom convention, so it is permitted and costs no testability.
 
-What was there before: ____________________________________________________________
+Challenge: ‘Without rounding, `Sim(t)` can take values like 6.6, which <u>the 0–10 coding scale was never meant to hold</u>.’
 
-What happened: ____________________________________________________________
+| Reply | Type | Why |
+|---|---|---|
+| ‘Rounding is a classroom convention, not a Core rule, so dropping it is allowed.’ | Restating | Does not touch the scale point. |
+| ‘The 0–10 scale is a classroom convention too (C1), and F(t) already takes one-decimal values such as 4.6 on it. A `Sim(t)` of 6.6 is a point on the same scale, read the same way.’ | Engaging | Answers the scale point with a fact about the scale. |
+| ‘Agreed: our coders write `Sim(1)` only as whole numbers. My conclusion holds only if the scale is re-stated to allow one decimal for `Sim(t)`.’ | Conceding and bounding | Accepts the point and narrows the claim. |
 
-How they relate: ____________________________________________________________
+**Not engaging:** to a challenge about *content* (C1 below), a reply about how big the gap in F is answers a different point.
 
-### Example two — this one is different
+## Practice — Ola's argument
 
-The case: A defence restating the original position.
+> (1) Start every trace at `Sim(1)` = 5, the middle of the 0–10 scale, instead of coding `Sim(1)` from the case; the weights, θ and rules T1–T3 are unchanged. (2) The Core gives no starting value: no passage says how the first simulation of a run is coded, and Core 4.6 says the account "does not fix a single observational scheme". (3) Permitted: a starting code fixed before the run sits at the level of "coding labels" (Core 4.6); no Core 3.4 defining condition is removed. (4) No cost to testability: a coder can no longer pick a start that suits the record, and the start washes out at the first release anyway. (5) Under the course conventions, a fixed start of 5 is a permitted adaptation that costs no testability.
 
-Is this an example of today's idea?    YES  /  NO
+Tegan (invented) waits below the Harbour Town swing bridge for it to open (0 = "the bridge is certainly not opening now", 10 = "the bridge is certainly opening now"). The case says she expects it to open within a minute, coded `Sim(1)` = 8. Weights (0.5, 0.3, 0.2), θ = 5 (classroom conventions, not manuscript values).
 
-What is missing:
+| Cycle | `Input(t)` | `Minfo(t)` | `E(t)` | F, coded start 8 | `Sim(t+1)` | F, fixed start 5 | `Sim(t+1)` |
+|---|---|---|---|---|---|---|---|
+| 1 | 3 | 5 | 7 | 4.6 | 8 (persist) | 4.0 | 5 (persist) |
+| 2 | 5 | 6 | 3 | 5.9 | 6 (release) | 5.3 | 5 (release) |
+| 3 | 7 | 6 | 6 | 6.5 | 6 (persist) | 6.3 | 5 (persist) |
+| 4 | 8 | 7 | 2 | 7.3 | — | 7.1 | — |
 
-____________________________________________________________
+**Challenge cards**
+- **C1.** ‘Core 4.6 does not permit eliminating "content-identifiable simulation". A start of 5 for every case no longer says what anyone expects.’
+- **C2.** ‘The start does not wash out. In Tegan's trace, the coded start 8 ends at F = 7.3 and the fixed start 5 at 7.1.’
+- **C3.** ‘`Sim(t)` is a declared variable. Core 4.6 lists "coding labels" and "parameter values", not setting a variable's first value.’
+- **C4.** ‘A start of 5 is just as much a choice as a coded start; you have only moved the choice from the coder to whoever wrote the rule.’
+- **C5.** ‘If every trace starts at 5, the first cycle no longer tells two cases apart.’
 
-What would have to change for it to count:
+| Reply | To | Text | Type | One-line reason |
+|---|---|---|---|---|
+| R1 | C1 | ‘What the simulation is about stays identified: on Tegan's scale, 5 means "the bridge is as likely to open now as not". The rule fixes how strong the expectation starts, not what it is an expectation of.’ | | |
+| R2 | C1 | ‘Fixing the start is a coding label, which Core 4.6 permits.’ | | |
+| R3 | C2 | ‘Agreed: here the start still changes the final F by 0.2. I withdraw "washes out" from part 4; part 4 now says only that a fixed start removes a value a coder could choose after seeing the record.’ | | |
+| R4 | C2 | ‘The gap shrinks from 0.6 to 0.2 after the release and comes from 5.9 rounding up to 6. Both runs are fixed before any record is seen, so a record can contradict either; a difference between two runs is not a cost to testability.’ | | |
+| R5 | C3 | ‘Core 4.6 permits coding labels, and fixing a start is coding.’ | | |
+| R6 | C3 | ‘The course's 0–10 values are codes it chose (C1); fixing the first one is a coding choice made before the run. Even on a narrow reading of "coding labels", the change removes nothing on Core 4.6's not-permitted list, and silence is not prohibition.’ | | |
 
-____________________________________________________________
+## On your own — reply to C4 and C5
 
-## My own work
-
-**Instructions.** Each student answers three written challenges to their argument.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| | C4 | C5 |
+|---|---|---|
+| The point (underlined phrase) | | |
+| Type of reply I chose | | |
+| My reply | | |
+| Check: does my reply mention the point? | ☐ yes | ☐ yes |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If it cannot survive this room, it will not survive anywhere."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 28 | Student Printout
+1. Challenge: ‘Your trace used θ = 5, but the Core gives no threshold value.’ Reply: ‘Correct — θ = 5 is a classroom convention; my conclusion is stated for θ = 5 only.’ Type: ______________
+2. Same challenge. Reply: ‘The Core names a persistence threshold in 2.5, so my trace follows the Core.’ Type and why: ______________
+3. Define engaging response: ______________________________________________________

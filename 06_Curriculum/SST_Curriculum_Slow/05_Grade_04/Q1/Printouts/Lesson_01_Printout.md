@@ -1,83 +1,93 @@
-# Lesson 1 Student Printout: Record What Happened - Record
+# Lesson 1 Printout — What Was Said, Word for Word
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+> At the Saturday pottery class, Ana is the glaze helper. She told Ben, "Dip it twice, not three times." Ben dipped his bowl twice.
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+(a) What is Ana's role, and where? ______________________________
 
-## Words I need today
+(b) What did Ana say? ______________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+(c) Does the story tell us if Ben liked the advice? ______________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Exact words:** the words a character said or wrote, copied with nothing added, left out or changed, inside quotation marks.
+- **Retelling:** saying what someone said in other words. A fair retelling keeps the same meaning.
+- **Exact-words rule (classroom convention):** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
 
-## Worked example : we do this together
+Check a retelling with three questions:
+1. Did it **add** anything?
+2. Did it **leave out** anything?
+3. Did it **change** anything?
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Three "no" answers: **fair**. One "yes": **changed**.
 
-## Guided practice
+## Worked example
 
+*The Pebble Bay Post* is Room 4B's class newspaper. Theo is a reporter. Mr Lindqvist is the teacher who helps the team. He wrote this on Theo's first draft of "The Lost Lunchbox Mystery":
 
+> "The beginning is long. The ending made me laugh."
 
-### Example one
+| Retelling | Added? | Left out? | Changed? | Fair or changed |
+|---|---|---|---|---|
+| (a) He said my story was too long. | yes: "too" | yes: the laugh | yes: "beginning" became "my story" | changed |
+| (b) He said the beginning is long and the ending made him laugh. | no | no | no | fair |
+| (c) He loved it. | yes: "loved" | yes: all his words | — | changed |
+| (d) He said the ending is long. | no | yes: the laugh | yes: "beginning" became "ending" | changed |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not fair either:** Mr Lindqvist wrote, "The beginning is long."
+The words are exact. But half is missing. Copy the whole comment.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Rosa is the editor. She wrote this note on Juniper's crossword for Issue 2:
 
-## My own work
+> "Clue 7 has two answers. The grid is neat. Can you fix clue 7 by Thursday?"
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Retelling | Added? | Left out? | Changed? | Fair or changed |
+|---|---|---|---|---|
+| (a) Rosa said clue 7 has two answers, the grid is neat, and she asked Juniper to fix clue 7 by Thursday. | | | | |
+| (b) Rosa said, "Clue 7 is wrong." | | | | |
+| (c) Rosa said the crossword is messy. | | | | |
+| (d) Rosa asked Juniper to fix clue 7. | | | | |
 
-### My work is complete when
+Sentence starter: It is changed because it ______ (adds / leaves out / changes) ______.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Theo asked Ms Varga, the school office manager, for an interview. She said:
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+> "Yes, you can interview me. Come on Wednesday at lunch. Bring your questions on paper."
 
-## What my work showed
+Theo's friends retold it. Write **fair** or **changed**. If changed, say what changed.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(a) She said I can interview her on Wednesday at lunch and I should bring my questions on paper.
 
-## Check myself
+______________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(b) Ms Varga said, "Come any day."
+
+______________________________
+
+(c) She said she was too busy.
+
+______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Mr Lindqvist told Felix, the photographer: "Your photo is sharp. Put the date on the back."
 
-## Carry forward
+1. Retelling: *He said to put the date on the back.* Fair or changed? If changed, what changed?
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________
 
-## After this lesson, I can
+2. Circle the sentence that uses quotation marks the right way.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+(A) Mr Lindqvist said, "Your photo is great."
+
+(B) Mr Lindqvist said, "Your photo is sharp."

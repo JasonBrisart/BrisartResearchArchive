@@ -1,210 +1,72 @@
-# Lesson 23 Student Printout — Sorting What Stuck
+# Lesson 23 Printout — Change Only One Thing
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child sorts change cards, circles, points or says (the adult writes spoken answers word for word).
 
----
+The rule for a change that shows is a classroom tool, not part of the manuscripts.
 
-## Today's question
+## Opening problem
 
-**Sorting What Stuck: students separate expectations that stayed from those that faded?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The wrong ones are the ones we can see."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A wrong expectation in the stuck column.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| The plate of apples is always on the red mat. We move the plate to the blue mat **and** put pears on it. Bruno jumps. Do we know he expected the red mat? | Says yes or no, and why. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A change **shows** an expectation when:
 
-## Guided practice
+1. the puppet would be surprised by it if it expected that thing (break test), and
+2. it changes **only that one thing**.
 
-### Example one
+Three strips: **No surprise** · **Surprise, but cannot tell why** · **Surprise that shows**
 
-The case: A right expectation in the faded column.
+## Worked example — Bruno's snack table
 
-What was there before: ____________________________________________________________
+Does Bruno expect the plate to be on the red mat?
 
-What happened: ____________________________________________________________
+| Change | Sort |
+|---|---|
+| A. Leave everything as it is. | No surprise |
+| B. Turn the plate round. | No surprise |
+| C. Move the plate of apples to the blue mat. | **Surprise that shows** |
+| D. Move the plate to the blue mat and put pears on it. | Surprise, but cannot tell why |
 
-How they relate: ____________________________________________________________
+## Practice — Mr Fennel's shop bell
 
-### Example two — this one is different
+Does Mr Fennel expect the bell to ring when the shop door opens?
 
-The case: A sort where every item is both right and stuck.
+| Change | Sort |
+|---|---|
+| (a) Take the bell off, then open the door. | |
+| (b) Open the door as usual. | |
+| (c) Take the bell off and paint the door blue, then open the door. | |
+| (d) Put a new doormat outside. | |
 
-Is this an example of today's idea?    YES  /  NO
+## On your own — Pip's toy train
 
-What is missing:
+Does Pip expect the train to come out of the far end of the tunnel?
 
-____________________________________________________________
+| Change | |
+|---|---|
+| A. Leave the train track as it is. | |
+| B. Paint the tunnel green. | |
+| C. Stop the train inside the tunnel and switch off the room lights. | |
+| D. Stop the train inside the tunnel. | |
 
-What would have to change for it to count:
+| Adult reads | Child does |
+|---|---|
+| Which change would show it? | Circles **A** · **B** · **C** · **D** |
+| Why can't C show it? | Says why. |
+| "If Pip is surprised by ___, it shows he expected ___." | Says it. |
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Two-column sort of six real expectations, each marked R or W.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It stuck because it mattered."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 23 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| Does Lulu expect her coat to be on her peg? (a) Hide her coat. (b) Hide her coat and swap the name card on her peg. (c) Leave everything as it is. 1. Which change would show it? | Points: **a** / **b** / **c** |
+| 2. Why not (b)? | Says why. |

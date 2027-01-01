@@ -1,228 +1,81 @@
-# Lesson 3 Student Printout — Measuring Sim(t)
+# Lesson 3 Printout — What a Report Can Carry
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the end of a Lantern session, L11 told Tomas: "I stopped expecting red 7 after round 2."
 
----
+| Round | Stake | Pre-card rating (0–10) | Written prediction | Blur | Readings offered | Reading chosen |
+|---|---|---|---|---|---|---|
+| 1 | high (5) | 7 | red 7 | 3 | red 7 / red 1 | red 7 |
+| 2 | high (5) | 7 | red 7 | 3 | red 7 / blue 7 | red 7 |
+| 3 | high (5) | 6 | red 7 | 6 | red 1 / gold 1 | red 1 |
+| 4 | high (5) | 6 | red 7 | 6 | red 7 / blue 7 | red 7 |
+| 5 | high (5) | 7 | red 7 | 6 | red 4 / green 4 | red 4 |
+| 6 | high (5) | 6 | red 7 | 6 | red 7 / gold 7 | red 7 |
+| 7 | low (1) | 3 | blue 3 | 6 | blue 3 / blue 8 | blue 8 |
+| 8 | low (1) | 2 | blue 3 | 6 | green 3 / blue 3 | blue 3 |
 
-## Today's question
+Pre-card rating: "how much this round matters", collected after the stake is shown and before the card appears.
 
-**Measuring Sim(t): students design a contamination-resistant capture of simulation content?**
+What was L11 expecting in rounds 3–6? Which record do you trust, and why?
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-My first answer to today's question:
+Core 5.2: "The framework becomes easier to read when subjective report, ambiguity-sensitive behavior, and some correlate of affective intensity can be considered together, even though no single observational arrangement is fixed here."
 
-____________________________________________________________
+- **Leading prompt** — a question that suggests the answer the researcher hopes for.
+- **Retrospective report** — a report about an earlier moment collected after that moment has passed.
+- **Triangulation** — reading report, ambiguity-sensitive behaviour and a correlate of intensity together, so that no one of them carries the interpretation alone (Core 5.2).
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Prompt A (end of each round): "You were still expecting red 7, weren't you?"
+Leading: names the card and invites "yes"; unsure participants tend to agree, inflating the recurrence we want to measure. Rewrite (before the card appears): "Write the card you expect next."
 
-Why:
+**Non-example.** Prompt C: "Describe how you are feeling." Produces no colour or number to code; mood is not the expected content (Sim(t)); not tied to a round or the stake.
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+**Part 1.**
 
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most first maps come back heavily marked. That is the intended result."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A protocol with the exact prompt written out.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A worked example of a response the rule cannot score.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A protocol describing the prompt rather than stating it.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a Sim(t) protocol with a verbatim prompt, timing, scoring rule, and three worked examples.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Prompt | Flaw or "acceptable" | Reason | Rewrite if flawed |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| B. At the end of the session: "What were you expecting in round 3?" | | | |
+| D. Before each card appears: "Write the card you expect next." | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Part 2.** Triangulate L11, rounds 3–6.
 
-____________________________________________________________
+| Record | What it shows for rounds 3–6 | When it was collected |
+|---|---|---|
+| Written predictions | | |
+| Reading chosen (ambiguity-sensitive behaviour) | | |
+| Pre-card rating (correlate of intensity) | | |
+| End-of-session report | | |
 
-____________________________________________________________
+Conclusion (what the records show, and what we do not know):
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own
 
-____________________________________________________________
+Dr Fenwick's draft procedure:
 
-### My work is complete when
+1. The stake is shown.
+2. Tomas asks: "Still going with red?" and the participant writes a prediction.
+3. The card appears blurred; the participant picks a reading; the card is shown clearly.
+4. Tomas, who knows the study expects more repeats in high-stake rounds, codes the predictions from a sheet that shows the stake column.
+5. At the end of the session, participants rate how much each round mattered, 0–10.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Step | Problem | Fix |
+|---|---|---|
+| | | |
+| | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The unscoreable example is the one everybody omits."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 3 | Student Printout
+1. Name the flaw: at the end of a session, "Did the high-stake rounds make you stick with your guesses?"
+2. Rewrite it as an acceptable prompt for one round.
+3. Name the three things Core 5.2 says to read together.

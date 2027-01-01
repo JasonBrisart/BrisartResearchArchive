@@ -1,228 +1,104 @@
-# Session 16 Student Printout — The Executability Test
+# Session 16 Printout — Six Predictions, One Error Rate
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 3** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check and opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Preparation question.** Number the six predictions in Core 4.1 and 4.2 and decide whether they form one family.
 
----
-
-## Today's question
-
-**The Executability Test: students test the whole design by external execution?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "A revision without a log is a rewrite."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A question list from a reader outside the project's topic.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A design revised after eight questions were returned.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A design tested by a collaborator who knows the project.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Exchange complete designs, attempt execution, and return full question lists.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Section | Bullet heading | One family, two, or six? Why? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| P1 | Core 4.1 | Persistence | |
+| P2 | Core 4.1 | Bias under ambiguity | |
+| P3 | Core 4.1 | Resolution through contradiction | |
+| P4 | Core 4.2 | Retrieval bias | |
+| P5 | Core 4.2 | Simulation constraint | |
+| P6 | Core 4.2 | Belief-consistent interpretation | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Opening problem.** If none of WV-6's six effects existed, and each test used α = .05, how likely is at least one significant result? (Assume independent tests.) ______
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+- **Familywise error rate** — the probability of at least one false positive across a declared family of tests.
+- **Family** — the prespecified set of tests over which error is controlled.
+- **Holm procedure** — sort p-values ascending; compare the i-th smallest with α/(m − i + 1); reject until the first failure, then stop.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Convention 12 (Holm): α = .05; the family is the set of tests declared in the preregistration.
 
-____________________________________________________________
+Bonferroni: every p-value against α/m. Familywise error rate for m independent tests with all nulls true, unadjusted: 1 − (1 − α)^m.
 
-### My work is complete when
+**Holm rungs** (α = .05):
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| m | Rung 1 | Rung 2 | Rung 3 | Rung 4 | Rung 5 | Rung 6 |
+|---|---|---|---|---|---|---|
+| 3 | .0167 | .025 | .05 | | | |
+| 4 | .0125 | .0167 | .025 | .05 | | |
+| 5 | .01 | .0125 | .0167 | .025 | .05 | |
+| 6 | .0083 | .01 | .0125 | .0167 | .025 | .05 |
 
-## Compare with a partner
+## Results WV-6 (Dr Priya Saltmarsh, Corrie Vale Lab; invented)
 
-My partner's idea:
+One Weather Vane session; the preregistration declared all six predictions as one family, Holm at α = .05.
 
-____________________________________________________________
+| # | Core bullet | Operation in WV-6 | p |
+|---|---|---|---|
+| P1 | 4.1 Persistence | stakes (10 vs 1 point) on persistence run, flicker fixed | .004 |
+| P2 | 4.1 Bias under ambiguity | longer persistence runs → more later fast-flicker displays read toward the prediction (within-person slope) | .019 |
+| P3 | 4.1 Resolution through contradiction | after the vane settles opposite to the prediction, shorter persistence runs than after an uninformative ending | .041 |
+| P4 | 4.2 Retrieval bias | after a 'prevailing wind' block (most winds from the west), recall of earlier trials favours west-wind trials | .27 |
+| P5 | 4.2 Simulation constraint | under fast flicker after the prevailing-wind block, predictions shift toward west | .011 |
+| P6 | 4.2 Belief-consistent interpretation | after the prevailing-wind block, a brief contrary flicker leaves west predictions unchanged more often than a sustained one | .032 |
 
-The strongest difference between our answers:
+## Worked example
 
-____________________________________________________________
+| Rank i | Prediction | p | Holm threshold | Holm | Bonferroni (.0083) | Unadjusted (.05) |
+|---|---|---|---|---|---|---|
+| 1 | P1 | .004 | .0083 | reject | reject | reject |
+| 2 | P5 | .011 | .0100 | fail — stop | retain | reject |
+| 3 | P2 | .019 | .0125 | retain (stopped) | retain | reject |
+| 4 | P6 | .032 | .0167 | retain | retain | reject |
+| 5 | P3 | .041 | .0250 | retain | retain | reject |
+| 6 | P4 | .27 | .0500 | retain | retain | retain |
 
-One question we still have:
+Under the registered family: one prediction supported (P1). Unadjusted: five.
 
-____________________________________________________________
+**Non-example.** After seeing the p-values, the analyst writes: 'The 4.2 bullets concern belief, a different construct, so our family is the three 4.1 tests.' Holm within {.004, .019, .041} rejects all three. What has changed, and why does it matter? ______________________________________________
 
-## What my work showed
+## Practice — if WV-6 had declared two families
 
-My evidence showed:
+Suppose the preregistration had declared a Core 4.1 family (P1–P3) and a Core 4.2 family (P4–P6), each Holm at α = .05.
 
-____________________________________________________________
+| Family | Sorted p | Thresholds | Decisions |
+|---|---|---|---|
+| Core 4.1 (P1–P3) | | .0167, .025, .05 | |
+| Core 4.2 (P4–P6) | | .0167, .025, .05 | |
 
-The pattern I found was:
+1. What does each family's result license? ______________________________________________
+2. If all six effects were absent, what is the chance of at least one false positive somewhere in the report (independent families)? ______
+3. Which analysis does WV-6 report, and where may the other appear? ______________________________________________
 
-____________________________________________________________
+Starter: "The report may say that ___ was supported with familywise error controlled at ___ within ___."
 
-One result that did not fit was:
+## On your own — Results WV-6b (Corrie Vale Lab; invented)
 
-____________________________________________________________
+The same six predictions, tested on WV-6's delayed-probe outcome; registered as one family of six, Holm at α = .05. The results table lists eight tests:
 
-This supports the limited conclusion that:
+| Test | p |
+|---|---|
+| P1 Persistence | .001 |
+| P2 Bias under ambiguity | .010 |
+| P3 Resolution through contradiction | .046 |
+| P4 Retrieval bias | .31 |
+| P5 Simulation constraint | .006 |
+| P6 Belief-consistent interpretation | .024 |
+| Arousal manipulation check (high minus low) | .62 |
+| Stakes × baseline vane-reading accuracy (exploratory) | .03 |
 
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Which tests belong in the family, and why? (b) Holm, Bonferroni and unadjusted decisions. (c) The sentence the report may write.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The list is your grade on executability."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 16 | Student Printout
+1. A registered family of three has p = .012, .030 and .045. How many does Holm reject?
+2. Three independent tests at α = .05 each, all nulls true: the chance of at least one false positive?
+3. Give one reason the family must be declared before the data.

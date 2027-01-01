@@ -1,79 +1,22 @@
-# Lesson 13 Homework — Borderline Cases
+# Lesson 13 Homework — A Margin Note in ‘Harcourt Biology Notes’
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 13 — Borderline Cases · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+‘Harcourt Biology Notes’ is an invented revision textbook. Beside its chapter on memory, a margin note reads:
 
-Name: ______________________   Date set: ________   Due: ________
+> ‘TFL (Brisart): runs in the hippocampus and the cortex — see Exploratory 2.1–2.2.’
 
----
+Use the passages on your Lesson 13 printout (Exploratory 2.1 and 2.2 in full, Exploratory 5.0, Core 5.4) and the disclosure parts from Lesson 13.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 13 ended on, from memory:
+Quote what Exploratory 2.1 and Exploratory 2.2 actually say about the hippocampus and about where synthesis happens. Then say exactly what the margin note adds that neither section says.
 
-> "Borderline cases are decided by identifiability, not the clock."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the disclosure line the textbook should print instead of the note. It must name the internal tension with Exploratory 5.0 (quote the words) and say how the statements should be reported.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Resolve three borderline proposals by identifiability rather than duration.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student resolves at least two by identifiability
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Scope In Other Frameworks**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+In one sentence, with the passage, give the Core's position on where the loop runs.

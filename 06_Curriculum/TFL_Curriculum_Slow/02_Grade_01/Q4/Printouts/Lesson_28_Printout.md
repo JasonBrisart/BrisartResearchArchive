@@ -1,210 +1,66 @@
-# Lesson 28 Student Printout — Three Cycles
+# Lesson 28 Printout — Finding The Broken Join
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Three Cycles: students extend the chain to three cycles?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It does not stop."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Three cycles from one lunchtime, each starting from the last outcome.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Bruno's beanbag landed short of the bucket. Then Bruno said: 'Toss 2! I remember my bucket is red!' Is that what Bruno found out?" | Says yes or no, and what Bruno found out. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A join is **broken** when the Remember card does not come from the find-out of the round before.
 
-## Guided practice
+Walk the wool: start at a Find out box, go down to the next Remember box, and ask: "Is this what was found out?"
 
-### Example one
+Different words for the same find-out are **not** a broken join.
 
-The case: A student marks where the chain became hard to follow.
+## Worked example — Bruno's beanbag toss
 
-What was there before: ____________________________________________________________
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Toss 1 | The bucket is far away. | Last week he tossed a beanbag into a far bucket. | It will go in. | It lands short of the bucket. |
+| Toss 2 | Bruno takes two big steps closer. | ✂ His bucket is red. | It will go in. | It drops right in. |
+| Toss 3 | Bruno stays in the same closer spot. | Last toss, from this spot, it dropped right in. | It will go in again. | It drops right in again. |
 
-What happened: ____________________________________________________________
+Fix for toss 2's Remember box: "Last toss, from far away, it landed short."
 
-How they relate: ____________________________________________________________
+Not broken: "Last time, from here, it plopped straight into the bucket." Same find-out, other words.
 
-### Example two — this one is different
+## Practice (together) — Lulu's three puddle jumps
 
-The case: Three separate traces presented as a chain.
+| Adult reads | Child does |
+|---|---|
+| "Walk the wool with me. The find-out was ___. The next Remember card says ___. Same thing?" | Points along each join. Says "same" or "not the same". Says the fix. |
 
-Is this an example of today's idea?    YES  /  NO
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Jump 1 | The puddle is wide. | Last week she jumped over a wide puddle. | She will land on the far side. | She lands in the edge: splash! |
+| Jump 2 | Lulu takes a long run-up. | Last jump, she landed in the edge. | With a run-up, she will clear it. | She clears it. |
+| Jump 3 | Lulu takes a long run-up again. | Last summer she swam in the pond. | She will clear it. | She lands in the middle: big splash! |
 
-What is missing:
+## On your own — Tess's skittles
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Tess rolls a ball at the skittles three times. Circle the broken join. Say why it is broken. Then draw or say a Remember card that fixes it." | Circles. Says why (adult writes). Draws or says the fix. |
 
-What would have to change for it to count:
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Roll 1 | The skittles stand close together. | Last time, a hard roll knocked them all down. | They will all fall. | Two skittles stay standing. |
+| Roll 2 | Tess aims at the two that are left. | She had a go on the swing this morning. | Both will fall. | Both fall. |
+| Roll 3 | The skittles are set up again; Tess aims carefully. | Last roll, careful aiming knocked the skittles down. | They will all fall. | They all fall. |
 
-____________________________________________________________
+Why (adult writes): ______________________________
 
-## My own work
-
-**Instructions.** A three-cycle trace on one real episode, each cycle inheriting.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Fix: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The further you go, the harder it gets. That is real."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 28 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "In Bruno's chain, point to the broken join." | Points. |
+| 2. "'Last time it went a long way, right over the rug.' Broken or not broken?" | Says or circles: broken · not broken |

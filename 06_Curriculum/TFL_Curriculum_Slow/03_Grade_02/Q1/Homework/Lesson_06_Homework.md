@@ -1,79 +1,33 @@
-# Lesson 6 Homework — When One Is Wrong
+# Lesson 6 Homework — The Village Fête
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
-**Follows:** Lesson 6 — When One Is Wrong · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult: please read each card and task aloud. The child may answer aloud and you may write the words down. Our class rule, the check sort: "checked — it matched / checked — it did not match / not checked yet". To check is to find out what really happened. Not checked yet means we cannot find out yet, because the thing has not happened.
 
----
+> **Card A.** Granny Wren expects the jam stall will sell out by noon. *What happened:* every jar was sold by noon.
 
-## 1. Recall *(1 point)*
+> **Card B.** Mr Okafor sees that the blue team has more players and expects the blue team will win the tug-of-war. *What happened:* the red team won.
 
-Write the sentence Lesson 6 ended on, from memory:
+> **Card C.** Lottie expects next year's fête will have a donkey ride.
 
-> "Sometimes one is wrong. That is different from disagreeing."
+> **Card D.** Toby reads the poster, "Raffle drawn at 3 o'clock," and expects the raffle at 3 o'clock. *What happened:* the raffle was drawn at 3 o'clock.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (4 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three cases sorted: both reasonable, one falsified, or not yet checkable.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student sorts three cases correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Comparing With A Partner**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Put each card in a bin. Write the card letter in the right box." | Writes A, B, C and D in the boxes. |
 
-You may revise and resubmit this once.
+| Checked — it matched | Checked — it did not match | Not checked yet |
+|---|---|---|
+| | | |
+
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Mr Okafor's expectation did not match. Was it still reasonable? Why?" | Says yes or no and why. |
+
+______________________________________________

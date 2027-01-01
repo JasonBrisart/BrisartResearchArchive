@@ -1,214 +1,90 @@
-# Lesson 10 Student Printout — Where The Chain Came From
+# Lesson 10 Printout — Before The First Row
+**Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> The music stopped. Juno lunged for the blue chair — then pulled her hand back and dropped onto the green chair beside it. A boy grabbed the blue chair. It wobbled and tipped onto its side, and he landed on the library carpet. The librarian picked up the blue chair and carried it out of the game.
 
----
+Why did Juno pull her hand back from the blue chair? Where are the words? ______________________________
 
-## Today's question
+## Key idea
 
-**Where The Chain Came From: students extend a trace backwards past their first row?**
+- **before the trace:** what the first row starts from: something that happened before the first moment we wrote down.
+- **Our class rule (before the trace):** Row 1's Handed on comes from before the trace: write what the story says happened just before, or "? (the story does not say)".
+- If the story shows an earlier moment, add it as **row 0**. Then row 1's Handed on must be in row 0's Right now.
+- Row 1 is where we started writing. It is not where the character's chain started. Nothing starts from zero.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
+Juno's trace from the opening paragraph:
 
-My first answer to today's question:
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 0 | | | | | |
+| 1 | ? (the story does not say) | the music stops; the blue chair is nearest | ? (the story does not say) | ? (the story does not say) | The music's stopped — not the blue chair, I'll take the green one. |
+| 2 | I'll take the green one | a boy grabs the blue chair; it wobbles and tips onto its side | ? (the story does not say) | ? (the story does not say) | I'm on the green chair, and the blue chair has tipped over with the boy. |
+| 3 | the blue chair has tipped over | the librarian carries the blue chair out of the game | ? (the story does not say) | ? (the story does not say) | The tipped blue chair is out of the game now. |
 
-____________________________________________________________
+After we unfold: row 0 and row 1's new Handed on (copy from the board).
 
-____________________________________________________________
+Row 1's Handed on is now: ______________________________
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not a row 0:** "Juno remembers winning musical chairs at last year's library party." The story never says it — and a memory from last year would go in Remembers, not in a row 0.
 
-Why:
+## Practice
 
-____________________________________________________________
+Reuben feeding a lamb at Fernhill Farm's open day.
 
-## Words I need today
+> **Opening.** Reuben held the bottle still. The lamb stopped tugging and began to drink. "Now I can tip it up a bit," he thought.
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the lamb stops tugging and begins to drink | ? (the story does not say) | he can tip the bottle up a bit | It's drinking now — I can tip the bottle up a bit. |
 
-My own example: ____________________________________________________________
+Unfold and read Reuben's earlier paragraph. Start: "Just before row 1, the story says Reuben ___".
 
-**inherit** — what the new moment receives from the one before it.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 0 | | | | | |
 
-My own example: ____________________________________________________________
+Reuben's row 1 Handed on is now: ______________________________
 
-**chain** — a run of moments each beginning from the one before.
+## On your own
 
-My own example: ____________________________________________________________
+Juno, round 2. Read the opening. Write row 1's Handed on: ______________________________
 
+> **Opening.** The music stopped again. Juno was already sitting on the chair by the bookshelf before anyone else had moved.
 
-## Follow-along notes
+Now unfold and read the earlier paragraph. Write row 0, then row 1's new Handed on.
 
-Last lesson ended on this sentence: "Long chains get faint. Mark it rather than inventing it."
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 0 | | | | | |
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two rows added above the original start.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student realising the chain extends past their earliest memory.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that nothing preceded row one.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Add two rows above the original first row, working backwards.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Row 1's Handed on is now: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*A story opens: "The kettle clicked off. The caretaker of the village hall reached for the teapot."*
 
-____________________________________________________________
+1. What goes in row 1's Handed on? ______________________
+2. Does that mean nothing was handed on to the caretaker's first moment? ______________________
+3. An earlier sentence turns up: "The caretaker had filled the kettle and put out the big brown teapot for the choir." Write row 1's Handed on now. ______________________
 
-2. Give one example of your own.
+- - - - - - - - - - - - - - - - fold here - - - - - - - - - - - - - - - -
 
-____________________________________________________________
+## Earlier paragraphs (keep folded until your teacher says)
 
-3. Somebody says: "The loop starts over each time" What would you tell them?
+**Juno, round 1, earlier:**
 
-____________________________________________________________
+> Before the music stopped, Juno had been walking round the chairs with the others. Each time she passed the blue chair, she saw its back leg wobble when someone brushed against it. "If anyone sits on that fast, it'll tip," she thought.
 
-____________________________________________________________
+**Reuben, earlier:**
 
-## Carry forward
+> The lamb tugged so hard at the bottle that milk splashed out. "If I hold it still, it'll drink properly," Reuben thought.
 
-> "Your trace has a beginning. The chain does not."
+**Juno, round 2, earlier:**
 
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 10 | Student Printout
+> As the song played, Juno watched the librarian. Every time the song reached the line "over the silver moon", the librarian had pressed stop. The song was just coming up to that line as Juno passed the chair by the bookshelf.

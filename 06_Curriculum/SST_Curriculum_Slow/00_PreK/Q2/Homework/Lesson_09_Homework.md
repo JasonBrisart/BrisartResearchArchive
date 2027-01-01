@@ -1,19 +1,15 @@
-# Lesson 9 Home Activity: Two Different Guesses - Record
+# Home Play 9 — The Sock Says Thank You
 
-**00_PreK** · Quarter 2 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: Did they make the same guess? Did either guess match the card?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, a clean sock to wear on one hand as a puppet, a spoon.
 
-## 2. Do this together
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Preserve a first response before discussion; mark the exact story statements used.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+**Play.**
+1. A grown-up at home wears the sock puppet. The soft toy holds out the spoon to the sock. The grown-up says: "The toy guesses the sock will stir with the spoon."
+2. The sock takes the spoon and taps it on the table: tap, tap. "Oh! A surprise."
+3. A little later, the toy holds out the spoon again. Ask: "What can the toy guess this time? What did the sock do last time?" Let the child help the toy say its new guess.
+4. The sock taps twice again, or does something new. Either is fine; it was a guess.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+That is all. Nothing is written down and nothing comes back to school.

@@ -1,37 +1,27 @@
-# Lesson 15 Homework: Two Different Guesses - Integrate
+# Lesson 15 Homework — Benny and the Bakery Sign
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+**The story.** The bakery door had a sign: "Open 8:00". Benny the beaver guessed the bakery would open at 8:00. It opened at 8:30.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**The narrator says:** "Benny is silly — he always gets times wrong."
 
-## 2. The task *(2 points)*
+Class rule (fair-words rule): We tell what a character guessed, the clue they had and what the story showed. We do not call a character silly, bad or wrong, and we do not make up a reason.
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 — Unfair words (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Circle the unfair words in the narrator's sentence.
 
-## 3. Explain it *(1 point)*
+## Task 2 — The clue (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+What clue did Benny have? Child says or points.
 
-## 4. Carry forward *(1 point)*
+## Task 3 — Retell it fairly (2 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Child tells a fair retelling with the frame: "___ guessed ___ because ___. The story showed ___." The adult may write it.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

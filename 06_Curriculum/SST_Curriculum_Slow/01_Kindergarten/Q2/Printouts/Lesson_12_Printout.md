@@ -1,82 +1,63 @@
-# Lesson 12 Student Printout: Two Different Guesses - Transfer
+# Lesson 12 Printout — Did the Story Say Why?
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+> **For the adult.** The child does not read or write. Say each guess twice; tap the table on "because" if the character says it. Reason ribbon (classroom convention): lay it from a cloud only when the character says "because…", and repeat the words. No "because" words → a question card instead. Never accept a reason the story did not give.
 
-## What I think before the lesson
+## Card template (cut out; keep)
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+- **Reason ribbon** — a strip of paper about a hand long, with a speech-bubble shape at one end. One per child.
 
-## Words I need today
+## Opening problem
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+[Picture: the snack-stand table with three paper cups: green, orange, white. Tavi the tortoise walking towards it.]
 
-## Follow-along notes
+"Which cup will Tavi take? Listen for *because*."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "A **reason** is why a character says they guessed. We know it only if the story tells us."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the cups
 
-## Guided practice
+| Guess | Reason | After the reveal |
+|---|---|---|
+| Rosa (pink ☁ on the green cup): "Tavi will take the green cup, because yesterday he took the green cup." | ribbon: "because yesterday he took the green cup" | 👁 green cup — same |
+| Momo (yellow ☁ on the orange cup): "Tavi will take the orange cup." | ❓ the story didn't tell us | different |
 
+## Practice — Momo's toy (together)
 
+Pictures: **M1** Momo with her kite · **M2** Momo with a ball. Momo arrives with a ball.
 
-### Example one
+| Guess | Reason | After the reveal |
+|---|---|---|
+| Pip: "Momo will bring her kite, because it is windy." [cloud] | [ribbon or ❓] | [card] |
+| Rosa: "Momo will bring a ball." [cloud] | [ribbon or ❓] | [card] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — where Pip sits
 
-### Example two : this one is different
+Pictures: **N1** the bench · **N2** the grass. Pip sits on the bench.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Guess | Reason | After the reveal |
+|---|---|---|
+| Tavi: "Pip will sit on the bench, because Pip is holding his snack plate." [cloud] | [ribbon or ❓] | [card] |
+| Momo: "Pip will sit on the grass." [cloud] | [ribbon or ❓] | [card] |
 
-## My own work
+"Why did Tavi guess the bench?" "Why did Momo guess the grass?"
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## Exit ticket — the weather
 
-### My work is complete when
+Pictures: **W1** a grey rain cloud (green cloud on it) · **W2** the sun (pink cloud on it).
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Tavi: "It will rain, because the sky is grey." Rosa: "It will be sunny."
 
-## Compare with a partner
+"Why did Tavi guess rain?" "Why did Rosa guess sun?"
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+[Pointing space]
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Bench: Tavi's reason ____ Momo's reason (question card?) ____
+> Made up a reason? What was it? ______________________
+> Exit ticket: 1 ____ 2 ____

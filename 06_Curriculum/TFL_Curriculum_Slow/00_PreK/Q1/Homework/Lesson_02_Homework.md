@@ -1,32 +1,14 @@
-# Lesson 2 Home Activity — You Knew Already
+# Lesson 2 Home Play — Two Mugs And A Coin
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** A soft toy is "the guesser".
 
-Ask: "What did we say at the end last time?" The answer was: "Next time I will hide something else and you will guess again."
+1. Turn two mugs upside down. Out of sight, slide a coin under one.
+2. **Round 1.** The toy says, "That mug!" and points — *then* the grown-up lifts it. The child hops: the toy guessed, because it spoke before anyone looked.
+3. **Round 2.** The grown-up lifts a mug, the toy leans over and looks, the mug goes back down, and *then* the toy says, "That mug!" The child sits: the toy peeked first, so it was telling what it saw.
+4. Swap: the child can make the toy do either one, and the grown-up hops or sits.
 
-## 2. Do this together
-
-Today in class: play it four times with different targets: the window, the hallway, the door colour, the ceiling.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your guesses are already in there, even when nobody asks."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+Nothing to write and nothing to return. Whether the coin is found does not matter; only the order does.

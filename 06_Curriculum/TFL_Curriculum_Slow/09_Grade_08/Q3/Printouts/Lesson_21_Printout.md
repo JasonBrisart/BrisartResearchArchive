@@ -1,214 +1,86 @@
-# Lesson 21 Student Printout — Assumptions In Other Subjects
+# Lesson 21 Printout — Assumptions Outside TFL
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Part A.** A sign on the lock-side at Larkfield Lock: **‘This lock takes 10 minutes to fill.’**
 
----
+What does the sign need to be true? List as many things as you can.
 
-## Today's question
+______________________________________________
 
-**Assumptions In Other Subjects: students audit a claim from another subject?**
+______________________________________________
 
-## What I think before the lesson
+If the water above the lock is low after a dry month, is the sign wrong, or does it need a few words added? ______
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+The tools of this quarter work on any claim:
+- **assumption** — Something a claim needs to be true in order to hold.
+- **falsity test** — Imagine the sentence is false: if the claim would then fail or need narrowing, the sentence is an assumption of the claim.
+- **hidden assumption** — An assumption the claim needs but does not state.
+- **method assumption** — An assumption built into how a record was made — what was sampled, how it was coded, which cut-off was used.
 
-____________________________________________________________
+When the condition a claim needs turns out false somewhere:
+- **It needs narrowing** if the claim is about many cases and stays true where its condition holds. Write the condition in.
+- **It fails outright** if the claim is about one particular thing and the condition fails for that very thing.
 
-____________________________________________________________
+Ask: *Where or when would this not be true? What is different there?*
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+**Part B — fully worked.** **‘Water boils at 100 °C.’**
 
-____________________________________________________________
+1. Hidden assumption: the air pressure is standard (about the pressure at sea level). The boiling point of water depends on air pressure.
+2. Falsity test: high on a mountain the pressure is lower and water boils below 100 °C, so there the claim is not true.
+3. The claim is about all water and stays true where the pressure is standard: it **needs narrowing**.
+   Narrowed claim: ‘At standard atmospheric pressure, water boils at 100 °C.’
 
-## Words I need today
+Not an assumption: ‘the kettle is switched on’. If it is off, the water does not boil — but the claim is about *the temperature at which* water boils, and that is untouched.
 
-**revision** — a simulation being modified after contradiction.
+**Part C — partly completed.** **‘A pendulum clock keeps steady time.’**
+A pendulum's swing takes longer when the pendulum is longer. A metal pendulum rod gets slightly longer when it warms.
 
-My own example: ____________________________________________________________
+| The claim needs … | If that were false … | Fail outright or need narrowing? Narrowed claim |
+|---|---|---|
+| the pendulum's length does not change | in a warm room the rod lengthens, each swing takes longer, and the clock runs slow | needs narrowing: ‘A pendulum clock keeps steady time while ______’ |
+| the clock is kept wound | | |
+| | | |
 
-**suppression** — a simulation being pushed aside rather than deleted.
+## Practice
 
-My own example: ____________________________________________________________
+Frame:
 
-**recurrence** — previously identified content reappearing after absence.
+> The claim needs ______. If that were false, ______. So the claim would (fail outright / need narrowing: ‘______’).
 
-My own example: ____________________________________________________________
+## On your own
 
+**Part D.**
 
-## Follow-along notes
+**Card 1.** A walking group's leader photocopies a map for everyone, reducing it to half size so it fits on the page. The copy still says in the corner: **‘Scale 1 : 25 000.’** On a map at this scale, 1 cm stands for 25 000 cm, which is 250 m.
 
-Last lesson ended on this sentence: "Every measurement choice is an assumption in disguise."
+(a) Hidden assumption: ______________________________
 
-Today's idea, in my teacher's words:
+(b) On the half-size copy, 1 cm stands for ______ m, so the scale of this copy is 1 : ______.
 
-____________________________________________________________
+(c) Does the claim fail outright or need narrowing? Why? ______________________________
 
-____________________________________________________________
+**Card 2.** A notice beside the thermometer on the north wall of Larkfield Library: **‘This thermometer shows the air temperature.’** In midsummer the late-afternoon sun reaches the north wall for about an hour. (A thermometer in sunshine reads higher than the air around it.)
 
-Today's idea, in my own words:
+(a) Hidden assumption: ______________________________
 
-____________________________________________________________
+(b) Falsity test: ______________________________
 
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A news claim audited for its unstated assumptions.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A science claim with its weakest assumption identified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim from this lesson reused in another notebook.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit three outside claims for assumptions and rank each set.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(c) Fail outright or need narrowing? Write the narrowed claim if it narrows. ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A recipe card: ‘This cake bakes in 30 minutes at 180 °C.’ Name one hidden assumption. If it were false, would the claim fail outright or need narrowing? Write the narrowed claim if it narrows.
 
-____________________________________________________________
+______________________________________________
 
-2. Give one example of your own.
+2. ‘The town hall clock shows the right time.’ Yesterday at 4:10 the clock stopped, and it has not been restarted. Does the claim fail outright or need narrowing? Why?
 
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Every claim anywhere is standing on something."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 21 | Student Printout
+______________________________________________

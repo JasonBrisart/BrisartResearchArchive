@@ -1,39 +1,56 @@
-# Lesson 5 Activity Sheet: What the Story Says - Audit
+# Lesson 5 Printout — A Surprise Is When It's Different
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** Cut out the pair cards and five yellow stars. A star goes only on a pair whose cards are different. Say the star wording every time: "Different — that's a surprise. It was a guess. Now we know."
 
-## Before we start : ask this
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-What does the story say first? Show or say your first answer.
+Pip visits Bo in a big yellow hat. Pip guesses what Bo will do back. What if Bo does something different?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"Surprise: what happened was different from the guess; a surprise does not make the guess bad."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Surprise star (cut out five)
 
-## Do this together
+[Picture: a plain five-pointed yellow star, palm-sized]
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us.
+## Worked example and non-example
 
-Before card: __________________  After card: __________________
+| | Cloud card (Pip's guess) | Frame card (what happened) | Star? |
+|---|---|---|---|
+| Worked | [Picture: Bo laughing at his blue door] | [Picture: Bo pointing at a yellow hat, speech lines: "Hello, sunny hat!"] | Star — different |
+| Non-example | [Picture: Bo laughing at his blue door] | [Picture: Bo laughing at his blue door] | No star — same (Gus put one on) |
 
-## Was it what you thought?
+## Practice
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Cloud card | Frame card | Star? |
+|---|---|---|
+| [Picture: Rumi pressing a horn on his bus: "honk"] | [Picture: Rumi ringing the bus bell: "ding-ding"] | Star — different |
 
-## Tell somebody
+## On your own
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+| Cloud card | Frame card | Star? |
+|---|---|---|
+| [Picture: Moss nodding] | [Picture: Moss nodding] | No star — same |
 
-## Say it back
+## Exit ticket (point to star or no star)
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| | Cloud card | Frame card | Answer |
+|---|---|---|---|
+| 1 | [Picture: Bo jumping] | [Picture: Bo sitting down] | Star — "It was a guess. Now we know." |
+| 2 | [Picture: Rumi waving] | [Picture: Rumi waving] | No star |
+
+Pointing space: [Picture: a yellow star] · [Picture: an empty dotted circle — no star]
+
+## Adult notes
+
+| Child | Star only on different pairs | Answered "bad guess" with "a guess / now we know" (words or nod) | Exit 1 | Exit 2 | What the child said or did |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

@@ -1,37 +1,26 @@
-# Lesson 26 Homework: A Job for This Game - Explain
+# Lesson 26 Homework — The Pretend Swimming Pool
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child says, points or circles; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+In the pretend swimming pool game, Dara the dolphin is the lifeguard. She expects swimmers to walk, not run. Milo the mole is the swimming teacher. He expects swimmers to wear their armbands. A duckling playing a swimmer runs to the pool wearing armbands.
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Character | Job | Expects swimmers to… | Match? (circle) |
+|---|---|---|---|
+| Dara | lifeguard | | match · not a match |
+| Milo | swimming teacher | | match · not a match |
 
-## 2. The task *(2 points)*
+## Task 1 — Dara's row (2 points)
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Child says what the lifeguard expects, then circles the mark.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Milo's row (2 points)
 
-## 3. Explain it *(1 point)*
+Child says what the swimming teacher expects, then circles the mark.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — The game's mark? (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Why doesn't the pool game get a mark of its own? Child says; the adult may write it.

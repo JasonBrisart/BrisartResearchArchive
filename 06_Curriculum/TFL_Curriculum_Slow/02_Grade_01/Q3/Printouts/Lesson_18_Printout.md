@@ -1,210 +1,76 @@
-# Lesson 18 Student Printout — Wrong And Traced Well
+# Lesson 18 Printout — Wrong But Well Traced
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child answers by placing tick or cross counters, circling, pointing or saying (the adult writes spoken answers word for word).
 
----
+The because check is a classroom tool, not part of the manuscripts.
 
-## Today's question
+## Opening problem
 
-**Wrong And Traced Well: students see that a wrong expectation can be well traced?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The surprise is our tool."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Expected the song to continue because it always does, and it stopped.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Lulu expected the pool to be full. It was empty. Bruno says: "Her because must have been bad, because she was wrong." Is Bruno right? | Says yes or no, and why. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**The because check** — a good because passes all four:
 
-## Guided practice
+| Card | Check |
+|---|---|
+| [eye and thought bubble] | Did the character notice it or remember it? |
+| [open book] | Does the story give it? |
+| [left arrow] | Did it come before the expectation? |
+| [chain link] | Does it connect to the expectation? |
 
-### Example one
+Then a separate question: **Did it come true?** That never changes the because check.
 
-The case: Expected four after three because counting works that way, and five came.
+## Worked example — Lulu's paddling pool
 
-What was there before: ____________________________________________________________
+Every Wednesday for weeks, the paddling pool has been full of water. On Wednesday morning Lulu puts on her swimming cap and expects the pool to be full. When she gets there, the pool is empty: Tess emptied it to clean it.
 
-What happened: ____________________________________________________________
+| Because | Noticed or remembered? | Story gives it? | Came before? | Connects? | Good? |
+|---|---|---|---|---|---|
+| "it was full every Wednesday for weeks" | ✓ | ✓ | ✓ | ✓ | yes |
+| "the pool was empty" | ✓ | ✓ | ✗ | ✗ | no |
+| "ducks love water" | ✗ | ✗ | — | — | no |
 
-How they relate: ____________________________________________________________
+Came true? **No.** Wrong, but well traced.
 
-### Example two — this one is different
+## Practice — Mr Fennel's flour
 
-The case: A correct expectation with no because attached.
+Every Monday the flour van has come to Fennel's Bakery at 8 o'clock. On Monday morning Mr Fennel opens the back door at 8 o'clock and expects the flour van. The van comes at 10 o'clock. Later the driver tells him the van had a flat tyre.
 
-Is this an example of today's idea?    YES  /  NO
+| Because | Noticed or remembered? | Story gives it? | Came before? | Connects? | Good? |
+|---|---|---|---|---|---|
+| (a) "the van had a flat tyre" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (b) "Mr Fennel phoned the flour man on Sunday" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (c) "the van came at 8 o'clock every Monday" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
 
-What is missing:
+Came true? &nbsp; yes / no
 
-____________________________________________________________
+## On your own — the Puppet Corner clock
 
-What would have to change for it to count:
+The Puppet Corner clock chimes at 12 o'clock every day. Today at 12 o'clock Nia stops her work and expects the chime. The clock is silent: its battery has run out. Bruno also says the clock will be silent at 12, "because clocks are boring".
 
-____________________________________________________________
+| Nia's because | Noticed or remembered? | Story gives it? | Came before? | Connects? | Good? |
+|---|---|---|---|---|---|
+| (a) "Nia likes the chime" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (b) "the clock chimed at 12 every day" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (c) "the clock was silent" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| Did Nia's expectation come true? Did Bruno's? | Circles: Nia **came true / did not** · Bruno **came true / did not** |
+| "Nia's expectation was ___ but her because was ___. Bruno's expectation was ___ but his because was ___." | Says it. |
 
-**Instructions.** Add a because to each of the three surprise frames from last lesson.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Being wrong costs you nothing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 18 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| Every day this week the post came at 9 o'clock. Today Pip expects the post at 9. It comes at 11. 1. Is "the post came at 9 every day this week" a good because? | Circles: **good** / **not good** |
+| 2. Did Pip's expectation come true? | Circles: **yes** / **no** |

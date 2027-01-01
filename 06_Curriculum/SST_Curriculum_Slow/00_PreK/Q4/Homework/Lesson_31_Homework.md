@@ -1,19 +1,9 @@
-# Lesson 31 Home Activity: A Careful Story Ending - Integrate
+# Lesson 31 Home Play — No New Game Today
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What matched? What do we still not know?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+There is no new home play after this lesson. Over the next days the class practises and then plays the end-of-year story table, which needs no preparation at home.
 
-## 2. Do this together
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
-
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+If the child asks to play, a grown-up at home can replay any earlier game from this term: the quiet place and the splashy place, the three taps, the three endings at the door, the whisper cup and the lamp, the three-day spoon story, or the two buttons.

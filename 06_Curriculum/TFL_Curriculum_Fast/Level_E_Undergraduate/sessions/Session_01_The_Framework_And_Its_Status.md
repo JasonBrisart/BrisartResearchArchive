@@ -95,4 +95,4 @@ Individually, students reconstruct one moment from the past hour using the five 
 
 ## Reading
 
-`00_START_HERE/README.md` and `EPISTEMIC_STATUS_AND_DISCLOSURE.md`.
+`00_Teaching_Guide/README.md` and `EPISTEMIC_STATUS_AND_DISCLOSURE.md`.

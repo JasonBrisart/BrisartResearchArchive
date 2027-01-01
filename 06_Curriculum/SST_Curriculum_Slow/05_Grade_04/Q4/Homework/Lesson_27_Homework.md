@@ -1,37 +1,27 @@
-# Lesson 27 Homework: What Remains Unknown? - Compare
+# Lesson 27 Homework — "Needs a Colour"
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Mrs Wynn is the art teacher. On Monday she wrote **"Needs a colour"** on three paintings.
 
-## 1. Recall *(1 point)*
+> - **Ari's house painting:** Ari added a red roof.
+> - **May's house painting:** May asked, "Can it be a colour I mix myself?" Then she mixed purple and painted the door.
+> - **Ned's house painting:** Ned said, "It's a night picture, so it's black on purpose." He added nothing.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Branch table (3 points)
 
-## 2. The task *(2 points)*
+| Who | The response (exact words) | What they did or said next |
+|---|---|---|
+| Ari | "Needs a colour" | |
+| May | "Needs a colour" | |
+| Ned | "Needs a colour" | |
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 — Fix a sentence (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+A classmate wrote: **"Ned did it wrong."**
 
-## 3. Explain it *(1 point)*
+What is wrong with this sentence? ______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write a fair sentence about Ned instead. ______________________________________________

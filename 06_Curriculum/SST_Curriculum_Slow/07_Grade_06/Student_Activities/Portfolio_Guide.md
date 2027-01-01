@@ -1,46 +1,41 @@
-# Portfolio Guide: Expectations Meet Feedback
+# Grade 6 Portfolio Guide
 
-## Outcome
-Record predictions before feedback and compare compatible dimensions.
+**Grade 6** · Expectations Meet Feedback · **Quarters 1–4** · **about 15 minutes per quarter**
 
-## Activity
-Retain an initial record, a labeled revision, a successful transfer, an indeterminate case, an assessment with feedback, and a bounded final conclusion. Add a short index explaining how each artifact demonstrates the level outcome.
+The portfolio shows how a student's reasoning about records grew over the year. It holds work about invented characters and robots only. Nothing personal goes in: no student's own expectations, feelings, friendships, family or diary, and no scores about real people. The portfolio carries no marks and no grade: pieces already marked keep their original marks in the markbook, and nothing in the portfolio changes them. It is kept in class in a folder per student and takes about 15 minutes at the end of each quarter to assemble.
 
-## Released vocabulary
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## What goes in, each quarter
 
-## Practice case 1: State the Prediction
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
+| Quarter | One project | One repaired item | One bounded conclusion |
+|---|---|---|---|
+| 1 | Q1 Project — Opening Night Expectation Cards (the marked card set and audit note) | a quiz or test item on a card the student first got wrong (for example a hope labelled as an expectation, or a hindsight version accepted), rewritten after feedback | a sentence that says what one set of cards does and does not show (for example, what Dev's five confidence labels cannot show) |
+| 2 | Q2 Project — The Dress Rehearsal Feedback Ledger | an item where an interpretation, a missing observation or a score was repaired (for example, *1 — nobody responded* rewritten as *not recorded*, with its reason) | a sentence about what an observer-agreement count does and does not show |
+| 3 | Q3 Project — Mesa's Month | a calculation item repaired (order of subtraction, signed average, or the wrong number of comparable rows) | the bounded conclusion from the Q3 Project's fair comparison with Tilde, or from Q3 Test item 9 |
+| 4 | Q4 Project — Tracing the Loop on Ines's Season | an overclaim rewritten with a section and quotation (Lesson 30's three checks), or a final item repaired after the final is returned | a short-record conclusion (Lesson 27) or the evidence-status paragraph from the Q4 Project |
 
-Task: Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate.
+A finished Extension task (Extension.md) may replace the repaired item for that quarter.
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+## How each piece is presented
 
-## Practice case 2: Affective Role Simulation
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
+Each repaired item goes in with three parts on one page:
+1. the first answer, left as it was (a line through anything changed, never erased — the Lesson 15 correction rule);
+2. one sentence naming the lesson whose idea the first answer missed;
+3. the revised answer.
 
-Task: Create a fictional case with these three fields. Separate explicit information from theoretical interpretation.
+Each bounded conclusion goes in with the records it rests on (the rows, counts or quotations, with sections) attached or copied beside it.
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+## How the portfolio is reviewed
 
-## Practice case 3: What Remains Unknown?
-A compliment precedes a new role choice, but no prior expectation is recorded.
+The portfolio is reviewed for reasoning only, at the end of each quarter, in a short conference or in written comments. The reviewer asks five questions of each piece:
 
-Task: Audit the case for missing fields. Write one bounded conclusion and one overclaim.
+1. Is every claim tied to a named record or a quoted section?
+2. Does the revision fix the idea, not just the answer?
+3. Does each conclusion stop where its records stop — without over-correcting into the opposite claim?
+4. Does every sentence that cites a section say no more than that section's words? (For example, SST 5.1 says that SST "has not yet been validated through direct neural tracing studies", that its proposed loop "is consistent with activity in areas such as the medial prefrontal cortex, anterior cingulate, and entorhinal cortex", and that "the model remains theoretical until mapped via imaging, lesion, or stimulation methods"; it does not say that SST is false or that no test of any kind has been done.)
+5. Are classroom conventions (the warmth scale, the four-part frame, observed minus expected) labelled as ours, not as the manuscript's?
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+The review never considers whether a character's expectation came true, whether the student agrees with SST, or anything about the student's own life. A well-argued disagreement with SST is good portfolio material.
 
-## Self-check and recovery
-The record separates facts from interpretations, includes a new application, and leaves a genuine unknown open. If not, use the reteaching activity before another case. Keep the original response.
+## End of year
 
-## Scope
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+In the last week, each student picks the one piece of work whose revision best shows a change in reasoning since Quarter 1 and writes three sentences about the work, not about themselves: what the first version did, what the later version does, and which lesson made the difference. For example: *In my first Q1 Project card I kept Kofi's word "like", so no record could settle it; my revised card says how many of the audience clap, and when; Lesson 2's four-part frame made the difference.* This page passes on to Grade 7 with the four quarterly sets.

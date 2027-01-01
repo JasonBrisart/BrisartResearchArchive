@@ -1,79 +1,34 @@
-# Session 21 Homework — Rehearsing The Defence
+# Session 21 Homework — Five Weir Gauge Sites
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 21 — Rehearsing The Defence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-21 (invented).** Five sites ran one Weir Gauge protocol (stakes 1 or 10 points between person; one fixed mist level; 3-second window; strict rule; persistence run of 2 or more; blind coding). The protocol left the probe interval to each site. Sites 1, 3 and 5 probed every 15 seconds; sites 2 and 4 every 30 seconds. Both intervals are study conventions (*probes every 15 seconds — a study convention*; *probes every 30 seconds — a study convention*).
 
-Name: ______________________   Date set: ________   Due: ________
+| Site | Probe interval | d (stakes effect on persistence run) | SE |
+|---|---|---|---|
+| 1 | 15 s | .48 | .12 |
+| 2 | 30 s | .14 | .10 |
+| 3 | 15 s | .52 | .16 |
+| 4 | 30 s | .10 | .08 |
+| 5 | 15 s | .41 | .20 |
 
----
+**Convention 14 (pooling and heterogeneity):** w = 1/SE²; pooled = Σw·d/Σw; SE = √(1/Σw); 95% CI = ±1.96·SE; prediction interval for a replication = d_orig ± 1.96·√(SE_orig² + SE_rep²); Q = Σw(d − pooled)², df = k − 1; I² = (Q − df)/Q, 0 if negative. Fixed-effect only.
 
-## 1. Recall *(1 point)*
+The sites have different SEs, so the weights differ: show them.
 
-Write the sentence Session 21 ended on, from memory:
+## Task 1 — One effect? (4 points)
 
-> "The unanswered questions are your revision list."
+Compute each site's weight, the pooled estimate with its SE and 95% CI, Q, df and I².
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — The probe interval as a moderator (3 points)
 
-____________________________________________________________
+Split the sites by probe interval. For each subgroup give the pooled estimate and the within-subgroup Q. What share of Q does the interval account for?
 
-____________________________________________________________
+## Task 3 — What the spread can and cannot mean (3 points)
 
-## 2. The task *(2 points)*
+(a) A site leader writes: 'The variation between sites is exactly the between-person variation Core 5.3 allows for.' Answer using Core 5.3's wording.
 
-A full rehearsal with every unanswered question recorded.
+(b) Is the probe interval a confirmatory or an exploratory moderator here? Why?
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records their unanswered questions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 22 is **Final Revision**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(c) Propose one test of the interval that needs no new participants, or one design change for the next wave, and say what result would implicate the interval.

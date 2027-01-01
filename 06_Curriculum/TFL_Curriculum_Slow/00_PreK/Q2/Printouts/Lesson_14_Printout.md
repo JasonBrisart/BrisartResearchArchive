@@ -1,81 +1,53 @@
-# Lesson 14 Activity Sheet — Surprised Faces
+# Lesson 14 Printout — Surprised Faces
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out three surprised-Dot face cards (the same drawing three times: Dot with wide eyes and an open beak) and the five event cards.
+2. Cut out the thought-bubble card and the guess pictures. The thought-bubble card is our classroom way of showing a puppet's guess.
+3. The faces are Dot's. Do not ask children about their own surprises.
 
-## Today's question
+## Opening problem
 
-Surprised Faces?
+"Pip's sticker was under red three times, then under green. What did Pip guess next?" (green).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: You knew what number was coming before I said it.)
+A surprised face tells us something did not match. To know what Dot guessed, we look at what happened.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+[surprised Dot] above event (a) [Dot tipping her jug; no water comes out]. Thought-bubble card: [water pouring].
+"Dot thought water would come out, but nothing came."
 
-## Our word today
+Non-example: [surprised Dot] with no event card. We cannot tell her guess.
 
-**guess** — saying what you think happens next.
+## Practice
 
-Ask for one example. Draw it:
+[surprised Dot] above event (b) [Dot opening her lunch tin; it is full of buttons]. Thought-bubble card: [lunch: a sandwich in the tin].
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own
 
-## Do this together
+| Event card | Picture | Guess picture for the thought-bubble card |
+|---|---|---|
+| (c) umbrella | Dot opening her umbrella; confetti falling out | [umbrella opening, nothing falling] |
+| (d) bow box | Dot opening a small box; a shoelace inside | [Dot's blue bow in the box] |
+| (e) picture book | Dot opening a book; all pages blank | [a page with pictures] |
 
-Today in class: children draw their own surprised face, then draw what surprised them.
+Pointing space: the child puts the event card under a face card, then points to the guess picture.
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. [surprised Dot] + event (a). "What did Dot guess?"
+2. [surprised Dot] alone. Thumbs up (we can tell her guess) or down (we cannot).
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your face does that when something different happened than you guessed."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 14 | Activity Sheet
+| Child | Event card | Named a guess that fits | Only described the face | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |

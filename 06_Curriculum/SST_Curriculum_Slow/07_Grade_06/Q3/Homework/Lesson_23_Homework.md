@@ -1,37 +1,39 @@
-# Lesson 23 Homework: Sampling External Feedback - Integrate
+# Lesson 23 Homework — Copper at the Sports Centre
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Copper is an invented welcome robot at the invented Aspen Park Sports Centre. Before each group of swimmers arrives, Copper's program writes an expected warmth score. A lifeguard scores each group with the warmth anchors.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## 1. Recall *(1 point)*
+Row 6 of Copper's ledger: expected warmth **4**; lifeguard's record *walks past without stopping* (warmth **1**); difference **−3**.
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+The centre's invented noticeboard has four statements about row 6.
 
-## 2. The task *(2 points)*
-
-Build an available/sampled/interpreted table for four invented comments, one unread. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| | Statement |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a | In row 6 the observed warmth was 3 lower than Copper's expected score. |
+| b | Copper was upset by the cold welcome. |
+| c | The swimmers in row 6 had an affective prediction error. |
+| d | In row 6 the lifeguard recorded "walks past without stopping". |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 1 — Shows or goes beyond? (2 points)
 
+For each statement write **shows** (the ledger shows it) or **goes beyond** (the ledger does not show it).
+
+a ________  b ________  c ________  d ________
+
+## Task 2 — Why statement c goes beyond (2 points)
+
+Give two reasons. Use SST 2.3 or SST Appendix A in one of them.
+
+1. _______________________________________________________________
+
+2. _______________________________________________________________
+
+## Task 3 — Rewrite statement b (1 point)
+
+Rewrite statement b so that it says only what the ledger shows.
+
+_______________________________________________________________

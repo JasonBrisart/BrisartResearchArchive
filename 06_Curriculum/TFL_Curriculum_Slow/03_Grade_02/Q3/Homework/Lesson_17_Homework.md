@@ -1,79 +1,28 @@
-# Lesson 17 Homework — The Pattern Break
+# Lesson 17 Homework — The Milk Float Bell
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 17 — The Pattern Break · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by circling, ticking or saying a short sentence for the adult to write.
 
----
+**The story.** Every morning a milk float drives down Mill Lane. On mornings 1, 2, 3, 4, 5, 6 and 7 it rang its bell: "ding-ding". On morning 8 it played a tune instead. Juno has lived on Mill Lane all along and heard all eight mornings. Otis moved to Mill Lane on morning 7, so he heard only mornings 7 and 8.
 
-## 1. Recall *(1 point)*
+| Morning | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| What the milk float did | ding-ding | ding-ding | ding-ding | ding-ding | ding-ding | ding-ding | ding-ding | tune |
 
-Write the sentence Lesson 17 ended on, from memory:
+## Task 1 (2 points)
 
-> "One break did not change it."
+**Adult reads:** "On morning 8, Juno expected 'ding-ding'. Was morning 8 a surprise for Juno?"
+**Child does:** circles **yes / no**, then finishes: "I know because the Expected box says ______ and the Happened box says ______."
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+**Adult reads:** "On morning 9, who has more reason to still expect 'ding-ding'?"
+**Child does:** circles **Juno / Otis**, then says why: "______ heard 'ding-ding' ______ times and the tune ______ time."
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Nine-card tally showing the drop and the recovery.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has a completed nine-card tally
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **How Many Breaks**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "Otis expects the tune on morning 9. Is that a reasonable expectation?"
+**Child does:** circles **reasonable / not reasonable** and says one reason.

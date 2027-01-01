@@ -1,37 +1,28 @@
-# Lesson 27 Homework: A Reply Is Not an Ending - Compare
+# Lesson 27 Homework — Clementine the Baker
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child circles or says; you may write down what your child says. The story is about an invented crow.
 
-## 1. Recall *(1 point)*
+Adult reads the story: "Clementine the Crow plays the Pretend Bakery game. She is the baker. A paper doll comes to buy something. Before Clementine starts, the doll puts a guess card on the board."
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: Clementine the Crow in a tall white baker's hat behind a table with paper buns; a paper doll at the table]
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Adult reads: "Does each card fit the baker's job?" Child circles yes or no.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+- a. "The baker will put buns in the oven." [Picture: oven with buns] — yes · no
+- b. "The baker will fix the car." [Picture: spanner and car] — yes · no
 
-## 3. Explain it *(1 point)*
+## Task 2 (3 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Adult reads: "The doll's card says: 'The baker will give me a bun and a cake.' What happened: Clementine gives the doll one bun. She gives no cake."
 
-## 4. Carry forward *(1 point)*
+[Picture: guess card showing a bun and a cake; Clementine handing over one bun]
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+- a. Does the doll's card fit the baker's job? Child circles: yes · no
+- b. Match or not a match? Child circles: [two socks the same] match · [two different socks] not a match
+- c. Which part did not happen? Child circles one: [bun] · [cake]

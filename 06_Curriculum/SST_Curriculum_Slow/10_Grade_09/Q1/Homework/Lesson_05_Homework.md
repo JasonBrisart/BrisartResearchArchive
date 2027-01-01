@@ -1,37 +1,38 @@
-# Lesson 5 Homework: Sampling External Feedback - Audit
+# Lesson 5 Homework — Recalibration and Stabilization in Words
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Elmbridge Community Hall (invented) holds a monthly quiz night. Aldous is the new quizmaster. The hall committee keeps notes.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Night | Stated expectation (before) | Action | Self-description (hall newsletter) | Recorded response |
+|---|---|---|---|---|
+| 1 | teams will enjoy a picture round | runs a picture round | ‘Aldous, our quiz wizard’ | teams complain they cannot see the pictures |
+| 2 | ‘teams want more music rounds’ | runs a picture round again | ‘Aldous, our quiz wizard’ | teams complain again |
+| 3 | ‘teams want more music rounds’ | runs a music round | ‘Aldous, our quiz wizard’ | teams sing along and cheer |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Label each night match, mismatch or indeterminate. Then fill the change table.
 
-## 2. The task *(2 points)*
+Night 1 ______ Night 2 ______ Night 3 ______
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+| | Changed? | When? |
+|---|---|---|
+| Stated expectation | | |
+| Action | | |
+| Self-description | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+Write a bounded statement about whether the record shows role recalibration.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________________________________________
 
-## 4. Carry forward *(1 point)*
+______________________________________________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 (1 point)
 
-## How this is marked
+Does the record show synchronization stabilization? Give one reason.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

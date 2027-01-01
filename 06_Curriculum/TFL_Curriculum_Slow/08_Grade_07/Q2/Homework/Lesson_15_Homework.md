@@ -1,79 +1,27 @@
-# Lesson 15 Homework — Intensity Is Not Confidence
+# Lesson 15 Homework — The Hive Scale
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 15 — Intensity Is Not Confidence · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented record about Lulu Okafor, beekeeper at the Fernmouth Allotments:
 
-Name: ______________________   Date set: ________   Due: ________
+> `Sim(t)`: 'the hive scale will read more than 30 kg'. E(t): window 1 = 7, window 2 = 7. Window 3: the simulation is not active. The window-3 column of the record is blank. Outcome record: the scale read 31 kg (accurate). The record does not say exactly when the scale was read.
 
----
+Threshold θ = 5 (classroom convention, not a manuscript value). Run-counting rule (classroom convention, not a manuscript value): a simulation is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different `Sim(t)` replaces it.
 
-## 1. Recall *(1 point)*
+Two explanations for why the simulation ended after window 2:
+- **A.** The scale reading arrived in window 2 and confirmed it, which ended it.
+- **B.** A different simulation — 'the hive will need another box added' — took over in window 3 but was not written down.
 
-Write the sentence Lesson 15 ended on, from memory:
+## Task 1 (1 point)
 
-> "Two different things. The model uses one of them."
+Show from the numbers why "E(t) fell below θ" cannot explain the ending.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Which of these records would discriminate between A and B? Choose one and say how it would come out under A and under B.
+(i) E(2) · (ii) a complete window-3 entry showing which `Sim(t)`, if any, was active · (iii) the scale reading of 31 kg · (iv) the exact time the scale was read
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
-
-Re-rate ten log entries on both scales and compare the two columns.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has ten entries rated on both scales
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Distinction Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+One of the two explanations uses a claim from the Exploratory Edition rather than the Core. Which one? What does the Core itself list as the ways a simulation stops being active?

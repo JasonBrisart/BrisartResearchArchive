@@ -1,214 +1,94 @@
-# Lesson 1 Student Printout — What Is Missing
+# Lesson 1 Printout — Five Variables and a Prior
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Pier 3, Harbour Town, 8:04 on a foggy morning. Tamsin (an invented traveller) is waiting for the 8:05 ferry. Through the fog comes a faint horn. Last week the 8:05 left exactly on time. She is expecting the ferry to pull out within a minute.
 
-## Today's question
+List every separate *kind of thing* in this scene that might matter to Tamsin's current state. Aim for at least four.
 
-**What Is Missing: students identify E(t)'s absence from the integration relation?**
+1. ____________________________________________
+2. ____________________________________________
+3. ____________________________________________
+4. ____________________________________________
+5. ____________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+TFL runs in cycles. In each cycle the Core names five **declared variables**, plus one constraint that works across cycles (Core 2.1).
 
-My first answer to today's question:
+| Symbol | Plain meaning | Role (Core 2.1 table) |
+|---|---|---|
+| `Input(t)` | what is available from the environment in this cycle | Integration input |
+| `Minfo(t)` | memory brought forward in this cycle | Integration input |
+| `Sim(t)` | the expectation the system generates about what happens next | Integration input |
+| `E(t)` | the intensity attached to this cycle | Persistence control only — not an integration input |
+| `F(t)` | the combined current state: the outcome of the cycle | Output of integration |
+| — (no symbol) | **belief prior**: a settled constraint on which memories and expectations come forward when input is unclear | Cross-cycle constraint, not a momentary variable |
 
-____________________________________________________________
+- **declared variable**: one of the five quantities the Core names for every cycle: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)` (Core 2.1).
+- **belief prior**: a stabilized, affectively reinforced constraint on retrieval and simulation under ambiguity that operates across cycles; it is not a momentary variable (Core 2.1, 2.4).
+- **integration input**: a declared variable that is an argument of integration: `Input(t)`, `Minfo(t)` or `Sim(t)` (Core 2.1 table).
 
-____________________________________________________________
+The Core says the model is "fully defined by this declared variable set together with a belief-based prior constraint" (Core 2.1).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first lesson of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A sealed prediction that E(t) was simply forgotten.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A sealed prediction that its absence is the framework's main claim.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Treating the absence as a notational shortcut.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write and seal a prediction of what the absence means, opened at Lesson 17.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Description (Tamsin, 8:04) | Test question | Variable or prior | Role |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| a faint horn through fog | Available from the environment now? | `Input(t)` | Integration input |
+| last week the 8:05 left on time | Stored context brought forward this cycle? | `Minfo(t)` | Integration input |
+| expecting the ferry to pull out within a minute | An expectation the system generates? | `Sim(t)` | Integration input |
+| how intense the moment registers | The intensity attached to this cycle? | `E(t)` | Persistence control only — not an integration input |
+| the combined current state | The outcome of the cycle? | `F(t)` | Output of integration |
+| a long-held expectation that Harbour Town ferries are always punctual | Produced in this one cycle? No: settled over many cycles. | belief prior | Cross-cycle constraint, not a momentary variable |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not a declared variable:** the card *Tamsin's mood today — a sixth variable*. The Core's list is complete, and `E(t)` is the intensity of one cycle, not a description of someone's mood.
 
-____________________________________________________________
+## Practice — card set A (with a partner)
 
-____________________________________________________________
+Pier 3, 8:06; the fog has thinned slightly. Place each card on the role board. Use the starter: "This is ___ because it is (taken in now / brought forward from memory / generated as an expectation / the intensity of this cycle / the outcome of this cycle / a settled constraint across cycles)."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Card | Text |
+|---|---|
+| A1 | the dark outline of a hull just visible beside the pier |
+| A2 | the timetable on the pier board, read yesterday, saying 8:05 |
+| A3 | anticipating that the gangway is about to be raised |
+| A4 | how strongly this cycle registers |
+| A5 | the cycle's combined current state, carried into the next cycle |
+| A6 | a settled expectation, built over many trips, that Pier 3 sailings keep to the timetable even in fog |
+| A7 | "a sixth number: Tamsin's belief this cycle" |
 
-____________________________________________________________
+**Role board**
 
-### My work is complete when
+| Integration input (3 slots) | Persistence control only — not an integration input | Output of integration | Cross-cycle constraint, not a momentary variable | Does not belong |
+|---|---|---|---|---|
+| 1. | | | | |
+| 2. | | | | |
+| 3. | | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Which card was hardest to place? What question settled it? ______________________________
 
-## Compare with a partner
+## On your own — card set B
 
-My partner's idea:
+Rook Lane tram stop, Harbour Town, early evening in heavy rain. Halvard (an invented commuter) waits for the number 4 tram. Write the symbol (or "belief prior") and the role for each card.
 
-____________________________________________________________
+| Card | Text | Variable or prior | Role |
+|---|---|---|---|
+| B1 | a rumble from the far end of the street that could be the tram or a delivery lorry | | |
+| B2 | the timetable card Halvard read at this stop yesterday, giving the number 4 at twenty past | | |
+| B3 | expecting the tram's headlight to appear round the corner next | | |
+| B4 | the intensity attached to this cycle | | |
+| B5 | the unified outcome of the cycle | | |
+| B6 | a long-settled expectation that the number 4 never runs early | | |
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Finish the sentence: "B6 is not a sixth per-cycle variable because ________________________________________________."
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One variable is missing from that relation. That absence is this year's spine."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 1 | Student Printout
+1. Write the five declared variables as symbols. ______________________________
+2. Which one has the role "Persistence control only — not an integration input"? ________
+3. Card: "a settled expectation that the quay café always opens late". Declared variable, belief prior, or neither? One reason. ______________________________________________

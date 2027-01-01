@@ -1,41 +1,39 @@
-# Portfolio Guide — Grade 4
+# Portfolio Guide
+**Grade 4** · Carry Forward · **Quarter 1–4** · **Student activities**
 
-The portfolio is **cumulative and selective**. You do not keep everything. You
-keep enough to compare your early work with your later work.
+The portfolio is a folder of four pieces of work, one per quarter, that shows how each pupil's tracing grew over the year. It holds work on invented Fernhill characters only. Nothing in it is about the pupil's own day, thoughts, feelings, family or friends, and nothing personal is ever added to it.
 
-## What to keep
+## What goes in
 
-| Item | How many | When |
-|---|---|---|
-| Lesson printouts | 1 per quarter | Your strongest, chosen by you |
-| Homework | 1 per quarter | The one you learned most from |
-| Quiz reflection | 1 per quarter | After each quiz |
-| Quarter project | All 4 | At the end of each quarter |
-| A corrected test item | 1 per quarter | The one you got wrong and fixed |
-| Your strongest example | 1 for the year | Any time |
-| A result that did not fit | 1 for the year | When it happens |
-| A corrected misconception | 1 for the year | When you correct it |
-| Reflection journal | 4 entries plus the year entry | End of each quarter |
+| Quarter | Piece | From | What it shows |
+|---|---|---|---|
+| 1 | A twin-story pair and the first trace | Lesson 1 (the sports-day twin pair, independent application) and Lesson 6 ("The Lantern Parade" trace with the link test) | Moment 2 read two ways because of moment 1; a first trace with a specific, linked Handed on in each row |
+| 2 | An audited and repaired trace | Lessons 13–15 (an audit with reasons, and repairs by naming and by inserting), or the Quarter 2 project if the teacher chooses it | Every row checked; each break repaired by the right kind of repair |
+| 3 | A produce–audit–repair set | Lesson 23 (the pupil's own trace of "The Spelling Bee Bell", the partner's audit notes, the repaired trace) | A trace built, checked by someone else, and fixed after checking |
+| 4 | A loop diagram and a bounded statement | Lesson 25 (two turns of the loop) and Lesson 29 (the rewritten overclaim) | The chain drawn as a loop with a labelled Hand on arrow; a statement that says what a trace shows and does not show |
 
-## What not to keep
+Each piece goes in as it was handed in, with the teacher's marks. A pupil may add a corrected version beside it, dated, but never replaces the first version.
 
-Everything else. A portfolio that keeps every page cannot be compared against
-itself.
+## The cover note for each piece
 
-## The comparison that matters
+On a strip stapled to the front of each piece, the pupil answers two questions about the work, not about themselves:
 
-At the end of the year, put your Quarter 1 printout next to your Quarter 4
-printout and write what changed. That comparison is the portfolio's purpose.
+1. Which class rule did this piece use, and in which row or part? (For example: "the repair rule, row 3 — inserting, because the story has the moment".)
+2. Point to one entry you would now write differently, and write the new version.
 
-_______________________________________________________
+## How the portfolio is reviewed
 
-_______________________________________________________
+- The teacher reads the portfolio at the end of each quarter and at the end of the year **for reasoning only**: are Handed on entries specific and linked; are "?" entries used where the story is silent; are wrong and broken kept apart; are repairs of the right kind; does the bounded statement name something a trace of a story character cannot show.
+- The portfolio is not scored and adds nothing to any assessment total. Neatness, length and decoration are not reviewed.
+- Comments are about the work ("row 4's Handed on is not in row 3's Right now"), never about the pupil.
+- At the end of the year the folder goes home or on to the Grade 5 teacher, as the school decides. Because it holds only work on invented characters, it can be shared with the next teacher as it is.
 
-## This grade's outcomes
+## Quick check for the teacher (end of year)
 
-Your portfolio should show evidence of each:
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Distinguish a row that is wrong from a row that is broken
-- [ ] Repair a break by adding inheritance or a missing moment
+| Look for | Lesson to revisit if it is missing |
+|---|---|
+| The Quarter 1 twin pair keeps moment 2 the same and changes only moment 1 | Lesson 1 |
+| The Quarter 2 repairs choose naming or inserting by the repair rule | Lessons 14–15 |
+| The Quarter 3 repaired trace was rechecked below the first repair | Lesson 19 |
+| The Quarter 4 loop arrow is labelled with a specific thing | Lesson 25 |
+| The bounded statement's "does not show" half gives a reason | Lessons 21 and 29 |

@@ -1,79 +1,32 @@
-# Lesson 12 Homework — Inside One Window
+# Lesson 12 Homework — Update Rate Is Not Duration
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 12 — Inside One Window · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Sol is the lifeguard at Harbourtown beach (an invented character). The strip shows 20 windows. His Sim(t) ‘the swimmer will reach the yellow buoy’ is active in the shaded windows (■).
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | 1–7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) ‘swimmer reaches the yellow buoy’ | | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | |
 
----
+Use one window = 200 ms (classroom convention, not a manuscript value) unless told otherwise.
 
-## 1. Recall *(1 point)*
+## Task 1 — Content duration (2 points)
 
-Write the sentence Lesson 12 ended on, from memory:
+How many windows was the Sim(t) active? Show the inclusive count. Then give the time in seconds.
 
-> "Everything in that order, every window."
+Windows: ______________________  Seconds: ______________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Update rate (1 point)
 
-____________________________________________________________
+What is the update rate at 200 ms? What would it be at 250 ms (classroom convention, not a manuscript value)?
 
-____________________________________________________________
+At 200 ms: ______ per second  At 250 ms: ______ per second
 
-## 2. The task *(2 points)*
+## Task 3 — Find the error (2 points)
 
-Annotate a Lesson 2 map with the order and state what would break if reversed.
+A classmate writes: *Sol's expectation lasted one window, because windows are 200 ms.* Name the mistake and correct it using the strip.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student states the order without the chart
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **F(t) Carries Forward**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

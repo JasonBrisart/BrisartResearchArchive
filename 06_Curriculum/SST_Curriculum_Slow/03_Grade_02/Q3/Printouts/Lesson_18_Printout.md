@@ -1,82 +1,81 @@
-# Lesson 18 Student Printout: A Reply Is Not an Ending - Explain
+# Lesson 18 Printout — Check the Response Part by Part
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+*The adult reads every line aloud. You fill boxes, circle and point.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Pip shows Moss a shell. Moss looks at it, smiles and says nothing. Which could a camera catch?
 
-## Words I need today
+☐ "Moss smiled."  ☐ "Moss looked at the shell."  ☐ "Moss wants the shell."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The **response** is what another character actually says or does back (Grade 1: a reply).
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Record it four ways: 💬 words · 🙂 face · ✋ doing · ⏱ waiting. Only what a camera or microphone could catch.
 
-## Worked example : we do this together
+Check the expectation **part by part**: every part the same → **match**; one part different → **not a match** (say which part); a part not shown → **can't tell yet**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the Art Table
 
-## Guided practice
+Pip expected: "Hazel will smile and pass me the glue."
 
+| Way | Caught |
+|---|---|
+| 💬 words | "Here you go!" |
+| 🙂 face | a smile |
+| ✋ doing | passed the scissors |
+| ⏱ waiting | at once |
 
+| Part | Same or different? |
+|---|---|
+| smile | same |
+| pass me the glue | different |
 
-### Example one
+**Not a match — the glue part.**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Moss's joke
 
-### Example two : this one is different
+Moss expected: "Pip will laugh at my joke and tell one back." Pip laughed, "Ha ha!" Then the bell rang and everyone lined up. The story stops.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Part | Same · different · not shown |
+|---|---|
+| laugh | |
+| tell one back | |
 
-## My own work
+Mark: match · not a match · can't tell yet
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+"Pip thought it was the best joke ever." On the record? yes · no
 
-### My work is complete when
+Say it: "The ___ part was (the same / different / not shown), so the mark is ___."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own — Hazel's card
 
-## Compare with a partner
+Hazel expected: "Moss will say thank you and put my card on her wall." Moss said, "Thank you!" She looked at the card for a long time. Then she put it in her bag.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Way | Caught |
+|---|---|
+| 💬 words | |
+| 🙂 face | |
+| ✋ doing | |
+| ⏱ waiting | |
 
-## What my work showed
+| Part | Same · different · not shown |
+|---|---|
+| say thank you | |
+| put my card on her wall | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Mark: match · not a match · can't tell yet
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+"Moss didn't like the card." On the record? yes · no
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Pip expected: "Moss will wave and shout hello." Moss waved and said nothing.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: match · not a match · can't tell yet
+2. The wave was: words · face · doing · waiting

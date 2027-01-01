@@ -1,79 +1,27 @@
-# Lesson 22 Homework — Parameters In Other Models
+# Lesson 22 Homework — Six Claims and One Line About Identity
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 22 — Parameters In Other Models · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Use the Core 5.4 text and the passages on your Lesson 22 printout. Columns: **denial** · **scope exclusion** · **silence**.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Sort six claims (3 points)
 
----
+| # | Claim | Column | Passage words (or "none") |
+|---|---|---|---|
+| 1 | TFL explains collective cognition. | | |
+| 2 | E(t) adds content to the integrated state. | | |
+| 3 | TFL specifies which neurotransmitters are involved. | | |
+| 4 | A cycle lasts 50 milliseconds. | | |
+| 5 | The belief prior is a sixth momentary variable. | | |
+| 6 | TFL prescribes behavioral interventions. | | |
 
-## 1. Recall *(1 point)*
+Extra passages (exact text): Core 2.3 — affect "does not contribute representational content to the integrated state". Core 2.1 table, belief prior — "Cross-cycle constraint, not a momentary variable".
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 2 — Two editions, two sentences (2 points)
 
-> "Every serious model has this problem. Some solve it better."
+A classmate wrote: *‘TFL explains identity as the convergence of self-referential simulation.’* Rewrite this as two separate sentences — one for the Core, one for the Exploratory Edition — each with the edition's own words in quotation marks and the section number.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare three outside parameters against the observable requirement.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares three outside parameters
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Parameter Audit**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

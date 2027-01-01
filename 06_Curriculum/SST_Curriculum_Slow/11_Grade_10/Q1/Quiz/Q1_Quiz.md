@@ -1,23 +1,49 @@
-# Quarter 1 Quiz
+# Q1 Quiz — The Update Rule by Hand
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **15 minutes** · **20 points**
 
-**11_Grade_10** · SST: Affective Weight and Persistence · **Total: 20 points**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date/order: __________
+Answer every item; show calculations. Conventions (classroom, not manuscript values): warmth 0–10; stars to warmth by (stars − 1) × 2.5; f(S) = S.
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+**1.** Symbols. *(4 points)*
 
-## Before you start
+(a) Match each symbol to its SST Appendix B.1 description. Write the letter.
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+| Symbol | Letter |
+|---|---|
+| S_t | |
+| F_t | |
+| F̂_t | |
+| α | |
 
-**1.** Which part of feedback is explicit? Use this invented case: “Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified. *(4 points)*
+A. "Predicted emotional feedback at time t"
+B. "Learning rate (affective sensitivity or emotional weighting factor)"
+C. "Update to the simulation at time t, based on error signal"
+D. "Internal identity simulation at time t"
+E. "External emotional feedback sampled at time t"
+F. "Affective prediction error at time t"
 
-**2.** Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+(b) The SST Abstract's list {S(t), R(t), E(t), F(t), A(t)} has no symbol for predicted feedback. A student concludes: *so predicted feedback is not part of SST; Appendix B added it.* In one or two sentences, say what is wrong with this conclusion.
 
-**3.** Create a contrasting non-example for what was actually communicated?. Explain the decisive difference and what remains unknown. *(4 points)*
+**2.** Rafe, an invented member of a chess club, sets the weekly puzzle in the club newsletter. He predicted that members would rate this week's puzzle **3.5 stars out of 5** (the newsletter's form allows half stars). The members' response was logged as **warmth 8** on the 0–10 scale. *(4 points)*
 
-**4.** Which part of feedback is explicit? Use this invented case: “Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified. *(4 points)*
+(a) Are the two numbers on compatible scales? Say why or why not.
+(b) Convert and compute ε.
+(c) A classmate converted the prediction by multiplying the stars by 2.5 (3.5 × 2.5 = 8.75) and wrote ε = 8 − 8.75 = −0.75, so the members were cooler than Rafe predicted. Explain why this conversion does not line the two scales up, and what it does to the classmate's conclusion.
 
-**5.** Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+**3.** An invented kayaking-club member's state is 3. The club's response is warmth 8. The case states α = 0.4. Give F̂, ε, ΔS and the new state. *(4 points)*
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+**4.** Find the flaw. A student iterated a record where the state starts at 2, the feedback is warmth 6 every round, and α = 0.5. *(4 points)*
+
+| Round | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | 2 | 4 | 2 | 4 |
+| 2 | 4 | 2 | 2 | 6 |
+| 3 | 6 | 0 | 0 | 6 |
+
+The student concluded: *the state reached the feedback in round 2.*
+
+(a) Identify the error and the row where it first appears.
+(b) Give the correct S_3 and S_4.
+
+**5.** A four-round record shows errors of 4, 2, 1 and 0.5. A club report says: *Round 4's error of 0.5 is inside the synchronization margin set by SST Appendix B.3, so the simulation is now synchronized.* Rewrite the report in two to four sentences so that it says only what the record can support. Use the wording of SST Appendix B.3. *(4 points)*

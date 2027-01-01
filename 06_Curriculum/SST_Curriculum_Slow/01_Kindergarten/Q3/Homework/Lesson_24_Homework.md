@@ -1,37 +1,15 @@
-# Lesson 24 Homework: A Job for This Game - Review
+# Lesson 24 Home Play — Sam and Teddy Swap
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, two paper badges (a shop counter and a basket), a few blocks to "buy".
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Round 1: Sam wears the shop badge (shopkeeper); Teddy wears the basket badge (shopper). Teddy buys a block.
+2. Ring a spoon on a cup 3 times: round over, badges off.
+3. Round 2: swap. Teddy is the shopkeeper; Sam is the shopper.
+4. "Who was the shopkeeper in round 1? In round 2? Was Sam the shopkeeper in both rounds?"
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **job** is what a character does in this game. Each round, the jobs can be given out again.

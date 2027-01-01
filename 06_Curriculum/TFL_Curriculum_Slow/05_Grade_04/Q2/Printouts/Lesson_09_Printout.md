@@ -1,214 +1,75 @@
-# Lesson 9 Student Printout — Following It Further
+# Lesson 9 Printout — Six Rows And A Question Mark
+**Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A pupil wrote this row for the story below. Put your finger on the words in the story that say Ezra remembers the route 4 is always late on Mondays.
 
----
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 3 | the next one is the 8:25 | at 8:27 there is no bus, only a milk van | the route 4 is always late on Mondays | ? | It's 8:27 and still no 8:25 — it's always late on Mondays. |
 
-## Today's question
+Did you find the words? ______  What should go in Remembers instead? ______________________
 
-**Following It Further: students extend a trace to six moments?**
+### The story: Ezra and the Route 4
 
-## What I think before the lesson
+> Ezra walks down Mill Lane to catch the route 4 bus to school. As he reaches the stop, the clock on the post office wall says 8:12, and a route 4 bus is pulling away from the kerb. Ezra reads the timetable in the shelter: 8:10, 8:25, 8:40. "That one was late. The next one is the 8:25," he says, and sits down on the bench. He knows the school gate closes at 8:50.
+>
+> At 8:27 Ezra looks up Mill Lane. There is no bus in sight, only a milk van. "Maybe the 8:25 has broken down," he thinks.
+>
+> At 8:29 a red route 4 bus turns the corner by the bakery. Ezra stands up and holds out his hand. "It'll stop for me," he thinks.
+>
+> The bus slows, and the doors hiss open. Ezra climbs on and shows his bus pass.
+>
+> The driver says, "Sorry I'm late — roadworks on the bridge." Ezra sits down by the window as the bus pulls away.
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**carry forward** — the moment you just had becomes the start of the next.
-
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: following it further than four rows."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A six-row trace with rows five and six marked faint.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student reporting the exact row where it became hard.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A six-row trace with invented inheritance in the later rows.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A six-row trace with any faint inheritance honestly marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Route 4 from Mill Lane | 8:10 | 8:25 | 8:40 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Key idea
 
-____________________________________________________________
+- **question mark entry:** "? (the story does not say)" — written when the story does not tell us; it is honest, not broken.
+- **Our class rule (question mark):** When the story does not say, write "? (the story does not say)". A question mark in Notices, Remembers or Expects next is honest and earns full credit; it is never broken.
+- Right now is never "?". Handed on can be "?" only in row 1 (or, from Lesson 12, the first row after a gap).
+- A question mark is for when the **story** is silent — not for when the character is unsure.
 
-____________________________________________________________
+## Worked example
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the clock says 8:12; a route 4 bus is pulling away | ? (the story does not say) | ? (the story does not say) | It's 8:12 and a route 4 bus is pulling away — I've missed one. |
+| 2 | a route 4 bus is pulling away | the timetable: 8:10, 8:25, 8:40 | the school gate closes at 8:50 | the 8:25 will come | That one was the late 8:10 — the next one is the 8:25, and the gate closes at 8:50. |
+| 3 | the next one is the 8:25 | at 8:27 there is no bus, only a milk van | ? (the story does not say) | the 8:25 may not come — it may have broken down | It's 8:27 and still no 8:25 — maybe it has broken down. |
 
-____________________________________________________________
+## Practice
 
-### My work is complete when
+Fill row 4 together (the 8:29 paragraph). Check each cell:
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+- Handed on: is it in row 3's Right now?
+- Notices: underline it in the story.
+- Remembers: underline it — or write ?
+- Expects next: underline it — or write ?
+- Right now: one sentence.
 
-## Compare with a partner
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 4 | | | | | |
 
-My partner's idea:
+## On your own
 
-____________________________________________________________
+Write rows 5 and 6 from the last two paragraphs of the story.
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 5 | | | | | |
+| 6 | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*At 4:58 the ticket collector at Fernhill Station looks at the station clock and picks up his whistle.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Long chains get faint. Mark it rather than inventing it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 9 | Student Printout
+1. What do you write in the ticket collector's Remembers column? ______________________
+2. Another pupil wrote Remembers: "he remembers the last train was late yesterday". Is that allowed? Why? ______________________________________________
+3. Can this row's Right now be "?"? ______  Why? ______________________________

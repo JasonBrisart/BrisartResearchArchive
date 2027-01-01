@@ -1,37 +1,34 @@
-# Lesson 26 Homework: What Remains Unknown? - Explain
+# Lesson 26 Homework — The Gymnastics Routine
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Reason rule (classroom convention):** "Coming before a change does not make something the reason. The story gives a reason only when a line says so — and then it is that character's account."
 
-## 1. Recall *(1 point)*
+Kemi goes to the Saturday gymnastics club. Her coach is Mr Strand.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> - **Saturday 1, 10:30** — Kemi's floor routine has 3 cartwheels.
+> - **Saturday 1, 11:00** — Mr Strand says, "The mat is too short for three cartwheels."
+> - **Monday** — the club sends a message: each routine at the show must be 1 minute, not 2 minutes.
+> - **Saturday 2, 10:30** — Kemi's routine has 2 cartwheels and a forward roll.
+> - **Saturday 2, 11:30** — Kemi tells Mr Strand, "I swapped one cartwheel for a roll because I just learned it."
 
-## 2. The task *(2 points)*
+## Task 1 — What came before? (2 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Name two things that came before Kemi's new routine and could explain it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+1. ______________________________________________
+2. ______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — At 10:30 on Saturday 2 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+At 10:30 on Saturday 2, does the story say why Kemi changed her routine?
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — A reason is given (2 points)
 
-## How this is marked
+Which line gives a reason? Whose account is it?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

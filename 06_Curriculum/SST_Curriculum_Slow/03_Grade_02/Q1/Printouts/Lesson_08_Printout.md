@@ -1,82 +1,64 @@
-# Lesson 8 Student Printout: Before the Reveal - Review
+# Lesson 8 Printout — Trying Again: Hot and Cold
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. You place counters, point or say.*
 
-## What I think before the lesson
+Cut out your counters: ✂ (1) ✂ (2) ✂ (3) ✂ (4)
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+## Opening problem — the Story Rug map
 
-## Words I need today
+| coat peg | shelf | basket | rug corner | window sill |
+|---|---|---|---|---|
+| | | | | |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Adult reads: Moss hides a bell. Pip tries the coat peg: "Cold!" Pip tries the shelf: "Warmer!" Which way should Pip go next?
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+To **try again** means to have another go after finding out something new.
 
-## Worked example : we do this together
+Class rule (hot and cold): Warmer means closer than the last try. Colder means farther than the last try. Hot means found it. (Cold on the first try means "not close".)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Pip looks for the bell
 
-## Guided practice
+| coat peg | shelf | basket | rug corner | window sill |
+|---|---|---|---|---|
+| (1) "Cold." | (2) "Warmer." | (4) "Hot — found it!" 🔔 | | (3) "Colder." |
 
+Try 3 was colder: the window sill is farther from the bell than the shelf. So Pip turned back toward the shelf → the basket.
 
+## Practice — Moss looks for the toy mouse
 
-### Example one
+| coat peg | shelf | basket | rug corner | window sill |
+|---|---|---|---|---|
+| | | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Place a counter for each try: coat peg "Cold" · shelf "Warmer" · basket "Warmer" · rug corner "Hot".
 
-### Example two : this one is different
+Say it: "Moss heard ___ at the ___, so next she tried ___."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — the Art Table map
 
-## My own work
+| paint pots | sink | drying rack | paper tray | glue shelf |
+|---|---|---|---|---|
+| | | | | |
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Adult reads: Hazel hides a sponge. Pip tries the paint pots: "Cold." Then the sink: "Warmer." Then the glue shelf: "Colder."
 
-### My work is complete when
+1. Place counters 1, 2, 3.
+2. Why was the glue shelf colder? (say it)
+3. Point to where Pip should try next. Why?
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Exit ticket — the Art Table map
 
-## Compare with a partner
+| paint pots | sink | drying rack | paper tray | glue shelf |
+|---|---|---|---|---|
+| | | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Hazel tries the glue shelf: "Cold." Then the paper tray: "Warmer."
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Point: should Hazel go next back to the glue shelf, or on toward the sink?
+2. Why can't a first try be "warmer"? Tell the adult.

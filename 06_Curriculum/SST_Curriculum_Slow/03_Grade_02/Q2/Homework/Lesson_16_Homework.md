@@ -1,37 +1,27 @@
-# Lesson 16 Homework: Two Different Guesses - Review
+# Lesson 16 Homework — Benny's Cake Box
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+**The story.** Cora the crow said, "I think the cake will be chocolate and have 6 candles." Benny the beaver opened the lid of the cake box. It was a chocolate cake. A paper band round the cake hid the candles. A narrator said, "Cora was greedy to guess chocolate." The story stops.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Class rules: **Check words** — Match: every part of the guess is what the story showed. Not a match: one part or more is different from what the story showed. Can't tell yet: the story has not shown it yet. Check the shown parts first. **Three bins** — Shown: the story tells it. Guessed: a character or reader thinks it. Not told: the story does not tell us.
 
-## 2. The task *(2 points)*
+## Task 1 — Check Cora's guess (2 points)
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+1. Circle: match · not a match · can't tell yet
+2. Which part of Cora's guess is still hidden? Child says or points.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Bins (2 points)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Card | Circle one |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "The cake was chocolate." | Shown · Guessed · Not told |
+| Cora: "I think the cake will be chocolate and have 6 candles." | Shown · Guessed · Not told |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 3 — Unfair word (1 point)
 
+Circle the unfair word in what the narrator said: "Cora was greedy to guess chocolate."

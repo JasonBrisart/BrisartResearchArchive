@@ -1,37 +1,26 @@
-# Lesson 6 Homework: Record What Happened - Repair
+# Lesson 6 Homework — Mr Pebble's Ice-Cream Cart
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Camera test (classroom convention, not from SST):** "Could a camera see or hear it? If yes, it is what happened. If no, it is what it meant."
 
-## 1. Recall *(1 point)*
+Read the moment.
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> At 2:30 a puppy asked Mr Pebble the penguin for a strawberry cone. Mr Pebble said, "Last one!" He laughed. He gave the puppy the cone.
 
-## 2. The task *(2 points)*
+## Task 1 — Happened or meant? (4 points)
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Happened or meant? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Mr Pebble laughed. | |
+| Mr Pebble was glad to sell the last one. | |
+| He said, "Last one!" | |
+| He likes puppies best. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Rewrite (1 point)
 
+Rewrite "He likes puppies best." using only what a camera could see or hear.
+
+____________________________________________________________________

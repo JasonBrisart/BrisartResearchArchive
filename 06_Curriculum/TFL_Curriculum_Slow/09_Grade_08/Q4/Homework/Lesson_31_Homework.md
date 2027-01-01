@@ -1,79 +1,46 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — Two Re-attempt Items
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Hetty Lomax is a ranger at the invented Hollins Wood visitor centre. Her A: ‘the school coach will arrive before the guided walk starts’.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules you need (classroom conventions, not manuscript values):
+- A recurrence needs A, then a gap of at least one window, then A. A gap at the end of a record is not a recurrence.
+- Sampling rules: (i) a gap of k or more windows is always caught; (ii) a gap shorter than k windows may be missed; (iii) a recurrence is visible in a log only if the log shows A, then a sample without A, then A again.
+- Scope rule: inside only if S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold; S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. A failed S1 or S2 → reach limited (Core 3.4); a failed S3 → scope limit (Core 5.4). If S1 fails, S2 cannot be checked.
+- Core 5.4 names "collective cognition" among the things TFL does not on its own explain.
 
----
+Hetty's full record (15 windows):
 
-## 1. Recall *(1 point)*
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | A | A | — | — | A | A | A | A | A | — | A | A | A |
 
-Write the sentence Lesson 31 ended on, from memory:
+## Task 1 — The sampled log (3 points)
 
-> "Now you know what to review."
+The record is sampled every 4 windows from window 4.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(a) Write the sampled log.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+(b) How many gaps and recurrences does the log show? How many does the full record have?
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-A full practice final, self-marked.
+(c) Name a gap the log misses, and the sampling rule that explains it.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student identifies one area to review
+## Task 2 — A scope decision (2 points)
 
-____________________________________________________________
+The visitor-centre newsletter says: ‘The visitor-centre team expected the coach to be late.’ **Question asked:** Was the team's expectation let go when the coach arrived on time?
 
-____________________________________________________________
+(a) Which parts of the scope rule fail? Give the decision with its label or labels.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+(b) Write one question about Hetty's record that would be inside.
 
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

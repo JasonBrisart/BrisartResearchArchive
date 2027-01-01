@@ -1,83 +1,62 @@
-# Lesson 32 Student Printout: Operationalize a Claim - Review
+# Lesson 32 Printout — Final Examination: Instructions and Debrief Sheet
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What could be measured?
+**Candidate instructions** (handed out with the paper; read aloud by the teacher)
 
-## What I think before the lesson
+- Ten items, 50 points, 50 minutes. Work alone.
+- Calculator allowed. No notes, no phone.
+- Every case is invented.
+- Show every step. Marks are given for each step; a later step done correctly from an earlier mistake still earns its marks.
+- Round only the final answer to two decimals.
+- Quote the manuscript word for word with the section number, or paraphrase without quotation marks.
+- No marks for agreeing or disagreeing with SST.
 
-A hypothetical design records significance separately from immediate and delayed expectation ratings.
-My first answer, before explanation: __________________________________
+Time checks: 7 minutes (items 1–2) · 18 minutes (items 3–5) · 38 minutes (items 6–9) · 46 minutes (item 10) · 50 minutes (pens down).
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+*Kept for the debrief meeting.* Every lost mark has a type: **arithmetic** (slip in a correct method), **convention** (misapplied or undeclared), **source** (quotation not exact, or no section), **reasoning** (overclaim, circular argument, change mistaken for weight).
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+*At the debrief, the teacher walks through a full-credit answer to item 4. Copy the two paths here.*
 
-## Worked example : we do this together
+| Rule | S_2 | S_3 |
+|---|---|---|
+| Fixed α | | |
+| Intensity-weighted | | |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice
 
-## Guided practice
+**Debrief sheet** (fill in from your marked paper at the next meeting)
 
+| Item | Marks earned / available | Element lost | Error type | The lesson that taught it |
+|---|---|---|---|---|
+| 1 | / 5 | | | |
+| 2 | / 5 | | | |
+| 3 | / 4 | | | |
+| 4 | / 6 | | | |
+| 5 | / 5 | | | |
+| 6 | / 4 | | | |
+| 7 | / 6 | | | |
+| 8 | / 5 | | | |
+| 9 | / 5 | | | |
+| 10 | / 5 | | | |
 
+## On your own
 
-### Example one
+At the debrief, choose the item where you lost the most marks and rewrite your answer in full below, using the key's element table.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+______________________________________________________________
 
-### Example two : this one is different
+______________________________________________________________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Not used (final examination).

@@ -1,79 +1,20 @@
-# Session 28 Homework — Final Assessment
+# Session 28 Homework — The Dunster Triage Paragraph
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 28 — Final Assessment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The paragraph below is from an invented study report. Participants watched clips of a hay cart crossing the Dunster drawbridge; each clip stopped before the far end, and the participant said which way the cart would turn and what would happen.
 
-Name: ______________________   Date set: ________   Due: ________
+> Thirty participants took part. At the end of the session, each completed one sheet rating (i) how intense their expectation about the cart had felt (1–7) and (ii) how often the cart had come back to mind during the session (1–7). Probes were run every 45 seconds. The persistence criterion was chosen after inspecting several options as the one that best captured the data. Intensity and the "came back to mind" rating correlated at r = .64, and intensity predicted the longest probe run. Table 2 gives the percentage of participants in each intensity band: low 33%, middle 34%, high 34% (total 101% because of rounding). We conclude that affective intensity sustains expectations, as the Temporal Feedback Loop proposes.
 
----
+## Task 1 (4 points)
 
-## 1. Recall *(1 point)*
+The paragraph contains four threats. Name each and rank them by how much each changes the licensed claim if it is not fixed. Justify the first two ranks with the ranking question.
 
-Write the sentence Session 28 ended on, from memory:
+## Task 2 (3 points)
 
-> "Next year: three other explanations that fit your result as well."
+Write the strongest claim this paragraph licenses as it stands.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (3 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-The final: a map, a Sim(t) protocol, an E(t) audit, construct validity, a measurement critique.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** all five outcomes are demonstrated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last session of the year, so this prepares you for the final rather than for a new session.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write the repair for your top-ranked threat, specifically enough that the authors could carry it out.

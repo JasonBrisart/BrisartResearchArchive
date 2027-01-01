@@ -1,81 +1,45 @@
-# Lesson 5 Activity Sheet — The Snack Guess
+# Lesson 5 Printout — The Guess Nobody Said
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out action cards I–L. Have the thought-bubble card ready.
+2. **Opening problem** (Show): Pip reaches back to the low shelf without looking and takes his green cup.
+3. **Key idea** (say it): a puppet can guess without saying anything. We can see the guess in what it does — a reach or a step without looking.
+4. **Worked example:** Pip and the green cup. **Non-example:** Pip looks at the shelf first, sees the cup, then takes it (no guess needed).
+5. **Practice:** Dot steps onto the stepping-cloth without looking. Frame: "Dot guessed the ___ was there."
+6. **On your own:** one action per child (see the lesson's turn table).
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Action cards to cut out
 
-The Snack Guess?
+**Card I — Pip's reach.** Pip facing left, talking, one paw stretched back to a low shelf where a green cup stands.
 
-## Before we start — ask this
+**Card J — Dot's step.** Dot with her head up, one webbed foot landing on a striped cloth beside a blue pond.
 
-"What did we say at the end last time?" (The answer was: Guessing first and checking after is how we play.)
+**Card K — Bumble sits.** Bumble lowering himself backwards onto a small box stool, looking forwards.
 
-Draw what they say:
+**Card L — Pip's scarf drop.** Pip facing forwards, dropping his red scarf over his shoulder into a box behind him.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Pointing space
 
-## Our word today
+| A guess nobody said (eyes away) | No guess needed (looked first) |
+|---|---|
+| A puppet reaching with its eyes turned away | A puppet looking straight at an object, then reaching |
 
-**guess** — saying what you think happens next.
+## Exit ticket (adult asks, child says or points)
 
-Ask for one example. Draw it:
+1. Pip reaches back to the low shelf without looking. What did Pip guess? What showed it?
+2. Dot looks down, sees the stepping-cloth, then steps on it. Did Dot need a guess?
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Do this together
-
-Today in class: each child draws their guess about the next part of the day.
-
-At home, do the same thing once, with something you have at home.
-
-Draw what happened:
-
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "We will find out if you were right. Being wrong is fine."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 5 | Activity Sheet
+| Child | Action | What the child said the puppet guessed | What the child pointed to as showing it |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |

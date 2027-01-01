@@ -1,83 +1,73 @@
-# Lesson 7 Student Printout: Match, Mismatch, or Insufficient Information - Integrate
+# Lesson 7 Printout — Two Records of One Moment
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+> On Monday at 9:05 Ms Varga spoke on the school speaker. Two pupils wrote what she said.
+> A: Ms Varga said the Post is in the library.
+> B: Ms Varga said, "Copies of the Post are in the library today."
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Do A and B disagree? Why or why not?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Two-record check:** comparing two records of the same moment to find what both say, what only one says, and where they disagree.
+- **Two-record check table (classroom convention):** Both records say | Only record 1 says | Only record 2 says | The records disagree
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+More detail is **not** a disagreement. "Clapped" and "clapped twice" agree; "twice" is only in one record.
+A disagreement is when the two records say **different things about the same thing**.
+If exact words disagree, do not use either one as exact words.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> **Theo's record:** Rosa read the headline. Everyone loved it. Juniper clapped. Mr Lindqvist said "Nice."
+>
+> **Felix's record:** Rosa read the headline "Ducks Return to Pebble Pond" at 2:31. Juniper clapped twice. Mr Lindqvist said "Nice and short." Amara didn't look up from her drawing.
 
-## Guided practice
+| Both records say | Only Theo's says | Only Felix's says | The records disagree |
+|---|---|---|---|
+| Rosa read the headline | "Everyone loved it" (an interpretation) | the time, 2:31 | Mr Lindqvist's exact words: "Nice." or "Nice and short." |
+| Juniper clapped | | the headline's words | |
+| Mr Lindqvist said something beginning "Nice" | | "twice" | |
+| | | Amara didn't look up from her drawing | |
 
+**What both records support:** At the Tuesday meeting Rosa read the Issue 2 headline. Juniper clapped. Mr Lindqvist spoke; the records disagree on his exact words.
 
+**Not right:** "Both records say: Mr Lindqvist said 'Nice.' Everyone loved it." Only Theo wrote those.
 
-### Example one
+## Practice and On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+On Friday at 12:10, Felix set up his photo wall outside Room 4B.
 
-### Example two : this one is different
+> **Juniper's record:** Friday 12:10. Felix pinned up 12 photos. Rosa said, "Move the gate photo up one." Felix moved it. He was happy with the wall.
+>
+> **Amara's record:** 12:10. Felix pinned up 12 photos. Mr Lindqvist held the box of pins. At 12:14 Rosa said, "Move the gate photo up one, please." Felix moved it.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Sentence starters: Both records say ___. Only ___'s record says ___.
 
-## My own work
+**Practice:** fill the first two columns. **On your own:** fill the last two columns.
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Both records say | Only Juniper's says | Only Amara's says | The records disagree |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
 
-### My work is complete when
+**On your own:** What do both records support? Write two or three sentences.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+______________________________________________
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write the column each pair belongs in.
 
-## Carry forward
+1. Record 1: "Juniper laughed at 2:45." Record 2: "Juniper laughed at 2:48." ______________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Record 1: "Rosa wrote on the board." Record 2: "Rosa wrote 'Issue 3: Friday' on the board." ______________

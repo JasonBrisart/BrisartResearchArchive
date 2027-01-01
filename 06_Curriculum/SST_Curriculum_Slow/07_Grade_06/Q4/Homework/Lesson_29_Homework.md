@@ -1,37 +1,26 @@
-# Lesson 29 Homework: What Remains Unknown? - Audit
+# Lesson 29 Homework — The Science Club Poster
 
-**07_Grade_06** · Quarter 4 · **Points: 5**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **20 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+The invented Cobble Lane science club made a poster called *What We Know About SST*. It has four statements.
 
-## 1. Recall *(1 point)*
+- (a) "Identity stabilizes when simulation loops resolve through environmental alignment, internal reinterpretation, or distributed social confirmation." (SST Abstract)
+- (b) "These paradigms provide a foundation for empirical validation of SST" (SST Appendix C)
+- (c) In the Fernside Glasshouse ledger, tour 7 was a mismatch.
+- (d) "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" (SST 5.1)
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Columns: **SST proposes** · **SST reports a test result** · **our classroom ledger shows** · **the manuscript says this is not yet done**
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+Put each statement (a)–(d) in a column.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (1 point)
 
-## 3. Explain it *(1 point)*
+The poster's title says *What We Know*. Explain in one sentence why none of the four statements belongs in "SST reports a test result".
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write two or three sentences setting SST 5.0 ("empirically grounded") beside SST 5.1 ("has not yet been validated through direct neural tracing studies"). Quote both with their sections and say how they might fit together, or why they pull against each other.

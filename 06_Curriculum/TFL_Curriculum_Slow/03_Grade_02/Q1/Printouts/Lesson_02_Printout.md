@@ -1,214 +1,65 @@
-# Lesson 2 Student Printout — Why They Differed
+# Lesson 2 Printout — Why They Differed
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Picture card C — Hollis Bakery queue.** Saturday, 9:45. A long queue goes out of the bakery door. Pip and Dot stand at the back, both looking at the queue. Pip's bubble: an empty jam-bun tray. Dot's bubble: a tray full of buns.
 
-## Today's question
-
-**Why They Differed: students name the memory behind each of two expectations?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Comparing needs two."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: One expected a ball from playing football, the other an apple from lunch.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip and Dot see the same long queue. Pip expects no jam buns left when they reach the front. Dot expects there will be buns. Why do they expect different things?" | Says an idea. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A **cause** is the thing that made two expectations different.
+When two characters notice the same thing, look for what they **remembered**.
 
-## Guided practice
+Our class rule for saying the cause:
 
-### Example one
+> **They expect different things because ___ noticed/remembered ___ and ___ noticed/remembered ___.**
 
-The case: One expected rain from the forecast, the other sun from the morning.
+## Worked example — the bakery queue
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Both halves tracing to we have done this before.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Trace both halves of their Lesson 1 comparison to two different memories.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Noticed | Remembered | Expects |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Pip | the long queue | last Saturday the jam buns were sold out at 10 o'clock | no jam buns left when we reach the front |
+| Dot | the long queue | the bakery in Saltby had buns all day | there will be buns |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+They expect different things because **Pip remembered** the jam buns were sold out at 10 o'clock last Saturday and **Dot remembered** the bakery in Saltby had buns all day.
 
-____________________________________________________________
+Not a cause: "because Dot is new". That is a fact about Dot, not something she remembered.
 
-____________________________________________________________
+## Practice (together) — the parachute
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+> **Picture card D — The parachute.** Mr Reyes walks onto the field carrying a big rainbow parachute. Pip and Dot both look at it.
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Pip remembers that last time the parachute came out, the class played Mushroom under it. Dot remembers that in Saltby the parachute came out only for the end-of-term party. Fill in the table. Circle the column that is different. Say the cause sentence." | Writes or points; circles; says the sentence. |
 
-### My work is complete when
+| | Noticed | Remembered | Expects |
+|---|---|---|---|
+| Pip | | | |
+| Dot | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — the library cushions
 
-## Compare with a partner
+> **Picture card E — Library cushions.** Ms Ama drags the big floor cushions into the middle of the library. Pip and Moss both look at them.
 
-My partner's idea:
+| Adult reads | Child does |
+|---|---|
+| "Pip remembers that last time the cushions came out, everyone had a sing-along. Moss remembers that last time the cushions came out, Ms Ama read one long, quiet story. What does each expect? Write the cause sentence." | Writes or says; the adult may write. |
 
-____________________________________________________________
+Pip expects ______________________. Moss expects ______________________.
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+They expect different things because Pip remembered ______________________ and Moss remembered ______________________.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Different memories cause different expectations."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 2 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Pip and Dot both see the bakery queue. Point to the column that made their expectations different: Noticed or Remembered?" | Points. |
+| 2. "Finish: They expect different things because Pip remembered ___ and Dot remembered ___." | Says the two endings. |

@@ -1,83 +1,101 @@
-# Lesson 8 Student Printout: Record What Happened - Review
+# Lesson 8 Printout — Stated or Inferred?
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What information is actually available?
+*Bea checked the noticeboard three times before lunch.*
+What did Bea expect? ____________________________________________
+Did Bea say so? ______
 
-## What I think before the lesson
+## Key idea
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+- A **stated expectation** is one the character's own words or writing give.
+- An **inferred expectation** is one a reader works out from other clues — the character never said it.
 
-## Words I need today
+Three marks for every line:
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Mark | Write also |
+|---|---|
+| stated expectation | whose (the speaker or writer) |
+| inferred | by whom (narrator, another character) |
+| not an expectation | event · hope · wish · fact |
 
-## Follow-along notes
+Only **stated** expectations go in a character's column. Inferred ones go in **notes**, labelled.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## The Bea passage
 
-## Worked example : we do this together
+1. On Monday at 8:05 am, Bea pinned her poster to the hall noticeboard.
+2. She stepped back and straightened the bottom corner.
+3. "I bet nobody reads the small print," she told Dev.
+4. She came back to the board at 10:30, at 12:15 and again at 3:40.
+5. All afternoon she kept glancing at the door.
+6. She seemed to think someone would tear the poster down.
+7. At lunch she wrote on a sticky note: "5 people will ask the front desk about tickets by Thursday 5 pm."
+8. Dev said, "People will notice the lighthouse drawing first."
+9. "I hope someone likes the colours," Bea said.
+10. Nell thought Bea looked worried that the poster was too plain.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Fully worked.** Line 3: Bea's own words → "I bet" = what she thinks will happen → **stated expectation — Bea**. (Not yet checkable: no time span.)
 
+**Not this:** Line 6: "seemed to think" is the narrator's judgement → **inferred — by the narrator**. Notes column only.
 
+**Partly completed.** Line 7: Whose words? ______ Expectation? ______ Checkable (who, what, when, what counts)? ______ → Mark: ______
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Line | Mark | Whose / by whom | Reason |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 4 | | | |
+| 5 | | | |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Mark lines 8, 9 and 10, then build the record.
 
-## My own work
+| Line | Mark | Whose / by whom | Reason |
+|---|---|---|---|
+| 8 | | | |
+| 9 | | | |
+| 10 | | | |
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Expectation record**
 
-### My work is complete when
+| Character | Expectation (as stated) | Source line | Checkable? |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Notes (inferred — not stated by the character): ____________________________________________
 
-## Compare with a partner
+**If you finish:** mark each line of the Kofi passage.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+1. At 5:30 pm on Sunday Kofi paced the corridor behind the stage. ______
+2. "The crew will laugh when I trip on purpose in scene 2," he told Ines. ______
+3. He checked his costume pocket twice. ______
+4. Ines thought he expected to forget his lines. ______
+5. At 5:45 he wrote in the logbook: "At least 6 people in the audience will clap at my bow — likely." ______
 
-## What my work showed
+## Quarter 1 card checklist
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+- [ ] an expectation, not a hope or wish (Lesson 1)
+- [ ] who · what · when · what counts (Lesson 2)
+- [ ] written before the outcome, with its time (Lesson 3)
+- [ ] confidence label: sure / likely / unsure (Lesson 4)
+- [ ] context: setting, audience, time (Lesson 5)
+- [ ] about others' responses? — SST's topic (Lesson 6)
+- [ ] stakes 1–3 only if stated (Lesson 7)
+- [ ] stated by the character — whose (Lesson 8)
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Two new lines about Kofi on Sunday. Mark each **stated** (whose), **inferred** (by whom) or **not an expectation**.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. *During the interval Kofi said to Bea, "Ms Okafor will tell me my bow was too fast."* ______
+2. *Bea told Nell that Kofi probably expects the loudest clap of the night.* ______

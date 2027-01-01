@@ -1,79 +1,31 @@
-# Lesson 27 Homework — Nothing Starts From Zero
+# Lesson 27 Homework — Kenji at the Drama Club
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 27 — Nothing Starts From Zero · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> It is Kenji's first rehearsal at the Fernhill Drama Club. Last year Kenji was a sheep in the Fernhill Primary nativity play, where the teacher clapped twice to mean "freeze".
+>
+> **Moment 1.** The director hands out scripts. Kenji's part is the Postman. He thinks: "I'm the Postman."
+> **Moment 2.** Kenji reads his first line aloud: "A parcel for number nine!" He thinks: "My line is 'A parcel for number nine' — I'll say it louder next time."
+> **Moment 3.** The director claps twice. Kenji freezes with his arms out. He thinks: "Two claps — freeze, arms out."
+> **Moment 4.** Everyone else walks to the edge of the stage. The director says, "Two claps means take a break here, Kenji." He thinks: "Here two claps means a break — and I'm still frozen."
 
-Name: ______________________   Date set: ________   Due: ________
+Someone says: **"Kenji started from zero at his first rehearsal."**
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Name one thing that was **handed on** into one of Kenji's moments, and say which moment's Right now it came from.
 
-Write the sentence Lesson 27 ended on, from memory:
+_______________________________________________________________
 
-> "Even the things that feel like starting over do not."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Name one thing Kenji **brought back**, and write the words in the story that show it is from long ago.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Does the claim hold? Give one reason.
 
-Three apparent fresh starts, each traced backwards to show inheritance.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student defeats at least two apparent fresh starts
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **The Loop In One Sentence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

@@ -1,214 +1,62 @@
-# Lesson 14 Student Printout — Repairing A Chain
+# Lesson 14 Printout — Repair By Naming
+**Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Hana runs a lemonade stand at the Fernhill fete. She has 20 paper cups and a sign: "Lemonade 50p a cup". "It's hot — people will be thirsty," she thinks. By 10:00 she has sold 6 cups, and there is £3.00 in the tin. "Fourteen cups left to sell," she thinks. At 10:30 she tips the jug and sees that it is nearly empty. "I'll mix a new jug now," she thinks. While she stirs the new jug, a queue of 4 people forms. "They'll get bored and leave," she thinks. But when the jug is ready, all 4 people are still there, and each of them buys a cup. Now there is £5.00 in the tin.
 
----
+Check the numbers: 6 cups at 50p = £______ · 20 − 6 = ______ cups left · 4 more cups at 50p: £3.00 + £______ = £______
 
-## Today's question
+## Key idea
 
-**Repairing A Chain: students repair a broken chain rather than rewriting it?**
+- **repair by naming:** fixing a broken row by writing a specific thing that is in the Right now of the row above.
+- **Our class rule (repair), first half:** If the Handed on entry is empty or generic: repair by naming — write a specific thing from the Right now of the row above. (The second half comes next lesson.)
+- A Right now often has more than one specific thing in it. Any one of them is a correct repair.
+- Change only the Handed on cell. A wrong expectation is never repaired — it was never broken.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
+Dev's trace:
 
-My first answer to today's question:
+| Moment | Handed on | Notices | Remembers | Expects next | Right now | Audit | Repair |
+|---|---|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | 20 paper cups; the sign "Lemonade 50p a cup" | ? (the story does not say) | people will be thirsty | 20 cups at 50p each, and it's hot — people will be thirsty. | (not tested) | |
+| 2 | people will be thirsty | by 10:00, 6 cups sold and £3.00 in the tin | ? (the story does not say) | ? (the story does not say) | 6 sold by 10:00 and £3.00 in the tin — 14 cups left to sell. | linked | |
+| 3 | what happened before | at 10:30 the jug is nearly empty | ? (the story does not say) | ? (the story does not say) | The jug's nearly empty at 10:30 — I'll mix a new jug now. | ✗ generic | 14 cups left to sell |
+| 4 | I'll mix a new jug now | a queue of 4 people forms while she stirs | ? (the story does not say) | they'll get bored and leave | Stirring the new jug, and 4 people are queuing — they'll get bored and leave. | linked | (none — wrong, not broken) |
+| 5 | | all 4 people are still there; each buys a cup | ? (the story does not say) | ? (the story does not say) | All 4 waited and each bought a cup — £5.00 in the tin now. | ✗ empty | |
 
-____________________________________________________________
+Row 3 could also be repaired with "6 sold by 10:00" or "£3.00 in the tin".
 
-____________________________________________________________
+**Not a repair:** row 3 → "the jug is nearly empty". That is in row 3's own Notices, not in row 2's Right now.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Practice
 
-Why:
+Repair row 5 together.
 
-____________________________________________________________
+Row 4's Right now says: ______________________________________________
 
-## Words I need today
+The specific things in it are: ______________ · ______________ · ______________
 
-**carry forward** — the moment you just had becomes the start of the next.
+I choose: ______________  Check: is it in row 4's Right now? ______
 
-My own example: ____________________________________________________________
+## On your own
 
-**inherit** — what the new moment receives from the one before it.
+Repair both rows. Then list every other entry that would also be accepted.
 
-My own example: ____________________________________________________________
+1. **Ewan, row 3.** Ewan carries a pile of library books across the playground. Row 2's Right now: "The top book is sliding off the pile — I'll press my chin on it!" Row 3's Handed on: "what he was doing" (✗ generic).
 
-**chain** — a run of moments each beginning from the one before.
+   My repair: ______________________  Also accepted: ______________________
 
-My own example: ____________________________________________________________
+2. **Hettie, row 4.** Hettie looks for strawberries in the school garden. Row 3's Remembers: "the garden club leader said the first strawberries come in June". Row 3's Right now: "Two red strawberries under the leaves — I'll pick the bigger one!" Row 4's Handed on: empty (✗ empty).
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Read only the inheritance column. Stop at the first break."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A break repaired by naming the missing inheritance.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A break repaired by inserting a skipped moment.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A trace rewritten from scratch with the break invisible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Repair each break and classify it: missing inheritance or missing moment.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   My repair: ______________________  Also accepted: ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*Row above, Right now: "The library clock says 3:40 and the last book is stamped." Row below, Handed on: "stuff".*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A break is sometimes a missing moment, not a mistake."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 14 | Student Printout
+1. Write two different repairs that would both be accepted. ______________________ · ______________________
+2. Would "the library is closing" be accepted? Why? ______________________________________________

@@ -1,79 +1,37 @@
-# Lesson 23 Homework — Is That What This Is For
+# Lesson 23 Homework — The Noticeboard Poster
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 23 — Is That What This Is For · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+This invented poster is pinned to the noticeboard at the Fernmouth Allotments:
 
-Name: ______________________   Date set: ________   Due: ________
+> *"Gardeners' Hunch Club: the hunches that stay with you longest are the ones to plant by — and our leader can tell you which of your worries mean something is wrong with you."*
 
----
+You evaluate the poster as a claim. You do not need to think about any hunches or worries of your own.
 
-## 1. Recall *(1 point)*
+Extracts you may use:
+- "Affective intensity functions exclusively as a persistence condition." (Core 2.3)
+- "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." (Core 5.4)
+- The year's conclusion: how long a simulation persisted is not, by itself, evidence that it was accurate.
 
-Write the sentence Lesson 23 ended on, from memory:
+## Task 1 (2 points)
 
-> "A model that claims everything predicts nothing."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Sort ten claims into inside and outside, and justify one rejection.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student sorts at least eight correctly
+What does the first part of the poster ("the hunches that stay with you longest are the ones to plant by") get wrong, according to the year's distinction? Use Core 2.3.
 
 ____________________________________________________________
 
 ____________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
+
+What is wrong with the second part ("our leader can tell you which of your worries mean something is wrong with you")? Use a scope limit with its section, and the course's own rule.
 
 ____________________________________________________________
 
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
 ____________________________________________________________
 
-3. What you would need to know to answer it:
+## Task 3 (1 point)
+
+Rewrite the first part as a bounded statement.
 
 ____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Mechanism Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.

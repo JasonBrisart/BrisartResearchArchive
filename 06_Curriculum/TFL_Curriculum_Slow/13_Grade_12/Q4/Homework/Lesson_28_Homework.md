@@ -1,79 +1,31 @@
-# Lesson 28 Homework — Arguing Against It
+# Lesson 28 Homework — Team Pochard's Log
+**Grade 12** · Falsification and Scope · **Quarter 4** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
-**Follows:** Lesson 28 — Arguing Against It · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Team Pochard's capstone** (invented). Target, Core 4.1 bias under ambiguity: "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
 
-Name: ______________________   Date set: ________   Due: ________
+- **Task.** Invented participants PC01–PC10 predict which of two flags will be hoisted next, seen through rain-streaked glass (the same glass for everyone). A correct prediction earns 1 token (PC01–PC05) or 10 tokens (PC06–PC10); the stake is set by the task program from a schedule fixed before the session. In a later probe of 10 ambiguous hoists, *congruent readings* counts how many each participant reads in the direction of their first prediction.
+- **Locked rules** (classroom conventions, not manuscript values): the test is entered only if the 10-token mean trace is at least 2.0 above the 1-token mean (C5); condition met if the 10-token mean congruent readings are no more than 1.0 above the 1-token mean, equal counts as met; a participant with a missing trace is left out of every comparison (C12); ceiling values kept.
+- **Results.** Congruent readings: 1 token — PC01 5, PC02 4, PC03 6, PC04 5, PC05 5; 10 tokens — PC06 6, PC07 7, PC08 6, PC09 6, PC10 6. Mean traces 2.8 and 6.2. Pochard's report used a margin of 1.5 and wrote *condition met*.
 
----
+**Pochard's panel record, with the actions the team agreed:**
 
-## 1. Recall *(1 point)*
+| Point | Panellist's point | Action Pochard agreed |
+|---|---|---|
+| P1 | ‘Your plan's margin is 1.0, but your verdict line uses 1.5.’ | Apply 1.0, as the plan says. |
+| P2 | ‘You recorded no side item, so arousal alone could explain the higher congruent readings at 10 tokens.’ | Add arousal-only to the limitations and say the verdict says nothing about it. |
+| P3 | ‘Your title, *How Sailors Learn to Trust Signals*, goes far beyond the study.’ | Retitle: *Congruent Readings After 1- and 10-Token Predictions in an Invented Flag Task*. |
+| P4 | ‘PC03 and PC07 pressed the same key on every probe item. Shouldn't they be left out?’ | Leave them out of the main analysis. |
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 1 (1 point)
 
-> "A well-argued case against is a passing submission. Always was."
+Reading for Lesson 29: read Core 4.4 and Core 6.1. (a) Core 4.4's last sentence says the three tendencies are "described here as" what? Copy the two words. (b) Does Core 6.1 state any observation that would count against TFL? Answer yes or no, and copy the sentence that comes closest.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Write Pochard's revision log: one line for each of P1–P4, giving the change, whether it is a legitimate revision, and its effect on the confirmatory analysis. Where an agreed action must be refused as a confirmatory change, say what the log records instead.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
-
-A 400-word argument against the framework, judged on quality not conclusion.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces a genuine argument against
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining Falsification**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(a) Give the confirmatory verdict after the legitimate changes only, with the means and the difference, in the course's verdict words. (b) Write the labelled exploratory line for P4, with its numbers, and say whether it would change the verdict.

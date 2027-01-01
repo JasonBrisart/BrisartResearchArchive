@@ -1,79 +1,23 @@
-# Lesson 14 Homework — The Missing Guarantee
+# Lesson 14 Homework — What Would Count Against It?
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 14 — The Missing Guarantee · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Sorrel Lab is an invented group with invented results. In each set of trials, a story plants an expectation about how a puzzle will turn out; the lab compares trials in which the expectation persisted for fewer or more windows, and records the ambiguity of the final clue (1 = clear, 9 = very unclear). The outcome is the percentage of trials in which the final choice drifted toward the planted expectation.
 
-Name: ______________________   Date set: ________   Due: ________
+| Row | Ambiguity (shorter-persistence trials) | Ambiguity (longer-persistence trials) | Persistence (windows): shorter / longer | Drift toward planted expectation: shorter / longer |
+|---|---|---|---|---|
+| 1 | 7 | 7 | 2 / 6 | 30% / 55% |
+| 2 | 7 | 2 | 2 / 6 | 40% / 40% |
 
----
+## Task 1 — Read the rows (2 points)
 
-## 1. Recall *(1 point)*
+For the **bias under ambiguity** prediction (Core 4.1), decide for each row: counts against / consistent / does not bear on it. Show the difference in drift where the comparison is fair.
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 2 — Write a counter-observation (2 points)
 
-> "The absences are as informative as the promises."
+Write a counter-observation for the **persistence** prediction (Core 4.1) that Sorrel Lab could look for. Use the frame: *Under [condition], if we observed [result], that would count against the persistence prediction, because …*
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Falsifiable? (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-List three absent guarantees and say why each is absent.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists three absent guarantees with reasons
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Guarantees Under Challenge**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Core 6.1 calls TFL falsifiable. In one sentence, say what neither edition provides that a full test of that claim would need.

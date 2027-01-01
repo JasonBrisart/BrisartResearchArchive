@@ -1,214 +1,91 @@
-# Lesson 13 Student Printout — Guarantees Versus Predictions
+# Lesson 13 Printout — Commitment, Prediction or Convention?
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+About an invented railway:
+- (a) *Trains on this line must stop at every red signal.*
+- (b) *Trains on this line are expected to arrive within 3 minutes of the timetable on dry days.*
+- (c) *In the model railway club, one real minute counts as one model hour.*
 
----
+What kind of statement is each? What would show each one is wrong?
+(a) ______________ (b) ______________ (c) ______________
 
-## Today's question
+## Key idea
 
-**Guarantees Versus Predictions: students distinguish an architectural guarantee from an empirical prediction?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The most exposed one is where the framework fails first, if it fails."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Conditional determinism sorted as an architectural guarantee.
-
-| Step | What I write |
+| Kind | Definition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **central commitment** | one of the four statements Core 1.0 introduces with "Its central commitments are fourfold" |
+| **prediction** | a manuscript statement of what the loop "is expected to" show under stated conditions (Core 4.1, 4.2) |
+| **classroom convention** | a number or rule the course adds so we can calculate; not given in either edition |
+| **Exploratory-only claim** | a claim made in the Exploratory Edition and not in the Core |
 
-Why this is a valid example:
+**The Core's predictions.** Underline each "expected to" and box each condition.
 
-____________________________________________________________
+Core 4.1:
+- "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+- "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
+- "When contradiction intensifies, the model is expected to reduce the continuity of the active simulation unless belief and affective support maintain reinterpretation, in which case the loop shifts toward simulation revision rather than simple disappearance."
 
-## Guided practice
+Core 4.2:
+- "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure."
+- "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+- "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
 
-### Example one
+**Decision ladder** — stop at the first *yes*:
+1. In neither manuscript? → classroom convention
+2. In the Exploratory Edition only? → Exploratory-only claim
+3. One of the four Core 1.0 commitments? → commitment
+4. The Core says the loop "is expected to" show it under stated conditions? → prediction
 
-The case: A persistence claim sorted as an empirical prediction.
+| Kind | What bears on it |
+|---|---|
+| commitment | checked against a model's specification; a model that drops it is no longer TFL |
+| prediction | observations made under the prediction's stated conditions |
+| classroom convention | nothing about TFL; changing it changes only the classroom model |
+| Exploratory-only claim | bears on the Exploratory Edition, not on the Core |
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+**Card 3.** When affective support for an active simulation increases while ambiguity is held constant, the simulation is expected to be maintained across more windows.
 
-How they relate: ____________________________________________________________
+| Ladder step | Answer |
+|---|---|
+| 1. In neither manuscript? | No: Core 4.1 |
+| 2. Exploratory only? | No |
+| 3. A Core 1.0 commitment? | No |
+| 4. "Expected to" under stated conditions? | Yes: condition *ambiguity held constant*; result *more windows* |
+| Kind | **prediction** |
 
-### Example two — this one is different
+**Careful:** *E(t) is expected to be recorded on a 0–10 scale.* Step 1: neither manuscript gives a scale for E(t). **Classroom convention**, despite the words "expected to".
 
-The case: A guarantee treated as a prediction about human behaviour.
+## Practice
 
-Is this an example of today's idea?    YES  /  NO
+| Card | Statement | Kind | Decided at step | Source |
+|---|---|---|---|---|
+| 1 | Affective intensity governs whether simulations persist across windows. | | | |
+| 2 | Contradiction redirects the loop through revision or suppression. | | | |
+| 3 | (worked example above) | prediction | 4 | Core 4.1 |
+| 4 | As persistence increases, interpretation is expected to drift toward outcomes congruent with the active simulation. | | | |
+| 5 | Stronger priors are expected to channel retrieval toward memory consistent with the belief. | | | |
+| 6 | A simulation is carried into the next cycle if E(t) ≥ 4. | | | |
 
-What is missing:
+## On your own
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sort eight statements into guarantees and empirical predictions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Card | Statement | Kind | Source | What would bear on it |
+|---|---|---|---|---|
+| 7 | Integration uses weights 0.5, 0.3 and 0.2. | | | |
+| 8 | Seeing an equivalent event happen elsewhere reduces how often a matched simulation recurs. | | | |
+| 9 | The loop's dynamics come from the declared variables, not from unspecified latent stages. | | | |
+| 10 | E(t) is recorded on a 0–10 scale. | | | |
+| 11 | Under the same ambiguous input, active simulations are expected to shift toward belief-consistent outcomes. | | | |
+| 12 | Groups facing a shared ambiguous situation converge in expectation beyond what independent loops would produce. | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Different kinds of claim, tested in different ways."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 13 | Student Printout
+Name the kind and the source for each.
+1. *Stronger priors are expected to preserve interpretation against mild contradiction.* ______________
+2. *When E(t) is not reinforced it falls by 1 per cycle.* ______________
+3. *Repeatedly confirmed self-referential simulations become durable parts of self-concept.* ______________

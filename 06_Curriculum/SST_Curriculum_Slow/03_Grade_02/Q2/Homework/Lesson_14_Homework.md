@@ -1,37 +1,27 @@
-# Lesson 14 Homework: Two Different Guesses - Repair
+# Lesson 14 Homework — Benny's Coat Pockets
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Class rule (check words): **Match** — every part of the guess is what the story showed. **Not a match** — one part or more is different from what the story showed. **Can't tell yet** — the story has not shown it yet. Check the parts you can see first.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Each day Benny the beaver hides something in his coat pocket, and someone guesses. Then a picture card shows what was in the pocket — sometimes with a flap over part of it.
 
-## 2. The task *(2 points)*
+## Task 1 — Mark each day (3 points)
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+| Day | Guess | The card shows | Circle one |
+|---|---|---|---|
+| Monday | Cora: "a brown conker" | a brown conker | match · not a match · can't tell yet |
+| Tuesday | Benny: "a long stick" | long · [flap] | match · not a match · can't tell yet |
+| Wednesday | Cora: "a round pebble" | a feather · [flap] | match · not a match · can't tell yet |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — The flap comes off (1 point)
 
-## 3. Explain it *(1 point)*
+Tuesday's flap comes off: a long ribbon. What is Tuesday's new mark? ______________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Keep the record (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Where does the new mark go on Tuesday's row: on top of the old mark, or below it with a line under the old one? Child points or says.

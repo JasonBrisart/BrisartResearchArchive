@@ -1,79 +1,30 @@
-# Session 7 Homework — Is Self-Report Adequate At All
+# Session 7 Homework — What Report Cannot Carry
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 7 — Is Self-Report Adequate At All · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Hartfield museum-guide clips (invented).** Participants watch clips of a museum guide leading a tour group along a corridor with three gallery doors (east, north, west). Each clip stops as the guide pauses, and the participant says which door the group will go through. Later probes ask what the participant currently expects about that clip.
 
-Name: ______________________   Date set: ________   Due: ________
+Bins: **A** Report can help (a sealed, coded report of content is the main evidence) · **B** Needs ambiguity-sensitive behaviour · **C** Needs an intensity correlate · **D** Outside the Core's account.
 
----
+## Task 1 — Sort five hypotheses (5 points)
 
-## 1. Recall *(1 point)*
+| | Hypothesis | Bin | Reason |
+|---|---|---|---|
+| (a) | Participants can state, at the pause, which door they expect the group to take. | | |
+| (b) | When the final frame is dimmed so that two doors look equally lit, choices lean toward the door named at the pause. | | |
+| (c) | Clips in which an alarm bell rings keep the expected door recurring at later probes for longer than matched silent clips, beyond what a general arousal measure shows. | | |
+| (d) | The loop explains why the gallery looks vivid to the viewer. | | |
+| (e) | Participants who name the east door at the pause name it again ten minutes later. | | |
 
-Write the sentence Session 7 ended on, from memory:
+## Task 2 — The scope sentence (1 point)
 
-> "Report of content is not report of mechanism. But report is slow."
+Copy the phrase from Core 5.4 that places hypothesis (d) outside the account.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — A hypothesis that fits no bin (2 points)
 
-____________________________________________________________
+(f) *Within a single cycle, memory of earlier tours is retrieved before the door expectation forms.* Explain why (f) fits none of the four bins, and say where it sits in relation to the Core's account. Cite the section that describes the order of events within a cycle.
 
-____________________________________________________________
+## Task 4 — Records for hypothesis (c) (2 points)
 
-## 2. The task *(2 points)*
-
-Identify which of their hypotheses report can and cannot carry, and propose one complement.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies a hypothesis report cannot carry
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 8 is **Measuring Intensity**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name every record a study of hypothesis (c) would need, and say when each is taken and by whom so that the records stay independent of one another.

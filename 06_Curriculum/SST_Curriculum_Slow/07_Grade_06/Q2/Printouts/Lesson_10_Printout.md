@@ -1,83 +1,109 @@
-# Lesson 10 Student Printout: Match, Mismatch, or Insufficient Information - Explain
+# Lesson 10 Printout — Available, Sampled, Interpreted
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Can the outcome be compared with the prediction?
+The feedback box after Saturday's matinee held 14 cards. Card 11 says: "Oskar's lighthouse-keeper voice was too quiet at the back." On Sunday, Oskar spoke louder.
 
-## What I think before the lesson
+Did card 11 make him do it?  yes / no / can't tell
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Because: ______________________________________________
 
-## Words I need today
+**Nell's note (Saturday):** "Oskar opened the box at 4:40 pm and read cards 1 to 5. He left for his bus at 4:50 pm. Cards 6 to 14 were still folded in the box on Sunday."
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+| Card | Text |
+|---|---|
+| 1 | The storm was amazing. |
+| 2 | Could the seats be closer? |
+| 3 | Lovely costumes. |
+| 4 | The candle joke went on too long. |
+| 5 | My little brother laughed the whole time. |
+| 6 | Too short! |
+| 7 | The poster had the wrong date. |
+| 8 | Best lighthouse ever. |
+| 9 | Please sell water at the interval. |
+| 10 | The narrator was very clear. |
+| 11 | Oskar's lighthouse-keeper voice was too quiet at the back. |
+| 12 | We'll come again. |
+| 13 | The blackout made my sister jump. |
+| 14 | More songs please. |
 
-## Follow-along notes
+**Oskar's note on Sunday's rehearsal sheet:** "Card 4 — people think my acting is too slow."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+- **Available feedback**: present in the situation.
+- **Sampled feedback**: actually noticed. (*Sampled* is the word SST uses in section 2.2.)
+- **Interpreted feedback**: given a meaning.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Each stage needs its own evidence in the record. Feedback that was never sampled cannot explain a change unless the record shows another route by which it reached the person.
 
-## Guided practice
+## Worked example
 
+**Fully worked.** Card 4.
 
+| Stage | Yes / no / not recorded | What in the record shows it |
+|---|---|---|
+| Available | Yes | It is in the box. |
+| Sampled | Yes | Nell's note: Oskar read cards 1 to 5. |
+| Interpreted | Yes: "people think my acting is too slow" | Oskar's note on Sunday's sheet |
 
-### Example one
+Is Oskar's meaning the only possible one? No: the length of the joke is also set by the script and the light cue. His interpretation is recorded as his.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Partly completed.** Card 11.
 
-### Example two : this one is different
+| Stage | Yes / no / not recorded | What in the record shows it |
+|---|---|---|
+| Available | Yes | |
+| Sampled | | Nell's note: cards 6 to 14 still folded on Sunday |
+| Interpreted | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Can card 11 explain why Oskar spoke louder on Sunday? ______________________________________________
 
-## My own work
+## Practice
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Part B. Ms Okafor's notes for Dev after Thursday's dress rehearsal**
 
-### My work is complete when
+1. Storm flash: earlier. 2. Blackout after Act 1 is late. 3. Spotlight on Ines: good. 4. Check the blue gel; it is fading. 5. Lighthouse beam: well done. 6. Curtain-call lights: on before the bow, not after.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Nell's note:** "Dev was up the lighting ladder. I read notes 1 to 3 to him. Notes 4 to 6 nobody read; the sheet went in the bin on Friday."
+**Dev's message to Nell, Thursday night:** "Note 2 means she thinks I'm slow."
 
-## Compare with a partner
+| Note | Available? | Sampled? | Interpreted? | What shows it |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Starters: "We know this was sampled because ______." "Sampled is not recorded because ______."
 
-## What my work showed
+On Friday the curtain-call lights came on before the bow. Can note 6 explain it from this record? ______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## On your own
 
-## Check myself
+**Part C. The sticky-note wall after Friday's show**
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Loved the storm! 2. Couldn't catch the start. 3. More lighthouse! 4. The narrator's voice was lovely. 5. Seats were cold. 6. Bring back the singing. 7. Narrator should face the audience more. 8. Great poster.
+
+**Kofi's note:** "Ines read the three yellow ones at eye level (notes 1, 2 and 3) and then went to change."
+**In Ines's script, beside her first speech, next to a copy of note 2:** "They want the narrator to slow down."
+
+(a) Available: ___ Sampled: ___ Interpreted: ___
+
+(b) On Saturday Ines faced the audience more during her speeches. Can note 7 explain it from this record? ______________________________________________
+
+(c) One other meaning note 2 could have: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+The club's email inbox has 6 messages about the play. The inbox shows Bea has opened 2. She replied to one: "So the poster is too busy."
 
-## Carry forward
+1. Available ___ Sampled ___ Interpreted ___
+2. Message 5 (unopened) says "The poster has the wrong date." On Monday Bea fixes the date. Can message 5 explain it from this record?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

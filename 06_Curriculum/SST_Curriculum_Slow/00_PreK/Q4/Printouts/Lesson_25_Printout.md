@@ -1,39 +1,57 @@
-# Lesson 25 Activity Sheet: Another Setting - Record
+# Lesson 25 Printout — New Place, New Reply
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** The child does not read or write. You act each scene with the puppets, hold up the cards, and the child points, places or acts. Print one two-place mat per pair and cut out the cards below.
 
-## Before we start : ask this
+## Opening problem
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-What does the story say first? Show or say your first answer.
+[Picture: place card — Quiet Book Corner, a single open book.]
 
-Drawing or scribed response: __________________________________
+Pip (penguin) says "Hi, Bo!" Bo (bear) puts a finger to his lips and whispers "hi". The child copies exactly what Bo did.
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+The adult says: "The same friend can reply differently in a different place."
 
-## Do this together
+## Worked example
 
-Make two setting cards and place a stated expectation beneath each.
+| Place card | Happened card that goes on it |
+|---|---|
+| [Picture: Quiet Book Corner — an open book] | [Picture in a square frame: Bo whispering, finger on lips] |
+| [Picture: park — a round green tree] | [Picture in a square frame: Bo shouting with both arms up] |
 
-Before card: __________________  After card: __________________
+Pip said "Hi!" the same way both times. Only the place changed.
 
-## Was it what you thought?
+## Practice
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+Rumi (rabbit). Pip waves the same wave at both places.
 
-## Tell somebody
+| Place card | Child places here |
+|---|---|
+| [Picture: bus stop — a pole with a round sign] | [Space for card: Rumi ringing the bus bell, "ding-ding"] |
+| [Picture: picnic rug — a checked rug] | [Space for card: Rumi humming, three music notes] |
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own
 
-## Say it back
+Moss (tortoise). Pip says "Hello, Moss!" the same way at both places.
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Two-place mat (one per pair):
+
+| Place card | Child places here |
+|---|---|
+| [Picture: Moss's garden gate — a small wooden gate] | [Space for card] |
+| [Picture: pond — water with one reed] | [Space for card] |
+
+Cards to cut out (give in a mixed pile): [Picture in a square frame: Moss's mouth with the words "Hello, Pip"] · [Picture in a square frame: Moss blowing bubbles in water]
+
+Expected: "Hello, Pip" card on the gate; bubbles card on the pond.
+
+## Exit ticket
+
+1. Child points to the place where Rumi hummed. (Picnic rug.)
+2. Child shows what Bo did at the park. (Shout with both arms up, or points to the shout card.)
+
+> **Adult notes.** Tick what the child did, unscored: ☐ placed Rumi's cards on the right places ☐ placed Moss's cards on the right places ☐ exit 1 ☐ exit 2. Note any child who carried one reply to both places (revisit with the Lesson 25 support: one place card at a time).

@@ -1,83 +1,71 @@
-# Lesson 5 Student Printout: Match, Mismatch, or Insufficient Information - Audit
+# Lesson 5 Printout — Nothing Recorded Is Not a No
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+> On Wednesday Felix pinned a sign-up sheet on the Room 4B door: "Want a photo of your pet in the Post? Write your name here." On Thursday morning the sheet had no names.
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+List every reason you can think of for no names.
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Missing information:** something the record does not contain. We write "not recorded", never "no" or 0.
+- **The two questions (classroom convention):** "When nobody recorded, write 'not recorded' — never 'no' or 0. Before reading a zero, ask: Could anyone respond? Was anyone recording?"
 
-## Worked example : we do this together
+| Was anyone recording? | Could anyone respond? | What the record shows | Label |
+|---|---|---|---|
+| No | — | nothing | **not recorded** |
+| Yes | No | 0, but nobody could respond | **nobody could respond** (say why) |
+| Yes | Yes | 0 | **no response when people could respond** |
+| Yes | Yes | a number above 0, or words and actions | **response recorded** |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+> Readers post their answers to Juniper's crossword in the puzzle box. The box is just inside the library door. Rosa empties it and counts the answers every day at 3:00.
+> - **Monday:** 0 answers. The library was locked all day for a book delivery.
+> - **Tuesday:** 7 answers.
+> - **Wednesday:** 3 answers.
+> - **Thursday:** Rosa emptied the box but forgot to count the answers.
 
+**Monday.** Was anyone recording? Yes, Rosa counted. Could anyone respond? No, the library was locked.
+Label: **nobody could respond**. Entry: "0 — nobody could respond (library locked all day)."
 
+**Not fair:** "Monday: 0 answers, so the crossword was too hard." The zero is about a locked door.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Day | Was anyone recording? | Could anyone respond? | Label | Entry |
+|---|---|---|---|---|
+| Tuesday | | | | |
+| Wednesday | | | | |
+| Thursday | | | | |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+> On Friday at 3:15 pm, as the last pupils left, Amara put up a poster in the school hall: "Draw the Duck! Leave your drawing in the tray." The school was shut all weekend. The school doors open at 8:30 am.
+> - **Monday 8:30 am:** Amara counted 0 drawings in the tray.
+> - **Tuesday 8:30 am:** Amara counted 4 drawings.
 
-## My own work
+| Day | Was anyone recording? | Could anyone respond? | Label | Entry |
+|---|---|---|---|---|
+| Monday | | | | |
+| Tuesday | | | | |
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+What does Monday's count tell us about what people thought of the poster?
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+On Wednesday at 8:30 am Amara forgot to look in the drawing tray.
 
-## Carry forward
+1. Write Wednesday's entry. ______________________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Why is 0 the wrong entry? ______________________________

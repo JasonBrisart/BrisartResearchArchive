@@ -1,228 +1,97 @@
-# Session 11 Student Printout — Scope Enforcement In Design
+# Session 11 Printout — What Control Cannot Do
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem (Reading Check)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question (Core 4.5, second sentence): what does 'attributable to' require that a covariate cannot give?
 
----
+______________________________________________________________
 
-## Today's question
+An abstract: *Halden's observational Orchard Gate study found that rated intensity predicts persistence runs (slope .45). After controlling for self-rated arousal, the slope remains substantial (.27), ruling out the arousal-only account.* Write the one question you would ask before accepting 'ruling out'.
 
-**Scope Enforcement In Design: students reject an invalid variant of their own study?**
+______________________________________________________________
 
-## What I think before the session
+## Key idea
 
-Answer this **before** your teacher explains anything.
+Core 4.5: the phenomena must "remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives." Core 4.6: the account "does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
-My first answer to today's question:
+- **Residual confounding**: the part of a confounder's influence left after adjusting for an imperfect measure of it.
+- **Collider (selection) bias**: an association created by selecting cases on an outcome that two causes both affect.
 
-____________________________________________________________
+**Convention 9 card:** "In a single-confounder linear classroom model, adjusting for a confounder measured with reliability r removes r × (the confounded portion); the remainder (1 − r) × portion is residual confounding."
 
-____________________________________________________________
+## Worked example, part 1 — Study OG-S (invented)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Dr Elias Fenmore, Halden Methods Unit. A simulated Orchard Gate dataset (400 simulated participants) built with a known truth. Arousal raises both rated intensity and persistence. Observed standardised slope of persistence on rated intensity: **.45**; confounded portion produced by arousal: **.30**; direct relation: **.15**. Reliability of the arousal rating: **.60**.
 
-Why:
+| Quantity | Working | Value |
+|---|---|---|
+| Removed by adjusting for the arousal rating | | |
+| Adjusted slope | | |
+| Residual confounding | | |
+| Check: adjusted slope = direct + residual | | |
 
-____________________________________________________________
+Which rows could a real study, without a simulated truth, not compute? Why?
 
-## Words I need today
+______________________________________________________________
 
-**executable** — runnable by a competent stranger with no clarification.
+## Worked example, part 2 — Study OG-C (invented)
 
-My own example: ____________________________________________________________
+200 Orchard Gate cases crossing rated intensity (high or low) with uncertainty about the row (high or low), 50 per cell, independent in the full sample. In this constructed example a case is 'persistent' (persistence run of 3 or more, strict rule; the threshold is a study convention) whenever intensity or uncertainty is high.
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "A falsification condition that cannot fire is decorative."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A rejection of the student's own clinical variant with the boundary named.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A stated reason the invalid version appealed.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A rejection of a colleague's design instead of one's own.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a formal rejection of an invalid variant of their own design.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Full sample | Uncertainty high | Uncertainty low | P(uncertainty high) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Intensity high | 50 | 50 | |
+| Intensity low | 50 | 50 | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Persistent cases only | Uncertainty high | Uncertainty low | P(uncertainty high) |
+|---|---|---|---|
+| Intensity high | | | |
+| Intensity low | | | |
 
-____________________________________________________________
+The association among persistent cases, in one sentence:
 
-____________________________________________________________
+______________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Non-example
 
-____________________________________________________________
+Same 200 OG-C cases. The team keeps only cases in which the participant later reported the view as foggy. The report depends on uncertainty alone: 80% of high-uncertainty cases and 30% of low-uncertainty cases report fog, at either intensity.
 
-### My work is complete when
+| Fog-report cases only | Uncertainty high | Uncertainty low | P(uncertainty high) |
+|---|---|---|---|
+| Intensity high | 40 | 15 | 40/55 = .73 |
+| Intensity low | 40 | 15 | 40/55 = .73 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+What feature of this selection variable keeps it from creating an association?
 
-## Compare with a partner
+______________________________________________________________
 
-My partner's idea:
+## On your own — Studies OG-S2 and OG-C2 (invented)
 
-____________________________________________________________
+**OG-S2.** A second simulated dataset: observed slope **.52**; confounded portion through arousal **.36**; direct relation **.16**; arousal measured by a composite with reliability **.75**. Compute what adjustment removes, the adjusted slope and the residual confounding. Does the more reliable measure solve the problem?
 
-The strongest difference between our answers:
+**OG-C2.** 160 cases crossing intensity (high or low) with content (practised scene or novel scene), 40 per cell, independent in the full sample. Chance that a case is persistent:
 
-____________________________________________________________
+| Chance of being persistent | Novel scene | Practised scene |
+|---|---|---|
+| Low intensity | .20 | .60 |
+| High intensity | .60 | .90 |
 
-One question we still have:
+(a) Expected number of persistent cases in each cell:
 
-____________________________________________________________
+| Persistent cases (expected) | Novel scene | Practised scene |
+|---|---|---|
+| Low intensity | | |
+| High intensity | | |
 
-## What my work showed
+(b) Among persistent cases: P(practised | high intensity) = ______ ; P(practised | low intensity) = ______
 
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(c) What might a team studying persistent cases only wrongly conclude about the habit-based account?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Students who cannot say why will build it again."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 11 | Student Printout
+1. Observed slope .36, confounded portion .24, covariate reliability .50. Compute the amount removed, the adjusted slope and the residual confounding.
+2. A study keeps only participants whose probes named their prediction at least twice. Is this selection on a collider for intensity and arousal? Why?
+3. In one sentence: what can a manipulation with a manipulation check do that a covariate cannot?

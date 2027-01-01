@@ -1,37 +1,20 @@
-# Lesson 27 Homework: Persistence Despite Contradiction - Compare
+# Lesson 27 Homework — Oskar's Cue Calls
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Oskar is an invented member of an invented school stage crew. During a run of rehearsals and shows, the stage manager calls corrections to Oskar's lighting cues over a headset. An invented crew handbook suggests a way to test SST 3.2 on Oskar's record:
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> *A cue call from the stage manager counts as intense if Oskar redid the cue differently next time. Then we compare how much Oskar's cues changed after intense and after non-intense calls.*
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: What if feedback does not produce revision? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Explain why the handbook's definition of an intense call is circular. Say exactly what the comparison would be guaranteed to show.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Propose two indicators of a call's intensity that are recorded independently of how Oskar responded. For each, say who records it and when.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Using your repaired coding, describe one result in Oskar's record that would count against SST 3.2's claim that intense feedback "carries greater weight". Refer to update ratios.

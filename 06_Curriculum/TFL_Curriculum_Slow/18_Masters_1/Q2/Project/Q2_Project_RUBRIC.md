@@ -1,19 +1,51 @@
-# Scoring Guide — Quarter 2 Project
+# Quarter 2 Project — Rubric: Identification Memo for the Canal Lock Proposal
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Build an E(t) instrument that cannot manufacture its own correlation
+## Task summary
 
-| Element | Points | Full credit |
+Students write a methods memo on the invented Canal Lock proposal (Proposal CL): an observational arm (A), a stakes × fog arm whose pilot arousal check fails the declared tolerance (B), a repeated-lock arm that confounds 'affective build-up' with repetition (C), a same-window interpretation arm with no later-window probe that claims to test 'the integration of affect into F(t)' (D), an arousal covariate with reliability .55, a selection rule on practice-trial persistence, and a discussion line claiming substrate independence. The memo must give an identification table for the three Core 4.5 rivals, a redesign that separates each from TFL, Arm D's specification target with source tension 1 handled, the residual-confounding and selection threats with the computation, and edition and scope statements. Sessions drawn on: 7 (equivalence), 8 (factorial, tolerance, confounded manipulation), 9 (habit, crossover), 10 (specification target, tension 1), 11 (residual confounding, collider), 12 (identification table, Core 4.6, scope). The Canal Lock Task appears in no session, printout, homework or other assessment. Nothing is awarded for agreeing with TFL; a well-argued disagreement with a verdict below earns full credit for that criterion when it uses the proposal's design and numbers.
+
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Rival predictions stated fairly | 6 | Each rival gets its strongest reasonable mechanism, and its prediction is stated arm by arm: Arm A — all four accounts predict a positive correlation, so it identifies nothing; Arm B — uncertainty-only predicts a fog effect and no stakes effect at a fixed view, arousal-only predicts the stakes effect through arousal, and the pilot check (90% CI [0.6, 1.6], wholly outside ±0.5) means arousal is not equated; Arm C — the habit-based account predicts exactly the rise from showing 1 to showing 8; identification table complete for all three rivals with assumptions and remaining threats (6) | All three rivals present but one mechanism thin, or one arm's predictions missing, or the tolerance applied without its consequence for the arousal-only account (3–5) | A rival given 'no prediction' or zero; the pilot arousal rise accepted as 'a little'; Arm A's positive correlation read as support for TFL (1–2) | No rival predictions (0) |
+| Design changes that identify TFL against each rival | 6 | One change per rival, each with its identifying assumption: uncertainty-only — stakes varied at a fixed fog level with a certainty check (assumption: stakes do not change uncertainty); arousal-only — a stakes procedure re-piloted until the arousal check passes the declared tolerance, or arousal manipulated and crossed with stakes (assumption: the arousal measure captures the rival's arousal); habit-based — Arm C replaced by a counterbalanced crossover on novel lock scenes with a washout, or novel against repeated scenes at both stakes (assumption: novel scenes carry no habituated response); Core 4.6 quoted ("meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives") and the drafted proposal judged to fail it, the redesign to meet it (6) | Changes for two rivals only, or identifying assumptions missing, or Core 4.6 used without quotation (3–5) | 'More participants' or 'statistical control' offered as the separating change; Arm C kept as the habit control (1–2) | No redesign (0) |
+| Specification target and Core 2.1/2.3/2.5 handling | 5 | Arm D's target written out: Core 2.5's `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` with affect absent and persistence of Sim(t) depending on E(t), with Core 2.3, plus the assumption that the 6-second window holds one cycle without persistence-driven reentry; says that a same-window shift would count against Core 2.3 ("does not alter integration weighting") and Core 2.5 ("Affective state is deliberately absent from this relation."), not support 'integration of affect'; says that no detected shift would not confirm Core 2.3; notes that without a later-window probe the arm cannot show the carried-over effect the declared rule predicts; discloses tension 1 by quoting the second Core 2.1 table exactly and noting its "Illustrative description" column; redesign adds later-window probes (and, ideally, several probe times inside the first window) (5) | Target correct but tension 1 undisclosed or quotations inexact, or the redesign missing (3–4) | An immediate shift treated as support for TFL; the weighted sum presented as the Core's rule; affect placed among the integration inputs (1–2) | Arm D not discussed (0) |
+| Residual confounding and selection threats | 4 | Computes, under the classroom model with the pilot simulation's figures, removed .55 × .20 = .11, adjusted .42 − .11 = .31, residual .45 × .20 = .09, and says a real study cannot know the confounded portion, so 'rule out' must become 'weaken'; identifies analysis plan 2 as selection on an outcome (persistence) that intensity and the rivals' variables all affect, explains that it can manufacture associations among those causes, and recommends analysing all participants (4) | Computation correct but the selection rule missed, or the selection explained but the computation wrong or absent (2–3) | The covariate said to remove the arousal-only account; the selection rule called a harmless focus on relevant cases (1) | Neither threat addressed (0) |
+| Edition and scope statements | 4 | Aim (2): neither edition makes the claim — Core 2.3 and 2.5 deny it, and Exploratory 2.2 says "Affective intensity is not one of the integration function's arguments"; only the second Core 2.1 table's illustrative sentence suggests it (tension 1); the discussion line: substrate independence is an Exploratory-only claim (Exploratory 2.6, for example "whether that system is biological or artificial"), absent from the Core, and data from the Canal Lock participants cannot bear on artificial agents at all; claims in the memo tagged by edition and section throughout (4) | One of the two scope claims handled fully and the other partly, or quotations inexact (2–3) | An Exploratory-only claim presented as a Core claim, or 'the integration of affect' accepted as a TFL claim (1) | No edition or scope statements (0) |
+
+## Reference values
+
+**Arm B pilot check.** 90% CI [0.6, 1.6] for the high-minus-low arousal difference: even its lower limit exceeds +0.5, so arousal is not treated as equated and Arm B's stakes manipulation is confounded with arousal. Intensity moved (2.4 points), so the target half of the check passes; the arousal half fails.
+
+**Covariate (analysis plan 1), classroom model, pilot simulation figures.**
+
+| Quantity | Working | Value |
 |---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+| Removed by adjusting for the arousal item | .55 × .20 | .11 |
+| Adjusted slope | .42 − .11 | .31 |
+| Residual confounding | (1 − .55) × .20 | .09 |
+| Direct relation in the simulation's terms | .42 − .20 | .22 |
 
-## Commonest shortfall
+The adjusted slope (.31) overstates the direct relation (.22) by the residual (.09). Outside a simulation the confounded portion is unknown, so the split cannot be made. Values within ±0.01 of these are accepted when the working is right (Convention 15).
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+**Arm A.** TFL, uncertainty-only, arousal-only and habit-based all predict a positive correlation of unspecified size; the arm identifies nothing (Session 7). Reporting it as description is acceptable.
+
+**Arm C.** Stakes never vary and repetition increases with showing, so a rise from showing 1 to showing 8 is the habit-based account's prediction; 'build-up' cannot be separated from habit.
+
+**Arm D.** With only a same-window probe the arm can detect an immediate shift (which, given the 6-second window assumption, counts against Core 2.3 and 2.5) or detect none (not evidence for Core 2.3; an equivalence test with prespecified bounds would be needed, Quarter 3). It cannot detect a carried-over effect, so it cannot show the pattern the declared rule predicts and cannot tell the four timing patterns apart.
+
+**Selection (analysis plan 2).** Practice-trial persistence is raised by intensity and by uncertainty, arousal and practice; selecting on it creates associations among those causes in the selected group (Session 11, OG-C and OG-C2). Any comparison of intensity with a rival's variable inside the selected group is biased.
+
+**Quotations a full memo is likely to use** (exact): Core 4.6 "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives"; Core 2.3 "does not alter integration weighting"; Core 2.5 "Affective state is deliberately absent from this relation."; Core 2.1 second table "The current state reflects the best available integration of input, memory, simulation, and affect."; Exploratory 2.2 "Affective intensity is not one of the integration function's arguments"; Exploratory 2.6 "whether that system is biological or artificial".
+
+**Scoring notes.** Any fair redesign earns credit when its identifying assumption is stated; there is more than one good answer for each rival. A memo that argues Arm B's arousal rise is part of affect, not a rival construct, earns full credit for criterion 1 only if it engages with Core 4.1's demand that recurrence not collapse "into a purely physiological account" and with the declared tolerance; asserting it is not enough.
+
+## Use of results
+
+- Criterion 1 low (rivals weakened, Arm A read as support): Session 7 account table; Reteaching routine R4 (Hayloft Ladder Task) in Student_Activities.
+- Criterion 2 low (redesign by 'more participants' or covariates): Session 8 non-example and Session 9 OG-X2; Practice_Sets, Quarter 2 set (Toll Bridge Task); students with full marks can take Extension, Quarter 2 task (the 2×2×2 design).
+- Criterion 3 low (immediate shift read as support; tension 1 undisclosed): Session 10 four-pattern table and Prompt 1.
+- Criterion 4 low: Session 11 Convention 9 card and OG-C count tables; Reteaching routine R5 (Hedge Maze Task).
+- Criterion 5 low: Session 12 scope lines; Reteaching routine R8 (Choir Loft Study) for tagging claims by edition.

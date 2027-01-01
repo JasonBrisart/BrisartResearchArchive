@@ -1,214 +1,93 @@
-# Lesson 18 Student Printout — The Peer Run
+# Lesson 18 Printout — A Method Someone Else Can Run
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Instruction: "Run the Gate Box from a high start until the gate closes, and record the result."
 
-## Today's question
-
-**The Peer Run: students run somebody else's method and report where it failed?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Reproducible means runnable by somebody else."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A clarification list with five recorded questions.
-
-| Step | What I write |
+| Pair 1's record | Pair 2's record |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Start 9. Faces 1, 4, 6, 5, 2, 4. Gate closed. Result: 6 | Start 8. Result: 3 |
 
-Why this is a valid example:
+Both pairs followed the instruction. Who did it wrong? ________________________________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+- A **reproducible method** is a method another person can run from the written page alone, getting the same kind of record, without asking the author a question.
+- Test every line: *could two careful readers do different things here?*
+- Decisions hide in four places: **start**, **step**, **stop**, **record**.
+- Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure." A finished protocol fixes all three: what is observed and counted; which runs or rolls, if any, are set aside (by a rule written before anyone rolls); how the conditions are compared. Label our own choices as conventions.
 
-### Example one
+## Worked example
 
-The case: A guess recorded as a question rather than resolved silently.
+Protocol K, line 3: "Keep rolling until the gate closes."
 
-What was there before: ____________________________________________________________
+| Two-reader test | Hidden decision | Repaired line |
+|---|---|---|
+| Reader 1 counts the roll that takes E below 4; Reader 2 leaves it out. | Does the crossing roll count? | "Roll until E first falls below 4. The run's count is the number of the roll on which this happens (the crossing roll counts)." |
 
-What happened: ____________________________________________________________
+**Protocol J (long, but not reproducible).**
 
-How they relate: ____________________________________________________________
+> 1. Use one red 16 mm six-sided die and a shoebox lid at least 30 cm wide.
+> 2. Write with an HB pencil in a ruled table with four columns.
+> 3. Place the counter on the start value. Roll gently from 10 cm above the lid.
+> 4. Move the counter by the Gate Box rules card.
+> 5. Do enough runs to be confident.
+> 6. Record the results neatly.
 
-### Example two — this one is different
+## Practice — Protocol K
 
-The case: A run completed by filling gaps with common sense.
+> 1. Put the E counter on the track.
+> 2. Roll the die and move the counter by the Gate Box rule.
+> 3. Keep rolling until the gate closes.
+> 4. Write down how many rolls it took.
+> 5. Do this for both conditions.
+> 6. Work out the average.
 
-Is this an example of today's idea?    YES  /  NO
+Which lines hide a decision, and is any decision missing altogether? Use as many rows as you need.
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Run a partner's investigation and return a full clarification list.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line (or "missing") | What two careful readers might do differently | The missing decision | Repaired line |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Core 4.6 test.** In your repaired Protocol K, which line fixes the observational scheme? The exclusion logic? The comparison procedure? If none does, write the line. ______________________________
 
-____________________________________________________________
+## On your own — draft your protocol
 
-____________________________________________________________
+**First, your own list.** Before drafting, list every decision your protocol must make, under *start · step · stop · record*, and mark the ones that fix Core 4.6's observational scheme (O), exclusion logic (X) and comparison procedure (C).
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+______________________________________________
 
-____________________________________________________________
+**Protocol title:** ______________________  **Author(s):** ______________________
 
-### My work is complete when
+**Question and outcome definition:** ______________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Step | Instruction |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
+| 5 | |
+| 6 | |
+| 7 | |
+| 8 | |
+| 9 | |
+| 10 | |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Check after drafting** (not before): question and outcome definition · materials · conditions and start values · number of runs per condition and order · the step (rules card; a 6 at E = 10) · odd events (die off the tray, die tilted) · stop rule, labelled as a convention · what is recorded, where, when · what to do on noticing a mistake · which summary is reported, and how conditions are compared. Anything on this list missing from your draft? Add it now.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The questions they had to ask are the gaps in your method."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 18 | Student Printout
+1. Protocol line: "Record the result of each run." One way two careful readers could differ: ______________________
+2. Which can change the count of a run? (a) whether the crossing roll counts (b) whether faces are written down (c) what happens on a 6 at E = 10 ______
+3. True or false: a protocol is reproducible when two runners get the same numbers. ______

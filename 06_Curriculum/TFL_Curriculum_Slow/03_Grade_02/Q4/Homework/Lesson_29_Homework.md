@@ -1,79 +1,29 @@
-# Lesson 29 Homework — Explaining The Table
+# Lesson 29 Homework — The Rain Hat
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Table · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+Our class telling order: **Who → Difference → Cause → Evidence → Check**
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 29 ended on, from memory:
+**Adult reads:** "These five cards tell a chart about Olive and Huw, but they are jumbled. Write 1 beside the card that comes first, 2 beside the next, and so on."
 
-> "The question is the useful bit."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Each student explains the four columns to a buddy and records one question asked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records a question they could not answer
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Whole Comparison**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Telling card | Place (1–5) |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A. They expect different things because Olive noticed dark clouds over the hill, and Huw heard the radio say "sunny all day". | ___ |
+| B. This is about Olive and Huw on the walk to the shop. | ___ |
+| C. It rained at 11 o'clock. Olive's matched. Huw's did not match, but Huw's was still a reasonable expectation. | ___ |
+| D. Olive expects it will rain, but Huw expects it will be sunny. | ___ |
+| E. Olive put on her rain hat. Huw left his hat on the hook. | ___ |
 
-You may revise and resubmit this once.
+## Task 2 (2 points)
+
+**Adult reads:** "Here is a telling about Olive and Huw at the shop door. One part is missing. Which part? Then say it."
+
+> This is about Olive and Huw at the shop door. They expect different things because Olive saw the Open sign, and Huw saw that the lights were off. Olive pushed the door. Huw sat on the bench. The door opened: Olive's matched, and Huw's, which did not, still fitted what he saw.
+
+**Child does:** Missing: ______  Now say that part: ______________________________________

@@ -1,82 +1,69 @@
-# Lesson 7 Student Printout: Before the Reveal - Integrate
+# Lesson 7 Printout — A Sensible Guess
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. You hold up a card, point or say.*
 
-## What I think before the lesson
+Cut out your cards:
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+| ✂ 👍 fits the clue — sensible | ✂ 👉 does not fit the clue |
+|---|---|
 
-## Words I need today
+And a cover card to put over the reveal: ✂ [ plain square ]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem
 
-## Follow-along notes
+[Picture: a closed box.] 🟦 Clue: "It rolls." Pip says "a ball". Hazel says "a kite". [Reveal, covered: an orange.]
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Neither guess was the same as what was in the box. Was one of them a better guess?
 
-## Worked example : we do this together
+## Key idea
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+A **sensible guess** is a guess that fits the clues the character had at that time.
 
-## Guided practice
+Cover the reveal. Ask: *Could it be this, if the clues are true?*
 
+## Worked example — the box
 
+| Guess | 🟦 Clue they had | Could it be this? | Sensible? | Same as the reveal? |
+|---|---|---|---|---|
+| Pip: a ball | "It rolls." | yes | sensible | no |
+| Hazel: a kite | "It rolls." | no | does not fit the clue | no |
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**1. Moss's cloth bag.** 🟦 Clue: "It is soft." Moss guesses "a teddy". [Reveal, covered: a cushion.]
 
-### Example two : this one is different
+| Sensible? | Same as the reveal? |
+|---|---|
+| | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+"Moss's guess was sensible because the clue said ___ and a ___ is ___."
 
-## My own work
+**2. Hazel's lunch box (from Lesson 5).** Cover clue 3 and the reveal.
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Hazel's record |
+|---|
+| sandwich |
+| clue 1 "It is food."  =  sandwich |
+| clue 2 "You can eat it at lunch."  =  sandwich  ← sensible then? |
+| [cover] clue 3 |
+| [cover] reveal |
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+🟦 Clue: "It is cold and you can eat it." Moss guesses "ice cream". Pip guesses "a hot pie". [Reveal, covered: a frozen yogurt.]
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Guess | Sensible or does not fit the clue? | Why? (say it) |
+|---|---|---|
+| Moss: ice cream | | |
+| Pip: a hot pie | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+🟦 Clue: "It has a long neck." [Reveal: a swan.]
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Pip guesses "a giraffe". Hold up a card.
+2. Hazel guesses "a pig". Hold up a card.

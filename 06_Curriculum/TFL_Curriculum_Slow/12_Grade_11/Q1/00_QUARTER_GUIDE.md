@@ -1,108 +1,67 @@
-# Quarter 1 — Establish
+# Quarter 1 — Making the Loop Visible
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **8 lessons of 50 minutes**
 
-**Grade 11** · Measurement and Rivals
-**Lessons 1–8** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Core 4.4 says what any empirical translation of TFL would need to make visible, and Core 4.6 says no observational scheme is fixed — so every operational choice in a study is the researcher's, and every number is a labelled classroom convention. Students meet the invented Lantern Task at Calder Street Lab and build its measurement map one line at a time: which records make the Core 4.4 items visible; how free-text predictions become codes two people agree on; what a participant's report can and cannot carry (Core 5.2); what "simulation strength" can mean when the Core says it "is described only through" two indicators and the Exploratory Edition says it "is, at present, inferred from" them (source tension 3); how to record intensity without leaning on the outcome; why the persistence rule must be fixed before the data are seen; and how to make ambiguity a dial held constant. The quarter ends with a seven-line map for a new task that a peer can carry out without asking a question. All studies, participants and numbers are invented.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_The_Testability_Constraint.md` | Lesson 1 — The Testability Constraint |
-| `Lesson_02_The_Measurement_Map.md` | Lesson 2 — The Measurement Map |
-| `Lesson_03_Measuring_Sim.md` | Lesson 3 — Measuring Sim(t) |
-| `Lesson_04_The_Four_Failure_Modes.md` | Lesson 4 — The Four Failure Modes |
-| `Lesson_05_Measuring_E.md` | Lesson 5 — Measuring E(t) |
-| `Lesson_06_Measuring_Persistence.md` | Lesson 6 — Measuring Persistence |
-| `Lesson_07_Completing_The_Map.md` | Lesson 7 — Completing The Map |
-| `Lesson_08_The_Measurement_Review.md` | Lesson 8 — The Measurement Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [1 — Making the Loop Visible](Lesson_01_Making_The_Loop_Visible.md) | What does Core 4.4 say a study of TFL would have to make visible, and who decides how? | Entry check from Grade 10; the six Core 4.4 items; mapping proposed records onto them or "none"; operational definition |
+| [2 — Pinning Down the Prediction](Lesson_02_Pinning_Down_The_Prediction.md) | How do we turn free-text predictions into codes two people agree on? | Coding scheme; computing inter-coder agreement (16/20, then 19/20, then 7/10); writing the rule that removes a disagreement |
+| [3 — What a Report Can Carry](Lesson_03_What_A_Report_Can_Carry.md) | Why can't we just ask participants what they were expecting? | Leading and retrospective prompts; a report that disagrees with two during-round records; triangulation (Core 5.2) |
+| [4 — Described or Inferred?](Lesson_04_Described_Or_Inferred.md) | What can "simulation strength" mean, and do the two editions say the same thing? | Source tension 3 (Core 5.1 versus Exploratory 5.0); comparing records on the two indicators; indicators that point opposite ways; rewriting overclaims |
+| [5 — Intensity Without the Outcome](Lesson_05_Intensity_Without_The_Outcome.md) | How can intensity be recorded without leaning on the outcome it is meant to predict? | Manipulated, contaminated, circular and generic-correlate measures; reading a manipulation check (6.8 against 3.1) |
+| [6 — A Persistence Rule Fixed First](Lesson_06_A_Persistence_Rule_Fixed_First.md) | Why must the persistence rule be written before the data are seen? | Three counting rules give 1, 4 and 6 from one record; the course rule (Convention 7); prespecification |
+| [7 — Ambiguity as a Dial](Lesson_07_Ambiguity_As_A_Dial.md) | How do we make ambiguity a setting we control rather than something that happens to vary? | Control-trial accuracy (92%, 61%, 34%); a design where blur moved with the stake; holding ambiguity constant |
+| [8 — The Measurement Map](Lesson_08_The_Measurement_Map.md) | Can a peer carry out every line of your map without asking a question? | The full seven-line Lantern map; repairing and writing lines for the Cloudline game; peer executability check |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 1 | `Lesson_01_The_Testability_Constraint.md` | The Testability Constraint | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_The_Measurement_Map.md` | The Measurement Map | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Measuring_Sim.md` | Measuring Sim(t) | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_The_Four_Failure_Modes.md` | The Four Failure Modes | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Measuring_E.md` | Measuring E(t) | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Measuring_Persistence.md` | Measuring Persistence | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Completing_The_Map.md` | Completing The Map | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Measurement_Review.md` | The Measurement Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
+| Quiz | After Lesson 4, in its own short period | 15 minutes | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test | After Lesson 8, in its own period | 50 minutes | 46 | [Q1 Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Project — The Measurement Map (Signalbox Task) | Set in Lesson 1, due at the start of the lesson after Lesson 8 | about 3 hours outside class | 25 | [Q1 Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
+| Homework | After each lesson | about 25 minutes | 5 each | linked from each lesson |
 
-## Run it in this order
+## Reading
 
-| Step | Do this | Open |
+Teachers read these sections in full before the quarter; students work from the passages printed on the printouts.
+
+| Section | Used in | Why |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: The Testability Constraint | `Lesson_01_The_Testability_Constraint.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: The Measurement Map | `Lesson_02_The_Measurement_Map.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Measuring Sim(t) | `Lesson_03_Measuring_Sim.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: The Four Failure Modes | `Lesson_04_The_Four_Failure_Modes.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Measuring E(t) | `Lesson_05_Measuring_E.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Measuring Persistence | `Lesson_06_Measuring_Persistence.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Completing The Map | `Lesson_07_Completing_The_Map.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Measurement Review | `Lesson_08_The_Measurement_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 4.4 Minimal Empirical Outline | Lessons 1, 7, 8 | The three tendencies to make visible and the three things to keep in view; "interpretive contours rather than ... a fixed observational scheme" |
+| Core 4.6 Scope of Empirical Specification | Lessons 1, 2, 6, 8 | No fixed observational scheme; permitted adaptations ("coding labels", "equivalent measurement channels"); what may not be eliminated (fixed temporal windows) |
+| Core 3.3 Conditions of Discernibility | Lessons 1, 5 | Tracing must "remain available in principle" |
+| Core 3.4 Variable Closure and Boundary Conditions | Lessons 2, 6, 8 | "Simulation coding" row: the active simulation "must remain identifiable" |
+| Core 5.2 Limits of Introspective Report | Lessons 3, 5, 8 | Report "cannot bear the full interpretive weight of the model on its own"; report, behaviour and a correlate read together |
+| Core 5.1 Quantifying Simulation Strength | Lesson 4 | Strength "is described only through" two indicators (source tension 3) |
+| Exploratory 5.0 Limitations and Future Development | Lessons 4, 5 | Strength "inferred from recurrence"; intensity "described conceptually rather than computationally" — taught as that edition's claims |
+| Core 4.1 Affective Salience and Persistent Thought | Lessons 5, 7 | The persistence prediction "while ambiguity is held constant"; bias under ambiguity; "generic autonomic activation" |
+| Core 3.1, 2.5, 3.2 | Lesson 6 | Recurrence across windows; a persistence threshold with no number; delayed reentry as a different phenomenon from a run |
 
+## Materials to prepare
 
-## The pivot lesson of this quarter
+- The two Core 4.4 sentences on the board for Lesson 1; one copy of the Q1 Project sheet per student (Lesson 1).
+- Calculators for Lessons 2 and 7; highlighters in two colours for Lessons 2 and 4; three coloured pencils per student for Lesson 6.
+- The round timeline (stake → prediction → blurred card → reading → reveal) on the board for Lesson 5.
+- For Lesson 7, any picture projected at two focus settings (sharp-ish and very blurred).
+- The conventions card (Conventions 4–7 and 9) printed on the Lesson 8 printout; keep spare copies for the test.
 
-**Lesson 5 — Measuring E(t).** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Printing
 
-## Do not move on until
-
-- **Lesson 1:** every student marks at least three correctly with specific reasons
-- **Lesson 2:** every student has a marked draft with unrunnable lines identified
-- **Lesson 3:** every protocol includes an unscoreable worked example
-- **Lesson 4:** every student identifies at least three failure modes correctly
-- **Lesson 5:** every student produces a genuine alternative reason
-- **Lesson 6:** every student identifies a vulnerability in their own criterion
-- **Lesson 7:** at least one marker returns zero questions
-- **Lesson 8:** the class identifies unrunnable lines in at least four maps
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Lesson | Print per student | Also |
 |---|---|---|
-| 1 | mark a proposal invalid without naming which variable is unmeasured | Require specificity: which variable? Name it. |
-| 2 | write a line describing an intention rather than a procedure | Ask for the procedure: what does somebody physically do? |
-| 3 | omit the unscoreable example | Require it: show me a response your rule cannot score. |
-| 4 | conflate leading elicitation with retrospective collection | Separate them with examples of each. |
-| 5 | claim their instrument is clean without checking | Run the three requirements line by line in front of them. |
-| 6 | omit the partial-match rule | Supply a borderline case and ask how it scores. |
-| 7 | assume one clean run is enough | Require two independent markers. |
-| 8 | accept a vague Sim(t) line | Apply the third-party test to every Sim(t) line. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 1 | [Printout](Printouts/Lesson_01_Printout.md), [Homework](Homework/Lesson_01_Homework.md), [Q1 Project](Project/Q1_Project.md) | Board sentences |
+| 2 | [Printout](Printouts/Lesson_02_Printout.md), [Homework](Homework/Lesson_02_Homework.md) | — |
+| 3 | [Printout](Printouts/Lesson_03_Printout.md), [Homework](Homework/Lesson_03_Homework.md) | — |
+| 4 | [Printout](Printouts/Lesson_04_Printout.md), [Homework](Homework/Lesson_04_Homework.md) | — |
+| Quiz | [Q1 Quiz](Quiz/Q1_Quiz.md) | Key for the teacher only |
+| 5 | [Printout](Printouts/Lesson_05_Printout.md), [Homework](Homework/Lesson_05_Homework.md) | Timeline on the board |
+| 6 | [Printout](Printouts/Lesson_06_Printout.md), [Homework](Homework/Lesson_06_Homework.md) | — |
+| 7 | [Printout](Printouts/Lesson_07_Printout.md), [Homework](Homework/Lesson_07_Homework.md) | Projected blur demonstration |
+| 8 | [Printout](Printouts/Lesson_08_Printout.md), [Homework](Homework/Lesson_08_Homework.md) | — |
+| Test | [Q1 Test](Test/Q1_Test.md) | Key for the teacher only |

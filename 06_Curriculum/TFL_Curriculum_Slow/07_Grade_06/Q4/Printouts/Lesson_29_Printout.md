@@ -1,214 +1,98 @@
-# Lesson 29 Student Printout — Explaining The Notation
+# Lesson 29 Printout — What A Trace Cannot Show
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A weather chart in the Harbourtown Gazette shows rain every hour from 2 pm to 6 pm. Dale, the weather writer, drew the chart from what he *expected*, before the day happened. Someone says: "The chart proves it rained for four hours."
 
----
+What is wrong with that sentence? Rewrite it so it is true.
 
-## Today's question
+______________________________________________________________________
 
-**Explaining The Notation: students explain the five variables to somebody who does not know them?**
+## Key idea
 
-## What I think before the lesson
+- An **overclaim** is a conclusion that says more than the evidence or the manuscripts support.
+- A **bounded conclusion** is a conclusion that states what the evidence shows and what it does not show.
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The E(t) error is the one to watch for."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An explanation using all five names correctly.
-
-| Step | What I write |
+| Overclaim type | What the Core says |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A convention read as a measurement | Core 2.1 describes "bounded cycles of updating" and gives no length; 200 ms is our classroom convention (not a manuscript value) |
+| A trace read as proof of TFL | Core 4.6: a rendering is "one illustrative expression of the framework rather than as the framework itself" |
+| A report read as settling Sim(t) | Core 5.2: introspective report "cannot bear the full interpretive weight of the model on its own" |
+| A correct outcome read as proof of the mechanism | Core 5.1: simulation strength "is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior" |
 
-Why this is a valid example:
+Hedging ("probably", "strongly suggests") does not make an overclaim bounded. Remove the part the evidence cannot carry.
 
-____________________________________________________________
+**Claim ladder:** Rung 1 — remove the convention read as a measurement. Rung 2 — remove the real person or real mind. Rung 3 — say what is shown and what is not.
 
-## Guided practice
+## The finished case — Lin receives serve
 
-### Example one
+Lin plays for the Harbourtown table-tennis club. It is 10–10 in the deciding game and she is receiving serve. 200 ms windows and low / medium / high E(t) (classroom conventions, not manuscript values). Belief prior: not given.
 
-The case: A listener asking why E(t) does not build the prediction.
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 (0.0–0.2 s) | server tosses the ball, her bat held low and angled | in the last three points this server served short to her backhand | the serve will land short on my backhand side | ball tossed, bat low and angled, three short serves to my backhand, short on my backhand coming: step in | high |
+| 2 (0.2–0.4 s) | server's bat starts to swing; its angle hidden by her body | not given | the serve will land short on my backhand side | swing starting, angle hidden, short on my backhand coming: weight forward | high |
+| 3 (0.4–0.6 s) | her bat brushes under the ball | not given | the serve will land short on my backhand side | brushed under the ball, short on my backhand coming: bat to the backhand side | high |
+| 4 (0.6–0.8 s) | ball leaves the bat, low over the net | not given | the serve will land short on my backhand side | low over the net, short on my backhand coming: knees bent | high |
+| 5 (0.8–1.0 s) | ball dips toward her backhand side | not given | the serve will land short on my backhand side | dipping to my backhand, landing short there: reaching in | high |
+| 6 (1.0–1.2 s) | ball about to bounce near the net on her backhand side | not given | the serve will land short on my backhand side | bouncing near the net on my backhand, short serve landing: wrist cocked to flick | high |
 
-What was there before: ____________________________________________________________
+What happened next: the serve landed short on Lin's backhand side, and she flicked it back past the server for the point. Afterwards she told the Harbourtown Gazette: "I knew it was coming short the whole time."
 
-What happened: ____________________________________________________________
+The four overclaims:
+1. "This proves Lin's mind updates five times a second."
+2. "This proves TFL is true."
+3. "Lin said she expected a short serve, so that settles her Sim(t)."
+4. "The serve came short, so her simulation worked as TFL says."
 
-How they relate: ____________________________________________________________
+## Worked example — overclaim 1 on the ladder
 
-### Example two — this one is different
+- **Rung 0:** This proves Lin's mind updates five times a second.
+- **Rung 1:** "Five times a second" came from our 200 ms convention (1 ÷ 0.2 = 5). → Under our 200 ms convention, the trace has five windows per second.
+- **Rung 2:** Lin is invented. → In our record of this invented case…
+- **Rung 3 — bounded conclusion:** Under our 200 ms classroom convention, this trace of an invented case has six windows, five per second, with the "short on my backhand" simulation active in all six (1.2 s). It does not show how often any real mind updates, because the window length is our choice; Core 2.1 describes bounded cycles but gives no length.
 
-The case: An explanation that abandons the names halfway through.
+**Not like this:** "This strongly suggests that Lin's mind probably updates about five times a second." The number five still comes from our choice of 200 ms. Softer words do not remove it.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice — overclaims 2 and 3
 
-What is missing:
+Frame: "The trace shows ______. It does not show ______, because ______ (Core section)."
 
-____________________________________________________________
+**Overclaim 2:** ______________________________________________________________
 
-What would have to change for it to count:
+______________________________________________________________________
 
-____________________________________________________________
+**Overclaim 3:** ______________________________________________________________
 
-## My own work
+______________________________________________________________________
 
-**Instructions.** Explain to a buddy; record the hardest question asked.
+## On your own
 
-Use your own material. Do not use my examples or your teacher's.
+**(a) Overclaim 4.** Rewrite it as a bounded conclusion with a section.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+______________________________________________________________________
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+______________________________________________________________________
 
-____________________________________________________________
+**(b) Hugo's pigeon-loft trace.** Hugo races pigeons from a loft on the Harbourtown sea front. Summary: in a trace of Hugo waiting at the loft, Sim(t) "the blue hen will be the first bird home" is active in windows 3–8 = 6 windows = 1.2 s at 200 ms (classroom convention). Someone writes: "Hugo's blue-hen simulation lasted 1.2 s, so pigeon racers hold a guess in mind for about a second." Find the two things that go too far, then rewrite.
 
-____________________________________________________________
+Goes too far (1): ______________________________  Goes too far (2): ______________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Rewrite: ______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define *bounded conclusion*.
 
-____________________________________________________________
+   ____________________________________________________________________
 
-2. Give one example of your own.
+2. "Lin's trace proves her memory of the last three serves made her win the point." Name the overclaim type and write the first rung of the ladder.
 
-____________________________________________________________
+   ____________________________________________________________________
 
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
+3. Which Core section would you cite against "The Gazette interview settles what Lin expected"?
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If you can teach the names, you have them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 29 | Student Printout
+   ____________________________________________________________________

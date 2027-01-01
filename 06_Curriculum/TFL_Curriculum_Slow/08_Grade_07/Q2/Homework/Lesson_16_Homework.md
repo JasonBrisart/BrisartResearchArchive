@@ -1,79 +1,27 @@
-# Lesson 16 Homework — The Distinction Review
+# Lesson 16 Homework — Four Moments On The Van Round
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
-**Follows:** Lesson 16 — The Distinction Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A record-keeper wrote down four invented moments from Dov Brenner's library-van round. E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case) (classroom convention, not a manuscript value).
 
-Name: ______________________   Date set: ________   Due: ________
+| Moment | `Sim(t)` | Intensity described | E(t) = how confident Dov was | Said |
+|---|---|---|---|---|
+| V1 | 'the village hall will be unlocked' | a routine stop | 3 | 'probably' |
+| V2 | 'the road past the quarry will be clear in ten minutes' | a jack-knifed lorry ahead; horns sounding | 9 | 'no idea whether the road will be clear' |
+| V3 | 'the reserved cookbook will be collected' | a borrower waving from the gate | 6 | 'fairly sure' |
+| V4 | 'the last stop will have no one waiting' | an empty road; nothing at stake | 1 | 'completely certain' |
 
----
+**Confidence:** how sure a character says they are that a `Sim(t)` will come true; it is not one of TFL's declared variables. The Core describes E(t) as "the felt intensity attached to the current cycle" (Core 2.1).
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 16 ended on, from memory:
+Which two moments show intensity and confidence pointing in opposite directions? Give the evidence from both columns for each.
 
-> "Next time: what contradiction does to a simulation."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+The record-keeper headed the fourth column "E(t) = how confident Dov was". Explain what is wrong with this heading and how the table should be set out instead.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with eight claims marked as confusing or respecting the distinction.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class marks at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Contradiction Mechanics**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Is this sentence about intensity, about confidence, or mixing the two? 'Dov was so wound up at the quarry that he must have been sure the road would clear.' Give a reason.

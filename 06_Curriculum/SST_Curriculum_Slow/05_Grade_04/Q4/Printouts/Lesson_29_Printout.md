@@ -1,83 +1,88 @@
-# Lesson 29 Student Printout: Cases SST Does Not Yet Resolve - Audit
+# Lesson 29 Printout — A Story Map: Expect, Response, Compare, Next Try
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Where should an explanation stop?
+## Opening problem
 
-## What I think before the lesson
+Put each line in a box.
 
-A fictional character behaves differently in two settings with no longitudinal or clinical information.
-My first answer, before explanation: __________________________________
+> - On Thursday Theo wrote: "Five readers will ask for the answer to the riddle."
+> - On Friday, 2 readers asked Theo for the answer.
+> - Mismatch: fewer than expected by 3.
+> - The next week, Theo printed the riddle's answer at the bottom of the page.
 
-## Words I need today
+| Expect | Response | Compare | Next try |
+|---|---|---|---|
+| | | | |
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Story map:** four boxes — Expect, Response, Compare, Next try — filled only from what the story shows.
+- **Story map (classroom convention):** an empty box is written "not stated in the story". When Expect is not stated, Compare is written "cannot compare — no stated expectation".
+- **Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Box | What goes in it |
+|---|---|
+| Expect | a stated expectation, said or written before — not a hope, not a guess |
+| Response | what was recorded, with exact words; what the character noticed |
+| Compare | match / mismatch / not enough information, with the gap or kind |
+| Next try | what changed on the next try — not why |
 
-## Worked example : we do this together
+## Worked example — Juniper's crossword
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> - **Wednesday before Issue 3:** Juniper says, "Most answer cards will be wrong — this one's hard."
+> - **Issue 3:** 14 answer cards come back. 13 are correct. One unsigned card says, "Too easy! Make it harder."
+> - **Issue 4:** Juniper's crossword has 12 clues and a hard bonus clue.
 
-## Guided practice
+| Box | Entry |
+|---|---|
+| Expect | "Most answer cards will be wrong — this one's hard." (Wednesday before Issue 3) |
+| Response | 14 answer cards, 13 correct (1 wrong). One card: "Too easy! Make it harder." |
+| Compare | Mismatch: she expected most cards to be wrong. 1 of 14 was wrong — fewer wrong than expected. |
+| Next try | Issue 4: 12 clues (was 10), plus a hard bonus clue (was none). |
 
+**Not fair** — Felix's Expect box: "He expected his photo to be printed." Felix never said or wrote this. It is a guess.
 
+## Practice — Felix's photo
 
-### Example one
+> - Felix's pond-duck photo was not printed in Issue 3.
+> - Rosa's planning sheet says: "Photo → Issue 4 (no room)".
+> - The story gives no line where Felix says what he expected.
+> - The story does not show Felix taking a new photo or changing this one.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Box | Entry |
+|---|---|
+| Expect | |
+| Response | |
+| Compare | |
+| Next try | |
 
-### Example two : this one is different
+## On your own — Amara's cartoon
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+> - The story gives no line where Amara says what she expected.
+> - After Issue 2, 9 sticky notes about the cartoon were on the feedback wall. Amara said, "I read the four by the door." Those four said: "Funny ducks!", "Make the words bigger", "I like the hats", "Words too small to read". The other five were on the top row.
+> - In Issue 3 the words were 6 mm high. They had been 3 mm. One duck was named "Captain Quack".
 
-## My own work
+| Box | Entry |
+|---|---|
+| Expect | |
+| Response | |
+| Compare | |
+| Next try | |
 
-Write a scope statement and identify evidence needed to examine stabilization. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which box did you nearly fill with a guess? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Rosa wrote on Thursday: "We'll hand out 35 copies of Issue 6." On Friday she counted 28.
+> The story does not show a next try.
 
-## Carry forward
+1. Fill Rosa's four boxes.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Expect | Response | Compare | Next try |
+|---|---|---|---|
+| | | | |
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Which box says "not stated in the story"? ______________________________________________

@@ -1,83 +1,82 @@
-# Lesson 21 Student Printout: Stable Predictions and Favorable Predictions - Audit
+# Lesson 21 Printout — Intensity or Repetition?
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **50 minutes**
 
-**11_Grade_10** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Does matching mean good?
+Invented record. Baseline 4 (each member's state before the change); three silent rehearsals between the measures.
 
-## What I think before the lesson
+| Member | What produced the change | Post-update S | Delayed S |
+|---|---|---|---|
+| Wren | three H rounds (loud praise from the conductor, three weeks running) | 9 | 8 |
+| Lio | one L round (a quiet "good" from the stand partner) | 5 | 4.4 |
 
-Ari expects a proposal to be declined and it is declined. The prediction matches an unwanted outcome.
-My first answer, before explanation: __________________________________
+Caption (invented): *Intense feedback lasts: Wren's change held, Lio's faded.*
 
-## Words I need today
+Two reasons this comparison cannot show that intensity made the difference:
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+1. ______________________________________________
+2. ______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Retention** (C11, classroom convention, not a manuscript value) = (delayed S − baseline) ÷ (post-update S − baseline): the share of the change still present.
+- **Rival explanation:** a different account that would produce the same observed pattern.
+- To test one factor, hold the other fixed:
 
-## Worked example : we do this together
+| | Single (1 round) | Repeated (3 rounds) |
+|---|---|---|
+| **L** | 1L | 3L |
+| **H** | 1H | 3H |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Same column: intensity varies. Same row: repetition varies. Diagonals change both and decide nothing.
 
-## Guided practice
+## Worked example
 
+Baseline 4; three silent rehearsals between measures.
 
+| Cell | Member | Post-update S | Delayed S | Retention |
+|---|---|---|---|---|
+| 1H | Pim | 7 | 5.2 | 1.2 ÷ 3 = 0.4 |
+| 3L | Nell | 7 | 6.4 | 2.4 ÷ 3 = 0.8 |
+| 1L | Lio | 5 | 4.4 | 0.4 ÷ 1 = 0.4 |
+| 3H | Wren | 9 | 8 | 4 ÷ 5 = 0.8 |
 
-### Example one
+In this record repetition, not intensity, tracks retention. That runs against the Abstract's claim. Limits: invented, one member per cell, different people in each cell.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Use the worked record.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Pair | Factor that varies | Factor held fixed | Retentions | Difference? |
+|---|---|---|---|---|
+| 1H – 1L | | | | |
+| 3H – 3L | | | | |
+| 1L – 3L | | | | |
+| 1H – 3H | | | | |
+| 1H – 3L | | | | |
+| 1L – 3H | | | | |
 
-## My own work
+*Holding ___ fixed at ___, changing ___ from ___ to ___ changed retention from ___ to ___.*
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+A second invented record, baseline 5, three silent rehearsals between measures.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Cell | Post-update S | Delayed S | Retention |
+|---|---|---|---|
+| 1H | 8 | 7.4 | |
+| 1L | 7 | 5.8 | |
+| 3H | 9 | 8.2 | |
+| 3L | 8 | 6.2 | |
 
-## Compare with a partner
+Which factor tracks retention in this record? ______________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+One rival explanation this 2×2 does not rule out, with a reason: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Baseline 3, post-update S 7, delayed S 5. Retention = ______
+2. Which pair holds repetition fixed and varies intensity: 1L–3H, 3L–3H, or 1H–3H? ______
+3. Rival explanation (definition): ______________________ One rival to intensity from today: ______________

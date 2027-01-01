@@ -1,37 +1,33 @@
-# Lesson 10 Homework: Match, Mismatch, or Insufficient Information - Explain
+# Lesson 10 Homework — Texts to the Quiz Show
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Marta hosts the invented Radio Hill Tuesday quiz. Listeners send texts during the show. Use only the records below.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Texts received on Tuesday (12):**
+1 "Great question about volcanoes." 2 "Can you say the score more often?" 3 "Hi from the bakery!" 4 "Too many sport questions." 5 "Slow down a bit!" 6 "Love this show." 7 "What was the answer to question 4?" 8 "The music is too loud." 9 "Team Red is winning!" 10 "Please repeat each question twice." 11 "Ask about space next week." 12 "My dog listens too."
 
-## 1. Recall *(1 point)*
+**Broadcast log:** "Marta read texts 1, 2, 5 and 9 on air. She did not open the text list again after the show." After reading text 5 she said on air: "So you think I'm rushing the questions."
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Thursday's show:** Marta repeated each question twice.
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+How many texts were available, sampled and interpreted? Which text was interpreted?
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Available ___ Sampled ___ Interpreted ___ Text number interpreted: ___
 
-## 3. Explain it *(1 point)*
+## Task 2 (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Can text 10 explain why Marta repeated each question on Thursday, from this record? Give your reason, and name one route that would have to be recorded before it could.
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+______________________________________________
 
-## How this is marked
+## Task 3 (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Marta took text 5 to mean she was rushing the questions. Write one other meaning "Slow down a bit!" could have.
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

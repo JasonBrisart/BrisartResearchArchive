@@ -1,79 +1,26 @@
-# Lesson 16 Homework — The Window Review
+# Lesson 16 Homework — Windows In Other Systems
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 16 — The Window Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Harbourtown harbour office (invented) has a tide gauge. Its settings sheet says: *records the water level every 6 minutes*. One high-tide period lasts 1.5 hours.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Count the readings (2 points)
 
----
+How many readings does the gauge make in one hour? How many during the 1.5-hour high tide? Show your working.
 
-## 1. Recall *(1 point)*
+Per hour: ______________________  During high tide: ______________________
 
-Write the sentence Lesson 16 ended on, from memory:
+## Task 2 — Stated or convention? (2 points)
 
-> "Next time: the rule about what counts as a Sim(t)."
+Who states the gauge's cycle length? Who states TFL's window length? Explain the difference in status in one or two sentences.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — Spot the borrowing (1 point)
 
-## 2. The task *(2 points)*
+A classmate writes: *The tide gauge records every 6 minutes, so TFL updates every 6 minutes.* What is wrong with this reasoning?
 
-Review with eight statements marked correct or confused.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class marks at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Sim(t) Must Be Sayable**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

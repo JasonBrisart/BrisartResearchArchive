@@ -1,214 +1,79 @@
-# Lesson 30 Student Printout — The Year In Arguments
+# Lesson 30 Printout — A New Harbour
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Gull Point** is an invented mountain hut. Invented warden **Ash** watches cloud on the pass. Scale (classroom convention): 0 = "the pass stays clear", 10 = "cloud arrives now".
 
----
+Give each card a role: *integration input* (say which variable) / *persistence control* / *output* / *cross-cycle constraint* / *not a declared variable*.
 
-## Today's question
+| # | Card | Role |
+|---|---|---|
+| 1 | The cloud edge visible on the ridge this minute. | |
+| 2 | The hut logbook: cloud reached the pass within an hour on three of the last five afternoons. | |
+| 3 | Expecting cloud to cover the pass within the next few minutes. | |
+| 4 | How intensely the moment registers. | |
+| 5 | The combined current state. | |
+| 6 | A long-held expectation that afternoon cloud always reaches the pass. | |
+| 7 | The colour of the hut's front door. | |
 
-**The Year In Arguments: students review the year through their own arguments?**
+## Key idea
 
-## What I think before the lesson
+Four headings, nothing else: **Variables · Trace · Argument · Bounded conclusion.** Use your Lesson 29 map. If you are inventing a new rule, stop — you have left the map.
 
-Answer this **before** your teacher explains anything.
+**Tracing rules card**
+- **T1** F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) (C2). E(t) never appears.
+- **T2** If E(t) ≥ 5, Sim(t+1) = Sim(t); if E(t) < 5, Sim(t+1) = F(t) rounded to the nearest whole number, halves up (C3, C4).
+- **T3** No other term may be added.
+All values are classroom conventions, not manuscript values.
 
-My first answer to today's question:
+## Worked example — a complete short write-up (Tamsin, Lesson 13, two cycles)
 
-____________________________________________________________
+> **Variables.** Input(t): the faint horn and the fog now; Minfo(t): the remembered timetable; Sim(t): expecting departure within a minute; E(t): intensity, persistence only; belief prior: ferries are punctual — not in the bracket.
+> **Trace.** Weights (0.5, 0.3, 0.2), Sim(1) = 6, θ = 5. c1: 1.0 + 2.4 + 1.2 = 4.6; E = 7 ≥ 5, persist, Sim(2) = 6. c2: 1.5 + 2.4 + 1.2 = 5.1; E = 6 ≥ 5, persist, Sim(3) = 6.
+> **Argument** on ‘add fog thickness as a fourth argument’. (1) Fourth argument with weight w4. (2) Core 2.5 has three arguments; the Core 2.1 table's Input(t) includes "whatever environmental features constrain the system's present state". (3) As a fourth argument: not permitted (closure, Core 3.4). As part of Input(t): permitted, "feature mappings" (Core 4.6). (4) Absorbed: no new weight, testability unchanged.
+> **Bounded conclusion.** Under weights (0.5, 0.3, 0.2) and θ = 5 (classroom conventions), fog thickness belongs inside Input(t); the trace says nothing about what Tamsin actually expects.
 
-____________________________________________________________
+**Not like this:** ‘Ash will see cloud at 8.0 out of 10, which proves the Core's weights work for mountains.’
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Practice — Variables and Trace (Gull Point)
 
-Why:
+Weights (0.6, 0.2, 0.2), Sim(1) = 4, θ = 5 (classroom conventions, not manuscript values).
 
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: why E(t) lives where it lives."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Lesson 9 argument beside a Lesson 28 one.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing their early arguments did not state costs.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reviewing only the most recent arguments.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare an early and a late argument and write what improved.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Cycle | Input(t) | Minfo(t) | E(t) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 3 | 5 | 7 |
+| 2 | 8 | 5 | 3 |
+| 3 | 9 | 6 | 6 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Variables**
 
-____________________________________________________________
+_________________________________________________________________________________
 
-____________________________________________________________
+**Trace** (draw your own table)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+_________________________________________________________________________________
 
-____________________________________________________________
+_________________________________________________________________________________
 
-### My work is complete when
+## On your own — Argument and Bounded conclusion
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Proposal: **add "wind speed" as a fourth argument of integration.**
 
-## Compare with a partner
+**Argument** (five parts)
 
-My partner's idea:
+_________________________________________________________________________________
 
-____________________________________________________________
+_________________________________________________________________________________
 
-The strongest difference between our answers:
+**Bounded conclusion**
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+_________________________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: the guarantees, and what they refuse to promise."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 30 | Student Printout
+1. Suppose E(2) had been 5 instead of 3. Sim(3) = ____ F(3) = ____
+2. Which Core 2.1 phrase lets wind speed be coded into Input(t)? ______________________
+3. One bounded sentence about the Gull Point trace: ______________________________

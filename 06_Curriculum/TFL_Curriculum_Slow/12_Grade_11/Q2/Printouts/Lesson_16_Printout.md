@@ -1,228 +1,63 @@
-# Lesson 16 Student Printout — The Rivals Review
+# Lesson 16 Printout — A Fourth Alternative
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Pupils who sit at the front of the class get higher test marks. Already suggested: better view of the board, more attention from the teacher, keener pupils choosing the front.
+Suggest one more explanation that would produce the same pattern, and say what you would change to stop it mattering.
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**The Rivals Review: students consolidate the rival accounts?**
+**Alternative explanation:** any account other than the one being tested that could produce the same result.
 
-## What I think before the lesson
+Core 4.6 says a version of TFL may not drop "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives". It does not say these are the only alternatives.
 
-Answer this **before** your teacher explains anything.
+Every alternative gets: a strongest form (Lesson 10's criteria A, B, C) · a prediction on the record's columns · a check that it is not a named rival renamed · a **control** that makes it predict no difference in the comparison that matters.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The real competition is bigger than three."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A five-row table with distinct predictions.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A coinciding row marked as a design finding.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A row adjusted to force distinctness.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with a five-row differential table completed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Alternative | Strongest form (classroom statement) | New column | Prediction |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| instruction-following | participants repeat because the instructions seemed to reward consistency; stake, blur and earlier writes play no role | instruction wording | repetition even at a 1-point stake under "be consistent"; little at any stake under "change freely" |
+| fatigue | as a session goes on, participants put less effort into new predictions and write the previous card again; stake, blur and earlier writes play no role | round number | more repetition in later rounds, at both stakes |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Worked example
 
-____________________________________________________________
+**Instruction-following.** New column: instruction wording. Not a renamed rival: at a fixed instruction it predicts the same repetition at both stakes and all blur levels. Could it produce a stake difference? Only if the instructions differed between stake conditions. **Control:** identical, neutral instructions before every block ("write the card you expect next").
 
-____________________________________________________________
+**Not a fourth alternative:** *Excitement theory: high stakes make people excited, and excited people repeat whatever they have just seen or written.* Same prediction as the arousal-only account in every condition: a renamed rival.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice
 
-____________________________________________________________
+**Fatigue**
 
-### My work is complete when
+| Heading | Your answer |
+|---|---|
+| Strongest form | |
+| New column | |
+| Prediction | |
+| Renamed rival? (How does it differ from habit-based?) | |
+| Could it produce a stake difference here? When? | |
+| Control | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
+**Win-stay:** *Participants repeat a prediction that has just been exactly right and change one that has just been wrong; stake, blur and earlier writes play no role.*
 
-My partner's idea:
+| Heading | Your answer |
+|---|---|
+| New column | |
+| Prediction | |
+| Renamed rival? | |
+| Control or analysis | |
 
-____________________________________________________________
+Core 4.1 ("Resolution through contradiction"): when contradiction intensifies, continuity of the active simulation is expected to fall "unless belief and affective support maintain reinterpretation". In which kind of round do win-stay and the TFL card make different predictions?
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what would ruin your result."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 16 | Student Printout
+1. Define *alternative explanation*. ______________________________
+2. *"Boredom theory: in boring rounds people write the same card again whatever the stake, the blur or how often they've written it."* New column needed: ______________ Control: ______________

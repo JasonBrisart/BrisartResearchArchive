@@ -1,37 +1,38 @@
-# Lesson 6 Homework: Sampling External Feedback - Repair
+# Lesson 6 Homework — Drawing the Loop from the Text
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+An invented science-museum exhibit panel shows this diagram of SST:
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+```
+ [2.2 sampling] ──► [2.3 error detection] ──► [2.4 recalibration]
+       ▲                                              │
+       │                                              ▼
+       └──────────────────────────────────── [2.1 engine]
+```
 
-## 1. Recall *(1 point)*
+Panel caption: *Each step causes the next, in the order of the manuscript's sections.*
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+The panel's four arrows: sampling → error detection; error detection → recalibration; recalibration → engine; engine → sampling. (Use your Lesson 6 printout extracts.)
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+| Arrow | Stated or inferred? | Words and section (or ‘none’) |
+|---|---|---|
+| sampling → error detection | | |
+| error detection → recalibration | | |
+| recalibration → engine | | |
+| engine → sampling | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+The panel leaves out a stated link. Name one, and give its supporting words with the section.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 3 (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+What is wrong with the panel's caption?
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

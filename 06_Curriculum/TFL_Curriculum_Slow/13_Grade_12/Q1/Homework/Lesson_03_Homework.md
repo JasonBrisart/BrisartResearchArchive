@@ -1,79 +1,22 @@
-# Lesson 3 Homework — The Circularity Trap
+# Lesson 3 Homework — The Ketley Keypad Task
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 3 — The Circularity Trap · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Ketley keypad task** (invented; Ketley Science Centre). A screen shows the next digit of a code, either **clear** or **grainy**. Before each window the participant predicts whether the next digit will be odd or even. Each correct prediction earns **1 credit or 8 credits**, set by the task program from a schedule fixed before the session. The planned design shows the **grainy** display to both groups. After the first prediction the task runs 12 windows.
 
-Name: ______________________   Date set: ________   Due: ________
+Core 4.1, *Persistence* bullet: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
----
+Conventions (classroom conventions and course rules, not manuscript values): **C2** one round = one window; **C3** persistence run: from the window of the first prediction, count the immediately following windows with the identical prediction, stopping at the first different one (0–12); **C4** intensity trace: an invented 0–10 index recorded each window and averaged per participant; **C5** the test is entered only if the high-stakes group's mean trace is at least 2.0 above the low-stakes group's, otherwise ‘test not entered’; **C6** the persistence condition is met if the high-stakes mean persistence is no more than 1.0 window above the low-stakes mean (equal to 1.0 counts as met); **C7** outcome phrases: condition met — counts against the target claim in this test, under these conventions; condition not met — the target claim survives this test; test not entered — the design did not create the condition the claim is about.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 3 ended on, from memory:
+Write a complete falsification condition for the *Persistence* bullet for the Ketley design.
 
-> "Three features hold the framework out of the circle."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+A draft condition reads: ‘The condition is met if the 8-credit group's runs are not longer.’ Name two parts that are missing and, for each, say what could go wrong without it.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Identify which escape feature each of three modified versions removes.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names all three escape features
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 4 is **Absence Is Not Disconfirmation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Suppose the check passes, the 8-credit group's mean persistence is 5.6 and the 1-credit group's is 4.8. Give the outcome under C6, and the outcome under the rule ‘met only if the 8-credit mean is at or below the 1-credit mean’.

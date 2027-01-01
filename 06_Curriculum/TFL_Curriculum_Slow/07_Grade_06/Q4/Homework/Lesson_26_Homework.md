@@ -1,79 +1,31 @@
-# Lesson 26 Homework — The Five Column Trace
+# Lesson 26 Homework — Finding Persistence In A Trace
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 26 — The Five Column Trace · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Otto is a safety spotter at the Harbourtown kite festival. He watches the red kite over the sea wall in a gusty wind. The trace below uses 200 ms windows (classroom convention, not a manuscript value) and the E(t) scale low / medium / high (classroom convention, not a manuscript value). Belief prior: not given.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | red kite climbing over the sea wall | not given | not given | red kite climbing over the wall: watching | low |
+| 2 | kite wobbles in a gust | not given | not given | kite wobbling in the gust: watching closely | medium |
+| 3 | kite tips nose-down toward the water | earlier today a kite tipped like this and dived into the sea | the red kite will dive into the sea | nose-down over the water, one dived like this earlier, red kite diving into the sea: whistle up | medium |
+| 4 | kite drops about 2 m | not given | the red kite will dive into the sea | dropping 2 m, red kite diving into the sea: whistle at his lips | medium |
+| 5 | the flyer pulls hard on the lines | not given | the red kite will dive into the sea | lines pulled hard, still diving into the sea: holding the whistle | high |
+| 6 | kite keeps falling | not given | it's going to end up in the water | still falling, ending up in the water: holding | high |
+| 7 | kite about 10 m above the waves | not given | the red kite will dive into the sea | 10 m above the waves, diving into the sea: step to the rail | high |
+| 8 | a gust lifts the kite's nose | not given | the red kite will dive into the sea | nose lifting in the gust, still diving into the sea: at the rail | high |
+| 9 | kite swings back over the wall toward the beach | last year a sea gust pushed two kites onto the dunes | the red kite will land on the sand dunes | swinging back over the wall, gusts pushed kites to the dunes last year, landing on the dunes: turn toward the dunes | high |
+| 10 | kite sinks low over the dunes | not given | the red kite will land on the sand dunes | low over the dunes, landing on the dunes: walk toward the dunes | high |
 
----
+## Task 1 — Find the runs (2 points)
 
-## 1. Recall *(1 point)*
+Mark each persistence run: its Sim(t) content and its first and last window. Say whether window 6 belongs to a run, and why. E(t) changes at window 5: does that start a new run?
 
-Write the sentence Lesson 26 ended on, from memory:
+## Task 2 — How long? (2 points)
 
-> "The trace is the tool for the next six years."
+Give the length of each run in windows and in seconds under the 200 ms convention. Label the convention once.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Change the convention (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A three-row five-column trace on one real episode.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three rows with visible connection
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Longer Traces**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Under a 250 ms convention (classroom convention, not a manuscript value), how long is the first run in seconds? Does its number of windows change?

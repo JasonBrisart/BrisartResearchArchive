@@ -1,37 +1,41 @@
-# Lesson 8 Homework: Match, Mismatch, or Insufficient Information - Review
+# Lesson 8 Homework — The Puppet Show Door
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Record checklist (classroom convention):** (1) exact words? (2) only what a camera or microphone could catch? (3) right *Who* and *To what*? (4) gaps written "not recorded", not 0 or "no"? (5) a response someone saw at that time? (6) already right? Then leave it.
 
-## 1. Recall *(1 point)*
+Ms Fenwick takes tickets at the puppet show. She says "Tickets, please" to each person at the door.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> **The script, 2:00–2:10 pm**
+> - 2:01 — A boy in a red hat gave his ticket and asked, "Is the dragon in it?"
+> - 2:03 — A woman with a pram asked, "Can the pram come in?" Ms Fenwick nodded and held the door wide.
+> - 2:05 to 2:07 — Ms Fenwick went to find more chairs. Nobody was at the door.
+> - 2:08 — Two girls gave their tickets. They ran in, laughing and holding hands.
 
-## 2. The task *(2 points)*
+> **Ms Fenwick's record**
+>
+> | Time | Who | To what | Exact words | Voice, face, actions, timing |
+> |---|---|---|---|---|
+> | 2:01 | boy in a red hat | "Tickets, please" | He asked about the dragon | gave his ticket |
+> | 2:03 | woman with a pram | "Tickets, please" | "Can the pram come in?" | worried |
+> | 2:05–2:07 | — | — | no | nobody came |
+> | 2:08 | two girls | "Tickets, please" | none — said nothing | gave their tickets, ran in laughing, holding hands |
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 — Find the faults (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Three rows have a fault. Write each faulty row's time and name its fault.
 
-## 3. Explain it *(1 point)*
+1. Row ______ — fault: ______________________________
+2. Row ______ — fault: ______________________________
+3. Row ______ — fault: ______________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Fix two rows (2 points)
 
-## 4. Carry forward *(1 point)*
+Choose two of the faulty rows you found. Write each one again, fixed.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |

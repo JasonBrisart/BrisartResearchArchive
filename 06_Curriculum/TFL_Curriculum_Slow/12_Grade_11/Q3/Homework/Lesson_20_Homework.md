@@ -1,79 +1,25 @@
-# Lesson 20 Homework — The Adversarial Audit
+# Lesson 20 Homework — Who Codes Knows Too Much
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 20 — The Adversarial Audit · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Rookwood Pebble Study (invented).** Participants predict which colour of pebble will be drawn from a bag next. Each round is worth 1 token (low reward) or 4 tokens (high reward), set by the program from a schedule fixed before the session; players never choose it. Most predictions are clear; 24 are ambiguous (for example *that green one again?*), 12 from high-reward rounds and 12 from low-reward rounds.
 
-Name: ______________________   Date set: ________   Due: ________
+| Coder | High-reward responses coded as repeats | Low-reward responses coded as repeats |
+|---|---|---|
+| Study leader (could see the reward level; knew the hypothesis) | 9 of 12 | 4 of 12 |
+| Second coder (blind) | 6 of 12 | 5 of 12 |
 
----
+The study leader also reports: *A second unblinded coder agreed with me on 92% of all responses.*
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 20 ended on, from memory:
+Give the gap (in responses) for each coder and how much of the gap went with knowing the condition.
 
-> "If a design cannot survive this room, it will not survive anywhere."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Explain how knowing the reward level could produce the leader's gap. Then explain why the 92% agreement does not answer the concern.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three rotating rounds of written attack; designers take notes without defending.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives three attacks, one per rival
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Answering The Audit**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a blinding procedure for Rookwood: what the coder sees, what is hidden, who codes, in what order, and when codes are linked back to conditions.

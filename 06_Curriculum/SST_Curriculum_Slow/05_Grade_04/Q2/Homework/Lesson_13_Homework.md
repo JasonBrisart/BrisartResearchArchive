@@ -1,37 +1,33 @@
-# Lesson 13 Homework: What Was Actually Communicated? - Audit
+# Lesson 13 Homework — The Judo Class
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Point test (classroom convention):** "Can you point to the thing the comment is about — a sentence, a photo, a clue, an action? Then it is about the work. If it says what the character is like, it is about the person. If it names nothing, we can't tell what it's about."
 
-## 1. Recall *(1 point)*
+> **The story.** Max goes to judo on Thursdays. Sensei Aiko teaches the class. Class starts at 5:00. Tonight the register shows that Max arrived at 5:10.
+>
+> Here is what Sensei Aiko said to Max tonight:
+> 1. "Your left foot slid back on that throw."
+> 2. "Max is a natural."
+> 3. "Well done!"
+> 4. "Your belt knot is loose."
+> 5. "You're always late, Max."
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Sort (4 points)
 
-## 2. The task *(2 points)*
+Write **work**, **person** or **can't tell** for comments 1 to 4.
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Comment | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Rewrite (1 point)
 
+Comment 5 is about the person. Rewrite it so it is about something Max did. Use a detail from the story.
+
+______________________________________________________________

@@ -1,37 +1,30 @@
-# Lesson 30 Homework: What Remains Unknown? - Repair
+# Lesson 30 Homework — The Tidewater Radio Science Slot
 
-**07_Grade_06** · Quarter 4 · **Points: 5**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **20 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+The invented Tidewater Radio station ran a two-minute science slot about SST. Three of its sentences say more than the manuscript supports.
 
-## 1. Recall *(1 point)*
+- (a) *Scientists have measured SST's error signal in brain scans.*
+- (b) *SST tells us exactly how strongly a crowd will react.*
+- (c) *SST was built from studies of people all over the world.*
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Limits you may use:
+- "it has not yet been validated through direct neural tracing studies" (SST 5.1)
+- "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" (SST 5.1)
+- "Identity simulations unfold rapidly, often below conscious awareness." (SST 5.2)
+- "it does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3)
+- "Current SST formulations are based on predominantly Western psychological models and affective assumptions." (SST 5.6)
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+Sentence (a): name the limit that applies, with its section, and write a bounded version.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+Sentence (b): name the limit that applies, with its section, and write a bounded version.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Sentence (c): which section limits it?

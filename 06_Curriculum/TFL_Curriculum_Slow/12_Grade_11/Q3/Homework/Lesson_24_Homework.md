@@ -1,79 +1,29 @@
-# Lesson 24 Homework — The Confound Review
+# Lesson 24 Homework — The Adjudicating Design
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 24 — The Confound Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Harrowgate Ticket Draw (invented).** Participants predict which of five ticket numbers will be drawn next. The ticket is first seen through tinted glass (tint level 0–10), then clearly. Prizes are 1 star or 5 stars, set by the program from a schedule fixed before the session; players never choose them. A side ticket is shown every round and its recurrence as a prediction is recorded. For the rule cards: 1 star is E = 2 and 5 stars is E = 7 (classroom convention); tint 5 or more is high ambiguity (classroom convention). Use the Convention 8 rule cards from your Lesson 24 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+The proposed design has two conditions:
+- **H1:** 5 stars, tint 3, fresh tickets (no earlier predictions of them).
+- **H2:** 1 star, tint 3, fresh tickets.
 
----
+In the proposal, one research assistant runs all 5-star rounds and a different assistant runs all 1-star rounds.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 24 ended on, from memory:
+Fill in the four rule-card outputs (target only / target and side / neither) for H1 and H2.
 
-> "Next time: measuring things nobody has measured yet."
+| Condition | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| H1 | | | | |
+| H2 | | | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Which two columns match in every row? Add one condition that separates them, and give all four outputs for it.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
-
-Review with six designs audited for the seven confounds.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class finds uncontrolled confounds in at least four designs
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **What Cannot Be Measured**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+What is wrong with the assistants' arrangement, and how should it be fixed?

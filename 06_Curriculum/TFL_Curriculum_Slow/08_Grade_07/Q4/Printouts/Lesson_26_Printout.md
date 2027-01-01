@@ -1,214 +1,106 @@
-# Lesson 26 Student Printout — Defending The Argument
+# Lesson 26 Printout — Which Challenges Land
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Jonah's argument outline (the Fernmouth Casebook)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+1. **Claim.** A long persistence run is not, by itself, evidence that a simulation was accurate.
+2. **Reason.** Core 2.3: "Affective intensity functions exclusively as a persistence condition." E(t) decides whether a Sim(t) carries on, and it "does not contribute representational content to the integrated state". So the run is set by something that adds nothing to what the simulation says.
+3. **Evidence.** Fernmouth Casebook, 16 cards, θ = 5, cut-off 4 windows: long-running cards accurate 5 of 9 (56%), short-lived 3 of 7 (43%). Every box of the four-box table has cards in it.
+4. **Counter-result.** Written before sorting: every long-running card accurate and every short-lived card inaccurate. Not met.
+5. **Bounded conclusion.** In the Casebook, a card's run did not tell us whether it was right. These are invented cards, so they show nothing about how real people think.
 
----
+**Core 2.3, in full:** "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting. Its role is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay."
 
-## Today's question
+## Opening problem
 
-**Defending The Argument: students defend their argument against a classmate's challenge?**
+> **Clara's note (e).** Your part 2 gets Core 2.3 wrong. Core 2.3 says E(t) does add content to the integrated state.
 
-## What I think before the lesson
+Does this challenge land? On which part? Check it against Core 2.3 above.
 
-Answer this **before** your teacher explains anything.
+________________________________________________
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+A **landing challenge** is a challenge that, if correct, makes one named part of an argument wrong or weaker.
 
-____________________________________________________________
+A challenge **misses** if it is false, if it attacks something the argument does not say, or if it names no part.
+When a challenge lands, change **the part it hits** — not the whole argument.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Judging frame:** Challenge ___. If correct, it would make part ___ wrong or weaker, because ___. Is it correct? ___. Does the argument already ___? So it **lands / misses**. Change: ___.
 
-Why:
+## Worked example
 
-____________________________________________________________
+> **Clara's note (c).** 200 ms isn't in the Core.
 
-## Words I need today
+- If correct, it would hit a part that used seconds or said the Core gives a window length.
+- Is it correct? Yes: neither edition gives a window length; 200 ms is only used to turn runs into seconds. (classroom convention, not a manuscript value)
+- Does the argument use 200 ms? No part gives seconds; every run is in windows.
+- **Misses.** Change: none.
 
-**theta_persistence** — the persistence threshold required for carry-over.
+**Not a challenge:** *Clara's note (f). Jonah always writes too much. I don't buy any of this.* (It names no part and is about Jonah, not the argument. Reply: "Which part, and why?")
 
-My own example: ____________________________________________________________
+## Worked example — partly completed
 
-**accuracy** — whether Sim(t) matched what actually happened.
+> **Clara's note (a).** Your cards are invented, so they prove nothing about people.
 
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: what contradiction actually does, and why the framework refuses to explain everything."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence answering the challenge about sample size.
-
-| Step | What I write |
+| Frame | Fill in |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| If correct, it would make part ___ wrong or weaker | a part that claims something about real people, if any part did |
+| Is it correct? | |
+| Does the argument already say this? Where? | |
+| Lands or misses | |
+| Change | |
 
-Why this is a valid example:
+## Practice
 
-____________________________________________________________
+> **Clara's note (b).** The Quayside Deck shows long runs are usually right.
 
-## Guided practice
+The Quayside Deck (20 invented cards):
 
-### Example one
-
-The case: A defence conceding a point and narrowing the claim.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence that repeats the original argument more firmly.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student receives and answers three written challenges.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Long-running | 9 | 1 | 9/10 = 90% |
+| Short-lived | 3 | 7 | 3/10 = 30% |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Event type | Long-running (accurate / total) | Short-lived (accurate / total) |
+|---|---|---|
+| Timetabled events | 8 / 8 | 3 / 3 |
+| Other events | 1 / 2 | 0 / 7 |
 
-____________________________________________________________
+Only events whose outcome came within the hour were included.
 
-____________________________________________________________
+| Frame | Fill in |
+|---|---|
+| If correct, it would make part ___ wrong or weaker, because | |
+| Is it correct? | |
+| Lands or misses | |
+| Change (write the new sentences for each part that changes) | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own
 
-____________________________________________________________
+> **Clara's note (d).** Your 4-window cut-off is arbitrary.
 
-### My work is complete when
+Conventions Jonah used:
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Core 2.5 names "A persistence threshold" but gives no value. Core 4.6 permits adapting "parameter values".
 
-## Compare with a partner
+| Frame | Fill in |
+|---|---|
+| If correct, it would make part ___ wrong or weaker, because | |
+| Is it correct? | |
+| Lands or misses | |
+| Revised part (write it in full) | |
 
-My partner's idea:
+Which of challenges (a)–(e) changed Jonah's argument? Which parts did not change at all?
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If it cannot survive this room, it will not survive anywhere."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 26 | Student Printout
+1. Define a landing challenge.
+2. A challenge says: 'Your part 2 does not give a section number for its quotation.' Jonah's part 2 writes "Core 2.3" before the quotation. Lands or misses?
+3. A challenge lands on the evidence part. Which other parts must change?

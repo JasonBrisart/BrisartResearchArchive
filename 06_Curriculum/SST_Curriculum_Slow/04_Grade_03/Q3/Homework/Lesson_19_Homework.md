@@ -1,37 +1,24 @@
-# Lesson 19 Homework: One Character, Different Contexts - Compare
+# Lesson 19 Homework — Quinn the Quail
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+A **label** is a word that describes a whole character as if it were true in every setting and at every time. A role sentence names a setting and the job or part a character has there.
 
-## 1. Recall *(1 point)*
+## Task 1 — Role or label? (4 points)
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Role or label? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a. At Saturday swimming at Brookhollow Pool, Quinn is the lane helper. | |
+| b. Quinn is messy. | |
+| c. In Tuesday art class, Quinn is a beginner painter. | |
+| d. Quinn is the bravest quail in Brookhollow. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Repair a label (1 point)
 
+"Quinn is messy" came from this story line: **"On Tuesday at the Brookhollow School art table, Quinn spilled the blue paint twice."**
+
+Repair the label. Write the setting, the time and what happened. Leave no label word.
+
+______________________________________________________________

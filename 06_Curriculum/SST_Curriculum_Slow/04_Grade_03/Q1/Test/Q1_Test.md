@@ -1,35 +1,153 @@
-# Quarter 1 Test
+# Quarter 1 Test — Puffin Ferry Morning
 
-**04_Grade_03** · SST: Roles in Stories · **Total: 46 points**
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes** · **46 points**
 
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+Answer every item about the Puffin Ferry story; your teacher will read any item aloud if you ask.
 
-## Before you start
+**The story.** Captain Ottoline the seal sails the Puffin Ferry. Sami the puffin is her deckhand. Mrs Dimble the duck is a passenger. The ferry leaves the dock at 8:00 and arrives at Gull Rock at 8:30.
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+**What happened on the trip**
 
-**1.** What was expected before the outcome? Use this invented case: Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes. *(4 points)*
+| Time | What happened |
+|---|---|
+| 8:00 | The ferry leaves the dock. Captain Ottoline blows the horn. |
+| 8:10 | The ferry passes the flat rocks. |
+| 8:20 | Mrs Dimble asks Sami about her bag. |
+| 8:22 | The ferry bumps over waves by the lighthouse. |
+| 8:25 | The passengers line up at the door. |
+| 8:30 | The ferry arrives at Gull Rock. |
 
-**2.** Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+**1.** At 7:45, on the dock, these sentences are said. Write **Expect**, **Hope** or **Neither** for each. *(6 points)*
 
-**3.** Create a contrasting non-example for state the prediction. Explain the decisive difference and what remains unknown. *(4 points)*
+An expectation says what someone thinks will happen. A hope is what someone wants to happen. Neither means it is not about what will happen.
 
-**4.** What was expected before the outcome? Use this invented case: Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes. *(4 points)*
+| Who says it | Words | Expect, Hope or Neither? |
+|---|---|---|
+| a. Captain Ottoline | "The ferry will leave the dock at 8:00." | |
+| b. Sami | "I hope the captain lets me ring the ship's bell." | |
+| c. Mrs Dimble | "I think the sea will be calm until we pass the lighthouse." | |
+| d. Mrs Dimble | "I wish I had brought my sun hat." | |
+| e. Sami | "This rope is twenty steps long." | |
+| f. Sami | "Captain Ottoline will blow the horn when we leave." | |
 
-**5.** Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(4 points)*
+**2.** Rewrite each vague expectation as a clear one. Keep the speaker's idea. *(6 points)*
 
-**6.** Create a contrasting non-example for state the prediction. Explain the decisive difference and what remains unknown. *(4 points)*
+**Three-question card (classroom convention, not from SST):** "A clear expectation answers three questions: Who? What will they do (something you could see or hear)? When?"
 
-**7.** What information is actually available? Use this invented case: The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm. *(4 points)*
+a. Mrs Dimble says, "The trip will be nice."
 
-**8.** For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record. *(4 points)*
+My clear card: ________________________________________________ (3 points)
 
-**9.** Create a contrasting non-example for record what happened. Explain the decisive difference and what remains unknown. *(2 points)*
+b. Captain Ottoline says, "Passengers will like Sami."
 
-**10.** What information is actually available? Use this invented case: The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm. *(2 points)*
+My clear card: ________________________________________________ (3 points)
 
-**11.** For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate. *(2 points)*
+**3.** These entries are from the ferry logbook. Use the "What happened on the trip" table. Mark each entry **Before**, **Said afterwards** or **Not an expectation**. Then answer the question. *(6 points)*
 
-**12.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(8 points)*
+**Before rule (classroom convention, not from SST):** "An expectation counts only if the story shows it was said or written before the response. If it was said afterwards, it does not count."
+
+| Time written | Logbook entry | Mark |
+|---|---|---|
+| 8:05 | Sami expects the ferry to reach Gull Rock by 8:30. | |
+| 8:15 | Captain Ottoline expects the passengers to line up at the door at 8:25. | |
+| 8:30 | The ferry reached Gull Rock. Five passengers got off. | |
+| 8:35 | Sami says he knew we would arrive on time. | |
+| 8:40 | Mrs Dimble says she expected the bumpy bit by the lighthouse all along. | |
+
+Choose one entry you marked **Said afterwards**. Why does it not count as an expectation? (1 point)
+
+____________________________________________________________________
+
+**4.** Read the story lines. For each sentence, write **Character's words** or **Reader's guess**. *(4 points)*
+
+**Character's words rule (classroom convention, not from SST):** "Only the character's own words go on the expectation card. A reader's guess goes in the 'My guess' box."
+
+*Leaving the Dock, 7:50*
+1. Captain Ottoline checked the sky twice.
+2. Sami said, "Mrs Dimble will ask me where to sit."
+3. Mrs Dimble held her bag tightly on her lap.
+4. Captain Ottoline said, "The gulls will follow us out of the harbour."
+5. Sami coiled the rope.
+6. Mrs Dimble looked at the clock.
+
+| Sentence | Character's words or reader's guess? |
+|---|---|
+| a. Captain Ottoline expected a storm. | |
+| b. Sami expected Mrs Dimble to ask where to sit. | |
+| c. Mrs Dimble expected someone to take her bag. | |
+| d. Captain Ottoline expected the gulls to follow the ferry. | |
+
+**5.** Read the moment. Fill the four-box record. *(4 points)*
+
+**Four-box record (classroom convention, not from SST):** "Words · Voice · Face · Actions — with the time beside it."
+
+1. At 8:10 the ferry passed the flat rocks.
+2. Mrs Dimble stood up.
+3. She said in a loud voice, "Ooh, look — seals!"
+4. She pointed at the rocks.
+5. Her eyes went wide and she smiled.
+
+| Time | Words | Voice | Face | Actions |
+|---|---|---|---|---|
+| | | | | |
+
+**6.** These sentences are about the 8:10 moment in item 5. Write **Happened** or **Meant** for each. *(6 points)*
+
+**Camera test (classroom convention, not from SST):** "Could a camera see or hear it? If yes, it is what happened. If no, it is what it meant."
+
+| Sentence | Happened or meant? |
+|---|---|
+| a. Mrs Dimble pointed at the rocks. | |
+| b. Mrs Dimble loves seals. | |
+| c. She said, "Ooh, look — seals!" | |
+| d. She wanted everyone to look. | |
+| e. She stood up. | |
+| f. She was excited. | |
+
+**7.** Read this part of the story. *(4 points)*
+
+> At 8:05 Sami asked, "Captain, can I steer later?" Captain Ottoline was looking at her map. At 8:30 the ferry reached Gull Rock. The story ends there.
+
+**Not told rule (classroom convention, not from SST):** "If the record does not say, write 'not told'. Never write 'no' and never guess."
+
+a. What should the record say for the captain's answer? Circle one: **yes** / **no** / **not told** (1 point)
+
+b. Explain why the record should not say "no". (3 points)
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+**8.** Two logs of the 8:00 horn. *(5 points)*
+
+| Sami's log | Captain Ottoline's log |
+|---|---|
+| 8:00 Everyone waved. | 8:00 Three passengers waved. Mrs Dimble was reading. |
+
+**Correction rule (classroom convention, not from SST):** "Draw one line through the old words so they can still be read. Write the new words beside them. Write why, and when you fixed it."
+
+a. Which log is more exact, and why? (2 points)
+
+____________________________________________________________________
+
+b. Sami checks the captain's log at 8:45. Write Sami's corrected line. (3 points)
+
+____________________________________________________________________
+
+**9.** It is 8:19. Mrs Dimble's bag is heavy, and she is about to ask Sami for help. *(5 points)*
+
+a. Write a clear expectation Mrs Dimble could have, at 8:19, about how Sami will respond. Use Who, What and When. (3 points)
+
+____________________________________________________________________
+
+b. This is what happened next:
+
+> At 8:20 Mrs Dimble asked, "Could you help me with my bag?" Sami said, "Right away!" He lifted the bag and carried it to the door.
+
+Fill in two boxes of the record for Sami's response. (2 points)
+
+| Words | Actions |
+|---|---|
+| | |

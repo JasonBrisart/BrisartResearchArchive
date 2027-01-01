@@ -1,79 +1,30 @@
-# Lesson 22 Homework — The Reverse Ladder
+# Lesson 22 Homework — What a Result Licenses
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 22 — The Reverse Ladder · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 23.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Read Core 4.2 Belief-Congruent Perception and Exploratory 4.2 Belief as a Self-Confirming Structural Encoding. Copy the Core 4.2 bullet about retrieval. Then copy the sentence of Exploratory 4.2 that also speaks about memory retrieval, and name one thing it adds that the Core bullet does not say.
 
-## 1. Recall *(1 point)*
+## The Northgate Bulletin (an invented newsletter)
 
-Write the sentence Lesson 22 ended on, from memory:
+The Bulletin reports a signal-flag study. Coded participants predicted which of two flags a mast would raise next; the mast was partly hidden by the same drifting smoke for both groups. A correct prediction earned 1 token or 10 tokens; 8 participants per group. The locked plan used C5 (check), C6 (margin 1.0; equal counts as met) and C12 (missing traces excluded). Results: check passed (mean traces 3.0 and 6.1); mean runs 4.3 (1 token) and 4.9 (10 tokens), a difference of 0.6, so the condition was met. The study recorded no non-target item and no count of earlier predictions.
 
-> "This half is neglected and it is the more useful one."
+The Bulletin's four sentences:
+- (a) ‘The study refuted TFL.’
+- (b) ‘In this study, the high-stakes group's mean run was within the margin of the low-stakes group's.’
+- (c) ‘Feelings don't make thoughts last after all.’
+- (d) ‘The study shows that the arousal-only account is right.’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Claim scale** (Grade 11): this sample and task (rung 1); this task generally (2); tasks of this kind (3); the framework's prediction (4); minds in general (5). **C9** (course tool): a single locked-plan result supports a finding only at rung 1; its verdict bears on rung 4 only as "condition met — counts against the prediction in this test" or "condition not met — the prediction survives this test"; it says something about a named rival only if the design contained the discriminating condition for that rival; rungs 2, 3 and 5 are not reached by any single study.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Place each sentence on the claim scale (or say that it is a claim about a rival) and say whether C9 licenses it, with a reason.
 
-## 2. The task *(2 points)*
+## Task 3 (2 points)
 
-Write the reverse ladder and state whether their condition would fire.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states honestly whether a null fires their condition
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **Confirmatory And Exploratory**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite sentences (a) and (c) as licensed claims.

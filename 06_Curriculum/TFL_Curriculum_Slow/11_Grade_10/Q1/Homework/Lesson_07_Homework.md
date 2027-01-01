@@ -1,79 +1,34 @@
-# Lesson 7 Homework — Gating In Other Accounts
+# Lesson 7 Homework — Three Regimes
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 7 — Gating In Other Accounts · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Calder Point radio station** (invented). Wren, the radio operator, forms expectations about whether a supply boat will miss its docking slot. Use the classification card from the printout (classroom conventions; carried if E ≥ 4).
 
-Name: ______________________   Date set: ________   Due: ________
+**Trace K**
 
----
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| E | 6 | 7 | 8 | 8 | 9 | 10 | 10 | 10 |
+| Sim recurs | Y | Y | Y | Y | Y | Y | Y | Y |
+| Mismatch | high | high | high | high | high | high | high | high |
 
-## 1. Recall *(1 point)*
+**Trace L**
 
-Write the sentence Lesson 7 ended on, from memory:
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| E | 7 | 5 | 3 | 2 | 1 | 0 | 0 | 0 |
+| Sim recurs | Y | Y | Y | N | N | N | N | N |
+| Mismatch | low | high | high | — | — | — | — | — |
 
-> "Most accounts give affect a wider role. That is the contest."
+## Task 1 — Trace K (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Name the regime and cite the windows and columns that decide it.
 
-____________________________________________________________
+## Task 2 — Trace L (2 points)
 
-____________________________________________________________
+Name the regime. Then check the recurrence column against the persistence threshold: into which windows should the simulation be carried?
 
-## 2. The task *(2 points)*
+## Task 3 — Edition wording (1 point)
 
-Compare three outside accounts against exclusive gating and mark where they differ.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student marks a divergence for at least two accounts
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Gating Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Exploratory 3.4 says: "A loop escalates when recurrence, affective intensity, or behavioral pull increases across successive cycles." Core 3.1 says regimes "are defined by changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input." Which of the two passages states a rule for deciding that a loop escalates? Where does your classification card's rule (read all three columns together) come from?

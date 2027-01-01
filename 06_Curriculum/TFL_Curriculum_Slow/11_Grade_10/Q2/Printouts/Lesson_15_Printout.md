@@ -1,214 +1,71 @@
-# Lesson 15 Student Printout — Guarantees Under Challenge
+# Lesson 15 Printout — Promises Not Made
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The label on a bottle of invented *Coastal Sun Cream* says: *Water resistant.*
+A shop's poster about the same cream says: *Waterproof all day — swim as long as you like, guaranteed.*
 
----
+What has the poster added that the label does not say? ______________________________
 
-## Today's question
+## Key idea
 
-**Guarantees Under Challenge: students defend a guarantee against a challenge?**
+An **overclaim** is a statement that attributes to TFL more than either edition says.
 
-## What I think before the lesson
+**Audit routine — three columns:** (1) *Handout says* · (2) *Manuscripts say* (quote with section, or "not in either edition" and where you looked) · (3) *Accurate rewrite* (one sentence a reader could check).
 
-Answer this **before** your teacher explains anything.
+"Not in either edition" is a finding about attribution, not a verdict that the statement is false.
 
-My first answer to today's question:
+**Passages to search**
+- Core 2.1: TFL "operates across discrete temporal windows that may be understood as bounded cycles of updating."
+- Core 2.5: "Relative integration weights determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window." … "This compact form is offered only as a notational summary of what the preceding subsections already state in full."
+- Core 3.1: "System behavior may take the form of rapid resolution, sustained recurrence, or escalation under unresolved contradiction."
+- Core 4.4: "These are described here as interpretive contours rather than as a fixed observational scheme."
+- Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
+- Core 5.4: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures"
+- Core 6.1: "TFL is therefore best understood as a constrained, falsifiable component within a broader cognitive framework."
+- Exploratory 2.1: "The hippocampus does not store static records; it reconstructs." … "this reconstructive capacity is what supplies Minfo(t)"
+- Exploratory 2.2: "TFL locates this synthesis function at the point where distributed cortical and subcortical signals converge into a single integrated state, denoted F(t)."
+- Exploratory 4.5: "When none of the resolution conditions are met — no enactment, no confirmation, no affective decay, no reinterpretation — the simulation continues to recur rather than resolving on its own." … "When the surrounding context repeatedly supplies partial or ambiguous input that neither confirms nor clearly contradicts the active simulation, each unresolved cycle reinforces rather than weakens affective support for it."
 
-____________________________________________________________
+## The handout (invented)
 
-____________________________________________________________
+> **Seven Promises of the Loop** — *Harbourside After-School Science Club*
+> 1. Every loop eventually resolves.
+> 2. A window lasts 150 ms.
+> 3. Affect has a maximum value.
+> 4. The integration is a weighted sum.
+> 5. The same inputs always give the same output.
+> 6. Every parameter must be linked to a measurement.
+> 7. The loop is located in the hippocampus.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+| Handout says | Manuscripts say | Accurate rewrite |
+|---|---|---|
+| 2. A window lasts 150 ms. | Core 2.1: windows are "bounded cycles of updating"; no length given. Core 2.5's parameter list has no window length. Exploratory Edition: none. **Not in either edition.** | TFL describes processing in bounded cycles (Core 2.1, 3.4), but neither edition gives a window length; any length used in a classroom model is a classroom convention. |
 
-____________________________________________________________
+**Careful — not an overclaim:** *TFL calls itself falsifiable.* Core 6.1 says so. (An overclaim would be: *TFL lists the experiments that would falsify it.*)
 
-## Words I need today
+## Practice
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
+| Handout says | Manuscripts say (section, or not in either edition) | Accurate rewrite |
+|---|---|---|
+| 1. Every loop eventually resolves. | | |
+| 3. Affect has a maximum value. | | |
+| 4. The integration is a weighted sum. | | |
 
-My own example: ____________________________________________________________
+## On your own
 
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The absences are as informative as the promises."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence supplying the violating observation.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A defence conceding that one guarantee is weakly specified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence restating the guarantee more firmly.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Defend two guarantees against written challenges.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Handout says | Manuscripts say (section, or not in either edition) | Accurate rewrite |
+|---|---|---|
+| 5. The same inputs always give the same output. | | |
+| 6. Every parameter must be linked to a measurement. | | |
+| 7. The loop is located in the hippocampus. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A guarantee you cannot defend is a slogan after all."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 15 | Student Printout
+1. A blog says: *TFL guarantees that worry loops always fade within a day.* Find the overclaim and rewrite it with a section. ______________________________
+2. A poster says: *TFL says affective intensity governs whether simulations persist across windows.* Overclaim or accurate? ______

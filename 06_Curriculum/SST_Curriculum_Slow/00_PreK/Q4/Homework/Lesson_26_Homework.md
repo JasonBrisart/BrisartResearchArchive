@@ -1,19 +1,13 @@
-# Lesson 26 Home Activity: Another Setting - Explain
+# Lesson 26 Home Play — Three Taps Here
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, a spoon, three buttons.
 
-## 2. Do this together
-Make two setting cards and place a stated expectation beneath each. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
-
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+**Play.**
+1. In the kitchen, a grown-up at home makes the toy tap the spoon on the table. The child puts one button beside the spoon. Do it three times: three taps, three buttons.
+2. The grown-up carries the toy to a new spot (a window sill or a step). "What will the toy do here? Do we know?" Say together: "We don't know yet."
+3. Find out: the toy waves at the window (or anything that is not a tap).
+4. The three buttons stay beside the spoon. "Three taps in the kitchen. A wave at the window."

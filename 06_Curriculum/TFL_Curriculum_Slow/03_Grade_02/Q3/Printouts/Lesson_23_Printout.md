@@ -1,214 +1,56 @@
-# Lesson 23 Student Printout — The Failed Trial
+# Lesson 23 Printout — Planning A Fair Pattern Game
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Plan card (Kit).** "I'll hide the button under red once, then under blue. If Pip says blue, we'll know he changed because of the break."
 
-## Today's question
+**Adult reads:** "Will Kit's game show whether Pip's expectation changes after a break?"
+**Child does:** shows thumbs up or thumbs down, then says one reason.
 
-**The Failed Trial: students analyse a trial that produced no change?**
+## Key idea
 
-## What I think before the lesson
+A **pattern** is something that happens the same way again and again.
 
-Answer this **before** your teacher explains anything.
+Our class rule: **Show the pattern at least 3 times before the break, and change only one thing.**
+(We chose the number 3. It is our class choice.)
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Designing it is harder than being surprised by it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A trial that failed because the pattern ran only twice.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A trial that failed because the partner guessed the design.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Hiding a failed trial and reporting a different one.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Analyse one failed trial against two explanations.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Plan | Pattern at least 3 times? | Only one thing changed? | Fair? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Kit: red once, then blue | no (once) | yes (the cup) | no |
+| Bea: red 4 times, then blue | yes (4 times) | yes (the cup) | **yes** |
+| Sami: red 3 times, then blue, and the cups move to a new table | yes (3 times) | no (the cup and the table) | no |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice
 
-____________________________________________________________
+We play Bea's game with Pip. Only Pip guesses. We record Pip.
 
-____________________________________________________________
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Pip guessed | | | | | | | |
+| Button was under | | | | | | | |
+| Surprise? | | | | | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Child does:** writes each box as the adult calls it out, then marks the surprises with an X.
 
-____________________________________________________________
+Pip's change round: round ______   Surprises before it: ______
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+The shaker game. Dot sits behind a screen and listens. Before each round she says which shaker she expects to hear: the rice shaker or the bead shaker.
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Plan | Pattern at least 3 times? (yes / no) | Only one thing changed? (yes / no) | Fair? |
+|---|---|---|---|
+| Kit: rice shaker 2 times, then the bead shaker | | | fair / not fair |
+| Sami: rice shaker 4 times, then the bead shaker | | | fair / not fair |
+| Bea: rice shaker 5 times, then the bead shaker, played much louder | | | fair / not fair |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A trial that did nothing tells you something."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 23 | Student Printout
+1. **Adult reads:** "Hide a pencil in the left hand 5 times, then in the right hand, and turn the lights off at the same time." **Child does:** circles **fair / not fair** and says which part of the rule it breaks.
+2. **Adult reads:** "In our cup game, what was Pip's change round?" **Child does:** writes round ______

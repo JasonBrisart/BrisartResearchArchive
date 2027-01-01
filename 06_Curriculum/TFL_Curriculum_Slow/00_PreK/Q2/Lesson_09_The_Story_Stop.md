@@ -2,599 +2,107 @@
 
 **Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | The Story Stop: children predict what comes next in a familiar story? |
-| **Core concept** | Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns. |
-| **Student outcome** | Children predict what comes next in a familiar story. |
-| **Previous lesson** | Lesson 8 — The Guessing Chart |
-| **Next lesson** | Lesson 10 — The Wrong Ending |
-| **Materials** | A cloth or bag to hide objects; familiar picture books |
-| **Preparation** | about two minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | How does a story make us guess what comes next? |
+| **By the end** | Children point to or say the next page Pip guesses after a run of pages that are the same, and say that Pip guessed it because the same thing kept happening. |
+| **Source** | Teacher background: Core 2.1 Core Variables (Predictive simulation bullet; illustrative table, Predictive simulation row) |
+| **Before** | [Lesson 8 — Finding Guesses In A Story](../Q1/Lesson_08_Finding_Guesses_In_A_Story.md) |
+| **After** | [Lesson 10 — The Surprise Page](Lesson_10_The_Surprise_Page.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) |
+| **Materials** | Pip (grey mouse puppet with red scarf); the six-page picture book "Pip's Puddle Walk" made from the printout (pages 5 and 6 clipped shut with a paper clip); the thought-bubble card; the three-card strip "Dot Rings The Bell" (fourth card face down); three independent strips (feather, window wave, falling leaf), each with a face-down fourth card; the non-example strip (puddle, ladder, apple); the quarter project sheet |
+| **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns.
+A pattern is the same thing happening again and again in the same way. When a story repeats, a listener starts to guess the next page before it is turned: four pages of "Pip finds a puddle and jumps — SPLASH" lead anyone listening to guess SPLASH on the next page. That guess is still a guess. It is said before the page is turned (the Lesson 2 peek rule still applies), and the next page could be different. Lesson 10 opens page 5 and shows that it is.
 
-**Why students need it now.** This grade owns one idea: that a guess exists at all, and that surprise is what a wrong guess feels like.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Teacher background. Core 2.1 describes predictive simulation as "the internally generated expectation of what may happen next" (Core 2.1). Its illustrative table gives the Predictive simulation row: "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely." (Core 2.1). In this lesson every page agrees with the one before, so the children see the first half of that sentence: the guess is kept, page after page. The second half (what happens when they do not agree) is the whole of the next seven lessons. The Core does not use the words "pattern" or "story"; these are our classroom ways of showing repeated earlier pages. No time length is given for a page or a guess, and none is needed.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that guessing means saying something silly. That belief is corrected here and nowhere else in the
-quarter.
+The thought-bubble card is our classroom way of showing a puppet's guess (a classroom convention): a cloud-shaped card held beside Pip with the guess picture on it.
 
-**Where it sits in the curve.** Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+The misunderstanding this lesson exists to prevent: that a guess from a pattern is the same as knowing. Children who have heard a repeating story often say "I know what comes next!" Accept the excitement, but keep the word: Pip *guesses*, because the page is still shut.
 
-**What depends on it.** Lesson 10 — The Wrong Ending — opens by assuming this lesson's closing sentence is already held.
+## Gather (2 minutes)
 
-## Teacher concept guide
+Sing the class guessing song (any short greeting tune; "Guess, guess, what's inside? Open up and see!"). Hold up Pip.
 
-### Plain-language explanation
+Link question (about the puppet, from Lesson 8): "In Dot's story, Dot heard a splash at the pond. What did she guess it was?" Expected: a fish. If the children say "Pip's boot", answer: "That is what she found out on the last page. Before that, she guessed… a fish."
 
-Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns.
+## Show (3 minutes)
 
-### How this is stated at this grade
+### Worked example
 
-Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+Open "Pip's Puddle Walk". Read page 1: "Pip walks along. He finds a puddle. He jumps — SPLASH!" Do the same for pages 2 and 3, using a loud, identical SPLASH each time. Before turning to page 4, stop and keep your hand flat on the book.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
+Say: "Pip is going to walk to the next page. What will Pip guess he finds?" Hold Pip up as if thinking. Hold the thought-bubble card beside him and slide the puddle picture onto it. Pip says: "A puddle. SPLASH!"
 
-### Why the concept matters
+Say: "Pip guessed. The page is still shut. Why did he guess a puddle?" Answer it yourself first: "Because every page so far had a puddle and a SPLASH. The same thing again and again in the same way is a **pattern**." Turn to page 4: a puddle, SPLASH. "Pip guessed a puddle, and it was a puddle."
 
-The whole grade rests on that a guess exists at all, and that surprise is what a wrong guess feels like. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Then stop before page 5 and clip pages 5 and 6 shut. "We will open page 5 next time."
 
-### Two concrete examples
+### Non-example
 
-1. A child says the wolf blows the house down before the page turns.
-2. A child says the bear comes home before it is read.
+Show the non-example strip: three cards, a puddle, a ladder, an apple. Say: "Here Pip found a puddle, then a ladder, then an apple. Is that a pattern?" Shake your head: "No. Nothing happens again and again in the same way. There is no same-again for Pip to follow, so this strip cannot tell us his next guess." Any next card a child names here is a free guess, not a pattern guess; say so kindly.
 
-### One non-example
+## Play (6 minutes)
 
-Reading the page and then repeating it — no guess.
+### Guided practice
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Show "Dot Rings The Bell": three cards, each showing Dot ringing the bell at the Little House's blue door and Pip opening the door. The fourth card is face down.
 
-### What this activity is intended to show
+Together, touch each card and chant: "Ring — Pip opens! Ring — Pip opens! Ring — Pip opens!" Stop at the face-down card. Support sentence (adult says, children finish): "Dot rings the bell, and she guesses… (Pip opens the door)." Hold the thought-bubble card beside Dot with the Pip picture. Turn the card over: Pip opens the door. Say: "Dot guessed from the pattern, and this time it matched."
 
-That known stories produce guesses ahead of the text.
+### Independent application
 
-### What this activity does not establish
+Give each child a strip of their own (three cards the same, a face-down fourth card):
 
-That children remember the story perfectly.
+- Feather strip: Dot finds a feather on the stepping-cloth, three times.
+- Window strip: Pip waves from the Little House window, three times.
+- Leaf strip: a leaf falls onto the pond, three times.
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+The child points to the three cards and says or points to what the puppet guesses on the fourth card, then turns it over. Expected answer: the same picture again (another feather; Pip waving again; another leaf). Every fourth card in this lesson matches, so no surprise appears yet. Note in the printout's Adult notes box whether the child pointed to the run of three as the reason ("same, same, same"). Unscored.
 
-### Scope boundary for this lesson
+## Talk (2 minutes)
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+**Prompt 1.** Hold up the closed page 4 again (before re-reading it). "Why did Pip guess SPLASH for page 4?"
 
-### Epistemic status reminder
+*Expected reasoning:* Because pages 1, 2 and 3 all had a puddle and a SPLASH; the same thing kept happening.
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+*Common wrong answer:* "Because he saw it." / "Because he already knows."
 
-### Framework doctrine versus teaching inference
+*Response:* "Did Pip open the page before he guessed? No, it was shut. He guessed from the pages before. That is why it is a guess."
 
-| Statement | Status |
-|---|---|
-| Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns. | Framework-derived, appropriate at this grade |
-| That known stories produce guesses ahead of the text. | What this specific activity can show |
-| That children remember the story perfectly. | Explicitly outside what this activity establishes |
+**Prompt 2.** Hold up the puddle–ladder–apple strip. "Can Pip use these cards to guess the next one?"
 
-## What students should already know
+*Expected reasoning:* Not from a pattern: the cards are all different, so there is no same-again to follow.
 
-**Prerequisite.** The content of Lesson 8 — The Guessing Chart — specifically: children review the quarter and see that guessing happened every session.
+*Common wrong answer:* "Yes — an apple!" (naming any object).
 
-**How it was taught.** Through the activity: build a class tally of every guess made this quarter, using the kept drawings
+*Response:* "Pip could say anything, but these cards don't help him. A pattern helps a guess because the same thing happens again and again."
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+## Goodbye (2 minutes)
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: build a class tally of every guess made this quarter, using the kept drawings, in miniature, using one example only. Then ask for the sentence again.
+**Exit ticket** (each child, one at a time, pointing is enough)
 
-## Vocabulary and notation
+1. Show three cards: a cup, a cup, a cup, and a face-down card. "Point to what Pip guesses comes next": the cup card or the spoon card.
+2. "Is puddle, ladder, apple a pattern?" Thumbs up for yes, thumbs down for no.
 
-### guess
+**Answers**
 
-| | |
-|---|---|
-| **Teacher definition** | saying what you think happens next. |
-| **Student wording** | Saying what you think happens next. |
-| **Correct example** | A child says the wolf blows the house down before the page turns. |
-| **Non-example** | Reading the page and then repeating it — no guess. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for saying what you think happens next." |
+1. The cup card (the same thing kept happening).
+2. Thumbs down: it is not a pattern; nothing happens again and again.
 
-### surprise
+Closing sentence: "Pip guessed a puddle because the story kept giving puddles. Next time we open page 5." Lesson 10 opens the clipped page.
 
-| | |
-|---|---|
-| **Teacher definition** | when something different happened than you guessed. |
-| **Student wording** | When something different happened than you guessed. |
-| **Correct example** | A child says the wolf blows the house down before the page turns. |
-| **Non-example** | Reading the page and then repeating it — no guess. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for when something different happened than you guessed." |
+Project: show the quarter project sheet to the adults helping in class ([Q2 Project](Project/Q2_Project.md)); it is made in class, in small-group time across the quarter, and each child shows it one-to-one in the Q2 test window.
 
-### again
+## Support and extension
 
-| | |
-|---|---|
-| **Teacher definition** | it happens over and over and does not stop. |
-| **Student wording** | It happens over and over and does not stop. |
-| **Correct example** | A child says the wolf blows the house down before the page turns. |
-| **Non-example** | Reading the page and then repeating it — no guess. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for it happens over and over and does not stop." |
+**Support.** For a child who names a random object at the face-down card, put your finger under each of the three cards in turn and say the picture with them ("feather… feather… feather…"), then pause with your finger on the face-down card. If the child still does not offer the next picture, offer two picture choices (a feather and a shoe).
 
+**Extension.** Give the child a strip with an alternating pattern: a puddle, a leaf, a puddle, a leaf, and a face-down fifth card. Ask what Pip guesses (a puddle) and why it is not "a leaf" (the pattern goes puddle, leaf, puddle, leaf). This prepares the bead pattern in Lesson 12.
 
-Do not introduce terminology from later grades. Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
+## Homework notes
 
-## Materials and preparation
-
-**Teacher materials.** A cloth or bag to hide objects; Familiar picture books; A noisemaker or audio source; Drawing paper and crayons; One small object to pass around.
-
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Circle or carpet space for the whole session.
-
-**Timing.** Hook 3 minutes · Explain 3 minutes ·
-Work 6 minutes · Check and discussion 2 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_09_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** No — this is an adult-led sheet and stays with the family.
-
-**Portfolio.** Teacher keeps a sample for the observation record.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "We guessed every single time we met. Next time: what happens when a guess goes wrong."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Hold up a well-known picture book and say you will stop and they will say what happens next."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Two to three minutes.
-
-**Target observation.** That known stories produce guesses ahead of the text.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns. You just saw that when hold up a well-known picture book and say you will stop and they will say what happens next.
-> Last time we said: We guessed every single time we met. Next time: what happens when a guess goes wrong. This is the next part of that.
-> It matters because your brain is already guessing what happens next"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** guess, surprise, again.
-
-**What students must not infer.** That children remember the story perfectly.
-
-### 4. Worked example
-
-**The example.** A child says the wolf blows the house down before the page turns.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A child says the wolf blows the house down before the page turns. — which demonstrates that known stories produce guesses ahead of the text.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** That children remember the story perfectly.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A child says the bear comes home before it is read. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Reading the page and then repeating it — no guess. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Read with five stops. At each, one child says the guess aloud before the page turns.
-
-**Required amount.** One completed item, spoken or drawn.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Six minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That known stories produce guesses ahead of the text.
-- *Not licensed.* That children remember the story perfectly.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That known stories produce guesses ahead of the text.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That known stories produce guesses ahead of the text.
-- *Not licensed.* That children remember the story perfectly.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** Say back today's word.
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Guessing means saying something silly" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Stories make guessing visible because the child knows the story and the next event is already available to them before the page turns`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: See? That was a guess too. A good one.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Next time I am going to tell it wrong on purpose."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-**At this grade** student work is spoken, drawn, or physically demonstrated rather than written. Record what the child says.
-
-## Misconceptions and corrections
-
-### 1. "Guessing means saying something silly"
-
-**What the student says or does.** Guessing means saying something silly — usually while otherwise engaging well.
-
-**Why it is understandable.** Nobody has told them a guess is real, so they treat it as a joke answer.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about something they will certainly get right. 'What happens if I let go of this?'
-
-**Say this.** "See? That was a guess too. A good one."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Being wrong means I did something bad"
-
-**What the student says or does.** Being wrong means I did something bad — usually while otherwise engaging well.
-
-**Why it is understandable.** At this age a wrong answer reads as a rule broken.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Model it. Guess aloud, be wrong on purpose, be delighted.
-
-**Say this.** "I was wrong! That is my favourite part."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "I only guess when you ask me to"
-
-**What the student says or does.** I only guess when you ask me to — usually while otherwise engaging well.
-
-**Why it is understandable.** A correct guess is invisible, so guessing feels like it happens on request.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Stop mid-activity and ask what is behind them. They answer without looking.
-
-**Say this.** "Nobody looked. Everybody knew. It was already in there."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Offer a choice of two rather than an open question.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the child to set up the guessing game for a partner.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Guessing Chart |
-| **Leads to** | Lesson 10 — The Wrong Ending |
-
-**Transition in.** Lesson 8 established children review the quarter and see that guessing happened every session. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes children predict what comes next in a familiar story. Lesson 10 assumes it and builds children experience a deliberately broken guess.
+Home play (optional, about 5 minutes, nothing to mark): a grown-up at home says a short rhyme that repeats the same last word three times, then stops before the fourth line and lets a soft toy "guess" the last word. The child helps the toy say its guess before the grown-up finishes the line. Nothing is written, recorded or returned.

@@ -1,79 +1,26 @@
-# Lesson 29 Homework — The Whole Structure
+# Lesson 29 Homework — The Whole Structure on One Page
+**Grade 9** · The Formal System · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 4**
-**Follows:** Lesson 29 — The Whole Structure · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Invented student **Oren** drew a one-page map for an invented **Lantern Quay** case (a harbour-master waiting for the lamp signal; 0 = "the signal is certainly not coming now", 10 = "certainly coming now"). Most boxes are right. Three are not.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 29 ended on, from memory:
-
-> "Next year: why E(t) lives where it lives."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-The full structure written unaided, with one claim defended against two questions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes the structure unaided and defends a claim
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Arguments**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Box | Oren wrote |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) | Integration: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` (Core 2.5). |
+| (b) | Propagation: F(t) is discarded at the end of each cycle (Core 2.2). |
+| (c) | Persistence: Sim persists if Input(t) ≥ 5 (Core 2.5). |
+| (d) | Closure: TFL adds no undeclared variables or latent stages (Core 1.0, 3.4). |
+| (e) | Rounding on release: halves round up (Core 2.2). |
+| (f) | Belief prior: role in the Core 2.1 table is "____________________". |
+| (g) | Defining conditions (Core 3.4): bounded cycles, ____________, affective persistence, ____________, the possibility of contradiction-driven revision or release. |
 
-You may revise and resubmit this once.
+## Task 1 — Find, cite and correct the three errors (3 points)
+
+For each of the three wrong boxes among (a)–(e): name the box, quote or name the Core passage it breaks (or say that it is a classroom convention with no section), and write the correct box.
+
+## Task 2 — Fill the blanks (2 points)
+
+(a) Complete box (f) with the exact role words from the Core 2.1 table. *(1 point)*
+
+(b) Complete box (g) with the two missing defining conditions. *(1 point)*

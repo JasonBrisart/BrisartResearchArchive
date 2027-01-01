@@ -1,79 +1,31 @@
-# Lesson 11 Homework — Decomposing A Story
+# Lesson 11 Homework — Otto and the Paper Boat
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 11 — Decomposing A Story · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The story tells the parts out of order. Ask of each sentence: **now**, **before**, or **next**?
 
-Name: ______________________   Date set: ________   Due: ________
+> (A) "It'll go straight down the drain," Otto thought. (B) Last time it rained, his paper boat had sailed all the way along the gutter of Elm Road and vanished down the drain at the corner. (C) Otto had made the boat from yesterday's comic. (D) Now the water in the gutter was running fast, and his boat was spinning towards the corner. (E) "Fast water — grab it before the drain!"
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Write the letter of the sentence that goes on each line.
 
-Write the sentence Lesson 11 ended on, from memory:
-
-> "It works on people in books too."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Decompose three character moments from the passage.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student decomposes three character moments
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Decomposing A Photograph**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | Sentence letter |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | E |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+Where does sentence C go, and why?
+
+______________________________________________________________
+
+## Task 3 (1 point)
+
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? Write "pass" or "fail".
+
+______________________________________________________________

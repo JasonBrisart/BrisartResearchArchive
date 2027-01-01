@@ -1,214 +1,90 @@
-# Lesson 22 Student Printout — Presenting Your Data
+# Lesson 22 Printout — Designing A Fair Record
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Clara (a fictional Grade 7 student) drafts a sheet for recording invented simulation episodes at Fernmouth Junior Chess Club. It is a paper design only; nobody collects any data.
 
----
+| Name | What they felt | Did it come true? |
+|---|---|---|
+| Felix | really strongly that he'd win | yes |
 
-## Today's question
+Using only this row, can you tell:
+1. what exactly Felix expected? ______________________
+2. whether it was written before the game ended? ______________________
+3. how long the simulation persisted? ______________________
 
-**Presenting Your Data: students present their own four-box result to the class?**
+## Key idea
 
-## What I think before the lesson
+A **record design** is the list of columns a record must have and the rule for filling in each one. Every column earns its place by preventing a mistake.
 
-Answer this **before** your teacher explains anything.
+Rules you will need (classroom conventions, not manuscript values):
+- E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case).
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ.
+- A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active.
+- Identifiability rule: a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true.
+- Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. Cannot be judged: the entry fails the identifiability rule, or there is no outcome record.
+- An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted.
 
-My first answer to today's question:
+From the Core: "The active simulation must remain identifiable so later cycles can be compared against it." (Core 3.4) · Introspective report "cannot bear the full interpretive weight of the model on its own" (Core 5.2).
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+**Fully worked — three columns.**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Column | Filling rule | Prevents |
+|---|---|---|
+| Sim(t) | The expected outcome, written so it passes the identifiability rule (for example 'I will win tonight's first-round game'). | Entries that can never be judged. |
+| Written at | The clock time the Sim(t) entry was written (for example 19:05). | Back-filling going unnoticed (M7). |
+| Outcome known at | The clock time the outcome became known (for example 19:48). With "written at", lets anyone apply the prospective rule. | Guessing whether an entry was prospective (M7). |
 
-Why:
+**Partly completed — three more columns.**
 
-____________________________________________________________
+| Column | Filling rule | Prevents |
+|---|---|---|
+| E(t) by window | E(t) on the 0–10 coding scale for each window, coding ______ only, never ______. | |
+| θ | The value used, written on the sheet and labelled ______. | |
+| Run | Counted from the ______ column with the ______ rule, never from the ______. | |
 
-## Words I need today
+**Not a fair design (why?):**
 
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "That is a real dataset that you collected properly."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
+| Card id | Sim(t) | Feeling score 0–10 (how confident the player felt) | Run | Right? |
+|---|---|---|---|---|
 
 ____________________________________________________________
 
-____________________________________________________________
+## Practice
 
-One thing this idea does **not** cover:
+Finish the design. *Fill in ______ by ______, so that ______.*
 
-____________________________________________________________
+| Column | Filling rule | Prevents |
+|---|---|---|
+| Card id | | |
+| Outcome record | | |
+| Accuracy label | | |
+| Selection notes | | |
 
-## Worked example — we do this together
+## On your own
 
-The case: A presentation including the disconfirming condition.
+Fill one sample row from this invented episode.
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+> *At the Thursday club evening, Felix writes a card at 19:05, during the opening moves of his first-round game: 'my opponent will resign before move 40'. The record keeper codes E(t) for the five windows in which the simulation is recorded as 8, 7, 6, 5, 4. The sheet uses θ = 5. The outcome record, written by the club's scorer: his opponent resigned on move 33, at 19:48. The sheet holds every first-round game from that evening for which a card was written before move 10.*
 
-Why this is a valid example:
+| Card id | Sim(t) | Written at | E(t) by window | θ | Run | Outcome record | Outcome known at | Accuracy label | Selection notes |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | |
 
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student asked for the disconfirmer and supplying it.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A presentation of the matrix and finding only.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A three-minute presentation with the matrix, the finding, and the disconfirmer.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Prospective or back-filled? ______ Why? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Each column rule has a fault. Name the mistake it lets in and fix the rule.
 
-____________________________________________________________
+1. *E(t): write how sure the player says they were, 0–10.*
 
-2. Give one example of your own.
+   ____________________________________________________________
+2. *Written at: fill in at the end of the evening when the sheet is tidied.*
 
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Saying it aloud is different from writing it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 22 | Student Printout
+   ____________________________________________________________

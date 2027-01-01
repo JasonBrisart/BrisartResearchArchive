@@ -2,599 +2,123 @@
 
 **Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Pointing At Evidence: students support a claim by pointing at something? |
-| **Core concept** | Evidence is something you can point at. |
-| **Student outcome** | Students support a claim by pointing at something. |
-| **Previous lesson** | Lesson 8 — The Comparison Review |
-| **Next lesson** | Lesson 10 — Strong And Weak Evidence |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | five to ten minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | How do we show a claim about a character is true? |
+| **By the end** | Children say what a claim is, point at the part of a picture that helps show a claim about a character is true, and say "not evidence yet" when there is nothing to point at. |
+| **Source** | Teacher background: classroom evidence practice; no manuscript section |
+| **Before** | [Lesson 8 — Fixing A Comparison](../Q1/Lesson_08_Fixing_A_Comparison.md) |
+| **After** | [Lesson 10 — Sure Is Not Evidence](Lesson_10_Sure_Is_Not_Evidence.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) |
+| **Materials** | Pip (hedgehog), Dot (mouse) and Moss (tortoise) puppets; Picture cards "Library Morning", "Sports Day Morning" and "Snack Time" (described in full on the printout; enlarge or sketch them on the board); a pointing stick or a paper arrow; the pointing test written on a long card strip; the project sheet "The Puddle Street Bird Table" ([Project](Project/Q2_Project.md)) to show at the close |
+| **Timing** | Opening Problem 5 · Mini-Lesson 6 · Workshop 12 · Discussion 5 · Exit and Close 2 = 30 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Evidence is something you can point at. Confidence is not evidence, and crossing out an unsupportable claim is a correct outcome.
+In Quarter 1 children said what characters expected and why. This quarter asks a harder question: *how do we know?* When a child says "Dot expected story time inside", that sentence is a **claim** — a sentence that says something is true. A claim about a character needs **evidence**: something you can point at that helps show a claim is true.
 
-**Why students need it now.** This grade owns one idea: evidence. A claim now has to be supported by something you can point at.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The tool is the **pointing test**, our class rule: "Can you point at it in the picture, the story or the chart? If you can, it can be evidence. If you cannot, it is not evidence yet." It is a classroom convention, not a rule from the manuscripts. It turns an abstract question ("is that evidence?") into an action a seven-year-old can do with a finger. Note the careful wording: passing the test means something *can be* evidence; Lesson 11 asks how good it is. Failing it means *not evidence yet* — the claim might still be true, but nothing on the page shows it.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that one of the two expectations must be wrong. That belief is corrected here and nowhere else in the
-quarter.
+Teacher background. This lesson is general evidence practice; no section of the TFL manuscripts is the source for it. It prepares the habit the year needs: every later chart box and every comparison must be backed by something on the page.
 
-**Where it sits in the curve.** Two connected written sentences, or a short paragraph. A claim must be followed by the evidence for it.
+The one misunderstanding to prevent: *a claim that sounds right does not need anything to point at.* "Dot was cross" sounds like a reasonable thing to say about a character, but in the Library Morning picture there is nothing that shows it.
 
-**What depends on it.** Lesson 10 — Strong And Weak Evidence — opens by assuming this lesson's closing sentence is already held.
+## Opening Problem (5 minutes)
 
-## Teacher concept guide
+A "point to prove it" game about the classroom. Say three sentences, one at a time. After each, children may point if they can; nothing is written down.
 
-### Plain-language explanation
+1. "Biscuit's water bottle has water in it." (children point at the bottle)
+2. "Our clock has two hands." (children point at the clock)
+3. "Biscuit is thinking about carrots." (nobody can point)
 
-Evidence is something you can point at. Confidence is not evidence, and crossing out an unsupportable claim is a correct outcome.
+Likely answers and what to do:
+- Children point at the bottle and the clock straight away → "You showed me. I did not have to take your word for it."
+- For sentence 3, some point at Biscuit → "You are pointing at Biscuit. Does your finger show what he is *thinking*?" Most will say no.
+- "Biscuit is always thinking about carrots!" → "Maybe. Can you point at the thinking?" Leave it open: "We cannot show it. Today we learn a word for that."
 
-### How this is stated at this grade
+## Mini-Lesson (6 minutes)
 
-Two connected written sentences, or a short paragraph. A claim must be followed by the evidence for it.
+Script: "Each of my sentences said something was true. A sentence that says something is true is a **claim**. Something you can point at that helps show a claim is true is **evidence**. Our class rule is the pointing test." Show the strip and read it together: "Can you point at it in the picture, the story or the chart? If you can, it can be evidence. If you cannot, it is not evidence yet."
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Right now as a combined state, carry forward, all notation.
+### Worked example
 
-### Why the concept matters
+Show Picture card "Library Morning": a rainy Thursday at Bramble Hill Library; rain runs down the window; Dot carries a big cushion towards the reading corner; Dot's sun hat hangs on the peg by the door; Pip stands at the garden door with his hand on the handle.
 
-The whole grade rests on evidence. A claim now has to be supported by something you can point at. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+| Claim | Can we point? | What we point at |
+|---|---|---|
+| "Dot expected story time inside." | Yes | Dot carrying the cushion into the reading corner (also: her sun hat left on the peg) |
+| "Pip expected story time in the garden." | Yes | Pip's hand on the garden door handle |
 
-### Two concrete examples
+Think aloud for the first claim: "The claim is about what Dot expected. Where in the picture is Dot doing something that fits? She is carrying a cushion to the reading corner. That is where story time happens indoors. I can point at it, so it can be evidence."
 
-1. Pointing at the timetable to support an expectation about the next lesson.
-2. Pointing at the sky to support an expectation about rain.
+### Non-example
 
-### One non-example
+Claim: "Dot was cross." "Look for it. Her face is turned away; the picture does not show her face at all. The rain is on the window, but rain is not Dot being cross. Nothing passes the pointing test. So this claim has *no evidence yet*. That does not mean it is false. It means this picture does not show it."
 
-Saying you are certain, with nothing to point at.
+## Workshop (12 minutes)
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Guided practice
 
-### What this activity is intended to show
+Picture card "Sports Day Morning": the Bramble Hill School sports field; Pip sits on the bench tying the laces of his running shoes, with a paper number 7 pinned to his front; Dot stands by the start line holding a spoon with a wooden egg on it; Mr Reyes holds a whistle.
 
-That claims require pointable support.
+Do the claims together on the printout table (columns: Claim · Can we point? yes/no · What we point at).
 
-### What this activity does not establish
+| Claim | Can we point? | What we point at |
+|---|---|---|
+| "Pip expected to run in a race." | yes | his running shoes being tied; the number 7 on his front |
+| "Dot expected the egg-and-spoon race." | yes | the spoon and wooden egg in her hand |
+| "Pip felt brave." | no | — not evidence yet |
 
-Whether the evidence is strong.
+Sentence starter on the board: "I can point at ___. It shows ___." Children say the sentence to a partner for each "yes" row.
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+### Independent application
 
-### Scope boundary for this lesson
+Picture card "Snack Time": Class 2's snack table; Moss holds his empty cup out towards the milk jug; Dot has a paper napkin tucked under her chin and a ripe peach on her plate; Pip's chair is empty.
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Children draw an arrow from each claim to the thing in the picture (or write "not evidence yet"):
+1. "Moss expected a drink of milk."
+2. "Dot expected her snack to be messy."
+3. "Dot was very happy."
 
-### Epistemic status reminder
+Expected answers: 1 — the empty cup held out towards the milk jug. 2 — the napkin under her chin (accept "the juicy peach and the napkin"). 3 — nothing to point at; not evidence yet. If a child points at the peach for claim 3 ("she has a peach, so she is happy"), ask: "Does the peach show what Dot feels, or only what is on her plate?"
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+## Discussion (5 minutes)
 
-### Framework doctrine versus teaching inference
+**Prompt 1.** "For 'Pip expected the garden', Moss says, 'I know Pip, he loves the garden.' Is that something we can point at in the picture?"
+- *Expected reasoning:* No. "He loves the garden" is not in the picture. Pip's hand on the garden door handle is.
+- *Common wrong answer:* "Yes, because it's true, Pip does love the garden."
+- *Response:* "It might be true. The pointing test asks a different question: where is it in the picture? Show me with your finger." Then point at the hand on the handle together.
 
-| Statement | Status |
-|---|---|
-| Evidence is something you can point at. | Framework-derived, appropriate at this grade |
-| That claims require pointable support. | What this specific activity can show |
-| Whether the evidence is strong. | Explicitly outside what this activity establishes |
+**Prompt 2.** "We said 'Dot was cross' is not evidence yet. Does that mean Dot was *not* cross?"
+- *Expected reasoning:* No. It means the picture does not show it either way.
+- *Common wrong answer:* "Yes, she was happy."
+- *Response:* "Can you point at happy? No. So we cannot say happy either. 'Not evidence yet' means the picture is silent about it."
 
-## What students should already know
+**Prompt 3.** "Is the claim the same thing as the evidence?"
+- *Expected reasoning:* No. The claim is the sentence ("Dot expected story time inside"); the evidence is the thing we point at (the cushion).
+- *Common wrong answer:* "The evidence is 'Dot expected inside'."
+- *Response:* "That is the sentence we are trying to show. Point at the thing that shows it." Hold the claim strip in one hand and point at the cushion with the other.
 
-**Prerequisite.** The content of Lesson 8 — The Comparison Review — specifically: students consolidate comparison.
+## Exit and Close (2 minutes)
 
-**How it was taught.** Through the activity: review relay with six comparison pairs to complete
+**Exit ticket** (adult reads; child points or says)
+1. Picture card "Sports Day Morning": point at the evidence for "Dot expected the egg-and-spoon race".
+2. "Mr Reyes was excited." Can you point at it? What do we say?
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+**Answers**
+1. The spoon with the wooden egg in Dot's hand.
+2. No; it is not evidence yet (the picture shows a whistle, not his feelings).
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: review relay with six comparison pairs to complete, in miniature, using one example only. Then ask for the sentence again.
+Closing sentence: "A claim says something is true. Evidence is what we can point at." Show the project sheet "The Puddle Street Bird Table": "This quarter we will check three claims about birds with a whole record. We start in centre time this week." Next lesson Pip will be *very* sure about something — and we will ask whether being sure is evidence.
 
-## Vocabulary and notation
+## Support and extension
 
-### compare
+- **Support.** Give the child a paper arrow. The adult reads the claim; the child places the arrow on the picture card. For "no" claims the child turns the arrow face down and says "not evidence yet". No writing is needed.
+- **Extension.** For "Snack Time", ask: "Pip's chair is empty. Write one claim about Pip that the picture lets you point at, and one that it does not." (For example, "Pip is not at the table" — point at the empty chair; "Pip is ill" — not evidence yet.) Building claims from the picture is harder than testing given ones.
 
-| | |
-|---|---|
-| **Teacher definition** | put two things side by side and say how they differ. |
-| **Student wording** | Put two things side by side and say how they differ. |
-| **Correct example** | Pointing at the timetable to support an expectation about the next lesson. |
-| **Non-example** | Saying you are certain, with nothing to point at. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for put two things side by side and say how they differ." |
+## Homework notes
 
-### evidence
-
-| | |
-|---|---|
-| **Teacher definition** | the thing you point at to show your answer is right. |
-| **Student wording** | The thing you point at to show your answer is right. |
-| **Correct example** | Pointing at the timetable to support an expectation about the next lesson. |
-| **Non-example** | Saying you are certain, with nothing to point at. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the thing you point at to show your answer is right." |
-
-### change
-
-| | |
-|---|---|
-| **Teacher definition** | when an expectation is different the second time. |
-| **Student wording** | When an expectation is different the second time. |
-| **Correct example** | Pointing at the timetable to support an expectation about the next lesson. |
-| **Non-example** | Saying you are certain, with nothing to point at. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for when an expectation is different the second time." |
-
-
-Do not introduce terminology from later grades. Right now as a combined state, carry forward, all notation.
-
-## Materials and preparation
-
-**Teacher materials.** Notebooks; Chart paper; Index cards with shape patterns; Printed comparison tables; An audio source.
-
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_09_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next time: how you show your answer is right."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Make a claim with no support and ask why anybody should believe it."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That claims require pointable support.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Evidence is something you can point at. You just saw that when make a claim with no support and ask why anybody should believe it.
-> Last time we said: Next time: how you show your answer is right. This is the next part of that.
-> It matters because i can compare two expectations and say what made them different"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** compare, evidence, change.
-
-**What students must not infer.** Whether the evidence is strong.
-
-### 4. Worked example
-
-**The example.** Pointing at the timetable to support an expectation about the next lesson.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Pointing at the timetable to support an expectation about the next lesson. — which demonstrates that claims require pointable support.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the evidence is strong.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. Pointing at the sky to support an expectation about rain. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Saying you are certain, with nothing to point at. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Four of their own claims, each given pointable evidence or crossed out.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That claims require pointable support.
-- *Not licensed.* Whether the evidence is strong.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That claims require pointable support.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That claims require pointable support.
-- *Not licensed.* Whether the evidence is strong.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Evidence is something you can point at`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Different does not mean one of you was wrong.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "If you cannot point at it, it is not evidence yet."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "One of the two expectations must be wrong"
-
-**What the student says or does.** One of the two expectations must be wrong — usually while otherwise engaging well.
-
-**Why it is understandable.** School usually frames difference as error.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Use a case where both were reasonable and neither checkable.
-
-**Say this.** "Different does not mean one of you was wrong."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Evidence means saying it louder"
-
-**What the student says or does.** Evidence means saying it louder — usually while otherwise engaging well.
-
-**Why it is understandable.** Students conflate confidence with support.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask them to point at the thing.
-
-**Say this.** "If you cannot point at it, it is not evidence yet."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "If my expectation changed, my first one was a mistake"
-
-**What the student says or does.** If my expectation changed, my first one was a mistake — usually while otherwise engaging well.
-
-**Why it is understandable.** Change reads as correction rather than update.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show a case where the first was correct and the situation changed.
-
-**Say this.** "Something new arrived, so it updated. That is the system working."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Give the comparison as a printed two-column table with the claim pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for two of their own expectations that disagreed at the same time.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Right now as a combined state, carry forward, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Comparison Review |
-| **Leads to** | Lesson 10 — Strong And Weak Evidence |
-
-**Transition in.** Lesson 8 established students consolidate comparison. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students support a claim by pointing at something. Lesson 10 assumes it and builds students distinguish stronger from weaker evidence.
+Picture card "Beach Day": Iris and Wade at Gull Bay.
+- Task 1 (2 points): "Iris expected to build a sandcastle" — circles "bucket and spade" (2). Circling it together with one wrong choice: 1. Crab, umbrella or rock only: 0.
+- Task 2 (2 points): "Wade expected a hot, sunny day" — point at his sun hat, the big umbrella or the sun cream (2 for any one, with the arrow or words naming it). Pointing at the sea: 0.
+- Task 3 (1 point): "Wade was tired" — no, there is nothing to point at; not evidence yet (1). "Yes, his eyes" earns 0 (the picture shows his eyes open under the hat).

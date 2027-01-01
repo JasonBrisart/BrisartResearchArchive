@@ -1,228 +1,81 @@
-# Lesson 14 Student Printout — Redesigning To Discriminate
+# Lesson 14 Printout — Filling the Empty Cells
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A coach wants to know whether a new drink or a new warm-up improves sprint times.
+Version 1: the team tries the drink and the warm-up together in week 1, and neither in week 2.
+Version 2: four groups — drink + warm-up, drink only, warm-up only, neither.
+Which version can tell the drink's effect from the warm-up's? What does the better version cost?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Redesigning To Discriminate: students revise a design so it enters the discriminating condition?**
+**Crossed design:** a design in which every level of one manipulated variable is combined with every level of the other.
 
-## What I think before the lesson
+The levels must sit on both sides of every rule boundary the comparison depends on (Convention 5: blur 5 or more is high, 4 or less is low).
 
-Answer this **before** your teacher explains anything.
+**Pilot design details (Lesson 11):** (i) high stake always at blur 8, low stake at blur 2; (ii) pulse higher at high stake; (iii) high-stake cards were the familiar ones; (iv) side card not recorded.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+| Pilot detail | What it let in | Design change |
+|---|---|---|
+| (i) | uncertainty-only | cross stake with blur: all four combinations |
+| (iii) | habit-based | fresh card set each block: predictions from the current set start with 0 earlier writes |
+| (iv) | arousal-only | record side-card recurrence in every round |
+| (ii) | arousal-only (target) | nothing to change; the side card does the separating |
 
-____________________________________________________________
+**The Calder Street crossed design:** stake 1 or 5 points × blur 2 or 8; novel cards; side card recorded; 24 participants × 8 rounds per cell = 192 rounds per cell; 32 test rounds per participant; 768 analysed rounds.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Not crossed in the way that matters: *stake (1 or 5) × blur (6 or 9)*. Both blur levels are 5 or more, so the uncertainty-only card predicts recurrence in every cell.
 
-Why:
+## Practice
 
-____________________________________________________________
+**Design template**
 
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Laboratory results in a rare cell tell you about mechanism, not typical operation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A redesign meeting all four criteria with the cost stated.
-
-| Step | What I write |
+| Item | Your specification |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Manipulated variables and levels | |
+| Number of cells | |
+| Rounds per cell per participant | |
+| Participants | |
+| Rounds per cell (total) | |
+| Total analysed rounds | |
+| Novelty rule | |
+| Side-card rule | |
+| Outcome (Convention 7 run; first recurrence) | |
 
-Why this is a valid example:
+**Cell predictions** (target/side; Convention 3: 5 points → E = 7, 1 point → E = 2; 0 earlier writes)
 
-____________________________________________________________
+| Cell | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| high stake, blur 8 | | | | |
+| high stake, blur 2 | | | | |
+| low stake, blur 8 | | | | |
+| low stake, blur 2 | | | | |
 
-## Guided practice
+Cell that separates TFL from all three: ______________
 
-### Example one
+## On your own
 
-The case: A cost stated as reduced ecological validity.
+**The budget problem.** Only 24 test rounds per participant; still 24 participants.
 
-What was there before: ____________________________________________________________
+(a) Rounds per cell per participant: ____  Rounds per cell in total: ____
 
-What happened: ____________________________________________________________
+(b) If one cell must be dropped: which could go with least loss, and which must never be dropped? Reasons from the prediction table.
 
-How they relate: ____________________________________________________________
+______________________________________________
 
-### Example two — this one is different
+(c) Two costs of the crossed design that remain whichever choice is made:
 
-The case: A redesign claiming entry on three criteria.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Redesign one investigation to enter the cell and state the cost.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Entering the cell costs something. Say what."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 14 | Student Printout
+1. Define *crossed design*. ______________________________
+2. Analysed rounds in the cell that separates TFL from all three rivals: ______
+3. One cost of using only novel cards: ______________________________

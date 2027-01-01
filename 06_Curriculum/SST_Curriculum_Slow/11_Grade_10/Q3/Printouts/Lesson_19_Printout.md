@@ -1,83 +1,63 @@
-# Lesson 19 Student Printout: Repeated Congruence and Proposed Stabilization - Compare
+# Lesson 19 Printout — Unrolling the Update
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **50 minutes**
 
-**11_Grade_10** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-When might a pattern count as stable?
+Invented record. Tavi, fixed α = 0.5, S_1 = 4, warmth scale 0–10 (C1, classroom convention, not a manuscript value), f(S) = S (C3, classroom convention). F_1 = 8, F_2 = 6, F_3 = 2.
 
-## What I think before the lesson
+S_2 = ______  S_3 = ______  S_4 = ______
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+Which feedback value matters most for S_4? Circle one: **8** **6** **2**  Why? ______________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- With f(S) = S, B.2 can be written S_{t+1} = (1 − α)·S_t + α·F_t.
+- Unrolled for three rounds: S_4 = (1 − α)³·S_1 + α(1 − α)²·F_1 + α(1 − α)·F_2 + α·F_3.
+- **Recency weight:** the share of the current state contributed by one past feedback value when the update is unrolled. Weight of a value k rounds old = α·(1 − α)^(k − 1). Weight of S_1 = (1 − α)^(number of rounds). All weights add to 1.
+- Under a fixed α, a weight depends **only on age**, not on intensity, valence or size.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Source of the share | Recency weight (α = 0.5) | Value | Weight × value |
+|---|---|---|---|
+| S_1 | (0.5)³ = 0.125 | 4 | 0.5 |
+| F_1 | 0.5·(0.5)² = 0.125 | 8 | 1 |
+| F_2 | 0.5·0.5 = 0.25 | 6 | 1.5 |
+| F_3 | 0.5 | 2 | 1 |
+| **Total** | **1** | | **4** |
 
-## Worked example : we do this together
+S_4 = 4, the same as stepwise. The newest feedback has the largest weight. The average (4 + 8 + 6 + 2) ÷ 4 = 5 is **not** the B.2 state: past rounds do not count equally.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice
 
-## Guided practice
+Lesson 5's record: Tavi, α = 0.25, S_1 = 4, F = 8, 0, 8. Stepwise: 5, 3.75, 4.8125.
 
+| Source | Age k | Recency weight (α = 0.25) | Value | Weight × value |
+|---|---|---|---|---|
+| S_1 | start | | 4 | |
+| F_1 | 3 | | 8 | |
+| F_2 | 2 | | 0 | |
+| F_3 | 1 | | 8 | |
+| **Total** | | | | |
 
+Which share is largest? ______________________ Why? ______________________
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Tavi, fixed α = 0.5, S_1 = 8, F = 2, 6, 6.
 
-### Example two : this one is different
+(a) Stepwise: S_2 = ______  S_3 = ______  S_4 = ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+(b) Unrolled S_4 = ____·8 + ____·2 + ____·6 + ____·6 = ______
 
-## My own work
+(c) Share of S_4 from F_1 (weight and contribution): ______________________
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(d) F_1's weight after three more rounds of feedback, whatever that feedback is: ______
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Fixed α = 0.5. Recency weight of a feedback value 2 rounds old: ______
+2. Fixed α = 0.2, S_1 = 5, F_1 = 10, F_2 = 0. Weights of S_1, F_1, F_2: ______, ______, ______  S_3 = ______
+3. Under a fixed α, a recency weight depends on: ______________________

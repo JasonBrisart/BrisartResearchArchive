@@ -1,32 +1,16 @@
-# Lesson 30 Home Activity — Teaching A Grown-Up
+# Lesson 30 Home Play — Three Plates
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "It is running at home too. It does not stop when you leave."
+You need: two soft toys and three plates on a table or the floor in a ring.
 
-## 2. Do this together
+1. Plate 1 is "guess", plate 2 is "find out", plate 3 is "guess again" (the class's guessing circle).
+2. The grown-up tells a tiny story with the first toy, moving it plate to plate: "Teddy guesses pudding is jelly. Teddy finds out pudding is yoghurt! Teddy guesses again: there will be a spoon."
+3. The second toy "missed it". The child tells the story to the second toy, moving the first toy round the plates.
+4. Ask: "What will Teddy guess next?" and go round once more.
 
-Today in class: each child explains the four words and the circle to a visiting adult.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You taught it. That means you have it."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toys' guesses. There is nothing to write down.

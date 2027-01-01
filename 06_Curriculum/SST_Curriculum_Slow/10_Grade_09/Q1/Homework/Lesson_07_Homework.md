@@ -1,37 +1,31 @@
-# Lesson 7 Homework: Sampling External Feedback - Integrate
+# Lesson 7 Homework — Three Lists, One Theory
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+An invented bakery describes its daily bread ordering in three documents written at different times.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Summary sheet | Procedure manual (headings) | Spreadsheet columns |
+|---|---|---|
+| {D, W, O}: Demand, Waste, Order | 1. Count yesterday's sales · 2. Record leftover loaves · 3. Place tomorrow's order and enter it in column order_t · 4. Check the weather forecast | sales_t · left_t · order_t · forecast_t |
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Build the crosswalk. Mark each row stated match, possible match or gap (a row can have different marks between different lists — say which).
 
-## 2. The task *(2 points)*
+| Idea | Summary sheet | Procedure manual | Spreadsheet | Mark |
+|---|---|---|---|---|
+| demand | | | | |
+| waste | | | | |
+| order | | | | |
+| weather | | | | |
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 2 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Back to SST. Fill the **update** row using your Lesson 7 printout, and mark it. Then write one sentence on something a reader who used only Appendix B.1 would miss about SST's loop.
 
-## 3. Explain it *(1 point)*
+| Idea | Abstract | Sections 2.1–2.5 | Appendix B.1 | Mark |
+|---|---|---|---|---|
+| update | | | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

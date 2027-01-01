@@ -1,79 +1,31 @@
-# Lesson 7 Homework — Determinism Objections
+# Lesson 7 Homework — Objections That Miss
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 7 — Determinism Objections · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**Setting (invented).** Three letters arrive at the science page of the invented *Harbour Town Gazette* after it printed the course's Pier 3 example.
 
----
+- (a) *"If the same inputs always give the same output, the ferry passengers in your example are machines."*
+- (b) *"Your classroom model assumes everyone codes the fog in the same way. If two coders turn the same horn into different numbers, 'the same inputs' is never certain."*
+- (c) *"TFL claims the mind is a calculator with weights 0.5, 0.3 and 0.2."*
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 7 ended on, from memory:
+For each letter, name its target (the Core, the classroom model, or something neither addresses) and give a verdict (lands, misses or partly lands) with a reason that cites a Core section, a convention, or a lesson idea.
 
-> "Most objections to determinism are not objections to this one."
+| Letter | Target | Verdict | Reason |
+|---|---|---|---|
+| (a) | | | |
+| (b) | | | |
+| (c) | | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Write a short reply to letter (b), as the Gazette's science editor. Your reply should concede what is right in the letter and then say exactly how far the point reaches (what it affects and what it does not).
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Assess three objections for whether they actually target the stated claim.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies at least two objections that miss the claim
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Relation Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

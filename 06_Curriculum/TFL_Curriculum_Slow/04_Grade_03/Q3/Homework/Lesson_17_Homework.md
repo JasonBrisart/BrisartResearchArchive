@@ -1,79 +1,34 @@
-# Lesson 17 Homework — Evidence For A Moment
+# Lesson 17 Homework — At The Cricket Nets
+**Grade 3** · Right Now · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 3**
-**Follows:** Lesson 17 — Evidence For A Moment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story. Use only what the story tells you.
 
-Name: ______________________   Date set: ________   Due: ________
+> On Thursday at 4:30, Ned is batting in the cricket nets behind Brookfield Primary. He hears a thud as the bowling machine is switched on. "The machine always sends the first ball high," he remembers. He expects a bouncer. He steps back and lifts his bat. "High one — duck and leave it," he thinks.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Copy the words from the story that support each line.
 
-Write the sentence Lesson 17 ended on, from memory:
+| Moment card | Line | Support (copy the words) |
+|---|---|---|
+| 2 Noticed | a thud as the bowling machine is switched on | |
+| 3 Remembered | the machine always sends the first ball high | |
+| 4 Expected | a bouncer (a high ball) | |
 
-> "A line you cannot support gets a question mark, not a deletion."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Which words support line 5, **Right now: "High one — duck and leave it."**? Circle (a) or (b).
 
-____________________________________________________________
+(a) "He steps back and lifts his bat."
 
-____________________________________________________________
+(b) "'High one — duck and leave it,' he thinks."
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Add evidence to every line of two reconstructions; unsupported lines get a question mark.
+Someone wrote this line: **Remembered: Ned practised in the nets on Tuesday too.**
 
-Use material nobody chose for you. Not the example worked through in class.
+Copy the words in the story that support it. If there are none, write "none".
 
-**Your teacher is looking for:** every student marks at least one line with a question mark
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Strong And Weak Lines**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

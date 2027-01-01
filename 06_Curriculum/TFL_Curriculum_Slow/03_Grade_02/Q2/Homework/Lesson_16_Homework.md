@@ -1,79 +1,42 @@
-# Lesson 16 Homework — The Evidence Review
+# Lesson 16 Homework — Fruit, Shapes And Floating
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
-**Follows:** Lesson 16 — The Evidence Review · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read the words to you. Point at the part that shows the claim.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Claim: **More children in Class 5 chose apples than pears.**
 
-Write the sentence Lesson 16 ended on, from memory:
-
-> "Next time: how many times it takes to change an expectation."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with eight items sorted into evidence and not-evidence.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class sorts at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **The Pattern Break**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Fruit | Children who chose it (one ● each) |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| bananas | ● ● ● ● ● ● ● |
+| apples | ● ● ● ● ● ● |
+| pears | ● ● ● ● |
 
-You may revise and resubmit this once.
+Child does: circle the two rows you point at to show the claim. Then write: apples ____ and pears ____.
+
+## Task 2 (1 point)
+
+Claim: **This long shape is not a square.**
+
+Child does: colour one long side and one short side of this shape.
+
+```
+ ____________________________
+|                            |
+|____________________________|
+```
+
+## Task 3 (2 points)
+
+Claim: **The cork floats and the key sinks.**
+
+> **Picture card — The Water Bowl.** A glass bowl of water. A cork bobs on top of the water. A metal key lies on the bottom of the bowl.
+
+Adult reads: "What do you point at to show the cork floats? What do you point at to show the key sinks?"
+Child does: say or write two things.
+
+Cork: ______________________  Key: ______________________

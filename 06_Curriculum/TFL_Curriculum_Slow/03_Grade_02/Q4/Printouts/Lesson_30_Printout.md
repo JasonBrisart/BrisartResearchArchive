@@ -1,214 +1,113 @@
-# Lesson 30 Student Printout — The Whole Comparison
+# Lesson 30 Printout — Before And After
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** "Every week the ice-cream van comes on Friday at 3. This week it came on Thursday. Dot had put her coin in her Friday envelope. Was Dot's Friday expectation a mistake?"
 
-## Today's question
+**Child does:** Thumbs up or down, then say why.
 
-**The Whole Comparison: students produce, check, and repair a complete comparison?**
+## Key idea
 
-## What I think before the lesson
+Our class rule: a chart can have two parts with the same columns — **Before the surprise** and **After the surprise**.
 
-Answer this **before** your teacher explains anything.
+Read down the **Expected** column: did it change?
 
-My first answer to today's question:
+Read the **Noticed** column: was something new noticed first? If yes, it is an **update**.
 
-____________________________________________________________
+An expectation that **sticks** is not necessarily right.
 
-____________________________________________________________
+The idea we are learning says: an expectation that matters a lot to a character tends to stick longer.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+> **Story card N — The Ice-Cream Van.**
+> Pip and Dot remember that every week the ice-cream van comes to the school gate on Friday at 3 o'clock. They both see the sign on the van: "Fridays at 3". On Monday, Pip writes VAN on Friday on the class calendar. Dot puts her coin in her Friday envelope. Then, on Thursday at 3 o'clock, the van's tune plays. The van has come on Thursday! Dot is at the front gate. The driver gives her a card: "Thursdays from now on." Pip is at the back gate and gets no card. The ice-cream van matters a lot to Pip. The next Monday, Pip writes VAN on Friday again. Dot moves her coin to her Thursday envelope.
 
-____________________________________________________________
+**Before the surprise** (Monday)
 
-## Words I need today
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the sign on the van, "Fridays at 3" | the van came every Friday at 3 | the van on Friday at 3 | he writes VAN on Friday on the class calendar |
+| **Dot** | the sign on the van, "Fridays at 3" | the van came every Friday at 3 | the van on Friday at 3 | she puts her coin in her Friday envelope |
 
-**compare** — put two things side by side and say how they differ.
+Difference: Pip expects the van on Friday, and Dot expects it on Friday too.
 
-My own example: ____________________________________________________________
+**The surprise:** the van comes on Thursday.
 
-**evidence** — the thing you point at to show your answer is right.
+**After the surprise** (the next Monday)
 
-My own example: ____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the van came on Thursday (he heard its tune) | the van came every Friday at 3 | the van on Friday at 3 | he writes VAN on Friday again |
+| **Dot** | the van came on Thursday, and the card "Thursdays from now on" | the van came every Friday at 3 | the van on Thursday at 3 | she moves her coin to her Thursday envelope |
 
-**change** — when an expectation is different the second time.
+Difference: Pip expects the van on Friday, but Dot expects it on Thursday.
 
-My own example: ____________________________________________________________
+Cause: They expect different things because Dot noticed the card that says "Thursdays from now on", and Pip did not get a card.
 
+Dot updated. The new clue was the card. Pip's expectation stuck.
 
-## Follow-along notes
+## Practice
 
-Last lesson ended on this sentence: "The question is the useful bit."
+**Adult reads:** Story card O. Fill the After block together.
 
-Today's idea, in my teacher's words:
+> **Story card O — The Bakery Door.**
+> Dot and Moss remember that Hollis Bakery always opens at 8 o'clock. On Monday, Dot and Moss both arrive at 8. The door is locked. It opens at 9 — a surprise for both of them. Mr Hollis sticks a notice in the window: "Open at 9 from now on." Dot reads the notice. Moss is looking at the cakes and does not see it. On Tuesday, Dot comes at 9. Moss comes at 8 again.
 
-____________________________________________________________
+**Before the surprise**
 
-____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Dot** | ? | the bakery always opened at 8 | the bakery will open at 8 | she arrives at 8 on Monday |
+| **Moss** | ? | the bakery always opened at 8 | the bakery will open at 8 | he arrives at 8 on Monday |
 
-Today's idea, in my own words:
+**After the surprise**
 
-____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Dot** | | | | |
+| **Moss** | | | | |
 
-____________________________________________________________
+______ updated. The new clue was ______________________.
 
-One thing this idea does **not** cover:
+______'s expectation stuck. It still says ______.
 
-____________________________________________________________
+## On your own
 
-## Worked example — we do this together
+**Adult reads:** Story card P twice.
 
-The case: A finding naming the differing memory as the cause.
+> **Story card P — PE Day.**
+> Pip and Moss remember that PE is always on Wednesday. This week PE is on Tuesday — a surprise for Pip and Moss. After PE, Pip sees the PE bags hanging on the Tuesday peg. Moss reads the new timetable on the wall: "PE: Tuesday." The next week, Pip brings his PE bag on Tuesday. Moss brings his on Tuesday too.
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+**Before the surprise**
 
-Why this is a valid example:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | ? | PE was always on Wednesday | PE on Wednesday | ? |
+| **Moss** | ? | PE was always on Wednesday | PE on Wednesday | ? |
 
-____________________________________________________________
+**After the surprise**
 
-## Guided practice
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | PE was on Tuesday, and the PE bags on the Tuesday peg | PE was always on Wednesday | | |
+| **Moss** | PE was on Tuesday, and the new timetable, "PE: Tuesday" | PE was always on Wednesday | | |
 
-### Example one
+**Child does:** Fill the empty boxes. Then answer.
 
-The case: A repaired table read aloud with its cause.
+Who updated? ______________________
 
-What was there before: ____________________________________________________________
+Pip's new clue: ______________________  Moss's new clue: ______________________
 
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A finding stating only that two people differed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Full cycle: build, swap, check, repair, read one finding aloud.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Whose expectation stuck? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: all of this fits into one single moment."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 30 | Student Printout
+1. In the ice-cream story, who updated? ______ What was the new clue? ______
+2. "Pip still expects Friday, so the van will come on Friday." Circle: **true** · **not true**

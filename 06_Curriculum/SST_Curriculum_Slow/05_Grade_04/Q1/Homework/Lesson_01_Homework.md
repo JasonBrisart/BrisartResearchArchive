@@ -1,37 +1,35 @@
-# Lesson 1 Homework: Record What Happened - Record
+# Lesson 1 Homework — The Ferry at Seagull Point
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Exact-words rule (classroom convention):** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
 
-## 1. Recall *(1 point)*
+Captain Morrow runs the ferry at Seagull Point. He spoke on the speaker at the dock. His exact words were:
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> "The ferry leaves at 4:15, not 4:00. Please keep dogs on a lead. The café is closed today."
 
-## 2. The task *(2 points)*
+Three people on the dock told others what he said.
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Preserve a first response before discussion; mark the exact story statements used.
+## Task 1 — Fair or changed? (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Write **fair** or **changed** for each retelling.
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Retelling | Fair or changed? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) The captain said the ferry is cancelled. | |
+| (b) The captain said the ferry leaves at 4:15, not 4:00, dogs must be kept on a lead, and the café is closed today. | |
+| (c) The captain said to keep dogs on a lead. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Name the change (1 point)
 
+Look at retelling (a). What did it change?
+
+______________________________________________
+
+## Task 3 — Exact words (1 point)
+
+Write what Captain Morrow said about the café. Use his exact words and quotation marks.
+
+Captain Morrow said, ______________________________________________

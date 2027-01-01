@@ -1,32 +1,14 @@
-# Lesson 8 Home Activity — The Guessing Chart
+# Lesson 8 Home Play — The Guess Page Hunt
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Use any picture book.
 
-Ask: "What did we say at the end last time?" The answer was: "Two people can guess different things. Nobody is in trouble."
+1. Read the book together as usual.
+2. Go back and hunt for a page where a character says or thinks what might be there, or what might happen, before they know. Put a finger on it: "This is the guess page."
+3. Turn on to find the page where the character finds out. "This is the find-out page."
+4. Ask: "Which came first?" (The guess page.)
 
-## 2. Do this together
-
-Today in class: build a class tally of every guess made this quarter, using the kept drawings.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "We guessed every single time we met. Next time: what happens when a guess goes wrong."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+If the book has no guess page, that is fine — try another one another day. Nothing to write and nothing to return.

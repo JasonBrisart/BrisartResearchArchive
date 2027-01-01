@@ -1,37 +1,35 @@
-# Lesson 30 Homework: A Careful Story Ending - Repair
+# Lesson 30 Homework — Dara's Shell Hunt
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Dara the dolphin expected to find 10 shells, to find a pink shell, and her 3 friends to say "Pretty!"
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Shells found | Pink shell? | Friends who said "Pretty!" |
+|---|---|---|
+| 8 | yes, one | 2 of the 3 |
 
-## 2. The task *(2 points)*
+The story stops at the end of the day.
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+**The narrator says:** "Dara found 10 shells, everybody said 'Pretty!', and she is the best shell-finder ever."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Problem cards: shown · too big · wrong number · judging word · added past the end
 
-## 3. Explain it *(1 point)*
+## Task 1 — Test each part (3 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Part of the narrator's ending | Card (child says or circles) |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Dara found 10 shells" | |
+| "everybody said 'Pretty!'" | |
+| "she is the best shell-finder ever" | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — A careful ending (2 points)
 
+This matched: ______________________________
+
+This did not match: ______________________________
+
+We still don't know: ______________________________

@@ -1,79 +1,25 @@
-# Lesson 28 Homework — The Honest Write-Up
+# Lesson 28 Homework — The Redwell Chime Study
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 28 — The Honest Write-Up · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Redwell Chime Study is invented. 18 participants (W01–W18) predicted which of six chimes would sound next. Each chime was first heard through a muffling cover (muffle level 2 or 8, the ambiguity level), then clearly. Stakes were 1 or 3 tokens, set by the program from a schedule fixed before the session and crossed with muffle level. A fresh chime set was used in every block (every prediction novel). A side chime sounded softly every round and its recurrence as a prediction was tracked. Block order was counterbalanced. **One coder coded all responses, and she knew each round's stake.** Persistence runs: course rule.
 
-Name: ______________________   Date set: ________   Due: ________
+| Mean persistence run | Muffle 2 | Muffle 8 |
+|---|---|---|
+| 3-token rounds | 1.8 | 2.1 |
+| 1-token rounds | 1.1 | 1.5 |
 
----
+Side-chime recurrence: 0.3 after 3-token rounds, 0.3 after 1-token rounds.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 28 ended on, from memory:
+Write the limitation that comes from the coding arrangement: the feature and its consequence.
 
-> "That is what an honest result looks like."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Name one alternative explanation for the stake gaps and the observation that would check it. (If the study already contains that observation, say what it shows.)
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A complete write-up with results, limits, confounds, and alternatives.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every write-up contains all four elements
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining Measurement**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The draft abstract says: ‘Redwell proves stakes control thought.’ Rewrite it at the highest rung the study licenses, including the limitation from Task 1.

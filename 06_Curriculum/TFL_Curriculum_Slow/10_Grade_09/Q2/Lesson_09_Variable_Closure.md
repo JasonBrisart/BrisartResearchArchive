@@ -1,600 +1,166 @@
 # Lesson 9 — Variable Closure
-
 **Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Variable Closure: students state the closure constraint and its cost? |
-| **Core concept** | Variable closure restricts inference to the declared set. |
-| **Student outcome** | Students state the closure constraint and its cost. |
-| **Previous lesson** | Lesson 8 — The Relation Review |
-| **Next lesson** | Lesson 10 — The Absorption Exercise |
-| **Materials** | Lab books; whiteboard access |
-| **Preparation** | fifteen to twenty minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | What exactly does the closure commitment say, and what does it not say? |
+| **By the end** | Students quote the closure commitment from Core 2.1, Core 3.4 and Exploratory 3.6 with the right section beside each quote; they check six explanations of one Harbour Town episode and say, for each, whether it stays inside the declared variables and the belief prior or adds something, naming the added element; they explain why closure is a statement about the model's explanatory resources, not a claim that nothing else exists. |
+| **Source** | Core 1.0 Introduction; Core 2.1 Core Variables; Core 3.4 Variable Closure and Boundary Conditions; Exploratory 3.6 Variable Closure and Boundary Conditions (as "the Exploratory Edition says…") |
+| **Before** | [Lesson 8 — One Record, Two Answers](../Q1/Lesson_08_One_Record_Two_Answers.md) |
+| **After** | [Lesson 10 — Absorb or Add](Lesson_10_Absorb_Or_Add.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) |
+| **Materials** | Printout (four closure quotes, quote-matching table, the six explanation cards, the checking table); one set of the six explanation cards cut out per pair (also printed on the printout); board copy of the Core 2.1 declared-set list; the Quarter 2 project sheet ([Q2 Project](Project/Q2_Project.md)) to hand out at the end |
+| **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Variable closure restricts inference to the declared set. Adding variables increases explanatory reach and decreases falsifiability, which is the trade being made.
+In Quarter 1 students read the integration relation and built a classroom model of it. This quarter asks a question about the whole model: what is it allowed to contain? The Core answers in several places, and the answer is the same each time. The model has a fixed list of parts, and explanations inside TFL may use only those parts.
 
-**Why students need it now.** This grade owns one idea: the integration function, variable closure, and conditional determinism.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The commitment appears four times. Students should see all four, because seeing the same commitment stated in different words is what makes it a commitment rather than a passing remark.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that the weights are real numbers in my head. That belief is corrected here and nowhere else in the
-quarter.
+- Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint, and it does not require additional latent stages beyond these components."
+- Core 1.0, the fourth central commitment: "these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages."
+- Core 3.4: "It does not extend beyond the declared variables of sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state, and belief-based prior constraint."
+- The Exploratory Edition says the same in its own section on closure: "no additional undeclared variables are introduced to cover such cases" (Exploratory 3.6).
 
-**Where it sits in the curve.** Formal argument with sources. A student states the claim, the structure it rests on, and the cost of any modification proposed.
+Two terms are introduced today.
 
-**What depends on it.** Lesson 10 — The Absorption Exercise — opens by assuming this lesson's closing sentence is already held.
+**Variable closure:** The commitment that TFL explains with its declared variables and the belief prior only, adding no undeclared variables or latent stages (Core 2.1, 3.4; Exploratory 3.6).
 
-## Teacher concept guide
+**Latent stage:** An unnamed extra processing step; the Core says its dynamics do not come from "unspecified latent stages" (Core 1.0).
 
-### Plain-language explanation
+So the checklist for any TFL explanation has exactly six entries: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, and the belief prior. An explanation that uses only these (and the roles the Core gives them) is inside closure. An explanation that needs a seventh thing, whether it is a new quantity ("ferry luck") or a new processing step ("a hidden worry module"), is outside it.
 
-Variable closure restricts inference to the declared set. Adding variables increases explanatory reach and decreases falsifiability, which is the trade being made.
+**What closure does not say.** Closure is a claim about the model, not about the world. It does not say that tiredness, noise, luck or anything else fails to exist. It says that TFL does not use anything beyond its declared list to explain what it explains. When a case needs something else, Core 3.4 does not add a variable; it says that where its conditions "fall away" the "framework's explanatory reach becomes limited". Lesson 12 returns to that sentence.
 
-### How this is stated at this grade
+**A small difference to notice, not a source tension.** The Core Abstract lists the parts as "sensory input, memory retrieval, predictive simulation, affective persistence, and integrated state formation" and does not mention the belief prior in that sentence; Core 2.1 and 3.4 include it. Students should use the Core 2.1 and 3.4 lists, which are the full statements. The Exploratory Edition's closure paragraph also makes further claims (about dreaming and absorption) that the Core does not make; this lesson uses only its closure sentence, reported as the Exploratory Edition's.
 
-Formal argument with sources. A student states the claim, the structure it rests on, and the cost of any modification proposed.
+**The misunderstanding this lesson prevents:** "Variable closure says nothing else exists, so TFL is simply ignoring obvious things." Closure limits what the model uses to explain, not what is real.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Operationalisation as a formal requirement, the three rival accounts.
+## Opening Problem (7 minutes)
 
-### Why the concept matters
+Put this on the board (it is the Opening problem on the printout).
 
-The whole grade rests on the integration function, variable closure, and conditional determinism. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+> Pier 3, Harbour Town, 8:03 on a foggy morning. Tamsin (invented) heard a faint horn at 8:01. The horn has now stopped, the ferry is still invisible in the fog, and Tamsin keeps expecting it to pull out at any moment. Two people on the pier offer explanations.
+> Explanation P: *She remembers that the 8:05 left on time last week, and her expectation of departure is being kept going from cycle to cycle.*
+> Explanation Q: *A hidden part of her mind, separate from everything else, keeps counting down to 8:05 in the background.*
+> Which explanation could be written using only the five declared variables and the belief prior?
 
-### Two concrete examples
+Students write a one-line answer alone (2 minutes), then compare with a partner.
 
-1. A proposed attention variable, costed in falsifiability.
-2. A proposed motivation variable, partly absorbable into E(t).
+- *"P, because it uses memory and simulation."* Correct. Ask which symbols: "remembers that the 8:05 left on time" is `Minfo(t)`; "her expectation of departure" is `Sim(t)`; "kept going from cycle to cycle" is persistence, which the Core ties to `E(t)`.
+- *"Both. Q is just memory."* Ask: what declared variable is a separate background counter? It is not retrieved memory content (Core 2.1: "previously stored context that becomes relevant again"). It is described as a separate part running on its own: an extra step. Hold the question open; the Mini-Lesson names it.
+- *"Neither, you can't explain what is in someone's head."* Good caution. We are not explaining any real person; Tamsin is invented, and the question is only whether an explanation uses the model's parts.
 
-### One non-example
+Close: "P uses the model's parts. Q adds a part. Today we find out exactly where the Core says it will not add parts."
 
-Closure described as the author being unwilling to improve the model.
+## Mini-Lesson (11 minutes)
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Script, in short steps:
 
-### What this activity is intended to show
+> Write the six items on the checklist: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, and the belief prior. These come from Core 2.1. The Core then says the model is 'fully defined' by these. Fully defined means: nothing else needed.
 
-That closure is a stated trade with a cost.
+> Now the same idea in three more places." Show the four quotes. Ask students to underline the phrase in each that does the closing: *fully defined… does not require additional latent stages* (2.1); *rather than from unspecified latent stages* (1.0); *does not extend beyond the declared variables* (3.4); *no additional undeclared variables are introduced* (Exploratory 3.6).
 
-### What this activity does not establish
+> Two kinds of addition are ruled out. A new variable, like a seventh number in the cycle. And a latent stage: an unnamed extra processing step that the explanation needs but the model does not declare. Explanation Q was a latent stage: a hidden counter running separately.
 
-Whether the trade is worth making.
+> Last point, and the most important. Closure is about the model, not the world. The Core does not say fog thickness, tiredness or luck are unreal. It says the model explains with its own parts, and where its conditions fall away, its explanatory reach becomes limited (Core 3.4). That is a statement about what the model covers.
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+### Worked example
 
-### Scope boundary for this lesson
+Explanation card 1 (from the six on the printout): *The faint horn at 8:01 was coded low and unclear in `Input(t)`, so on its own it said little about departure.*
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+| Step | Question | Answer for card 1 |
+|---|---|---|
+| 1 | List every cause or part the explanation uses. | The horn as heard; its faintness. |
+| 2 | Match each to the checklist. | The horn as heard is current sensory evidence: `Input(t)` (Core 2.1: "the information available from the environment during the current cycle"). Its faintness is part of how that evidence is coded. |
+| 3 | Is anything left unmatched? | No. |
+| 4 | Verdict. | Inside closure. Uses `Input(t)` only. |
 
-### Epistemic status reminder
+### Non-example
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+*Because TFL has variable closure, TFL says that ferry luck does not exist.*
 
-### Framework doctrine versus teaching inference
+This looks like a correct use of closure but is not. Closure says the model does not use undeclared variables to explain; it makes no claim about whether luck exists. The correct statement is: *a TFL explanation cannot use ferry luck, because it is not one of the declared variables or the belief prior (Core 3.4).* The difference is between "the model does not use X" and "X is not real".
 
-| Statement | Status |
-|---|---|
-| Variable closure restricts inference to the declared set. | Framework-derived, appropriate at this grade |
-| That closure is a stated trade with a cost. | What this specific activity can show |
-| Whether the trade is worth making. | Explicitly outside what this activity establishes |
+## Workshop (20 minutes)
 
-## What students should already know
+### Guided practice
 
-**Prerequisite.** The content of Lesson 8 — The Relation Review — specifically: students consolidate the integration function.
+Pairs take the remaining five explanation cards. The teacher works card 2 with the class; pairs complete cards 3–6 with the checking table.
 
-**How it was taught.** Through the activity: review with eight statements marked correct or incorrect about the relation
+Cards (also on the printout):
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+1. (worked above) The faint horn was coded low and unclear in `Input(t)`.
+2. Tamsin's long-held expectation that Harbour Town ferries are always punctual shaped which memories were brought forward while the fog left things unclear.
+3. A hidden worry module kept running in the background, separate from her expectation, and kept the departure idea alive.
+4. The current state formed at 8:02 was carried forward as the prior for the next cycle.
+5. Ferry luck, a force that makes expectations about ferries come true, was strong that morning.
+6. The intensity attached to the expectation stayed high, so the expectation of departure was carried into the next cycle.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: review with eight statements marked correct or incorrect about the relation, in miniature, using one example only. Then ask for the sentence again.
+Checking table headings: *Parts the explanation uses · Matching checklist item (with Core section) · Anything left unmatched? · Verdict (inside / adds a variable / adds a latent stage)*.
 
-## Vocabulary and notation
+Sentence starters: "Card __ uses ___, which matches ___ (Core __)." / "Card __ needs ___, which is not on the checklist; it is a new (variable / stage)."
 
-### integration function
+Teacher works card 2: "Long-held expectation that ferries are punctual" — this is not a momentary variable; it operates across cycles and shapes retrieval under ambiguity. That is the belief prior (Core 2.1: "a stabilized, affectively reinforced constraint on retrieval and simulation under ambiguity, operating across cycles rather than within any single one"). Inside closure.
 
-| | |
-|---|---|
-| **Teacher definition** | F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t). |
-| **Student wording** | F(t) = w1 input(t) + w2 minfo(t) + w3 sim(t). |
-| **Correct example** | A proposed attention variable, costed in falsifiability. |
-| **Non-example** | Closure described as the author being unwilling to improve the model. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for f(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t)." |
+Expected answers for cards 3–6:
 
-### integration weights
+| Card | Verdict | Reason |
+|---|---|---|
+| 3 | Adds a latent stage | A separate module running alongside the simulation is an extra processing step; no checklist item is a separate background process (Core 1.0: not from "unspecified latent stages"). |
+| 4 | Inside | The current state carried forward as a prior is `F(t)` and propagation (Core 2.2: "The resulting state is then propagated forward as a prior"). |
+| 5 | Adds a variable | Ferry luck is a new quantity with its own causal power; not on the checklist (Core 3.4). |
+| 6 | Inside | Intensity is `E(t)`; carrying the expectation forward is persistence of `Sim(t)` governed by `E(t)` (Core 2.5). |
 
-| | |
-|---|---|
-| **Teacher definition** | w1, w2, w3; relative contribution of the three inputs. |
-| **Student wording** | W1, w2, w3; relative contribution of the three inputs. |
-| **Correct example** | A proposed attention variable, costed in falsifiability. |
-| **Non-example** | Closure described as the author being unwilling to improve the model. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for w1, w2, w3; relative contribution of the three inputs." |
+If a pair says card 6 "puts affect into the explanation, so it breaks the rules": affect is a declared variable; it is in the checklist. What the Core rules out is affect as an argument of integration (Lesson 2), not affect in explanations of persistence.
 
-### conditional determinism
+### Independent application
 
-| | |
-|---|---|
-| **Teacher definition** | fixed inputs and parameters yield a unique F(t). |
-| **Student wording** | Fixed inputs and parameters yield a unique f(t). |
-| **Correct example** | A proposed attention variable, costed in falsifiability. |
-| **Non-example** | Closure described as the author being unwilling to improve the model. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for fixed inputs and parameters yield a unique F(t)." |
+Quote matching (alone, 6 minutes). The printout gives four sentences with their sources removed and a box of four sources: Core 1.0, Core 2.1, Core 3.4, Exploratory 3.6. Students match each, then answer: *Do the four agree about closure? Name one difference in what they say happens when a case does not fit.*
 
+Expected answer: (a) "fully defined by this declared variable set…" → Core 2.1; (b) "rather than from unspecified latent stages" → Core 1.0; (c) "It does not extend beyond the declared variables…" → Core 3.4; (d) "no additional undeclared variables are introduced to cover such cases" → Exploratory 3.6. They agree that nothing is added. Difference: Core 3.4 says the framework's "explanatory reach becomes limited"; the Exploratory Edition says the loop's "dynamics degrade". The Core speaks about what the framework can explain; the Exploratory sentence speaks about the loop itself. Either difference noticed with the right sections earns full credit.
 
-Do not introduce terminology from later grades. Operationalisation as a formal requirement, the three rival accounts.
+## Discussion (8 minutes)
 
-## Materials and preparation
+1. *A classmate says: "Closure is just TFL refusing to admit it is incomplete." Is that what the Core says?*
+   *Expected reasoning:* Strong answer: the Core admits limits openly; Core 3.4 says reach becomes limited where its conditions fall away, and Core 5.4 lists many things TFL does not explain. Closure is a decision about what the model uses, stated alongside its limits. Common wrong answer: "Yes, it refuses to add anything, so it pretends to explain everything." Respond: find the sentence in Core 3.4 that says what happens when a case does not fit. It does not claim to explain such cases.
 
-**Teacher materials.** Lab books; Whiteboard access; Printed weight-case tables; A timer.
+2. *Card 2 used the belief prior. Why is the belief prior on the checklist when it is not one of the five declared variables?*
+   *Expected reasoning:* Strong answer: Core 2.1 says the model is defined by the declared variable set "together with a belief-based prior constraint"; Core 3.4 lists "belief-based prior constraint" among what it does not extend beyond. It is part of the closed set, but as a cross-cycle constraint, not a momentary variable. Common wrong answer: "It is a sixth variable, Belief at time t." Respond: Core 2.1's table calls it a "Cross-cycle constraint, not a momentary variable"; it has no symbol with (t).
 
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
+3. *Card 3 and card 5 both fail. Are they failing in the same way?*
+   *Expected reasoning:* No. Card 5 adds a quantity (a variable). Card 3 adds a process (a stage). Both are ruled out, by different phrases: "no additional undeclared variables" (Exploratory 3.6) and "unspecified latent stages" (Core 1.0). Common wrong answer: "They are both just made up." Respond: the verdict is right but the distinction is missing; which one would add a new number to a cycle, and which one a new step?
 
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
+## Exit and Close (4 minutes)
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+**Exit ticket**
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+1. Write the six items on the closure checklist.
+2. *A cold wind made the horn harder to hear.* Inside closure or not? Name the checklist item.
+3. Finish the sentence: "Variable closure does not mean that ___; it means that ___."
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+**Answers**
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+1. `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, the belief prior.
+2. Inside: the wind changes what sensory evidence is available, so it is part of `Input(t)`.
+3. "…that nothing else exists / that other factors are unreal; it means that TFL explains with its declared variables and the belief prior only, adding no undeclared variables or latent stages." Accept any wording that contrasts the world with the model's explanatory resources.
 
-## Student printout
+Close: "Card 1 and the wind both turned out to be inside, because they could be written in the model's own terms. Next lesson we test harder factors: some can be written in the model's terms, some only partly, and one cannot."
 
-**File.** `Printouts/Lesson_09_Printout.md`
+Hand out the Quarter 2 project ([Q2 Project](Project/Q2_Project.md)) and point out the suggested schedule on its first page. Part D (absorption) can be started after Lesson 10.
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+## Support and extension
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+**Support.** Give students who struggle with the checking table a strip with the six checklist items and their Core 2.1 role words (integration input ×3, persistence control, output, cross-cycle constraint); they lay each card on the strip and look for a match. For card 3, ask the single question: "Is this a number in the cycle, or a separate process running alongside?"
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+**Extension.** Core 2.1 lists five declared variables and the belief prior; the Core Abstract lists "sensory input, memory retrieval, predictive simulation, affective persistence, and integrated state formation". Ask: are these the same list? Students should notice the Abstract names processes (retrieval, persistence, formation) rather than variables, and omits the belief prior in that sentence. Then ask whether that omission changes what closure allows. (It does not: Core 2.1 and 3.4 state closure in full and include the belief prior; an abstract is a summary.)
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+## Homework notes
 
-**Collected.** Yes, at the end of the session.
+The homework ([Homework](Homework/Lesson_09_Homework.md)) uses a new invented case: Ottar at the Scarth Moor trailhead, expecting rain.
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next time: why the framework refuses to add variables."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Ask them to propose a sixth variable that would improve the model. Write every suggestion up."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That closure is a stated trade with a cost.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Variable closure restricts inference to the declared set. You just saw that when ask them to propose a sixth variable that would improve the model.
-> Last time we said: Next time: why the framework refuses to add variables. This is the next part of that.
-> It matters because f(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t) — and one variable is missing from it"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** integration function, integration weights, conditional determinism.
-
-**What students must not infer.** Whether the trade is worth making.
-
-### 4. Worked example
-
-**The example.** A proposed attention variable, costed in falsifiability.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A proposed attention variable, costed in falsifiability. — which demonstrates that closure is a stated trade with a cost.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the trade is worth making.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A proposed motivation variable, partly absorbable into E(t). Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Closure described as the author being unwilling to improve the model. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Analyse four proposed variables for absorption and cost.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That closure is a stated trade with a cost.
-- *Not licensed.* Whether the trade is worth making.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That closure is a stated trade with a cost.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That closure is a stated trade with a cost.
-- *Not licensed.* Whether the trade is worth making.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Variable closure restricts inference to the declared set`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Nobody possesses a w2. Using them requires measurement.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Closure trades explanatory reach for the ability to be wrong."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "The weights are real numbers in my head"
-
-**What the student says or does.** The weights are real numbers in my head — usually while otherwise engaging well.
-
-**Why it is understandable.** Students take the notation literally.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** They are model parameters requiring empirical estimation.
-
-**Say this.** "Nobody possesses a w2. Using them requires measurement."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "A high-w3 description is a description of a person"
-
-**What the student says or does.** A high-w3 description is a description of a person — usually while otherwise engaging well.
-
-**Why it is understandable.** Weight cases read like personality types.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the framing every single time weight cases appear.
-
-**Say this.** "That is a structural description, not a person and not a diagnosis."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Closure is arbitrary strictness"
-
-**What the student says or does.** Closure is arbitrary strictness — usually while otherwise engaging well.
-
-**Why it is understandable.** Refusing obviously relevant variables looks stubborn.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Run the cost argument.
-
-**Say this.** "A framework that explains any result explains nothing."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the relation on a desk card with each term labelled.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to propose a sixth variable and name what becomes unfalsifiable.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Operationalisation as a formal requirement, the three rival accounts.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Relation Review |
-| **Leads to** | Lesson 10 — The Absorption Exercise |
-
-**Transition in.** Lesson 8 established students consolidate the integration function. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students state the closure constraint and its cost. Lesson 10 assumes it and builds students test whether a proposed variable can be absorbed.
+- **Task 1 (2 points).** Four explanations; verdicts: (a) the dark cloud bank in view → inside, `Input(t)`; (b) "a weather sense separate from memory and expectation that switches on in valleys" → adds a latent stage (it is described as a process that switches on and runs by itself); also accept "adds a variable" if the student's reason treats the weather sense as an extra quantity in each cycle rather than a process: the verdict must match the reason (quantity → variable; process → stage); (c) remembering last month's storm at the same trailhead → inside, `Minfo(t)`; (d) "trail spirits that bring rain" → adds a variable. Half a point each (verdict and named element both needed for the half point).
+- **Task 2 (1 point).** Quote: "these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages" → Core 1.0 (½ point); explanation (b) is the one this sentence rules out, because it is an extra unnamed processing step (½ point).
+- **Task 3 (1 point).** The statement *TFL says valleys have no effect on weather* misreads closure: closure limits what the model uses to explain, it says nothing about valleys or weather. Full point for naming the model/world difference.
+- **Task 4 (1 point).** Any rewrite that uses checklist items only and names the one doing the work, e.g. *A long-settled view, built over many walks, that dark cloud moving up a valley means rain soon shapes which memories and expectations come forward while the sky is ambiguous* → the belief prior, because it works across cycles as a constraint on retrieval and simulation (Core 2.1, 2.4), not as a separate step. Also accept a rewrite through `Minfo(t)` (remembered valley storms brought forward) plus `Sim(t)`. ½ for a closure-respecting rewrite, ½ for naming the item with a reason that distinguishes it from a stage.

@@ -1,39 +1,63 @@
-# Lesson 1 Activity Sheet: Before the Reveal - Record
+# Lesson 1 Printout — Guess Before We Look
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** Print the large mat once and the small mat once per pair. Cut out the cards. The child never reads or writes. The child points, places cards and speaks, and you write in the Adult notes box. Say the key idea exactly as written.
 
-## Before we start : ask this
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-What does the story say first? Show or say your first answer.
+Pip whispers into the Guess Jar while the Mystery Box is shut. Where does his guess go: BEFORE or AFTER?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"A guess is what a character says will happen, before anyone finds out. Before we find out, the guess goes here. After we find out, what happened goes here."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## The BEFORE/AFTER mat (print large once, small once per pair)
 
-## Do this together
+| BEFORE | AFTER |
+|---|---|
+| [Picture: a closed shoebox with its lid on] | [Picture: an open shoebox with its lid off beside it] |
+| (space for a cloud card) | (space for a frame card) |
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes.
+## Cards to cut out
 
-Before card: __________________  After card: __________________
+Cloud cards (guesses) each show a picture inside a white cloud outline. Frame cards (what happened) each show a picture inside a thick square frame.
 
-## Was it what you thought?
+| Cloud cards (guesses) | Frame cards (what happened) |
+|---|---|
+| [Picture: a round red ball inside a cloud] | [Picture: a wooden spoon inside a square frame] |
+| [Picture: a striped sock inside a cloud] | [Picture: a small red toy car inside a square frame] |
+| [Picture: a wooden block inside a cloud] | [Picture: a wooden block inside a square frame] |
+| [Picture: a woolly hat inside a cloud] | [Picture: a plastic cup inside a square frame] |
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+Baseline play check cards: [Picture: a toy teddy putting on a hat] · [Picture: the same teddy going out of a door]
 
-## Tell somebody
+## Worked example
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Hidden: wooden spoon. Pip's guess: "A ball!" → ball cloud card in BEFORE. Lid off: spoon → spoon frame card in AFTER.
+Non-example: Gus puts the spoon frame card in BEFORE while the lid is still shut. Nobody has found out yet.
 
-## Say it back
+## Practice
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Hidden: toy car. Pip's guess: "A sock!" One child places the sock cloud card, then, once the lid is off, another places the car frame card.
+
+## On your own
+
+Pairs, small mat. Hidden: block. Pip's guess: "A block!" Block cloud card in BEFORE; once the lid is off, block frame card in AFTER. The cloud card stays in BEFORE even though Pip was right.
+
+## Exit ticket
+
+Hidden: plastic cup. Gus whispers "A hat!" → the child points to BEFORE. Lid off: cup → the child points to AFTER.
+
+## Adult notes
+
+| Pair / child | Cloud card in BEFORE without help | Frame card in AFTER only after the lid was off | Kept the cloud card in BEFORE when Pip was right | What the child said or did |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+
+Baseline play check (unscored, planning only): (a) waits for "Ready, look!" yes / not yet · (b) points to the hat card first yes / not yet · (c) copies two claps yes / not yet.

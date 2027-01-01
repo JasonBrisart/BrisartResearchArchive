@@ -1,228 +1,92 @@
-# Session 7 Student Printout — Is Self-Report Adequate At All
+# Session 7 Printout — What Report Cannot Carry
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Copy the Exploratory sentence about felt experience and the Core sentence that excludes consciousness.
 
----
+Exploratory Abstract: ______________________________________________
 
-## Today's question
+Core 5.4: ______________________________________________
 
-**Is Self-Report Adequate At All: students assess the limits of report-based measurement?**
+**Source tension 5, side by side**
 
-## What I think before the session
+| Exploratory Abstract | Exploratory 5.0 | Core 5.4 |
+|---|---|---|
+| "TFL treats this recursive integration as the generative substrate of felt experience itself." | "It does not explain why awareness exists or how subjectivity arises" | "It does not explain what consciousness is, why awareness exists, or how subjectivity arises" |
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own. The framework becomes easier to read when subjective report, ambiguity-sensitive behavior, and some correlate of affective intensity can be considered together, even though no single observational arrangement is fixed here."
 
-____________________________________________________________
+- **triangulation** — considering subjective report, ambiguity-sensitive behaviour and a correlate of affective intensity together, as Core 5.2 describes, instead of resting a conclusion on any one.
 
-____________________________________________________________
+Core 5.4: TFL is "a local mechanistic framework describing short-timescale recursive integration". Report comes after the events it describes; report cannot resolve a short-timescale process on its own.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Core 2.2, within each cycle: "sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state."
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "A scorer who knows the hypothesis is not a scorer."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A content hypothesis report can carry.
-
-| Step | What I write |
+| Bin | What the hypothesis cannot do without |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A. Report can help | a report record of content (sealed, coded) is the main evidence |
+| B. Needs ambiguity-sensitive behaviour | choices or responses on ambiguous input |
+| C. Needs an intensity correlate | some record of affective intensity, separate from the content record |
+| D. Outside the Core's account | nothing inside TFL addresses it, so no measurement can test TFL on it |
 
-Why this is a valid example:
+If a hypothesis is inside the account but no record in the design is fine-grained enough to reach it, say so instead of forcing it into a bin.
 
-____________________________________________________________
+## The eight Marsh Gate hypothesis cards
 
-## Guided practice
+1. Participants can say what they expected at the grey screen.
+2. On ambiguous clips, choices drift toward the active simulation.
+3. Higher intensity at encoding keeps the content active across more probes.
+4. Within one cycle, intensity is registered before the simulation is formed.
+5. The loop is what makes the clip feel like anything at all.
+6. Participants who name the bus at the grey screen name it again at a later probe.
+7. When a clip ends ambiguously, participants who expected the cyclist to stop choose the "stop" ending more often on a forced choice.
+8. Clips with a sudden horn keep the expected content recurring longer than the same clips without the horn, beyond what a general arousal measure shows.
 
-### Example one
+## Worked example
 
-The case: A timing hypothesis report cannot carry.
+**Card 1** → A: a sealed, coded report gives exactly this ("may help clarify active content").
+**Card 2** → B: only the choice on the ambiguous ending shows the drift; report identifies the simulation it drifts toward.
 
-What was there before: ____________________________________________________________
+**Non-example.** Card 5 → A, "ask participants what the clip felt like". Wrong: the hypothesis is about why there is felt experience at all; Core 5.4 places that outside the account. Bin D.
 
-What happened: ____________________________________________________________
+## Practice
 
-How they relate: ____________________________________________________________
+"Without ______, this hypothesis cannot be tested, because ______."
 
-### Example two — this one is different
+| Card | Bin | Reason |
+|---|---|---|
+| 3 | | |
+| 6 | | |
+| 7 | | |
+| 8 | | |
 
-The case: A reaction-time complement proposed with no assumptions named.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+(a) Card 4 — bin, or why it fits no bin:
 
-What is missing:
+______________________________________________________________
 
-____________________________________________________________
+(b) Card 5 — bin; Core 5.4 phrase; why the Exploratory Abstract sentence does not bring it back:
 
-What would have to change for it to count:
+______________________________________________________________
 
-____________________________________________________________
+(c) Triangulation plan for Card 3
 
-## My own work
-
-**Instructions.** Identify which of their hypotheses report can and cannot carry, and propose one complement.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Record | What exactly | When | By whom |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Report | | | |
+| Ambiguity-sensitive behaviour | | | |
+| Intensity correlate | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Pattern across the three that would fit Card 3: ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Report of content is not report of mechanism. But report is slow."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 7 | Student Printout
+1. Bin, with reason: "Participants who expected the bus to pull out press the 'bus moves' key faster on a later ambiguous frame."
+2. Copy the Core 5.4 phrase that places "the loop explains why there is something it is like to watch the clip" outside the account.
+3. One sentence: what does triangulation add that a perfect report would not?

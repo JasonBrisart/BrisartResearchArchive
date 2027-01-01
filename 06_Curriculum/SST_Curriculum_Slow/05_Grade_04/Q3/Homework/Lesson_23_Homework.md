@@ -1,37 +1,38 @@
-# Lesson 23 Homework: Sampling External Feedback - Integrate
+# Lesson 23 Homework — The Library Returns
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
 
-## 1. Recall *(1 point)*
+**Counting rule (classroom convention):** "Count matches out of comparable rows. Not-enough-information rows are listed but left out of the 'out of' number."
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mr Bexley runs the school library. Each Friday he writes a card. It says how many books he expects back on Monday.
 
-## 2. The task *(2 points)*
+| Monday | Expected | Books returned |
+|---|---|---|
+| 1 | 15 | 15 |
+| 2 | 15 | 12 |
+| 3 | 15 | not recorded — the scanner was broken. Nobody counted. |
+| 4 | 20 | 20 |
+| 5 | 20 | 23 |
+| 6 | 20 | 18 |
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+You may label the rows in the margin first.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Count the labels (3 points)
 
-## 3. Explain it *(1 point)*
+| Match | Mismatch | Not enough information |
+|---|---|---|
+| | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — The "out of" sentence (2 points)
 
-## 4. Carry forward *(1 point)*
+How many rows matched, out of the comparable rows? Write it as a sentence.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+______________________________________________
 
-## How this is marked
+Why is Monday 3 left out of the "out of" number?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

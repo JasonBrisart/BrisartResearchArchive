@@ -1,214 +1,114 @@
-# Lesson 10 Student Printout — Where Belief Comes From
+# Lesson 10 Printout — A Prior Across Many Cycles
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Over nine years at Larkfield Lock, Marek Doyle has heard boats from the north sound a horn before the bend hundreds of times. This morning, in fog, he is waiting for the *Heron*.
 
----
+Cut out the cards. Sort them into two piles: ‘belongs to one moment’ and ‘spans many moments’.
 
-## Today's question
-
-**Where Belief Comes From: students trace a belief to its source?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Same input, different prior, different simulation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A belief traced to a repeated experience.
-
-| Step | What I write |
+| Card | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | a horn sounds beyond the willows (window 12) |
+| 2 | Marek's memory of the *Kestrel* sounding its horn at the willows last Tuesday, brought forward in window 12 |
+| 3 | Sim A ‘the *Heron* will come round the bend next’, active in window 12 |
+| 4 | E(t) = 6 in window 12 |
+| 5 | the *Heron*'s arrival this morning: about 40 windows of the invented record |
+| 6 | ‘boats from the north always sound a horn before the bend’ |
 
-Why this is a valid example:
+One moment: ______________________  Many moments: ______________________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+A **cross-cycle constraint** is something that shapes many cycles without being an entry in any one of them (Core 2.1 table: "Cross-cycle constraint, not a momentary variable").
 
-### Example one
+- The five declared variables, Input(t), Minfo(t), Sim(t), E(t) and F(t), each take a value in a window.
+- The belief prior takes no value in any window. Core 2.4: "It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined."
+- A memory about something long ago is still a window entry: it is brought forward in a window.
 
-The case: A belief with a stated condition that would change it.
+Windows are numbered 1, 2, 3 …. Neither edition gives a window length, and this course uses none. E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. The belief prior is written once above a record, never as a column. (All three are classroom conventions, not manuscript values.)
 
-What was there before: ____________________________________________________________
+## Worked example — the timeline
 
-What happened: ____________________________________________________________
+| Level | What lives here | Marek's cards |
+|---|---|---|
+| Window | the entries of one window: Input(t), Minfo(t), Sim(t), E(t), F(t) | 1 (Input(t)), 2 (Minfo(t), brought forward in window 12), 3 (Sim(t)), 4 (E(t)) |
+| Episode | a run of windows about one event | 5 (the *Heron*'s arrival, about 40 windows) |
+| Weeks and years | what holds across many episodes | 6 (the belief prior, built over nine years; written once above the record) |
 
-How they relate: ____________________________________________________________
+**Not like this:** a timeline with the prior on the episode band, labelled ‘the prior lasts as long as the *Heron*'s arrival’. The prior was there before this episode and is still there after it; it shapes every northern boat's arrival.
 
-### Example two — this one is different
+## Practice (with your partner) — what does each edition say?
 
-The case: A belief treated as something the student simply has.
+**Sort rule** (classroom rule): **Core says** if the Core states it (whether or not the Exploratory Edition also does) · **only the Exploratory Edition claims** if only that edition states it · **neither** otherwise.
 
-Is this an example of today's idea?    YES  /  NO
+**Source box.** Every statement below that either edition makes is made in one of these passages.
 
-What is missing:
+1. Core 2.1 (Belief prior bullet): "a stabilized, affectively reinforced constraint on retrieval and simulation under ambiguity, operating across cycles rather than within any single one."
+2. Core 2.1 (first table, Belief prior row, Role): "Cross-cycle constraint, not a momentary variable"
+3. Core 2.4: "Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined."
+4. Core 2.5 (the integration relation): `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`
+5. Core 4.2 (third bullet): "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+6. Exploratory 2.5: "Belief is not a momentary signal computed fresh on every cycle; it is a stabilized, affectively reinforced constraint that operates across cycles rather than within any single one of them. Once a belief has become durable enough, it biases which memories are reinstated as Minfo(t) and which possible simulations are treated as plausible when Sim(t) is generated under ambiguous input. Belief does not add a sixth variable to the integration function — it conditions how the existing variables are populated, in the same way a lens does not appear inside a photograph but determines what the photograph can show. This is why two systems facing the same ambiguous input integrate that input into markedly different simulations."
+7. Exploratory 4.2: "This produces a recursive, self-confirming dynamic: belief shapes perception, and perception reaffirms belief, cycle after cycle, until belief-congruent simulations come to dominate the loop's ongoing content almost entirely, regardless of how proportionate that dominance is to the evidence actually available."
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Trace three of their own beliefs to a source and rate each one's stability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Statement | Core says / only the Exploratory Edition claims / neither | Deciding passage (section) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The belief prior operates across cycles rather than within any single one. | Core says | Core 2.1 (the Exploratory Edition also says it; the rule puts it under **Core says**) |
+| 2 | Belief shapes perception, and perception reaffirms belief, cycle after cycle. | only the Exploratory Edition claims | Exploratory 4.2 |
+| 3 | A belief prior changes after exactly three contradictions. | | |
+| 4 | Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. | | |
+| 5 | The belief prior is recomputed in every window. | | |
+| 6 | A belief prior works the way a lens does: it is not inside the photograph, but it decides what the photograph can show. | | |
+| 7 | The belief prior is one of the inputs to integration. | | |
+| 8 | A stronger prior is expected to keep interpretation steady against mild contradiction. | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Frame: *The closest passage is ___ (section). It does / does not state this. So: ___.*
 
-____________________________________________________________
+## On your own — Pim's record
 
-____________________________________________________________
+Pim Castell, a fictional classmate, made this model of Marek's morning:
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Window | Input(t) | Sim(t) | Match | Belief | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | an engine note from the north | A | agrees | 8 | 5 |
+| 2 | a horn beyond the willows | A | agrees | 9 | 6 |
+| 3 | a dark shape at the bend in fog | A | unclear | 7 | 6 |
+| 4 | the *Heron*'s bow appears at the bend | A | agrees | 9 | 3 |
 
-____________________________________________________________
+Pim's note: ‘Marek's belief dropped to 7 in window 3 because the shape was unclear, then went back up to 9.’
 
-### My work is complete when
+1. Name the error in the record, and quote the Core 2.1 table phrase that rules it out.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________________
 
-## Compare with a partner
+______________________________________________________________________
 
-My partner's idea:
+2. Write the correct header row, and say where Marek's prior goes instead.
 
-____________________________________________________________
+______________________________________________________________________
 
-The strongest difference between our answers:
+______________________________________________________________________
 
-____________________________________________________________
+3. Use the timeline to explain why Pim's note cannot be about the belief prior. Then name two things in window 3 that *can* differ from window 2.
 
-One question we still have:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the course's definition of a cross-cycle constraint.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. Place each on the timeline (window / episode / weeks and years):
+   (a) E(t) = 4 in window 7: ____________
+   (b) the belief prior ‘the post-office queue is always long on Mondays’: ____________
+   (c) one Monday's wait in the queue, about 30 windows: ____________
 
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Beliefs are built too. They are just built slower."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 10 | Student Printout
+3. Core says, only the Exploratory Edition claims, or neither? ‘The belief prior is a sixth variable that takes a new value each window.’ ____________ Section: ______

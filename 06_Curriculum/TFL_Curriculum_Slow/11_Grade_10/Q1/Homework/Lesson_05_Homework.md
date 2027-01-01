@@ -1,79 +1,24 @@
-# Lesson 5 Homework — The Mediation Defence
+# Lesson 5 Homework — Within or Across?
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 5 — The Mediation Defence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Marrow Bay Lab** (invented; results invented). Same design as Tiller Lab: three showings of an ambiguous display, an expectation introduced for the first time just before cycle 1, no warm-up blocks, affective intensity recorded separately. Shift score 0–10. A gap of 1.0 or more counts as a difference (classroom convention).
 
-Name: ______________________   Date set: ________   Due: ________
+| Pattern | Cycle 1 high / low | Cycle 2 high / low | Cycle 3 high / low |
+|---|---|---|---|
+| P | 3.1 / 3.0 | 3.0 / 3.1 | 3.2 / 3.0 |
+| Q | 6.0 / 3.5 | 6.1 / 3.4 | 6.0 / 3.6 |
+| R | 3.0 / 3.0 | 4.5 / 3.0 | 5.0 / 3.1 |
 
----
+## Task 1 — Which claim is at stake? (2 points)
 
-## 1. Recall *(1 point)*
+For Patterns P and Q, say whether each counts against Core 2.3, against the Core 4.1 bias prediction, or neither. Show the gap you used.
 
-Write the sentence Lesson 5 ended on, from memory:
+## Task 2 — The consistent pattern (1 point)
 
-> "Either principled or a rescue. Specifying the evidence decides which."
+Say whether Pattern R is consistent with both claims, and at which cycle the gap first reaches 1.0.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Before the data (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Assess the defence against the unfalsifiability charge and state what would settle it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states what would settle it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Designing The Deciding Test**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name two things Marrow Bay Lab had to fix *before* reading its results for any pattern to count against Core 2.3, and say why each matters.

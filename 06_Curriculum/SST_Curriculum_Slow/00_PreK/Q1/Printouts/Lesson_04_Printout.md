@@ -1,39 +1,56 @@
-# Lesson 4 Activity Sheet: Before the Reveal - Transfer
+# Lesson 4 Printout — Same or Different?
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** Cut out each pair. Cloud card = Pip's guess, frame card = what Dot did. Place the cloud card in BEFORE before Dot replies, and the frame card in AFTER after she replies. Children show the hand signal on "1, 2, 3, show!"
 
-## Before we start : ask this
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-What does the story say first? Show or say your first answer.
+Pip guessed what Dot would do. Dot did something. Do the two cards show the same thing?
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+"Same: what happened shows the same thing as the guess. Different: what happened shows something else. Same: put your two hands together. Different: move your hands apart."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Hand signal pictures (stand on the mat edge)
 
-## Do this together
+[Picture: two hands pressed together, palms touching — SAME] · [Picture: two hands moving apart with small motion lines — DIFFERENT]
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes.
+## Worked example
 
-Before card: __________________  After card: __________________
+| Pair | Cloud card (Pip's guess) | Frame card (what happened) | Answer |
+|---|---|---|---|
+| 1 | [Picture: Dot handing over a bun] | [Picture: Dot handing over a bun] | Same |
+| 2 | [Picture: Dot ringing the stall bell] | [Picture: Dot waving a wing] | Different |
 
-## Was it what you thought?
+Non-example: Gus says pair 2 is "same" because Dot is in both cards.
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## Practice
 
-## Tell somebody
+| Pair | Cloud card | Frame card | Answer |
+|---|---|---|---|
+| 3 | [Picture: Dot with speech lines: "Good morning!"] | [Picture: Dot with speech lines: "Good morning!"] | Same |
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own
 
-## Say it back
+| Pair | Cloud card | Frame card | Answer |
+|---|---|---|---|
+| 4 | [Picture: Dot putting a bun into a paper bag] | [Picture: Dot handing a bun over on a plate] | Different |
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## Exit ticket
+
+| Pair | Cloud card | Frame card | Answer |
+|---|---|---|---|
+| E1 | [Picture: Dot wiping the counter with a cloth] | [Picture: Dot wiping the counter with a cloth] | Same |
+| E2 | [Picture: Dot singing, musical notes] | [Picture: Dot whistling, a single wavy line from her beak] | Different |
+
+## Adult notes
+
+| Child | Pair 4 signal | E1 | E2 | Looked at the action, not just "Dot" | What the child said or did |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

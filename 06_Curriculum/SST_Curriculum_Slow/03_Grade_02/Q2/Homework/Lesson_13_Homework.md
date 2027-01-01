@@ -1,37 +1,34 @@
-# Lesson 13 Homework: Two Different Guesses - Audit
+# Lesson 13 Homework — The Boat Race and the Ferry
 
-**03_Grade_02** · Quarter 2 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+**Every-part rule (class rule):** It is a match only if every part of the guess happened. If one part did not happen, it is not a match, and we say which part.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**The boat race.** Benny the beaver guessed: "The winning boat will be blue and have a sail." Cora the crow guessed: "The winning boat will be red and have a sail." The winning boat was blue, with a sail.
 
-## 2. The task *(2 points)*
+## Task 1 — Mark each guess (2 points)
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Guesser | Circle one |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Benny | match · not a match |
+| Cora | match · not a match |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Name the part (1 point)
 
+Which part of Cora's guess did not match? Child says; the adult may write it.
+
+## Task 3 — Cora's ferry record (2 points)
+
+Every day Cora guesses: "The ferry will come at 4 and it will be full."
+
+| Day | What happened | Circle one |
+|---|---|---|
+| Monday | came at 4 · full | match · not a match |
+| Tuesday | came at 5 · full | match · not a match |
+| Wednesday | came at 4 · half empty | match · not a match |
+
+Cora's guess matched on ___ of 3 days.

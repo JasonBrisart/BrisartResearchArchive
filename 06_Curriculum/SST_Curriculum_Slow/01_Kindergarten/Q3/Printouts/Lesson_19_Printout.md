@@ -1,82 +1,62 @@
-# Lesson 19 Student Printout: Changing a Guess - Compare
+# Lesson 19 Printout — Counting Tries
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+> **For the adult.** The child does not read or write. You tell each try slowly; the child drops pebbles and points. Try cup (classroom convention): one pebble in the cup for each try; count the pebbles; a pebble that worked is set beside the cup. All pebbles = tries; pebbles in the cup = tries that did not work; pebble beside the cup = the try that worked. Use no more than 5 pebbles.
 
-## What I think before the lesson
+## New template — the try mat
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+A sheet with a large circle drawn on the left (stand the clear try cup on it) and a small square on the right marked with a star (the pebble for a try that worked goes here).
 
-## Words I need today
+[ ◯ try cup ]            [ ★ worked ]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Rosa's two clouds
 
-## Follow-along notes
+- **Picture A:** a cup. **Picture B:** a plate. Two pink clouds.
+- "Rosa's first guess was a cup. Her new guess was a plate. Which goes in row 1?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "A **try** is one go at doing something. One pebble for every go — even if it does not work."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Momo's kite
 
-## Guided practice
+| Try | Picture | What happened | Pebble |
+|---|---|---|---|
+| 1 | Momo running; kite on the ground | fell | in the cup |
+| 2 | Momo running faster; kite on the ground | fell | in the cup |
+| 3 | Momo standing still, hair blowing; kite high in the air | flew | beside the cup ★ |
 
+3 tries · 2 did not work · try 3 worked · different: Momo waited for the wind.
 
+## Practice — Pip and the snack-stand jar (together)
 
-### Example one
+| Try | Picture | What happened | Pebble |
+|---|---|---|---|
+| 1 | Pip twisting the lid, arrow pointing one way | stuck | [ ] |
+| 2 | Pip twisting the lid, arrow pointing the other way; lid off | came off | [ ] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Tavi's sand tower
 
-### Example two : this one is different
+| Try | Picture | What happened | Pebble |
+|---|---|---|---|
+| 1 | Tavi with dry sand; a fallen heap | fell | [ ] |
+| 2 | Tavi with dry sand again; a fallen heap | fell | [ ] |
+| 3 | Tavi pouring a little water; a fallen heap | fell | [ ] |
+| 4 | Tavi with dark wet sand; a tall tower standing | stood | [ ] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Exit ticket — the snack-stand bell
 
-## My own work
+| Try | Picture | What happened |
+|---|---|---|
+| 1 | Rosa tapping the bell lightly; no sound lines | no sound |
+| 2 | Rosa tapping hard; sound lines around the bell | *ding* |
 
-Draw the first guess, the new clue, and the next guess in order. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+"How many tries? Which try worked?"
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Sand tower: total pebbles ____ in cup ____ beside ____ said what was different ____
+> Exit ticket: tries ____ which worked ____
+> What the child said: ________________________________

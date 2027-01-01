@@ -1,37 +1,28 @@
-# Lesson 10 Homework: Match, Mismatch, or Insufficient Information - Explain
+# Lesson 10 Homework — The Clocktower Toy Shop
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## 1. Recall *(1 point)*
+Mr Tock the weasel runs the Clocktower Toy Shop. On Saturday at 2:55 pm, before Mrs Wimble the koala came in, he wrote five cards about her visit.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Mark four pairs (4 points)
 
-## 2. The task *(2 points)*
+Write ✓, ✗ or ? (1 point each).
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+| Mr Tock's card | Record | Mark |
+|---|---|---|
+| 1. "Mrs Wimble will wind up the clockwork train." | "3:05 Mrs Wimble wound up the clockwork train." | |
+| 2. "Mrs Wimble will buy the red yo-yo." | "3:20 Mrs Wimble looked at the red yo-yo and put it back. She bought nothing." | |
+| 4. "Mrs Wimble will ask the price of the puppet." | "3:15 Mrs Wimble asked, 'How much is the puppet?'" | |
+| 5. "Mrs Wimble will stay until the clock chimes at 3:30." | "3:25 Mrs Wimble left the shop." | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Mark and explain (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Mr Tock's card | Record |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 3. "Mrs Wimble will laugh at the jack-in-the-box." | "3:10 Mrs Wimble opened the jack-in-the-box. What she did next is not written." |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Mark: ______  I gave this mark because ________________________________________

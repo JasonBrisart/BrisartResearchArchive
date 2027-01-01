@@ -1,37 +1,30 @@
-# Lesson 15 Homework: Avoid Reconstructing the Prediction Afterward - Integrate
+# Lesson 15 Homework — Penny at the Post Office
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Penny is an invented greeter robot at the invented Orchard Street Post Office. Before each customer arrives, Penny's program writes an expected warmth score. A volunteer, Mr Fenn, keeps the ledger.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Repaired warmth scale** (classroom convention, not a value from the manuscript): 1 walks past without stopping · 2 stops, looks, no words · 3 says at least one word back · 4 smiles and chats briefly · 5 laughs, asks a question and stays over a minute.
 
-## 1. Recall *(1 point)*
+| Round | Visit time | Context | Expected (written at) | Confidence | Observed description | Score | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | 9:05 | one adult | 3 (9:04) | likely | smiles and chats with Penny about the rain for about 15 seconds | 4 | |
+| 2 | 9:14 | one adult | 2 (9:13) | unsure | says "Morning!" back and goes to the counter | 1 | |
+| 3 | 9:22 | two adults | 4 (9:21) | sure | stop, look at Penny, no words | 2 | |
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (3 points)
 
-## 2. The task *(2 points)*
+One score does not match its description. Find it and write the correction properly, as Mr Fenn would on 20 November.
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Row: ___
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Correction: ______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Mr Fenn's helper says: "Penny expected 4 in row 3 but it was a 2. Change the expected value to 2 so Penny looks better." What should Mr Fenn say, and why?
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

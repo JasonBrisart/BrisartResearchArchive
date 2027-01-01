@@ -1,79 +1,38 @@
-# Lesson 26 Homework — Estimating The Weights
+# Lesson 26 Homework — The Pelling Street Model
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 26 — Estimating The Weights · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Pelling Street model is an invented classroom model of the form F = wI·Input + wM·Minfo + wS·Sim (no constant term, 0–10 scales). Its weights are hidden; they are not the Convention 1 weights. Like every weighted sum in this course, it is a classroom convention, not a manuscript formula. Show your working.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (3 points)
 
----
+| Row | Input | Minfo | Sim | F |
+|---|---|---|---|---|
+| 1 | 5 | 0 | 0 | 3.0 |
+| 2 | 0 | 0 | 10 | 3.0 |
+| 3 | 2 | 10 | 0 | 2.2 |
 
-## 1. Recall *(1 point)*
+Find wI, wS and wM.
 
-Write the sentence Lesson 26 ended on, from memory:
+## Task 2 (1 point)
 
-> "Most designs cannot. Declaring that is the correct answer."
+A second Pelling Street dataset has Sim = 0 in every row:
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Row | Input | Minfo | Sim | F |
+|---|---|---|---|---|
+| 1 | 4 | 2 | 0 | 2.6 |
+| 2 | 0 | 6 | 0 | 0.6 |
 
-____________________________________________________________
+Which weights can this dataset recover, and which can it not? Why?
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Two more rows from the same model:
 
-Write an estimation feasibility statement naming which claims survive without the weights.
+| Row | Input | Minfo | Sim | E | F |
+|---|---|---|---|---|---|
+| 1 | 4 | 4 | 2 | 2 | 3.4 |
+| 2 | 4 | 4 | 2 | 8 | 3.4 |
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states honestly whether estimation is feasible
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Resolution And Claim Scale**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+What weight do these rows give E? Can rows like these confirm what Core 2.3 says about affect? Explain in one or two sentences.

@@ -1,79 +1,30 @@
-# Lesson 20 Homework — Running The Investigation
+# Lesson 20 Homework — Team Curlew's Record
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 20 — Running The Investigation · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+Team Curlew (invented) ran the Gate Box in a class session from 10:00 to 10:30. Their protocol alternates start 6 and start 9, counts the roll on which E first falls below 4, and asks for a clock time and every face for each run.
 
----
+| Run | Time | Start | Faces in order | E after each roll | Count | Note |
+|---|---|---|---|---|---|---|
+| 1 | 10:02 | 6 | 1, 5 | 5, 3 | 2 | |
+| 2 | 10:03 | 9 | 2, 4, 6, 1, 5, 3 | 8, 6, 7, 6, 4, 3 | 6 | |
+| 3 | 10:04 | 6 | 3, 3, 4 | 5, 4, 2 | 2 | |
+| 4 | 10:05 | 9 | 5, 1, 4, 1 | 7, 6, 4, 3 | 4 | |
+| 5 | | 6 | | | 3 | |
+| 6 | 10:07 | 9 | 1, 2, 6, 5, 3, 4 | 8, 7, 8, 6, 5, 3 | 6 | |
+| 7 | 10:08 | 6 | 6, 4, 2, 5 | 7, 5, 4, 2 | 4 | |
+| 8 | 16:40 | 9 | 3, 6, 1, 5, 2, 4 | 8, 9, 8, 6, 5, 3 | 6 | |
 
-## 1. Recall *(1 point)*
+## Task 1 — Signs of filling in afterwards (2 points)
 
-Write the sentence Lesson 20 ended on, from memory:
+Two runs show signs that they were not written while the work happened. Name each run and the sign. One point each.
 
-> "Recorded as you go is the only kind that counts."
+## Task 2 — Make a proper correction (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+One count in the record is wrong, although the entry was written at the time. Find it and give the right count (1 point), and show how the correction should appear in the record (1 point).
 
-____________________________________________________________
+## Task 3 — Repair a line (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Execute the investigation and produce a contemporaneous record.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has a dated, contemporaneous record
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Reporting The Result**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Team Curlew's runner logged: "Protocol says 'record the time'. Time of what — when the run starts or when it ends?" Write the repaired protocol line.

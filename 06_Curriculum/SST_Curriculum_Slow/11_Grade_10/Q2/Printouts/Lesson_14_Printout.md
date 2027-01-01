@@ -1,83 +1,83 @@
-# Lesson 14 Student Printout: Carrying a Revised Expectation Forward - Repair
+# Lesson 14 Printout — Two Rules, One Record
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+| Round | ε_t | ΔS_t | intensity |
+|---|---|---|---|
+| 1 | 2 | 0.4 | L |
+| 2 | −3 | −0.6 | L |
+| 3 | 1 | 0.2 | L |
+| 4 | 4 | 2.4 | H |
+| 5 | −2 | −1.2 | H |
+| 6 | −5 | −3.0 | H |
 
-## What I think before the lesson
+Ratio for round 1: ______ Ratio for round 4: ______
+Your bet: fixed-α rule or intensity-weighted rule? Why? ______________________
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+- A rule **fits** a record when it predicts each round's recorded ΔS_t from that round's ε_t. With ratios: the α the rule gives a round equals the round's update ratio.
+- Fixed-α rule today: α = 0.4, the mean of the record's ratios (classroom convention for this lesson).
+- Intensity-weighted rule today: α_L = 0.2, α_H = 0.6 (convention C7; classroom convention, not a manuscript value).
+- miss = recorded ΔS − predicted ΔS.
+- Getting the average right is not the same as fitting each round.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Worked example
 
-## Follow-along notes
+| Round | ε_t | ΔS_t | intensity | ratio | Fixed: predicted ΔS | miss | Intensity rule: α | predicted ΔS | miss |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 0.4 | L | 0.2 | 0.8 | −0.4 | 0.2 | 0.4 | 0 |
+| 2 | −3 | −0.6 | L | 0.2 | −1.2 | 0.6 | 0.2 | −0.6 | 0 |
+| 3 | 1 | 0.2 | L | 0.2 | 0.4 | −0.2 | 0.2 | 0.2 | 0 |
+| 4 | 4 | 2.4 | H | 0.6 | 1.6 | 0.8 | 0.6 | 2.4 | 0 |
+| 5 | −2 | −1.2 | H | 0.6 | −0.8 | −0.4 | 0.6 | −1.2 | 0 |
+| 6 | −5 | −3.0 | H | 0.6 | −2.0 | −1.0 | 0.6 | −3.0 | 0 |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Total size of the fixed-α rule's misses: 3.4. The intensity-weighted rule misses nothing.
 
-## Worked example : we do this together
+## Practice
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**New information:** rounds 1–3 were remarks from a fellow player (peer); rounds 4–6 came from the conductor.
 
-## Guided practice
+Source rule (classroom model): α = 0.2 for a peer, 0.6 for the conductor.
 
+| Round | source | α | predicted ΔS | recorded ΔS |
+|---|---|---|---|---|
+| 1 | peer | | | 0.4 |
+| 2 | peer | | | −0.6 |
+| 3 | peer | | | 0.2 |
+| 4 | conductor | | | 2.4 |
+| 5 | conductor | | | −1.2 |
+| 6 | conductor | | | −3.0 |
 
+Which rule fits better, intensity or source? ______
+What would a round have to look like to tell them apart? ______
+How many such rounds does this record contain? ______
 
-### Example one
+Frame: *Both rules fit because in every round, intensity H goes with ______ and intensity L goes with ______. A round that could tell them apart would be ______.*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+| Round | ε_t | ΔS_t | intensity | source | ratio |
+|---|---|---|---|---|---|
+| 1 | 3 | 0.6 | L | peer | |
+| 2 | −4 | −2.4 | H | conductor | |
+| 3 | 2 | 0.4 | L | peer | |
+| 4 | −1 | −0.6 | H | conductor | |
+| 5 | 5 | 3.0 | H | peer | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Round 5 predicted ΔS: intensity rule ______ source rule ______
+Which round is informative, and what does it suggest? How much should we trust it?
 
-## My own work
-
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Record: round 1 (ε 2, ΔS 1.2, H, conductor); round 2 (ε −3, ΔS −0.6, L, peer); round 3 (ε 4, ΔS 0.8, H, peer).
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Ratios: ______, ______, ______
+2. Which round can tell the intensity-weighted rule from the source rule, and which rule does it favour?
+   ______________________________________________

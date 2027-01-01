@@ -1,214 +1,93 @@
-# Lesson 24 Student Printout — The Chain Review
+# Lesson 24 Printout — A Chain In Pictures
+**Grade 4** · Carry Forward · **Quarter 3** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Look at panels 2 and 3 of "Rain at the Fernhill Fete". Something happened between them that nobody drew. What was it? How do you know?
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**The Chain Review: students consolidate the quarter's chain work?**
+- A picture strip is a story told in panels. Trace it the same way: one row per genuine moment, the same six columns.
+- **Our class rule (question mark):** "When the story does not say, write '? (the story does not say)'. A question mark in Notices, Remembers or Expects next is honest and earns full credit; it is never broken." No thought bubble or speech about the past? Remembers is "?".
+- **The gaps between panels can hide moments.** If a row's Handed on is not in the row above, look for a **clue** in the picture: something in a later panel that can only be there because something happened in the gap. Then insert the hidden moment as a "b" row (our class rule: repair by inserting).
 
-## What I think before the lesson
+## The strip: "Rain at the Fernhill Fete"
 
-Answer this **before** your teacher explains anything.
+Zara runs the tombola stall.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**carry forward** — the moment you just had becomes the start of the next.
-
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can follow a chain as far as it honestly goes."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A break correctly classified as missing inheritance.
-
-| Step | What I write |
+| Panel | What the picture shows |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Bright sun. Zara stands behind the tombola table. Rows of pink tickets are spread out on the table. A sign on the table: "Tombola — 50p a go". |
+| 2 | A large dark grey cloud over the fete field. Zara looks up at it. A thought bubble above her head shows a raindrop falling on a ticket. |
+| 3 | Rain falling. Zara holds a blue-checked tablecloth in both hands, about to throw it over the table. In the bottom corner of the table, three tickets have dark wet spots on them. |
+| 4 | The tablecloth covers the table. Rain bounces off it. Zara lifts one corner: the tickets underneath have no spots. |
+| 5 | The cloud has moved away and the sun is out. Puddles on the grass. Zara is folding the cloth back. |
+| 6 | Four people queue at the tombola table. The first holds out a coin. |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (panel 1) | ? (the story does not say) | bright sun; pink tickets spread out on the table; the sign "Tombola — 50p a go" | ? (the story does not say) | ? (the story does not say) | Sunny day, tickets all laid out — the tombola is ready. |
+| 2 (panel 2) | the tickets are laid out on the table | a large dark grey cloud over the field | ? (the story does not say) | rain will fall on the tickets (her thought bubble) | That dark cloud could rain on my tickets. |
 
-## Guided practice
+**Not honest:** Remembers in panel 2: "last year it rained at the fete too". No picture shows that. Write "? (the story does not say)".
 
-### Example one
+## Practice
 
-The case: A row with a wrong expectation correctly left unmarked.
+Panels 3–6. If row 3's Handed on fails the link test, look for the clue and glue in the 2b strip.
 
-What was there before: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 3 (panel 3) | | | | | |
+| 4 (panel 4) | | | | | |
+| 5 (panel 5) | | | | | |
+| 6 (panel 6) | | | | | |
 
-What happened: ____________________________________________________________
+Row strip to cut out and glue in:
 
-How they relate: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 2b (not drawn) | | | | | |
 
-### Example two — this one is different
+The clue: ______________________________________________________
 
-The case: Marking a row broken because its content was incorrect.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+**"Zara's Prize Box"**
 
-What is missing:
+| Panel | What the picture shows |
+|---|---|
+| 1 | Zara lifts a cardboard box full of teddy-bear prizes out of the boot of a car. |
+| 2 | Zara carries the box toward the tombola table. |
+| 3 | The box sits on the very edge of the table, a teddy's ear poking over the top. A gust of wind lifts one corner of the tablecloth, which flaps up against the box. |
+| 4 | Zara is on her knees on the grass, picking up teddies. The box lies on its side on the grass beside the table leg, and teddies are scattered on the grass. |
+| 5 | The box is back in the middle of the table with all the teddies inside. Zara puts a stone on the corner of the tablecloth. |
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (panel 1) | | | | | |
+| 2 (panel 2) | | | | | |
+| 3 (panel 3) | | | | | |
+| 4 (panel 4) | | | | | |
+| 5 (panel 5) | | | | | |
 
-What would have to change for it to count:
+The hidden row (write its number, then cut it out and glue it where it belongs):
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| ___b (not drawn) | | | | | |
 
-## My own work
-
-**Instructions.** Review with eight traces audited and classified.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The hidden moment is between panels ______ and ______. The clue: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. In a picture strip, when should you look for a hidden moment between two panels?
 
-____________________________________________________________
+______________________________________________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: the shape this has really been all along."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 24 | Student Printout
+2. No panel shows a thought bubble or speech about the past. What do you write in Remembers? ______________________

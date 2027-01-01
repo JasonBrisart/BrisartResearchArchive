@@ -1,108 +1,65 @@
-# Quarter 3 — Apply
+# Quarter 3 Guide — Confounds and the Audit
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **8 lessons of 50 minutes**
 
-**Grade 11** · Measurement and Rivals
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Quarter 2 ended with a design that contains every condition separating TFL from the three simpler accounts of Core 4.5. This quarter shows that such a design can still mislead, and how to catch it. Students find a confound and counterbalance it (Lesson 17), stratify a table in which intensity and ambiguity moved together (18), see a logbook of "notable" rounds distort a rate (19), and watch a gap shrink when coding goes blind (20). They then audit Ashcombe Lab's replication design from an assigned rival's side (21), answer that audit as the design's authors (22), diagnose why Calder Street and Ashcombe got different results (23), and defend an adjudicating design of their own to a panel (24). No new manuscript content is introduced; the new learning is design, read against Core 4.1, 4.5 and 4.6.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Confounds.md` | Lesson 17 — Confounds |
-| `Lesson_18_Intensity_And_Ambiguity.md` | Lesson 18 — Intensity And Ambiguity |
-| `Lesson_19_Selection_Effects.md` | Lesson 19 — Selection Effects |
-| `Lesson_20_The_Adversarial_Audit.md` | Lesson 20 — The Adversarial Audit |
-| `Lesson_21_Answering_The_Audit.md` | Lesson 21 — Answering The Audit |
-| `Lesson_22_Reconciling_Conflicting_Evidence.md` | Lesson 22 — Reconciling Conflicting Evidence |
-| `Lesson_23_The_Adjudicating_Design.md` | Lesson 23 — The Adjudicating Design |
-| `Lesson_24_The_Confound_Review.md` | Lesson 24 — The Confound Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [17 — What Else Changed?](Lesson_17_What_Else_Changed.md) | What else changed along with the stake, and how would we stop it mattering? | Confounds with mechanisms; counterbalancing checked by mean block position; hold constant versus counterbalance |
+| [18 — Within Each Level](Lesson_18_Within_Each_Level.md) | When intensity and ambiguity move together, how much of the gap is intensity's? | Stratified calculation; a gap that shrinks, one that survives (and, in homework, one that appears) |
+| [19 — The Logbook Problem](Lesson_19_The_Logbook_Problem.md) | Can the records someone chose to keep tell us what happened? | Three rates (full, kept, left out); selection that inflates and selection that hides; an inclusion rule fixed first |
+| [20 — Who Codes Knows Too Much](Lesson_20_Who_Codes_Knows_Too_Much.md) | Does it matter whether the coder knows the condition? | Unblinded versus blind codes of the same responses; agreement is not freedom from bias; a blinding procedure |
+| [21 — The Adversarial Audit](Lesson_21_The_Adversarial_Audit.md) | If you were on a rival's side, where would you attack this design? | Role-based audit of a written design with rule-card reasoning; the four-part audit point |
+| [22 — Answering the Audit](Lesson_22_Answering_The_Audit.md) | Which criticisms should change the design, and which can be answered as it stands? | Response log (accept and change / answer with reason / cannot yet answer) for the Ashcombe audit; then, alone, a fresh draft (the Fallowfield Ribbon Draw) with three points and revised lines traced to them |
+| [23 — Two Labs Disagree](Lesson_23_Two_Labs_Disagree.md) | Why did two studies of the same question get different results, and what would settle it? | Candidate explanations checked against data; the resolving observation and what each outcome would show |
+| [24 — The Adjudicating Design](Lesson_24_The_Adjudicating_Design.md) | Does your design give four different predictions in some prespecified condition, with confounds controlled? | Pairwise prediction-table check; designed familiarity; panel defence with role cards |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+## Assessments
+
+| Assessment | When | Length | Points | Paper |
 |---|---|---|---|---|
-| 17 | `Lesson_17_Confounds.md` | Confounds | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_Intensity_And_Ambiguity.md` | Intensity And Ambiguity | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_Selection_Effects.md` | Selection Effects | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_The_Adversarial_Audit.md` | The Adversarial Audit | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_Answering_The_Audit.md` | Answering The Audit | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_Reconciling_Conflicting_Evidence.md` | Reconciling Conflicting Evidence | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_The_Adjudicating_Design.md` | The Adjudicating Design | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Confound_Review.md` | The Confound Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
+| Quiz | After Lesson 20, in its own short period | 15 minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test | After Lesson 24, in its own period | 50 minutes | 46 | [Q3 Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Project: The Audit Report | Set in Lesson 17, due after Lesson 24 | about three to four pages | 25 | [Q3 Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework: one set per lesson, about 25 minutes, 5 points each; answers in each lesson's *Homework notes*.
 
-| Step | Do this | Open |
-|---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Confounds | `Lesson_17_Confounds.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: Intensity And Ambiguity | `Lesson_18_Intensity_And_Ambiguity.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: Selection Effects | `Lesson_19_Selection_Effects.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: The Adversarial Audit | `Lesson_20_The_Adversarial_Audit.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: Answering The Audit | `Lesson_21_Answering_The_Audit.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: Reconciling Conflicting Evidence | `Lesson_22_Reconciling_Conflicting_Evidence.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: The Adjudicating Design | `Lesson_23_The_Adjudicating_Design.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Confound Review | `Lesson_24_The_Confound_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+## Reading
 
+Teacher reading for the quarter (students meet these passages on the printouts):
+- **Core 4.1 Affective Salience and Persistent Thought** — the persistence prediction holds "while ambiguity is held constant" (Lessons 17, 18, 23), and the model "keeps content-specific recurrence distinct from generic autonomic activation" (Lesson 22, the side card).
+- **Core 4.5 Distinguishing Criteria** — the three simpler accounts (Lessons 21, 22, 24).
+- **Core 4.6 Scope of Empirical Specification** — "does not fix a single observational scheme, exclusion logic, or comparison procedure" (Lessons 17, 19, 22, 24); comparison with the three alternatives may not be dropped (Lesson 21).
+- **Core 3.4 Variable Closure and Boundary Conditions** — the "Simulation coding" row (Lesson 20).
+- **Core 5.2 Limits of Introspective Report** — report, behaviour and a correlate of intensity read together (Lessons 20, 22).
+- **Exploratory 3.7 Distinguishing the Loop from Simpler Accounts** — "not the operative explanation in that instance" (Lesson 21).
 
-## The pivot lesson of this quarter
+Classroom conventions used this quarter (label each wherever used): Convention 3 (Lantern stake mapping, extended in Lessons 21 and 24 and on the test and project to other tasks' stakes as stated there), 5 (high ambiguity at level 5 or more), 6 (80% coder agreement), 7 (persistence run, course rule), 8 (rule cards), 10 (little or no difference).
 
-**Lesson 21 — Answering The Audit.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+## Materials to prepare
 
-## Do not move on until
+- Lesson 17: one Q3 project sheet per student; assign rivals for the project in rotation (uncertainty-only, arousal-only, habit-based) and write each on the sheet.
+- Lesson 18: calculators.
+- Lesson 20: before printing, write *HIGH STAKE* in the "Condition" box on half the printouts and *LOW STAKE* on the other half.
+- Lesson 21: one role card per group (*uncertainty-only*, *arousal-only*, *habit-based*); groups of three to five.
+- Lesson 22: students bring their Lesson 21 printout (the Ashcombe design document) and audit tables.
+- Lesson 24: one set of four panel role cards and one set of five panel question cards per group (texts in the lesson).
+- Quiz and test: one copy per student; calculators allowed.
 
-- **Lesson 17:** every student addresses all seven rows with reasons
-- **Lesson 18:** every student produces an independent manipulation
-- **Lesson 19:** every student names a direction for the bias in their own logs
-- **Lesson 20:** every student receives three attacks, one per rival
-- **Lesson 21:** every student revises against at least two attacks
-- **Lesson 22:** every student names a resolving observation
-- **Lesson 23:** the four predictions differ from each other
-- **Lesson 24:** the class finds uncontrolled confounds in at least four designs
+## Printing
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 17 | mark most confounds not applicable | Require a written reason for each dismissal. |
-| 18 | vary them together and not notice | Trace the manipulation step by step with them. |
-| 19 | claim they logged everything | Ask what they did during a boring hour. Nothing is logged there. |
-| 20 | defend in real time | Enforce the rule: designers write during the attack and speak at the end. |
-| 21 | dismiss all three attacks | Require at least one substantive revision. |
-| 22 | discard the inconvenient result | Require both in the write-up. |
-| 23 | present four functionally identical predictions | Read them back aloud: those three say the same thing. |
-| 24 | dismiss confounds without reasons | Require a reason for every dismissal. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| Lesson | Print |
+|---|---|
+| 17 | Printout (one per student); project sheet (one per student) |
+| 18 | Printout |
+| 19 | Printout |
+| 20 | Printout (two labelled versions, half and half) |
+| 21 | Printout (includes the Ashcombe design document and rule cards); role cards |
+| 22 | Printout (includes the model audit points A1–A9) |
+| 23 | Printout |
+| 24 | Printout (includes Lockgate and the rule cards); role and question cards |
+| Every lesson | Homework sheet (one per student) |

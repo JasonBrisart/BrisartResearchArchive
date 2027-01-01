@@ -1,79 +1,29 @@
-# Lesson 1 Homework — Opening The Envelope
+# Lesson 1 Homework — The Cinema Queue
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 1 — Opening The Envelope · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dora is in the queue outside the Fernhill Picture House for the 6:30 film. Here are two versions of her story. Moment 2 is exactly the same in both.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Version A | Version B |
+|---|---|---|
+| Moment 1 | Dora reads the board by the door: "6:30 film — Sold out". | Dora reads the board by the door: "6:30 film — 12 seats left". |
+| Moment 2 (same) | The big glass door swings open. | The big glass door swings open. |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+In version A, what does Dora expect when the door opens?
 
-Write the sentence Lesson 1 ended on, from memory:
+______________________________________________________________
 
-> "Nothing starts from zero. That sentence is the whole year."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+In version B, what does Dora expect when the door opens?
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Which moment made the difference between the two expectations? Name the thing in it.
 
-Write one paragraph comparing the sealed answer with the real one.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has compared their sealed answer with the stated one
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **The Purple Elephant**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

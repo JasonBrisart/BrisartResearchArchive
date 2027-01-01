@@ -1,37 +1,39 @@
-# Lesson 11 Homework: Match, Mismatch, or Insufficient Information - Compare
+# Lesson 11 Homework — Picking Day at the Orchard
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Parts rule (classroom convention, not from SST):** "If an expectation has two parts joined by 'and', give each part its own mark."
 
-## 1. Recall *(1 point)*
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+It is picking day at Hillside Apple Orchard. Tansy the rabbit has come to pick apples. Farmer Russet the ram runs the orchard. At 8:00 Tansy wrote two cards.
 
-## 2. The task *(2 points)*
+## Task 1 — Card 1 (2 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Card 1: "Farmer Russet will give me a basket and show me the red-apple trees."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Record: "8:10 Farmer Russet gave Tansy a basket. He showed her the green-apple trees."
 
-## 3. Explain it *(1 point)*
+| Part | Part in Tansy's words | Mark |
+|---|---|---|
+| Part 1 | | |
+| Part 2 | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Card 2 (2 points)
 
-## 4. Carry forward *(1 point)*
+Card 2: "At lunch, Farmer Russet will ring the bell and bring apple juice."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Record: "12:00 Farmer Russet rang the bell. The notebook page about lunch drinks is torn."
 
-## How this is marked
+| Part | Part in Tansy's words | Mark |
+|---|---|---|
+| Part 1 | | |
+| Part 2 | | |
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Task 3 — Why two marks? (1 point)
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Why would one mark for Card 1 not be fair?
 
+____________________________________________________________________

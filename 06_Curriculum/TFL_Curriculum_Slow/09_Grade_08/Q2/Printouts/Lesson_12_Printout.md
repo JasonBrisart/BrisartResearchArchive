@@ -1,214 +1,159 @@
-# Lesson 12 Student Printout — Three Dynamics
+# Lesson 12 Printout — Three Regimes
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Hester Vale keeps Larkfield Clock Tower. Each afternoon she wonders whether the 3 o'clock chime will stick on the second stroke, as it sometimes has.
+> On **Monday** a note on the gear-room door said the lever had been replaced, and she stopped expecting the stick.
+> On **Wednesday** the oiler said the lever was free; she went on expecting the stick, on and off, and her unease stayed about level all afternoon.
+> On **Friday** notes and checks kept saying the lever was fine; each time she went back to expecting the stick, and her unease climbed.
 
----
+Give each afternoon a one- or two-word name: Monday ________ Wednesday ________ Friday ________
 
-## Today's question
+What would a record need to show, to tell Wednesday from Friday?
 
-**Three Dynamics: students classify system behaviour into the three dynamics?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+Core 3.1: "System behavior may take the form of rapid resolution, sustained recurrence, or escalation under unresolved contradiction. These regimes are defined by changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input."
 
-My first answer to today's question:
+The Core gives **no numbers**. To classify a record we use a card whose numbers are ours.
 
-____________________________________________________________
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "One lasts across cycles. One is inside a cycle."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Rapid resolution driven by low intensity and matching input.
-
-| Step | What I write |
+| Term | Definition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| regime | one of the three forms Core 3.1 says the system's behaviour may take: rapid resolution, sustained recurrence, or escalation under unresolved contradiction |
+| after-count | the number of windows after the first contradiction in which the original simulation is active |
+| rapid resolution | under the regime rule card, the original simulation is active in at most one window after the first contradiction |
+| sustained recurrence | under the regime rule card, the original simulation is active in three or more windows after the first contradiction, and the record does not meet the escalation conditions |
+| escalation | under the regime rule card, the original simulation is active in three or more windows after the first contradiction, input contradicts it again later, and E(t) in the last window is at least 2 higher than in the first contradiction window |
 
-Why this is a valid example:
+Three cautions: **only A counts** (never A′) · **regime is not outcome** (the outcome reads one window after one contradiction) · **"sustained recurrence" does not need a gap** under the card.
 
-____________________________________________________________
+**Conventions box** (each a classroom convention, not a manuscript value)
 
-## Guided practice
+| Convention | Wording |
+|---|---|
+| Windows | Windows are numbered 1, 2, 3 …. Neither edition gives a window length, and this course uses none. |
+| E(t) coding | E(t) is coded from 0 (no affective intensity) to 10 (very high). The manuscripts give no scale. |
+| Match marks | agrees · contradicts · unclear · — (no simulation is active, so nothing can be contradicted) |
+| Content codes | A = the original simulation · A′ = a changed version that answers the same question differently · B = a simulation that answers a different question · — = no simulation recorded |
+| Next-window outcome rule | After a contradiction, look at the next window only: the same content → kept; A′ → revised; no A or A′ → let go. |
 
-### Example one
+Hester's simulations: A ‘the 3 o'clock chime will stick on the second stroke’ · A′ ‘the 3 o'clock chime will stick on the third stroke’ · B ‘the pigeons will scatter from the belfry’.
 
-The case: Sustained recurrence driven by intensity above threshold with no resolving input.
+## Worked example — H1 and H2
 
-What was there before: ____________________________________________________________
+**H1**
 
-What happened: ____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | a grinding note from the gear train as the minute hand nears 3 | A | unclear | 6 |
+| 2 | a note on the gear-room door: ‘second-stroke lever replaced this morning’ | A | contradicts | 7 |
+| 3 | a dozen pigeons crowd the belfry ledge | B | unclear | 4 |
+| 4 | the hammer lifts for the first stroke; the pigeons burst off the ledge | B | agrees | 3 |
+| 5 | the chime finishes: three clean strokes | — | — | 3 |
+| 6 | the square below is quiet | — | — | 2 |
 
-How they relate: ____________________________________________________________
+| Step | H1 |
+|---|---|
+| R0 | contradicts appears (window 2): the card applies |
+| R1 | first contradiction: window 2; windows after: 3, 4, 5, 6 = 4, enough |
+| R2 | after-count: A in none of windows 3 to 6 = 0 |
+| R3 | 0 → **rapid resolution** |
 
-### Example two — this one is different
+(Outcome after window 2: window 3 shows B → let go. A different question.)
 
-The case: Escalation described as a property of a particular student.
+**H2**
 
-Is this an example of today's idea?    YES  /  NO
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the minute hand jerks as it climbs toward 3 | A | unclear | 5 |
+| 2 | the oiler calls up: ‘the second-stroke lever is greased and free’ | A | contradicts | 6 |
+| 3 | a faint scrape from the gear train | A | unclear | 6 |
+| 4 | a broom on the stairs; the gear room is silent | — | — | 5 |
+| 5 | the minute hand jerks again | A | unclear | 6 |
+| 6 | a rattle from the lever housing | A | unclear | 6 |
+| 7 | the gear train begins to whirr for the strike | A | unclear | 6 |
 
-What is missing:
+| Step | H2 |
+|---|---|
+| R0 | contradicts appears (window 2) |
+| R1 | first contradiction: window 2; windows after: 3 to 7 = 5, enough |
+| R2 | after-count: A in windows 3, 5, 6, 7 = 4 |
+| R5 | (a) rise = 6 − 6 = 0, not 2 or more; (b) no later contradiction → **sustained recurrence** |
 
-____________________________________________________________
+**Not like this:** ‘H2 is escalation: the chime simulation keeps coming back, so it is building up.’ Escalation needs a rise of 2 or more **and** a later contradiction. H2 has neither.
 
-What would have to change for it to count:
+## Practice (with your partner) — H3, partly completed
 
-____________________________________________________________
+**H3**
 
-## My own work
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the minute hand jerks toward 3 | A | unclear | 4 |
+| 2 | the oiler: ‘second-stroke lever greased this morning’ | A | contradicts | 5 |
+| 3 | a scrape from the gear train | A | unclear | 6 |
+| 4 | the tower logbook: no sticking recorded for six weeks | A | contradicts | 6 |
+| 5 | a rattle from the lever housing | A | unclear | 7 |
+| 6 | the clock engineer's text: ‘lever tested, runs free’ | A | contradicts | 7 |
+| 7 | the gear train begins to whirr for the strike | A | unclear | 8 |
 
-**Instructions.** Classify eight scenarios and state the driving condition for each.
+| Step | H3 |
+|---|---|
+| R0 | contradicts appears (window 2) |
+| R1 | first contradiction: window 2; windows after: 3 to 7 = 5, enough |
+| R2 | after-count: A in windows ____________ = ____ |
+| R5 | (a) rise = ____ − ____ = ____ ; (b) later contradiction in window(s) ________ → label: ________________ |
 
-Use your own material. Do not use my examples or your teacher's.
+## On your own — H4
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+**H4**
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | a grinding note from the gear train | A | unclear | 6 |
+| 2 | the engineer's note: ‘second-stroke lever replaced; third-stroke lever still worn’ | A | contradicts | 6 |
+| 3 | a click from the lever housing | A′ | unclear | 6 |
+| 4 | the gear train whirrs for the strike | A′ | unclear | 5 |
+| 5 | the first and second strokes ring clean; the third catches and stutters | A′ | agrees | 4 |
+| 6 | the bell hums into silence | — | — | 4 |
 
-____________________________________________________________
+1. Classify H4 with every step of the card.
 
-____________________________________________________________
+| Step | H4 |
+|---|---|
+| R0 | |
+| R1 | |
+| R2 | |
+| decision | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+2. Using the next-window outcome rule, give the outcome after the contradiction in window 2. ______________
 
-____________________________________________________________
+3. In one sentence, explain why your answers to 1 and 2 do not clash.
 
-### My work is complete when
+______________________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the course's definition of after-count.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. Classify with the card, showing the after-count and the rise. Sim(t): A A A A A. Match: contradicts, unclear, unclear, unclear, unclear. E(t): 3, 3, 4, 4, 5.
 
-____________________________________________________________
+After-count: ____ Rise: ____ Label: ______________________
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Same loop, different conditions. Not three different systems."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 12 | Student Printout
+3. True or false: the card counts A′ windows in the after-count. ________

@@ -1,214 +1,91 @@
-# Lesson 13 Student Printout — F(t) Carries Forward
+# Lesson 13 Printout — Inside One Window
+**Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bram, the final penalty — the window in which the striker plants her foot. Put the cards in the order you think things happen inside this one window.
 
----
+- **P.** Bram's E(t): high (classroom convention, not a manuscript value).
+- **Q.** Bram's Sim(t): the ball will go to my left.
+- **R.** Bram's Input(t): the striker's hips open to the left as she plants her foot.
+- **S.** Bram's F(t): hips open left, she has shot left twice, ball expected left — set to dive left.
+- **T.** Bram's Minfo(t): she shot to the left in both earlier penalties.
 
-## Today's question
+My order: ______ ______ ______ ______ ______
 
-**F(t) Carries Forward: students connect the notation to Grade 4 carry-forward?**
+## Key idea
 
-## What I think before the lesson
+Core 2.2: "At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state."
 
-Answer this **before** your teacher explains anything.
+Number the five steps in the sentence above (1 to 5).
 
-My first answer to today's question:
+- **Loop summary:** Core 2.2's list "encode, retrieve, simulate, integrate, propagate, update, and reloop".
+- E(t) is **registered**, but it is **not integrated**: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` (Core 2.5).
+- Coming earlier in the list does not mean causing what comes later. No Sim(t) or F(t) card may give E(t) as its reason.
 
-____________________________________________________________
+Loop summary strip:
 
-____________________________________________________________
+| encode | retrieve | simulate | integrate | propagate | update | reloop |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+| Step (Core 2.2) | Card | Variable |
+|---|---|---|
+| sensory evidence is sampled | R — hips open to the left | Input(t) |
+| relevant memory is brought forward | T — shot left in both earlier penalties | Minfo(t) |
+| affective intensity is registered | P — high | E(t) |
+| a predictive simulation is formed | Q — the ball will go to my left | Sim(t) |
+| these elements are integrated into the current state | S — set to dive left | F(t) |
 
-____________________________________________________________
+**Not like this (card set B):** *Bram's F(t): hips open left, shot left twice, ball expected left, and very tense — so set to dive left.* ‘Very tense’ is E(t) inside F(t), and "so" makes it a reason. Core 2.5: "Affective state is deliberately absent from this relation."
 
-## Words I need today
+## Practice (partly completed)
 
-**Input(t)** — sensory evidence available in the current window.
+Kofi, the ball boy — the window when the ball clips the net cord. Cards (shuffled):
 
-My own example: ____________________________________________________________
+- E(t): medium (classroom convention, not a manuscript value)
+- F(t): ball dropped on my side, the last net-cord ball rolled to the post, rolling to the post expected — run toward the post
+- Input(t): the ball clips the top of the net and drops on Kofi's side
+- Sim(t): the ball will roll along the net toward the post
+- Minfo(t): earlier in this match, a ball that dropped off the net cord rolled slowly along the net to the post
 
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Everything in that order, every window."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Grade 4 inheritance column rewritten as F(t) propagation.
-
-| Step | What I write |
+| Step (Core 2.2) | Kofi's card |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| sensory evidence is sampled | |
+| relevant memory is brought forward | |
+| affective intensity is registered | |
+| a predictive simulation is formed | |
+| these elements are integrated into the current state | |
 
-Why this is a valid example:
+F(t) is made from ______, ______ and ______; it does not contain ______.
 
-____________________________________________________________
+## On your own
 
-## Guided practice
+Ines at the Corner Loaf — the window when the oven timer beeps.
 
-### Example one
+- **V.** The timer beeps at 31 minutes and the crust looks golden-brown.
+- **W.** Intensity: low (classroom convention, not a manuscript value).
+- **X.** The loaf will be ready at 33 minutes, not before.
+- **Y.** Last Tuesday's batch burned at 35 minutes; the recipe card says 32–34 minutes.
+- **Z.** Golden crust, 31 minutes, card says 32–34, ready at 33 — leave it in two more minutes.
 
-The case: A student recognising their own old work in the new notation.
+1. Label each card with its variable: V ______ W ______ X ______ Y ______ Z ______
+   Core 2.2 order: ______ ______ ______ ______ ______
+2. Which card is registered but not integrated? ______ Section: ______
+3. A classmate's card Z says: *Leave it in two more minutes because Ines felt calm.* Rewrite it correctly.
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Treating F(t) propagation as a newly introduced mechanism.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rewrite one Grade 4 trace in notation, with F(t) propagating between rows.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write Core 2.2's loop summary. ____________________________________________
 
-____________________________________________________________
+2. Put in Core 2.2 order: simulation formed · evidence sampled · integrated · affective intensity registered · memory brought forward.
 
-2. Give one example of your own.
+   ______________________________________________________________
 
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Nothing new was added. The same thing got a precise name."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 13 | Student Printout
+3. Which step in question 2 is not an integration input? ________________________

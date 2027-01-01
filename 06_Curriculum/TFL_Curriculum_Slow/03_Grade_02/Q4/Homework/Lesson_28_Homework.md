@@ -1,79 +1,34 @@
-# Lesson 28 Homework — Tables From Other Subjects
+# Lesson 28 Homework — The Bean Jar
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 28 — Tables From Other Subjects · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+> **Story card — The Bean Jar.**
+> Tilda and Rex guess how many beans are in a jar. Tilda sees that the jar is the same size as the crayon pot. She remembers the crayon pot held 30 crayons. Tilda writes "30" on her card. Rex counts 10 beans in the top row. He sees 5 rows. Rex writes "50" on his card.
+> *What happened:* They count the beans. There are 47.
 
-## 1. Recall *(1 point)*
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Tilda** | (Task 1) | (Task 1) | about 30 beans | she writes "30" on her card |
+| **Rex** | 10 beans in the top row, and 5 rows | ? | (Task 2) | he writes "50" on his card |
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 1 (2 points)
 
-> "The tool works on anything with two accounts."
+**Adult reads:** "Fill Tilda's Noticed box and Tilda's Remembered box."
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Child does:** Write a few words in each box.
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+**Adult reads:** "Rex thinks there are about 50 beans. Which column does 'about 50 beans' go in?"
 
-## 2. The task *(2 points)*
+**Child does:** Write it in the right box.
 
-A four-column table comparing two accounts from another subject.
+## Task 3 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+**Adult reads:** "There were 47 beans. Tilda says, 'My 30 was silly.' Was it silly? Say why."
 
-**Your teacher is looking for:** every student completes four rows on outside material
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining The Table**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** Circle **silly** or **not silly**, then say or write why: ______________________

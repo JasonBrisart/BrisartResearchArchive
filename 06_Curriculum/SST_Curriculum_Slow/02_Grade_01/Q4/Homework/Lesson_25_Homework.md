@@ -1,37 +1,30 @@
-# Lesson 25 Homework: A Reply Is Not an Ending - Record
+# Lesson 25 Homework — Saffron's Library Game
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child points, circles or says; you may write down what your child says. The story is about an invented spider. Do not ask about your child's own games.
 
-## 1. Recall *(1 point)*
+Adult reads the story: "Saffron the Spider plays the Pretend Library game. She sits at the library desk and stamps the books. A toy robot comes to borrow a book about the moon. Saffron says, 'Bring it back on Friday!'"
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: Saffron the Spider, eight legs, at a small desk with a stack of books and a stamp; a toy robot holding a book with a moon on the cover]
 
-## 2. The task *(2 points)*
+## Task 1 (3 points)
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Preserve a first response before discussion; mark the exact story statements used.
+Adult reads each sentence. Child circles where it goes.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Sentence | | | |
+|---|---|---|---|
+| a. "In the Library game, Saffron is the librarian." | [party hat] in the game | [bare head] outside the game | [closed book] the story doesn't say |
+| b. "Saffron has eight legs." | [party hat] in the game | [bare head] outside the game | [closed book] the story doesn't say |
+| c. "Saffron has read every book in the world." | [party hat] in the game | [bare head] outside the game | [closed book] the story doesn't say |
 
-## 3. Explain it *(1 point)*
+## Task 2 (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Adult reads: "The toy robot says, 'Saffron is a librarian.' Which card fixes what the robot said?"
+Child circles one.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+- A. "Saffron is a spider."
+- B. "In the Library game, Saffron is the librarian."
+- C. "Saffron is the best librarian."

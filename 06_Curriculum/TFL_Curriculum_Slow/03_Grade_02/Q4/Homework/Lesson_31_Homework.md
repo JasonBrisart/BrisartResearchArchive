@@ -1,79 +1,34 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — The Pancake Stall
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read everything aloud. The child answers; the adult may write down spoken answers.
 
----
+The pancake stall by the market cross sells pancakes every day. Bree's chart says whether there were lemon pancakes, and what Bree expected.
 
-## 1. Recall *(1 point)*
+| | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Day 6 | Day 7 |
+|---|---|---|---|---|---|---|---|
+| **Bree expected** | lemon | lemon | lemon | lemon | lemon | no lemon | no lemon |
+| **Happened** | lemon | lemon | lemon | no lemon | no lemon | no lemon | no lemon |
 
-Write the sentence Lesson 31 ended on, from memory:
+Our class rules: a surprise is a time when the Happened box is different from the Expected box. The change day is the first day the Expected box is different from the day before.
 
-> "Now you know what to look at."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Adult reads:** "Put a ring round every surprise day."
 
-____________________________________________________________
+**Child does:** Ring the days on the chart.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+**Adult reads:** "Which day is the change day? How many surprises came before it?"
 
-A full practice final, self-marked against the key.
+**Child does:** Change day: ______  Surprises before it: ______
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (1 point)
 
-**Your teacher is looking for:** every student identifies one area to review
+**Adult reads:** "Someone says, 'Bree was silly on day 4.' Is that true? Say why."
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Child does:** Circle **true** or **not true**. Why: ______________________

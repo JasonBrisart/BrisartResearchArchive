@@ -1,79 +1,39 @@
-# Lesson 16 Homework — The Decomposition Review
+# Lesson 16 Homework — Orla's Sandcastle
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 16 — The Decomposition Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 16 ended on, from memory:
-
-> "Next time: how do we know any of this is true?"
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with eight decompositions to check forwards.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class checks at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Evidence For A Moment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Outcome | What it means |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| **same** | every line says the same thing as the hidden card (the words may differ) |
+| **different but passes** | a line differs from the hidden card, but it is in the story and the forward check passes |
+| **fails** | the forward check fails: there is a wrong part |
 
-You may revise and resubmit this once.
+> **Front of the card.** At the beach on Sunday, Orla saw a wave rush up and wash away one tower of her sandcastle, and she saw that the sea was coming closer each time. She remembered that the tide comes in all afternoon, so she was sure the next waves would reach the rest of the castle.
+> Right now: "Tide's coming — build a wall in front!"
+>
+> **Back of the card (hidden lines).** 2 a wave washing away one tower · 3 the tide comes in all afternoon · 4 the next waves will reach the rest of the castle.
+
+| Line | Decomposition X | Decomposition Y |
+|---|---|---|
+| 2 Noticed | the sea coming closer each time | a wave washing away one tower |
+| 3 Remembered | the tide comes in all afternoon | the tide comes in all afternoon |
+| 4 Expected | the next waves will reach the rest of the castle | she will go home for tea |
+
+## Task 1 (2 points)
+
+Decomposition X: same, different but passes, or fails? Explain.
+
+______________________________________________________________
+
+## Task 2 (2 points)
+
+Decomposition Y: same, different but passes, or fails? Explain.
+
+______________________________________________________________
+
+## Task 3 (1 point)
+
+What does decomposition X show about Orla's story?
+
+______________________________________________________________

@@ -1,37 +1,14 @@
-# Lesson 31 Homework: A Careful Story Ending - Integrate
+# Lesson 31 Home Play — Sam's Two Questions
 
-**01_Kindergarten** · Quarter 4 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, a red sock and a blue sock.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Say: "Sam drank his milk. Before that, he poured it." Ask: "What did Sam do first?" (He poured it.)
+2. Sam says: "I think Teddy wants the red sock." Teddy picks the blue sock. Ask: "What could Sam guess next time — and why?" (The blue sock, because Teddy picked the blue one.)
+3. If the child says "the red one again", Sam can ask: "What did Teddy pick?"
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class this week, each child shows a grown-up our story cards, one at a time. There is nothing to practise at home and nothing to bring.

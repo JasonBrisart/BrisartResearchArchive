@@ -1,79 +1,27 @@
-# Lesson 21 Homework — Reporting The Result
+# Lesson 21 Homework — Class 10B's Ember Wheel Results
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 21 — Reporting The Result · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+The Ember Wheel is an invented classroom model: a counter L, a four-colour spinner (Red and Blue: L falls by 1; Green: L falls by 2; Yellow: L rises by 1, never above 8), and a lamp that stays lit while L is 3 or more. Class 10B (invented) did 12 runs from L = 5, counting the spin on which L first fell below 3.
 
----
+| Run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Count (spins) | 3 | 3 | 2 | 2 | 7 | 9 | 2 | 4 | 3 | 4 | 5 | 7 |
 
-## 1. Recall *(1 point)*
+## Task 1 — Summary values (2 points)
 
-Write the sentence Lesson 21 ended on, from memory:
+Find the mean, the median and the range. Show the working.
 
-> "A reader must be able to disagree with your conclusion from your results."
+## Task 2 — Results sentence (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write one results sentence for Class 10B.
 
-____________________________________________________________
+## Task 3 — Strip the interpretation (2 points)
 
-____________________________________________________________
+Team Puffin (invented) wrote:
 
-## 2. The task *(2 points)*
+> "Our 12 runs prove that the lamp stays lit for about 4 spins every time, because Yellow keeps hope alive, as expected. The shortest runs were only 2 spins."
 
-Write a results section with no interpretive language, peer-marked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every results section is marked and cleaned
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **What My Design Cannot See**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite it as a results paragraph. Remove every interpretation and correct anything the data do not support.

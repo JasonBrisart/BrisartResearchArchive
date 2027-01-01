@@ -1,37 +1,26 @@
-# Lesson 23 Homework: Stable Predictions and Favorable Predictions - Integrate
+# Lesson 23 Homework — Confirmed, Revised or Rejected
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Signe rows at stroke, the seat that sets the rhythm, in the invented Harbour Juniors rowing crew; each round is a training session. Warmth scale 0–10 with 5 neutral (C1, classroom convention, not a manuscript value); confirm band |ε| ≤ 0.5 (C10, classroom convention).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Round | F̂_t | F_t |
+|---|---|---|
+| 1 | 6 | 6.2 |
+| 2 | 6 | 3 |
+| 3 | 2 | 2.4 |
 
-## 1. Recall *(1 point)*
+The coach's log (invented) then records that Signe handed the stroke seat to a crewmate and stopped treating the role as hers.
 
-Recall the distinction from memory: Does matching mean good? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (3 points)
 
-## 2. The task *(2 points)*
+For each round give the valence, ε, and the outcome under C10.
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 2 (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Use two of the rounds (or one round on its own) to show that the outcome depends on the error, not on the valence.
 
-## 3. Explain it *(1 point)*
+## Task 3 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Can the B.2 update rule express the coach's log entry? Give the reason.

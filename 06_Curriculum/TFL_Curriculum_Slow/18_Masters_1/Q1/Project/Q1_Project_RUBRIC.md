@@ -1,19 +1,48 @@
-# Scoring Guide — Quarter 1 Project
+# Quarter 1 Project Rubric — Validity Dossier for the Beacon Relay Measure
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Write a Sim(t) protocol with blind coding and reported reliability
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students write a 1,500–2,000-word validity dossier on the invented Beacon Relay measurement packet: a four-link validity argument for the planned study with its weakest link and capped claim (Session 1); a Convention 6 reading of the 6×6 matrix with method variance and the consequence for the arousal-only account (Session 2); the trials needed for a persistence reliability of .80, and the ceilings and corrected correlations for both intensity measures, bounded (Session 3); the decisive choice in a 2 × 2 re-scoring grid and the conditioned claim, with source tension 2 (Session 4); and the sentence each edition's wording allows about simulation strength, quoted exactly (Session 5). The packet supplies everything; the method is marked, never the recommendation and never agreement with TFL. Two answers are defensible for the weakest link (see Reference values); either earns full marks with its reason.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Validity argument and weakest link | 6 | All four inferences with warrants fitted to the Beacon Relay plan and evidence for and against from Parts A–D (κ .84; persistence reliability .45; no comparison of any intensity measure between trial types; IR's discriminant failure; constant mist; arousal not compared across trial types); weakest link named with a reason that holds; capped claim stated; a design change proposed that would strengthen that link; the dependence on which intensity measure is adopted addressed (6) | Four inferences present, but one warrant restates its step or one row lacks packet evidence; or the weakest link is sound but the capped claim, the proposed change or the measure dependence is missing (3–5) | κ or reliability treated as establishing validity; scoring named weakest; the packet said to show that intensity governs persistence; or the missing manipulation evidence overlooked entirely (1–2) | No validity argument, or fewer than two inferences (0) |
+| Convergent and discriminant judgment, and its consequence for the arousal-only account | 5 | Convention 6 applied to all six measures with every comparison shown; IR fails against AR (.47 against .52), IB passes (margin .13), AR passes by .07 (not marginal), UR, AB and UB pass; rating-method excess for intensity–arousal located (about .23); arousal-only left open for an IR-based extrapolation; IB recommended as measurement evidence only (5) | IR and IB verdicts right but the other four incomplete; or method variance named but not quantified; or IB recommended without stating the consequence for the arousal-only account (3–4) | IR passed by comparing it only with heteromethod cells; IR called marginal (it fails); or convergence read as showing IR measures E(t) (1–2) | No matrix reading (0) |
+| Reliability planning and attenuation, correctly computed and bounded | 5 | k = .44/.09 = 4.89, so 39.1 trials rounded up to 40 and checked (.80); IR ceiling .59 and corrected .35 or .36; IB ceiling .56 and corrected .30; corrected values presented as estimates that add no data; notes that IR's larger corrected value does not make IR the better measure, and that these between-person correlations are not the trial-type effect (5) | Calculations right with one slip carried forward correctly, or 39.1 rounded down; or the bounding limited to "adds no data" without the IR point (3–4) | Ceiling computed as the product; corrected values reported as findings; or the number of trials given as k itself (1–2) | No calculations (0) |
+| Robustness reading and conditioned claim | 5 | Match rule identified as decisive with the check (switching the rule flips both windows; switching the window flips neither); claim conditioned on the strict rule with the four numbers; notes that the main plan fixed strict before data, why strict is the closer reading of content-identifiable persistence (Core 3.4) and what warrant lenient could have had; says what remains to fix for the main study; source tension 2 with an exact quotation (5) | Decisive choice right, but the claim is not fully conditioned, or the prespecification point or the quotation is missing (3–4) | Window named decisive; the result called robust; lenient treated as correct because it is more inclusive; or a manuscript value claimed for a window or rule (1–2) | No reading of Part D (0) |
+| Exact quotation and edition attribution, Core 5.1 against Exploratory 5.0 | 4 | Core 5.1 and Exploratory 5.0 quoted word for word with sections; one sentence per edition that claims no more than its wording allows; notes that the packet holds only the persistence strand and names the missing ambiguity-sensitive measure (4) | Quotations exact, but the missing-strand point is absent or one sentence overstates (for example, "measures simulation strength") (2–3) | The wordings merged or misattributed (‘inferred from’ given to Core 5.1), or a quotation altered (1) | No edition sentences (0) |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+## Reference values
+
+**Validity argument.** Scoring: strong — coders blind to trial type and prediction, κ = .84 (the strict M rule and the 3-second window are choices, Part D). Generalisation: weak at 8 trials — reliability .45. Extrapolation: weak — no intensity measure has been compared between relay-critical and routine trials (Part A), and IR is not discriminated from arousal (Part B); IB is better placed. Explanation: weak — the mist is constant (part of the uncertainty-only account answered) and trial types alternate, but nothing shows the trial types did not differ in arousal. **Weakest link:** extrapolation is the stronger answer, because more trials cannot repair it; generalisation is also defensible if the student shows the repair (40 trials) and argues that adopting IB plus a manipulation check repairs extrapolation. **Capped claim:** relay-critical trials lengthened persistence runs of the predicted hilltop in this task (strict rule) — nothing about intensity. **Design change for the weakest link (examples):** for extrapolation, adopt IB as the intensity indicator and compare it — and an arousal measure such as AB — between relay-critical and routine trials before the main study, so that a manipulation check exists and arousal is visible; for generalisation, run 40 trials per participant. Either earns the element when it matches the link the student named.
+
+**Convention 6 verdicts.**
+
+| Measure | Convergent r | Largest heterotrait r involving it | Difference | Verdict |
+|---|---|---|---|---|
+| IR | .47 | .52 (AR) | −.05 | fail |
+| AR | .59 | .52 (IR) | .07 | pass |
+| UR | .45 | .30 (IR) | .15 | pass |
+| IB | .47 | .34 (AB) | .13 | pass |
+| AB | .59 | .34 (IB) | .25 | pass |
+| UB | .45 | .17 (AB) | .28 | pass |
+
+Method variance: intensity–arousal R–R .52 against the heteromethod mean (.31 + .28)/2 = .295, excess .225; B–B .34, excess .045. Intensity–uncertainty: R excess .30 − .11 = .19; B excess .14 − .11 = .03. Arousal–uncertainty: R excess .26 − .11 = .15; B excess .17 − .11 = .06. Mean heterotrait correlations: rating–rating .360, sensor/behaviour .217, heteromethod .172.
+
+**Reliability and attenuation.** k = .80 × .55 / (.45 × .20) = .44 / .09 = 4.89; 4.89 × 8 = 39.1 → **40 trials**; check: k = 5 gives 5 × .45 / (1 + 4 × .45) = 2.25 / 2.80 = .80. IR: ceiling √(.45 × .78) = √.351 = **.59**; corrected .21 / .59 = **.36** (.21 / .5925 = .35 with the unrounded ceiling; accept either). IB: ceiling √(.45 × .70) = √.315 = **.56**; corrected .17 / .56 = **.30**.
+
+**Robustness.** Strict: .41 (p .01) and .46 (p .004) — significant at both windows. Lenient: .18 (p .22) and .21 (p .15) — significant at neither. Rule switches: 2 of 2 flip; window switches: 0 of 2 flip. **Decisive choice: the match rule.** Conditioned claim: *in the pilot, relay-critical trials lengthened persistence runs under the strict rule at both windows (.41 and .46 answers); counting partial matches, no difference reached p < .05.* The strict rule was the main plan's setting before data; the claim must still carry it as a condition. Tension 2: Core 4.6 lists ‘coding labels’ and ‘parameter values’ among permitted adaptations and fixes no observational scheme; neither edition gives a match rule or a window length; Core 2.5's compact form "is offered only as a notational summary".
+
+**Edition sentences (models).** Core 5.1 ("Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior."): *The persistence score describes simulation strength through one of the two strands Core 5.1 names; without an ambiguity-sensitive measure it describes strength only in part.* Exploratory 5.0 ("Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed"): *Under the Exploratory wording the persistence score is one of two sources from which strength would be inferred; with one indicator the team cannot check whether a single quantity lies behind both.* Missing from the packet: an ambiguity-sensitive behaviour index, for example later mist-covered trials judged toward the predicted hilltop.
+
+## Use of results
+
+- **Weak validity arguments (criterion 1 at 1–3):** Session 1's worked example and LC-1b; have the student redo one row per link with the question "what would a sceptic say is the real cause of this number?".
+- **Matrix errors (criterion 2 at 1–2):** Session 2 non-example; Reteaching routine R1 (Bakehouse Oven Task) in Student_Activities.
+- **Calculation or bounding errors (criterion 3 at 1–3):** Session 3 step table; Reteaching routine R2 (Kettle Whistle Task) when corrected values are reported as findings.
+- **Robustness errors (criterion 4 at 1–3):** Session 4 non-example; Reteaching routine R3 (Ropemaker's Count Task).
+- **Quotation or attribution errors (criterion 5 at 0–1):** Session 5 guided practice (the draft audit); require a corrected quotation table before the portfolio copy is accepted.
+- The revised dossier, with a note on what changed, is the Quarter 1 entry in the portfolio.

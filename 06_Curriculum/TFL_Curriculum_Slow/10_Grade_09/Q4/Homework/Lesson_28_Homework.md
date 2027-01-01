@@ -1,79 +1,26 @@
-# Lesson 28 Homework — Defending Under Challenge
+# Lesson 28 Homework — Answering a Challenge
+**Grade 9** · The Formal System · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 4**
-**Follows:** Lesson 28 — Defending Under Challenge · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The **Quayside fish market** is invented. Invented trader **Hester** waits for the auction bell (0 = "the bell is certainly not ringing now", 10 = "certainly ringing now"). Invented student **Bex** argues:
 
-Name: ______________________   Date set: ________   Due: ________
+> **Bex's argument.** Add a fading rule to every trace of Hester's case: with no reinforcement, E(t+1) = E(t) − d, with d = 1 (classroom convention, not a manuscript value). This is a permitted adaptation: Core 2.5 names "Conditions of fading" as a dimension of the model, and Core 4.6 permits "parameter values". No Core 3.4 defining condition is removed.
 
----
+## Task 1 — Classify the replies (3 points)
 
-## 1. Recall *(1 point)*
+Challenge: ‘Core 2.5 gives no fading rate, so d = 1 is made up.’
 
-Write the sentence Lesson 28 ended on, from memory:
+For each reply, write *engaging*, *restating* or *conceding and bounding*, and one line saying why.
 
-> "If it cannot survive this room, it will not survive anywhere."
+- **Reply A.** ‘Core 2.5 names conditions of fading, so the rule is in the Core.’
+- **Reply B.** ‘Yes, d = 1 is a classroom convention; my claim is only that adding a fading condition is permitted, and every conclusion I draw is stated for d = 1.’
+- **Reply C.** ‘The value is a parameter value, which Core 4.6 permits; any value of d, fixed before the run, keeps the rule permitted, so the point about the value being invented does not affect the permitted verdict.’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Write a reply (2 points)
 
-____________________________________________________________
+Challenge: ‘Adding fading changes when simulations are released, so your traces will no longer match the old ones.’
 
-____________________________________________________________
+(a) Write the point of the challenge in a few words. *(1 point)*
 
-## 2. The task *(2 points)*
-
-Each student answers three written challenges to their argument.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student answers three challenges specifically
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **The Whole Structure**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(b) Write a reply for Bex that either engages the point or concedes it and bounds the conclusion. *(1 point)*

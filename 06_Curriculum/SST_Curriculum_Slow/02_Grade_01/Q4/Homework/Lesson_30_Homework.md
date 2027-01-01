@@ -1,37 +1,32 @@
-# Lesson 30 Homework: A Careful Story Ending - Repair
+# Lesson 30 Homework — Bubbles' Bubble Rings
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child circles or says; you may write down what your child says. The story is about an invented whale.
 
-## 1. Recall *(1 point)*
+Adult reads the story: "Bubbles the Beluga is getting ready for the sea show tomorrow. He blows bubble rings in the water. Two little fish swim through the rings. Then the sun goes down, and the story ends."
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a white beluga whale blowing three round bubble rings; two small fish swimming through them; a setting sun]
 
-## 2. The task *(2 points)*
+Adult reads someone's ending: "Bubbles won the sea show and is the best bubble-blower."
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 1 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Adult reads: "Which parts say too much?" Child circles **two** parts.
 
-## 3. Explain it *(1 point)*
+[Bubbles] · [won the sea show] · [and is] · [the best bubble-blower]
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 (1 point)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "Which is the careful ending?" Child circles one.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+- A. "Bubbles is a clever whale and the fish love him."
+- B. "The story tells us two fish swam through Bubbles' rings. The story does not tell us what happens at the show."
 
-## How this is marked
+## Task 3 (2 points)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Adult reads: "Finish this: 'The story does not tell us ___.'" Child says; adult writes.
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The story does not tell us ______________________________.

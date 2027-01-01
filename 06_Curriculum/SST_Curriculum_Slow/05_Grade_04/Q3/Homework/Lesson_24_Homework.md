@@ -1,37 +1,41 @@
-# Lesson 24 Homework: Sampling External Feedback - Review
+# Lesson 24 Homework — The Tide Pool
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Fair-conclusion frame (classroom convention):** "In [which records], [what the records show, with the count]. The records do not show [what goes beyond them]."
 
-## 1. Recall *(1 point)*
+**Counting rule (classroom convention):** "Count matches out of comparable rows. Not-enough-information rows are listed but left out of the 'out of' number."
 
-Recall the distinction from memory: What reaches the learner’s record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Rowan counts crabs in one rock pool each morning on a seaside holiday. The night before, he writes how many he expects.
 
-## 2. The task *(2 points)*
+| Day | Expected | Crabs counted | Label |
+|---|---|---|---|
+| 1 | 4 | 4 | match |
+| 2 | 4 | 5 | mismatch |
+| 3 | 4 | not recorded — Rowan was at the dentist | not enough information |
+| 4 | 4 | 4 | match |
+| 5 | 6 | 6 | match |
+| 6 | 6 | 2 | mismatch |
+| 7 | 6 | not recorded — the notebook page got wet and cannot be read | not enough information |
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 — Fair or unfair? (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Fair or unfair? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) "On the 5 days that were recorded, Rowan's expectation matched 3." | |
+| (b) "Rowan always expects too many crabs." | |
+| (c) "On day 7 there were no crabs." | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Your fair conclusion (2 points)
 
+Use the frame.
+
+In ______________________________________________
+
+______________________________________________
+
+The records do not show ______________________________
+
+______________________________________________

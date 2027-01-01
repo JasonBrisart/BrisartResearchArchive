@@ -1,228 +1,139 @@
-# Session 8 Student Printout — Designing To Adjudicate
+# Session 8 Printout — Crossing the Manipulations
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem (Reading Check)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question (Core 4.1 bullets): which factor must be crossed with affective support to test the first bullet?
 
----
+______________________________________________________________
 
-## Today's question
+A draft Orchard Gate design runs every trial in fog and varies only the stakes (1 or 10 points). What can it show? What can it not show?
 
-**Designing To Adjudicate: students build a design entering the discriminating condition?**
+______________________________________________________________
 
-## What I think before the session
+______________________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Core 4.1 (first bullet): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
-____________________________________________________________
+- **Factorial design**: a design crossing two or more manipulated factors so every combination is a cell.
+- **Contrast**: a weighted combination of cell means whose weights sum to zero.
+- **Interaction contrast**: the difference between the simple effects of one factor at two levels of the other: (d − c) − (b − a).
+- **Manipulation check**: a measure showing whether a manipulation changed what it targeted and nothing else it must not change.
+- **Confounded manipulation**: a manipulation that changes a second construct along with the target, so their effects cannot be separated.
 
-____________________________________________________________
+**Contrast-weights card** (cells: a = low stakes, clear; b = high stakes, clear; c = low stakes, fog; d = high stakes, fog)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Effect | a | b | c | d | Σw² |
+|---|---|---|---|---|---|
+| Stakes main effect | −½ | +½ | −½ | +½ | 1 |
+| Ambiguity main effect | −½ | −½ | +½ | +½ | 1 |
+| Stakes, clear (b − a) | −1 | +1 | 0 | 0 | 2 |
+| Stakes, fog (d − c) | 0 | 0 | −1 | +1 | 2 |
+| Interaction (d − c) − (b − a) | +1 | −1 | −1 | +1 | 4 |
 
-Why:
+Standard error of a contrast = SD × √(Σw² / n), with n participants per cell; 95% CI = estimate ± 1.96 × SE.
 
-____________________________________________________________
+**Tolerance (Convention 8):** "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)."
 
-## Words I need today
+## Worked example — Study OG-F (invented)
 
-**executable** — runnable by a competent stranger with no clarification.
+Dr Elias Fenmore, Halden Methods Unit. Orchard Gate Task, between participants: N = 160, 40 per cell, stakes 1 or 10 points × clear view or fog. Outcome: persistence run (consecutive probes coded M from the first; strict rule; six probes every 20 seconds — a study convention). Within-cell SD = 1.2.
 
-My own example: ____________________________________________________________
+**Step 1 — predict before you look.** For each account, draw between the cells: ↑ (predicted rise), — (no change predicted) or ? (the account says nothing).
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+| TFL | Clear | Fog |
+|---|---|---|
+| Low stakes | a | c |
+| High stakes | b | d |
+| Stakes effect (b − a), (d − c) | | |
+| Ambiguity effect | | |
 
-My own example: ____________________________________________________________
+| Uncertainty-only | Clear | Fog |
+|---|---|---|
+| Low stakes | a | c |
+| High stakes | b | d |
+| Stakes effect (b − a), (d − c) | | |
+| Ambiguity effect | | |
 
-**resolution declaration** — a statement matching claim scale to observation scale.
+| Arousal-only | Clear | Fog |
+|---|---|---|
+| Low stakes | a | c |
+| High stakes | b | d |
+| Stakes effect (b − a), (d − c) | | |
+| Ambiguity effect | | |
 
-My own example: ____________________________________________________________
+| Habit-based | Clear | Fog |
+|---|---|---|
+| Low stakes | a | c |
+| High stakes | b | d |
+| Stakes effect (b − a), (d − c) | | |
+| Ambiguity effect | | |
 
+Starter: *The ___ account predicts the stakes effect at a fixed view to be ___ because ___.*
 
-## Follow-along notes
+**Step 2 — the means** (fold this section under until your grids are done)
 
-Last session ended on this sentence: "That is what executable means."
+| Persistence run (mean) | Clear view | Fog |
+|---|---|---|
+| Low stakes (1 point) | a = 1.2 | c = 1.6 |
+| High stakes (10 points) | b = 1.9 | d = 2.9 |
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A design meeting all four entry criteria with distinct predictions.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An honest verdict that the design does not enter the cell.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim of entry satisfying three of the four criteria.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Draft the design with predictions for every account, marked for cell entry.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Effect | Estimate | SE | 95% CI |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Stakes main effect | | | |
+| Ambiguity main effect | | | |
+| Stakes, clear (b − a) | | | |
+| Stakes, fog (d − c) | | | |
+| Interaction | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Starter: *SE = 1.2 × √(Σw²/40) = ___.*
 
-____________________________________________________________
+**Step 3 — the checks** (taken after the sealed prediction, before the outcome)
 
-____________________________________________________________
+| Check | Low stakes | High stakes | Difference | Interval |
+|---|---|---|---|---|
+| Intensity (1–7; the target) | 2.9 | 5.1 | 2.2 | 95% CI [1.8, 2.6] |
+| Arousal (1–7; must not move) | 3.1 | 3.3 | 0.175 (unrounded) | 90% CI [−0.10, 0.45] |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Did the target move? ________ Is arousal treated as equated? ________
 
-____________________________________________________________
+**Step 4 — read each grid against the data.** Which rivals does OG-F separate from TFL, under which assumption? Which does it leave standing?
 
-### My work is complete when
+______________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________
 
-## Compare with a partner
+## Non-example
 
-My partner's idea:
+Same four cell means, same intensity check. Only the arousal check changes: low 3.1, high 4.5; difference 1.4, 90% CI [1.1, 1.7]. The draft still says *OG-F separates TFL from the arousal-only account.* Which verdicts change, which stay, and why?
 
-____________________________________________________________
+______________________________________________________________
 
-The strongest difference between our answers:
+## On your own — Study OG-F2 (invented)
 
-____________________________________________________________
+A second Halden cohort, run the following term. Same task and outcome. N = 120, 30 per cell, within-cell SD = 1.0.
 
-One question we still have:
+| Persistence run (mean) | Clear view | Fog |
+|---|---|---|
+| Low stakes | a = 1.4 | c = 1.8 |
+| High stakes | b = 2.0 | d = 2.4 |
 
-____________________________________________________________
+Intensity check: low 3.0, high 4.8; difference 1.8, 95% CI [1.3, 2.3]. Arousal check: difference 0.30, 90% CI [0.05, 0.55].
 
-## What my work showed
+(a) Compute the stakes and ambiguity main effects, the two simple effects of stakes and the interaction contrast.
 
-My evidence showed:
+(b) Give the SE and 95% CI for the stakes main effect and for the interaction.
 
-____________________________________________________________
+(c) Apply the tolerance sentence to the arousal check.
 
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) For each rival, say whether OG-F2 separates it from TFL, and write the conclusion the study may report.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A design that never enters that cell is not adjudicating."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 8 | Student Printout
+1. Cells a = 2.0, b = 2.4, c = 2.6, d = 2.7. Compute the interaction contrast.
+2. Name the two halves of a manipulation check for a stakes manipulation in a TFL study.
+3. An arousal check gives a 90% CI of [0.20, 0.70] for the high-minus-low difference. Is arousal treated as equated? What does that do to the arousal-only verdict?

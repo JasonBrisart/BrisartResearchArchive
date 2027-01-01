@@ -1,83 +1,66 @@
-# Lesson 11 Student Printout: Match, Mismatch, or Insufficient Information - Compare
+# Lesson 11 Printout — Two Parts, Two Marks
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+**Saturday 2.** At 11:50 Marisol said: "At the noon bell, the pigeons will fly up and the crowd will cheer."
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Record: "12:00 The pigeons flew up. Nobody cheered; the crowd kept packing up."
 
-## Words I need today
+Dot gave Marisol's card one ✗. Juniper gave it one ✓. Who is right? ______________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Two-part expectation**: an expectation with two parts joined by "and"; each part gets its own mark.
+- **Parts rule (classroom convention, not from SST):** "If an expectation has two parts joined by 'and', give each part its own mark."
+- Mark each part with the marking rule: same thing? does the record say? then ✓ or ✗.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Part | Part in Marisol's words | Record words that decide it | Mark |
+|---|---|---|---|
+| Part 1 | At the noon bell, the pigeons will fly up | "12:00 The pigeons flew up." | ✓ |
+| Part 2 | At the noon bell, the crowd will cheer | "Nobody cheered; the crowd kept packing up." | ✗ |
 
-## Guided practice
+Not fair: one ✗ for the whole card. It hides that the pigeons flew up.
 
+## Practice
 
+**Saturday 5.** At 9:45 Tobias said: "Mrs Plum will stop at my table and buy a green stone."
 
-### Example one
+Record: "10:30 Mrs Plum stopped and bought a green stone."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Part | Part in Tobias's words | Record words that decide it | Mark |
+|---|---|---|---|
+| Part 1 | | | |
+| Part 2 | | | |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Saturday 2.** At 11:00 Dot said: "Fennick will read the notebook and sign it."
 
-## My own work
+Record: "11:45 Fennick read the notebook."
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Part | Part in Dot's words | Record words that decide it (or "not told") | Mark |
+|---|---|---|---|
+| Part 1 | | | |
+| Part 2 | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. **Saturday 3.** At 8:20 Juniper said: "Tobias will bring me a blue stone and help me carry the table."
+   Record: "8:30 Tobias helped Juniper carry the table. The notebook does not say anything about a stone."
 
-## Carry forward
+| Part | Part in Juniper's words | Mark |
+|---|---|---|
+| Part 1 | | |
+| Part 2 | | |
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Why is one mark for this card not fair?
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+____________________________________________________________________

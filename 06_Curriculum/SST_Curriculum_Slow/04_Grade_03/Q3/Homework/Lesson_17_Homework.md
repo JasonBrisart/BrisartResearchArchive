@@ -1,37 +1,37 @@
-# Lesson 17 Homework: One Character, Different Contexts - Record
+# Lesson 17 Homework — Lola's Week
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Role sentence (classroom convention, not from SST):** "In [setting], [name] is the [role]."
 
-## 1. Recall *(1 point)*
+A **role** is the job or part a character has in one setting. A **setting** is where and when something happens.
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Lola is a llama. Read her week.
 
-## 2. The task *(2 points)*
+1. Monday, 9:00 am, Elmfield Garden Centre: Lola watered the tomato plants and filled the watering cans.
+2. Wednesday, 4:00 pm, Elmfield Hill: Lola walked at the front of the Hill Walkers and showed the others the path.
+3. Wednesday: Lola held up a flag when it was time to turn.
+4. Friday, 5:00 pm, Elmfield Hall: the Puppet Club leader said, "Welcome, Lola, our newest member!"
+5. Friday: Lola watched the others move their puppets.
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Preserve a first response before discussion; mark the exact story statements used.
+## Task 1 — Role chart (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Setting | Lola's role | Line number(s) |
+|---|---|---|
+| Monday, Elmfield Garden Centre | | |
+| Wednesday, Hill Walkers on Elmfield Hill | | |
+| Friday, Puppet Club at Elmfield Hall | | |
 
-## 3. Explain it *(1 point)*
+## Task 2 — Role sentence (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Write a role sentence for Lola on Friday.
 
-## 4. Carry forward *(1 point)*
+In ______________________, Lola is the ______________________.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — What is missing? (1 point)
 
-## How this is marked
+A friend wrote: "Lola is the newest member." What part of a role sentence is missing?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________

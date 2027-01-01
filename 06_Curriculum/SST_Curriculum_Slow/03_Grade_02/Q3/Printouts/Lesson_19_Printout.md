@@ -1,82 +1,63 @@
-# Lesson 19 Student Printout: A Reply Is Not an Ending - Compare
+# Lesson 19 Printout — Which Page Checks It?
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+*The adult reads every page aloud. You match cards to pages and circle marks.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Moss asked Hazel, "Will you help me tidy the paints?" Hazel said, "Yes!" The page ends. Do we know if Hazel tidied the paints?  yes · no · not told
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Ask first: is the expectation about what someone will **say**, or what someone will **do**?
 
-## Follow-along notes
+- **Say** → the response page checks it.
+- **Do** → a later page that shows the doing checks it.
+- **No page shows it** → can't tell yet.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A friendly response is a match only for expectations about what is said.
 
-## Worked example : we do this together
+## Worked example — playtime
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Page 1.** Moss asked, "Hazel, will you play hopscotch with me?" Hazel replied, "Good idea!"
+**Page 2.** Pip called, "Tag! You're it!" Hazel ran off and played tag with Pip.
+**Page 3.** The bell rang.
 
-## Guided practice
+| Expect card | Say or do? | Page | Mark |
+|---|---|---|---|
+| A "Hazel will say yes to hopscotch." | say | 1 | match |
+| B "Hazel will play hopscotch with me." | do | 2 | not a match |
 
+## Practice — the crayons
 
+**Page 1.** Hazel asked, "Pip, can I have the red crayon?" Pip replied, "Yes, you can."
+**Page 2.** Pip kept colouring his rocket with the red crayon. The page ends.
 
-### Example one
+| Expect card | Say or do? | Page (1 · 2 · none) | Mark |
+|---|---|---|---|
+| A "Pip will say yes." | | | |
+| B "Pip will give me the red crayon." | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Say it: "Card ___ is about what ___ will (say / do), so page ___ checks it. The mark is ___."
 
-### Example two : this one is different
+## On your own — the library
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Page 1.** Moss asked, "Is the library open?" Mr Finch said, "Yes, we're open!"
+**Page 2.** Moss gave Mr Finch her book. Mr Finch said, "The stamp is broken today," and wrote the date by hand.
+**Page 3.** Moss sat down in the reading corner. The story stops.
 
-## My own work
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Expect card | Say or do? | Page (1 · 2 · 3 · none) | Mark |
+|---|---|---|---|
+| A "Mr Finch will say the library is open." | | | |
+| B "Mr Finch will stamp my book." | | | |
+| C "I will read my book before lunch." | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Pip expected: "Hazel will come to my puppet show." Pip asked her. Hazel said, "I'd love to!" The page ends.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: the response page · a later page · no page yet
+2. Circle: match · not a match · can't tell yet

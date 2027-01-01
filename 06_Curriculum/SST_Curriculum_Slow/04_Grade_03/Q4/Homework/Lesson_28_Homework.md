@@ -1,37 +1,34 @@
-# Lesson 28 Homework: More Than One Interpretation - Transfer
+# Lesson 28 Homework — Fig at Piano Lessons
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Change chart (classroom convention, not from SST):** three columns — Expectation · Action · Words about self — each marked "changed", "stayed the same" or "not told", with the story line. Compare each week with the week just before.
 
-## 1. Recall *(1 point)*
+1. Week 1. Fig the fawn's card: "Mrs Quaver will clap after my scales."
+2. Week 1. Fig played her scales fast. Mrs Quaver the magpie, the piano teacher, did not clap.
+3. Week 1. Fig said, "I'm a fast player."
+4. Week 2. Fig's card: "Mrs Quaver will clap after my scales."
+5. Week 2. Fig played her scales slowly.
+6. Week 2. Fig said, "I'm a fast player."
+7. Week 3. Fig's card: "Mrs Quaver will smile after my scales."
+8. Week 3. Fig played her scales slowly.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+The story has no line about what Fig says about herself in week 3.
 
-## 2. The task *(2 points)*
+## Task 1 — Week 1 → Week 2 (3 points)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Write the mark and both line numbers in each cell (1 point each).
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| | Expectation | Action | Words about self |
+|---|---|---|---|
+| Week 1 → Week 2 | | | |
 
-## 3. Explain it *(1 point)*
+## Task 2 — Week 2 → Week 3 (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+The Action cell is done for you. Fill the other two (1 point each).
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| | Expectation | Action | Words about self |
+|---|---|---|---|
+| Week 2 → Week 3 | | stayed the same (lines 5, 8) | |

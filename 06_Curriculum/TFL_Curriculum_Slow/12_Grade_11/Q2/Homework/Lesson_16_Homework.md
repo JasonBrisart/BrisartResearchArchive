@@ -1,79 +1,20 @@
-# Lesson 16 Homework — The Rivals Review
+# Lesson 16 Homework — A Fourth Alternative
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 16 — The Rivals Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Wickham Key Game (invented).** Players predict which of four keys will open a lock. The keys are first seen through frosted glass (frost level 0–10). Rounds are worth 1 or 4 points, set by the program from a schedule fixed before the session; players never choose it. The draft study found more repeated predictions in 4-point rounds.
 
-Name: ______________________   Date set: ________   Due: ________
+A programming quirk in the draft version: in 4-point rounds only, the key the player predicted last time is lit more brightly than the other three.
 
----
+## Task 1 — State the alternative (2 points)
 
-## 1. Recall *(1 point)*
+State a *brightness* alternative explanation in strongest form, with a definite prediction.
 
-Write the sentence Lesson 16 ended on, from memory:
+## Task 2 — Its column and its reach (2 points)
 
-> "Next time: what would ruin your result."
+What new column would a study need to record? Explain how this alternative could produce the draft's result.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — The control (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with a five-row differential table completed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class completes at least four rows with distinct predictions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Confounds**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Describe a change to the game that would stop the brightness alternative explaining a difference between 4-point and 1-point rounds.

@@ -1,228 +1,76 @@
-# Lesson 20 Student Printout — Designing The Capstone
+# Lesson 20 Printout — The Locked Plan
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Watchtower plan version 1 — dated **3 March**. Results first seen — **15 March**. Version 2 — dated **20 March**.
 
----
+Version 2 changes the margin from 1.0 to 0.5. Core 4.6 permits adaptations of "parameter values". Is version 2's margin allowed?
 
-## Today's question
+## Key idea
 
-**Designing The Capstone: students build the design around the condition?**
+- **Locked plan:** A dated plan, fixed before results are seen, containing the target claim, design, declared conventions, falsification conditions, exclusion rules, manipulation check and analysis rule.
+- **Confirmatory analysis:** An analysis written into the locked plan before results were seen.
+- **Exploratory analysis:** Any analysis not in the locked plan; it must be labelled exploratory and cannot by itself rescue or sink the target claim.
 
-## What I think before the lesson
+A plan may be revised and re-dated as often as needed until the results are seen; the last version dated before then is the locked plan. Correcting a value that an independent record shows was entered wrongly is not a change of analysis: record the correction and its evidence, and run the locked analysis on the corrected records.
 
-Answer this **before** your teacher explains anything.
+**C7 verdict words** (course tool, not in either edition): **condition met** — counts against the target claim in this test, under these conventions; **condition not met** — the target claim survives this test; **test not entered** — the design did not create the condition the claim is about.
 
-My first answer to today's question:
+## Team Wren — Watchtower plan, version 1. Dated 3 March.
 
-____________________________________________________________
+1. Target claim (Core 4.1, Persistence): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+2. Design: 40 coded participants, V01–V40; stake 1 or 10 tokens × fog light or heavy; 10 per group. A 10-round warm-up with red and white; the main block uses green and violet, never predicted before; every prediction logged with its count of earlier writes.
+3. Records: target run (C3, 0–12); side-lamp run (C3 applied to the side-lamp predictions); intensity trace (C4).
+4. Check (C5; classroom convention), on all 40 participants: the 10-token groups' mean trace at least 2.0 above the 1-token groups'.
+5. Decision rule (C6; classroom convention), at each fog level: condition met if the 10-token mean target run is no more than 1.0 above the 1-token mean (equal counts as met). Study verdict: condition met if it is met at either fog level.
+6. Named rival: arousal-only. At a fog level, if the mean side-lamp run is at least 1.0 window longer at 10 tokens than at 1 token, the target difference there is recorded as "not separable from arousal-only".
+7. Exclusions: missing trace (C12; fewer than 9 of 12 windows rated); runs of 12 kept as recorded.
+8. Verdict words: C7.
 
-____________________________________________________________
+## Results, first seen 15 March
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+No trace missing. V27 (heavy fog, 1 token) ran to the ceiling of 12, with a trace of 3.0. The heavy-fog, 1-token group's ten runs sum to 42.
 
-Why:
+| Group | n | Mean target run | Mean side-lamp run | Mean trace |
+|---|---|---|---|---|
+| Light fog, 1 token | 10 | 3.0 | 0.6 | 3.1 |
+| Light fog, 10 tokens | 10 | 4.6 | 1.9 | 6.4 |
+| Heavy fog, 1 token | 10 | 4.2 | 0.5 | 3.4 |
+| Heavy fog, 10 tokens | 10 | 5.0 | 1.2 | 6.2 |
 
-____________________________________________________________
+## Version 2. Dated 20 March.
 
-## Words I need today
+- (a) Margin changed to 0.5.
+- (b) Headline analysis: light fog only, "the cleaner fog level".
+- (c) Runs of 12 excluded: "V27's run is implausible".
+- (d) Named rival changed to habit-based: "in the fresh-colour main block the habit-based card predicts short runs in every group, so long runs at 10 tokens rule it out".
 
-**falsification condition** — a result that would be inconsistent with the claim.
+Version 2's results paragraph: *‘With the margin at 0.5 and the implausible run excluded, the condition was not met at either fog level (light 1.6, heavy 1.67). In light fog, the cleaner test, the 10-token group held its predictions 1.6 windows longer. Core 4.1's persistence prediction survived, and the habit-based account is ruled out.’*
 
-My own example: ____________________________________________________________
+## Worked example: change (a)
 
-**circularity** — a claim built so that no result could contradict it.
+Locked analysis: check (3.1 + 3.4) ÷ 2 = 3.25 against (6.4 + 6.2) ÷ 2 = 6.3; difference 3.05, entered. Heavy fog 5.0 − 4.2 = 0.8: met. Light fog 4.6 − 3.0 = 1.6: not met. Study verdict (line 5): **condition met — counts against the target claim in this test, under these conventions.** With a margin of 0.5, heavy fog's 0.8 is not met: the change alone flips the verdict. Dated after 15 March, so exploratory.
 
-My own example: ____________________________________________________________
+Not the same: the identical change in a version 1.1 dated 10 March, before the results, would have been the locked plan.
 
-**invalid application** — a use of the framework outside what it models.
+## Practice: changes (b) and (c)
 
-My own example: ____________________________________________________________
+Criteria: date first; then the locked arithmetic; then the changed arithmetic; then the label.
 
+| Change | The change, in one line | Date | Locked result | Result after the change | Label |
+|---|---|---|---|---|---|
+| (b) | | | | | |
+| (c) | | | | | |
 
-## Follow-along notes
+## On your own
 
-Last lesson ended on this sentence: "A condition that cannot fire under your own analysis is decorative."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A design whose every line survives the executability check.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A design revised after four unrunnable lines were marked.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A design the author considers clear without handover.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Draft all seven sections and swap for an executability check.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Change (d): label it, say what the rival switch does to line 6's arousal-only result, and say whether the habit-based comparison may be reported at all.
+2. Write the corrected results section: the confirmatory result from version 1, in C7 words, with the numbers and line 6; then each of version 2's analyses, labelled exploratory, one sentence each.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The gate is executability."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 20 | Student Printout
+1. A plan is dated 2 May; its results are first seen on 9 May. On 12 May an analysis using only participants who finished in under 20 minutes is added. Label it, and say whether it can change the verdict.
+2. A margin change is dated 8 May; the results are first seen on 9 May. Is the new margin confirmatory?

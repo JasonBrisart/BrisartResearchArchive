@@ -1,82 +1,58 @@
-# Lesson 15 Student Printout: Two Different Guesses - Integrate
+# Lesson 15 Printout — A Fair Retelling Gives the Clue
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. You circle, point and tell.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+Narrator: "Hazel was silly. She guessed the parcel was a ball, and it was a book." Say it the describing way. Did Hazel have a clue?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **fair retelling** tells what a character guessed, the clue the character had and what the story showed, without calling the character names.
 
-## Follow-along notes
+Class rule (fair-words rule): We tell what a character guessed, the clue they had and what the story showed. We do not call a character silly, bad or wrong, and we do not make up a reason.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Frame: "___ guessed ___ because ___. The story showed ___."
 
-## Worked example : we do this together
+## Worked example — the bus stop
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+[Picture: the timetable card "Bus 4 — 9:00"; a clock showing 9:20; Bus 4 arriving.]
 
-## Guided practice
+| Part | From the story |
+|---|---|
+| What Pip guessed | 9:00 |
+| The clue Pip had | the card said 9:00 |
+| What the story showed | the bus came at 9:20 |
 
+"Pip guessed 9:00 because the card said 9:00. The story showed the bus came at 9:20."
 
+Not fair: "Pip guessed 9:00 because he wasn't listening." — a made-up reason.
 
-### Example one
+## Practice — Moss and the paper bag
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | Retelling | Fair retelling? ✓ |
+|---|---|---|
+| A | "Moss got it wrong because she is slow." | ☐ |
+| B | "Moss guessed a feather. The bag had a paintbrush." | ☐ |
+| C | "Moss guessed a feather because the clue said it is tickly. The story showed a paintbrush." | ☐ |
 
-### Example two : this one is different
+Say it: "Card ___ is the fair retelling because it tells ___, ___ and ___."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Hazel's marble jar
 
-## My own work
+[Picture: a jar of marbles with a label "about 20"; Mr Finch counting; the number 26.]
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Narrator: "Hazel can't count — she said 20 and there were 26!"
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Circle the unfair words in the narrator's sentence.
+2. Point to the clue Hazel had.
+3. Tell the adult your fair retelling: "___ guessed ___ because ___. The story showed ___."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "Pip guessed rain. It was sunny." Circle what is missing: the guess · the clue · what the story showed
+2. "Hazel guessed 5 because she always picks 5." Circle the made-up reason.

@@ -1,83 +1,64 @@
-# Lesson 18 Student Printout: One Character, Different Contexts - Explain
+# Lesson 18 Printout — One Character, Many Roles
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> Ms Quill: "I expect beginners to copy my beat, not lead it."
+> Mr Bramble: "I expect my goalkeeper to shout 'Mine!' before she catches."
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+Both are about Juniper. Can Juniper do both? ______ Why? ______________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- Each expectation belongs to a **role** in a **setting**.
+- To find where it belongs: **Who said it?** · **Clue words** · **Check the role chart.**
+- Two expectations clash only if they are about the **same role**, in the **same setting**, at the **same time**, and both cannot happen.
 
-## Follow-along notes
+Juniper's roles (Lesson 17): Thursday Drum Class — beginner drummer · Saturday Market — lemonade seller · Sunday Kestrels — goalkeeper.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Mr Bramble: "I expect my goalkeeper to shout 'Mine!' before she catches."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Who said it? Mr Bramble, the Kestrels coach. Clue words: goalkeeper, catches. → **Sunday Kestrels practice · goalkeeper.**
 
-## Guided practice
+Not right: "Juniper leads at the market but follows at drums, so she is mixed up." (Different roles, different settings — both can happen.)
 
+## Practice — Juniper's cards
 
+This card belongs to ______ because of the clue word ______.
 
-### Example one
+| Card | Who said it | Clue words | Setting | Juniper's role there |
+|---|---|---|---|---|
+| a. "I expect Juniper to give me my change." | Mrs Plum | | | |
+| b. "I expect my goalkeeper to shout 'Mine!' before she catches." | Mr Bramble | | | |
+| c. "I expect beginners to copy my beat, not lead it." | Ms Quill | | | |
+| d. "I expect stall 4 to be tidy by 12:15." | Old Fennick | | | |
+| e. "I expect the goalkeeper to stay near the goal." | Mr Bramble | | | |
+| f. "I expect everyone to put the sticks back in the box." | Ms Quill | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Tobias's cards
 
-### Example two : this one is different
+Tobias's roles (Lesson 17): Wednesday Story Hour — reader · Thursday Drum Class — drum set-up helper · Saturday Market — painted-stone seller.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Card | Who said it | Clue words | Setting | Tobias's role there |
+|---|---|---|---|---|
+| g. "I expect the reader to speak so the back row can hear." | Mr Lark | | | |
+| h. "I expect my set-up helper to have the drums out before 4:00 and to stay quiet while I teach." | Ms Quill | | | |
+| i. "I expect the stone seller to tell me the price when I ask." | Mrs Plum | | | |
 
-## My own work
+Mr Lark expects Tobias to speak up. Ms Quill expects Tobias to stay quiet. Is that a contradiction? Explain.
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+______________________________________________________________
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Old Fennick says: "I expect the lemonade seller to keep her cups off the path." Setting: ______________ Role: ______________
+2. Why is "shout in goal" and "don't lead at drum class" not a contradiction?
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

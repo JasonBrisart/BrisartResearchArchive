@@ -1,82 +1,70 @@
-# Lesson 21 Student Printout: A Job for This Game - Audit
+# Lesson 21 Printout — Job Words Need a Game
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+> **For the adult.** The child does not read or write. Job badges and the tidy-up bell (classroom convention): "The badge is for this game. When the bell rings 3 times, the game is over and badges go back in the basket." Job frames: while a game is on, "For this game, ___ is the ___."; after it, "In the ___ game, ___ was the ___." Never ask a child about their own jobs or games.
 
-## What I think before the lesson
+## New templates — job badges (cut out; keep all quarter)
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+Each badge is a circle the size of a large coin with a simple picture, punched for a string or clip:
 
-## Words I need today
+- **Ringmaster** — a top hat.
+- **Juggler** — three balls in the air.
+- **Starter** — a small flag.
+- **Racer** — a toy boat.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Make two of each. The **basket** is any real basket. The **tidy-up bell** is a hand bell, rung 3 times.
 
-## Follow-along notes
+## Opening problem — Momo and the blue boat
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Way card | Picture | Card placed |
+|---|---|---|
+| Ask Tavi | Momo with a speech bubble towards Tavi, who holds a blue boat | [ ] |
+| Wait | Momo sitting at the edge of the pond | [ ] |
+| Use the second boat | Momo holding a red boat | [ ] |
 
-## Worked example : we do this together
+## Key idea
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The adult says: "A **job** is what a character does in this game. The job belongs to the game. A careful job sentence names the game."
 
-## Guided practice
+## Worked example — the circus game
 
+| | Rosa | Pip |
+|---|---|---|
+| Circus game | ringmaster badge | juggler badge |
+| Bell rings 3 times | badge in the basket | badge in the basket |
+| Careful sentence | "In the circus game, Rosa was the ringmaster." | "In the circus game, Pip was the juggler." |
 
+**Picture A:** Rosa sitting on the bench, no badge. Gus: "Rosa is a ringmaster." (Not careful — it leaves out the game.)
 
-### Example one
+## Practice — the pond-race game (together)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | Tavi | Momo |
+|---|---|---|
+| Pond race | [badge] | [badge] |
+| Bell rings 3 times | [where is the badge?] | [where is the badge?] |
 
-### Example two : this one is different
+**Picture B:** Tavi in the sandbox, no badge. Gus: "Tavi is a starter." Careful: "In the ___ game, Tavi was the ___."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — the next morning's pond race
 
-## My own work
+**Picture C:** Tavi. **Picture D:** Momo. Badges: starter, racer.
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| | Tavi | Momo |
+|---|---|---|
+| Today's pond race | [badge] | [badge] |
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Gus: "Tavi is the starter." Say it carefully about yesterday's game and today's game.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+**Picture E:** the basket with the juggler badge inside. **Picture F:** Pip at the swings, no badge.
 
-## Carry forward
+"Is Pip the juggler at the swings?" "In the ___ game, Pip was the ___."
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Today's badges placed ____  Careful sentence about yesterday ____ about today ____
+> Called a puppet by its job after the bell? ____
+> Exit ticket: 1 ____ 2 ____

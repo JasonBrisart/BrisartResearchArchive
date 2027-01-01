@@ -1,214 +1,64 @@
-# Lesson 12 Student Printout — Chains Across A Week
+# Lesson 12 Printout — A Chain Across A Night
+**Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> On Monday at 3:00 pm, Wil checks his bean pot on the Class 4C windowsill. The soil is dry and there is no sprout. He remembers the seed packet said to keep the soil damp. "It needs water," he thinks, and waters it until the soil turns dark. "Maybe there'll be a sprout tomorrow," he thinks.
+>
+> On Tuesday at 9:00 am, Wil goes straight to the windowsill. A green loop of stem is poking up out of the soil. He remembers that he watered it yesterday. "It's coming up!" he thinks. He holds a ruler beside it: the top of the loop is at about 1 cm. "I'll write that on the class chart," he thinks.
 
----
+How many hours does the story jump over between the two paragraphs? ______ hours
 
-## Today's question
+## Key idea
 
-**Chains Across A Week: students trace inheritance across a longer interval?**
+- **gap:** a stretch of time the story jumps over, such as a night, which the trace does not record.
+- **Our class rule (gap):** When the story jumps over time, draw a line across the table and write "— gap: not traced —". The first row after the gap writes "? (gap — not traced)" in Handed on. What the character remembers from before the gap goes in Remembers.
+- The first row after a gap is not given the link test (just like row 1).
+- A gap does not have to be a night. Any time the story skips is a gap.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (Mon 3:00 pm) | ? (the story does not say) | the soil is dry; no sprout | the seed packet said to keep the soil damp | ? (the story does not say) | Dry soil and no sprout — the packet said keep it damp, so it needs water. |
+| 2 | it needs water | the soil turns dark as he waters it | ? (the story does not say) | maybe a sprout tomorrow | The soil's dark and wet now — maybe there'll be a sprout tomorrow. |
+| — gap: not traced — | | | | | |
+| 3 (Tue 9:00 am) | ? (gap — not traced) | a green loop of stem poking up out of the soil | he watered it yesterday | ? (the story does not say) | A green loop is poking up — I watered it yesterday, and now it's coming up! |
+| 4 | it's coming up | the ruler: the top of the loop is at about 1 cm | ? (the story does not say) | ? (the story does not say) | The loop is about 1 cm tall — I'll write that on the class chart. |
 
-My first answer to today's question:
+**Not right:** row 3 Handed on "maybe there'll be a sprout tomorrow". Row 2 was Monday at 3:00 pm. It was not the moment just before Tuesday at 9:00 am.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+> On Tuesday at 3:00 pm, Wil looks at his bean pot again. The loop is still a loop. "No change since this morning," he thinks. On Wednesday at 9:00 am, the loop has straightened into a stem about 3 cm tall, with two small leaves at the top. Wil remembers that it was a loop yesterday. "It's standing up now," he thinks.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The story jumps from ________ to ________, so ________________________.
 
-Why:
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| — gap: not traced — | | | | | |
+| 5 (Tue 3:00 pm) | | | | | |
+| — gap: not traced — | | | | | |
+| 6 (Wed 9:00 am) | | | | | |
 
-____________________________________________________________
+## On your own
 
-## Words I need today
+Selma's Saturday trace ends with row 4. Draw the gap line, then write Sunday's first row.
 
-**carry forward** — the moment you just had becomes the start of the next.
+> On Saturday afternoon Selma practises handstands against the garden wall. On her last try her legs flop over again. "I'll stop for today," she thinks. On Sunday morning Selma goes back to the wall. She remembers her legs flopping over yesterday. "I'll keep my arms straight this time," she thinks, and she looks down at her hands on the grass.
 
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Chains do not run in separate boxes."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Monday result still shaping Friday's expectation.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A change of routine carried across the whole week.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that each day is entirely separate.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A five-point trace across one week with inheritance named at each point.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 4 (Sat) | one last try | her legs flop over again | ? (the story does not say) | ? (the story does not say) | They flopped over again — I'll stop for today. |
+| | | | | | |
+| 5 (Sun morning) | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*On Friday evening a baker at the Fernhill bakery leaves a bowl of dough to rise under a cloth. On Saturday at 6:00 am he lifts the cloth: the dough has doubled and is pushing up against it. He remembers leaving it on Friday.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It gets fainter over a week. It does not vanish."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 12 | Student Printout
+1. What goes in the Handed on of the first Saturday row? ______________________
+2. Where does "he left the dough on Friday" go? ______________________
+3. Why not write "the dough is in a bowl under a cloth" as Saturday's Handed on? ______________________________________________

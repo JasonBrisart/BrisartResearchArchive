@@ -1,214 +1,78 @@
-# Lesson 25 Student Printout — The Structural Argument
+# Lesson 25 Printout — Anatomy of a Structural Argument
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Three proposals from the invented Harbour Town Model Club. Write *keep* or *reject* beside each. Then write one reason for one card.
 
----
+| Card | Proposal | Keep / reject |
+|---|---|---|
+| A | Code Input(t), Minfo(t), Sim(t) and F(t) on 0–100 instead of 0–10. | |
+| B | (Dev) Let E(t) scale the weights: the stronger the moment registers, the more Sim(t) counts. | |
+| C | Add a "luck" term to F(t) for cycles where the trace does not match the record. | |
 
-## Today's question
+My reason for card ___: ____________________________________________________________
 
-**The Structural Argument: students argue formally about a proposed modification?**
+## Key idea
 
-## What I think before the lesson
+A **structural argument** is an argument about a proposed modification with five parts: the change, the manuscript's position, permitted-or-not (Core 4.6, 3.4), cost to testability, bounded conclusion.
 
-Answer this **before** your teacher explains anything.
+A **permitted adaptation** is a change the Core allows "at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings" (Core 4.6).
 
-My first answer to today's question:
+**Quote strip**
 
-____________________________________________________________
+- Permitted levels (Core 4.6): ☐ task materials ☐ feature mappings ☐ retrieval functions ☐ parameter values ☐ coding labels ☐ equivalent measurement channels ☐ signal-processing settings
+- Not permitted (Core 4.6): "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." (The last item is studied in Grade 11.)
+- Defining conditions (Core 3.4): "bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release"
+- Core 3.4: "If these conditions are removed, the resulting account no longer preserves TFL as described here."
+- Core 2.3: "Affective intensity functions exclusively as a persistence condition." It "does not alter integration weighting".
+- Core 2.5: "Affective state is deliberately absent from this relation."
 
-____________________________________________________________
+Not mentioned in the Core does **not** mean forbidden. Ask at which level the change acts.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example — Dev's card B
 
-Why:
+1. **Change.** w3 = 0.2 × E(t) ÷ 5, then the three weights are rescaled to add to 1. Base weights (0.5, 0.3, 0.2), the 0.2 and the ÷ 5 are classroom conventions, not manuscript values.
 
-____________________________________________________________
+Tamsin's cycle: Input 2, Minfo 8, Sim 6.
 
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: arguing about the structure itself."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An argument naming a currently-contradicting result the change would absorb.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An argument stating what evidence would justify the modification.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An argument that the change feels more realistic.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A 250-word structured argument on what changes, what it costs, what would justify it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| E(t) | w3 before rescaling | Sum of weights | F(t) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 5 | 0.2 | 1.00 | (1.0 + 2.4 + 1.2) ÷ 1.00 = 4.6 |
+| 7 | 0.28 | 1.08 | 5.08 ÷ 1.08 = 4.7 |
+| 3 | 0.12 | 0.92 | 4.12 ÷ 0.92 = 4.5 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+2. **Position.** Core 2.3 and 2.5 exclude affect from integration. Tension 1: the second Core 2.1 table says the state reflects "input, memory, simulation, and affect"; the course follows the relation `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`.
+3. **Permitted?** No. A rule that moves the weights with E(t) is not a "parameter value" fixed for a run; it gives affect a second role, which Core 2.3's "exclusively" rules out.
+4. **Testability.** A new adjustable constant (the ÷ 5) lets more records be fitted, and a record can no longer separate the effect of the inputs from the effect of E(t).
+5. **Bounded conclusion.** Under the Core as written, Dev's rule is a change to the framework, not an adaptation. This does not show whether affect influences weighting in any real system.
 
-____________________________________________________________
+## Practice — card A (0–100), together
 
-____________________________________________________________
+| Part | Sentence starter | My answer |
+|---|---|---|
+| 1. Change | The proposal changes … from … to …, and leaves … unchanged. | |
+| 2. Position | On this point the Core says … / is silent. | |
+| 3. Permitted? | This is / is not at the level of … (Core 4.6), and it does / does not remove … (Core 3.4). | |
+| 4. Testability | A record that contradicts the old version would / would not … | |
+| 5. Bounded conclusion | Under …, this shows …; it does not show … | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — card C (luck term)
 
-____________________________________________________________
+Use Tamsin's cycle: weights (0.5, 0.3, 0.2) (classroom convention) give F = 4.6. Suppose the record says 7.0. Then suppose it says 1.0.
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | My answer |
+|---|---|
+| 1. Change | |
+| 2. Position (quote, with section) | |
+| 3. Permitted? | |
+| 4. Testability (find L for record 7.0 and for record 1.0) | |
+| 5. Bounded conclusion | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The strongest answers notice the modification absorbs contradicting results."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 25 | Student Printout
+1. Which Core 4.6 level covers changing the weights from (0.5, 0.3, 0.2) to (0.4, 0.4, 0.2)? ______________
+2. An argument says: ‘Adding a ’tide height’ term changes F(t); the Core says the model is fully defined by its declared set; so it is not permitted.’ Which two parts are missing? ______________
+3. True or false: a change the Core never mentions cannot be a permitted adaptation. Example: ______________

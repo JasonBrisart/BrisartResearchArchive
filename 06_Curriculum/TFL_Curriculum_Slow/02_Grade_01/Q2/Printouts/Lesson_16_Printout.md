@@ -1,210 +1,66 @@
-# Lesson 16 Student Printout — The Because Review
+# Lesson 16 Printout — Sources Come Before
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every card. The child hangs or orders cards, crosses out, points or says (the adult writes the words down exactly). Cut out the cards for the washing line.
 
----
+## Opening problem — Nia on school fair day
 
-## Today's question
+Expect (green): Nia expects a full bus at 3 o'clock.
 
-**The Because Review: students consolidate tracing?**
+[the fair poster at the Hollyhock Lane stop]   [last fair day, her bus was full]   [the bus was full]
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Fixing is part of the work."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student objects that no memory was named.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip says the best because is 'the bus was full'. Did Nia know that when she was still expecting?" | Says yes or no. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A source is something the character noticed or remembered, **in the story**, and **before** the expectation.
+On the washing line, a source hangs **left** of the green Expect card. A card on the right happened after; cross it out.
 
-## Guided practice
+## Worked example
 
-### Example one
-
-The case: A student supplies a plausible source for a planted case.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Accepting an unsourced expectation because it sounds confident.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with three deliberately unsourced expectations to catch and fix.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| ← before | | | after → |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| last fair day, her bus was full | the fair poster at the stop | **Expect: a full bus at 3 o'clock** | ~~the bus was full~~ (what she found out) |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Nia expects a full bus because she saw the fair poster and she remembers her bus was full last fair day.
 
-____________________________________________________________
+## Practice — Mr Fennel and the flour van
 
-____________________________________________________________
+| Card | Adult reads |
+|---|---|
+| (a) | "The flour van came at 7 o'clock every Monday for a long time." |
+| (b) | "Mr Fennel looks at his calendar this morning: it is Monday." |
+| (c) green | "Expect: the flour van will come at 7 o'clock." |
+| (d) | "The flour van stops outside at 7 o'clock." |
+| (e) | "Mr Fennel says, 'I knew it!'" |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Hang them in order. Support question: "Did this happen before Mr Fennel expected, or after?"
 
-____________________________________________________________
+## On your own — Bruno and the hot slide
 
-### My work is complete when
+Expect (green): Bruno expects the slide to be hot.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+(a) [Bruno sees bright sun shining on the metal slide]
+(b) [last sunny day the slide was too hot to sit on]
+(c) [Bruno touches the slide: it is hot!]
 
-## Compare with a partner
+| Adult reads | Child does |
+|---|---|
+| "Put the cards and the Expect card in time order." | Numbers the cards 1–4 or draws them on the line below. |
+| "Cross out the card that cannot be a source. Why?" | Crosses out one card; says why. |
 
-My partner's idea:
+Line: ____ → ____ → ____ → ____
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what happens when an expectation is wrong."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 16 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Pip expects his sunflower to be taller this Monday. Point to the card that cannot be a source." | Points: [on Monday Pip measured it: a hand taller] / [it has grown a hand taller every week] / [Pip sees new leaves at the top] |
+| 2. "Can something that happened afterwards be a source?" | Thumbs up / thumbs down |

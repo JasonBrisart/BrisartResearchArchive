@@ -1,214 +1,46 @@
-# Lesson 32 Student Printout — Final Assessment
+# Lesson 32 Printout — Final Assessment (cover sheet)
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+You read this sheet with your teacher at the end of Lesson 31. In Lesson 32 it is on your desk with the paper, and the paper starts at once.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem — how the final runs
 
----
+The final has four sections. Each has its own time. When the teacher calls the end of a section, turn to the next one even if you have not finished. You may go back to any section in the last four minutes.
 
-## Today's question
-
-**Final Assessment: students demonstrate the year's outcomes?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now you know what to review."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student completes all four items.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student states the gating constraint with all three denials.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A student who names the variables but cannot state the constraint.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The final: name five variables, state the gating constraint, give the window, apply identifiability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Section | Minutes | Items | Points |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | 6 | 1–2 | 8 |
+| B | 10 | 3–4 | 12 |
+| C | 18 | 5–7 | 20 |
+| D | 7 | 8–9 | 10 |
+| Checking and collection | 4 | — | — |
+| Total | 45 | 9 items | 50 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+You write your answers on answer sheets: the paper prints the cases, the tables you complete and any rule an item needs, but no answer lines. For item 7 you will be given a separate model trace. Use that trace, not your own answer to item 5.
 
-____________________________________________________________
+## Key idea — two checks before you hand in
 
-____________________________________________________________
+- Every number the manuscripts do not give (a window length, an E(t) level) carries its label: classroom convention, not a manuscript value.
+- No Sim(t) or F(t) cell gives a feeling as its reason. E(t) goes last, persistence only.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Worked example — sample item (not scored)
 
-____________________________________________________________
+A Sim(t) is active in windows 3 to 6 inclusive, with 200 ms windows. How many windows? How many seconds?
 
-### My work is complete when
+**Model answer.** 6 − 3 + 1 = 4 windows. 4 × 0.2 = 0.8 s, under the 200 ms classroom convention (not a manuscript value).
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+**Not like this:** "4 windows = 0.8 s, because TFL windows are 200 ms." The numbers are right, but it treats a classroom convention as a TFL value, so it would lose the label point.
 
-## Compare with a partner
+## Practice
 
-My partner's idea:
+Nothing to do here: you practised in Lesson 31.
 
-____________________________________________________________
+## On your own
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The Final Exam paper (Sections A–D).
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year is the most important year in this sequence."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 32 | Student Printout
+None: the whole period is for the paper.

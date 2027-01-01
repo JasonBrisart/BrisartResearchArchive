@@ -1,37 +1,45 @@
-# Lesson 28 Homework: What Remains Unknown? - Transfer
+# Lesson 28 Homework — The Missing Programmes
 
-**05_Grade_04** · Quarter 4 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Known:** a record or a character's own words shows it. **Unknown:** the story does not show it. Numbers that fit are not a record.
+**Three kinds of question (classroom convention):** record question · ask-the-character question · what-if question.
 
-## 1. Recall *(1 point)*
+Mr Lowe is the drama teacher.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> - **Friday 5:00 pm** — 60 programmes for the school play are printed.
+> - **Friday 6:00–6:30 pm** — helpers give out programmes at the hall door. They count 45.
+> - **Friday 8:00 pm** — after the play, the box of programmes is put on the stage.
+> - **Monday 9:00 am** — Mr Lowe finds 15 programmes in the costume cupboard.
 
-## 2. The task *(2 points)*
+## Task 1 — Known or unknown? (2 points)
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Write **known** or **unknown**, and why.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+(a) 45 programmes were given out at the hall door.
 
-## 3. Explain it *(1 point)*
+______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+(b) The 15 programmes in the costume cupboard are the ones left in the box.
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 2 — Two questions (2 points)
 
-## How this is marked
+Write one **record question** about something the story does not tell us.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+______________________________________________
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Write one **ask-the-character question**.
 
+______________________________________________
+
+## Task 3 — What-if (1 point)
+
+Circle the what-if question.
+
+- "Who put the box on the stage?"
+- "If the play had been on Saturday, would more programmes have gone?"
+- "Mr Lowe, who told you the programmes were in the cupboard?"

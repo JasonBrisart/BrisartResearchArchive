@@ -1,37 +1,29 @@
-# Lesson 7 Homework: Match, Mismatch, or Insufficient Information - Integrate
+# Lesson 7 Homework — Two Records of a Fire Drill
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Two-record check table (classroom convention):** Both records say | Only record 1 says | Only record 2 says | The records disagree
 
-## 1. Recall *(1 point)*
+Class 4C had a fire drill. Ms Brandt is their teacher. Cass and Jude each wrote a record.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> **Cass's record:** At 10:02 the alarm rang. Ms Brandt said, "Walk, don't run." Class 4C lined up by the oak tree. Everyone was calm.
+>
+> **Jude's record:** The alarm rang at 10:02. Ms Brandt said, "Walk, don't run, please." Class 4C lined up by the oak tree. Ms Brandt counted 26 children.
 
-## 2. The task *(2 points)*
+## Task 1 — Which column? (3 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| What it is about | Column |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) The alarm rang at 10:02. | |
+| (b) Ms Brandt counted 26 children. | |
+| (c) Ms Brandt's exact words. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — What both records support (2 points)
 
+Write two sentences that both records support.
+
+______________________________________________
+
+______________________________________________

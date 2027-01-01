@@ -1,83 +1,89 @@
-# Lesson 17 Student Printout: Possible Role Revision - Record
+# Lesson 17 Printout — Observed, Inferred or Unmeasured
+**Grade 9** · The SST Proposal · **Quarter 3** · **50 minutes**
 
-**10_Grade_09** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What would count as a changed expectation?
+Rafe (an invented student) labelled each box of SST's loop with one line of the Harrow Point coach log (below).
 
-## What I think before the lesson
+| Box | Rafe's label |
+|---|---|
+| Engine (2.1) | Line 1: "A loud, fast start — they'll love it." |
+| Sampling (2.2) | Line 2: crew quiet; bow's comment; people on the bank clapping |
+| Error (2.3) | Line 3: "Ilse seemed rattled." |
+| Recalibration (2.4) | Line 4: "They want a steady count, not shouting." |
+| Stabilization (2.5) | Line 5: calm count both days, times 7:31 and 7:30 |
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+Every box has a line in it. Does Rafe's diagram show that every part of SST's loop happened? Note one box you doubt and why.
 
-## Words I need today
+______________________________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+**observed / inferred / unmeasured component** — A loop component is observed if the record contains a measurement or statement of it, inferred if the reader concludes it from other parts of the record, and unmeasured if nothing in the record bears on it.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- Every mark needs a line number, or the words "no line".
+- "Unmeasured" describes the record. It does not mean "did not happen".
+- Feedback that is in the scene is not automatically feedback that reached the person.
 
-## Worked example : we do this together
+## Worked example — Harrow Point coach log (written by the club coach)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+1. Outing 1, Tuesday, launch 06:10. Before launch Ilse told me: "A loud, fast start — they'll love it." She called "Power ten!" off the start. Time 7:42.
+2. Outing 1. Crew quiet after the start. Bow said, "Bit much this early." Ilse turned and answered, "Noted." People on the bank were clapping for the junior crew.
+3. Outing 2, Thursday. Ilse seemed rattled. Calls loud again. Time 7:40.
+4. Outing 3, Saturday. Before launch Ilse told me: "They want a steady count, not shouting." Calm count all session. Stroke said, "Better." Time 7:35.
+5. Outings 4 and 5, Tuesday and Thursday. Calm count both days. No crew comments noted. Times 7:31, 7:30.
 
-## Guided practice
+| Component | Mark | Line(s) | Reason |
+|---|---|---|---|
+| 2.1 Engine | Observed | 1, 4 | Both lines record Ilse's own statement of how she expected the crew to respond. |
+| 2.2 Sampling | Observed (bow's comment only) | 2 | She answered bow, so that comment reached her. The clapping was available but not shown reaching her. |
+| 2.3 Error detection | Inferred | 1, 2, 3 | A gap between expectation (1) and crew response (2) is recorded; no signal in Ilse is recorded; "seemed rattled" is the coach's impression. |
+| 2.4 Recalibration | Inferred | 1, 4 | Her stated expectation and her calls changed; the internal update is our conclusion. |
+| 2.5 Stabilization | Unmeasured | no line | No crew response is recorded for outings 4 and 5. Times are not feedback. |
 
+**Not evidence for 2.5:** "Her times improved every outing, so she stabilized." Times are not anyone's emotional response.
 
+## Practice — Larch Hill Choir, notes kept by the choir librarian
 
-### Example one
+1. Rehearsal 1. Before rehearsal Dov told me: "The altos will be glad if I give the note early." He hummed the note before the downbeat.
+2. Two altos frowned. One said after the piece, "We had it already." Dov was at the piano with his back to the altos when she said it.
+3. Rehearsal 2. Dov hummed the note early again. My code for the altos' response: −1 (feedback scale −3 to +3, classroom convention, not a manuscript value).
+4. Rehearsal 3. Dov gave no note. No comments recorded.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Starters: "Line __ records …" · "We conclude … from line __ because …" · "No line bears on … because …"
 
-### Example two : this one is different
+| Component | Mark | Line(s) | Reason |
+|---|---|---|---|
+| 2.1 Engine | | | |
+| 2.2 Sampling | | | |
+| 2.3 Error detection | | | |
+| 2.4 Recalibration | | | |
+| 2.5 Stabilization | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Radio Kestrel, the station archivist's notes on Pell's Sunday request show, week 2
 
-## My own work
+1. Before week 2 Pell told me he expected callers to be pleased that he reads requests early. My code for his stated expectation: +2.
+2. 9 messages came in; 5 showed on his on-air screen before he signed off at 21:00; 4 arrived after he signed off.
+3. At 19:40 Pell read one message on air — "too much chat, more songs" — and said, "Fair point."
+4. My code for the callers' response over the show: 0.
+5. Before week 3 Pell told me he expected callers to want more songs and less chat.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(Codes use the feedback scale −3 to +3, a classroom convention, not a manuscript value.)
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Component | Mark | Line(s) | Reason |
+|---|---|---|---|
+| 2.1 Engine | | | |
+| 2.2 Sampling | | | |
+| 2.3 Error detection | | | |
+| 2.4 Recalibration | | | |
+| 2.5 Stabilization | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A Saltgate Lighthouse Museum note: "Nadia's tour, 11:00. Six visitors. One visitor asked a long question while Nadia was talking to the ticket desk. At 12:00 Nadia told me she expected the afternoon group to ask fewer questions."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Mark 2.1 (engine) and give the reason. ______________________
+2. Mark 2.2 (sampling) for the visitor's question and give the reason. ______________________
+3. Mark 2.5 (stabilization). ______________________

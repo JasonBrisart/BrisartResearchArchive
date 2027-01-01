@@ -1,83 +1,77 @@
-# Lesson 7 Student Printout: Record What Happened - Integrate
+# Lesson 7 Printout — What Is Expected and What Is at Stake
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What information is actually available?
+- Version A: *Ms Okafor will nod but not smile when I finish the speech. This matters a lot to me — there is only one narrator part.*
+- Version B: *Ms Okafor will love my speech, because this matters so much to me.*
 
-## What I think before the lesson
+Same expectation? ____________________________________________
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+> "These predictions are not neutral; they are affectively charged and encode expectations about approval, rejection, affinity, or threat" (SST 2.0)
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+A record keeps **two fields**:
 
-## Follow-along notes
+1. **Expected response** — what the character thinks others will do.
+2. **Stakes rating** — a 1–3 number recording how much the outcome matters to the character, kept separate from what is expected; a classroom convention (not a value from the manuscript).
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Stakes key** — use the story's own words:
 
-## Worked example : we do this together
+| Story says | Stakes rating |
+|---|---|
+| matters a little · doesn't matter much | 1 |
+| it matters · it's important | 2 |
+| matters a lot · more than anything | 3 |
+| nothing about how much it matters | not stated |
+| words that fit none of these | copy the words · "rating not clear" |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Never fill in stakes the story does not give.
 
-## Guided practice
+## Worked example
 
+**Fully worked.** *Three weeks before opening, Ines wrote on her audition card: "Ms Okafor will nod but not smile when I finish my speech. This matters a lot to me — there is only one narrator part."*
 
+| Field | Entry | Where it comes from |
+|---|---|---|
+| Expected response | Ms Okafor nods but does not smile when Ines finishes her speech | "will nod but not smile when I finish my speech" |
+| Stakes rating | 3 | "This matters a lot to me" |
 
-### Example one
+Stakes 3, expected response cool — the fields are separate.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not this:** *Dev wrote: "The fuse will hold during Friday's show."* A reader writes stakes 3 "because a blown fuse would ruin the show". That is the reader's guess. Correct: **not stated**.
 
-### Example two : this one is different
+**Partly completed.** *Before the Saturday matinee, Oskar told Nell, "The kids will shout out the answer when the keeper asks where the light went. It doesn't matter much to me either way."*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Field | Entry | Where it comes from |
+|---|---|---|
+| Expected response | | |
+| Stakes rating | | |
 
-## My own work
+## Practice
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Use the frame and the stakes key above.
 
-### My work is complete when
+**a.** *On Sunday, Bea said: "When Ms Okafor sees the final poster on Monday, she'll ask me to change the font. It matters — the poster goes up the next day."*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+- Expected response: When ______________ , Ms Okafor will ______________ .
+- Stakes rating: ______ , because Bea's words are "______________" (if Bea gives no words about how much it matters, write **not stated**).
 
-## Compare with a partner
+## On your own
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Narrated text | Expected response | Stakes rating (with the words) |
+|---|---|---|---|
+| b | *On Friday, Nell wrote in the logbook at 6:30 pm: "When I call 'Places!' at 6:55, the cast will go quiet within 10 seconds."* | | |
+| c | *Ines told Dev: "The front row will gasp when I say 'and the light went out'. That moment matters more to me than anything else in the play."* | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Fill in both fields.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. *Dev said: "The audience will clap when the lighthouse beam first sweeps the room. That really matters a lot to me — I built it."*
+   Expected response: ______________________ Stakes: ______
+2. *Kofi wrote: "Ms Okafor will tell me to slow down in Act 2."*
+   Expected response: ______________________ Stakes: ______

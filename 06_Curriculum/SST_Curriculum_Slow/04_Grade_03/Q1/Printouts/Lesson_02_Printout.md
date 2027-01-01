@@ -1,83 +1,73 @@
-# Lesson 2 Student Printout: State the Prediction - Explain
+# Lesson 2 Printout — A Clear Expectation
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+At noon, Dot wants to check these two cards. Which one can she check? What would she need to know for the other one?
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+- Juniper: "I think about 20 cups of lemonade will sell before noon."
+- Tobias: "People will like my stones."
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+A **clear expectation** is an expectation that says who, what they will do (something you could see or hear), and when.
 
-## Follow-along notes
+**Three-question card (classroom convention, not from SST).** Cut it out and keep it.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| A clear expectation answers three questions: |
+|---|
+| **Who?** (a named character, or a group you could point to and count — not "people" or "everyone") |
+| **What will they do?** (something you could see or hear — not "like", "be happy", "go well") |
+| **When?** (a time, a moment like "when the bell rings", or a part of a day like "on Saturday morning" — not "soon") |
 
-## Worked example : we do this together
+When you repair a card, **keep the speaker's idea**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Tobias: "People will like my stones."
 
+| Question | In Tobias's card? | Repair |
+|---|---|---|
+| Who? | "People" — which ones? No | Mrs Plum |
+| What will they do? | "like" — you cannot see liking. No | smile |
+| When? | Not said. No | when she first sees the blue stones on Saturday morning |
 
+Repaired: **"Mrs Plum will smile when she first sees the blue stones on Saturday morning."** It is still about a customer liking Tobias's stones.
 
-### Example one
+Not clear: "Mrs Plum will be happy inside when she sees the blue stones this morning." Being happy inside cannot be seen or heard.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Juniper: "The lemonade will go well."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Question | In Juniper's card? | Our repair |
+|---|---|---|
+| Who? | | |
+| What will they do? | | |
+| When? | | |
 
-## My own work
+Our repaired card: ________ will ________ ________________________.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Marisol: "The bell will be good."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Question | In Marisol's card? | My repair |
+|---|---|---|
+| Who? | | |
+| What will they do? | | |
+| When? | | |
 
-## Compare with a partner
+My repaired card: ____________________________________________.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Is it still about Marisol's idea that the bell will be good? Yes / No
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which card is clear? Circle it.
+   (A) "Dot will write in the notebook."
+   (B) "Old Fennick will walk past every stall before 9:30."
+2. Which question does the other card not answer? Who / What / When

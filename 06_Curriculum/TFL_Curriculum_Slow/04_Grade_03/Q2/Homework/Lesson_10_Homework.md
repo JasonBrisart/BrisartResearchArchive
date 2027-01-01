@@ -1,79 +1,29 @@
-# Lesson 10 Homework — Checking Forwards
+# Lesson 10 Homework — Hamid and the Washing Machine
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 10 — Checking Forwards · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-Name: ______________________   Date set: ________   Due: ________
+> On Saturday afternoon Hamid was in the kitchen. The radio was playing music, as it did every Saturday, and a cat sat on the garden wall. Then the washing machine beeped twice. The kitchen clock said 3:30. Hamid knew that two beeps meant the wash had finished. He was sure the sun would go behind the hill at 4:00, as it had every day that week. "Washing's done — out onto the line before the sun goes!"
 
----
+| | Decomposition H | Decomposition J |
+|---|---|---|
+| 2 Noticed | two beeps from the washing machine; the clock says 3:30 | a cat on the garden wall |
+| 3 Remembered | two beeps mean the wash has finished | the radio plays music on Saturdays |
+| 4 Expected | the sun will go behind the hill at 4:00 | the cat will jump down |
+| 5 Right now | "Washing's done — out onto the line before the sun goes!" | "Washing's done — out onto the line before the sun goes!" |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 10 ended on, from memory:
+Decomposition H: pass or fail? ________ Reason: ______________________________________________
 
-> "Backwards to find them, forwards to check them."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Decomposition J: pass or fail? ________ Reason: ______________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
+The cat and the radio really are in the story. Why is that not enough?
 
-## 2. The task *(2 points)*
-
-Check a partner's six decompositions forwards and mark those that fail.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives a forward-checked set with at least one marked
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Decomposing A Story**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

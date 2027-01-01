@@ -1,214 +1,89 @@
-# Lesson 26 Student Printout — The Clinical Boundary
+# Lesson 26 Printout — What TFL Does Not Explain
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> *Larkfield Lock — Boaters' Guide (last page).* This guide explains how to work the lock gates and paddles at Larkfield. It does not cover engine repairs, mooring fees or fishing permits.
 
----
+(a) A boater from Ashby asks how many turns the upstream paddle needs.
+(b) A boater whose engine is smoking asks what to fix.
+(c) A boater complains: ‘This guide is useless — it doesn't even say what a fishing permit costs.’
 
-## Today's question
+Which questions is the guide for? Is the complaint in (c) fair? ______________________________
 
-**The Clinical Boundary: students learn why the clinical application is a misuse, not a stretch?**
+## Key idea
 
-## What I think before the lesson
+- **scope limit** — Something Core 5.4 says TFL does not, on its own, specify, explain or provide.
 
-Answer this **before** your teacher explains anything.
+**Core 5.4 — what TFL is:** "TFL is a local mechanistic framework describing short-timescale recursive integration across sensory input, retrieved memory content, predictive simulation, affective persistence, and the integrated current state."
 
-My first answer to today's question:
+**Core 5.4 — what it does not do on its own:**
 
-____________________________________________________________
+> "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures, nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience. Affective intensity is modeled here only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology." (Core 5.4)
+>
+> "It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes. Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." (Core 5.4)
 
-____________________________________________________________
+The phrases you will copy, numbered for this lesson (the numbers are ours, not the Core's):
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Saying what it is not for is understanding it better, not less."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A verbatim refusal naming the absence of diagnostic content.
-
-| Step | What I write |
+| Group | Phrases |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| The brain | P1 "exact neural circuits" · P2 "anatomical substrates" · P3 "neurotransmitter systems" |
+| Larger and longer things | P4 "long-term memory consolidation" · P5 "identity formation" · P6 "narrative construction" · P7 "developmental trajectories" · P8 "collective cognition" |
+| Experience | P9 "the full richness of emotional experience" · P10 "what consciousness is, why awareness exists" |
+| Agency and treatment | P11 "does not attribute agency, volition, goals, or selfhood to internal processes" · P12 "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." |
 
-Why this is a valid example:
+Core 5.4 ends: TFL "may be situated within broader predictive, global workspace, temporospatial, identity-related, or social-simulation accounts".
 
-____________________________________________________________
+**The inside test.** Is the question about one stated simulation persisting, coming back after an interval, being kept, revised or let go after a contradiction, or being shaped by a belief prior when input is unclear? → **inside**. If not, find the phrase that covers it → **scope limit**, and copy the phrase exactly.
 
-## Guided practice
+## Worked example
 
-### Example one
+> A grey morning at Larkfield Lock. Marek Doyle expects: ‘the *Heron* will come round the bend next’. A horn sounds from the north, then stops. Several windows pass with no boat in sight; the simulation stays active and his E(t) rises from 5 to 7. In the mist a shape appears at the bend that could be the *Heron* or a work barge, and Marek reads it as the *Heron*. Then a canoe comes round the bend instead.
 
-The case: A refusal that redirects to the appropriate level of analysis.
+**Fully worked**
 
-What was there before: ____________________________________________________________
+| Question | Inside or scope limit | Phrase or reason |
+|---|---|---|
+| A. Why did Marek's simulation stay active for several windows after the horn stopped? | inside | persistence of one stated simulation; Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)" |
+| B. Which brain circuit carried the simulation? | scope limit | P1 "exact neural circuits" |
+| C. How did Marek become the kind of person who keeps a lock for nine years? | scope limit | P5 "identity formation" (or P7 "developmental trajectories") |
+| D. Did the simulation decide to keep itself going? | scope limit | P11 "does not attribute agency, volition, goals, or selfhood to internal processes" |
 
-What happened: ____________________________________________________________
+**Watch out.** *Did Marek's simulation stay active longer as his E(t) rose?* is **inside**: it asks about the "minimal form required for persistence and reentry" that TFL does model. *What did the rising unease feel like to Marek?* is a **scope limit** (P9). Same case; only the question changed.
 
-How they relate: ____________________________________________________________
+**Partly completed**
 
-### Example two — this one is different
+| Question | Inside or scope limit | Phrase or reason |
+|---|---|---|
+| E. Why did Marek read the shape in the mist as the *Heron*? | inside | ______ |
+| F. What should Marek do to stop worrying about late boats? | ______ | "Nor does it prescribe ______" |
+| G. Did the towpath crowd at the Larkfield Canal Festival, as one crowd, expect the boat parade to be late? | ______ | ______ |
 
-The case: A clinical application proposed as a promising direction.
+## Practice
 
-Is this an example of today's idea?    YES  /  NO
+Frame:
 
-What is missing:
+> Is it about one stated simulation persisting / coming back / kept, revised or let go / shaped under ambiguity? ______
+> If yes: inside, because ______.
+> If no: scope limit, Core 5.4: "______".
 
-____________________________________________________________
+Marek's belief prior, from the account of his years at the lock: ‘boats from the north always sound a horn before the bend’. Core 2.4: the prior acts "when input remains underdetermined".
 
-What would have to change for it to count:
+## On your own
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the standing refusal for a clinical proposal, verbatim.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Question | Inside or scope limit | Phrase or reason |
+|---|---|---|
+| H. Was Marek's *Heron* simulation kept, revised or let go after the canoe came round the bend? | | |
+| I. Why is Marek aware of the river at all? | | |
+| J. Which chemical messengers in Marek's brain were most active as his E(t) rose? | | |
+| K. Did the same simulation come back the next morning, when Marek heard a horn from the north again? | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Inside or scope limit? Give the phrase or the reason.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Not an extension. A misuse. Different category."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 26 | Student Printout
+1. Which part of Quinn Abara's brain held her 07:52 simulation? ______________________
+2. Did Quinn's 07:52 simulation come back the next day, after it had not been active overnight, when the departure board flickered in the same way? ______________________
+3. What is it like for Quinn to wait on the cold platform? ______________________

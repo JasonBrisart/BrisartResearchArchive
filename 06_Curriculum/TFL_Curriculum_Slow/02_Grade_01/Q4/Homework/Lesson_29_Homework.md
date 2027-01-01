@@ -1,79 +1,31 @@
-# Lesson 29 Homework — Explaining The Loop
+# Lesson 29 Homework — Olive On The Little Slope
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Loop · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the chain aloud first, then each question. The child points to a box and says the answer; you write what the child says. Answers use "because" or "last time".
 
----
+"Olive the otter sledges down the little slope at Bramble Farm three times. Freya missed it, so she asks two questions."
 
-## 1. Recall *(1 point)*
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Run 1 | The slope is icy. | Icy slopes are fast. | A fast run. | So fast that Olive tumbles into the snowbank! |
+| Run 2 | Olive drags her feet in the snow to slow down. | Last run, she tumbled into the snowbank. | She will stop before the snowbank. | She stops before the snowbank. |
+| Run 3 | Olive drags her feet again. | Last run, dragging her feet, she stopped before the snowbank. | She will stop before the snowbank. | She stops before the snowbank. |
 
-Write the sentence Lesson 29 ended on, from memory:
+## Task 1 (3 points)
 
-> "The question you could not answer is the useful bit."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Each student explains the loop to a buddy or adult and records one question asked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records a question they could not answer
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Traces**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya asks: 'Why did Olive expect to stop before the snowbank on run 2?'" | Points and says. |
 
-You may revise and resubmit this once.
+Adult writes: ______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Freya asks: 'Where did Olive's run 3 expectation come from?'" | Points and says. |
+
+Adult writes: ______________________________

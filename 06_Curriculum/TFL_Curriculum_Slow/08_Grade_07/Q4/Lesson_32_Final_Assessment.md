@@ -1,600 +1,131 @@
 # Lesson 32 — Final Assessment
-
 **Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Final Assessment: students demonstrate the year's outcomes? |
-| **Core concept** | The four exit outcomes together constitute readiness for Grade 8. |
-| **Student outcome** | Students demonstrate the year's outcomes. |
-| **Previous lesson** | Lesson 31 — Practice Final |
-| **Next lesson** | The final examination. |
-| **Materials** | Printed prediction logs; notebooks |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_32_Printout.md` |
-| **Homework** | `Homework/Lesson_32_Homework.md` |
+| **Question** | What can each student do, on new cases, with the year's runs, accuracy judgements, tables and argument? |
+| **By the end** | Students have sat the 50-point Final Exam, with the whole 45-minute period given to the paper and the five lesson segments used as pacing checkpoints. |
+| **Source** | All year (see the alignment table in the [Final Exam KEY](../Final/Final_Exam_KEY.md)) |
+| **Before** | [Lesson 31 — Practice Final](Lesson_31_Practice_Final.md) |
+| **After** | End of the Grade 7 year (Grade 8 begins with Lesson 1 — When Input Disagrees) |
+| **Student material** | [Printout](Printouts/Lesson_32_Printout.md) (the final's cover sheet, read in Lesson 31 and placed on desks) · [Homework](Homework/Lesson_32_Homework.md) (optional, not scored) · the paper: [Final Exam](../Final/Final_Exam.md) |
+| **Materials** | One Final Exam paper per student, face down on the desk with the student's Lesson 32 cover sheet on top (collected at the end of Lesson 31); a large visible clock; the five checkpoint times written on the board; spare pens; access-arrangement rooms and materials prepared in advance |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The four exit outcomes together constitute readiness for Grade 8. The four-box demonstration requires the log, which is why it is required equipment.
+This lesson file is the administration plan for the final. The paper and its key are in the Final folder; this file says how to run the period. All setup happened at the end of Lesson 31: students have read the cover sheet, the pacing checkpoints, the sample item and its non-example. Today the paper starts at minute 0 and runs to minute 45. Nothing is taught.
 
-**Why students need it now.** This grade owns one idea: the central distinction of the entire curriculum, tested on the student's own data.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The final samples the whole year on new cases from Kittiwake Point that appear nowhere else in the level (Bel Ferris, a harbour crane operator, and the Kittiwake Point cards). Its ten items follow the year's order, and the five lesson segments become pacing checkpoints at about a minute a point:
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that if I felt strongly about it, I was probably right. That belief is corrected here and nowhere else in the
-quarter.
+| Segment | Minutes | Items | Points | What the items sample |
+|---|---|---|---|---|
+| Opening Problem | 0–6 | 1 | 5 | a persistence run from E(t) values with a stated threshold, and seconds at 200 ms, both labelled as conventions (Lessons 1–2) |
+| Mini-Lesson | 6–16 | 2–3 | 9 | runs under two thresholds and two fading rates with the directions explained; naming one run's ending (Lessons 3–5) |
+| Workshop | 16–34 | 4–7 | 21 | accuracy labels with a back-filled entry set aside; why a long run is not, by itself, evidence of accuracy; a four-box table with row rates; intensity versus confidence (Lessons 9–13, 16) |
+| Discussion | 34–41 | 8–9 | 10 | a counter-result and an honest report of a surprising result; a bounded statement separating pattern from case and acknowledging Core 2.1's table (Lessons 17, 19–21) |
+| Exit and Close | 41–45 | 10 | 5 | correcting a claim about the threshold and an app, with sections; then checking (Lessons 23, 27) |
 
-**Where it sits in the curve.** Comparative analysis with collected data. A student states what would change their mind before presenting a conclusion.
+Total: 5 + 9 + 21 + 10 + 5 = 50 points.
 
-**What depends on it.** The final examination assesses this directly.
+Two things the teacher should know before the day:
+- **Every rule an item needs is printed on the paper** (θ, fading rate, cut-off, the accuracy and prospective rules, the convention labels). If a student asks for a rule, point to the box on the paper; do not restate it.
+- **Item 10 contains an invented claim** that the Core sets the threshold at a number and that an app can use it. Students must correct it with sections. Do not comment on the claim during the paper.
 
-## Teacher concept guide
+**The misunderstanding this lesson prevents.** "The final rewards agreeing with the course." Every item is on a new invented case; what earns points is the reasoning the element tables name. A well-argued answer that disagrees with the year's argument, using the records and sections correctly, can earn full marks; no point is given for a table coming out one way.
 
-### Plain-language explanation
+### Worked example
 
-The four exit outcomes together constitute readiness for Grade 8. The four-box demonstration requires the log, which is why it is required equipment.
+How to read an item's points, from the cover sheet (read with the class at the end of Lesson 31, not discussed again today):
 
-### How this is stated at this grade
+> **Sample (not scored, 2 points).** A card: E(1) = 7, fading rate 4, no reinforcement, θ = 5 (classroom convention). Give E(t) in each active window (1) and the run (1).
+> **Model answer.** 7, 3. Carried after window 1 (7 is at or above 5); not after window 2 (3 is below 5). Run = 2 windows.
+> **Reading the points.** "(1)" after each part means one element: one point for the values, one for the run. A run that is right for your own wrong values still earns its point.
 
-Comparative analysis with collected data. A student states what would change their mind before presenting a conclusion.
+### Non-example
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, w1/w2/w3, the three rival accounts.
+Printed beside the sample on the cover sheet:
 
-### Why the concept matters
+> *The run is how many windows the simulation was active, which depends on E(t), the fading rate and θ.*
 
-The whole grade rests on the central distinction of the entire curriculum, tested on the student's own data. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Every word is true, and it earns nothing: it restates the question instead of answering it. No values, no run. The cover sheet says: answer with the numbers, labels and reasons the item asks for.
 
-### Two concrete examples
+## Opening Problem (6 minutes)
 
-1. A student completes all four items with the log present.
-2. A student demonstrating the distinction from their own data.
+**Minutes 0–6: item 1 (5 points).** Students find the cover sheet on top of the paper. At minute 0 say only: "Turn over your paper. Begin." At minute 6 say: "Checkpoint: item 1 should be done. Move to item 2."
 
-### One non-example
+## Mini-Lesson (10 minutes)
 
-A student without the log, unable to complete the demonstration.
+**Minutes 6–16: items 2–3 (9 points).** The teacher walks the room and gives no content help. Questions about instructions are answered by pointing to the printed instruction. At minute 16 say: "Checkpoint: you should be through item 3."
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+## Workshop (18 minutes)
 
-### What this activity is intended to show
+**Minutes 16–34: items 4–7 (21 points).**
 
-Whether all four exit outcomes are present.
+### Guided practice
 
-### What this activity does not establish
+What the teacher does during this segment (no content help is given):
+- At minute 16, read aloud the one-line instruction printed above item 4 (that back-filled entries are listed, not deleted, and left out of any rate). Reading it aloud supports students with reading difficulties; it adds nothing that is not on the paper.
+- Walk the room. If a student has stopped on one item for more than six minutes, say quietly: "Check the clock; move on and come back."
+- At minute 30, say: "Four minutes to the next checkpoint."
 
-Quality of any single item.
+### Independent application
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+What students do alone: item 4 (accuracy labels and a back-filled entry), item 5 (why a long run is not, by itself, evidence of accuracy, with Core 2.3 and 2.5), item 6 (a four-box table and row rates from ten cards), item 7 (three statements: intensity, confidence, or confusing the two).
 
-### Scope boundary for this lesson
+At minute 34 say: "Checkpoint: you should be through item 7."
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+## Discussion (7 minutes)
 
-### Epistemic status reminder
+**Minutes 34–41: items 8–9 (10 points)**, written, in silence. There is no class discussion during the final. The prompts below are for the after-marking review when the papers are returned; they use what items 8 and 9 reward.
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+1. "Item 8 asked for a counter-result and then showed a surprising result. What did the strongest answers do?"
+   *Expected reasoning:* They wrote a counter-result that a table could check (for example, "the long-running row rate is equal to or below the short-lived row rate"), then reported the surprising result in full — the numbers, whether the counter-result was met — with one alternative explanation from the printed material and no causal reading.
+   *Common wrong answer:* a counter-result like "if the deck is unusual", or a report that leaves the surprising number out.
+   *Response (when returning the paper):* mark the vague counter-result against Lesson 17's test ("Could a table show it?"); write "Which number would show it?" beside it, and send the student to Lesson 19's report frame. Award no element for a report that omits the result.
+2. "Item 9's claim mixed a row rate with one card and said fit never matters. Which revisions earned full marks?"
+   *Expected reasoning:* They split the claim: the row rate is a pattern claim about one deck, not a verdict on the card (whose accuracy needs its outcome record); and the Core does link fit with incoming information to what happens next (Core 2.1, second table: "when they diverge, revision becomes more likely"), so "fit never matters" is wrong, while a long run is still not, by itself, evidence of accuracy.
+   *Common wrong answer:* fixing only one half — usually the pattern/case half — and leaving "fit never matters" in place, or swinging to "being right keeps a simulation going".
+   *Response (when returning the paper):* write "What does Core 2.1's second table say?" beside the missing half; reteach with the "Before the outcome" routine for the overcorrection and "Which claim?" for pattern versus case.
 
-### Framework doctrine versus teaching inference
+At minute 41 say: "Checkpoint: you should be through item 9. Item 10, then check."
 
-| Statement | Status |
-|---|---|
-| The four exit outcomes together constitute readiness for Grade 8. | Framework-derived, appropriate at this grade |
-| Whether all four exit outcomes are present. | What this specific activity can show |
-| Quality of any single item. | Explicitly outside what this activity establishes |
+## Exit and Close (4 minutes)
 
-## What students should already know
+**Minutes 41–45: item 10 (5 points) and checking.** Students finish item 10 and use any remaining time to check their answers against the end-of-paper self-check printed on the cover sheet. At minute 45, collect the papers and the cover sheets. The period ends.
 
-**Prerequisite.** The content of Lesson 31 — Practice Final — specifically: students rehearse the final under conditions.
+**Exit ticket**
+The end-of-paper self-check on the cover sheet (students tick it themselves; it is not collected separately and not scored):
+1. Name and date on the paper.
+2. Every item attempted (write "not attempted" rather than leave a blank).
+3. Every number that is a convention (θ, fading rate, cut-off, 200 ms) has its label.
+4. Every quotation has its section.
+5. Every run is in windows; every rate is a fraction and a whole percent.
 
-**How it was taught.** Through the activity: a full practice final, self-marked
+**Answers**
+Not applicable: the self-check is a checklist, not a set of questions. The paper is marked with the [Final Exam KEY](../Final/Final_Exam_KEY.md), item by item, with the element tables.
 
-**Quick check.** Ask for the closing sentence of Lesson 31. An adequate response carries the idea in any wording.
+Close: thank the class as they leave. Results are used, with the key's "Use of results" section, to write the Grade 8 entry notes.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 31: a full practice final, self-marked, in miniature, using one example only. Then ask for the sentence again.
+## Support and extension
 
-## Vocabulary and notation
+- **Access arrangements.** Students with extra time keep the same item order and the same checkpoints scaled by their allowance (for 25% extra time the checkpoints fall at minutes 7½, 20, 42½, 51¼ and 56¼), in a separate room if possible so that checkpoint calls do not disturb others. Students with a reader have every item, table and rule box read aloud exactly as printed; readers do not paraphrase "at or above", "classroom convention" or the accuracy labels. Students with a scribe dictate tables cell by cell; the scribe writes exactly what is said, including missing labels. Large-print papers keep each table on one page.
+- **Extension.** Not applicable during the final. Students who finish early work through the end-of-paper self-check, then recheck every run against the run-counting rule printed on the paper.
 
-### theta_persistence
+## Homework notes
 
-| | |
-|---|---|
-| **Teacher definition** | the persistence threshold required for carry-over. |
-| **Student wording** | The persistence threshold required for carry-over. |
-| **Correct example** | A student completes all four items with the log present. |
-| **Non-example** | A student without the log, unable to complete the demonstration. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the persistence threshold required for carry-over." |
+The homework is optional and not scored: a bridge into Grade 8 on a new invented case (Lulu Okafor, beekeeper at Fernmouth Allotments). Nothing is collected. Model answer, for teachers who wish to share it later:
 
-### accuracy
+Lulu's Sim(t): *the bees will be back in the hive before the rain.* Active in windows 1–5, E(t) 7, 7, 6, 6, 5 (θ = 5, classroom convention).
 
-| | |
-|---|---|
-| **Teacher definition** | whether Sim(t) matched what actually happened. |
-| **Student wording** | Whether sim(t) matched what actually happened. |
-| **Correct example** | A student completes all four items with the log present. |
-| **Non-example** | A student without the log, unable to complete the demonstration. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for whether Sim(t) matched what actually happened." |
+| Window | Input(t) | Fits the Sim(t)? |
+|---|---|---|
+| 1 | dark clouds building in the west | fits (rain is coming) |
+| 2 | a line of bees flying in at the entrance | fits |
+| 3 | dozens of bees still working the lavender | does not fit — mismatch |
+| 4 | the lavender still busy with bees | does not fit — mismatch |
+| 5 | bees streaming in at the entrance | fits |
 
-### decay
-
-| | |
-|---|---|
-| **Teacher definition** | a simulation weakening and not carrying forward. |
-| **Student wording** | A simulation weakening and not carrying forward. |
-| **Correct example** | A student completes all four items with the log present. |
-| **Non-example** | A student without the log, unable to complete the demonstration. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a simulation weakening and not carrying forward." |
-
-
-Do not introduce terminology from later grades. The integration function, w1/w2/w3, the three rival accounts.
-
-## Materials and preparation
-
-**Teacher materials.** Printed prediction logs; Notebooks; Printed four-box matrices; Index cards; A timer.
-
-**Student materials.** One copy of `Printouts/Lesson_32_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 31, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_32_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Now you know what to review."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: everything you know, on your own. Bring your log."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Whether all four exit outcomes are present.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The four exit outcomes together constitute readiness for Grade 8. You just saw that when say: everything you know, on your own.
-> Last time we said: Now you know what to review. This is the next part of that.
-> It matters because how strongly it mattered decides whether it lasted. It says nothing about whether it was right"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** theta_persistence, accuracy, decay.
-
-**What students must not infer.** Quality of any single item.
-
-### 4. Worked example
-
-**The example.** A student completes all four items with the log present.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student completes all four items with the log present. — which demonstrates whether all four exit outcomes are present.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Quality of any single item.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student demonstrating the distinction from their own data. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A student without the log, unable to complete the demonstration. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** The final: the persistence condition, threshold direction, the four-box demonstration, a disconfirmer.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Whether all four exit outcomes are present.
-- *Not licensed.* Quality of any single item.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Whether all four exit outcomes are present.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Whether all four exit outcomes are present.
-- *Not licensed.* Quality of any single item.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The four exit outcomes together constitute readiness for Grade 8`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Intensity decides how long it stuck, not whether it was right.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Next year: recurrence, belief, and the limits of your own measurements."
-
-**Why this sentence matters.** It closes the year's argument.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "If I felt strongly about it, I was probably right"
-
-**What the student says or does.** If I felt strongly about it, I was probably right — usually while otherwise engaging well.
-
-**Why it is understandable.** Confidence and accuracy feel identical from the inside.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The four-box study on the student's own prospective data.
-
-**Say this.** "Intensity decides how long it stuck, not whether it was right."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Persistence means I cannot stop thinking about it"
-
-**What the student says or does.** Persistence means I cannot stop thinking about it — usually while otherwise engaging well.
-
-**Why it is understandable.** The word carries everyday intrusive connotations.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Keep persistence mechanical and low-stakes.
-
-**Say this.** "Persistence just means it carried into the next cycle."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Raising the threshold means more persistence"
-
-**What the student says or does.** Raising the threshold means more persistence — usually while otherwise engaging well.
-
-**Why it is understandable.** The intuitive reading of higher as more.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The passing-grade analogy, then the direction table.
-
-**Say this.** "Raising the pass mark does not mean more people pass."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the log as a daily sheet with intensity as a three-point circle.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for one case in their own data the framework does not predict well.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, w1/w2/w3, the three rival accounts.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-- Whether the student's own data favoured the framework
-
-## Homework connection
-
-**File.** `Homework/Lesson_32_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 31 — Practice Final |
-| **Leads to** | The final examination. |
-
-**Transition in.** Lesson 31 established students rehearse the final under conditions. This lesson uses that as the starting point.
-
-**Transition out.** The year's argument closes here and is assessed in the final.
+1. Mismatch in windows 3 and 4: incoming input that does not fit the active Sim(t) while that simulation is still active.
+2. What Grade 7 can say: Core 2.1's second table says "when they diverge, revision becomes more likely", so windows 3–4 are where the record would need watching; the simulation stayed active through them here (E(t) stayed at or above θ), and its run says nothing about whether it was right.
+3. What Grade 8 studies: what contradiction does to a simulation. (Whether the bees were in before the rain is decided by the outcome record, which this record does not include, so the Sim(t) cannot be judged.)

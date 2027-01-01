@@ -1,37 +1,28 @@
-# Lesson 4 Homework: Affective Role Simulation - Transfer
+# Lesson 4 Homework — Mismatch, Match or Cannot Tell
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Quarry Road Allotment Society (invented). Benedek is the new announcer at the society's annual produce show. The society keeps a show log.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Label each moment match, mismatch or indeterminate, and write the log words that decide it.
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| | Benedek's expectation | Show log | Label | Deciding words |
+|---|---|---|---|---|
+| (a) | The crowd will clap when he announces the largest-marrow winner. | *The crowd clapped loudly; Benedek bowed.* | | |
+| (b) | The judges will thank him for keeping to time. | *The judges left without speaking to Benedek.* | | |
+| (c) | Stallholders will complain about the late prize-giving. | *Benedek said he was dreading the complaints.* | | |
 
-## 2. The task *(2 points)*
+## Task 2 (1 point)
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Rewrite the show-log entry for (c) so that the moment is no longer indeterminate.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________________________________________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 3 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Suppose (b) is a mismatch. Has the log shown the affective prediction error that SST 2.3 describes? Explain in one or two sentences.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

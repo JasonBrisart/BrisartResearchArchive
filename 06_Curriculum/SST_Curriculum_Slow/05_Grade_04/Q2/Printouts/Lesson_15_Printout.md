@@ -1,83 +1,94 @@
-# Lesson 15 Student Printout: What Was Actually Communicated? - Integrate
+# Lesson 15 Printout — What Was Meant and What Was Taken
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+> Rosa said to Felix: "Nice try."
+> Felix told Amara: "Rosa says my photo is no good."
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+What did Rosa mean? How do you know? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Intended meaning:** what the speaker says they meant.
+- **Taken meaning:** what the listener says they understood.
 
-## Follow-along notes
+**Meant/taken table (classroom convention):**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
 
-## Worked example : we do this together
+An empty cell is written **not recorded**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The listener's words go in the listener's column. They do not tell us what the speaker meant.
 
-## Guided practice
+## Worked example
 
+> **Monday, 1:30 pm.** Rosa moved Theo's interview "Twenty Years in the School Office" to the front page of Issue 4.
+> **Monday, 2:00 pm.** Mr Lindqvist said to Theo: "Shorter is better for the front page."
+> **Monday, 2:10 pm.** Theo said to Juniper: "He thinks my writing is bad."
+> **Tuesday, 9:00 am.** Theo asked Mr Lindqvist, "What did you mean about shorter?" Mr Lindqvist said: "The front page only fits 150 words; your story has 230."
 
+**Monday, 2:30 pm**
 
-### Example one
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| "Shorter is better for the front page." | not recorded | "He thinks my writing is bad." |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Tuesday, 9:15 am**
 
-### Example two : this one is different
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| "Shorter is better for the front page." | "The front page only fits 150 words; your story has 230." | "He thinks my writing is bad." |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Not right:** filling Monday's middle column with "Theo's writing is bad". Those are Theo's words. Theo is the listener.
 
-## My own work
+## Practice
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> **Wednesday, 11:00 am.** Rosa looked at Amara's new cartoon for Issue 4. She said: "The ducks need more room."
+> **Wednesday, 11:20 am.** Amara told Felix: "Rosa wants fewer ducks."
+> **Thursday, 9:00 am.** Amara asked Rosa, "Do you want fewer ducks?" Rosa said: "No. I meant make the boxes bigger, so the ducks aren't squashed."
 
-### My work is complete when
+**Wednesday, 11:30 am**
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| | | |
 
-## Compare with a partner
+**Thursday, 9:05 am**
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| | | |
 
-## What my work showed
+At Wednesday 11:30 am, the speaker's column says ______ because ______________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## On your own
 
-## Check myself
+> **Friday, 1:00 pm.** Juniper read the caption Felix had written under his new photo. She said: "Your caption is a bit long."
+> **Friday, 1:15 pm.** Felix told Theo: "Juniper doesn't like my photo."
+> The story ends on Friday. Nobody asks Juniper what she meant.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. The table on Friday at 3:00 pm:
+
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| | | |
+
+2. Does the record show that Juniper doesn't like Felix's photo? Explain in two sentences.
+
+______________________________________________________________
+
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Mr Lindqvist said to Juniper: "Clue 9 is tricky."
+> Juniper told Rosa: "He wants me to change clue 9."
+> The story stops there.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. What goes in the speaker's column? ______________________
+2. Which column does "He wants me to change clue 9." go in? ______________________

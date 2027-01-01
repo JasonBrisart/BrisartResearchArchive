@@ -1,83 +1,82 @@
-# Lesson 5 Student Printout: Record What Happened - Audit
+# Lesson 5 Printout — Context Belongs in the Expectation
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What information is actually available?
+Oskar's card: *People will laugh at my line.* (The line: *That's not a lighthouse, that's a candle!*)
 
-## What I think before the lesson
+| Performance | Audience | Record |
+|---|---|---|
+| Thursday dress rehearsal | 6 crew watching | 5 of the 6 laughed out loud |
+| Saturday 2:00 pm matinee | 40 seats, mostly children under 8 | 2 people laughed; several children asked what a candle had to do with it |
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+Was Oskar's card right? ____________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Context** is the setting, audience and time an expectation is about.
 
-## Follow-along notes
+- If an action happens in two contexts, write **one card per context**.
+- Check each card **only** against a record from its own context.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Setting | Audience | Time |
+|---|---|---|
+| where | who is there | which day, which moment |
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Fully worked.** Thursday card (written Thursday 3:00 pm):
+Setting: the dress rehearsal · Audience: the 6 crew watching · Time: Thursday, when I say the candle line in Act 1
+**At Thursday's dress rehearsal, when I say the candle line in Act 1, at least 3 of the 6 crew watching will laugh out loud. — likely**
+Thursday's record: 5 of 6 laughed → came true.
 
-## Guided practice
+**Not this:** Saturday card: *At Saturday's matinee, when I say the candle line, at least 10 of the children in the 40 seats will laugh out loud.* — unsure. Kofi says Thursday's 5 laughs prove it. Wrong record: Thursday is a different setting, audience and day. Saturday's record (2 laughs) settles it → did not come true.
 
+The partly completed example is in **Practice** below: you finish it together with your teacher.
 
+## Practice
 
-### Example one
+**Partly completed (guided practice, done with your teacher).** Bea put 30 leaflets on the community hall noticeboard and 30 in the Corner Café window, both Monday 8 am. Her card: *People will take a leaflet.*
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | Hall noticeboard | Corner Café window |
+|---|---|---|
+| Setting | community hall noticeboard | |
+| Audience | people using the hall (clubs, classes) | |
+| Time | Monday 8 am – Thursday 5 pm | |
+| What counts | at least 5 of the 30 leaflets gone | |
 
-### Example two : this one is different
+Frame: At/Between ______ (time), ______ (audience) at ______ (setting) will ______; it counts if ______.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Hall card: ____________________________________________
 
-## My own work
+Café card: ____________________________________________
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Kofi's card: *The audience will clap when I bow.*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Show | Audience |
+|---|---|
+| Friday 7:00 pm | 34 of 40 seats filled, mostly adults |
+| Sunday 6:00 pm | 12 people |
 
-## Compare with a partner
+Friday card: ____________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Sunday card: ____________________________________________
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which record checks which card? ____________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Which part of the context is missing?
 
-## Carry forward
+1. *At the dress rehearsal, the crew will cheer at the shipwreck.* (Thursday and next Tuesday are both dress rehearsals.) ______
+2. *On Saturday at 2:00 pm, they will gasp when the lighthouse goes dark.* ______
 
-“We can now distinguish ____. Next we need to know ____.”
+**At the close.** One sentence from a manuscript we start reading next lesson:
 
-## After this lesson, I can
+> "The individual generates a forward-facing simulation of expected emotional outcomes based on context." (SST 2.1)
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Underline the two words that connect to today's lesson. Circle the word that says the expectation comes before the outcome.

@@ -1,228 +1,125 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
+**Grade 12** · Falsification and Scope · **Quarter 4** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Grantham ferry** (invented). The ferry company claims: ‘On any day when the 07:15 Grantham ferry leaves its berth on time, it reaches the far pier before 07:40.’ A student offers this falsification condition: ‘On a day when the ferry leaves at 07:25, it reaches the far pier at 07:48.’
 
----
+Which of the four tests does the condition fail, and why? *(2 points)*
 
-## Today's question
+______________________________________________________________________
 
-**Practice Final: students rehearse the gated final under conditions?**
+## Key idea
 
-## What I think before the lesson
+**How marks are earned at Grade 12**
+1. **Elements.** Each item's points are split into elements — a number, a rule applied, a verdict, a reason. Set them out separately.
+2. **Verdict words** (C7): *condition met — counts against the target claim in this test, under these conventions*; *condition not met — the target claim survives this test*; *test not entered — the design did not create the condition the claim is about*. "Proved", "confirmed" and "refuted" lose the verdict mark.
+3. **Licensed claims** (C9): one result supports a rung-1 finding; it bears on the framework's prediction only in the two verdict forms; it says something about a rival only if the design contained that rival's discriminating condition.
+4. **Exact quotation**, with the section.
+5. **Reasoning, not side.** Agreeing with TFL earns nothing; a well-argued disagreement can earn full marks.
 
-Answer this **before** your teacher explains anything.
+**Error codes** — write one beside each lost mark.
 
-My first answer to today's question:
+| Code | Error | Repair |
+|---|---|---|
+| F | treats *falsifiable* as *tested*, or one result as a verdict on TFL | Lesson 1; routine R1 |
+| T | four tests misapplied | Lesson 2 |
+| H | held-constant clause missing or wrong | Lesson 3 |
+| C | circular explanation; trace not independent of the outcome | Lesson 4; routine R3 |
+| N | null result treated as a counter-observation; check not applied first | Lesson 5; routine R2 |
+| E | escape clause misread | Lesson 6; routine R4 |
+| D | rival or distinctiveness condition misread | Lessons 7, 19 |
+| A | change after results accepted; lock ignored | Lessons 8, 20, 28; routine R5 |
+| S | scope ruling wrong or incomplete; an Exploratory claim given to the Core | Lessons 9–12, 15–16; routine R6 |
+| G | agency language | Lesson 11; routine R7 |
+| V | forbidden verdict words, or a claim above its licensed rung | Lessons 21–22; routine R8 |
+| Q | quotation not exact, or no section | Lesson 29 |
+| R | status table: claim mistyped, or a condition written for a commitment | Lesson 30 |
+| K | arithmetic slip | Lesson 21's order: exclusions, check, condition, verdict |
 
-____________________________________________________________
+Routines R1–R8 are in Student_Activities (Reteaching).
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**A full-mark answer to the Opening problem:** ‘Inconsistent. The claim promises arrival before 07:40 only when the ferry leaves at 07:15; a 07:25 departure is outside the claim's condition, so a 07:48 arrival does not contradict it.’
 
-Why:
+| Element | Points | Earned |
+|---|---|---|
+| Names the test failed (*inconsistent*) | 1 | 1 |
+| Reason tied to the claim's condition | 1 | 1 |
 
-____________________________________________________________
+**The same answer with one element missing:** ‘Inconsistent.’ — 1 of 2: the reason element is not on the page.
 
-## Words I need today
+## Practice
 
-**falsification condition** — a result that would be inconsistent with the claim.
+**The practice paper: 15 points, 15 minutes.** Work alone and in silence. Every rule you need is printed.
 
-My own example: ____________________________________________________________
+**P1. Rookery Point** (invented). *(4 points)*
+The lighthouse keepers claim: ‘Whenever the Rookery Point fog sensor reads above 70%, the lighthouse lamp switches to its fog pattern within 30 seconds.’ The station keeps a fog-sensor log and a lamp log.
 
-**circularity** — a claim built so that no result could contradict it.
+The four tests (C1; course tool, not in either edition): a falsification condition passes if it is (1) **in advance** — written before results are seen; (2) **observable** — it names something a record could show; (3) **producible** — the planned design could actually produce it; (4) **inconsistent** — the claim, as written, forbids it under the stated conditions.
 
-My own example: ____________________________________________________________
+(a) Name the test each candidate fails, with a reason.
+- (i) ‘The lamp is still on its normal pattern 2 minutes after the sensor reads 60%.’
+- (ii) ‘On 3 March the sensor read 85% and the lamp switched after 50 seconds; we wrote this condition after reading the March log.’
 
-**invalid application** — a use of the framework outside what it models.
+(b) Write one falsification condition for the claim that passes all four tests.
 
-My own example: ____________________________________________________________
+**P2. Elsdon chime study** (invented). *(4 points)*
+Target claim, Core 4.1 persistence: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+Invented participants predict whether the next chime will be high or low; both groups hear the chimes through the same static. A correct prediction earns 1 token or 10 tokens, set by the task program from a schedule fixed before the session. Persistence is the course's run count over 12 windows; the trace is an invented 0–10 index recorded in each window and averaged (classroom conventions, not manuscript values).
 
+| Group | Persistence (windows) | Trace |
+|---|---|---|
+| 1 token | 4, 5, 4, 5 | 3, 2, 3, 2 |
+| 10 tokens | 4, 4, 3, 5 | 6, 7, 6, 7 |
 
-## Follow-along notes
+Rules (classroom conventions): **check** — the test is entered only if the 10-token mean trace is at least 2.0 above the 1-token mean; otherwise *test not entered*. **Condition** — met if the 10-token mean persistence is no more than 1.0 window above the 1-token mean (equal counts as met). **Verdict words** — *condition met — counts against the target claim in this test, under these conventions*; *condition not met — the target claim survives this test*; *test not entered — the design did not create the condition the claim is about*.
 
-Last lesson ended on this sentence: "You are leaving school able to specify a claim, measure it, and say what would refute it."
+Give the four means, apply the check and the condition in order, state the verdict in the verdict words, and write one sentence on what the verdict does and does not show.
 
-Today's idea, in my teacher's words:
+**P3. Hartwell Academy** (invented). *(3 points)*
+The Hartwell Academy wellbeing committee proposes to use TFL to explain how the ‘group mood’ on its shared mood board rises and falls across a term, and to choose activities that will ‘close the school's open loops’.
 
-____________________________________________________________
+Write a short scope ruling: the ruling, with the Core 5.4 item(s) it rests on; the passage from the other edition that bears on it, labelled; where the question belongs instead, and what TFL can still say.
 
-____________________________________________________________
+Passages: Core 5.4: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures, nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience." Core 5.4: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." Exploratory 4.6: "Shared environments therefore produce partial synchronization of expectation, affect, and belief across individuals."
 
-Today's idea, in my own words:
+**P4. Cold reading.** *(4 points)*
 
-____________________________________________________________
+> **Core 4.3 Delayed Reentry**
+>
+> A useful way of thinking about delayed reentry is to ask whether a previously identified simulation continues to shape later choice or action after some interval. The model distinguishes itself most clearly when earlier content remains traceable in later behavior rather than disappearing without remainder.
 
-____________________________________________________________
+(a) Quote one claim exactly and give its type (commitment, prediction or limit), with a reason. (b) Write one falsification condition that passes the four tests, or explain why none can be written from this passage alone.
 
-One thing this idea does **not** cover:
+## On your own
 
-____________________________________________________________
+**Self-marking** (when the timed paper ends): mark P1 and P2 against the self-marking sheet, in a different colour. Write a code beside every lost mark.
 
-## Worked example — we do this together
+| Item | Points earned | Codes for lost marks |
+|---|---|---|
+| P1 | / 4 | |
+| P2 | / 4 | |
 
-The case: A practice paper marked gate-first.
+**The final's item map** (Lesson 32: 9 items, 50 points, 50 minutes; every case new):
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student discovering Gate B would currently fail.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A practice paper marked for total score only.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked, with both gates checked first.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Item | Points | Item type | Lessons |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| 1 | 5 | four tests | 2 |
+| 2 | 6 | condition with held-constant clause; circularity | 3, 4 |
+| 3 | 6 | calculation, check and verdict | 5 |
+| 4 | 5 | rival comparison (distinctiveness) | 7 |
+| 5 | 5 | changes after results; locked plans | 8, 20 |
+| 6 | 5 | scope rulings with edition labels | 9, 10, 12 |
+| 7 | 4 | correcting a claim about consciousness | 14 |
+| 8 | 8 | applying a locked rule; licensed claim | 21, 22 |
+| 9 | 6 | cold reading | 30 |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. From your marked P1 and P2, list each lost mark's code and the lesson or routine it sends you to.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know whether the gates would pass."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 31 | Student Printout
+2. Name two things that will be printed on the final paper, so that you need bring nothing but a pen and a calculator.

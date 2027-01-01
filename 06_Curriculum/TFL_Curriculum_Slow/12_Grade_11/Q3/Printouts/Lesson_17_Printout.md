@@ -1,228 +1,61 @@
-# Lesson 17 Student Printout — Confounds
+# Lesson 17 Printout — What Else Changed?
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dr Fenwick's first draft of a Calder Street Lantern session (invented). Every participant plays rounds 1–20 at low stake (1 point) and rounds 21–40 at high stake (5 points). Blur is 6 in every round. Result: mean persistence run 2.4 rounds after high-stake rounds, 1.1 after low-stake rounds.
 
----
-
-## Today's question
-
-**Confounds: students identify what must be controlled for a result to mean anything?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what would ruin your result."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A confound controlled with the residual risk named.
-
-| Step | What I write |
+| Changed along with the stake | Stayed the same in both conditions |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| | |
+| | |
+| | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+- **Confound:** a variable that changed along with the one being studied, so either could explain the result.
+- A confound needs a **mechanism**: say how it could lengthen or shorten runs on its own.
+- Two fixes. **Hold constant** a material or procedure (make it the same in every round). **Counterbalance** position in the session: **counterbalancing** is arranging the order of conditions so that each condition comes early and late equally often.
+- Check a block order by averaging the block positions of each condition.
 
-## Guided practice
+## Worked example
 
-### Example one
+| Schedule | Block 1 | Block 2 | Block 3 | Block 4 | Mean position of L | Mean position of H |
+|---|---|---|---|---|---|---|
+| Draft (all participants) | L | L | H | H | 1.5 | 3.5 |
+| Order 1 (half the participants) | L | H | H | L | 2.5 | 2.5 |
+| Order 2 (other half) | H | L | L | H | 2.5 | 2.5 |
 
-The case: A confound dismissed with a written reason.
+Confound in the draft: position (practice, tiredness, accumulated prior writes). Fix: counterbalance (Orders 1 and 2).
 
-What was there before: ____________________________________________________________
+Not a confound: participants split between two rooms, each participant playing both stakes in one room. Room did not change along with the stake.
 
-What happened: ____________________________________________________________
+## Practice
 
-How they relate: ____________________________________________________________
+Dr Fenwick's second draft: every participant plays **L H L H** (four blocks of 10 rounds).
 
-### Example two — this one is different
+| Block order | Mean position of L | Mean position of H | Balanced? | Fix |
+|---|---|---|---|---|
+| L H L H | | | | |
 
-The case: Four confounds marked not applicable with no reasons.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+In Tomas Reyes's sessions, high-stake rounds were announced aloud (*This one's worth five!*); low-stake rounds were shown silently on screen.
 
-What is missing:
+(a) Which variable changed along with the stake?
 
-____________________________________________________________
+(b) By what mechanism could it lengthen runs?
 
-What would have to change for it to count:
+(c) Counterbalance or hold constant? Why?
 
-____________________________________________________________
+(d) Write the corrected procedure line.
 
-## My own work
-
-**Instructions.** Complete a seven-row confound table with a control and residual risk for each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The seventh one ruined your Grade 7 logs and nobody noticed at the time."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 17 | Student Printout
+1. Define confound in one sentence.
+2. A four-block schedule is H L L H for every participant. Mean position of each condition? Is position balanced?
+3. High-stake cards printed on glossy paper, low-stake on matt paper. Counterbalance or hold constant?

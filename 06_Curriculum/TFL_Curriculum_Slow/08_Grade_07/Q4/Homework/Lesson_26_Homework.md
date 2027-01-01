@@ -1,79 +1,32 @@
-# Lesson 26 Homework — Defending The Argument
+# Lesson 26 Homework — The Reading Room Deck
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
-**Follows:** Lesson 26 — Defending The Argument · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bertram Shaw is the librarian at Fernmouth Library. He wrote this argument outline about his Reading Room Deck: 11 invented cards about the library reading room, each written before its outcome was known.
 
-Name: ______________________   Date set: ________   Due: ________
+1. **Claim.** How long a simulation persisted is not, by itself, evidence that it was accurate.
+2. **Reason.** Core 2.3: "Affective intensity functions exclusively as a persistence condition." E(t) "does not contribute representational content to the integrated state".
+3. **Evidence.** Reading Room Deck, θ = 5 and a cut-off of 4 windows (both classroom conventions, not manuscript values): long-running cards accurate 2 of 4 (50%), short-lived 3 of 7 (43%).
+4. **Counter-result.** Every long-running card accurate and every short-lived card inaccurate. Not met.
+5. **Bounded conclusion.** In these 11 invented cards, a card's run did not tell us whether it was accurate. The deck shows nothing about real people.
 
----
+*Note at the bottom of Bertram's page: counter-result written Tuesday. Cards sorted Monday.*
 
-## 1. Recall *(1 point)*
+Dov Brenner, who drives the library van, sends Bertram two challenges.
 
-Write the sentence Lesson 26 ended on, from memory:
+## Task 1 — Challenge 1 (2 points)
 
-> "If it cannot survive this room, it will not survive anywhere."
+> "Your counter-result was written the day after you sorted the cards, so it isn't a counter-result."
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Does it land or miss? If it lands, name the part it hits and say why.
 
-____________________________________________________________
+## Task 2 — Challenge 2 (2 points)
 
-____________________________________________________________
+> "Librarians aren't scientists, so your argument doesn't count."
 
-## 2. The task *(2 points)*
+Does it land or miss? Say why.
 
-Each student receives and answers three written challenges.
+## Task 3 — Revise (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student answers three challenges specifically
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Rebuilding After Challenge**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite the part of Bertram's outline that a landing challenge hits. Keep it honest about what happened.

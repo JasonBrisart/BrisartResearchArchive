@@ -1,228 +1,92 @@
-# Lesson 30 Student Printout — The Capstone Defence
+# Lesson 30 Printout — Reading a Passage Cold
+**Grade 12** · Falsification and Scope · **Quarter 4** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+From your homework and the Core:
+- Core 1.0: contradiction "redirects the loop through revision or suppression".
+- Core 4.2: "stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+- Core 3.4: "Mismatch can trigger revision or release of the active simulation."
+- Core 4.1: "the loop shifts toward simulation revision rather than simple disappearance."
 
----
+Suppression, release, disappearance: is this a contradiction, a gap, or neither? What would a reader need in order to know?
 
-## Today's question
+______________________________________________________________________
 
-**The Capstone Defence: students defend the capstone against four assigned roles?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Status table** — for an unseen passage: each claim, its type (commitment / prediction / limit / Exploratory-only), its scope, one falsification condition where one can be written, and any tension, with sections.
 
-My first answer to today's question:
+**Status-table card** (course tool, not in either edition):
+- **Claim** — one per row, in the passage's own words where possible.
+- **Type** — *commitment*: what the framework is or assumes; *prediction*: what is expected to happen under stated conditions; *limit*: what the framework does not claim, cover or specify. A claim found only in the Exploratory Edition is also marked *Exploratory-only*.
+- **Edition status and Core counterpart** — the Core passage that says the same, says less, says otherwise, or nothing; with sections.
+- **Scope** — the conditions under which the claim applies.
+- **Falsification condition** — for a prediction: a condition passing the four tests (in advance, observable, producible, inconsistent), conventions labelled. For a commitment or limit: a condition for a prediction derived from it (say which), or a reasoned statement that none can be written from the passage alone.
+- **Tension or gap** — with the Core, within the same edition, or with the declared variables.
 
-____________________________________________________________
+Type first, then edition, then testing.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Core 2.4 Belief as Structural Prior**
 
-Why:
+> Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined.
 
-____________________________________________________________
+| Claim | Type | Edition status and Core counterpart | Scope | Falsification condition | Tension or gap |
+|---|---|---|---|---|---|
+| Belief is "an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity" | Commitment | Core; the second of Core 1.0's commitments ("belief-conditioned retrieval constrains simulation content under ambiguity"); Exploratory 2.5 consistent | Under ambiguity | None directly. Through a derived prediction, Core 4.2's retrieval bias: with ambiguity held constant and the check passed, condition met if the strong-prior group's mean belief-consistent recall is no more than the declared margin above the weak-prior group's | "stabilized" is not given an operational meaning in either edition |
+| It "does not function as an independent stage within each cycle" | Commitment (structure) | Core; consistent with Core 2.1's table ("Cross-cycle constraint, not a momentary variable") | Every cycle | None can be written from the passage: it says how the model is built, and no record in an invented task could show belief is or is not "a stage" | None |
+| It is "a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined" | Commitment with a predictive edge | Core; spelled out as predictions in Core 4.2's first two bullets | "when input remains underdetermined" | Through Core 4.2 (simulation constraint), with ambiguity held constant | None |
 
-## Words I need today
+**Wrong entry for row 2:** ‘Condition met if belief turns out to matter in the study.’ — not observable, not producible, and the passage forbids nothing about belief mattering. Type first.
 
-**falsification condition** — a result that would be inconsistent with the claim.
+## Practice
 
-My own example: ____________________________________________________________
+**Exploratory 2.3 Affective Salience as Gain Control on Persistence**
 
-**circularity** — a claim built so that no result could contradict it.
+> Affective intensity — denoted E(t) — is the variable that determines how loudly a given cycle's content will echo forward. It governs persistence. It does not enter the integration that produces F(t), and it does not determine which simulation is generated or what that simulation predicts — those are settled by sensory evidence, reactivated memory, and the belief-based prior described below. High-salience content is more likely to survive from one cycle into the next, more readily reactivated after a quiet interval, and more resistant to extinction than low-salience content carrying the same informational payload. A simulation with negligible affective charge is integrated, produces its momentary effect, and is gone. A simulation with substantial affective charge becomes an attractor — it recurs, it resists competing input, and it can remain latent for extended periods before reactivating under conditions of contextual overlap, fatigue, or attentional drift. In every case, what recurs is content that was already fixed by integration, not content that affect itself invented.
 
-My own example: ____________________________________________________________
+| Claim | Type | Edition status and Core counterpart | Scope | Falsification condition | Tension or gap |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
 
-**invalid application** — a use of the framework outside what it models.
+## On your own
 
-My own example: ____________________________________________________________
+*Printed on a separate sheet, handed out face down. Do not turn it over until told.*
 
+**Exploratory 3.3 Contradiction: Revision Versus Suppression**
 
-## Follow-along notes
+> Disconfirmation is not a single event but a matter of degree, and the loop responds to it in one of two structurally distinct ways. In **revision**, the active simulation's content changes to better accommodate the contradicting evidence while the loop itself remains open — the anticipated outcome is edited rather than abandoned. In **suppression**, the active simulation stops recurring without being replaced by a revised version — the loop closes not because it was satisfied but because it was overridden. Which of the two occurs depends jointly on how much affective support the simulation still carries and how strongly the belief prior favors reinterpretation over abandonment: well-supported, belief-congruent simulations tend toward revision under mild contradiction, while weakly supported ones tend toward outright suppression under the same pressure. This distinction is essential, because a system that only ever suppressed under contradiction, never revised, would not need a simulation-generating mechanism at all — a much simpler on/off gate would do the same work.
 
-Last lesson ended on this sentence: "Most people have never been asked to do this."
+Produce a full status table (one row per claim). Then, below it, evaluate the closing argument in 60–100 words: is it sound, and what would count against it?
 
-Today's idea, in my teacher's words:
+| Claim | Type | Edition status and Core counterpart | Scope | Falsification condition | Tension or gap |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
 
-____________________________________________________________
+Evaluation of the closing argument:
 
-____________________________________________________________
+______________________________________________________________________
 
-Today's idea, in my own words:
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence opening with the falsification condition.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A defence answering all four challengers specifically.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence opening with the case for the claim.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Eight minutes presenting, eight defending, against four challengers.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Give the type, edition status and Core counterpart of this sentence from Exploratory 3.5: "Content that has gone quiet reactivates later — sometimes much later — when context overlaps sufficiently with the conditions of original encoding, or when affective readiness happens to align."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You are leaving school able to specify a claim, measure it, and say what would refute it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 30 | Student Printout
+2. Before writing a falsification condition for a sentence, what must you decide first, and why?

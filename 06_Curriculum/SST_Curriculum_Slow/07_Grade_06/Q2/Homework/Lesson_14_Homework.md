@@ -1,37 +1,43 @@
-# Lesson 14 Homework: Avoid Reconstructing the Prediction Afterward - Repair
+# Lesson 14 Homework — The Octopus Tank
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Bayside Aquarium uses an "attention scale" for visitors at its octopus tank (a classroom-style convention the aquarium made up; it is not from any manuscript):
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
-
-## 1. Recall *(1 point)*
-
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Design a four-column record and demonstrate a correction without hiding the original entry. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Score | Anchor |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | does not look at the tank |
+| 2 | glances at the tank |
+| 3 | looks at the tank for a short time |
+| 4 | points at the octopus or calls someone over |
+| 5 | stays and reads the sign, or asks a staff member a question |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Two observers, P and Q, scored the same six visitor groups.
 
+| Group | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Observer P | 1 | 3 | 2 | 4 | 3 | 5 |
+| Observer Q | 1 | 2 | 3 | 4 | 2 | 5 |
+
+## Task 1 (2 points)
+
+Calculate observer agreement. Show which groups agree.
+
+______________________________________________
+
+## Task 2 (2 points)
+
+Where do the disagreements cluster? Which anchor words are causing them?
+
+______________________________________________
+
+______________________________________________
+
+## Task 3 (1 point)
+
+Rewrite anchors 2 and 3 so that a second observer could check where one ends and the other begins.
+
+2 = ______________________________________________
+
+3 = ______________________________________________

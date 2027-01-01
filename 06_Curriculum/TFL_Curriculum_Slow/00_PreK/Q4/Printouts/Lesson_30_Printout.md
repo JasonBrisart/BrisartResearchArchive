@@ -1,81 +1,70 @@
-# Lesson 30 Activity Sheet — Teaching A Grown-Up
+# Lesson 30 Printout — Telling The Whole Circle
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the six story cards and the two extra next-guess cards. Guess cards have a cloud border; find-out cards have a square border.
+2. Show: lay cards 1–3 on the circle mat and tell lap 1 to Dot.
+3. Play: lap 2 together, then each child tells one part (lap 1, lap 2, lap 3 or "what next?").
+4. Record in the Adult notes box. The child tells; the adult writes.
 
-## Today's question
+Classroom conventions: cloud border = a guess (the thought-bubble card); the surprise frame "___ thought ___, but ___" (any wording naming the guess and what happened counts); the circle has three stops — three stops is our classroom picture, and the Core's own list has more steps; the next-guess rule — after a match keep the guess, after a surprise change it to fit what was found out.
 
-Teaching A Grown-Up?
+## Opening problem
 
-## Before we start — ask this
+Dot missed Bumble's birthday party. How can we tell her what happened so she knows what was a surprise?
 
-"What did we say at the end last time?" (The answer was: It is running at home too. It does not stop when you leave.)
+## Key idea
 
-Draw what they say:
+Tell the guess, then what was found out, then the next guess.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Story cards — Bumble's Birthday Cake
 
-## Our word today
+| Card | Border | Draw or paste |
+|---|---|---|
+| 1 | cloud | Bumble thinking of a golden honey cake with a bee on top |
+| 2 | square | a carrot cake with little orange carrots piped on top |
+| 3 | cloud | Bumble thinking of a cake with candles |
+| 4 | square | the carrot cake with three lit candles |
+| 5 | cloud | Bumble thinking of balloons |
+| 6 | square | three balloons tied to Bumble's chair |
+| Extra A | cloud | Bumble thinking of wrapped presents |
+| Extra B | cloud | Bumble thinking of another slice of carrot cake |
 
-**guess** — saying what you think happens next.
+## Worked example — lap 1
 
-Ask for one example. Draw it:
+| Star | Door | Arrow | Told to Dot |
+|---|---|---|---|
+| card 1 | card 2 | card 3 | "Bumble thought there would be a honey cake, but it was a carrot cake. So he guessed there would be candles." |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Practice — lap 2
 
-## Do this together
+| Star | Door | Arrow |
+|---|---|---|
+| card 3 | card 4 (no surprise) | card 5 |
 
-Today in class: each child explains the four words and the circle to a visiting adult.
+## On your own — one part each
 
-At home, do the same thing once, with something you have at home.
+| Part | Cards on the mat |
+|---|---|
+| Lap 1 | 1, 2, 3 |
+| Lap 2 | 3, 4, 5 |
+| Lap 3 | 5, 6 |
+| What next? | 6 on the door; offer Extra A and Extra B for the arrow (either fits if the child links it to the party) |
 
-Draw what happened:
+## Exit ticket
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+1. Which card shows Bumble's surprise? (card 2)
+2. Tell Dot the surprise with the frame. (Bumble thought honey cake, but it was carrot cake.)
 
-## Was it what you thought?
+## Adult notes
 
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You taught it. That means you have it."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 30 | Activity Sheet
+| Child | Part told | Said the guess before the find-out? | Frame used (lap 1)? | Next guess said? | Exit 1 | Exit 2 | Child's words |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |

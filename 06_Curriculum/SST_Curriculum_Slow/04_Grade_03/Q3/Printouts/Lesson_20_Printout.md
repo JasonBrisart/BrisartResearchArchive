@@ -1,83 +1,59 @@
-# Lesson 20 Student Printout: One Character, Different Contexts - Transfer
+# Lesson 20 Printout — About the Task or About the Character?
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> Thursday Drum Class, Week 1: Ms Quill said, "That beat was too fast — try again, slower."
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+A reader writes: "Ms Quill thinks Juniper is bad at everything."
 
-## Words I need today
+What did Ms Quill talk about? ______________ Does the reader's sentence say the same thing? ______
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **About the task:** the response is about something the character made or did.
+- **About the character:** the response is about the character themself.
+- **Can't tell:** there is nothing to point to (only a name or a sound).
+- Ask: **What is it about? Point to it.** A name alone does not decide. Nice or not nice does not decide.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Ms Quill: "That beat was too fast — try again, slower." → It is about **the beat** Juniper played → **about the task**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not right: "Great catch, Juniper!" sorted as about the character because it says "Juniper". (What is great? The catch → about the task.)
 
-## Guided practice
+## Practice
 
+It is about ______, so it is about the task / the character / can't tell.
 
+| Response | What is it about? | Task, character or can't tell? |
+|---|---|---|
+| a. Ms Quill: "That beat was too fast — try again, slower." | | |
+| b. Mr Bramble: "Great catch, Juniper!" | | |
+| c. Mrs Plum: "This lemonade is a bit sour today." | | |
+| d. Old Fennick: "You're a good neighbour, Juniper." | | |
+| e. Mr Lark: "Read a little louder for the back row, Tobias." | | |
+| f. A gosling calls, "Juniper!" | | |
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Response | What is it about? | Task, character or can't tell? |
+|---|---|---|
+| g. Mrs Plum, at the Painted Stones table: "The green paint has smudged at the edge of this stone." | | |
+| h. Marisol, at the market bell post: "Tobias, you are always cheerful." | | |
 
-### Example two : this one is different
+Rewrite the reader's sentence "Ms Quill thinks Juniper is bad at everything."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Ms Quill said ______________________________________________________.
 
-## My own work
-
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The story does not say ______________________________________________.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Sort: Mr Bramble: "Your kick went wide — aim for the corner." ______ · A duckling at Story Hour: "Tobias is the funniest hedgehog." ______
+2. Rewrite "Mr Bramble thinks Juniper is no good."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

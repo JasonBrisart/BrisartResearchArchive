@@ -1,79 +1,33 @@
-# Lesson 21 Homework — Comparing Myself To Myself
+# Lesson 21 Homework — Ivo's Kite And The Windmill
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
-**Follows:** Lesson 21 — Comparing Myself To Myself · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read every task aloud. The child answers by writing a number or saying a short answer for the adult to write.
 
----
+**The story.** Ivo flies his kite at Windle Field. On windy days the old windmill's sails turn round. The kite flew on days 1, 2 and 3. Days 4 to 8 were calm, and the kite did not fly. On day 8 the miller turned the sails round by hand to oil them.
 
-## 1. Recall *(1 point)*
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Ivo expected | fly | fly | fly | fly | fly | no fly | no fly | fly |
+| Happened | fly | fly | fly | no fly | no fly | no fly | no fly | no fly |
 
-Write the sentence Lesson 21 ended on, from memory:
+Our class rules:
+- **The change day is the first day the Expected box is different from the day before. Count the surprises from the start of the chart, or from the last change day, up to the day before the change day.**
+- **An old expectation came back if it appears again after at least one day of a different expectation. Name the clue that matches the old one.** Check: if the Happened boxes just before had already gone back to the old way, it is a change, not a come-back.
 
-> "You are not the same as you were in Lesson 1."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Adult reads:** "Find Ivo's first change day. How many surprises came before it?"
+**Child does:** writes: change day ______   surprises before it ______
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+**Adult reads:** "On which day did Ivo's old expectation come back?"
+**Child does:** writes: day ______
 
-## 2. The task *(2 points)*
+## Task 3 (2 points)
 
-A two-point self-comparison with the cause of the change named.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a cause
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **Designing A Change**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Adult reads:** "What clue matched the old one?"
+**Child does:** says or writes the clue.

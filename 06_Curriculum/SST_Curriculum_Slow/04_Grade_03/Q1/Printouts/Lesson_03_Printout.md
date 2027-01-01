@@ -1,83 +1,73 @@
-# Lesson 3 Student Printout: State the Prediction - Compare
+# Lesson 3 Printout — Before or Afterwards?
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+Did Tobias expect Mrs Plum to pick green? Use the timeline.
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+**What happened at the market, Saturday 1**
 
-## Words I need today
+| Time | What happened |
+|---|---|
+| 9:00 | The bell rings. |
+| 10:15 | Mrs Plum arrives at the Painted Stones table. |
+| 10:20 | Mrs Plum buys a green stone. |
+| 12:00 | The noon bell rings. |
+| 12:05 | Juniper counts the cups: 23 sold. |
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Said afterwards**: a sentence about what someone "expected" that they said only after they already knew what happened. It does not count as an expectation.
+- **Before rule (classroom convention, not from SST):** "An expectation counts only if the story shows it was said or written before the response. If it was said afterwards, it does not count."
+- Some notebook lines just record what happened. Mark them **Not an expectation**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask: When was this said? When did the thing it is about happen? Which came first?
 
-## Worked example : we do this together
+## Six entries from Dot's market notebook, Saturday 1
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Time written | Entry |
+|---|---|
+| 8:40 | Juniper expects 20 cups by noon. |
+| 9:05 | Tobias expects Mrs Plum to smile at the blue stones. |
+| 10:20 | Mrs Plum bought a green stone. |
+| 10:30 | Tobias says he always knew she'd pick green. |
+| 10:50 | Marisol expects the noon bell to make the pigeons fly up. |
+| 12:10 | Juniper says she knew she'd sell 23. |
 
-## Guided practice
+## Worked example
 
+| Entry | When said | What it is about | When that happened | Mark |
+|---|---|---|---|---|
+| 9:05 Tobias expects Mrs Plum to smile at the blue stones. | 9:05 | Mrs Plum seeing the blue stones | 10:15 | **Before** |
+| 10:30 Tobias says he always knew she'd pick green. | 10:30 | Mrs Plum's choice | 10:20 | **Said afterwards** |
+| 10:20 Mrs Plum bought a green stone. | — | — | — | **Not an expectation** |
 
+## Practice
 
-### Example one
+Frame: "This was said at ___. The thing it is about happened at ___. So it is ___."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Entry | When said | What it is about | When that happened | Mark |
+|---|---|---|---|---|
+| 8:40 Juniper expects 20 cups by noon. | | | | |
+| 10:50 Marisol expects the noon bell to make the pigeons fly up. | | | | |
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Entry | When said | What it is about | When that happened | Mark |
+|---|---|---|---|---|
+| 12:10 Juniper says she knew she'd sell 23. | | | | |
 
-## My own work
-
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Why? ______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Mark each entry **Before**, **Said afterwards** or **Not an expectation**.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Time written | Entry | Mark |
+|---|---|---|
+| 11:45 | Dot expects the goslings to run to the fountain when the noon bell rings. | |
+| 12:05 | The goslings stayed by Juniper's stall. | |
+| 12:20 | Dot says she knew the goslings would stay by the stall. | |

@@ -1,32 +1,14 @@
-# Lesson 16 Home Activity — The Surprise Chart
+# Lesson 16 Home Play — The Secret Told To One Toy
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** You need two soft toys and a closed bag or box with a spoon inside.
 
-Ask: "What did we say at the end last time?" The answer was: "Surprises happen everywhere, not only here."
+1. Both toys know the bag usually holds a toy brick.
+2. Cover one toy's ears with a cloth: "Teddy can't hear." Whisper to the other toy, so the child hears too: "Today the bag has a spoon in it."
+3. Uncover Teddy's ears. Ask the child: "What does Teddy guess is in the bag? What does the other toy guess?"
+4. Open the bag. Ask: "Who is surprised? Why isn't the other toy surprised?" (Teddy did not hear; the other toy was told.)
 
-## 2. Do this together
-
-Today in class: build the class surprise tally.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Every surprise means a guess was there first."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

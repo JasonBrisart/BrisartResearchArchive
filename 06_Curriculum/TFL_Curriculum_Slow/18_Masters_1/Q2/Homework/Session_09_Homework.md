@@ -1,79 +1,43 @@
-# Session 9 Homework — Confounds And Controls
+# Session 9 Homework — The Postal Sorter Crossover (PS-9)
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
-**Follows:** Session 9 — Confounds And Controls · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset PS-9** (Postal Sorter Task; a study team; invented). Within person, blurred labels on every parcel. N = 36: 18 in sequence AB (10 tokens, then 1 token) and 18 in BA (1 token, then 10), assigned at random; a five-minute break between periods. Each period has 4 novel parcels and 4 showings of the training parcel practised before the study. Primary outcome: persistence run on novel parcels (consecutive probes naming the predicted chute from the first; five probes every 15 seconds — a study convention).
 
-Name: ______________________   Date set: ________   Due: ________
+| Novel-parcel persistence run (mean) | Period 1 | Period 2 |
+|---|---|---|
+| Sequence AB (10 tokens, then 1) | 3.1 | 2.3 |
+| Sequence BA (1 token, then 10) | 2.2 | 2.8 |
 
----
+Standard error of the difference between the two sequence means: 0.21.
 
-## 1. Recall *(1 point)*
+Training-parcel trials (repeated content), averaged over periods and sequences:
 
-Write the sentence Session 9 ended on, from memory:
+| Showing of the training parcel | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 10 tokens | 3.0 | 3.2 | 3.5 | 3.8 |
+| 1 token | 2.3 | 2.5 | 2.8 | 3.1 |
 
-> "The seventh one ruined your undergraduate logs and nobody noticed."
+Novel parcels, first and fourth novel parcel of a period:
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Novel parcels | 1st | 4th |
+|---|---|---|
+| 10 tokens | 3.0 | 2.9 |
+| 1 token | 2.2 | 2.3 |
 
-____________________________________________________________
+## Task 1 — Treatment and period (2 points)
 
-____________________________________________________________
+Compute the treatment effect (10 tokens minus 1 token) and the period effect, showing the two within-sequence differences each one averages. Say in words what the period effect means here.
 
-## 2. The task *(2 points)*
+## Task 2 — The team's carryover claim (2 points)
 
-Structured peer attack in three rounds, then the seven-row confound table.
+The team writes: *the AB sequence gives a difference of 0.8 and the BA sequence 0.6, so the order changed the effect and there was carryover.* Evaluate the argument, then carry out the check that does bear on differential carryover and state its result.
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 — Habit (3 points)
 
-**Your teacher is looking for:** residual risk is acknowledged rather than dismissed
+Describe the pattern on the training parcel and on the novel parcels. Then say what 'fully explained by habit alone' (Exploratory 3.7) would have looked like in these tables, and whether PS-9 shows it.
 
-____________________________________________________________
+## Task 4 — Conclusion and one threat (3 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 10 is **The Analysis Plan**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a bounded conclusion about the stakes effect in PS-9. Then name one threat the design leaves open and one change that would address it.

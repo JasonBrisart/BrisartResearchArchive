@@ -1,32 +1,13 @@
-# Lesson 12 Home Activity — The Clapping Pattern
+# Lesson 12 Home Play — The Sock Line
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Lay four socks in a line on the floor: spotty, striped, spotty, striped (any two kinds of sock that look different will do). Sit a soft toy at the end of the line.
 
-Ask: "What did we say at the end last time?" The answer was: "When your guess is right you never notice it."
+Ask the child: "What sock does Teddy guess comes next?" Then put down something that is not a sock at all, such as a mitten or a spoon.
 
-## 2. Do this together
+Help the child tell the toy's surprise: "Teddy thought a spotty sock, but it was a mitten!"
 
-Today in class: four pattern breaks, children joining in and stopping when it changes.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your hands knew what was coming. That was a guess too."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

@@ -1,82 +1,68 @@
-# Lesson 13 Student Printout: A Reply Is Not an Ending - Audit
+# Lesson 13 Printout — Asking and Answering
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+> **For the adult.** The child does not read or write. You read every card in the puppet's voice. Answer cards (classroom convention): nodding-head card = the answer is yes; shaking-head card = the answer is no. Ask first, then its answer.
 
-## What I think before the lesson
+## Card templates (cut out; keep all year)
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+- **Nodding-head card** — a round face with two curved lines above and below it, showing a head moving up and down.
+- **Shaking-head card** — a round face with two curved lines either side, showing a head moving side to side.
+- **Speech-picture cards** — each shows the speaking puppet with a speech bubble pointing at the puppet spoken to. The adult reads the words aloud. Ask cards have a small question-mark corner on the back; answer cards have a plain corner.
 
-## Words I need today
+## The ask–answer strip
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| Ask | Answer | Card |
+|---|---|---|
+| [ask space] | [answer space] | [nod / shake] |
+| [ask space] | [answer space] | [nod / shake] |
 
-## Follow-along notes
+## Opening problem
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: Tavi the tortoise at the snack stand, speaking to Rosa the rabbit.]
 
-## Worked example : we do this together
+"When someone asks, what comes next?"
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "To **ask** is when a character wants to know something. An **answer** is words or doing that say yes or no."
 
+## Worked example
 
+| Ask | Answer | Card |
+|---|---|---|
+| A1 Tavi: "May I help at the snack stand?" | A2 Rosa: "Yes." | nodding head |
+| A3 Pip: "Can I have the green bucket?" | A4 Momo: "No, I'm using it." | shaking head |
 
-### Example one
+## Practice (together) — cards mixed up
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+A5 Momo: "Do you want to dig?" · A6 Tavi: "Yes, please." · A7 Rosa: "Is the slide wet?" · A8 Pip: "No."
 
-### Example two : this one is different
+| Ask | Answer | Card |
+|---|---|---|
+| [ ] | [ ] | [ ] |
+| [ ] | [ ] | [ ] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — cards shuffled
 
-## My own work
+C1 Momo: "Can I ring the snack bell?" · C2 Rosa: "No, it's not time yet." · C3 Pip: "Is this your spade?" · C4 Tavi: "Yes."
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Ask | Answer | Card |
+|---|---|---|
+| [ ] | [ ] | [ ] |
+| [ ] | [ ] | [ ] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+E1 Rosa: "Do you want a pear?" · E2 Tavi: "No, thank you."
 
-## Carry forward
+"Is Rosa asking or answering?" "Which card goes on Tavi's words?"
 
-“We can now distinguish ____. Next we need to know ____.”
+[Pointing space]
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: C1 with ____ card ____ ; C3 with ____ card ____
+> Matched by position on the table rather than by meaning? ____
+> Exit ticket: 1 ____ 2 ____

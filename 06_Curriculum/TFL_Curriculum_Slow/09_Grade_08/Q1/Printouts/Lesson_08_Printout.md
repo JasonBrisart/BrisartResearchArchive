@@ -1,214 +1,112 @@
-# Lesson 8 Student Printout — The Sampling Review
+# Lesson 8 Printout — Designing a Sampling Schedule
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> A record will have 24 windows. We want to catch every gap of **3 or more** windows. Three schedules are offered: every 2 windows from window 2; every 4 windows from window 4; every 8 windows from window 8. Which would you choose, and why?
 
----
+______________________________________________________________________
 
-## Today's question
+______________________________________________________________________
 
-**The Sampling Review: students consolidate sampling?**
+## Key idea
 
-## What I think before the lesson
+**Sampling schedule**: a stated plan of which windows will be sampled — the first window and the interval.
 
-Answer this **before** your teacher explains anything.
+**Design rule** (classroom convention, not a manuscript value): to be sure of catching every gap of at least **g** windows, sample every **k** windows with **k no larger than g**, starting no later than window k. Choosing k = g needs the fewest samples. A record of N windows sampled every k windows from window k needs N ÷ k samples, rounded down.
 
-My first answer to today's question:
+**A cost that is not a number.** If a sample is taken by asking about the expectation, the question is new Input(t), and it can act as a cue. Core 3.2: "reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation." A question that names the old content overlaps with it closely.
 
-____________________________________________________________
+**The Core fixes no schedule.** Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure." So a schedule must be stated, with what it can and cannot catch.
 
-____________________________________________________________
+## Worked example — a 60-window record
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The question needs every gap of at least 3 windows.
 
-Why:
+| Interval k | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Samples needed (from window k) | 60 | 30 | 20 | 15 | 12 | 10 |
+| Every gap of at least … windows is caught | 1 | 2 | 3 | 4 | 5 | 6 |
 
-____________________________________________________________
+1. Gap condition: k no larger than 3.
+2. Fewest samples: k = 3 → windows 3, 6, 9 … 60 → **20 samples**.
+3. Guaranteed: every gap of 3 or more. May be missed: gaps of 1 or 2.
+4. Budget of only 12 samples → k = 5 → only gaps of 5 or more are sure to be caught. Say so; do not quietly change the question.
+5. Schedule: ‘Sample every 3 windows from window 3 (20 samples). Every gap of 3 or more windows is caught; gaps of 1 or 2 windows may be missed.’
 
-## Words I need today
+**Not like this:** ‘To catch every gap of at least 3 windows, sample every 4 windows — a bigger interval is safer.’ With samples at 4 and 8, a gap at windows 5–7 is missed. A bigger interval is cheaper, not safer.
 
-**revision** — a simulation being modified after contradiction.
+## Practice (with your partner) — Tobi's study, partly completed
 
-My own example: ____________________________________________________________
+The Larkfield Robotics Club plans an invented study of Tobi Fenwick's expectation during one practice run of 36 windows. Sim A ‘the robot will turn left at the blue marker’. The study wants every gap of A that is at least 4 windows long. Its plan: at each sample, a club helper asks Tobi, ‘Are you still expecting the robot to turn left at the blue marker?’
 
-**suppression** — a simulation being pushed aside rather than deleted.
+| Interval k | Samples needed (36 windows, from window k) | Every gap of at least … windows is caught |
+|---|---|---|
+| 1 | 36 | 1 |
+| 2 | 18 | 2 |
+| 3 | | |
+| 4 | | |
+| 6 | | |
+| 9 | | |
 
-My own example: ____________________________________________________________
+(b) Which interval meets the study's need with the fewest samples? ______________
 
-**recurrence** — previously identified content reappearing after absence.
+(c) Using Core 3.2, explain how the helper's question could change the record the study is measuring.
 
-My own example: ____________________________________________________________
+______________________________________________________________________
 
+______________________________________________________________________
 
-## Follow-along notes
+(d) Suggest one change to the plan that lowers that risk, and say why it helps.
 
-Last lesson ended on this sentence: "Better resolution costs something. Always."
+______________________________________________________________________
 
-Today's idea, in my teacher's words:
+## On your own — Hollis's design task
 
-____________________________________________________________
+The Larkfield Model Railway Society plans an invented study of a 40-window record of its timetable keeper, Hollis Dray, on the society's open day. Sim A ‘the branch-line train will miss its slot at the junction’. The study must catch every gap of A of at least 4 windows. Each sample means stopping the layout to ask Hollis, so the society can afford **at most 12 samples**.
 
-____________________________________________________________
+(a) Which intervals does the gap condition allow? ______________________
 
-Today's idea, in my own words:
+(b) For each allowed interval, how many samples are needed, starting at window k?
 
-____________________________________________________________
+| Interval k | | | | |
+|---|---|---|---|---|
+| Samples needed | | | | |
 
-____________________________________________________________
+(c) Which interval meets both conditions? ______
 
-One thing this idea does **not** cover:
+(d) Write the sampling schedule, with what it guarantees and what it may miss.
 
-____________________________________________________________
+______________________________________________________________________
 
-## Worked example — we do this together
+______________________________________________________________________
 
-The case: A result correctly judged as overreaching its rate.
+(e) Name one cost of your schedule other than the number of samples, with a reason from the Core.
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+______________________________________________________________________
 
-Why this is a valid example:
+______________________________________________________________________
 
-____________________________________________________________
+## Lamp log (only if your teacher runs the lamp demonstration)
 
-## Guided practice
+My group samples every ____ steps from step ____.
 
-### Example one
+| Step | | | | | | | | | | | | |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| On or off | | | | | | | | | | | | |
 
-The case: A result correctly judged as within its rate.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A result reported with no rate stated.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with six results judged against their stated rates.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Returns our log shows: ______  Returns in the full pattern (from the board): ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A 50-window record: to catch every gap of at least 5 windows, what is the largest interval, and how many samples does it need from window 5? ______________
 
-____________________________________________________________
+2. Name one cost of sampling every window other than the number of samples.
 
-2. Give one example of your own.
+______________________________________________________________________
 
-____________________________________________________________
+3. Write the sampling schedule for question 1, saying what it guarantees and what it may miss.
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what shapes which memories come back at all."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 8 | Student Printout
+______________________________________________________________________

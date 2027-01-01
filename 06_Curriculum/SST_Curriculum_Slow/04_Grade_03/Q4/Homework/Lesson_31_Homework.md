@@ -1,37 +1,56 @@
-# Lesson 31 Homework: Possible Role Revision - Integrate
+# Lesson 31 Homework — Ginger's Seed Stall
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-## 1. Recall *(1 point)*
+**Careful ending frame (classroom convention, not from SST):** "The record shows ___. The record does not show ___." Words that turn an ending into an overclaim: always, never, everyone, loves/hates (what someone feels inside), and labels.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Ginger the goat sells seeds. Her card each day: "The farm mouse will buy a bag of sunflower seeds before 11:00."
 
-## 2. The task *(2 points)*
+| Day | Record | Mark |
+|---|---|---|
+| Monday | bought a bag at 10:30 | ✓ |
+| Tuesday | bought a bag at 10:10 | ✓ |
+| Wednesday | page lost | ? |
+| Thursday | bought a bag at 10:45 | ✓ |
+| Friday | bought a bag at 11:20 | ✗ |
+| Saturday | Ginger was ill; nobody kept the book | ? |
+| Sunday | bought a bag at 9:50 | ✓ |
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 — Tally and careful ending (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+✓ ____ ✗ ____ ? ____ (1 point)
 
-## 3. Explain it *(1 point)*
+The record shows ______________________________________________________.
+The record does not show _______________________________________________. (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Another reason (1 point)
 
-## 4. Carry forward *(1 point)*
+Give one reason the farm mouse might have bought late on Friday. Write "The story gives this line: ___" or "The story doesn't say."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+____________________________________________________________________
 
-## How this is marked
+## Task 3 — Two answers from the practice paper (2 points)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+These are invented answers to the Bike Booth practice paper. For each, say which idea it missed and write the right answer (1 point each).
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+**Answer B** (item 5): "The record shows Mr Hollis rang the bell on 2 out of 5 tries."
 
+____________________________________________________________________
+
+**Answer C** (item 3b, "Ruby is grumpy."): "Role — it says what Ruby is like at the booth."
+
+____________________________________________________________________
+
+---
+
+**The Final (Lesson 32)**
+
+- The Final is in Lesson 32, in our classroom, in the whole 35-minute period.
+- Bring a pencil; nothing else is needed. All the rules you need are printed on the paper.
+- Your teacher will read any item aloud if you ask — reading is not what is being marked.
+- Seats are set out in rows; find your name card when you come in.
+- This homework is practice, not a test.

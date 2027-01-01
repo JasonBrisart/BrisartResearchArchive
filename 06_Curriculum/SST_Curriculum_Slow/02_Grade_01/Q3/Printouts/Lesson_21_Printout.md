@@ -1,82 +1,84 @@
-# Lesson 21 Student Printout: A Job for This Game - Audit
+# Lesson 21 Printout — First Half and Last Half
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+For the adult: read everything aloud. The child counts, makes tally marks, circles or says; you write anything that needs writing. Marks: **match** [two socks the same] · **not a match** [two different socks] · **can't tell yet** [closed box].
 
-## What I think before the lesson
+## Opening problem — Lulu's story-time books
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Each story time, Lulu guesses which book Ms Tully will read: the bear book or the moon book. Here are her marks for eight days. The ribbon cuts them in the middle. What do you notice?" | Points and says. |
 
-## Words I need today
+| Day | 1 | 2 | 3 | 4 | ribbon | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Mark | not a match | not a match | match | not a match | ~~~ | match | match | match | match |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**first half / last half** — the first tries and the last tries of a story, split into two equal parts.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+1. Count the tries. Cut them into two equal halves.
+2. Tally the **matches** in each half. A can't-tell-yet try stays in its half, but it is not a match.
+3. Say which half had more matches.
+4. Always add: **The story does not tell us about next time.**
 
-## Worked example : we do this together
+## Worked example — Lulu
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| | First half (days 1–4) | Last half (days 5–8) |
+|---|---|---|
+| Matches (tally) | I | IIII |
+| Number | 1 | 4 |
 
-## Guided practice
+"In the last four days, more of Lulu's guesses matched. The story does not tell us about next week."
 
+## Practice (together) — Benny and Zara's cup
 
+| Adult reads | Child does |
+|---|---|
+| "Each day Benny guesses, 'Zara will pick the blue cup.' Day 1 she picks blue. Day 2, red. Day 3, yellow. Day 4 she takes her cup to the garden and nobody sees which. Day 5, blue. Day 6, blue. How many tries? Where does the ribbon go? Tally the matches in each half." | Counts; points to where the ribbon goes; makes tally marks; says which half had more. |
 
-### Example one
+| Day | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| What happened | [blue cup] | [red cup] | [yellow cup] | [cup going out of the door; question mark] | [blue cup] | [blue cup] |
+| Mark | match | not a match | not a match | can't tell yet | match | match |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | First half | Last half |
+|---|---|---|
+| Matches (tally) | | |
 
-### Example two : this one is different
+Which half had more matches? · first half · last half · the same
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Careful sentence (say it together): "In the last three days, more of Benny's guesses matched. The story does not tell us about next time."
 
-## My own work
+## On your own — Pip and the window
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Adult reads | Child does |
+|---|---|
+| "Each morning Pip guesses, 'Ms Tully will open the window.' Here are his marks for eight days. Tally the matches in each half. Circle the half with more matches. Then point to the careful sentence." | Makes tally marks; circles; points. |
 
-### My work is complete when
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Mark | match | match | match | not a match | not a match | match | not a match | not a match |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| | First half | Last half |
+|---|---|---|
+| Matches (tally) | | |
 
-## Compare with a partner
+Which half had more matches? · first half · last half · the same
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which sentence is careful?
+- A: "Pip is getting worse at guessing."
+- B: "In the last four days, fewer of Pip's guesses matched. The story does not tell us about next week."
+- C: "Next week none of Pip's guesses will match."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "Zara guesses four times which side of the room Pip will build on. Marks: not a match, match, match, match. 1. How many matches in the first half? In the last half? 2. Finish: 'In the last two tries, more of Zara's guesses matched. The story does not tell us ___.'" | Says the numbers; finishes the sentence. Adult writes. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. First half: ____ · Last half: ____
+2. The story does not tell us ______________________

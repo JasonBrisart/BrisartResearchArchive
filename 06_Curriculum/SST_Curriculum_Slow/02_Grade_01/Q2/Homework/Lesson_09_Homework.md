@@ -1,37 +1,24 @@
-# Lesson 9 Homework: What the Story Says - Record
+# Lesson 9 Homework — Jelly's Party Guesses
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story and each card aloud. The child points or circles. Before each card, ask the question: "How would we find out? Look at a thing, or wait for someone's reply?" A **reply** is what someone says or does back.
 
-## 1. Recall *(1 point)*
+**Story.** Jelly the Jellyfish is having a party under the sea. Before the guests arrive, Jelly puts up some guess cards.
 
-Recall the distinction from memory: Ask: What words did the second puppet say? Do we know whether the turn will happen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (4 points)
 
-## 2. The task *(2 points)*
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads the card | Child circles |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a. [Picture: a cake under a cover] "The party cake has pink icing." | a thing / someone |
+| b. [Picture: a starfish next to the party music shell] "The starfish will dance at the party." | a thing / someone |
+| c. [Picture: a bag of balloons, not yet blown up] "The balloons will be blue." | a thing / someone |
+| d. [Picture: a shrimp swimming up to Jelly's door] "The shrimp will say 'Happy party!'" | a thing / someone |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (1 point)
 
+| Adult reads | Child circles |
+|---|---|
+| [Picture: the shrimp holding a wrapped present] "The shrimp's present is a shell." This card has the shrimp in it. Is it about a thing or about someone? | a thing / someone |

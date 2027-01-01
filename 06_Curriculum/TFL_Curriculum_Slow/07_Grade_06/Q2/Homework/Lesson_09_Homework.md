@@ -1,79 +1,34 @@
-# Lesson 9 Homework — How Fast
+# Lesson 9 Homework — Bounded Cycles
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 9 — How Fast · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+This passage comes from the handbook of the Harbourtown Rowing Club (an invented club):
 
-Name: ______________________   Date set: ________   Due: ________
+> Each stroke has four parts: the catch, the drive, the finish and the recovery. A new stroke begins as soon as the recovery ends. Crews keep the parts in this order on every stroke.
 
----
+## Task 1 — Says and does not say (2 points)
 
-## 1. Recall *(1 point)*
+Fill in the table for the handbook passage. Give at least two entries in ‘Says’ and at least one in ‘Does not say’.
 
-Write the sentence Lesson 9 ended on, from memory:
-
-> "Faster than you guessed."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Estimate window counts for six events at 200 ms and check each other's arithmetic.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has six reasonable estimates
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Update Rate Is Not Duration**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Says | Does not say |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| | |
+| | |
+| | |
 
-You may revise and resubmit this once.
+## Task 2 — True or false, with the section (2 points)
+
+For each statement write **true** or **false** and the Core section that decides it.
+
+(a) Core 2.1 tells us how many windows happen in one second. ____________ Section: ________
+
+(b) Core 2.2 says the result of one cycle is carried forward to later cycles. ____________ Section: ________
+
+## Task 3 — Bounded is not short (1 point)
+
+A classmate says: *"Bounded" means the window must be very short.* Explain in one or two sentences why "bounded" does not mean "short". You may use the rowing handbook or any other invented example.
+
+______________________________________________________________________
+
+______________________________________________________________________

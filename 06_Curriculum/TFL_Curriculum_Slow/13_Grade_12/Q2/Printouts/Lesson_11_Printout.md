@@ -1,228 +1,68 @@
-# Lesson 11 Student Printout — Formal Rejection
+# Lesson 11 Printout — No Agency, No Therapy
+**Grade 12** · Falsification and Scope · **Quarter 2** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two sentences about the same Seaholme exhibit (invented). Only one feature differs.
 
----
+> S1 ‘When the stakes are high, a visitor's guess is carried into the next round more often.’
+> S2 ‘When the stakes are high, a visitor's guess fights to be carried into the next round.’
 
-## Today's question
+Do these say the same thing? Which one could the Core sign? What exactly does S2 add, and could any record show it?
 
-**Formal Rejection: students reject an invalid application in the required form?**
+## Passages
 
-## What I think before the lesson
+- Core 5.4: “It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes. Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols.”
+- Core 2.3: “Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting. Its role is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay.”
+- Core 2.1 (second table): “When intensity remains elevated, a simulation is more likely to continue; when it weakens, the simulation is more likely to fade.”
+- Core 2.5: “Persistence of Sim(t) into the next cycle depends on E(t)”
+- Core 3.4 (table): “As contradiction intensifies, the active simulation becomes more likely to be revised or let go.”
+- Core 4.2 (third bullet): “Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation.”
+- Exploratory 5.0: “It does not explain why awareness exists or how subjectivity arises, and it does not prescribe therapeutic methods, behavioral interventions, or clinical protocols.”
+- Exploratory 4.5: “Intrusive and recurring thought is therefore sustained recursive propagation — the ordinary persistence mechanism operating without an available closure condition — rather than a separate psychological process.”
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+**agency language** — Words that give an internal process wants, choices, goals or a self (‘the simulation wants to be confirmed’); Core 5.4 says TFL “does not attribute agency, volition, goals, or selfhood to internal processes”.
 
-____________________________________________________________
+- **Goal test** (course tool): could the sentence be true of a process that aims at nothing? If yes, it is causal wording. If it only makes sense when the process is trying to bring something about, it is agency language.
+- **Persons are not processes.** A person may choose; an internal process may not, in TFL's description.
+- **Rewriting rule** (course tool): keep every claim a Core section supports and cite it; drop the goal; add nothing; say what you dropped if the agency word carried a claim the Core does not make.
+- **Therapy:** both editions decline to prescribe. A TFL-based treatment claim is ruled **excluded**; whether a method helps anyone belongs to clinical research and care. The ruling never says a product fails.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Caption 1: ‘The simulation fights to survive.’ → internal process + goal → agency language.
+Supported content: more likely to continue while intensity stays elevated (Core 2.1); persistence depends on E(t) (Core 2.5).
+Rewrite: ‘The simulation is carried into the next cycle while affective intensity stays high enough, and is more likely to fade as it weakens (Core 2.1; Core 2.5).’ Dropped: the goal. Added: nothing.
 
-Why:
+**Non-example:** ‘The simulation tries to stay active as long as it has enough feeling behind it.’ — ‘tries to’ is still a goal.
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+**Criteria card:** (1) person or internal process? (2) goal test (3) what does a Core section support, and which? (4) rewrite keeping exactly that; say what you dropped (5) did you add anything?
 
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The moment somebody says the system wants something, it has been misread."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A rejection naming the timescale boundary and redirecting to developmental work.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A rejection naming the clinical exclusion and redirecting appropriately.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A rejection naming the boundary with no alternative level.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write formal rejections for three invalid proposals with boundary and alternative level.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Item | Agency? | Rewrite and section | Dropped or flagged |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Caption 2 ‘Affect chooses what to keep.’ | | | |
+| Caption 3 ‘The loop decides to close.’ | | | |
+| Caption 4 ‘Your belief protects itself.’ | | | |
+| Exploratory 2.4: “These simulations persist recursively — they do not resolve automatically simply because time has passed. They wait.” | | | |
+| Exploratory Abstract: “Loops resolve through the agent's own action, through environmental confirmation, or through affectively recognized observation of an equivalent event.” | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own — the LoopClose app
 
-____________________________________________________________
+The store description of the invented LoopClose app:
 
-____________________________________________________________
+> ‘LoopClose uses the science of the Temporal Feedback Loop to close your open loops. Five-minute daily exercises calm intrusive thoughts by giving each unfinished loop the ending it is looking for. Built on TFL's discovery that unresolved loops want to be finished.’
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Write the five-part ruling (C8) on the app's central claim: (1) application; (2) passages, both editions where they differ; (3) value; (4) where it belongs; (5) what TFL can still say.
+(b) Find the agency language and rewrite its clearest instance.
+(c) One sentence on the word ‘discovery’.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Exclusion is not dismissal. It points at a different level of analysis."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 11 | Student Printout
+1. Agency language or not? Give the reason. (a) ‘The ferry pilot chose to wait for the fog to lift.’ (b) ‘The pilot's expectation chose to wait for the fog to lift.’
+2. Rewrite (b) without agency language, keeping only what a Core section supports, and cite the section.

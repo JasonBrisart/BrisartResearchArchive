@@ -1,79 +1,28 @@
-# Lesson 21 Homework — Interrupts All Day
+# Homework 21 — The River And The Kite
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 21 — Interrupts All Day · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story twice, then each line in the left column. The child circles or says the answer; write spoken answers word for word.
 
----
+**Three questions** (classroom tools, not part of the manuscripts): Did it come true? Was the because good (noticed or remembered, the story gives it, came before, connects)? Did it stick (the story shows it thought of again) or fade (the story shows it not thought of again)? Each question has its own answer.
 
-## 1. Recall *(1 point)*
+**The story.** On Bramble Farm, Freya the fox sees the river rising after the rain. She expects the river will be too deep to paddle in on Sunday. All week she stops on the bridge to look at the river. On Sunday the river is shallow.
+Olive the otter expects her new kite will be red, "because red is lucky". The kite comes out of its box. It is red. Olive never thinks about it again.
 
-Write the sentence Lesson 21 ended on, from memory:
+## Task 1 — Freya's three questions (3 points)
 
-> "You can do this anywhere."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three interrupts collected from the rest of the school day.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student brings three dated interrupts
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **When The Interrupt Is Wrong**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| Did Freya's expectation come true? | Circles **yes** / **no** |
+| Was Freya's because good? | Circles **good** / **not good** |
+| Did it stick or fade? | Circles **sticks** / **fades** |
 
-You may revise and resubmit this once.
+## Task 2 — A claim to fix (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| Someone says: "Olive's expectation came true, so her because must have been good." Is that right? Why? | Circles **right** / **not right**; says why. |
+
+Adult writes the child's words: ______________________________________

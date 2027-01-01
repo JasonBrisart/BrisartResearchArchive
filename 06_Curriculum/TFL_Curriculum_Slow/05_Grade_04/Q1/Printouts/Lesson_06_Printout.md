@@ -1,214 +1,72 @@
-# Lesson 6 Student Printout — Inheritance In A Day
+# Lesson 6 Printout — A Chain In A Story
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read "The Lantern Parade". Our trace needs rows. Where could a new row start?
 
----
+**The Lantern Parade**
 
-## Today's question
+On the first Friday of October, the Fernhill autumn parade set off along the river path at six o'clock. Ivy carried a paper lantern shaped like a moon, with a small candle inside, and held its stick in both hands.
 
-**Inheritance In A Day: students trace carry-forward across their own day?**
+① Near the boathouse, a gust blew in off the river. The candle flame leaned sideways and flickered. Ivy remembered what the parade leader had told everyone at the start: "If the wind gets up, cup a hand round the side." She expected the flame to go out if the next gust was any stronger.
 
-## What I think before the lesson
+② Ivy cupped her left hand round the windy side of the lantern. Behind her hand the flame stood up straight again, and the paper moon glowed orange. She thought it would stay lit as long as she kept her hand there.
 
-Answer this **before** your teacher explains anything.
+③ Then the drummers at the front turned right, and the parade climbed the steps onto the stone bridge. Ivy kept her hand cupped. She expected the wind to be even stronger up high.
 
-My first answer to today's question:
+④ But up on the bridge the wind dropped away, and the flame stopped flickering. Ivy remembered that the bridge has high stone walls on both sides. She expected she could lower her hand and walk the rest of the way with both hands on the stick.
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+- Build each row from the marked part of the story: Notices, Remembers, Expects next, then one combined Right now. If the story does not say, write "? (the story does not say)".
+- Handed on comes from the Right now of the row above.
+- Our class rule, the link test: "Ask two questions. (1) Is the Handed on entry specific? (2) Can you find that thing in the Right now of the row above? Two yeses: the row is linked. Any no: the row is broken."
+- Row 1 does not get the link test. It has no row above.
+- **linked row:** a row whose Handed on entry is specific and can be found in the Right now of the row above.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | a gust off the river; the flame leans and flickers | the parade leader said to cup a hand round the side if the wind gets up | the flame will go out if the next gust is stronger | The flame is flickering in the gust — cup a hand round it before it goes out. |
+| 2 | the flame is flickering | the flame stands up straight behind her hand; the paper moon glows orange | ? (the story does not say) | it will stay lit while her hand is there | My hand is keeping the flame straight — keep it cupped and it stays lit. |
 
-____________________________________________________________
+Link test on row 2: (1) "the flame is flickering" — specific? **Yes.** (2) In row 1's Right now? **Yes.** → **linked.**
 
-## Words I need today
+**Not this:** row 2 Handed on "the stone bridge". Specific? Yes. In row 1's Right now? **No** — the bridge comes later. → broken.
 
-**carry forward** — the moment you just had becomes the start of the next.
+## Practice
 
-My own example: ____________________________________________________________
+Build row 3 from part ③, then run the link test.
 
-**inherit** — what the new moment receives from the one before it.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 3 | | | | | |
 
-My own example: ____________________________________________________________
+## On your own
 
-**chain** — a run of moments each beginning from the one before.
+Build row 4 from part ④. Then run the link test on rows 2, 3 and 4.
 
-My own example: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 4 | | | | | |
 
+**Link-test box**
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Writers do this on purpose. Now you can see it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An unresolved argument at break affecting the next lesson.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A result from the morning changing what was expected at lunch.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A list of the day's events with no inheritance named.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A four-row trace across one school day with inheritance named at each step.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Row | (1) Specific? Yes/No — it names… | (2) In the Right now of the row above? Yes/No — I found… | Linked or broken? |
 |---|---|---|---|
-| 1 | | | |
 | 2 | | | |
 | 3 | | | |
+| 4 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Frames: "Question 1: '___' is specific because it names ___." · "Question 2: I found '___' in row ___'s Right now." · "Row ___ is linked / broken."
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+One row's Right now: *"The bus is full — wait for the next one at 4:20."* Run the link test on each possible Handed on entry for the next row.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your day is one long chain, not a list of separate things."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 6 | Student Printout
+1. "the next one at 4:20" — Specific? ____ In the row above? ____ Linked or broken? ________
+2. "the bus driver waved" — Specific? ____ In the row above? ____ Linked or broken? ________

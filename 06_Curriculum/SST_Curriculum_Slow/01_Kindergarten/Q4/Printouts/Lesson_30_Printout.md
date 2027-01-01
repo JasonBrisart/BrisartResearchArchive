@@ -1,82 +1,62 @@
-# Lesson 30 Student Printout: A Careful Story Ending - Repair
+# Lesson 30 Printout — Telling a Whole Story
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What matched? What do we still not know?
+> **For the adult.** Lay the picture cards in the strip boxes as you tell the story. The child places each story card and finishes each frame aloud; you scribe the retell if you wish. Both of Pip's clouds stay on the strip. The last box is a blank page.
 
-## What I think before the lesson
+## Card set (from earlier printouts)
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+Cloud (blue ×2 for Pip, green ×1 for Tavi) · eye ×3 · same ⚪⚪ · different ⚪🔺 · question ❓
 
-## Words I need today
+## Opening problem — card parade
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Hold up each card: "What is this card's job?" Then: "Gus said 'and Tavi was so happy'. Keep or cut?"
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The adult says: "A whole story keeps every guess, shows what happened, says same or different, and leaves the end open when the story stops."
 
-## Worked example : we do this together
+## The Garden peas story — 6-box strip
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Box 6 |
+|---|---|---|---|---|---|
+| Pip: "I think Momo wants to pick strawberries." [Pip beside the strawberry plants, pointing] | Momo: "I want to pick peas." [Momo beside the pea plants] | Pip: "I think Momo wants to pick peas." [Pip beside the pea plants] | [Pip and Momo picking peas together] | Rosa: "Can I come too?" [Rosa at the end of the pea row] | [blank — the page ends] |
+| ☁ blue (first guess) | 👁 | ☁ blue (new guess) | 👁 | (👁 accepted, not required) | ❓ |
 
-## Guided practice
+Shape cards: **different** between boxes 1 and 2; **same** between boxes 3 and 4.
 
+## Worked example (Show) — boxes 1–3
 
+"First Pip guessed strawberries. Then Momo said peas — it was different. Then Pip's new guess was peas." Both clouds stay.
 
-### Example one
+## Practice (together) — boxes 4–6, then the whole retell
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Box | Frame (adult says, child finishes) |
+|---|---|
+| 1 | "___ guessed ___." |
+| 2 | "It was ___." |
+| 3 | "Pip's new guess was ___." |
+| 4 | "It was ___." |
+| 5 | "Rosa asked ___." |
+| 6 | "We don't know yet ___." |
 
-### Example two : this one is different
+## On your own — Tavi and the beans (4-box strip)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Box 1 | Box 2 | Box 3 | Box 4 |
+|---|---|---|---|
+| Tavi: "I think Rosa will pick beans." [Tavi by the bean rows] | [Rosa picking beans] | Rosa: "Will you hold the basket?" [Rosa holding out a basket to Tavi] | [blank — the page ends] |
+| [card] | [card] | [card if any] | [card] |
 
-## My own work
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Shape card between boxes 1 and 2: [card]
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+(Peas strip.) "Point to Pip's first guess." "Which card is on the last page, and why?"
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Beans strip — cloud ____ eye ____ shape ____ question ____ (added a new guess? ____)
+> Retell kept the open ending? ____
+> Peas strip — first cloud kept ____
+> Exit ticket 1 ____ 2 ____

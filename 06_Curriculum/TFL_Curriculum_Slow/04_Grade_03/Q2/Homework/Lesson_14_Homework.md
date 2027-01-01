@@ -1,79 +1,36 @@
-# Lesson 14 Homework — Decomposing Your Own
+# Lesson 14 Homework — Winnie at the Petting Zoo
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 14 — Decomposing Your Own · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Question mark (?):** the mark we write on a line when the story does not tell us that part; we never fill it with a guess. If any of lines 2–4 is "?", write "forward check: not complete — line n is ?".
 
-Name: ______________________   Date set: ________   Due: ________
+> At the petting zoo, Winnie held out a handful of pellets to the brown rabbit. The rabbit's nose twitched, and it hopped towards her hand. She was sure it would nibble the pellets straight from her palm. "Here it comes — keep my hand flat!"
 
----
+A pretend student filled every line:
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 14 ended on, from memory:
-
-> "Your own moments are harder because you were in them."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three self-decompositions, each checked forwards by a partner.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has three checked self-decompositions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **When You Cannot Decompose**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | Winnie at the petting zoo, holding out the pellets |
+| 2 Noticed | the rabbit's nose twitching as it hops towards her hand |
+| 3 Remembered | Winnie remembered feeding a rabbit at a farm last spring |
+| 4 Expected | the rabbit will nibble the pellets straight from her palm |
+| 5 Right now | "Here it comes — keep my hand flat!" |
 
-You may revise and resubmit this once.
+## Task 1 (2 points)
+
+Which line has nothing in the story to point at? Rewrite that line correctly.
+
+______________________________________________________________
+
+## Task 2 (1 point)
+
+Should line 4 also be "?"? Point to the words that decide.
+
+______________________________________________________________
+
+## Task 3 (2 points)
+
+Write the forward check for the corrected card, and say why it is not "pass".
+
+______________________________________________________________

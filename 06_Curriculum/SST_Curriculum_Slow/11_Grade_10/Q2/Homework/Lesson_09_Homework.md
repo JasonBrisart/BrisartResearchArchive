@@ -1,37 +1,26 @@
-# Lesson 9 Homework: Affectively Weighted Feedback - Record
+# Lesson 9 Homework — Rafe's Club Handbook
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Rafe is an invented member of an invented chess club. The club's handbook has a page that tries to explain SST 3.2 to new members. Use the SST 3.2 sentence and the Appendix A entry from your Lesson 9 printout.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Classify three handbook paraphrases (3 points)
 
-## 1. Recall *(1 point)*
+For each, write *faithful*, *stronger than the text* or *weaker than the text*, and name the word or phrase that decides it.
 
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+(a) *Unexpected criticism carries greater weight when a player's simulation is updated.*
 
-## 2. The task *(2 points)*
+(b) *Feedback that surprises a player or arrives with strong feeling counts for more in updating, because the brain's alarm system flags it.*
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Preserve a first response before discussion; mark the exact story statements used.
+(c) *Whether a remark comes out of the blue or is charged with emotion, either feature gives it more pull when the simulation is revised.*
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Where did the effect go? (1 point)
 
-## 3. Explain it *(1 point)*
+The handbook's summary line is: *Strong reactions shape players more than weak ones.*
+In SST 3.2 the effect is on the simulation engine. What has the handbook changed about *what* is affected?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Check the comparisons (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The handbook's glossary says: *SST compares surprising feedback with predictable feedback, and its Appendix A compares intense feedback with calm feedback.*
+Check each half of this sentence against SST 3.2 and the Appendix A entry. Say what the text actually states.

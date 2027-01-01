@@ -1,214 +1,88 @@
-# Lesson 6 Student Printout — When One Is Wrong
+# Lesson 6 Printout — Checked Or Not Yet
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Card 1.** It is spring. The sunflower by the library door reaches Ms Ama's knee. Moss expects: "The sunflower will be taller than Ms Ama by summer."
 
-## Today's question
-
-**When One Is Wrong: students handle the case where one expectation was checkable and wrong?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Different does not mean wrong."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: One expected the door locked, it was open, and both could see it.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Was Moss wrong?" | Says yes, no or can't tell yet. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+To **check** is to find out what really happened.
+**Not checked yet** means we cannot find out yet, because the thing has not happened.
 
-## Guided practice
+Our class rule, the check sort:
 
-### Example one
+| Checked — it matched | Checked — it did not match | Not checked yet |
+|---|---|---|
 
-The case: One expected rain, the sky stayed clear all day.
+A checked expectation that did not match can still be **reasonable**.
 
-What was there before: ____________________________________________________________
+First question every time: **Has it happened yet?**
 
-What happened: ____________________________________________________________
+## Worked example — card 2
 
-How they relate: ____________________________________________________________
+> **Card 2.** Dot notices the box of hand bells on the piano in the music room. She remembers that last time the bell box was on the piano, Class 2 played bells. She expects a bell lesson.
+> *What happened:* Mr Reyes handed out recorders; the bells were for Class 3.
 
-### Example two — this one is different
+Bin: **Checked — it did not match.** Reasonable? **Yes**: she saw the bell box and remembered bells last time.
 
-The case: Two expectations about something nobody can check.
+Not this: putting card 1 in "did not match". Summer has not come, so it is **not checked yet**.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice (together) — cards 3, 4 and 5
 
-What is missing:
+> **Card 3.** Pip notices the sun shining on the art table where the class paintings are drying. He remembers the paintings dried fast in the sun last week. He expects the paintings will be dry by home time.
+> *What happened:* At home time the paintings were dry.
 
-____________________________________________________________
+> **Card 4.** Pip notices Biscuit sniffing his lettuce. He remembers Biscuit always eats lettuce before carrots. He expects Biscuit will eat the lettuce first.
+> *What happened:* Biscuit ate the lettuce first.
 
-What would have to change for it to count:
+> **Card 5.** Dot reads Ms Ama's sign: "New picture books arrive on Monday." She expects the new picture books on Monday.
+> *What happened:* The delivery van broke down, and the books arrived on Wednesday.
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Has it happened yet? What happened? Which bin? Was it reasonable?" | Writes the bin and ticks or crosses Reasonable. |
 
-## My own work
+| Card | Bin | Reasonable? |
+|---|---|---|
+| 3 | | |
+| 4 | | |
+| 5 | | |
 
-**Instructions.** Three cases sorted: both reasonable, one falsified, or not yet checkable.
+Dot's expectation did not match, but it was reasonable because she ______________________.
 
-Use your own material. Do not use my examples or your teacher's.
+## On your own — cards 6, 7 and 8
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+> **Card 6.** Moss remembers the park pond froze last winter. He expects: "The pond will freeze next winter." Today is a warm day in autumn.
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+> **Card 7.** Dot notices a clear sky at bedtime. She remembers that clear nights in Saltby were frosty. She expects frost on the playground in the morning.
+> *What happened:* In the morning the playground was wet, with no frost.
 
-____________________________________________________________
+> **Card 8.** Moss watches Ms Ama wind the big library clock. He remembers it chimes just after she winds it. He expects a chime.
+> *What happened:* The clock chimed.
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Sort cards 6, 7 and 8. Then write why card 7 was or was not reasonable." | Writes the bins; writes or says one sentence. |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Card | Bin |
+|---|---|
+| 6 | |
+| 7 | |
+| 8 | |
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Card 7: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Sometimes one is wrong. That is different from disagreeing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 6 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Moss expects the library will have a new carpet next year. Which bin?" | Points to a bin. |
+| 2. "Dot expected the books on Monday; they came on Wednesday. Which bin, and was it reasonable?" | Points; says yes or no. |

@@ -102,4 +102,4 @@ Use these resources within the existing activity block. Complete the required ta
 
 ## Reading
 
-Manuscript, Abstract and sections 1.0-2.0. `00_START_HERE/SCOPE_AND_BOUNDARIES.md`.
+Manuscript, Abstract and sections 1.0-2.0. `00_Teaching_Guide/SCOPE_AND_BOUNDARIES.md`.

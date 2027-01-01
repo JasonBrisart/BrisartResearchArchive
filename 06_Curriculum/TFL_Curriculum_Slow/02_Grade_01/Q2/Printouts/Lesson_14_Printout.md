@@ -1,210 +1,67 @@
-# Lesson 14 Student Printout — Somebody Else's Trace
+# Lesson 14 Printout — Hard To Tell
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line. The child points, draws a line, does thumbs, or says (the adult writes the words down exactly).
 
----
+## Opening problem
 
-## Today's question
+[picture: a stripy tail poking out from the Puppet Corner curtain; the dress-up basket beside it]
 
-**Somebody Else's Trace: students check a partner's trace?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Sometimes more than one memory feeds the same expectation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A partner marks the trace with no named memory.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Bruno says, 'That's Stripes the cat!' Tess says, 'That's the toy fox!' Why do they say different things?" | Says why. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Hard to tell**: when what someone notices could be two different things.
+Then each puppet follows what they have seen most often before. Two puppets can both have a good because.
 
-## Guided practice
+## Worked example
 
-### Example one
-
-The case: A partner marks the trace that reasons from the outcome.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Marking every trace as correct without reading them.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student checks a partner's five traces and marks the weakest.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Notice (yellow) | Remember (blue) | Expect (green) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Bruno | a stripy tail pokes out from the curtain | Bruno has seen Stripes behind that curtain many times | it is Stripes |
+| Tess | a stripy tail pokes out from the curtain | Tess has seen the toy fox in the dress-up basket by the curtain | it is the toy fox |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+The curtain opens: it is Stripes. Tess was wrong, and her because was still good.
 
-____________________________________________________________
+Not hard to tell: [picture: Stripes sitting in front of the curtain, in plain sight].
 
-____________________________________________________________
+## Practice — Pip and Lulu at the park
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+[picture: a round orange thing half-hidden in the long grass by the bench]
 
-____________________________________________________________
+Draw a line from each puppet to their card.
 
-### My work is complete when
+| Puppet | | Remember card (blue) |
+|---|---|---|
+| Pip | | Has often seen picnic oranges dropped by the bench |
+| Lulu | | Has often seen Bruno's orange ball left on the grass by the bench |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Frame: "___ expects ___ because ___ has often seen ___."
 
-## Compare with a partner
+## On your own — the "ding" in Fennel's Bakery
 
-My partner's idea:
+The adult rings a bell once: "ding". It could be the oven bell, or the bell on Nia's bus parked outside.
 
-____________________________________________________________
+Draw lines: puppet → Remember card → Expect card.
 
-The strongest difference between our answers:
+| Puppet | Remember card (blue) | Expect card (green) |
+|---|---|---|
+| Mr Fennel | Hears her bus bell ding every time a passenger wants to stop | Someone wants to get on or off the bus |
+| Nia | Hears his oven bell ding many times every morning | The bread is ready |
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Adult reads | Child does |
+|---|---|
+| "Say one puppet's because." | Says it. |
+| "Is one of them silly?" | Thumbs up (yes) or thumbs down (no). |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Checking somebody else is how you learn to check yourself."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 14 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "A stripy tail pokes out. Tess has seen the toy fox there. What does Tess expect?" | Points: [Stripes] / [the toy fox] |
+| 2. "Bruno and Tess expected different things. Is one of them silly?" | Thumbs up / thumbs down |

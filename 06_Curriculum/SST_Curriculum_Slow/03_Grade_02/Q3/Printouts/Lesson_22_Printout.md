@@ -1,82 +1,75 @@
-# Lesson 22 Student Printout: Another Setting - Repair
+# Lesson 22 Printout — What Was Different?
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+*The adult reads every row aloud. You place "what changed?" cards and point.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+Pip bounced his ball in the hall. Mr Finch said, "Ball outside, please." Pip bounced the same ball on the playground. Moss said, "Throw it to me!" Why were the responses different?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **setting** is the place where a part of the story happens (Grade 1: the place).
 
-## Follow-along notes
+When the same try gets a different response, compare two rows:
+- only the **setting** changed → the setting was different;
+- only **who responded** changed → the responder was different;
+- **both** changed → we can't tell which.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The response belongs to its place and its responder. We never say the try was bad.
 
-## Worked example : we do this together
+## Worked example — the Bumblebee Song
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Row | Setting | Who responded | Response |
+|---|---|---|---|
+| A | library | Pip | "Shh! Quiet in the library." |
+| B | playground | Pip | joins in |
+| C | playground | Moss | "Not now — I'm counting for hide-and-seek." |
 
-## Guided practice
+A–B: the setting · B–C: who responded · A–C: both — can't tell which
 
+## Practice — Pip's ball
 
+| Row | Setting | Who responded | Response |
+|---|---|---|---|
+| A | hall | Moss | "Not in the hall, Pip!" |
+| B | playground | Moss | "Throw it to me!" |
+| C | playground | Hazel | "Watch out for my chalk drawing!" |
 
-### Example one
+| Pair | What was different? (setting · who responded · both — can't tell which) |
+|---|---|
+| A–B | |
+| B–C | |
+| A–C | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Say it: "In rows ___ and ___, the try was the same and only the ___ changed."
 
-### Example two : this one is different
+## On your own — Moss's bicycle bell
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Row | Setting | Who responded | Response |
+|---|---|---|---|
+| A | the park path | Pip | steps aside and waves |
+| B | the library garden | Pip | "Shh — people are reading out here." |
+| C | the park path | Hazel | laughs and rings her own bell back |
 
-## My own work
+| Pair | What was different? |
+|---|---|
+| A–B | |
+| A–C | |
+| B–C | |
 
-Make two setting cards and place a stated expectation beneath each. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+One fair sentence about row B (the adult may write it): ______________________________
 
-### My work is complete when
+## Cards to cut out
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+[setting]  [who responded]  [both — can't tell which]  ×3
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Row 1: in the classroom, Pip waved at Hazel. Hazel waved back. Row 2: on the bus, Pip waved at Moss. Moss looked out of the window.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: the setting · who responded · both
+2. Can we say which one made the response different? yes · no

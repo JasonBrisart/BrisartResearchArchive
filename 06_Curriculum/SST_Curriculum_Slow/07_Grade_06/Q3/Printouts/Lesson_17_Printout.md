@@ -1,83 +1,77 @@
-# Lesson 17 Student Printout: Affective Role Simulation - Record
+# Lesson 17 Printout — Same Question, Same Dimension
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+Before Friday's show, Kofi wrote at 6:15 pm: *The audience will laugh at the lighthouse-keeper's hat.*
+Nell's report afterwards: *Clapping lasted about 8 seconds after Act 1.*
 
-## What I think before the lesson
+Was Kofi right? Write your answer and one reason.
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+_______________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+Before asking "was it right?", ask "are they about the same thing?"
 
-## Follow-along notes
+**Same dimension:** expectation and observation are about the same kind of response (for example both about warmth, not one about warmth and one about clapping).
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Check three things: **who** responds, **what kind** of response (sound, face, words, a count, a score), and **when**. If one of them differs, write "different dimension" and stop. One exception: if the observation covers only part of the expectation's moment (one scene of a whole rehearsal), the pair is on the same dimension for that part only. Write "same dimension — only for ___" and say which part.
 
-## Worked example : we do this together
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Pair 1.** Kofi, before Friday: *The front row will groan at the pun in scene 2.* Nell: *When the pun was said in scene 2, the front row laughed.*
 
+| Expectation is about | Observation is about | Same dimension? | Reason |
+|---|---|---|---|
+| the front row's sound reaction to the pun in scene 2 | the front row's sound reaction to the pun in scene 2 | Yes | Same people, same kind of response, same moment, so they can be compared (in words: groan vs laugh). |
 
+**Pair 2 (looks right, is not).** Bea, before Friday: *At least 20 of the 40 seats will clap at the curtain call.* Volunteer's score for the curtain call: *warmth 4.*
 
-### Example one
+| Expectation is about | Observation is about | Same dimension? | Reason |
+|---|---|---|---|
+| how many people clap | how warm the response was on the 1–5 scale | No | ________________________________ |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Finish the reason for pair 2.
 
-### Example two : this one is different
+## Practice — the "About what?" table
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Pair 3.** Ines, before the Saturday matinee: *Ms Okafor will nod when I finish the opening speech.* Nell: *As Ines finished the opening speech, Ms Okafor smiled.*
 
-## My own work
+| Pair | Expectation is about | Observation is about | Same dimension? | Reason |
+|---|---|---|---|---|
+| 3 | | | | |
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Reason frame: *The expectation is about ___, but the observation is about ___, so the record does not say whether ___.*
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Pair | Expectation (written before) | Observation (written after) |
+|---|---|---|
+| 4 | Dev, before Friday: *The audience will gasp when the spotlight snaps on in Act 2.* | Nell: *When the spotlight snapped on in Act 2 there was no sound from the audience; two people in row C pointed at it.* |
+| 5 | Bea, before Saturday: *My poster will bring at least 10 new people to the matinee.* | Box office: *Saturday matinee: 34 of 40 seats filled.* |
+| 6 | Ines, before the Thursday rehearsal: *Ms Okafor will say my narration is too fast.* | Nell: *Ms Okafor said to Ines: "Slow down in the storm scene."* |
 
-## Compare with a partner
+| Pair | Expectation is about | Observation is about | Same dimension? | Reason |
+|---|---|---|---|---|
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+For any "different" pair: what record *would* be on the same dimension as the expectation?
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+_______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Expectation: *The stage crew will cheer when the curtain rope works first time.* Observation: *The curtain rope worked first time at 7:02 pm.* Same or different dimension? Why?
 
-## Carry forward
+_______________________________________________________________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Expectation: *Visitors to Mesa will give warmth 4.* Observation: *Mesa's volunteer recorded warmth 4 for that group.* Same or different? Why?
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+_______________________________________________________________

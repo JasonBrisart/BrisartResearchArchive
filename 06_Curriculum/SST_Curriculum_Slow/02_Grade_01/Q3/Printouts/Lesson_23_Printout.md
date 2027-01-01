@@ -1,82 +1,67 @@
-# Lesson 23 Student Printout: A Job for This Game - Integrate
+# Lesson 23 Printout — When the Reply Changes
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+For the adult: read everything aloud. The child points, circles or says; you write anything that needs writing.
 
-## What I think before the lesson
+## Opening problem — Zara and the slide
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Every day Zara asks Benny, 'Can I go on the slide first?' Every day Pip's card says, 'Benny will say yes.' Monday, Tuesday and Wednesday Benny says, 'Yes.' Thursday Benny says, 'No — the slide is wet.' Pip's card says the same thing every day. Why is Thursday not a match?" | Says an idea. |
 
-## Words I need today
+[Picture: a toy slide with raindrops on it; Benny the bear puppet shaking his head; Zara the zebra puppet at the ladder]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+A mark checks the **guess** against **what happened**. When the mark changes, check **both rows**:
+- Finger along the guess row: same, or did it change?
+- Finger along the reply row: same, or did it change?
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[card: a guess card with a swirl arrow — [a guess card with a swirl arrow] the guess changed] · [card: a speech bubble with a swirl arrow — [a speech bubble with a swirl arrow] the reply changed]
 
-## Worked example : we do this together
+## Worked example — Pip's slide cards
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| | Mon | Tue | Wed | Thu |
+|---|---|---|---|---|
+| Pip's guess | Benny will say yes | yes | yes | yes |
+| Benny's reply | "Yes" | "Yes" | "Yes" | "No — the slide is wet." |
+| Mark | match | match | match | not a match |
 
-## Guided practice
+Guess row: stayed. Reply row: changed on Thursday. → **The reply changed.**
 
+## Practice (together) — Lulu asks about music
 
+| Adult reads | Child does |
+|---|---|
+| "Every day Lulu asks Ms Tully, 'Can we play music?' Monday Lulu's card says, 'Ms Tully will say no.' Tuesday and Wednesday her card says, 'Ms Tully will say yes.' Every day Ms Tully says, 'Yes.' Mark each day. Then: which changed?" | Points to a mark for each day; points to a card. |
 
-### Example one
+| | Mon | Tue | Wed |
+|---|---|---|---|
+| Lulu's guess | Ms Tully will say no | Ms Tully will say yes | Ms Tully will say yes |
+| Ms Tully's reply | "Yes" | "Yes" | "Yes" |
+| Mark | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+[a guess card with a swirl arrow] the guess changed · [a speech bubble with a swirl arrow] the reply changed
 
-### Example two : this one is different
+## On your own — two stories
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Adult reads | Child does |
+|---|---|
+| "(a) Every morning Lulu's card says, 'Ms Tully will say "Good morning" at the door.' Monday: 'Good morning!' Tuesday: 'Good morning!' Wednesday: Ms Tully has a sore throat; she smiles and waves and says nothing. What is Wednesday's mark? Which changed?" | Points to a mark; points to a card. |
+| "(b) Benny asks Zara to swap hats. Monday Benny's card says, 'Zara will say yes.' Tuesday Benny's card says, 'Zara will say no.' Both days Zara says, 'No, I like my hat.' What is Tuesday's mark? Which changed?" | Points to a mark; points to a card. |
 
-## My own work
+(a) Wednesday: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet · [a guess card with a swirl arrow] the guess changed · [a speech bubble with a swirl arrow] the reply changed
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(b) Tuesday: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet · [a guess card with a swirl arrow] the guess changed · [a speech bubble with a swirl arrow] the reply changed
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "Every day Zara's card says, 'Pip will say "Hello!" when he comes in.' Monday and Tuesday Pip says, 'Hello!' Wednesday Pip comes in singing a song and doesn't say hello. 1. Mark for Wednesday? 2. Which one changed: the guess or the reply?" | Points. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. [two socks the same] match · [two different socks] not a match
+2. [a guess card with a swirl arrow] the guess changed · [a speech bubble with a swirl arrow] the reply changed

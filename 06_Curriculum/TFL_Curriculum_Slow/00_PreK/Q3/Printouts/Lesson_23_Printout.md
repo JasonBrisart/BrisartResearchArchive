@@ -1,81 +1,64 @@
-# Lesson 23 Activity Sheet — Telling Somebody
+# Lesson 23 Printout — A Surprise Ends A Sticky Guess
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the two ending cards and the bubbles below.
+2. Worked example: open Bumble's music basket (only the bell); say the surprise frame; act Ending 1, then replay and act Ending 2.
+3. Practice: Dot's "the ice-cream van comes at play time" (3 turns); no van comes; two groups act the two endings.
+4. On your own: Bumble's "my red wellies are by the door" (3 turns); only blue wellies at the door; each child makes Bumble do one ending and names it.
+5. Surprise frame (our classroom way of telling a surprise): "___ thought ___, but ___."
 
-## Today's question
+## Opening problem
 
-Telling Somebody?
+Pip has said "the drum is coming!" all week. Bumble opens the music basket: only the bell. What will Pip do now?
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Look how many are in each. It is not about being right.)
+After a surprise, a sticking guess can end in two ways:
+- **Ending 1 — guess again:** the puppet makes a new guess that fits what it found out.
+- **Ending 2 — let it go:** the puppet stops saying the guess and plays on.
 
-Draw what they say:
+## Cards to cut out
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Card | Picture |
+|---|---|
+| Ending 1 card | a puppet with a new thought bubble and a small star beside it |
+| Ending 2 card | a puppet walking away, playing, with an empty thought bubble floating off |
+| Drum-at-home bubble | a bubble with a drum beside a little house |
+| Ice-cream van bubble | a bubble with an ice-cream van |
+| Empty play area card | a playground with a slide and no van |
+| Red wellies bubble | a bubble with red wellies by a door |
+| Door card (blue wellies) | a door with a pair of blue wellies beside it |
 
-## Our word today
+## Worked example
 
-**guess** — saying what you think happens next.
+| Sticking guess | Surprise | Ending 1 — guess again | Ending 2 — let it go |
+|---|---|---|---|
+| Pip: "the drum is coming" | only the bell in the basket | "The drum is at home." | plays the bell; no more drum talk |
 
-Ask for one example. Draw it:
+## Practice
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Sticking guess | Surprise | Ending 1 — guess again | Ending 2 — let it go |
+|---|---|---|---|
+| Dot: "the ice-cream van comes at play time" (3 turns) | no van at play time | [ new guess ] | [ what Dot does ] |
 
-## Do this together
+## On your own
 
-Today in class: pair with an older buddy class or a visiting adult.
+Bumble said "my red wellies are by the door" on three turns. At the door: blue wellies.
 
-At home, do the same thing once, with something you have at home.
+Which ending did Bumble do? [ Ending 1 card ]  [ Ending 2 card ]
 
-Draw what happened:
+## Exit ticket
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+1. "Oh well, no drum," and Pip plays the bell: [ Ending 1 ] [ Ending 2 ]
+2. "The drum must be in Dot's house!": [ Ending 1 ] [ Ending 2 ]
 
-## Was it what you thought?
+## Adult notes
 
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "If you can say it to somebody else, you know it."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 23 | Activity Sheet
+| Ending acted for Bumble | What Bumble said or did | Named the ending? | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |

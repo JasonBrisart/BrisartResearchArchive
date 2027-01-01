@@ -1,82 +1,70 @@
-# Lesson 14 Student Printout: Changing a Guess - Repair
+# Lesson 14 Printout — Every Part of the Guess
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+The adult reads every line and acts the puppets. The child touches fingers, places "happened" / "did not happen" boxes, circles or says (the adult writes the words down exactly).
 
-## What I think before the lesson
+## Opening problem — Can we go outside?
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+[Picture: the Guess Board with three cards: Pip "She will say yes."; Zara "She will say yes and clap."; Benny "She will say no."; Lulu the llama puppet asking Ms Tully the tortoise puppet]
 
-## Words I need today
+| Adult reads | Child does |
+|---|---|
+| "Lulu asks Ms Tully, 'Can we go outside?' Ms Tully says, 'Yes!' Her hands stay still. She does not clap. Whose guess matched?" | Says. |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**Every part:** each piece of a guess. For a match, every part must happen.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Rule:** It is a match only if every part of the guess happened. If one part did not happen, it is not a match, and we say which part.
 
-## Worked example : we do this together
+Marks: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| Card | Parts | Happened? | Mark |
+|---|---|---|---|
+| Pip: "She will say yes." | say yes | happened | match |
+| Zara: "She will say yes and clap." | say yes · clap | say yes happened; clap did not happen | not a match — the clap part |
+| Benny: "She will say no." | say no | did not happen | not a match — she did not say no |
 
+Not this: "Zara: match, because the yes part happened." The clap part did not happen.
 
+## Practice — Benny's joke
 
-### Example one
+[Picture: Zara the zebra puppet laughing and giving Benny the bear puppet a high-five; Zara's feet still, not dancing]
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Adult reads: "Benny tells Zara a joke. Zara laughs and gives Benny a high-five. She does not dance."
 
-### Example two : this one is different
+| Card | Parts (one finger each) | Happened? | Mark |
+|---|---|---|---|
+| Benny: "Zara will laugh and give me a high-five." | laugh · high-five | ___ · ___ | match / not a match |
+| Pip: "Zara will laugh, give Benny a high-five and do a dance." | laugh · high-five · dance | ___ · ___ · ___ | match / not a match |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+It is ___ because the ___ part did / did not happen.
 
-## My own work
+## On your own — Pip goes home
 
-Draw the first guess, the new clue, and the next guess in order. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: Pip the penguin puppet at the playroom door, waving one flipper, his beak closed; Lulu and Zara watching]
 
-### My work is complete when
+Adult reads: "Pip is going home. He waves and goes out of the door without saying anything."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Card | Parts | Happened? (stick or draw) | Child circles |
+|---|---|---|---|
+| Lulu: "Pip will wave and say 'Goodbye.'" | wave · say "Goodbye" | ___ · ___ | match / not a match |
+| Zara: "Pip will wave." | wave | ___ | match / not a match |
 
-## Compare with a partner
+Which part did not happen? Adult writes the child's words: ______________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Cut-outs: [happened] [happened] [happened] [did not happen] [did not happen]
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: "Benny's card says, 'Lulu will open the door and say "Come in!"' Lulu opens the door and says nothing."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child does |
+|---|---|
+| 1. "Match or not a match?" | Points: [two socks the same] / [two different socks] |
+| 2. "Which part did not happen?" | Says. |

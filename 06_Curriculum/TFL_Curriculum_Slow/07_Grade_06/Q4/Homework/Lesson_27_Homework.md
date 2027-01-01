@@ -1,79 +1,44 @@
-# Lesson 27 Homework — Longer Traces
+# Lesson 27 Homework — Same Content, Different Persistence
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 27 — Longer Traces · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ravi fishes from the end of Harbourtown pier on two calm evenings. Belief prior (both evenings): a float that dips twice always means a fish is taking the bait. Windows are 200 ms (classroom convention, not a manuscript value); E(t) uses low / medium / high (classroom convention, not a manuscript value).
 
-Name: ______________________   Date set: ________   Due: ________
+On both evenings, Input(t) and Minfo(t) are exactly the same in every window:
 
----
+| Window | Input(t) (both evenings) | Minfo(t) (both evenings) |
+|---|---|---|
+| 1 | float sitting still on flat water | not given |
+| 2 | float dips once, then a second time | an hour earlier the float dipped twice just before a mackerel took the bait |
+| 3 | float bobs back up, half out of the water | not given |
+| 4 | float tilts a little to one side | not given |
+| 5 | float still; a small ripple beside it | not given |
+| 6 | float bobs once, gently | not given |
+| 7 | float still | not given |
+| 8 | float rocks in a passing boat's wash | not given |
 
-## 1. Recall *(1 point)*
+Sim(t) and E(t):
 
-Write the sentence Lesson 27 ended on, from memory:
+| Window | Monday Sim(t) | Monday E(t) (persistence only) | Thursday Sim(t) | Thursday E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | not given | low | not given | high |
+| 2 | a fish will pull the float under | low | a fish will pull the float under | high |
+| 3 | a fish will pull the float under | low | a fish will pull the float under | high |
+| 4 | a fish will pull the float under | low | a fish will pull the float under | high |
+| 5 | no simulation active | low | a fish will pull the float under | high |
+| 6 | no simulation active | low | a fish will pull the float under | high |
+| 7 | no simulation active | low | a fish will pull the float under | high |
+| 8 | no simulation active | low | a fish will pull the float under | high |
 
-> "It gets harder. Marking it is the honest move."
+## Task 1 — The runs (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Give the persistence run of "a fish will pull the float under" on each evening, in windows and in seconds under the 200 ms convention.
 
-____________________________________________________________
+## Task 2 — Is it a fair pair? (1 point)
 
-____________________________________________________________
+Say whether these two evenings make a fair pair for seeing what E(t) does, and why.
 
-## 2. The task *(2 points)*
+## Task 3 — Correct Jem (2 points)
 
-A six-row five-column trace with honest marking where it fades.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has six rows with honest fading marked
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **Checking The Notation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Jem, fishing beside Ravi, says: "On Thursday his high E(t) made him expect a fish." Correct Jem in two sentences: say what E(t) did not do and what it did, with a Core section.

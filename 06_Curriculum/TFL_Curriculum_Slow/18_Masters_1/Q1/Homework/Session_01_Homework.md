@@ -1,79 +1,29 @@
-# Session 1 Homework — Most Uses Are Not Tests
+# Session 1 Homework — The Validity Argument
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
-**Follows:** Session 1 — Most Uses Are Not Tests · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Bell Rope Task (invented; used in every homework this quarter).** Three climbing ropes hang side by side on a screen — left, centre and right — each with a bell at the top. A climber's silhouette starts up the wall, the picture blurs at the halfway mark, and the participant types a sealed prediction of which rope's bell will ring. On *bonus* trials a correct prediction counts toward a bonus round; on *ordinary* trials it does not. After each trial the participant does a filler task (matching coloured tiles), during which probes ask what is on their mind.
 
-Name: ______________________   Date set: ________   Due: ________
+**Dataset BR-1 (a study team's proposal; invented).**
 
----
+- 36 participants; 10 trials each (5 bonus, 5 ordinary, alternating), presented in three rope orders (the rope colours swap places between orders). The blur happens at the halfway mark on every trial.
+- Probes every 15 seconds — a study convention — three per trial. The answer spoken in the 5 seconds after each probe tone is coded. The 5-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.
+- Coding: M (names the predicted rope), P (names the climb with a different rope or no rope), N (anything else). All answers are coded live by the experimenter who ran the session; the experimenter knows whether each trial was a bonus trial and has the sealed prediction on the screen while coding. There is no second coder.
+- After typing the prediction and before the climb resumes, the participant rates "How much does this one matter to you?" (1–7). Mean rating: 5.2 on bonus trials, 3.4 on ordinary trials.
+- Persistence score = matched (M) probes per trial, 0–3.
+- Claim: "affective intensity governs whether simulations persist across windows" (Core 1.0), tested through Core 4.1's ‘Persistence’ bullet.
 
-## 1. Recall *(1 point)*
+Use the four inference definitions from Session 1. Write in full sentences; tables are welcome.
 
-Write the sentence Session 1 ended on, from memory:
+## Task 1 — The four inferences (4 points)
 
-> "I will keep your marked draft until Session 16."
+For each of the scoring, generalisation, extrapolation and explanation inferences, write the warrant BR-1 needs, then the evidence in BR-1 that supports it and the evidence that undercuts it or is missing.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — The weakest link (3 points)
 
-____________________________________________________________
+Name the weakest link in BR-1, give the reason from the proposal's details, and say what that weakness does to every later link in the chain.
 
-____________________________________________________________
+## Task 3 — Repair and the next link (3 points)
 
-## 2. The task *(2 points)*
-
-Draft a measurement map, swap, and have a partner mark every unexecutable line.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every draft returns marked and the student can say why
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 2 is **Capturing Sim(t) At Research Standard**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Propose one change to BR-1 that repairs the weakest link. Then name the link that would become weakest after your repair, and give the reason from BR-1's details.

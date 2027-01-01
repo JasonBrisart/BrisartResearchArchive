@@ -1,32 +1,14 @@
-# Lesson 24 Home Activity — The Sticking Review
+# Lesson 24 Home Play — The Puzzled Toy
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "If you can say it to somebody else, you know it."
+You need: two soft toys and a closed tin or box (with something other than biscuits inside, for example a few clothes pegs).
 
-## 2. Do this together
-
-Today in class: whole-group build: place each term's example under the right word.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Next time we put all of it into a circle."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+1. Toy 1 is "Teddy". Teddy keeps saying, turn after turn: "The biscuits are in the tin!"
+2. Toy 2 acts puzzled: "Why does Teddy keep saying that? Does it mean he is right?"
+3. The child explains to Toy 2. Any explanation is welcome; helpful ideas are "Teddy cares a lot" and "we have to look to find out".
+4. Open the tin together: pegs, not biscuits. Toy 2 says: "So saying it lots didn't make it right!"

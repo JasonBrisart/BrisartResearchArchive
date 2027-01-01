@@ -1,214 +1,92 @@
-# Lesson 29 Student Printout — The Whole Structure
+# Lesson 29 Printout — The Whole Structure on One Page
+**Grade 9** · The Formal System · **Quarter 4** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Write **Core** (with section), **model** or **neither** beside each statement.
 
----
+| # | Statement | Core / model / neither |
+|---|---|---|
+| 1 | Persistence of Sim(t) into the next cycle depends on E(t). | |
+| 2 | θ = 5. | |
+| 3 | A window lasts 200 ms. | |
+| 4 | The belief prior operates across cycles rather than within any single one. | |
+| 5 | On release, Sim(t+1) = F(t) rounded to the nearest whole number. | |
+| 6 | F(t) is an accurate picture of what Tamsin is thinking. | |
 
-## Today's question
+## Key idea
 
-**The Whole Structure: students present the formal system and defend one claim?**
+Three bands. Nothing goes on the page without a **section number** (Core band) or a **convention label** (model band).
 
-## What I think before the lesson
+- **Band 1 — What the Core commits to.**
+- **Band 2 — What the classroom model adds** (classroom conventions, not manuscript values).
+- **Band 3 — What neither says.**
 
-Answer this **before** your teacher explains anything.
+A correct fact in the wrong band, or without its label, becomes a false claim about TFL.
 
-My first answer to today's question:
+**Tracing rules card**
+- **T1** Integration by the classroom weighted sum (C2): F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t). E(t) never appears.
+- **T2** Persistence and release (C3, C4): if E(t) ≥ 5, Sim(t+1) = Sim(t); if E(t) < 5, Sim(t+1) = F(t) rounded to the nearest whole number (halves round up).
+- **T3** No other term may be added.
+All values are classroom conventions, not manuscript values.
 
-____________________________________________________________
+## Worked example — the integration box
 
-____________________________________________________________
+> **Integration relation — Core 2.5.** `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. Arguments: Input(t), Minfo(t), Sim(t) only. "Affective state is deliberately absent from this relation." (Core 2.5). Status: "offered only as a notational summary" (Core 2.5).
+> **Tension 1 note:** the second Core 2.1 table says the current state reflects "input, memory, simulation, and affect"; the first table, Core 2.3 and 2.5 exclude affect. This map follows the relation.
+> **Arrow to Band 2:** the weighted sum (C2) is one classroom way to compute it.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not like this:** ‘Persistence: θ = 5. Sim persists if E(t) ≥ 5, otherwise F(t) rounded.’ — no section, no label, wrong band.
 
-Why:
+## Practice — my one-page map
 
-____________________________________________________________
+Each box: *What it says · Section · Status / link to another band*
 
-## Words I need today
+**Band 1 — What the Core commits to**
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If it cannot survive this room, it will not survive anywhere."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The relation, the weights, and closure written from memory.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A claim defended against two specific questions.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A structure written with the board still visible.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The full structure written unaided, with one claim defended against two questions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Box | What it says | Section | Status / link |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Declared set and roles | | | |
+| Integration relation (+ tension 1 note) | | | |
+| Persistence rule | | | |
+| Belief prior | | | |
+| Cycle order | | | |
+| Closure | | | |
+| Controllable dimensions | | | |
+| Defining conditions | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Band 2 — What the classroom model adds**
 
-____________________________________________________________
+| Convention | Rule | Which Core 2.5 dimension it models (or none) |
+|---|---|---|
+| C1 | | |
+| C2 (and conditional determinism) | | |
+| C3 | | |
+| C4 | | |
+| C5 | | |
 
-____________________________________________________________
+**Band 3 — What neither says**
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+_________________________________________________________________________________
 
-____________________________________________________________
+## On your own — mark Kit's map
 
-### My work is complete when
+Kit's map (invented) mixes correct boxes and errors. Mark each box ✓ or ✗. For each ✗, quote what it breaks and write the correction.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Box | Kit wrote | ✓ / ✗ | Passage it breaks | Correction |
+|---|---|---|---|---|
+| (a) | Declared set: Input(t), Minfo(t), Sim(t), E(t), F(t) and a belief prior (Core 2.1). | | | |
+| (b) | Integration: `F(t) = Integration[Input(t), Minfo(t), Sim(t), E(t)]` (Core 2.5). | | | |
+| (c) | Belief: recomputed every cycle as a sixth number and placed inside the integration bracket. | | | |
+| (d) | Persistence: "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5). | | | |
+| (e) | Weights: w1 = 0.5, w2 = 0.3, w3 = 0.2 (Core 2.5). | | | |
+| (f) | Window = 200 ms (Core 2.1). | | | |
+| (g) | Closure: no undeclared variables (Core 3.4). | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: why E(t) lives where it lives."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 29 | Student Printout
+1. In which band does "d = 2" go, and with what label? ______________________________
+2. Correct this box: ‘Belief prior: one of the three arguments of integration (Core 2.4).’ ______________________________
+3. Name two of Core 3.4's five defining conditions: ______________________________

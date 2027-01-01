@@ -1,82 +1,60 @@
-# Lesson 13 Student Printout: Two Different Guesses - Audit
+# Lesson 13 Printout — Every Part of Two Guesses
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. You hold up fingers, circle marks and count.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+Moss: "I think the snack is a banana and a cracker." Reveal picture: a banana and an apple. Match or not a match?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**Every-part rule (Grade 1 class rule):** It is a match only if every part of the guess happened. If one part did not happen, it is not a match, and we say which part.
 
-## Follow-along notes
+**Match** — every part of the guess is what the story showed. **Not a match** — one part or more is different from what the story showed.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+No "nearly": one finger down means not a match.
 
-## Worked example : we do this together
+## Worked example — Sports Day
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Hazel: "It will rain, and the race will start at 10." Moss: "It will be sunny, and the race will start at 10." 🟩 Grey clouds, dry ground, the clock at 10:00.
 
-## Guided practice
+| Guesser | Part 1 | Part 2 | Mark | Part that did not match |
+|---|---|---|---|---|
+| Hazel | rain ✋ different | 10 o'clock ☝ same | not a match | rain |
+| Moss | sunny ✋ different | 10 o'clock ☝ same | not a match | sunny |
 
+## Practice — the snack basket
 
+Pip: "apples and a drink". Hazel: "oranges and a drink". 🟩 apples and a carton of juice.
 
-### Example one
+| Guesser | Part 1 | Part 2 | Mark | Part that did not match |
+|---|---|---|---|---|
+| Pip | | | | |
+| Hazel | | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Say it: "___'s guess is (a match / not a match) because the ___ part (was / was not) what the story showed."
 
-### Example two : this one is different
+## On your own — Pip's windmill record
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Every morning Pip guesses: "It will be sunny, and the windmill will spin."
 
-## My own work
+| Day | Day-card | Mark (circle) | Part that did not match |
+|---|---|---|---|
+| Monday | ☀ sunny · 🌀 spinning | match · not a match | |
+| Tuesday | ☀ sunny · still | match · not a match | |
+| Wednesday | 🌧 rainy · 🌀 spinning | match · not a match | |
+| Thursday | ☀ sunny · 🌀 spinning | match · not a match | |
+| Friday | ☁ cloudy · still | match · not a match | |
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Pip's guess matched on ___ of 5 days.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Moss guessed: "The kite in the shop window will be red with a long tail." The kite was red with a short tail.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle: match · not a match
+2. Which part did not match? ______________

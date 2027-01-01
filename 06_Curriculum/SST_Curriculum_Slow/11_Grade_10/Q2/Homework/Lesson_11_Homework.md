@@ -1,37 +1,39 @@
-# Lesson 11 Homework: Affectively Weighted Feedback - Compare
+# Lesson 11 Homework — Mei's Robotics Team
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Mei is an invented member of a school robotics team. Her state S_t is the warmth she expects from the team at each build session (0–10 warmth scale, classroom convention C1, not a manuscript value). Use f(S) = S (classroom convention C3), so F̂_t = S_t.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Record: S_1 = 1.
+- Session 1: F = 9, coded H (the team cheers loudly when her arm design lifts the cube).
+- Session 2: F = 5, coded L (a teammate says quietly, 'it works, I suppose').
+- Session 3: F = 3, coded L (the captain remarks calmly that the code needs redoing).
 
-## 1. Recall *(1 point)*
+## Task 1 — Fixed-α rule (2 points)
 
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Run the record with α = 0.5 on every session (classroom convention C4). Show ε_t, ΔS_t and S_{t+1} for each session.
 
-## 2. The task *(2 points)*
+| t | S_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|
+| 1 | 1 | 9 | | | |
+| 2 | | 5 | | | |
+| 3 | | 3 | | | |
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 — Intensity-weighted rule (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Run the same record with α_H = 0.75 and α_L = 0.25 (classroom convention C7, not a manuscript value). Carry this rule's own state.
 
-## 3. Explain it *(1 point)*
+| t | S_t | F_t | code | ε_t | α | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 9 | H | | | | |
+| 2 | | 5 | L | | | | |
+| 3 | | 3 | L | | | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Compare (1 point)
 
-## 4. Carry forward *(1 point)*
+What is the difference between the two final states? Explain in one sentence why the intensity-weighted rule ends where it does.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 4 — Name the tension (1 point)
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In two sentences, state the tension between SST 3.2 and SST Appendix B.1/B.2 that makes two rules possible. Name both sections.

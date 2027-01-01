@@ -1,228 +1,96 @@
-# Lesson 4 Student Printout — Absence Is Not Disconfirmation
+# Lesson 4 Printout — The Circularity Trap
+**Grade 12** · Falsification and Scope · **Quarter 1** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+‘The fruit stall sold out by noon because its peaches were so popular — and we know they were popular because the stall sold out by noon.’
 
----
+What could have shown this explanation wrong? How could someone make it testable?
 
-## Today's question
+________________________________________________
 
-**Absence Is Not Disconfirmation: students distinguish a null result from a falsification?**
+________________________________________________
 
-## What I think before the lesson
+## Manuscript extracts
 
-Answer this **before** your teacher explains anything.
+- **Core 2.3:** "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting. Its role is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay."
+- **Core 3.3 (second paragraph):** "For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle."
+- **Core 5.2 (first sentence):** "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+- **circular explanation** — An explanation that infers a cause from the very outcome it then uses the cause to explain (e.g. ‘it persisted, so E(t) must have been high; E(t) was high, so it persisted’). Contrast Grade 11's *circular measure* (a measure worked out from the outcome): a circular explanation can occur even when no measure was taken.
+- **independent trace** — A record of a variable obtained without using the outcome it is meant to explain (Core 3.3 requires that "some way of tracing ... affective intensity must remain available in principle").
+- A circular explanation fits every result, so it forbids nothing. An independent trace is fixed or recorded **before** the outcome it explains.
 
-____________________________________________________________
+## The column — "Why Thoughts Linger" (Westmere Reading Circle, invented)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The column discusses six episodes from a short story about a fictional lock-keeper, Wendell Osk, and offers an explanation for each.
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Three features hold the framework out of the circle."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A null judged non-falsifying because power was inadequate.
-
-| Step | What I write |
+| | Episode and the column's explanation |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| E1 | ‘Osk's guess that the evening barge would be late kept returning all evening. It must have carried strong feeling, since a guess only keeps returning when strong feeling is behind it — and that feeling is why it returned.’ |
+| E2 | ‘On Monday morning the canal board told Osk that a missed barge would cost him a week's pay. That night his expectation that the midnight barge would be late returned again and again; the board's warning is why.’ |
+| E3 | ‘His worry that the sluice would jam stayed with him for three days, which shows how charged it was; being so charged, it stayed.’ |
+| E4 | ‘His guess about the tide table kept coming back because the table was printed in tiny type and he could never quite read it.’ |
+| E5 | ‘Osk keeps a log in the story: every quarter hour, before he looks at the river, he marks on a 0–10 line how strongly the flood-gate guess grips him. The guess lasted through six entries, all marked 7 or above; the high marks explain why it lasted.’ |
+| E6 | ‘He could not let go of the idea that the inspector would come on Friday; it mattered to him, and we know it mattered because he could not let it go.’ |
 
-Why this is a valid example:
+The column's closing line: ‘Osk's story shows that the thoughts that linger are always the charged ones.’
 
-____________________________________________________________
+## Worked example — E1
 
-## Guided practice
+1. Where does the cause come from? From the returning.
+2. What does the cause explain? The returning.
+3. Could any episode show it wrong? No — returned means strong feeling; faded means none.
+4. Repair: a record of intensity obtained without the returning and taken before it — a penalty announced before the evening, or a rating marked before each check of the canal.
 
-### Example one
+**Circular.** Repaired with an independent trace, fixed or taken before the outcome.
 
-The case: A null judged falsifying because the condition was prespecified and controls held.
+**Non-example — E2.** The warning is a separate fact, fixed before the night and known without looking at the returning. Not circular; it could have failed.
 
-What was there before: ____________________________________________________________
+## Practice
 
-What happened: ____________________________________________________________
+Criteria card: *Where does the cause come from? Is it recorded before the outcome? Does it name intensity at all?*
 
-How they relate: ____________________________________________________________
+| Episode | Circular / independent trace / not an E(t) explanation — and why | Repair (circular ones only) |
+|---|---|---|
+| E3 | | |
+| E4 | | |
+| E5 | | |
+| E6 | | |
 
-### Example two — this one is different
+## On your own — the Quenby Hall training session (invented)
 
-The case: A null treated as refuting the framework.
+A Quenby Hall assistant drafted this discussion paragraph about a Flare training session (not one of the numbered runs). The flare was dim in one half of the session and bright in the other; the stake was 1 or 10 tokens; a trace was recorded in each window.
 
-Is this an example of today's idea?    YES  /  NO
+> (i) ‘Participants whose runs reached 8 windows or more must have had E(t) above the persistence threshold throughout, and that is why their runs were so long.’ (ii) ‘The 10-token group's mean trace was 3.4 above the 1-token group's, so the stake changed the recorded intensity as intended.’ (iii) ‘Participant D09's short run shows that the stake meant little to that participant, which is why the run was short.’ (iv) ‘Runs were longer in the dim half than in the bright half because the dim flare left the colour unclear.’
 
-What is missing:
+(a) Classify each sentence (circular / independent trace / not an E(t) explanation) and give the reason.
 
-____________________________________________________________
+________________________________________________
 
-What would have to change for it to count:
+________________________________________________
 
-____________________________________________________________
+(b) Rewrite every circular sentence so that its claim about intensity rests on an independent trace. Say when the trace is taken.
 
-## My own work
+________________________________________________
 
-**Instructions.** Judge four null results for whether they falsify, given the design described.
+________________________________________________
 
-Use your own material. Do not use my examples or your teacher's.
+(c) As drafted, what would the paragraph have allowed the lab to say whatever the results had been?
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Circular or not? ‘The 10-token runs were longer because E(t) was higher — as the longer runs show.’ ____________
+2. Name an independent trace for the Flare task and say when it is recorded.
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+3. Why can ‘E(t) was high, so it persisted’ never be shown wrong if E(t) is read from persistence?
 
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A null licenses one sentence: this design did not detect it under these conditions."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 4 | Student Printout
+   ________________________________________________

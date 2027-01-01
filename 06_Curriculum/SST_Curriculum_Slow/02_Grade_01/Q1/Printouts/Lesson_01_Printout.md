@@ -1,82 +1,78 @@
-# Lesson 1 Student Printout: Two Different Guesses - Record
+# Lesson 1 Printout — A Guess Record
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. The child places cards, circles, points or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+[Picture: Bramley the Sheep and Tuft the Goat beside a wrapped present with a bow.]
 
-## Words I need today
+Adult reads: Bramley the Sheep and Tuft the Goat look at a wrapped present. Bramley says, "I think it is a ball." Tuft says, "I think it is a book." Bramley opens it. It is a book. The story stops.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: holds up a card when the adult says "Show me" — for Bramley's words, for what the story showed, and for "does the story tell us whether Bramley reads the book?"
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Kindergarten card | Grade 1 record |
+|---|---|
+| [cloud card] | **guess**: what a story character says will happen, or is there, before finding out |
+| [eye card] | **what happened**: what the story shows really happened |
+| same / different / [question card] | the mark: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
 
-## Worked example : we do this together
+**Reason frames** (say one for every card you place):
+- Guess column: "It was said before the bag opened." [Picture: a tied bag]
+- What-happened column: "The story shows ___." [Picture: an open bag]
+- Mark column: "They are the same." · "They are different." · "The story stops before we see."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Pip's mystery bag, round 1
 
-## Guided practice
+[Picture: Pip the penguin puppet holding a tied cloth bag. Second picture: the bag open, a red mitten inside; Lulu the llama saying "It's a mitten!"]
 
+| | Guess | What happened | Mark |
+|---|---|---|---|
+| Round 1 | [a sock] Pip, bag shut: "I think it's a sock." | [a red mitten] | [two different socks] not a match |
 
+Lulu's "It's a mitten!" was said after the bag opened, so it does not go in the guess column.
 
-### Example one
+## Practice — Pip's mystery bag, rounds 2 and 3
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Adult reads: the lines for each round, then the three questions: "When was it said? What does the story show? Same, different, or not shown?"
 
-### Example two : this one is different
+Child does: places the guess card, the what-happened picture and a mark card in each row, and says a reason.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| | Guess | What happened | Mark |
+|---|---|---|---|
+| Round 2 | | | |
+| Round 3 | | | |
 
-## My own work
+Cards to cut out: [Pip: "I think it's a car."] [Zara: "It's got four wheels!"] [Pip: "I think it's a spoon."] [a toy car] [a closed box — the story does not show it] [Picture: the tied bag on a high shelf, the tidy-up bell ringing]
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Benny's three paper bags
 
-### My work is complete when
+[Picture: Benny the bear with three paper bags in a row; later, bag 1 open with a pear, bag 2 open with a biscuit, and Zara walking away carrying bag 3, still closed.]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Adult reads:
+- Bag 1: Benny, bag shut: "I think it's a pear." It opens: a pear.
+- Bag 2: Benny, bag shut: "I think it's a bun." It opens: a biscuit. Lulu, after it opens: "I can smell the biscuit!"
+- Bag 3: Benny, bag shut: "I think it's a plum." Zara carries bag 3 home before anyone opens it.
 
-## Compare with a partner
+Child does: fills each row with cards, circles one mark, then tells the adult one reason.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| | Guess | What happened | Circle the mark |
+|---|---|---|---|
+| Bag 1 | | | [two socks the same] [two different socks] [closed box] |
+| Bag 2 | | | [two socks the same] [two different socks] [closed box] |
+| Bag 3 | | | [two socks the same] [two different socks] [closed box] |
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Cards to cut out: [Benny: "I think it's a pear."] [Benny: "I think it's a bun."] [Benny: "I think it's a plum."] [Lulu: "I can smell the biscuit!"] [a pear] [a biscuit] [a closed box — the story does not show it]
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads each question. Child holds up a mark card, or one finger (a guess) or two fingers (not a guess), when the adult says "Show me".
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Lulu says, "I think it's a ball," before the box opens. It is a ball.
+2. Pip says, "I think it's a hat." The box is carried away before anyone opens it.
+3. After the box opens, Zara says, "I knew it!"

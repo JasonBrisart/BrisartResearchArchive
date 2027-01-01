@@ -1,37 +1,29 @@
-# Lesson 7 Homework: Record What Happened - Integrate
+# Lesson 7 Homework — Robotics Club Demo Day
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Hillcrest Robotics Club shows its cup-stacking robot at a school demo day. Stakes key: matters a little → 1 · it matters → 2 · matters a lot → 3 · nothing said → not stated.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Two fields for three cards (3 points)
 
-## 1. Recall *(1 point)*
+| Card | Narrated text | Expected response | Stakes rating |
+|---|---|---|---|
+| a | *Aisha said: "The visitors will cheer when the robot stacks the third cup. That matters a lot to me — I wrote the code."* | | |
+| b | *Nico said: "The head teacher will ask how the sensor works. It only matters a little."* | | |
+| c | *Carla wrote on Friday: "On Monday the judges will spend more than 3 minutes at our table."* | | |
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — Find two faults (2 points)
 
-## 2. The task *(2 points)*
+A classmate recorded card c like this:
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Field | Entry |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Expected response | the judges will love it |
+| Stakes rating | 3 |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Name the fault in each field.
 
+Expected response: ____________________________________________
+
+Stakes rating: ____________________________________________

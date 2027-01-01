@@ -1,228 +1,77 @@
-# Session 5 Student Printout — Capturing Sim(t)
+# Session 5 Printout — Confabulation and Prespecification
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+What could make a report of an earlier expectation fit the outcome? List as many reasons as you can.
 
----
+______________________________________________________________
 
-## Today's question
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-**Capturing Sim(t): students build a contamination-resistant elicitation protocol?**
+## Key idea
 
-## What I think before the session
+- **confabulation** (course methods term, not a manuscript term) — constructing or revising a report of an earlier expectation after the outcome is known, so the report fits the outcome.
+- **prespecification** — recording, before the data exist, what will be measured, when, how it will be scored and what counts as a match.
+- **sealed record** — a response recorded and stored before the outcome occurs, with a time stamp, and not editable afterwards.
 
-Answer this **before** your teacher explains anything.
+Capture failures so far: (1) leading prompt · (2) unscoreable content · **(3) retrospective reconstruction**.
 
-My first answer to today's question:
+Timeline: *expectation formed → record made → outcome occurs → record stored/locked → coding.* The question is not *how long after*, but *before or after* the outcome.
 
-____________________________________________________________
+## Hollin Street queue study (invented; Dr Anouk Teller)
 
-____________________________________________________________
+40 participants joining a café queue each gave an expectation of how long they would wait, in three bands: under 5 minutes, 5–10 minutes, over 10 minutes. The actual wait came from the till's time stamps. On the first morning (24 participants) the recording tablet was not ready, so each participant was asked after being served: "When you joined the queue, how long did you expect to wait?" On the second morning (16 participants) each participant tapped a band on the tablet when joining the queue; the tablet stored the answer with a time stamp and no edit function.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Report type | Reports | Matched the actual wait |
+|---|---|---|
+| After the outcome (morning 1) | 24 | 19 |
+| Sealed before the outcome (morning 2) | 16 | 7 |
 
-Why:
+## Worked example
 
-____________________________________________________________
+| Step | Working | Result |
+|---|---|---|
+| After-the-fact match rate | 19 ÷ 24 | 79.2% |
+| Sealed match rate | 7 ÷ 16 | 43.8% |
+| Gap | 79.2 − 43.8 | 35.4 percentage points |
+| Usable prespecified records | 16 ÷ 40 | 40% |
 
-## Words I need today
+Bounded conclusion: "In these invented data, after-the-fact reports matched the outcome far more often than sealed reports (79.2% against 43.8%). This is what outcome-shaped reporting would produce, but because the two report types were collected on different mornings, the design cannot separate timing from anything else that differed between the mornings. Only the 16 sealed reports can serve as prespecified records of the expectation."
 
-**confabulation** — constructing the expectation after the outcome.
+**Non-example.** "Ask people within two seconds of being served — memory can't have changed." Still after the outcome.
 
-My own example: ____________________________________________________________
+## Practice — a sealed-record procedure for Dr Teller's next study
 
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Content plus prespecification. Either missing and it is not a framework claim."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A protocol with the exact prompt written in quotation marks.
-
-| Step | What I write |
+| Part | Your procedure |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| What is recorded | |
+| When | |
+| How it is stored | |
+| Who can see it, and when | |
+| What if the participant wants to change it | |
+| What if no record is made | |
 
-Why this is a valid example:
+How would you stop a difference between mornings from explaining a gap? ______________________
 
-____________________________________________________________
+## On your own
 
-## Guided practice
-
-### Example one
-
-The case: An unscoreable worked example included.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A protocol stating that participants will be asked what they expected.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the full protocol with verbatim prompt, timing, scoring, and three worked examples.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Procedure | Sealed? Why? | Smallest repair (if not sealed) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| R1 | The participant writes the expectation on a card, puts it in an envelope, signs across the flap and writes the clock time on it before the outcome; envelopes are opened only at coding. | | |
+| R2 | The participant types the expectation into a phone note and shows it to the researcher at the end of the session. | | |
+| R3 | A researcher writes down the spoken expectation in a notebook before the outcome, then types the notebook into a spreadsheet that evening, after seeing all the outcomes. | | |
+| R4 | A tablet records the spoken expectation as audio with a time stamp, has no edit function, and is used before the outcome. | | |
+| R5 | Two seconds after the outcome, the participant is asked what they had expected. | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Two things a sealed record still does not fix:
+1. ______________________________________________
+2. ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The unscoreable example forces you to confront unusable data."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 5 | Student Printout
+1. A study reports 15 of 20 after-the-fact reports and 6 of 20 sealed reports matching the outcome. Compute both rates and the gap.
+2. Is a report typed into an editable document before the outcome a sealed record? Why?
+3. Name the capture failure introduced today.

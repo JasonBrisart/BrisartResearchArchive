@@ -1,81 +1,45 @@
-# Lesson 3 Activity Sheet — Finish It
+# Lesson 3 Printout — Clues Right Now
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out cards F, G, H and the ear card. Have the thought-bubble card ready.
+2. **Opening problem** (Show): Bumble jingles the bell behind the screen; Pip taps the bell card.
+3. **Key idea** (say it): a clue is something you can see, hear or touch right now that helps you guess. A clue is not finding out — the thing is still hidden.
+4. **Worked example:** the jingle → bell. **Non-example:** silence → no clue; Pip shrugs.
+5. **Practice:** the crinkle → paper bag, with the frame "Pip heard a ___. So Pip guesses the ___."
+6. **On your own:** one sound per child (rice shaker, bell, silence, paper bag, in that order).
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Cards to cut out
 
-Finish It?
+**Card F — bell.** A small brass hand bell with a wooden handle.
 
-## Before we start — ask this
+**Card G — paper bag.** A brown paper bag, folded over at the top.
 
-"What did we say at the end last time?" (The answer was: Your guesses are already in there, even when nobody asks.)
+**Card H — rice shaker.** A clear plastic bottle with a little rice in the bottom and the lid on.
 
-Draw what they say:
+**Ear card.** A large drawing of an ear with three curved sound lines coming towards it.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Pointing space
 
-## Our word today
+| Pip's guess (tap one card) | The clue (tap the ear card, or the "no clue" space) |
+|---|---|
+| Card F · Card G · Card H | Ear card · No-clue space (an ear with a closed door in front of it and no sound lines) |
 
-**guess** — saying what you think happens next.
+## Exit ticket (adult asks, child points)
 
-Ask for one example. Draw it:
+1. Bumble jingles behind the screen. Which card does Pip guess? What was the clue?
+2. Bumble makes no sound. Was there a clue?
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Do this together
-
-Today in class: circle game: each child offers a phrase the others finish.
-
-At home, do the same thing once, with something you have at home.
-
-Draw what happened:
-
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your guesses come from things that already happened to you."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 3 | Activity Sheet
+| Child | Sound | Card tapped for Pip | Clue shown or said |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |

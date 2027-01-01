@@ -1,214 +1,83 @@
-# Lesson 23 Student Printout — Is That What This Is For
+# Lesson 23 Printout — Claims The Distinction Cannot Carry
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Three invented items:
 
----
+1. Advert: *"ThoughtTimer — the app that times how long your thoughts last and tells you which ones are true."*
+2. Poster: *"A worry that keeps coming back is a warning worth trusting."*
+3. Headline: *"Scientists prove lasting hunches are wrong."*
 
-## Today's question
+Which of these, if any, does this year's argument support? ______ Why? ______________________
 
-**Is That What This Is For: students reject applications outside the model's scope?**
+## Key idea
 
-## What I think before the lesson
+A **scope limit** is something a manuscript says the framework does not explain or do (for example Core 5.4).
 
-Answer this **before** your teacher explains anything.
+Extracts you may quote:
+- TFL is a "local mechanistic framework describing short-timescale recursive integration" (Core 5.4).
+- "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." (Core 5.4)
+- Introspective report "cannot bear the full interpretive weight of the model on its own" (Core 5.2).
+- "Affective intensity functions exclusively as a persistence condition." (Core 2.3)
+- E(t) "does not contribute representational content to the integrated state and does not alter integration weighting" (Core 2.3).
 
-My first answer to today's question:
+The year's conclusion: how long a simulation persisted is not, by itself, evidence that it was accurate. It does **not** say lasting means wrong. The course uses invented records only and never applies the idea to real people.
 
-____________________________________________________________
+**The four checks**
+- **A. Distinction** — does it treat how long something lasted as evidence of true (or false)?
+- **B. Scope limit** — which Core 5.4 limit does it cross? Quote it.
+- **C. Report** — does it rely on people reporting their own thoughts? (Core 5.2)
+- **D. Course rule** — does it apply the idea to real people's thoughts?
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Fully worked — ThoughtTimer.**
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Saying it aloud is different from writing it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A claim about the next ten seconds, sorted inside.
-
-| Step | What I write |
+| Check | Finding |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A | "Tells you which ones are true" from "how long your thoughts last": the lasting → true step. E(t) governs carry-over and adds no content (Core 2.3). |
+| B | An app timing thoughts over minutes or hours is not a "local mechanistic framework describing short-timescale recursive integration" (Core 5.4); telling people which thoughts to believe is a behavioral intervention, and the Core prescribes none (Core 5.4). |
+| C | It can only time what users say; report "cannot bear the full interpretive weight of the model on its own" (Core 5.2). |
+| D | It is about real people's thoughts. We evaluate the advert; nobody uses it. |
 
-Why this is a valid example:
+Bounded rewrite: *In invented records studied with TFL's Core Edition, how long a simulation persisted was not, by itself, evidence of whether it was accurate. Nothing in the Core supports an app that judges anyone's thoughts.*
 
-____________________________________________________________
+**Partly completed — the poster.**
 
-## Guided practice
+| Check | Finding |
+|---|---|
+| A | The poster treats ______________ as a sign that ______________. Core 2.3 says E(t) ______________. |
+| B | Core 5.4 says "______________" (Core 5.4). The poster gives advice about ______________. |
+| C | It depends on people reporting ______________; Core 5.2 says report ______________. |
+| D | It is about real people's ______________, so the course ______________. |
 
-### Example one
+## Practice
 
-The case: A claim about personality development, sorted outside.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim about identity sorted inside because it involves expectation.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
+Bounded rewrite of the poster: *Whether ______________ is not, by itself, ______________.*
 
 ____________________________________________________________
 
-What would have to change for it to count:
+## On your own
 
-____________________________________________________________
+**The headline** — *"Scientists prove lasting hunches are wrong."*
 
-## My own work
+| Check | Finding |
+|---|---|
+| A | |
+| B | |
+| C | |
+| D | |
 
-**Instructions.** Sort ten claims into inside and outside, and justify one rejection.
+The overclaim: ____________________________________________________________
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Bounded rewrite: ____________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+An invented magazine says: *"Puzzle Monthly tip: if your hunch about the answer stays with you for a whole minute, it's the right answer."*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A model that claims everything predicts nothing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 23 | Student Printout
+1. Which part goes beyond the year's distinction? ______________________
+2. Name one scope limit it crosses, with its section. ______________________

@@ -1,228 +1,94 @@
-# Session 8 Student Printout — Measuring Intensity
+# Session 8 Printout — An E(t) Indicator Without Circularity
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Calder Ridge team's Instrument A gave r = .74 between "How intense was your expectation?" and "How often did it come back?" (n = 40, invented). If intensity had no effect at all on persistence, what value of r could this instrument still produce? Write your answer before the lecture.
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**Measuring Intensity: students build an E(t) instrument that avoids circularity?**
+Core 4.1 predicts that "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations." A test of that prediction needs an intensity record and a persistence record that could disagree.
 
-## What I think before the session
+- **circular operationalisation** — an operation for one construct that uses the outcome it is supposed to predict, so the predicted relation holds by construction.
+- **independent measure** — a measure recorded by a different operation and at a different time from the outcome it is related to.
 
-Answer this **before** your teacher explains anything.
+**Four-question instrument check (classroom tool)**
 
-My first answer to today's question:
+| Check | Question | Fails when |
+|---|---|---|
+| 1 Timing | Is the intensity record fixed before the outcome it will be related to? | it is taken after some or all of the probes |
+| 2 Source | Is it produced by a different operation, and by someone who has not seen the outcome? | the same judgement, sheet or person produces both records |
+| 3 Construction | Does the outcome enter the intensity score's formula? | persistence or recurrence is used to compute the score |
+| 4 Role | Is intensity used only as a condition on persistence? | it is added into a content or "current state" score |
 
-____________________________________________________________
+**Source tension 1 — the two Core 2.1 tables**
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Report of content is not report of mechanism. But report is slow."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An instrument rating intensity before the outcome is known.
-
-| Step | What I write |
+| Where | What it says |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Core 2.1, variable table, `E(t)` row, Role column | "Persistence control only — not an integration input" |
+| Core 2.1, second table, Integrated current state row | "The current state reflects the best available integration of input, memory, simulation, and affect." |
+| Core 2.3 | "Affective intensity functions exclusively as a persistence condition." |
+| Core 2.5 | `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` — "Affective state is deliberately absent from this relation." |
 
-Why this is a valid example:
+Course rule: build to the declared relation (Core 2.5) and disclose the tension.
 
-____________________________________________________________
+**Conventions box**
+- E-rating: "Intensity rated at encoding on a 1–7 scale (study convention), recorded before any probe by someone other than the probe coder."
+- Probes every 30 seconds — a study convention.
 
-## Guided practice
+## The Calder Ridge pilot (invented)
 
-### Example one
+Wrenfield Perception Lab (director Dr Ilse Marrow). Participants C-01 to C-40 each watch 12 clips of a hill-road junction, each stopping just before an ambiguous moment, and give a sealed one-sentence expectation at the grey screen. On 6 clips a stake is attached (5 points lost if the expectation is wrong); 6 clips carry no stake. After each clip: 8 probes, one every 30 seconds; a coder marks each probe M, P or N against the sealed expectation.
 
-The case: An alternative explanation citing shared method variance.
+| Instrument | What is recorded, when, by whom |
+|---|---|
+| A | End of session, one sheet per clip: "How intense was your expectation? (1–7)" and "How often did it come back? (never / once / several times / constantly)". Pilot r between the two lines = .74. |
+| B | At the grey screen, after the sealed expectation and before any probe: intensity rating 1–7, recorded by a research assistant who never codes probes. Pupil index over the 4 seconds after the expectation (a study convention), processed by script before any probe is coded. |
+| C | E score = number of probes (0–8) coded M. |
+| D | "Current state score" = content score (0–3, how specific the expectation was) + intensity score (1–7 encoding rating), entered as F(t) for the clip. |
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+Instrument A: 1 Timing — fails (rated after all probes). 2 Source — fails (one sheet, one sitting). 3 Construction — passes narrowly. 4 Role — passes. Conclusion: an r of .74 could come from one end-of-session impression driving both lines, so it is not evidence for Core 4.1. Repair: rating at the grey screen, a separate recorder, recurrence from coded probes only.
 
-How they relate: ____________________________________________________________
+Non-example — Instrument D: passes 1–3, fails 4. It follows the second Core 2.1 table against Core 2.3 and 2.5.
 
-### Example two — this one is different
+## Practice — Instrument B
 
-The case: An instrument asserted clean without the audit being run.
+| Check | Pass or fail | The feature of Instrument B that decides it |
+|---|---|---|
+| 1 Timing | | |
+| 2 Source | | |
+| 3 Construction | | |
+| 4 Role | | |
 
-Is this an example of today's idea?    YES  /  NO
+Sentence frame: "Instrument B lets the Core 4.1 persistence prediction fail because …"
 
-What is missing:
+What passing the four checks does **not** show: ______________________________
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+(a) Run Instrument C through the four checks.
 
-____________________________________________________________
+| Check | Pass or fail | Reason |
+|---|---|---|
+| 1 Timing | | |
+| 2 Source | | |
+| 3 Construction | | |
+| 4 Role | | |
 
-## My own work
+(b) What correlation must C give with a probe-coded persistence run, and why?
 
-**Instructions.** Build the instrument and run the three-question self-audit.
+(c) Rewrite Instrument A in no more than four lines so it passes all four checks and keeps a self-rating.
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) Write a one-sentence tension 1 disclosure for a methods section that uses Instrument B.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A student who cannot produce one has built the circle in."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 8 | Student Printout
+1. Which of the four checks does Instrument C fail?
+2. Copy the Core sentence that Instrument D contradicts.
+3. A lab takes intensity at encoding, but the person who records it also codes the probes and has the ratings in front of them. Which check fails, and what is the repair?

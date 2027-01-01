@@ -1,228 +1,75 @@
-# Lesson 15 Student Printout — Rivals From Elsewhere
+# Lesson 15 Printout — Which Explanation Here?
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A bus arrived 20 minutes late. Three possible causes: roadworks on the route, a driver change at the depot, heavy rain. Today there were no roadworks and no rain, and the driver change took the usual 2 minutes.
+Which cause explains *this* lateness? What can you say about buses in general?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Rivals From Elsewhere: students find competing accounts outside the supplied three?**
+> "Wherever these phenomena are fully explained by uncertainty alone, by arousal alone, or by habit alone, the loop architecture is not the operative explanation in that instance." (Exploratory 3.7)
 
-## What I think before the lesson
+**Operative explanation:** the account that, in one particular instance, fully explains what happened.
 
-Answer this **before** your teacher explains anything.
+**Verdict rule** (course rule). Compare the observed outputs (target recurred? side card recurred?) with all four rule cards.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Entering the cell costs something. Say what."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An outside account with a stated divergence.
-
-| Step | What I write |
+| Cards whose outputs match the observation | Verdict |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| exactly one rival's card (and not TFL's) | that rival is the operative explanation |
+| only TFL's card | none of the three alone |
+| two or more cards (including TFL with a rival) | not decidable |
+| no card | none of the four cards fits |
 
-Why this is a valid example:
+"None of the three alone" does **not** mean TFL is the operative explanation.
 
-____________________________________________________________
+**Rule cards** (Convention 8): TFL — target recurs if E ≥ 4; side never. Uncertainty-only — target recurs if blur ≥ 5; side never. Arousal-only — if E ≥ 4 target **and** side recur; if E < 4 neither. Habit-based — target recurs if written in 3 or more earlier rounds; side never. Convention 3: 1 point → E = 2; 5 points → E = 7.
 
-## Guided practice
+**Episodes (Calder Street open-play sessions, invented).** Chosen to show one of each kind of verdict: teaching cases, not a sample.
 
-### Example one
+| Code | Stake (E) | Blur | Earlier writes of the target | Target recurred? (run) | Side card recurred? |
+|---|---|---|---|---|---|
+| L18 | 1 (E = 2) | 8 | 0 | yes (run 3) | no |
+| L19 | 5 (E = 7) | 8 | 5 | yes (run 2) | no |
+| L22 | 5 (E = 7) | 2 | 0 | yes (run 3) | yes (3 rounds) |
+| L04 | 5 (E = 7) | 2 | 0 | yes (run 3) | no |
+| L13 | 1 (E = 2) | 2 | 6 | yes (run 2) | no |
+| L20 | 1 (E = 2) | 2 | 0 | no (run 0) | yes (2 rounds) |
 
-The case: An outside account found to make no distinguishable prediction.
+## Worked example
 
-What was there before: ____________________________________________________________
+**L18.** Observed Y/N. TFL N/N ✗ · uncertainty-only Y/N ✓ · arousal-only N/N ✗ · habit-based N/N ✗. Exactly one rival matches → **operative explanation: uncertainty-only.** Deciding column: blur.
 
-What happened: ____________________________________________________________
+**Not valid — L19:** *High stake, target recurred, side card did not, exactly what the TFL card predicts, so TFL is the operative explanation.* Running all four: TFL ✓, uncertainty-only ✓, arousal-only ✗, habit-based ✓ → **not decidable.**
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+| Code | Observed | TFL | Uncertainty-only | Arousal-only | Habit-based | Cards that match | Verdict | Deciding column |
+|---|---|---|---|---|---|---|---|---|
+| L22 | | | | | | | | |
+| L04 | | | | | | | | |
 
-The case: An outside account presented with no divergence attempted.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+| Code | Observed | TFL | Uncertainty-only | Arousal-only | Habit-based | Cards that match | Verdict | Deciding column |
+|---|---|---|---|---|---|---|---|---|
+| L13 | | | | | | | | |
+| L20 | | | | | | | | |
 
-What is missing:
+L04's verdict — what it shows:
 
-____________________________________________________________
+______________________________________________
 
-What would have to change for it to count:
+What it does not show:
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Identify two outside accounts and state where each diverges from TFL.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The real competition is bigger than three."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 15 | Student Printout
+Episode: low stake (E = 2), blur 8, 4 earlier writes; target recurred; side card did not.
+1. Which cards match? ______________________________
+2. Verdict: ______________________________

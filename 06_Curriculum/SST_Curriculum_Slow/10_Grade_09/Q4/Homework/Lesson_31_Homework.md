@@ -1,37 +1,35 @@
-# Lesson 31 Homework: Repeated Congruence and Proposed Stabilization - Integrate
+# Lesson 31 Homework — Targeted Reteach: The Talent-Show Compère
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Invented case. Orrin is the new compère at the Wexcombe talent-show evenings. The stage manager codes the audience's response on the feedback scale −3 to +3. Conventions: the scale, f(S) = S and α = 0.5 are classroom conventions, not manuscript values.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Do all four tasks. If your practice-paper error sort also showed M1, M2, M4 or M7, do the matching routine in the Reteaching routines as well (not scored).
 
-## 1. Recall *(1 point)*
+## Task 1 — Dash, not zero (1 point)
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Orrin's errors for four evenings of the spring season are ε = 1, —, −1, 3. The stage manager's sheet for evening 2 was lost. Find the mean of the available errors and show the division you used.
 
-## 2. The task *(2 points)*
+## Task 2 — Find the source (1 point)
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Three items appear in your notes: α = 0.5; the −3 to +3 scale; ε_t = F_t − F̂_t. Which of them is written in the manuscript, and where? Label the others.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 — Same numbers, different story (2 points)
 
-## 3. Explain it *(1 point)*
+Here is the B.2 table for Orrin's first three evenings of the autumn season. Before evening 1 he told the stage manager he expected a fairly warm audience, coded +1, so S_1 = 1. Conventions as above.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 3 | 2 | 1 | 2 |
+| 2 | 2 | 2 | 3 | 1 | 0.5 | 2.5 |
+| 3 | 2.5 | 2.5 | 1 | −1.5 | −0.75 | 1.75 |
 
-## 4. Carry forward *(1 point)*
+The same table is now relabelled, unchanged, as a village shop's forecast of how many loaves to stock, adjusted each day by the same rule. You do not need to recompute it.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+(a) What does the fit of the rule to Orrin's record show?
+(b) What does it not show, and why does the shop example make this clear?
 
-## How this is marked
+## Task 4 — Status ladder (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A classmate writes: ‘The manuscript cites studies by Skottnik et al., 2021, so its claims are checked.’ Correct the sentence, using one section of SST.

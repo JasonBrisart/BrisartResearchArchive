@@ -1,228 +1,37 @@
-# Lesson 32 Student Printout — Final Assessment
+# Lesson 32 Printout — Final Assessment: Cover Sheet
+**Grade 12** · Falsification and Scope · **Quarter 4** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+Staple this sheet to the front of the final paper.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## How the paper works
 
----
+- **50 points, 50 minutes, nine items.** About a minute a point. Every case is new.
+- Every convention, course tool, passage and dataset an item needs is printed on the paper. No notes.
+- Each item shows its points. Set separate elements out separately, and show the line every number comes from.
+- Name the section (Core or Exploratory, with its number) for every source claim, and label every number that is a classroom convention.
+- No marks are given for agreeing with TFL or for a prediction coming out right. A well-argued disagreement can earn full marks.
 
-## Today's question
+## Pacing guide
 
-**Final Assessment: students demonstrate the year's outcomes on a gated paper?**
+| By minute | Aim to have finished | Points so far |
+|---|---|---|
+| 7 | Item 1, and begun Item 2 | 5 |
+| 18 | Item 3 | 17 |
+| 27 | Item 5 | 27 |
+| 38 | Item 7 | 36 |
+| 44 | Item 8 — start Item 9 | 44 |
+| 50 | Item 9; pens down | 50 |
 
-## What I think before the lesson
+## End-of-paper check
 
-Answer this **before** your teacher explains anything.
+- [ ] Every calculation shows its working.
+- [ ] Every verdict uses the C7 words — *condition met*, *condition not met* or *test not entered* — with its numbers.
+- [ ] Every licensed claim stays within C9: a rung-1 finding; the framework's prediction only in the two verdict forms; a rival only where the design contained its discriminating condition.
+- [ ] Every quotation has its section.
+- [ ] Every scope ruling names its Core 5.4 or Core 3.4 item and labels any Exploratory-only claim as "the Exploratory Edition claims …".
 
-My first answer to today's question:
+## Questions during the paper
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now you know whether the gates would pass."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A paper with both gates satisfied.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A gate A answer naming a possible observation with controls.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A paper with high total score and one gate unattempted.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The gated final: falsification, scope, the exclusion set, and the advocacy order rule.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next: whether this framework is worth believing, and how anybody would find out."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 32 | Student Printout
+Raise your hand. The supervisor answers only questions about the wording of an item.

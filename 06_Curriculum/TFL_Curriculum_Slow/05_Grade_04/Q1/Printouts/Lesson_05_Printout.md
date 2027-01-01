@@ -1,214 +1,69 @@
-# Lesson 5 Student Printout — Inheritance In A Story
+# Lesson 5 Printout — Handed On Or Brought Back
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*Sami is flying his red kite on Fernhill Common, near the big oak. A moment ago the kite dipped towards the oak. Now it dips towards the oak again, and Sami remembers that last spring his kite got stuck in that same oak for a whole afternoon.*
 
----
+Two things are about the oak. When did each one happen?
 
-## Today's question
+1. ______________________________ 2. ______________________________
 
-**Inheritance In A Story: students find carry-forward in a narrative text?**
+## Key idea
 
-## What I think before the lesson
+- **brought back:** something from longer ago that the character remembers now; it goes in the Remembers column.
+- **Handed on** is only from the moment just before.
+- Do not sort by what a card is about. Sort by **when**: find the time clue.
+- "a moment ago", "just now", "the moment before" → **Handed on**.
+- "last Saturday", "last spring", "in May", "two summers ago" → **brought back** (Remembers).
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+| Card | Time clue | Where it goes |
+|---|---|---|
+| 1. The kite dipped towards the oak a moment ago. | "a moment ago" | Handed on |
+| 2. Last spring his kite got stuck in the big oak for a whole afternoon. | "last spring" | brought back (Remembers) |
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 2 | the kite dipped towards the oak | the kite dips towards the oak again | last spring his kite got stuck in the big oak | it will get stuck again unless he pulls it away | Dipping at the oak again — pull left before it gets stuck like last spring. |
 
-____________________________________________________________
+**Not this:** card 2 in Handed on "because the oak is right there". The card is about last spring, so it is brought back.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Practice
 
-Why:
+| Card | Time clue | Handed on or Remembers? |
+|---|---|---|
+| 3. Last Saturday the string snapped in a gust. | | |
+| 4. The string went slack just now when he stepped forward. | | |
+| 5. The tail spun round twice in the moment before. | | |
 
-____________________________________________________________
+Frame: "Card ___ goes in ___ because the time clue '___' points to ___."
 
-## Words I need today
+## On your own
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Card | Time clue | Handed on or Remembers? |
+|---|---|---|
+| 6. At kite club in May, the leader said: "Let out string when it dips." | | |
+| 7. The wind swung round to blow from the river a moment ago. | | |
+| 8. Two summers ago he won the red kite in a colouring contest at the library. | | |
 
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Carrying forward is automatic. You noticed it because you did it on purpose."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A character's fear from scene one constraining scene two.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An unresolved question carried across a chapter break.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A plot summary offered instead of an inheritance trace.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Trace one character across four moments using the inheritance column.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Justify one card in a full sentence: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Writers do this on purpose. Now you can see it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
+1. "A second ago the kite's tail caught on Sami's sleeve." Handed on or brought back? ______ Which word tells you? ______
+2. "Last summer the same tail tore on a fence." Handed on or brought back? ______ Which word tells you? ______
 
 ---
 
-TFL Curriculum | Grade 4 | Lesson 5 | Student Printout
+**Card page** (cut out one set per pair)
+
+| | |
+|---|---|
+| 4. The string went slack just now when he stepped forward. | 1. The kite dipped towards the oak a moment ago. |
+| 2. Last spring his kite got stuck in the big oak for a whole afternoon. | 7. The wind swung round to blow from the river a moment ago. |
+| 6. At kite club in May, the leader said: "Let out string when it dips." | 3. Last Saturday the string snapped in a gust. |
+| 5. The tail spun round twice in the moment before. | 8. Two summers ago he won the red kite in a colouring contest at the library. |

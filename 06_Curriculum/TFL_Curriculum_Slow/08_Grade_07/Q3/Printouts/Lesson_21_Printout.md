@@ -1,214 +1,103 @@
-# Lesson 21 Student Printout — Closing The Log
+# Lesson 21 Printout — Where Mismatch Matters
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Jonah writes: *'TFL says whether a simulation is right has nothing to do with what happens to it.'*
 
----
+The Core 2.1 second table, Predictive simulation row:
 
-## Today's question
+> "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely." (Core 2.1)
 
-**Closing The Log: students complete and total their prediction log?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
+Does this row agree with Jonah, disagree, or talk about a different thing? Why?
 
 ____________________________________________________________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Mismatch** is incoming input that does not fit the active Sim(t) while that simulation is still active.
 
-Why:
+- Core 3.1 names "the degree of alignment or mismatch between simulation and incoming input" (Core 3.1) as something that changes across windows.
+- E(t) still decides carry-over and adds no content: "Affective intensity functions exclusively as a persistence condition." (Core 2.3)
+- Mismatch is about the input **during** the run. Accuracy is about the **outcome record**. They are different findings.
+- "More likely" is not "always". Our run-counting rule leaves mismatch out; Grade 8 studies what contradiction does.
 
-____________________________________________________________
+Mark each window: **fits** (agrees with the Sim(t)) · **mismatch** (does not fit) · **no bearing** (says nothing either way).
 
-## Words I need today
+Conventions (classroom conventions, not manuscript values):
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ.
+- A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active.
+- Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. Cannot be judged: the entry fails the identifiability rule, or there is no outcome record.
 
-**theta_persistence** — the persistence threshold required for carry-over.
+## Worked example
 
-My own example: ____________________________________________________________
+**Fully worked — Nell at Fernmouth Lock.** Sim(t): 'the next barge will come from upstream'.
 
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Persistence just means it carried into the next cycle."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A closed log with twenty-two entries, sixteen surviving audit.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A rebuilt matrix with all four cells populated.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A log closed with six entries, discovered too late.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Final log audit, totals computed, and the four-box matrix rebuilt on the full set.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Window | E(t) | Input in this window | Mark |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 8 | ripples on the water moving down from the upstream bend | fits |
+| 2 | 8 | an engine note from beyond the upstream bend | fits |
+| 3 | 7 | still water, no sound | no bearing |
+| 4 | 7 | a horn from downstream | mismatch |
+| 5 | 6 | the horn again from downstream, closer | mismatch |
+| 6 | 6 | mist over both reaches; nothing seen or heard | no bearing |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+The record ends at window 6 with the simulation still active. E(t) stayed at or above 5 in the mismatch windows, and nothing replaced the simulation, so it was carried through them.
+Outcome record: at 10:40 the barge *Marigold* arrived from upstream; the horn was a dredger passing the lock mouth. → **accurate**. Two mismatch windows, and still accurate.
 
-____________________________________________________________
+**Partly completed — Otto on the Gull Island ferry.** Sim(t): 'the ferry will tie up at the west berth'.
 
-____________________________________________________________
+*In window ___ the input ___ the simulation, so it is ___.*
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Window | E(t) | Input in this window | Mark |
+|---|---|---|---|
+| 1 | 9 | the harbour radio says 'west berth clear' | fits |
+| 2 | 8 | the west berth light shows green | |
+| 3 | 8 | gulls on the ferry rail | |
+| 4 | 7 | a crewman on the west berth waves the ferry in | |
+| 5 | 6 | the engine note drops as the ferry slows | |
 
-____________________________________________________________
+Outcome record: a fishing boat broke down at the west berth after the record ended; the harbour master sent the ferry to the east berth, where it tied up.
 
-### My work is complete when
+Accuracy: ______________ Mismatch windows: ______________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## Practice
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
+What does Otto's record show about fit and accuracy?
 
 ____________________________________________________________
 
-## What my work showed
+## On your own
 
-My evidence showed:
+**Felix at the Junior Chess Club.** Sim(t): 'my opponent will move her knight to f6'. θ = 5.
 
-____________________________________________________________
+| Window | E(t) | Input in this window | Mark |
+|---|---|---|---|
+| 1 | 7 | she looks at her knight | |
+| 2 | 7 | she lifts her hand towards her bishop | |
+| 3 | 6 | she pauses, hands in her lap | |
+| 4 | 5 | she lifts her hand towards her bishop again | |
 
-The pattern I found was:
+The record covers windows 1–4. Outcome record: she moved her bishop to g7.
 
-____________________________________________________________
+1. Mark each window in the table.
+2. Was the simulation still active in window 4? Use the run-counting rule. ______________________________
+3. Accuracy label: ______________
+4. Why are the mismatch marks and the accuracy label two different findings?
 
-One result that did not fit was:
+   ____________________________________________________________
+5. Revise Jonah's sentence so it says exactly what the Core says. Use Core 2.1 and Core 2.3 with their sections.
 
-____________________________________________________________
+   ____________________________________________________________
 
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ____________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Priya at the Saturday market. Sim(t): 'the delivery van will come round from the side street'.
+Window 1: engine noise from the side street. Window 2: a van horn from the main road. Window 3: a customer asks the price of brie.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is a real dataset that you collected properly."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 21 | Student Printout
+1. Marks: window 1 ______ window 2 ______ window 3 ______
+2. True or false: *Window 2 shows the simulation was inaccurate.* ______ because ______________________

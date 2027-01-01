@@ -1,214 +1,75 @@
-# Lesson 5 Student Printout — Right Now, Just Now
+# Lesson 5 Printout — Two Places, One Event
+**Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+It is Thursday evening in the Brookfield Primary School hall: the show night of the school play, "The Lost Lantern". In Act 2 an actor walks on holding a lantern. Sam, who is 9, is in the backstage crew, standing in the wing at the side of the stage. Ava, who is 9, is in the front row. Kayla is in the back row.
 
----
+The hall plan:
 
-## Today's question
+| | | |
+|---|---|---|
+| | STAGE (actor in the middle) | **S** = Sam, in the wing |
+| | ~ ~ ~ curtain edge ~ ~ ~ | |
+| | front row: **A** = Ava | |
+| | (rows of seats) | |
+| | back row: **K** = Kayla | |
 
-**Right Now, Just Now: students reconstruct a moment seconds after it happens?**
+When the actor stops in the middle of the stage, who can see her hands from the side, close up? Who sees only the front of the stage? Point on the plan.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- Where someone is changes what they can **notice**. Then the first line that differs is **line 2**.
+- Each person brings back what helps with what *they* noticed, so line 3 often differs too, and then lines 4 and 5.
+- A different place makes a different moment **only if** it lets the person take in something different.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+As the actor stops, the handle of the lantern prop cracks in her hand. Sam sees the crack. He remembers that the spare lantern is on the props table backstage. He expects the lantern to fall. "Get the spare lantern ready!" he thinks. From the front row, Ava sees only the curtain wobble and the actor stop still. She remembers that in Act 1 the same actor tripped on purpose and everyone laughed. She expects a funny bit. "Something silly is about to happen," she thinks.
 
-____________________________________________________________
+| Line | Sam (backstage wing) | Ava (front row) | Same or different? | Arrows |
+|---|---|---|---|---|
+| 1 Who and when | Sam, Thursday evening show, Act 2, when the actor stops | Ava, same instant | same instant | |
+| 2 Noticed | the lantern handle cracking in the actor's hand | the curtain wobbling and the actor stopping still | **different** (first difference) | start here ↓ |
+| 3 Remembered | the spare lantern is on the props table backstage | in Act 1 the actor tripped on purpose and everyone laughed | different | ↓ |
+| 4 Expected | the lantern will fall | a funny bit | different | ↓ |
+| 5 Right now | "Get the spare lantern ready!" | "Something silly is about to happen." | different | ↓ |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not a two-places difference:** Kayla, in the back row, also sees the curtain wobble and the actor stop. Her line 2 is the same as Ava's, so her moment is the same as Ava's.
 
-Why:
+## Practice
 
-____________________________________________________________
+At 10:00 on a Saturday, Crumb & Co. is busy. Mr Okafor is at the back, by the oven. He sees a thin line of smoke curling out of the edge of the oven door. He remembers that the door seal has been leaking smoke all week. He expects more smoke unless he lets air in. "Seal's leaking again — open the back window," he thinks. Kenji is at the front counter. He cannot see the oven. He sees a customer wrinkle her nose and look towards the back. He remembers that customers wrinkle their noses when the cheese bread comes out, because it smells so strong. He expects her to ask about the cheese bread. "She smells the cheese bread — I'll offer her a piece," he thinks.
 
-## Words I need today
+| Line | Mr Okafor (by the oven) | Kenji (at the counter) | Same or different? | Arrows |
+|---|---|---|---|---|
+| 1 Who and when | | | | |
+| 2 Noticed (What can each one see from where they are?) | | | | |
+| 3 Remembered (What memory helps with *that*?) | | | | |
+| 4 Expected | | | | |
+| 5 Right now | | | | |
 
-**right now** — everything combined into the moment you are actually having.
+Where they stood changed what each noticed: ___________ and ___________. So each remembered ___________ and ___________, and expected ___________ and ___________.
 
-My own example: ____________________________________________________________
+## On your own
 
-**combine** — three things arriving together as one.
+On a Wednesday evening in January, Dev and Mei are playing a game at Brookfield chess club. Dev sits facing the window. He sees snow starting to fall outside. He remembers that last winter the club closed early when it snowed. He expects the club to close early. "Snow — club will shut early, I'd better play fast," he thinks. Mei sits with her back to the window. She sees only Dev look up suddenly. She remembers that Dev looks up when he has found a good move. She expects a strong move. "He's found something — guard my queen," she thinks.
 
-My own example: ____________________________________________________________
+| Line | Dev (facing the window) | Mei (back to the window) | Same or different? | Arrows |
+|---|---|---|---|---|
+| 1 Who and when | | | | |
+| 2 Noticed | | | | |
+| 3 Remembered | | | | |
+| 4 Expected | | | | |
+| 5 Right now | | | | |
 
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It works anywhere, not only at your desk."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A reconstruction written eight seconds after the event.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student notices they recovered more than in yesterday's attempt.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A reconstruction of something from this morning, written now.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three rapid reconstructions of moments from within the lesson.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Where they sat changed what each noticed: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+At the community garden, Hazel is in the shed, whose window looks onto the lane. She sees the water lorry pull up. Rafi is kneeling at bed 4, behind the hedge. He hears only a low rumble.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The closer to the moment, the more you can recover."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 5 | Student Printout
+1. Which line of their cards is the first to differ? ______
+2. Why does it differ? ______________________________________

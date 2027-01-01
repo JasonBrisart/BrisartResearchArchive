@@ -1,37 +1,35 @@
-# Lesson 18 Homework: More Than One Interpretation - Explain
+# Lesson 18 Homework — Sports Day Pairs
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Same question:** the expectation and the response are about the same thing, so they can be compared. Turn the card into a question first. Then ask: does the record answer that question?
 
-## 1. Recall *(1 point)*
+Coach Dale and Zara wrote cards before sports day. Here are their cards and the sports-day records.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Pair | Card (written before) | Record (sports day) |
+|---|---|---|
+| (a) | Zara: "I'll jump 2 metres in the long jump." | Zara jumped 2 metres. |
+| (b) | Coach Dale: "The egg-and-spoon race will start at 11:00." | Twelve children ran in the egg-and-spoon race. |
+| (c) | Zara: "Our team will win the relay." | Our team came second in the relay. |
 
-## 2. The task *(2 points)*
+## Task 1 — Same or different question? (3 points)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Pair | Same or different? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) | |
+| (b) | |
+| (c) | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — The different pair (2 points)
 
+Choose the pair you marked **different**.
+
+What does the card ask? What does the record answer?
+
+______________________________________________
+
+What record would we need to check the card?
+
+______________________________________________

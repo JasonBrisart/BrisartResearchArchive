@@ -1,79 +1,27 @@
-# Lesson 13 Homework — Two Sources
+# Lesson 13 Homework — Freya's Muddy Boots
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 13 — Two Sources · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read the cards aloud. Use a scrap of paper to cover one card at a time. After covering, say the expectation again and ask, "Does it still make the same sense?" The child circles, points or says; you write down what the child says.
 
-Name: ______________________   Date set: ________   Due: ________
+Freya the fox is about to cross the Bramble Farm farmyard. **Freya expects her boots to get muddy.**
 
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 13 ended on, from memory:
-
-> "Sometimes more than one memory feeds the same expectation."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three expectations, each traced to two contributing memories.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces three two-source traces
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Somebody Else's Trace**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Card |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| A | Freya sees big puddles in the farmyard. |
+| B | Freya's boots are red. |
+| C | Last time Freya crossed the wet farmyard, her boots got muddy. |
 
-You may revise and resubmit this once.
+## Task 1 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Cover each card in turn. Which card is not a source?" | Circles A, B or C. |
+
+## Task 2 (3 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Cover card A. Does Freya still expect muddy boots in the same way? Why?" | Says yes, no or less, and why. |
+
+Adult writes the child's words: ______________________________________

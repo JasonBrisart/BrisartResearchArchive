@@ -1,79 +1,28 @@
-# Session 23 Homework — Portfolio Submission
+# Session 23 Homework — A Weir Gauge Programme on 520 Sessions
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 23 — Portfolio Submission · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-23 (invented).** A study team plans a Weir Gauge programme. **Aim:** test Core 4.1's persistence prediction against the three Core 4.5 rivals. **Budget: 520 participant-sessions.**
 
-Name: ______________________   Date set: ________   Due: ________
+| Study | Design | Participant-sessions | What it separates or tests |
+|---|---|---|---|
+| W1 | Re-scoring of the team's existing data under both partial-match rules and two thresholds | 0 | the open choices; separates no rival |
+| W2 | 2 × 2 stakes × mist (mist on / clear), between person, with an arousal check | 288 | uncertainty-only; arousal-only |
+| W3 | Crossover with a novel-content control (a new gauge recording on every novel trial) | 160 | habit-based |
+| W4 | Arousal-induction study: a noise burst raises arousal while stakes and mist are held fixed | 150 | arousal-only |
+| W5 | Equivalence study of Core 2.3 with bounds from the team's SESOI | 300 | Core 2.3's null claim |
+| W6 | Identity-convergence study: repeated self-description over six sessions | 200 | an Exploratory-only claim (Exploratory 4.3) |
+| W7 | Direct replication of W2 at a second site | 288 | uncertainty-only; arousal-only; replication of W2 |
 
----
+## Task 1 — Full coverage (3 points)
 
-## 1. Recall *(1 point)*
+List every allocation that fits 520 sessions and separates all three rivals. Explain why one of them can substitute for another, and why W1 belongs in every allocation and should run first.
 
-Write the sentence Session 23 ended on, from memory:
+## Task 2 — Your allocation (4 points)
 
-> "Next year you review each other to journal standard."
+Choose an allocation and its order. Justify it by what each funded study separates, and state in one sentence the claim or rival it leaves standing.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Judging the team's draft (3 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Presentation and submission, with the gate checked by external execution first.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the executability gate is passed by external execution
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 24 is **The Year In Designs**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The team's draft allocation is **W5 + W6 (500 sessions)**, 'because it tests the Core's null claim and opens a new line of work'. Judge it against the stated aim, using Core 4.6's last sentence and Core 5.4. Say what, if anything, the draft could legitimately claim, and what would have to change for it to be defensible.

@@ -1,214 +1,62 @@
-# Lesson 16 Student Printout — The Distinction Review
+# Lesson 16 Printout — Intensity Is Not Confidence
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Felix Moreau, final round of the Junior Chess Club tournament. His heart is pounding; the whole club has gathered round the board. His `Sim(t)`: 'she will push her h-pawn'. Asked afterwards what he had expected, he says: 'I have no idea what she'll play — I was guessing.'
 
----
+Was Felix's E(t) high or low? ____________ Was he sure or unsure? ____________
 
-## Today's question
+## Key idea
 
-**The Distinction Review: students consolidate the central distinction?**
+- E(t) is "the felt intensity attached to the current cycle" (Core 2.1). **Coding scale** (classroom convention, not a manuscript value): "E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case)."
+- **Confidence:** how sure a character says they are that a `Sim(t)` will come true; it is not one of TFL's declared variables.
+- A statement of how sure someone is, is a report. Core 5.2: introspective report "cannot bear the full interpretive weight of the model on its own".
+- Two different dials. They can point the same way or opposite ways.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
+| Moment | Intensity described | E(t) | Said | Confidence | Same way or opposite? |
+|---|---|---|---|---|---|
+| Felix, final round | heart pounding; the whole club watching | 9 | 'I have no idea what she'll play' | low | opposite: high intensity, low confidence |
 
-My first answer to today's question:
+Not this: "Priya's E(t) was 8 and she said she was certain, so E(t) measures how sure someone is." One row where they agree cannot show they are the same.
 
-____________________________________________________________
+## Practice and on your own: six moments
 
-____________________________________________________________
+| Moment | `Sim(t)` | Intensity described | E(t) | Said | Confidence |
+|---|---|---|---|---|---|
+| Felix, final round | 'she will push her h-pawn' | heart pounding; the whole club watching | 9 | 'I have no idea what she'll play' | low |
+| Arlo Penn, 8:20 departure from the depot | 'the 8:20 will leave on time' | an ordinary morning; nothing at stake | 2 | 'certain it leaves on time' | |
+| Nell Ashby, filling the lock | 'the lock will fill in under eight minutes' | a hire boat with a nervous crew waiting | 7 | 'fairly sure' | |
+| Otto Lind, tying up | 'the gangway will need re-tying' | routine; calm water | 3 | 'unsure' | |
+| Priya Desai, Saturday morning | 'the brie will sell out by noon' | a queue of twelve and a delayed van | 8 | 'certain' | |
+| Marisol Reyes, quiet afternoon | 'the barometer will have dropped by the 15:00 reading' | nothing happening; a routine check | 1 | 'fairly sure' | |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+1. Fill in the Confidence column (low / medium / high).
+2. Which two moments point most clearly in opposite directions? ______________________
 
-Why:
+3. **Clara's table.** Clara copied the table but headed the E(t) column like this:
 
-____________________________________________________________
+| Moment | E(t) (how sure) | Said |
+|---|---|---|
+| Felix | 9 | 'I have no idea what she'll play' |
+| Arlo | 2 | 'certain it leaves on time' |
 
-## Words I need today
+Correct heading for the E(t) column: ______________________ What should happen to the 'Said' column? ______________________
 
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Two different things. The model uses one of them."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: How long it lasted says nothing about whether it was right.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A claim correctly marked as confusing the two.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A hedged statement about the two being sort of related.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with eight claims marked as confusing or respecting the distinction.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+4. Write **I** (about intensity), **C** (about confidence) or **M** (mixing the two):
+(a) 'Felix's E(t) was 9 in the final round.' ___
+(b) 'Arlo said he was certain.' ___
+(c) 'Priya's moment was so intense that she must have been certain.' ___
+(d) 'Otto's E(t) was low, so he must have doubted his simulation.' ___
+(e) 'Marisol said she was fairly sure.' ___
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what contradiction does to a simulation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 16 | Student Printout
+I, C or M?
+1. 'Nell's E(t) was 7 while the hire boat waited.' ___
+2. 'Otto's E(t) was only 3, so he can't have believed the gangway needed re-tying.' ___
+3. 'Marisol told the record-keeper she was fairly sure.' ___

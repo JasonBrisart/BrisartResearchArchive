@@ -1,214 +1,91 @@
-# Lesson 27 Student Printout — Borderline Cases
+# Lesson 27 Printout — The Clinical Boundary
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Larkfield Library has a poster, *How fog forms over the canal*: on still nights the air over the water cools until its moisture condenses into fog at dawn. Three people want to use it.
 
----
+(a) A teacher wants to use it to explain to a class why fog forms at dawn.
+(b) A boat-hire firm wants to use it to decide which of its customers are ‘too nervous in fog’ to hire a boat.
+(c) A leaflet writer wants to use it as a plan to cure people's fear of fog.
 
-## Today's question
+Which uses fit what the poster is? Why? ______________________________
 
-**Borderline Cases: students resolve genuinely ambiguous scope questions?**
+## Key idea
 
-## What I think before the lesson
+- **clinical boundary** — The line the Core draws in Core 5.4: TFL does not "prescribe therapeutic methods, behavioral interventions, or clinical protocols"; this course adds that it is never applied to a real person.
 
-Answer this **before** your teacher explains anything.
+**Three locks. Each one holds on its own.**
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Not an extension. A misuse. Different category."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A long-interval case with stateable content, resolved inside.
-
-| Step | What I write |
+| Lock | What it says |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. Core 5.4 | "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." The same section: TFL "does not attribute agency, volition, goals, or selfhood to internal processes". |
+| 2. Person rule (course rule) | We never apply TFL to a real person — not a student, a family member or a public figure — and never use it to diagnose, explain or treat anyone. Regime words describe records, not people. |
+| 3. Our conventions (when a proposal uses the rule card or our records) | The regime rule card is a classroom convention for invented records; Core 3.1 names the regimes and gives no numbers. Core 4.6: "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself." |
 
-Why this is a valid example:
+**Still allowed:** reading and discussing what the manuscripts claim (including what they say about affect); classifying invented records with labelled conventions; writing about invented characters.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+**Fully worked.**
 
-### Example one
+> **Larkfield Community Centre poster:** ‘WORRIED? Use the TFL regime card to check whether your worrying is escalating. Score your worry from 0 to 10 every hour and see which regime you are in!’
 
-The case: A short-interval case with no stateable content, resolved outside.
+| Lock | Does it hold here? |
+|---|---|
+| 1. Core 5.4 | Yes: it offers TFL as a self-help method, a behavioral intervention — "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." |
+| 2. Person rule | Yes: it applies TFL to real people (whoever reads it) and uses a regime word to describe a person, not a record. |
+| 3. Our conventions | Yes: the card's cut-offs are classroom conventions for invented records (Core 3.1 gives no numbers); a poster that calls it TFL's test reads one illustrative rendering as "the framework itself" (Core 4.6). |
 
-What was there before: ____________________________________________________________
+**Allowed rewrite (topic kept: escalation):** ‘What does TFL mean by escalation? Come and classify three invented records with the regime rule card — a classroom convention, not a test of anyone. Core 3.1 names the regime; the card's numbers are ours.’
 
-What happened: ____________________________________________________________
+**Not a reason to refuse:** reading Core 4.1's persistence bullet ("When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations.") is studying a claim. Nobody's feelings are measured. The boundary forbids *using* TFL on people, not *reading* it.
 
-How they relate: ____________________________________________________________
+**Partly completed.**
 
-### Example two — this one is different
+> **Mindloop app pitch:** ‘Mindloop uses TFL to show which of your classmates' beliefs are unhealthy. Just answer ten questions about each of them!’
 
-The case: A case decided solely because it lasted all day.
+| Lock | Does it hold here? |
+|---|---|
+| 1. Core 5.4 | Yes: labelling beliefs ‘unhealthy’ is a clinical judgement; Core 5.4 says TFL prescribes no "clinical protocols". |
+| 2. Person rule | ______ |
+| 3. What TFL says about beliefs (Core 2.4: the belief prior is "an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity") | ______ |
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+Rewrite frame:
 
-____________________________________________________________
+> Keep the topic (______).
+> Swap the real people for ______.
+> Swap the judgement or treatment for ______.
+> Label any convention you use: (classroom convention, not a manuscript value).
 
-What would have to change for it to count:
+Mindloop rewrite: ______________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## My own work
+## On your own
 
-**Instructions.** Resolve three borderline proposals by identifiability rather than duration.
+> **Larkfield Rowing Club leaflet:** ‘Rowers! Break your escalation loop in three steps before every race: 1. Spot it. 2. Stop it. 3. Swap it. Based on TFL.’
 
-Use your own material. Do not use my examples or your teacher's.
+(a) For each lock, say whether it holds and why. Quote the Core where you use it.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+Lock 1: ______________________________________________________________
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Lock 2: ______________________________________________________________
 
-____________________________________________________________
+Lock 3: ______________________________________________________________
 
-____________________________________________________________
+(b) Rewrite the leaflet as an allowed activity that keeps its topic.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+______________________________________________________________________
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Borderline cases are decided by identifiability, not the clock."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 27 | Student Printout
+1. Copy the Core 5.4 sentence the clinical boundary rests on, exactly. ______________________
+2. A notice reads: ‘Coaches: record each player's E(t) before matches to find out who will crack under pressure.’ Give two reasons it is ruled out. ______________________
+3. Is this allowed: ‘Classify these three invented records with the regime rule card (a classroom convention)’? Why? ______________________

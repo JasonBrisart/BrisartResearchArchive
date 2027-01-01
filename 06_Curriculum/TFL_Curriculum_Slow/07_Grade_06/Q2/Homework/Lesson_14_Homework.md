@@ -1,79 +1,32 @@
-# Lesson 14 Homework — Windows In Other Subjects
+# Lesson 14 Homework — F Becomes The Prior
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 14 — Windows In Other Subjects · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Sol, the lifeguard at Harbourtown beach (an invented character), watches a swimmer beyond the yellow buoy. Three consecutive windows:
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) |
+|---|---|---|---|---|
+| 1 | a swimmer beyond the yellow buoy raises one arm | swimmers sometimes wave to people on the beach | she will lower her arm and keep swimming | arm raised beyond the buoy, swimmers sometimes wave to the beach, arm down and swim on expected — binoculars up, keep watching her |
+| 2 | through the binoculars, she is treading water with her arm still up, facing the tower | the beach signal for help is one arm held straight up toward the tower | she will keep the arm up until someone responds | arm held up facing the tower, that is the beach help signal, arm kept up till someone comes expected — a call for help; grab the rescue board |
+| 3 | arm still up; the rescue board is in Sol's hands | the fastest route to the far side of the buoy is from the north steps | I will reach her in under a minute from the north steps | call for help confirmed, board in hand, north steps the fastest route, there in under a minute expected — go via the north steps |
 
----
+Use the frame: *F(__) says ___. In window __ this shows in the ___ entry: ___.*
 
-## 1. Recall *(1 point)*
+## Task 1 — From window 1 to window 2 (2 points)
 
-Write the sentence Lesson 14 ended on, from memory:
+______________________________________________________________________
 
-> "The arithmetic works on anything with a duration."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — From window 2 to window 3 (2 points)
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 — Which kind of prior? (1 point)
 
-Five window estimates from science, sport, or music, with arithmetic.
+The account adds: *For years Sol has held that swimmers beyond the buoy are usually strong club swimmers.* Is this the prior carried from F(1), or a belief prior? Give the reason.
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces five cross-subject estimates
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **The Window Argument**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,210 +1,59 @@
-# Lesson 24 Student Printout — The Wrong Is Useful Review
+# Lesson 24 Printout — One Surprise, Two Puppets
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every story and every line in the left column. The child answers by pointing, circling, drawing or saying (the adult writes spoken answers word for word).
 
----
+## Opening problem
 
-## Today's question
-
-**The Wrong Is Useful Review: students consolidate the quarter's work on broken expectations?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "It stuck because it mattered."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The song break revealed the expected continuation.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Mr Fennel rings the oven bell. No bread comes out. Pip jumps and points at the empty counter. Lulu stays sitting, calm. This morning Mr Fennel said: "Today I will test my oven bell." Lulu heard him. What does it tell us that Pip jumped and Lulu didn't? | Say it. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+When one puppet is surprised and another is not, **they expected different things**. Find each expectation, then find each **source**. Different is not silly. No surprise does not mean no expectation.
 
-## Guided practice
+## Worked example
 
-### Example one
+| | Notice | Remember | Expect | What happened | Surprised? |
+|---|---|---|---|---|---|
+| Pip | the oven bell rings | the bell rings when bread is ready | warm bread on the counter | no bread | yes |
+| Lulu | the oven bell rings | this morning Mr Fennel said he would test the bell | a bell with no bread | no bread | no |
 
-The case: The card break revealed the expected shape.
+Not right: "Lulu wasn't surprised, so she didn't expect anything." Break test: if bread had come out, would Lulu be surprised? Yes.
 
-What was there before: ____________________________________________________________
+## Practice
 
-What happened: ____________________________________________________________
+The bus has a sign on its front: Not in service. Nia honks, "beep beep", and drives on to the garage without stopping. Bruno runs to the kerb and waves. Tess stays on the bench. Tess saw the sign on the front of the bus.
 
-How they relate: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| Bruno expected ______. | Say or draw. |
+| Tess expected ______. | Say or draw. |
+| They are different because Tess ______. | Say it. |
+| Is one of them silly? | Circle: **yes** / **no** |
 
-### Example two — this one is different
+## On your own
 
-The case: A break nobody reacted to, which revealed nothing.
+The lights in Puppet Corner always stay on at lunchtime. Today at lunchtime they switch off. Bruno jumps and says "Oh!" Pip keeps eating his sandwich. Before lunch, Pip saw a man carry a ladder in to change the light bulb.
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| What did Bruno expect? | Say or draw. |
+| What did Pip expect? | Say or draw. |
+| Why are they different? | Say it. |
+| Bruno: silly or not silly? Pip: silly or not silly? | Circle for each: **silly** / **not silly** |
+| Lulu says: "Pip just knew the lights would go off." What is wrong with that? What is Pip's real source? | Says it. |
+| Bruno's because: "the lights always stay on at lunchtime". Does it pass all four checks? | Circles **passes** / **fails** |
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review using the term's tallies, sorted by what each break revealed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time we put the whole thing together."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 24 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| The bakery door bell jingles, but nobody comes in: the wind blew the door. Mr Fennel looks up and says, "Hello?" Tess, by the window, does not look up; she saw the wind blowing the door. 1. What did Mr Fennel expect? What did Tess expect? | Say it. |
+| 2. Is one of them silly? | Circle: **yes** / **no** |

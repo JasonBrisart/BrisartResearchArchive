@@ -1,210 +1,75 @@
-# Lesson 19 Student Printout — The Pattern Break
+# Lesson 19 Printout — Which Remember Card?
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child answers by crossing out, circling, pointing or saying (the adult writes spoken answers word for word).
 
----
+## Opening problem
 
-## Today's question
-
-**The Pattern Break: students record how a class expectation survives a break?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Being wrong costs you nothing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Twenty of twenty-four expect circle after the square.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| For weeks the beanbag was by the window. On Monday it was by the door. On Tuesday, Pip walks straight to the door. Lulu walks to the window first. Who expects the beanbag by the door? | Points: **Pip** / **Lulu** |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+After a surprise there are **two** Remember cards: the **old** one (many times before) and the **new** one (the surprise). What a puppet **does** shows which card it is using. A clue must fit one card only. A card from **after** is not a Remember card.
 
-## Guided practice
+## Worked example — the beanbag
 
-### Example one
+| Card | |
+|---|---|
+| A | For weeks, the beanbag was by the window. |
+| B | On Monday, the beanbag was by the door. |
+| ~~C~~ | ~~On Tuesday, the beanbag was by the door again.~~ (after) |
 
-The case: The count drops at card six and recovers by card seven.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A tally filled in after all nine cards were seen.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Tally the class expectation across nine cards on a printed sheet.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Puppet | What it did | Card | Expects |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Pip | walks straight to the door | B | beanbag by the door |
+| Lulu | walks to the window first | A | beanbag by the window |
+| Nia | sits on the rug to read | no clue | ? |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+A and B both pass the because check. Neither puppet is silly.
 
-____________________________________________________________
+## Practice — Mr Fennel's milk
 
-____________________________________________________________
+For months, the milk bottles have been left on the front step every morning. On Thursday they were at the back door instead. On Friday morning, Mr Fennel goes to the back door first. Bruno opens the front door and looks down at the step.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Card | | Cross out if after |
+|---|---|---|
+| A | For months, the milk was on the front step. | |
+| B | On Thursday, the milk was at the back door. | |
+| C | On Friday, the milk was on the front step. | |
 
-____________________________________________________________
+| Puppet | What it did | Card A or B? | Expects |
+|---|---|---|---|
+| Mr Fennel | goes to the back door first | A / B | |
+| Bruno | opens the front door, looks at the step | A / B | |
 
-### My work is complete when
+## On your own — the glue-stick pot
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+For weeks, the glue-stick pot stood on the art table. On Tuesday it was on the windowsill. On Wednesday, Tess walks straight to the windowsill. Pip walks to the art table and looks all over it. Nia sits down and waits.
 
-## Compare with a partner
+| Card | | Cross out if after |
+|---|---|---|
+| A | For weeks, the pot was on the art table. | |
+| B | On Tuesday, the pot was on the windowsill. | |
+| C | On Wednesday, the pot was on the windowsill again. | |
 
-My partner's idea:
+| Adult reads | Child does |
+|---|---|
+| Which card is not a Remember card for Wednesday? | Crosses out one card. |
+| Which card is Tess using? What is the clue? | Circles **A** / **B**; says the clue. |
+| Which card is Pip using? What is the clue? | Circles **A** / **B**; says the clue. |
+| Which card is Nia using? | Circles **A** / **B** / **no clue** |
+| Is Pip's because good? | Circles **good** / **not good** |
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It was wrong one second ago and you went straight back."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 19 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| For weeks the lunch bell rang at 12. On Monday it rang at half past 11. On Tuesday at half past 11, Pip packs up and stands by the door. 1. Which card is Pip using: A "for weeks, 12 o'clock" or B "on Monday, half past 11"? | Circles **A** / **B** |
+| 2. What is the clue? | Says it. |

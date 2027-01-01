@@ -1,37 +1,28 @@
-# Lesson 25 Homework: More Than One Interpretation - Record
+# Lesson 25 Homework — Jasper's Storytelling Picnic
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Another-reason frame (classroom convention, not from SST):** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
 
-## 1. Recall *(1 point)*
+1. At 1:00 Jasper the jay began telling the story of the lost sock to five young rabbits on a blanket.
+2. At 1:15 an ice-cream van rang its bell on the path.
+3. At 1:18 a family of ducks landed on the pond.
+4. The sun was very hot.
+5. At 1:20 the rabbits ran off the blanket.
+6. Jasper said, "They left because my story was dull."
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Two other reasons (4 points)
 
-## 2. The task *(2 points)*
+Write two reasons, other than a dull story, that could explain line 5. For each, write the line that gives it or "The story doesn't say". (Reason 1 point, line 1 point, for each.)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Preserve a first response before discussion; mark the exact story statements used.
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
 
-## 3. Explain it *(1 point)*
+## Task 2 — Jasper's sentence (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+What is wrong with Jasper's sentence, "They left because my story was dull"?
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________________________________

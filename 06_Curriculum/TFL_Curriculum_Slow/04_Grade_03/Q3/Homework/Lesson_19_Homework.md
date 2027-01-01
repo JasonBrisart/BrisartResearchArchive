@@ -1,79 +1,34 @@
-# Lesson 19 Homework — Evidence From Somebody Else
+# Lesson 19 Homework — Snow Or Sun?
+**Grade 3** · Right Now · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 3**
-**Follows:** Lesson 19 — Evidence From Somebody Else · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story. Use only what the story tells you.
 
-Name: ______________________   Date set: ________   Due: ________
+> On Friday evening Hector packs his rucksack for Saturday's walk with the Brookfield ramblers' club. He puts in a bottle of sun cream and his sun hat. He leaves his gloves and woolly hat on the shelf. On Monday he tells a friend, "I thought it would snow on Saturday."
 
----
+**Words-and-actions rule:** "If what a character says and what the character does point to different expectations, write both in the support column and put '?' on the expected line, unless the story gives more."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 19 ended on, from memory:
-
-> "Another person's account is evidence you did not have."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Strengthen two weak lines using a second person's account.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student strengthens at least one line with external evidence
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **When Accounts Disagree**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Words (what Hector says) | Actions (what Hector does) |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| | |
 
-You may revise and resubmit this once.
+## Task 2 (2 points)
+
+Write Hector's expected line for Friday evening, when he packs his rucksack, and its support.
+
+| Line | Support |
+|---|---|
+| 4 Expected: | |
+
+## Task 3 (1 point)
+
+Which sentence, added to the story, would **give more**, so that the expected line no longer needs "?"? Circle one.
+
+(a) Hector zipped up his rucksack.
+
+(b) On Saturday the walk went to the top of Brookfield Hill.
+
+(c) Hector had heard the forecast say "hot and sunny" and was teasing his friend about snow.

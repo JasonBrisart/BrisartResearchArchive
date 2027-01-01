@@ -1,37 +1,22 @@
-# Lesson 5 Homework: Predicted Versus Observed Feedback - Audit
+# Lesson 5 Homework — Mei's Two Paths
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Mei is an invented member of an invented robotics team. Conventions (classroom, not manuscript values): warmth 0–10; f(S) = S; volatility = mean absolute update per round.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Mei's state starts at 6. The team's responses at two build sessions are warmth 2, then 10. Run the update with α = 0.3 and again with α = 0.7. Give S_2 and S_3 for each.
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (1 point)
 
-## 2. The task *(2 points)*
+Compute the volatility of each path.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 3 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The team blog posts the two paths under the line:
 
-## 3. Explain it *(1 point)*
+> *The α = 0.3 path ends further from the last feedback, so we now know Mei is a slow learner: her α is 0.3.*
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Explain in three or four sentences why the paths cannot show that. Mention where each α came from, what it would take to estimate an α from a record, and what SST Appendix C.3 is.

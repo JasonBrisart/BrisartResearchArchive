@@ -1,39 +1,63 @@
-# Lesson 12 Activity Sheet: Two Different Guesses - Transfer
+# Lesson 12 Printout — Two Guesses, One Door
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+## For the adult
 
-## Before we start : ask this
+1. Cut out the cards. Each cloud card has a small face in its top corner showing who made the guess (Pip, Bo, Dot or Moss).
+2. Tokens (classroom convention): "same" token [Picture: two hands pressed together]; "different" token [Picture: two hands held apart]. Two of each per mat.
+3. The grey don't-know-yet card: a grey card with a big question mark.
+4. The child points and places. Nothing is read or written by the child.
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+A closed paper bag. Pip and Bo each whisper a guess into the Guess Jar. The bag is not opened.
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "Two friends can guess different things. Before we find out, both are guesses."
 
-## Do this together
+## Worked example — Moss's door
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses.
+| BEFORE | AFTER, before the door opens | AFTER, after |
+|---|---|---|
+| cloud [Picture: Moss waving; Pip's face in the corner] and cloud [Picture: Moss saying hello; Bo's face in the corner] | grey card | frame [Picture: Moss at his open door saying "Hello!"] |
 
-Before card: __________________  After card: __________________
+Tokens after: Bo's cloud — same. Pip's cloud — different + surprise star.
 
-## Was it what you thought?
+Non-example: Gus moves Bo's cloud into AFTER while the door is still shut.
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## Practice — Rumi's bus
 
-## Tell somebody
+- cloud [Picture: Rumi honking the bus horn; Pip's face in the corner]
+- cloud [Picture: Rumi opening the bus door; Dot's face in the corner]
+- frame [Picture: Rumi opening the bus door]
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — Dot's stall
 
-## Say it back
+Per pair, mixed up:
+- cloud [Picture: Dot handing over a bun; Bo's face in the corner]
+- cloud [Picture: Dot handing over a muffin; Moss's face in the corner]
+- grey card
+- two same tokens, two different tokens
+- frame, face down [Picture: Dot handing over a muffin]
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| BEFORE | AFTER |
+|---|---|
+| [space for two cards] | [space for one card] |
+
+## Exit ticket
+
+1. Point to the card that goes in AFTER before the reveal.
+2. Point to the guess that gets the surprise star.
+
+## Adult notes
+
+| Child | Both clouds in BEFORE + grey card before the reveal | Tokens placed correctly after | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

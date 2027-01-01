@@ -1,82 +1,74 @@
-# Lesson 10 Student Printout: What the Story Says - Explain
+# Lesson 10 Printout — The Story Stops Here
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+## Opening problem
 
-## What I think before the lesson
+| Adult reads | Child does |
+|---|---|
+| "Pip jumped in the puddle. The water came up to Pip's ankles." (Holds up THE END?) "What did Pip do next?" | Says an idea, then points to the sentence that says it — or says "no sentence says it". |
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Open ending** — a place where the story stops and what happens next is unknown.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+👁 **Shown** — the story tells it. 🚪 **Could be** — the story did not show it, and it still fits everything the story showed. ⬛ **Ruled out** — it breaks something the story showed.
 
-## Follow-along notes
+## The tree-house page (adult reads)
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Hazel walked across Bramble Park to the tree house in the oak tree. Pip sat on the bench below, eating an apple. Hazel climbed the ladder. She knocked on the tree-house door: knock, knock, knock.
 
-## Worked example : we do this together
+*The page ends.*
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Picture: a hedgehog at the top of a ladder, knocking on a small closed door in an oak tree; a fox in a green cap on a bench below, eating an apple.
 
-## Guided practice
+## Worked example
 
+| Card | Mark |
+|---|---|
+| "Hazel knocks on the door." | 👁 Shown |
+| "Pip opens the door." | ⬛ Ruled out — Pip is on the bench below |
+| "Nobody is home." | 🚪 Could be |
+| "Moss shouts 'Come in!'" | 🚪 Could be |
 
+Not told: who opens the door, or whether anyone does.
 
-### Example one
+**Not like this:** "Hazel climbed up and knocked on the door, and Moss let her in." ✗ The story stopped at the knock.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice (together)
 
-### Example two : this one is different
+| Adult reads | Child does |
+|---|---|
+| "Finish: The story stops when ___. We don't know ___." | Says the sentence. |
+| "Which words in 'and Moss let her in' did the story never say?" | Points to them on the non-example. |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+| Adult reads | Child does |
+|---|---|
+| "Moss ran across Bramble Park with her kite. Pip had gone home for lunch. The wind pulled the kite high. The string got tangled, and the kite got stuck in the oak tree. Moss looked up at it." *The page ends.* Then reads each card. | Ticks Shown, Could be or Ruled out. |
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Picture: a turtle in yellow boots looking up at a kite caught in an oak tree.
 
-### My work is complete when
+| Card | 👁 Shown | 🚪 Could be | ⬛ Ruled out |
+|---|---|---|---|
+| "The kite got stuck in the oak tree." | ○ | ○ | ○ |
+| "The wind blows the kite down." | ○ | ○ | ○ |
+| "Pip climbs up and gets it." | ○ | ○ | ○ |
+| "Moss gets a long stick." | ○ | ○ | ○ |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+"The story stops when ______________. We don't know ______________." (adult may scribe)
 
-## Compare with a partner
+## Cards to cut out
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tree-house cards: "Hazel knocks on the door." · "Pip opens the door." · "Nobody is home." · "Moss shouts 'Come in!'"
+Kite cards: "The kite got stuck in the oak tree." · "The wind blows the kite down." · "Pip climbs up and gets it." · "Moss gets a long stick."
+Header cards: 👁 Shown · 🚪 Could be · ⬛ Ruled out · THE END?
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child does |
+|---|---|
+| "Pip found a little box under the bench. Hazel was at the library. Pip lifted the lid." *The page ends.* 1. "Pip lifted the lid." 2. "There was a ring inside." 3. "Hazel looks in the box with Pip." | Ticks Shown, Could be or Ruled out for each, behind a hand. |

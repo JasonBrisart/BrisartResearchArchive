@@ -1,83 +1,85 @@
-# Lesson 30 Student Printout: Possible Role Revision - Repair
+# Lesson 30 Printout — Checking a Report
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+Dot wants to print this in the *Kettle Square Gazette*: "Tobias is shy." What would you ask her before she does?
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+____________________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Report checklist (classroom convention, not from SST).** Ask each sentence:
 
-## Follow-along notes
+| # | Ask of each sentence | If yes, it breaks… | Fix |
+|---|---|---|---|
+| 1 | Is an "expectation" something said only afterwards? | **said afterwards** | use the card written before, or leave it out |
+| 2 | Is a gap or a missing reply written as "no"? | **not told as no** | write "not told" |
+| 3 | Is one reason given as *the* reason? | **one reason only** | give the other reasons with their lines, or "can't decide yet" |
+| 4 | Is a whole-character word used instead of a role in a setting? | **label** | say the setting, the time and what happened |
+| 5 | Is a response about the task read as about the character? | **task read as character** | say what the words were about |
+| 6 | Does it say more than the record shows (always, never, everyone, feels inside)? | **overclaim** | "The record shows ___. The record does not show ___." |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+If a sentence is exactly what the record shows: **keep it.**
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**The Story Hour record (what Dot had)**
 
-## Guided practice
+- Wednesday 1, 3:25: Tobias's card: "The ducklings will stay until 4:00."
+- Wednesday 1, 3:35: Mr Lark asked Tobias to read a little louder.
+- Wednesday 1, 3:44: a brass band started playing outside. 3:45: Mrs Mallard waved from the door; the ducklings left the rug.
+- Wednesday 1, 4:05: Tobias told Dot, "I expected them to stay."
+- Wednesday 2, 3:30: Tobias gave Mrs Mallard a note: "Shall I read shorter books?" The record has no answer.
+- Wednesday 2: Tobias read a shorter book, *Snail's Short Trip*. The ducklings stayed until 3:50.
+- Wednesday 3: Tobias's card: "The ducklings will stay until Mrs Mallard comes." He sat at the front of the rug. The ducklings stayed until Mrs Mallard came at 3:55.
 
+**Dot's draft for the Kettle Square Gazette: "Story Hour This Term"**
 
+1. Tobias expected the ducklings to stay — he told me afterwards.
+2. Mrs Mallard didn't answer Tobias's note about the shorter books, so she said no.
+3. The ducklings left because Tobias is boring.
+4. Tobias is shy.
+5. Tobias will always pick short books from now on.
+6. On Wednesday 2, Tobias chose a shorter book.
 
-### Example one
+Sentence 1 → checklist question 1 → **said afterwards** (he said it at 4:05). Rewrite: "Before Story Hour on Wednesday 1, Tobias's card said, 'The ducklings will stay until 4:00.'"
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Sentence | Checklist question | Idea broken (or "keep") | Rewrite |
+|---|---|---|---|
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+**The record:** Saturday 8 (cold, rainy): Juniper sold 9 cups of lemon-ginger. Saturday 9 (sunny): she sold 24 cups. On Saturday 9 at 9:15 Old Fennick said, "Your sign is crooked, Juniper." The record has nothing else about what anyone thinks of the lemonade.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Juniper's note for the market board:**
 
-### My work is complete when
+a. My lemon-ginger sold only 9 cups on Saturday 8 because nobody likes ginger.
+b. On Saturday 9 Old Fennick said, "Your sign is crooked, Juniper." He thinks I'm messy.
+c. On Saturday 9 I sold 24 cups.
+d. Everyone loves lemon-ginger now.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Sentence | Idea broken (or "keep") | Rewrite |
+|---|---|---|
+| a | | |
+| b | | |
+| c | | |
+| d | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+From Dot's notes: "Mr Lark said, 'A little louder, please, Tobias' — so Mr Lark doesn't like Tobias."
 
-## Carry forward
+1. Which checklist question does it fail? ______
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Rewrite it: ____________________________________________________________

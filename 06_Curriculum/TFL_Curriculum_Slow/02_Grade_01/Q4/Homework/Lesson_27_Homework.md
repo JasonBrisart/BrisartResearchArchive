@@ -1,79 +1,37 @@
-# Lesson 27 Homework — It Goes Around
+# Lesson 27 Homework — Freya's Sledge Runs
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 27 — It Goes Around · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each part aloud. The child may draw, point or say the answer; you may write what the child says. A **join** is the place where the find-out of one round goes into the Remember box of the next round.
 
----
+"Freya the fox sledges down Bramble Hill three times."
 
-## 1. Recall *(1 point)*
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Run 1 | The snow is fresh and soft. | Last winter, fresh snow made the sledge slow. | A slow run. | A slow run. The sledge stops halfway. |
+| Run 2 | Freya pushes off much harder. | **Task 1** | She will go further. | She reaches the bottom! |
+| Run 3 | Freya pushes off hard again. | **Task 2** | She will reach the bottom. | She reaches the bottom. |
 
-Write the sentence Lesson 27 ended on, from memory:
+## Task 1 (2 points)
 
-> "It does not stop."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Add a second cycle under their Lesson 25 trace, starting from what happened.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's second cycle starts from the first cycle's ending
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **Three Cycles**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "What does Freya remember on run 2?" | Draws or says it. |
 
-You may revise and resubmit this once.
+Adult writes: ______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "What does Freya remember on run 3?" | Draws or says it. |
+
+Adult writes: ______________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Point to a join." | Points, or draws a line from a Find out box to the next Remember box. |

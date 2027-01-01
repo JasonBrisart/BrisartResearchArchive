@@ -1,228 +1,90 @@
-# Session 4 Student Printout — Prespecification
+# Session 4 Printout — Writing the Elicitation Prompt
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Write one response an invented participant might give to a bus-stop clip that a coder could match against later, and one that a coder could not.
 
----
+Matchable: ______________________________________________
 
-## Today's question
+Not matchable: ______________________________________________
 
-**Prespecification: students answer the confabulation objection with timing?**
+Core 3.4 table, "Simulation coding": "Active content must remain distinguishable at the conceptual level." / "The active simulation must remain identifiable so later cycles can be compared against it."
 
-## What I think before the session
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **elicitation prompt** — the exact words, delivery and timing by which a response is obtained from a participant.
+- **content-identifiable response** — a response specific enough that a coder can decide whether a later response or event matches it; the course's classroom test for Core 3.4's "Simulation coding" requirement.
+- **unscoreable response** — a response that names no specific expected outcome (e.g. "something will happen"), so no later record can be matched against it.
 
-My first answer to today's question:
+Capture failures so far: **(1) leading prompt** — the prompt supplies the content; **(2) unscoreable content** — the prompt lets answers name no specific outcome.
 
-____________________________________________________________
+Checklist for a prompt: asks for one specific outcome? · names a possible outcome or agent? (must be no) · says when to start and how long?
 
-____________________________________________________________
+## Marsh Gate vignettes (invented, Wrenfield Perception Lab)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+24 short street-scene clips filmed at a bus stop and junction. Each clip stops 2 seconds before an ambiguous moment — for example, a cyclist approaching the stop as a bus indicates to pull out. The screen then turns grey for a 5-second response window. The 5-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length.
 
-Why:
+| Prompt | Wording | Pilot result (24 responses each) |
+|---|---|---|
+| P1 | "What happens next?" | 11 of 24 unscoreable (45.8%) |
+| P2 | "Will the cyclist stop or turn left?" | 0 of 24 unscoreable; 21 of 24 (87.5%) answers were one of the two named options, word for word |
+| P3 | "In one sentence, say what you expect to happen in the next five seconds. Start speaking when the screen goes grey." | 3 of 24 unscoreable (12.5%) |
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+| Prompt | Specific outcome asked for? | Names a possible outcome? | Timing fixed? | Diagnosis |
+|---|---|---|---|---|
+| P1 | No | No | No | too open → unscoreable content |
+| P2 | Yes | Yes (agent and two actions) | No | leading |
+| P3 | Yes ("the next five seconds") | No | Yes (grey screen) | scoreable |
 
-**confabulation** — constructing the expectation after the outcome.
+**Non-example.** "P2 produced zero unscoreable answers, so it captures Sim(t) best." A leading prompt produces exactly that.
 
-My own example: ____________________________________________________________
+## Practice — ten responses to P3 (cyclist-and-bus clip)
 
-**prespecification** — recording what will be measured before the data exist.
+Rule: *A response is scoreable if it names a specific expected outcome — who or what does what — that a coder could check a later response or event against. It is unscoreable if it names no specific outcome, or names incompatible outcomes without committing to one.*
 
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The answer is not clever. It is just timing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A dataset with a forty percent survival rate under the rules.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student quantifying exactly how much of their data fails.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Prespecification described as good practice with no rate computed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rebuild one dataset under prespecification rules and compute the survival rate.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Response | Scoreable / unscoreable | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | "The cyclist brakes and waits for the bus." | | |
+| 2 | "Something bad." | | |
+| 3 | "It'll be interesting." | | |
+| 4 | "The bus pulls out before the cyclist reaches the stop." | | |
+| 5 | "The cyclist goes round the bus on the right." | | |
+| 6 | "I don't know, maybe a crash or maybe nothing." | | |
+| 7 | "The man at the stop gets on." | | |
+| 8 | "The usual." | | |
+| 9 | "The cyclist and the bus both stop." | | |
+| 10 | "The traffic light turns red." | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Tally: scoreable ______ unscoreable ______
 
-____________________________________________________________
+## On your own — the Marsh Gate night set
 
-____________________________________________________________
+12 new clips at the same junction after dark, each stopping 2 seconds before an ambiguous moment, followed by a 4-second grey screen. Two trainee drafts:
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+- **Draft X.** "Do you think the car will turn into the side road?"
+- **Draft Y.** "How do you feel about what you just saw?"
 
-____________________________________________________________
+(a) Diagnose X: ______________________ Diagnose Y: ______________________
 
-### My work is complete when
+(b) Elicitation specification
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | Your specification |
+|---|---|
+| Verbatim words | |
+| Delivery (who or what says it, how) | |
+| Start signal and window | |
+| What is recorded, and how | |
+| An answer that starts after the window closes | |
+| No answer | |
+| Window declaration | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Content plus prespecification. Either missing and it is not a framework claim."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 4 | Student Printout
+1. Diagnose: "Will the bus leave before the cyclist arrives, yes or no?"
+2. Classify with a reason: "Probably the normal thing."
+3. Name the two capture failures introduced today.

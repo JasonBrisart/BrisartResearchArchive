@@ -1,79 +1,29 @@
-# Session 6 Homework — Blind Coding And Reliability
+# Session 6 Homework — Codebooks and Agreement
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 6 — Blind Coding And Reliability · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Glenrothes coding table (invented).** In a study of short clips in which a market trader reaches toward one of several crates, participants said which crate she would open, and were probed again later. Two coders decided, for 20 response pairs, whether the later response matched the first. Coder A worked from an export with no condition or outcome information. Coder B was the researcher who ran the sessions and heard every clip's ending while doing so.
 
-Name: ______________________   Date set: ________   Due: ________
+| | B Match | B No |
+|---|---|---|
+| **A Match** | 10 | 1 |
+| **A No** | 4 | 5 |
 
----
+κ = (Pₒ − Pₑ) / (1 − Pₑ); for two codes Pₑ = (A Match × B Match) + (A No × B No). κ ≥ 0.60 is an instructional convention for "acceptable agreement" in this course, not a manuscript value or a universal standard.
 
-## 1. Recall *(1 point)*
+## Task 1 — Compute (4 points)
 
-Write the sentence Session 6 ended on, from memory:
+Compute Pₒ, each coder's Match proportion, Pₑ and κ. Show your working; give κ to two decimal places.
 
-> "A scorer who knows the hypothesis is not a scorer."
+## Task 2 — Judge and act (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Judge the κ against the course convention and say exactly what the lab should do next.
 
-____________________________________________________________
+## Task 3 — Name the failure (2 points)
 
-____________________________________________________________
+Which capture failure does the description of Coder B show? Give the repair.
 
-## 2. The task *(2 points)*
+## Task 4 — Agreement and meaning (2 points)
 
-Specify the coding scheme, the scorer's knowledge, and how reliability is reported.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every protocol names who scores and what they know
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 7 is **Is Self-Report Adequate At All**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Suppose that after repair κ = 0.90. Explain why that still would not show that the code tracks whether the trader-crate expectation persisted.

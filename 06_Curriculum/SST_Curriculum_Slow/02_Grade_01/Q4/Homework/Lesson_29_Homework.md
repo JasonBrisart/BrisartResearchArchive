@@ -1,37 +1,32 @@
-# Lesson 29 Homework: A Careful Story Ending - Audit
+# Lesson 29 Homework — Pickle and the Fish Basket
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child circles, points or says; you may write down what your child says. The story is about an invented puffin.
 
-## 1. Recall *(1 point)*
+Adult reads the story, one page at a time:
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Page | Story | Picture |
+|---|---|---|
+| 1 | "Pickle the Puffin's basket is empty." | [Picture: a puffin beside an empty basket on a rock] |
+| 2 | "She flies over the sea." | [Picture: Pickle flying over waves] |
+| 3 | "She dives down — splash!" (The story stops.) | [Picture: a big splash; only Pickle's tail feathers showing] |
 
-## 2. The task *(2 points)*
+Remember: **told** = the story says it (point to the page); **can't tell** = the story stops before we find out; **made up** = the story does not say it and someone added it.
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 1 (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Adult reads each ending. Child circles one.
 
-## 3. Explain it *(1 point)*
+| Ending | | | |
+|---|---|---|---|
+| a. "Pickle flew over the sea." | told | can't tell | made up |
+| b. "Pickle caught three fish." | told | can't tell | made up |
+| c. "Pickle sang a song." | told | can't tell | made up |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Adult reads: "Point to the page that tells us 'Pickle's basket was empty'."
+Child points to page: 1 · 2 · 3

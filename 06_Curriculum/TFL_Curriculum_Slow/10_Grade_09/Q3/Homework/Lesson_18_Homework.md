@@ -1,79 +1,30 @@
-# Lesson 18 Homework — Parameters Need Observables
+# Lesson 18 Homework — Fenn and the Relief Boat
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 18 — Parameters Need Observables · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented keeper **Fenn** rings the Harbour Town fog-bell and expects the relief keeper's boat (0 = certainly not arriving now, 10 = certainly arriving now). Through the stretch below nothing new happens: no boat, no signal, so there is no reinforcement. Use the rules card: C3 (θ = 5 unless stated), C5 (E(t+1) = E(t) − d). Every number is a classroom convention, not a manuscript value.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — A slow-fading run (2 points)
 
----
+E(1) = 7, d = 1.5, θ = 5. List E(t) until the simulation is released, and give the cycle after which it is released.
 
-## 1. Recall *(1 point)*
+| Cycle t | E(t) | E(t) ≥ 5? |
+|---|---|---|
+| 1 | 7 | |
+| | | |
+| | | |
 
-Write the sentence Lesson 18 ended on, from memory:
+Released after cycle: ____
 
-> "A parameter with no observable behind it is decoration."
+## Task 2 — A very slow run (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+E(1) = 7, d = 0.5, θ = 5. List E(t) until release and give the release cycle. Watch the row where E(t) is exactly 5.
 
-____________________________________________________________
+E(t): ____________________________________  Released after cycle: ____
 
-____________________________________________________________
+## Task 3 — Choosing d (1 point)
 
-## 2. The task *(2 points)*
+With E(1) = 7 and θ = 5, what is the smallest whole-number fading rate that makes the release happen after cycle 2? Show why the next smaller whole number does not.
 
-For each of four parameters, name one thing that would have to be measurable.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a candidate observable for at least three
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **Measurable Or Not**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

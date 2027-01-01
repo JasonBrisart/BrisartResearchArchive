@@ -1,228 +1,77 @@
-# Session 19 Student Printout — Resolution And Claim Scale
+# Session 19 Printout — Non-Report Measures and Their Assumptions
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: copy the two Exploratory sentences that pull in opposite directions (Exploratory 2.1 or 2.2 against Exploratory 5.0).
 
----
+1. ______________________________________________
+2. ______________________________________________
 
-## Today's question
+## The Ellery peg-board task and four proposals (invented)
 
-**Resolution And Claim Scale: students match claim scale to observation scale?**
+Participants watch a clip of a ball falling through a board of pegs towards a left or right bin. The clip stops before the last row and the participant types an expectation into a sealed form. Later trials probe whether that expectation is still active. Dr Hana Ellery's lab proposes four non-report measures:
 
-## What I think before the session
+- **(a)** Reaction-time slowing on probe pictures that show the ball in the bin the participant did *not* expect, read as "Sim(t) still active".
+- **(b)** Gaze moving to the predicted bin before the outcome is shown, read as "Sim(t) content".
+- **(c)** A pupil index during the clip, read as "E(t)".
+- **(d)** A "hippocampal reactivation signal" (invented), read as "Minfo(t)", justified by Exploratory 2.1: "The hippocampus does not store static records; it reconstructs."
 
-Answer this **before** your teacher explains anything.
+## Opening problem
 
-My first answer to today's question:
+A participant is slower on a probe picture showing the ball in the bin they did not expect. Give two different reasons they might be slower.
 
-____________________________________________________________
+1. ______________________________________________
+2. ______________________________________________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Bridging assumption:** an assumption linking an observable to a construct that the observation itself cannot check.
 
-Why:
+Three questions for any measure: *What does the observable record? What else could move it? What separate observation would tell the two apart?*
 
-____________________________________________________________
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-## Words I need today
+**Tension 4.** Exploratory 2.1: "The hippocampus does not store static records; it reconstructs." Exploratory 2.2 locates synthesis "at the point where distributed cortical and subcortical signals converge". Exploratory 5.0: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures". Core 5.4 also says TFL "does not specify exact neural circuits, anatomical substrates".
 
-**confabulation** — constructing the expectation after the outcome.
+## Worked example — proposal (a)
 
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Finding them yourself is cheaper than a reviewer finding them."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A declaration excluding within-window conclusions explicitly.
-
-| Step | What I write |
+| Line | Proposal (a) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Observable | Time from probe-picture onset to key press (ms) |
+| Construct | Sim(t) still active |
+| Bridging assumption | Slowing reflects conflict with *this* simulation, not general surprise |
+| What else could move it | Surprise at any unusual picture; the less frequent bin; fatigue |
+| Separate check | Unrelated surprise pictures (unusual-coloured ball in the *expected* bin): the bridge is supported only if slowing is larger for contradicting pictures; counterbalance order |
+| Claim if unchecked | "Reaction times were slower on contradicting pictures" |
 
-Why this is a valid example:
+**Not a bridging assumption:** *"Assumption: reaction time measures simulation activity. Check: we will see whether reaction times slow on contradicting pictures."* What is wrong? ______________________________________________
 
-____________________________________________________________
+## Practice — proposals (b) and (c), together
 
-## Guided practice
+| Line | (b) Gaze | (c) Pupil |
+|---|---|---|
+| Observable | | |
+| Construct | | |
+| Bridging assumption | | |
+| What else could move it | | |
+| Separate check | | |
+| Claim if unchecked | | |
 
-### Example one
+## On your own — proposal (d)
 
-The case: A named conclusion the design cannot support.
+1. State the bridging assumption(s). ______________________________________________
+2. Quote the Exploratory sentence the proposal relies on and the Exploratory 5.0 phrase that pulls against it. ______________________________________________
+3. What does Core 5.4 add? ______________________________________________
+4. What could the Ellery Lab still claim from the marker, and what could it not?
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A declaration stating that the study has limitations.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a resolution declaration naming conclusions not licensed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+A team uses *the hand moving towards the left response key before the clip ends* as a measure of which outcome the participant is simulating.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It is not modesty. It is what makes your result interpretable."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 19 | Student Printout
+1. Name the bridging assumption. ______________________________________________
+2. Give one separate observation that would check it. ______________________________________________

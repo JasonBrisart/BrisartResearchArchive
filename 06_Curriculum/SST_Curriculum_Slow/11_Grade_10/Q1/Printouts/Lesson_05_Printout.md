@@ -1,83 +1,73 @@
-# Lesson 5 Student Printout: Predicted Versus Observed Feedback - Audit
+# Lesson 5 Printout — Small Alpha, Large Alpha
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does an error score mean?
+Two invented section leaders both start at state 4 and get the same three rehearsals: warmth 8, then 0 (the section ignores them completely), then 8. Leader A uses α = 0.25, Leader B uses α = 0.75. Sketch both paths without calculating.
 
-## What I think before the lesson
+```
+Warmth 10 |
+        8 |
+        6 |
+        4 | *
+        2 |
+        0 |______________________________
+            start   round 1   round 2   round 3
+```
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+- **volatility**: mean absolute update per round over a declared stretch of rounds (classroom convention C12). Volatility = (|ΔS_1| + … + |ΔS_n|) ÷ n.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST Appendix C.3 (a proposed study; no results are reported) hypothesises higher α "leading to faster and more volatile simulation updates".
 
-## Follow-along notes
+Conventions (classroom, not manuscript values): warmth 0–10; f(S) = S.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — Tavi, F = 8, 0, 8, S_1 = 4
 
-## Worked example : we do this together
+α = 0.25:
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Round | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | 4 | 4 | 1 | 5 |
+| 2 | 5 | −5 | −1.25 | 3.75 |
+| 3 | 3.75 | 4.25 | 1.0625 | 4.8125 |
 
-## Guided practice
+Volatility = 3.3125 ÷ 3 ≈ 1.10
 
+α = 0.75:
 
+| Round | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | 4 | 4 | 3 | 7 |
+| 2 | 7 | −7 | −5.25 | 1.75 |
+| 3 | 1.75 | 6.25 | 4.6875 | 6.4375 |
 
-### Example one
+Volatility = 12.9375 ÷ 3 = 4.3125
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+A larger α always gives larger updates on the same record, because ΔS = α·ε. Matching C.3's wording this way is built in, not evidence.
 
-### Example two : this one is different
+## Practice — S_1 = 5, F = 9 then 1
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| α | Round 1: ε, ΔS | S_2 | Round 2: ε, ΔS | S_3 | Volatility |
+|---|---|---|---|---|---|
+| 0.25 | 4, 1 | | | | |
+| 0.75 | 4, 3 | | | | |
 
-## My own work
+The larger α ends nearer to the last feedback (1) because __________________, and its volatility is ______ times as large.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — S_1 = 3, F = 7, 3, 7
 
-### My work is complete when
+| α | S_2 | S_3 | S_4 | \|ΔS\| values | Volatility |
+|---|---|---|---|---|---|
+| 0.2 | | | | | |
+| 0.8 | | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Compare the two paths after round 2 (S_3): ___________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S_1 = 6, F = 10 then 2, α = 0.5. S_2 = ____  S_3 = ____  volatility = ____
+2. Which α gives volatility 0 on any record? ____

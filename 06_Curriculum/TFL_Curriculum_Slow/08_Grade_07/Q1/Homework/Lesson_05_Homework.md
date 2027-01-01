@@ -1,79 +1,32 @@
-# Lesson 5 Homework — Logging Properly
+# Lesson 5 Homework — Three Ways Out
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
-**Follows:** Lesson 5 — Logging Properly · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lulu Okafor is inspecting her hives at Fernmouth Allotments. The record holds three of her simulations.
 
-Name: ______________________   Date set: ________   Due: ________
+Rules (classroom conventions, not manuscript values): θ = 5; fading rate 2. Decayed: E(t), falling by the fading rate, dropped below θ. Released: E(t) dropped below θ in one recorded fall larger than the fading rate. Replaced: a different Sim(t) was active in the next window. A simulation that forms with E(1) below θ, or whose recorded fall is not larger than the fading rate, is labelled decayed.
 
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 5 ended on, from memory:
-
-> "A log nobody can check is not data."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Audit and rewrite the first entries; add four more that pass all four rules.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has six entries passing all four rules
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Intensity At The Time**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Simulation | Record |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) "the queen will be on the middle frame" | E(1) = 6, no other values recorded |
+| (b) "the smoker will go out before the lid is off" | E(t) 10, 8; window 3 states E = 2 |
+| (c) "the bees will cluster on the left of the hive" | E(1) = 6; in window 2 "the bees will cluster on the right of the hive" is active |
 
-You may revise and resubmit this once.
+## Task 1 — Label the endings (3 points)
+
+| | E(t) while active | Run | Ending | The record detail that decides it |
+|---|---|---|---|---|
+| (a) | | | | |
+| (b) | | | | |
+| (c) | | | | |
+
+## Task 2 — Explain one decision (2 points)
+
+A beekeeping friend says (c) should be *decayed*, "because the left-hand simulation faded away". Explain why our rule does not label it decayed. Then say what Core 2.3 gives us and what it does not give us for telling the three endings apart.
+
+______________________________________________________________________
+
+______________________________________________________________________
+
+______________________________________________________________________

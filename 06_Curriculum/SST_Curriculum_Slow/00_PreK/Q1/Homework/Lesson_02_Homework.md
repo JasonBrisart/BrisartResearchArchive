@@ -1,19 +1,15 @@
-# Lesson 2 Home Activity: Before the Reveal - Explain
+# Lesson 2 Home Play — Roll It to the Toy
 
-**00_PreK** · Quarter 1 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored, nothing to return.
 
-## 1. Remember together
-Ask: What did the puppet guess? What card was actually inside?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**For a grown-up at home.** You need a rolled-up sock (the ball) and two soft toys: a roller toy and a catcher toy.
 
-## 2. Do this together
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+1. Hold the roller toy. Say: "Roller is going to roll the sock ball to Catcher."
+2. Before rolling, make Roller whisper a guess: "Catcher will push it back."
+3. Ask the child: "Who will do something back?" (Catcher.)
+4. Roll the sock. Make Catcher do something: push it back, sit on it, or toss it up. Choose any one.
+5. Say what Catcher did back. Play again with a different guess.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+The game is about *who* replies and what Roller guessed. It does not matter whether the guess comes true.

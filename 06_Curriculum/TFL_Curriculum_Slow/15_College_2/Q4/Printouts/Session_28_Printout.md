@@ -1,228 +1,109 @@
-# Session 28 Student Printout — Final Assessment
+# Session 28 Printout — Threat Triage Under Time
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Your Q3 project referee report: rank its three main threats by consequence for the licensed claim.
 
----
+1. ____________________  2. ____________________  3. ____________________
 
-## Today's question
+"If the first is not fixed, the claim becomes …" ________________________________
 
-**Final Assessment: students demonstrate integrated command of measurement?**
+## Key idea
 
-## What I think before the session
+- **Threat triage:** ranking a study's threats by how much each one changes the licensed claim, and dealing with the most consequential first.
+- The ranking question: *If this threat is not fixed, what does the licensed claim become?*
+- Rank depends on the report, not on the type of threat.
 
-Answer this **before** your teacher explains anything.
+## The Ravensworth note (invented)
 
-My first answer to today's question:
+> **Affective intensity sustains lock-gate expectations**
+>
+> Twenty-three adults took part. Each watched 12 clips of a narrowboat approaching the Ravensworth lock; each clip stopped before the gates opened, and the participant said which gate would open first and what would happen. Responses were collected in a 3-second window. After each clip, six probes asked "What are you thinking about right now?".
+>
+> Probe responses were coded M, P or N against the participant's earlier response by the first author, who ran all sessions. One participant was excluded. For each clip we computed an intensity score: the proportion of the six probes on which the expected content recurred, rescaled to 1–7. Persistence was the longest run of M codes. Participants also rated intensity at encoding (1–7); these ratings are not analysed here.
+>
+> Across the 22 participants, intensity and persistence were strongly correlated (r = .81).
+>
+> | Table 1 | Participants |
+> |---|---|
+> | High-intensity group | 12 |
+> | Low-intensity group | 10 |
+> | Total | 24 |
+>
+> These results show that affective intensity governs persistence, as TFL predicts.
 
-____________________________________________________________
+## Worked example — threats 1 and 5
 
-____________________________________________________________
+| Threat | If not fixed, the claim becomes … | Rank |
+|---|---|---|
+| 1. Intensity score computed from recurrence, correlated with recurrence | No claim about intensity: the correlation is produced by construction | above 5 |
+| 5. Table 1 total 24, rows 12 + 10 | Unchanged once corrected | last |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Non-example.** A critique that opens with the table total and "a lack of care that undermines confidence in all the results". What has it done wrong? ____________________
 
-Why:
+## Practice — rank threats 2, 3 and 4
 
-____________________________________________________________
+| Threat | If not fixed, the claim becomes … | Rank (between 1 and 5) |
+|---|---|---|
+| 2. First author, who ran all sessions, coded every probe; no κ | | |
+| 3. "3-second window", no label | | |
+| 4. "One participant was excluded", no rule | | |
 
-## Words I need today
+## On your own — timed critique (18 minutes, 10 points)
 
-**confabulation** — constructing the expectation after the outcome.
+Work alone, notes closed, both editions open.
 
-My own example: ____________________________________________________________
+**(a)** Write the strongest claim the Ravensworth note licenses as it stands. *(3 points)*
 
-**prespecification** — recording what will be measured before the data exist.
+________________________________________________
 
-My own example: ____________________________________________________________
+**(b)** Write the repair for each of the two top-ranked threats, specifically enough that the authors could carry it out. *(4 points)*
 
-**blind coding** — scoring by somebody who does not know the condition.
+________________________________________________
 
-My own example: ____________________________________________________________
+**(c)** Give your recommendation (accept, minor revision, major revision, reject) with the reasons that drive it. *(3 points)*
 
+________________________________________________
 
-## Follow-along notes
+## Self-marking (6 minutes)
 
-Last session ended on this sentence: "That is the last useful thing before the final."
+| Part | Element | Points | Mine | Misconception tag |
+|---|---|---|---|---|
+| (a) | States what the data are: a recurrence-derived score correlated with a recurrence run, in 22 invented participants | 1 | | |
+| (a) | Says the association is produced by construction and licenses no claim about intensity | 1 | | |
+| (a) | Uses bounded wording (no "shows", "governs" or "confirms TFL") | 1 | | |
+| (b) | Repair for circularity: analyse the encoding ratings already collected (or a new independent indicator) as the intensity measure, taken before the outcome and probes | 2 | | |
+| (b) | Repair for coding: second coder blind to clip and session; agreement (κ) reported | 2 | | |
+| (c) | Recommendation of major revision or reject | 1 | | |
+| (c) | Reason tied to the circular intensity score | 1 | | |
+| (c) | Second reason (unblinded coding, or what would make the note acceptable) | 1 | | |
 
-Today's idea, in my teacher's words:
+**The year's eight misconceptions (for tagging each lost element; write "other — Session n" if none fits):**
 
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A paper demonstrating all five outcomes.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A measurement critique naming six specific failures.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A paper with four outcomes and the critique unattempted.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The final: a map, a Sim(t) protocol, an E(t) audit, construct validity, a measurement critique.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. A participant's later report of what they expected is a record of their expectation.
+2. Report is either enough or worthless.
+3. An intensity rating measures E(t).
+4. If intensity and persistence correlate, the gate is supported.
+5. The manuscripts tell us how to measure the loop — so any change breaks TFL, or none matters.
+6. High agreement means the code measures Sim(t).
+7. If the content did not come back, the loop resolved.
+8. My protocol is clear because I understand it.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define threat triage.
+2. Which question decides a threat's rank?
 
-____________________________________________________________
+## The final
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: three other explanations that fit your result as well."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 28 | Student Printout
+| | |
+|---|---|
+| When | Its own exam period after the Q4 test; date on the exam timetable |
+| Length | 120 minutes |
+| Points | 65 |
+| Covers | Sessions 1–28, on new invented cases |
+| Permitted | Clean copies of the Core and Exploratory Editions, without notes |
+| On the paper | Every formula, coding rule, criterion and convention an item needs |

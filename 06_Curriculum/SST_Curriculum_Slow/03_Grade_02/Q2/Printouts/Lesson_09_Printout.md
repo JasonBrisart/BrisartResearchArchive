@@ -1,82 +1,74 @@
-# Lesson 9 Student Printout: What the Story Says - Record
+# Lesson 9 Printout — Shown, Guessed, or Not Told?
 
-**03_Grade_02** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 2** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+## Opening problem
 
-## What I think before the lesson
+| Adult reads | Child does |
+|---|---|
+| "Moss put on her yellow boots. She said, 'I think it will rain.' Did the story show Moss's boots? Did the story show rain? Did the story tell us where Moss went?" | Points to the eye, the thought cloud or the closed book for each question. |
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+👁 **Shown** · 💭 **Guessed** · 📕❓ **Not told**
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**Class rule:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us.
 
-## Follow-along notes
+**Unknown** — what this story has not told us.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Can you point to the sentence? Yes → Shown. No → Not told. "I think", "I bet", "maybe" → Guessed.
 
-## Worked example : we do this together
+## The story (adult reads twice)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**The Puddle at Bramble Park**
 
-## Guided practice
+After the rain, Pip, Hazel and Moss walked through Bramble Park. They found a big puddle on the path. Pip said, "I bet it's really deep." Hazel stood on the path. She said, "I think Pip's socks will get wet." Moss said, "Maybe there are frogs in it." Pip jumped in the puddle. The water came up to Pip's ankles.
 
+Picture: a fox in a green cap standing in a puddle up to his ankles; a hedgehog with a notebook on the path; a turtle in yellow boots beside her.
 
+## Worked example
 
-### Example one
+| Card | Bin |
+|---|---|
+| "Pip jumped in the puddle." | 👁 Shown |
+| Pip: "I bet it's really deep." | 💭 Guessed |
+| "Pip's socks got wet." | 📕❓ Not told |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice (together)
 
-### Example two : this one is different
+| Adult reads the card | Child does |
+|---|---|
+| "The water came up to Pip's ankles." | Shows the sign, then places the card and points to the proof. |
+| "Hazel stood on the path." | Same. |
+| Hazel: "I think Pip's socks will get wet." | Same. |
+| Moss: "Maybe there are frogs in it." | Same. |
+| "Hazel jumped in next." | Same. |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Frames: "It's Shown. The story says ___." · "It's Guessed. ___ said 'I think' / 'I bet' / 'maybe'." · "It's Not told. No sentence says ___."
 
-## My own work
+## On your own
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Adult reads | Child does |
+|---|---|
+| "Hazel sat on a bench in Bramble Park and opened her notebook. A leaf fell on the page. Moss said, 'Maybe the wind will blow it away.' Hazel drew a picture of the leaf." Then reads each card. | Draws a line from each card to one bin. |
 
-### My work is complete when
+| Card | 👁 Shown | 💭 Guessed | 📕❓ Not told |
+|---|---|---|---|
+| "Hazel opened her notebook." | ○ | ○ | ○ |
+| Moss: "Maybe the wind will blow it away." | ○ | ○ | ○ |
+| "Hazel drew a picture of the leaf." | ○ | ○ | ○ |
+| "Hazel took the leaf home." | ○ | ○ | ○ |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Cards to cut out
 
-## Compare with a partner
+Puddle cards: "Pip jumped in the puddle." · Pip: "I bet it's really deep." · "Pip's socks got wet." · "The water came up to Pip's ankles." · "Hazel stood on the path." · Hazel: "I think Pip's socks will get wet." · Moss: "Maybe there are frogs in it." · "Hazel jumped in next."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Bin cards: 👁 Shown · 💭 Guessed · 📕❓ Not told
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child does |
+|---|---|
+| "Moss fed the ducks at Bramble Park. Pip said, 'I think the ducks are hungry.'" 1. "Moss fed the ducks." 2. Pip: "I think the ducks are hungry." 3. "The ducks ate all the bread." | Points to a bin for each card. |

@@ -1,82 +1,70 @@
-# Lesson 4 Student Printout: Two Different Guesses - Transfer
+# Lesson 4 Printout — Describe, Do Not Judge
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. The child points, places cards or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+[Picture: Benny the bear puppet holding the big box with a kite sticking out of it.]
 
-## Words I need today
+Adult reads: Benny says, "Pip is silly."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: say whether Benny's sentence tells us what Pip guessed, and what the story tells us.
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Describe:** say what a character said or did. **Judge:** call the character good, bad, silly or clever.
 
-## Worked example : we do this together
+Our frame: **___ guessed ___. What happened was ___.**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Ask about every sentence: does it say what someone said or did? Or does it call the character a name?
 
-## Guided practice
+## Sorting mats (cut out)
 
+| ✂ DESCRIBES | ✂ JUDGES |
+|---|---|
+| [Picture: a picture frame] | [Picture: a name badge] |
 
+## Worked example — two of Benny's sentences
 
-### Example one
+| Sentence | Mat |
+|---|---|
+| "Pip is silly." | judges — calls Pip a name |
+| "Pip guessed a ball." | describes — says what Pip said |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Turned round: **Pip** guessed **[a ball]**. What happened was **[a kite]**.
 
-### Example two : this one is different
+Not right: "Pip's guess was not a match, so Pip is not clever." The last part calls Pip a name, so the sentence judges.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice — four more sentences (cut out)
 
-## My own work
+Adult reads: each card, then "Does it say what someone said or did? Or does it call the character a name?"
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Child does: places each card on DESCRIBES or JUDGES.
 
-### My work is complete when
+| ✂ Card | ✂ Card | ✂ Card | ✂ Card |
+|---|---|---|---|
+| "Lulu is the clever one." | "Lulu guessed a scarf and it was a scarf." | "Pip is bad at guessing." | "Pip's guess was not a match." |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Helper: "This sentence tells us what ___ said / did."
 
-## Compare with a partner
+## On your own — turn it round
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Adult reads: "Pip is bad at guessing." Turn it into a describing sentence about the soft parcel.
 
-## What my work showed
+Child does: puts pictures in the slots and says the sentence; the adult writes it.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| ___ guessed | ___ | What happened was | ___ |
+|---|---|---|---|
+| [Pip] | | | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Picture cards to choose from: [a hat] [a scarf] [a ball] [a kite] [books] [crayons]
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: 1. "Benny guessed biscuits." 2. "Benny is a silly bear." 3. "Zara guessed ___. What happened was ___." (Zara and the round tin.)
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: points to DESCRIBES or JUDGES for 1 and 2, and says the frame for 3.

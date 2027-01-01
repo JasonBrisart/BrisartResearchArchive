@@ -1,23 +1,65 @@
-# Quarter 3 Quiz
+# Quarter 3 Quiz — Comparing Expected and Observed
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **15 minutes** · **20 points**
 
-**07_Grade_06** · SST: Expectations Meet Feedback · **Total: 20 points**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date/order: __________
+Answer every item on this paper; show your subtraction where there is one.
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## Before you start
+---
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+**1.** Same dimension or different dimension? *(6 points)*
 
-**1.** What does SST propose is being predicted? Use this invented case: Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit. *(4 points)*
+At the invented Hollybrook Puppet Theatre, the puppeteers wrote expectations before Saturday's show. A helper wrote what happened. For each pair, write **same** or **different**, and give a reason.
 
-**2.** Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+| Pair | Expectation (written before) | Observation (written after) | Same or different? | Reason |
+|---|---|---|---|---|
+| a | *The children in the front will shout "Behind you!" when the wolf appears.* | *When the wolf appeared, about 10 children in the front shouted "Behind you!"* | | |
+| b | *At least 15 of the 30 seats will be filled.* | *Warmth of the audience at the end: 4.* | | |
+| c | *The puppeteer's helper will smile at the end.* | *The helper clapped at the end.* | | |
 
-**3.** Create a contrasting non-example for affective role simulation. Explain the decisive difference and what remains unknown. *(4 points)*
+---
 
-**4.** What does SST propose is being predicted? Use this invented case: Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit. *(4 points)*
+**2.** Match, mismatch or cannot tell? *(4 points)*
 
-**5.** Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+Fern is an invented greeter robot at the invented Juniper Garden Centre. Before each group arrives, Fern's program writes an expected warmth score; a staff member scores the group.
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+| Row | Expected warmth | Observed | Label |
+|---|---|---|---|
+| 1 | 3 | 3 | |
+| 2 | 4 | not recorded (staff member answering the phone) | |
+| 3 | 2 | 4 | |
+| 4 | 5 | 5 | |
+
+---
+
+**3.** Work out each difference (observed minus expected). Write the sign on every difference that is not 0. *(4 points)*
+
+| Row | Expected warmth | Observed warmth | Difference |
+|---|---|---|---|
+| 1 | 2 | 4 | |
+| 2 | 4 | 4 | |
+| 3 | 3 | 1 | |
+| 4 | 5 | 3 | |
+
+---
+
+**4.** Fern's twin robot, Bud, works at the garden centre's back gate and records on the **coolness scale** (coolness = 6 − warmth; 1 = laughs, asks a question and stays over a minute · 5 = walks past without stopping). *(6 points)*
+
+Two of Fern's rows, in warmth:
+
+| Row | Warmth expected | Warmth observed | Warmth difference | Coolness expected | Coolness observed | Coolness difference |
+|---|---|---|---|---|---|---|
+| A | 2 | 4 | +2 | | | |
+| B | 5 | 3 | −2 | | | |
+
+(a) Fill in the coolness expected and observed scores for rows A and B.
+(b) Work out the coolness difference for rows A and B.
+(c) The visitors in row A did exactly the same thing on both scales. Explain why the sign changed, and say what row A's coolness difference means about what the visitors did.
+
+_______________________________________________________________
+
+_______________________________________________________________
+
+_______________________________________________________________

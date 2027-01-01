@@ -1,79 +1,28 @@
-# Lesson 13 Homework — Guarantees Versus Predictions
+# Lesson 13 Homework — Commitment, Prediction or Convention?
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 13 — Guarantees Versus Predictions · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented museum has built a classroom model of a gallery guide's expectation of how many visitors will join the 2 o'clock tour. Its information panel mixes six statements. Use the decision ladder and the source lists on your Lesson 13 printout.
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 13 ended on, from memory:
-
-> "Different kinds of claim, tested in different ways."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Sort eight statements into guarantees and empirical predictions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student sorts at least six correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **The Missing Guarantee**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Museum panel statement |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) | How long an expectation stays active across windows is governed by the intensity attached to it. |
+| (b) | In our model, the guide's E(t) falls by 2 per cycle when not reinforced. |
+| (c) | Mild evidence against a firmly held belief is expected to leave the interpretation where it was. |
+| (d) | A thought that seemed to have passed can come back later as unplanned motivation. |
+| (e) | An expectation that has gone quiet is expected to return more readily if it was intense and the new situation closely resembles the old one. |
+| (f) | Our model combines input, memory and simulation with weights 0.6, 0.2 and 0.2. |
 
-You may revise and resubmit this once.
+Two passages not on your printout, for this sheet:
+- Core 3.2: "Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
+- Exploratory 3.5: "This is why a thought that seemed to pass resurfaces as unplanned motivation, and why unresolved emotional material reasserts itself years after the event that generated it, triggered by nothing more than an incidental cue."
+
+## Task 1 — Sort (3 points)
+
+Give the kind (commitment / prediction / classroom convention / Exploratory-only claim) and the source (section, or "course") for each statement.
+
+## Task 2 — What bears on it (2 points)
+
+- For (c): what kind of record would bear on this statement? Say what must be compared and what must be the same in the cases compared.
+- For (b): could any observation of real people bear on this statement? Explain.

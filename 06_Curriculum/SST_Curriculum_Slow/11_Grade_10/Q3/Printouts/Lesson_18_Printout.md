@@ -1,83 +1,68 @@
-# Lesson 18 Student Printout: Repeated Congruence and Proposed Stabilization - Explain
+# Lesson 18 Printout — Persistence Needs a Later Measurement
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **50 minutes**
 
-**11_Grade_10** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-When might a pattern count as stable?
+Invented record. Tavi, warmth scale 0–10 (C1, classroom convention, not a manuscript value); f(S) = S (C3, classroom convention); α = 0.5; S_1 = 4. Rehearsals 4–6 are cancelled: nothing is sampled.
 
-## What I think before the lesson
+| Rehearsal t | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| F_t | 8 | 6 | 6 | — | — | — |
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+Tavi's state after rehearsal 3: ________  B.2 says after rehearsals 4, 5, 6: ________, ________, ________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- B.2 changes S only through an error, and an error needs observed feedback. With C5 (classroom convention, not a manuscript value: no feedback, no update), **B.2 predicts that a state stays exactly where it is until feedback returns.**
+- **Immediate measure:** the state right after the update. **Delayed measure:** the state at the declared later point.
+- **Retention interval:** the declared stretch of rounds between an update and the later measurement of it. Always say what happened in it.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Rehearsal t | S_t | F_t | ε_t | ΔS_t = 0.5·ε_t | S_{t+1} | Record of S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 4 | 8 | 4 | 2 | 6 | 6 |
+| 2 | 6 | 6 | 0 | 0 | 6 | 6 |
+| 3 | 6 | 6 | 0 | 0 | 6 | 6 |
+| 4 | 6 | — | none | none (C5) | 6 | 5.6 |
+| 5 | 6 | — | none | none (C5) | 6 | 5.28 |
+| 6 | 6 | — | none | none (C5) | 6 | 5.024 |
 
-## Worked example : we do this together
+Immediate measure S_4 = 6. Retention interval: rehearsals 4–6, nothing sampled. Delayed measure S_7: B.2 predicts 6, the record shows 5.024 (mismatch 0.976). B.2 has no term that changes S without feedback, so it cannot produce this fall.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not persistence evidence: "6 after rehearsal 2 and still 6 after rehearsal 3". Rehearsal 3 had feedback that matched (ε = 0): a confirmation, not an empty interval.
 
-## Guided practice
+## Practice
 
+Lio, an oboist (invented). S_1 = 3, α = 0.5, rehearsal 1: F = 7. Rehearsals 2–5 cancelled. Record: state after rehearsal 5 = 4.2.
 
+| Item | Answer |
+|---|---|
+| Update at rehearsal 1 (ε, ΔS, S_2) | |
+| Immediate measure | |
+| Retention interval (which rounds, what happened) | |
+| Delayed measure | |
+| B.2 with C5 predicts | |
+| Mismatch | |
+| What the mismatch shows | |
 
-### Example one
+## On your own
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Nell, a violist (invented). S_1 = 2, α = 0.5, rehearsal 1: F = 8. Rehearsals 2, 3, 4: F = 5 each time. Record: Nell's state is 5 after each of those rehearsals.
 
-### Example two : this one is different
+(a) S_2 = ______  Errors in rehearsals 2–4: ______, ______, ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+(b) A club note says *Nell's change persisted for three rehearsals.* Does this record show persistence? Use "retention interval" and "what happened during it".
 
-## My own work
+______________________________________________
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S = 7 after an update; two rounds follow with nothing sampled. B.2 with C5 predicts: ______, ______
+2. Immediate measure versus delayed measure: ______________________________________________
+3. Why does a round with F equal to the prediction not count as an empty interval?
+   ______________________________________________

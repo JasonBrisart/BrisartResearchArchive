@@ -1,37 +1,28 @@
-# Lesson 25 Homework: Predicted Versus Observed Feedback - Record
+# Lesson 25 Homework — Tamsin's Coat-Check Ledger
 
-**07_Grade_06** · Quarter 4 · **Points: 5**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **20 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Tamsin is a volunteer at the coat check of the invented Bellwood Hall. Before each concert interval she writes the warmth she expects from the first person who collects a coat. A second volunteer scores the response on the warmth scale.
 
-## 1. Recall *(1 point)*
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Round | Expected (written before) | Observed description | Observed score | Observed minus expected |
+|---|---|---|---|---|
+| 1 | 3 | says "Thanks" and leaves | 3 | 0 |
+| 2 | 3 | laughs, asks where the café is, chats for two minutes | 5 | +2 |
+| 3 | 4 | smiles and chats briefly about the music | 4 | 0 |
+| 4 | 4 | smiles and chats briefly about the rain | 4 | 0 |
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Preserve a first response before discussion; mark the exact story statements used.
+Write which SST part (2.1, 2.2, 2.3 or 2.4) each of these could stand in for: the "Expected" column; the "Observed description" and "Observed score" columns; the "Observed minus expected" column; the "Expected" in the *next* row.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+Choose one part from Task 1. Using round 2, write one thing the ledger **shows** for that part and one thing it **does not show**.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The Abstract of SST lists five names; sections 2.1–2.5 list five parts. In one sentence, say why we cannot pair them with certainty.

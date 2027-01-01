@@ -1,79 +1,27 @@
-# Lesson 25 Homework — Putting It Together
+# Lesson 25 Homework — Freya And The Rain Barrel
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 25 — Putting It Together · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each part aloud. The child may point, write a letter, draw or say the answer; you may write what the child says. The strip now has four boxes: Notice, Remember, Expect, Find out (what really happened).
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 25 ended on, from memory:
-
-> "You can do the whole thing now."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Two complete traces about real events, unaided.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has two complete unaided traces
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Checking Your Own**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya the fox has a rain barrel at Bramble Farm. Here are four cards. **A.** Freya expects the barrel will be full in the morning. **B.** Freya sees dark clouds, and the first drops tap on the barrel lid. **C.** Freya remembers: last time it rained all night, the barrel was full by morning. **D.** In the morning the barrel is only half full. A leaf blocked the pipe. Put each card in its box." | Writes A, B, C or D in each box, or points while the adult writes. |
 
-You may revise and resubmit this once.
+| Notice | Remember | Expect | Find out |
+|---|---|---|---|
+| | | | |
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Olive the otter says: 'Freya expected a full barrel because it was half full.' Is 'it was half full' a good because? Why or why not?" | Circles yes or no, and says why. |
+
+yes &nbsp;&nbsp;&nbsp;&nbsp; no
+
+Why (adult writes): ______________________________

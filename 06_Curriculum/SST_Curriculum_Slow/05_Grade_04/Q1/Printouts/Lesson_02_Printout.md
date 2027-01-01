@@ -1,83 +1,71 @@
-# Lesson 2 Student Printout: Record What Happened - Explain
+# Lesson 2 Printout — Five Channels of a Response
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+> **Version A.** Juniper asked Theo, "Can you test my crossword?" Theo answered at once: "Sure."
+>
+> **Version B.** Juniper asked Theo, "Can you test my crossword?" Theo kept looking out of the window. About 8 seconds later he said, "Sure."
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+The words are the same. What is different? ______________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Response:** the reply or action actually shown.
+- **Channel:** one way a response can show: words, voice, face, actions or timing.
+- **Five channels (classroom convention):** "We record five channels: words, voice, face, actions, timing."
 
-## Follow-along notes
+In each row, write what someone could **see or hear**. Do not write what it means.
+If the story says nothing about a channel, write **not recorded**.
+If the story says no words were spoken, write **none — said nothing**.
+Mixed channels stay mixed. Write them all.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+> Rosa looked at Amara's cartoon for about 6 seconds. Then she said, quietly and flatly, "Okay." Her eyebrows went up. She did not smile. She put the cartoon on the "maybe" pile.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Channel | What was seen or heard |
+|---|---|
+| Words | "Okay." |
+| Voice | quiet and flat |
+| Face | eyebrows up, no smile |
+| Actions | put the cartoon on the "maybe" pile |
+| Timing | spoke after about 6 seconds of looking |
 
-## Guided practice
+**Not a channel entry:** Face: unsure. That is a meaning. Write what the face did.
 
+## Practice
 
+> Felix showed Mr Lindqvist his photo of Pebble Pond. Mr Lindqvist laughed as soon as he saw it and said, "Where's the duck?" He pointed at the bottom corner of the photo.
 
-### Example one
+| Channel | What was seen or heard |
+|---|---|
+| Words | |
+| Voice | |
+| Face | |
+| Actions | |
+| Timing | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+> Rosa handed Theo Juniper's new crossword. Theo said nothing. He started filling it in at once, humming. He finished it in 3 minutes.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Channel | What was seen or heard |
+|---|---|
+| Words | |
+| Voice | |
+| Face | |
+| Actions | |
+| Timing | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write the channel for each note. If it is not a channel entry, write **meaning**.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. spoke very fast ____________
+2. waited about 10 seconds before answering ____________
+3. folded her arms ____________
+4. looked happy ____________

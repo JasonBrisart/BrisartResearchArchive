@@ -1,79 +1,36 @@
-# Lesson 24 Homework — The Mechanism Review
+# Lesson 24 Homework — Dov's Bridge Road Report
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 24 — The Mechanism Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dov Brenner drives the Fernmouth Library van. He kept an invented deck of 11 cards at the van's Bridge Road stop and wrote a short report.
 
-Name: ______________________   Date set: ________   Due: ________
+What the cards show:
+- Ten cards are prospective: long-running 4 (3 accurate), short-lived 6 (2 accurate).
+- Card B6 is short-lived and inaccurate. It was written at 11:05; its outcome was known at 11:00.
 
----
+Dov's report:
 
-## 1. Recall *(1 point)*
+> *Long: 3 of 4 = 75%. Short: 2 of 7 = 29%.*
+> *Counter-result (written after the table): if long-running cards are not accurate more often, I'm wrong.*
+> *Conclusion: so the next long-running card on the Bridge Road round will be right.*
 
-Write the sentence Lesson 24 ended on, from memory:
+Rules (classroom conventions, not manuscript values): An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted. Row rate = accurate in the row ÷ episodes in the row. A counter-result is a result, stated before the records are examined, that would count against a claim.
 
-> "Next time: putting the whole argument together."
+## Task 1 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Find three faults in Dov's report. For each, say what is wrong and how to fix it.
 
-____________________________________________________________
+| Fault | What is wrong | Fix |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
-
-Review with eight cases classified and four applications judged.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class handles at least nine of twelve correctly
-
-____________________________________________________________
-
-____________________________________________________________
+Rewrite Dov's conclusion as a bounded conclusion.
 
 ____________________________________________________________
 
 ____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **The Whole Distinction**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.

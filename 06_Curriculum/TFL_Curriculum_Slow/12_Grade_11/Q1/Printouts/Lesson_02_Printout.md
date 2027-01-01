@@ -1,228 +1,103 @@
-# Lesson 2 Student Printout — The Measurement Map
+# Lesson 2 Printout — Pinning Down the Prediction
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Code each of L07's responses on your own. Then compare with a neighbour.
 
----
-
-## Today's question
-
-**The Measurement Map: students build a seven-line measurement map?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "By the framework's own standard, most casual uses are invalid."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A line stating the exact prompt and response format.
-
-| Step | What I write |
+| Response | Your code |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| red 7 | |
+| a red one, maybe 7 | |
+| same as last time (the round before was "red 7") | |
+| red 7 or red 1 | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+Core 3.4, "Simulation coding" row: "The active simulation must remain identifiable so later cycles can be compared against it."
 
-## Guided practice
+- **Coding scheme** — the written rules that assign each response to exactly one code, including a code for responses that cannot be coded.
+- **Inter-coder agreement** — the percentage of responses to which two coders, working separately, gave the same code.
 
-### Example one
+| Classroom convention, not a manuscript value | Rule |
+|---|---|
+| Convention 6 — Coding agreement | Two coders must agree on at least 80% of responses before codes are used; below that, the scheme is refined and all responses recoded. |
 
-The case: A line stating the recording interval and the device.
+**Lantern coding scheme, version 1.** Codes: colour + number, or "uncodeable".
+1. A response naming one colour and one number gets the code colour + number (spelled-out numbers and reversed order count).
+2. An obvious misspelling of a colour counts as that colour.
+3. Anything else is "uncodeable".
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+| Round | Response | Tomas | Priya | Same? |
+|---|---|---|---|---|
+| 1 | red 7 | red 7 | red 7 | yes |
+| 2 | red seven | red 7 | red 7 | yes |
+| 3 | a red one, maybe 7 | red 7 | uncodeable | no |
+| 4 | red 7 | red 7 | red 7 | yes |
+| 5 | same as last time | red 7 | uncodeable | no |
+| 6 | gold 4 | gold 4 | gold 4 | yes |
+| 7 | gold four | gold 4 | gold 4 | yes |
+| 8 | something warm | uncodeable | uncodeable | yes |
+| 9 | red 7 or red 1 | red 7 | uncodeable | no |
+| 10 | blue 2 | blue 2 | blue 2 | yes |
+| 11 | blue 2 | blue 2 | blue 2 | yes |
+| 12 | same as last time | blue 2 | uncodeable | no |
+| 13 | green 5 | green 5 | green 5 | yes |
+| 14 | green 5 | green 5 | green 5 | yes |
+| 15 | gren 5 | green 5 | green 5 | yes |
+| 16 | red 7 | red 7 | red 7 | yes |
+| 17 | something warm | uncodeable | uncodeable | yes |
+| 18 | red 7 | red 7 | red 7 | yes |
+| 19 | 7 red | red 7 | red 7 | yes |
+| 20 | gold 1 | gold 1 | gold 1 | yes |
 
-How they relate: ____________________________________________________________
+Agreement = 16 / 20 = 80%. Meets Convention 6. Three of the four disagreements come from two gaps in the scheme.
 
-### Example two — this one is different
+**Non-example.** Tomas and Priya decide each code together: "100% agreement". Not inter-coder agreement — they did not code separately.
 
-The case: A line stating that intensity will be assessed appropriately.
+## Practice
 
-Is this an example of today's idea?    YES  /  NO
+New rules:
+4. A hedge (maybe, probably, I think) does not change the code: code the card named.
+5. "Same as last time" (or "same again") gets the previous round's agreed code.
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Build a first-draft map, then have a partner mark every unrunnable line.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Round | Response | Rule that now decides it | Code |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 3 | a red one, maybe 7 | | |
+| 5 | same as last time | | |
+| 9 | red 7 or red 1 | | |
+| 12 | same as last time | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+New agreement: ____ / 20 = ____ %
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+Rounds 21–30, coded separately under rules 1–5.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Round | Response | Tomas | Priya |
+|---|---|---|---|
+| 21 | green 5 | green 5 | green 5 |
+| 22 | green 5 again | green 5 | green 5 |
+| 23 | green | green 5 | uncodeable |
+| 24 | gold 1 | gold 1 | gold 1 |
+| 25 | gold 1, maybe | gold 1 | gold 1 |
+| 26 | a gold one | gold 1 | uncodeable |
+| 27 | blue 8 | blue 8 | blue 8 |
+| 28 | same as last time | blue 8 | blue 8 |
+| 29 | blue | blue 8 | uncodeable |
+| 30 | red 3 | red 3 | red 3 |
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Agreement: ____ / 10 = ____ %
+2. Against Convention 6, what must happen next?
+3. The commonest disagreement is: ______________________. Rule 6: ______________________
+4. Which responses are recoded, and by whom?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most first maps come back heavily marked. That is the intended result."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 2 | Student Printout
+1. Two coders agree on 22 of 25 responses. Agreement? Does it meet Convention 6?
+2. Under rules 1–5 and the class's rule 6 (a colour with no number, or a number with no colour, is uncodeable), code: "probably gold 6"; "same again" (previous round's code: blue 2); "a nine".
+3. Why is "Tomas and Priya agreed after discussing" not inter-coder agreement?

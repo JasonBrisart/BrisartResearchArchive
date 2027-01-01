@@ -1,39 +1,75 @@
-# Lesson 21 Activity Sheet: A Reply Is Not an Ending - Audit
+# Lesson 21 Printout — Four Ways to Reply
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+## For the adult
 
-## Before we start : ask this
+1. Print one large set of reply cards for yourself and, for each pair, two copies of each card (8 cards) and one reply strip.
+2. Act the whole reply once, then replay one part at a time; after each part ask "Which card?"
+3. Waiting is always shown the same way: the puppet looks at the other puppet and holds still while you count "1-2-3" out loud.
+4. The child points, places or says. No reading or writing.
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Pip hands Dot a coin. What did Dot do back?
 
-## Our word today
+[Picture: Dot the duck in a blue apron behind the counter, smiling, holding a bun out to Pip the penguin.]
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+A reply can show with the face, the voice, by waiting or by doing.
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees.
+## Reply cards (cut out)
 
-Before card: __________________  After card: __________________
+| Card | Picture |
+|---|---|
+| Face | a smiling face outline |
+| Voice | a mouth with sound lines |
+| Waiting | a sand timer |
+| Doing | a hand holding something |
 
-## Was it what you thought?
+## Reply strip (one per pair)
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Part 1 | Part 2 | Part 3 | Part 4 |
+|---|---|---|---|
+| [   ] | [   ] | [   ] | [   ] |
 
-## Tell somebody
+## Worked example — Dot at the Pretend Shop
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+| Part | Card |
+|---|---|
+| smiles | face |
+| says "Thank you" softly | voice |
+| looks at Pip, holds still, 1-2-3 | waiting |
+| hands Pip the bun | doing |
 
-## Say it back
+## Practice — Rumi on the Pretend Bus
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| Part | Card |
+|---|---|
+| says "Tickets, please!" loudly | [   ] |
+| holds out his paw | [   ] |
+
+## On your own — Bo at his blue door
+
+| Part | Card |
+|---|---|
+| opens the door | [   ] |
+| looks at Pip, holds still, 1-2-3 | [   ] |
+| grins | [   ] |
+
+**Then the chain (say or point):** Bo opened the door (doing) → looked and held still (waiting, not 'no reply yet': he had already replied) → grinned (face).
+
+## Exit ticket
+
+1. Dot says "Hello!" Point to the card. [face] [voice] [waiting] [doing]
+2. Dot hands Pip a napkin. Point to the card. [face] [voice] [waiting] [doing]
+
+## Adult notes
+
+| Pair / child | Bo part 1 | Bo part 2 | Bo part 3 | Added a card? | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |

@@ -1,41 +1,39 @@
-# Portfolio Guide — Grade 10
+# Portfolio Guide
+**Grade 10** · The Gate and the Commitments · **Quarters 1–4** · **Year-long collection, not scored**
 
-The portfolio is **cumulative and selective**. You do not keep everything. You
-keep enough to compare your early work with your later work.
+The Grade 10 portfolio collects five pieces of finished work from the year. It is reviewed for reasoning only: the calculations, the sections cited, the labels on conventions and editions, and the bounds on conclusions. It is not a second mark for the projects, and nothing in it is personal: every case is invented or comes from dice runs on the Gate Box.
 
-## What to keep
+## What goes in
 
-| Item | How many | When |
+| Piece | From | What the reviewer looks at |
 |---|---|---|
-| Lesson printouts | 1 per quarter | Your strongest, chosen by you |
-| Homework | 1 per quarter | The one you learned most from |
-| Quiz reflection | 1 per quarter | After each quiz |
-| Quarter project | All 4 | At the end of each quarter |
-| A corrected test item | 1 per quarter | The one you got wrong and fixed |
-| Your strongest example | 1 for the year | Any time |
-| A result that did not fit | 1 for the year | When it happens |
-| A corrected misconception | 1 for the year | When you correct it |
-| Reflection journal | 4 entries plus the year entry | End of each quarter |
+| 1. The Gate Brief | [Q1 Project](../Q1/Project/Q1_Project.md), after Lesson 8 | Carry-over marked before each F; whether any high-E / low-E difference appears before carry-over is possible; the Core 2.1 tension disclosed; a conventions box |
+| 2. The Adaptation Ruling | [Q2 Project](../Q2/Project/Q2_Project.md), after Lesson 16 | Each ruling checked against both Core 4.6 lists; the five defining conditions; a counter-observation that keeps its held-constant condition |
+| 3. The Investigation Report, with the peer's question log attached | [Q3 Project](../Q3/Project/Q3_Project.md), after Lesson 24 | The outcome definition; a method repaired from the log; a contemporaneous record; results kept apart from interpretation; what is built in by construction |
+| 4. The Reentry Brief | [Q4 Project](../Q4/Project/Q4_Project.md), after Lesson 30 | 2×2 percentages, differences and interaction; a crossed design with a stop rule; dormant versus resolved named as a limit; the explainer keeps Core and Exploratory apart |
+| 5. One corrected explainer | Lesson 29 (the Harrow Quay Gazette column) or Lesson 15 (the handout *Seven Promises of the Loop*) | Each correction cited to a section or marked "not in either edition", without overcorrecting (affect still matters through persistence) |
 
-## What not to keep
+Include the marked versions with the teacher's comments. A revised version may sit beside the original, with the changes marked; both stay in.
 
-Everything else. A portfolio that keeps every page cannot be compared against
-itself.
+## The cover sheet (one page)
 
-## The comparison that matters
+For each piece, write two lines:
+- **The strongest piece of reasoning in it**, with its section (e.g. *Item 3 of the brief: no difference at cycle 1, so nothing counts against Core 2.3*).
+- **One correction made after feedback**, with what was wrong and what it is now (e.g. *my conclusion said "proves"; it now states the conditions and what the table does not show*).
 
-At the end of the year, put your Quarter 1 printout next to your Quarter 4
-printout and write what changed. That comparison is the portfolio's purpose.
+The cover sheet is about the work, not about the writer. It does not ask how anyone feels about TFL, how confident they are, or whether they agree with it.
 
-_______________________________________________________
+## How it is reviewed
 
-_______________________________________________________
+The teacher (or a colleague) reads the cover sheet and checks each claim against the piece, using four questions:
 
-## This grade's outcomes
+1. Are the calculations right, with the carry-over decision written before each F?
+2. Is every source claim tied to a section, and every quotation exact?
+3. Is every invented number labelled a classroom convention, and every Exploratory-only claim reported as "the Exploratory Edition claims …"?
+4. Does every conclusion state what was found, under which conditions, and what it does not show?
 
-Your portfolio should show evidence of each:
+Feedback is two or three written sentences, naming the lesson or [Reteaching](Reteaching.md) routine to revisit where a question is answered *no*. The portfolio carries no points and does not change any project or final mark; agreeing with TFL earns nothing, and a well-argued disagreement is welcome.
 
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Convert a guarantee into an observation that would violate it
-- [ ] Design a method a peer can run without asking a question
+## Never included
+
+Anything about the writer's own feelings, beliefs, friends, family or daily life; any record a student made of themselves; any dice run collected without the teacher's approval under school procedures.

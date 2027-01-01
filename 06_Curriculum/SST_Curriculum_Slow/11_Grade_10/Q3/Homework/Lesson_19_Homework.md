@@ -1,37 +1,18 @@
-# Lesson 19 Homework: Repeated Congruence and Proposed Stabilization - Compare
+# Lesson 19 Homework — Unrolling the Update
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Mei is on an invented robotics team; each round is a build review. Warmth scale 0–10 (C1, classroom convention, not a manuscript value); f(S) = S (C3, classroom convention); fixed α = 0.5; S_1 = 6. Feedback: F_1 = 4, F_2 = 9, F_3 = 3.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Compute S_2, S_3, S_4 stepwise. Then unroll S_4 into recency weights × values and check that you get the same S_4.
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Which feedback value **contributes** the most to S_4? Which has the largest **recency weight**? Explain why the answers differ.
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 3 (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Round 2's review was delivered loudly by the team captain; round 3's was a quiet note. Under the fixed-α rule, does the loudness change either round's recency weight? Give the reason.

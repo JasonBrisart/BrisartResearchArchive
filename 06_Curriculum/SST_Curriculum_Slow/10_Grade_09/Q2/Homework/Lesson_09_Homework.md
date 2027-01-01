@@ -1,37 +1,29 @@
-# Lesson 9 Homework: Predicted Versus Observed Feedback - Record
+# Lesson 9 Homework — Reading the Symbols
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Tollmere Community Theatre** (invented). Wren is the theatre's new front-of-house manager. At the interval of each performance the box-office clerk codes the audience's response to Wren's welcome on the feedback scale: whole numbers from −3 (strongly disapproving) to +3 (strongly approving), 0 neutral (classroom convention, not a manuscript value). Before each performance Wren writes down what response she expects, on the same scale. Each performance is one time step.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Use the symbol table from your Lesson 9 printout.
 
-## 1. Recall *(1 point)*
+## Task 1 — Words to symbols (2 points)
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Write each sentence as one symbol line.
 
-## 2. The task *(2 points)*
+1. Before performance 2, Wren's stated expectation was +2.
+2. At the interval of performance 2, the box-office clerk coded the audience at −1.
+3. Going into performance 4, the record gives Wren's simulation as 0.5.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Preserve a first response before discussion; mark the exact story statements used.
+## Task 2 — Symbols to words (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Write each line as a full sentence that names the performance and says who supplied the number.
 
-## 3. Explain it *(1 point)*
+1. F_3 = 0
+2. F̂_5 = 1
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Correct a study sheet (1 point)
 
-## 4. Carry forward *(1 point)*
+An invented study sheet says: "In Appendix B, F_t means Feedback valence."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write one sentence that corrects it and names the section of the manuscript each meaning comes from.

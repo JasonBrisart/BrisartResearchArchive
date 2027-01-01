@@ -1,79 +1,35 @@
-# Lesson 19 Homework — Repairing A Method
+# Lesson 19 Homework — Team Heron's Log
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 19 — Repairing A Method · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+Team Heron ran Team Egret's protocol for the Ember Wheel (an invented classroom model: a counter L and a four-colour spinner; the lamp stays lit while L is 3 or more).
 
----
+> **Protocol E (Team Egret)**
+> 1. Start L at 6 for condition A and at 4 for condition B. Do all condition A runs first.
+> 2. Spin; move L by the wheel: Red and Blue down 1, Green down 2, Yellow up 1 (never above 8).
+> 3. Spin until L first falls below 3; count the spin that puts the lamp out.
+> 4. Do 12 runs per condition.
+> 5. Write each colour and the count in the table.
 
-## 1. Recall *(1 point)*
+**Team Heron's question log**
 
-Write the sentence Lesson 19 ended on, from memory:
-
-> "The second run should produce fewer questions. If not, the repair missed."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Repair the design and have a second classmate attempt it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the second run produces fewer questions than the first
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **Running The Investigation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Entry | Log |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| a | The spinner stopped exactly on the line between Green and Yellow. The protocol says nothing. Spun again. |
+| b | Spun Yellow at L = 8 and moved L to 9. |
+| c | Did 12 condition B runs first because the condition A sheet was missing. |
+| d | Line 5 says "the table". No table was attached. Drew my own with columns colour, L, count. |
 
-You may revise and resubmit this once.
+## Task 1 — Gap or slip? (2 points)
+
+Classify each entry (a–d) and say what the page says. Half a point each.
+
+## Task 2 — Repair the gaps (2 points)
+
+For each entry you classified as a gap, write the line Team Egret should add or rewrite. One point each.
+
+## Task 3 — A slip with a consequence (1 point)
+
+Entry (c) changed the order of the runs. Is it a gap or a slip? Does Team Egret need a new line in the protocol? Explain.

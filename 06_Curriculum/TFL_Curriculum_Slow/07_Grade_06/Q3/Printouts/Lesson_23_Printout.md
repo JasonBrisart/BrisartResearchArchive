@@ -1,214 +1,108 @@
-# Lesson 23 Student Printout — Auditing For Identifiability
+# Lesson 23 Printout — Auditing A Trace
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two entries from window 3 of Rory's trace of Hal (full trace below):
 
----
+> Sim(3): *the soup thing* · F(3): *Hal expects the deck to tilt again because he is tense, so he keeps holding.*
 
-## Today's question
+Something is wrong with each entry. What?
 
-**Auditing For Identifiability: students audit a partner's maps for unidentifiable simulations?**
+Sim(3): ______________________________ F(3): ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**audit** — checking a record entry by entry against stated rules and writing a specific fix for each fault.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Knowing what is excluded is knowing the model."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An audit marking a Sim(t) that names no outcome.
-
-| Step | What I write |
+| Rule | Says |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| R1 | Only what the account gives. If the account does not supply a variable, write "not given". |
+| R2 | Each entry in its own column: a memory in Minfo(t), a feeling in E(t), an expectation in Sim(t). |
+| R3 | The identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement): a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true. |
+| R4 | E(t) adds nothing to what Sim(t) or F(t) contains, so it is never written as the reason for their content (Core 2.3). |
 
-Why this is a valid example:
+Go cell by cell. Name the rule. Fix from the account. **Leave correct entries alone.**
 
-____________________________________________________________
+E(t) levels low / medium / high are a classroom convention, not a manuscript value.
 
-## Guided practice
+## Worked example
 
-### Example one
+**Hal's account**
 
-The case: An audit marking a Sim(t) that is a mood.
+> **Window 1.** Through the galley porthole Hal sees the breakwater light ahead and feels the deck begin to lift. He remembers that on rough days the big swell starts just past the breakwater. He expects the soup pot to slide toward the edge of the stove when the ferry passes the breakwater. He is uneasy. He wedges a towel against the pot.
+> **Window 2.** The ferry passes the breakwater. The deck tilts sharply and the pot shifts toward the edge. Hal remembers that the pot slid off on a rough crossing last month. He expects the pot to slide off the stove unless it is held. He is tense, more than before. He grips the handle.
+> **Window 3.** The deck levels out and the pot stays on the stove, Hal's hand on the handle. He remembers that the swell past the breakwater comes in sets of three. He expects the next swell to tilt the deck again within a few seconds. He is still tense. He keeps hold of the handle.
 
-What was there before: ____________________________________________________________
+**Rory's trace (fictional classmate)**
 
-What happened: ____________________________________________________________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) |
+|---|---|---|---|---|---|
+| 1 | breakwater light ahead; deck beginning to lift | he remembered the storm of last winter | the soup pot will slide toward the edge of the stove when the ferry passes the breakwater | breakwater close, swell about to start, pot likely to slide — wedge a towel against it | uneasy (medium) |
+| 2 | deck tilts sharply; pot shifts toward the edge | the pot slid off on a rough crossing last month | worried | pot moving, tilt steep, slid off last month, will go over unless held — grip the handle | tense (high) |
+| 3 | deck level; pot still on the stove, hand on the handle | the swell past the breakwater comes in sets of three | the soup thing | Hal expects the deck to tilt again because he is tense, so he keeps holding | still tense (high) |
 
-How they relate: ____________________________________________________________
+**Window 1, audited:** Input ✓ · Minfo ✗ · Sim ✓ · F ✓ · E ✓
 
-### Example two — this one is different
+| Window | Column | Entry | Rule broken | Fix |
+|---|---|---|---|---|
+| 1 | Minfo(t) | he remembered the storm of last winter | R1 — not in the account | on rough days the big swell starts just past the breakwater |
 
-The case: An audit passing all five maps without comment.
+Not a fault: Minfo(2) "the pot slid off on a rough crossing last month" — window 2 of the account says exactly this.
 
-Is this an example of today's idea?    YES  /  NO
+**Partly completed — window 2:**
 
-What is missing:
+| Window | Column | Entry | Rule broken | Fix |
+|---|---|---|---|---|
+| 2 | Sim(t) | worried | R___ — ______________________ | ______________________ |
 
-____________________________________________________________
+## Practice
 
-What would have to change for it to count:
+Audit window 3 of Rory's trace. Tick every correct cell; write a line for every fault.
 
-____________________________________________________________
+Window 3: Input ___ · Minfo ___ · Sim ___ · F ___ · E ___
 
-## My own work
+| Window | Column | Entry | Rule broken | Fix |
+|---|---|---|---|---|
+| 3 | | | | |
+| 3 | | | | |
 
-**Instructions.** Audit a partner's five maps and mark every failing Sim(t).
+Frame: *In window ___, the ___ entry "___" breaks R___ because ___. The account says "___", so the fix is ___.*
 
-Use your own material. Do not use my examples or your teacher's.
+## On your own
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+**Kofi's account**
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+> **Window 1.** Kofi crouches at the net post. The ball clips the net cord and pops up. He remembers that balls that clip the cord on this court usually drop on the near side. He expects the ball to drop on the near side of the net. He is alert. He shifts his weight forward.
+> **Window 2.** The ball drops on the far side and rolls toward the back fence. He remembers that the back fence on this court has a gap at the left corner. He expects the ball to roll through the gap at the left corner. He is calm. He starts to jog toward the left corner.
+> **Window 3.** The ball stops against the fence, just short of the gap. He expects the server to ask for a new ball within a few seconds. He is calm. He picks up a fresh ball from the basket.
 
-____________________________________________________________
+**Anya's trace (fictional classmate)**
 
-____________________________________________________________
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) |
+|---|---|---|---|---|---|
+| 1 | ball clips the net cord and pops up | not given | balls that clip the cord on this court usually drop on the near side | ball popping up off the cord, cord balls usually drop near side, will drop near side — lean forward | alert (medium) |
+| 2 | ball drops on the far side, rolling toward the back fence | the back fence on this court has a gap at the left corner | because he was calm, the ball will roll through the gap at the left corner | ball on the far side heading for the fence, gap at the left corner, will roll through the gap — jog to the left corner | calm (low) |
+| 3 | ball stopped against the fence, short of the gap | not given | something with the server | ball stopped at the fence; new ball wanted soon — take one from the basket | calm (low) |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Window | Column | Entry | Rule broken | Fix |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Is any "not given" in Anya's trace correct? Which, and why? ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The account: *The disc curves left in the cross-wind. Juno remembers the wind on this pitch pushes discs toward the car park. She expects the disc to land past the red cone. She is excited.*
 
-____________________________________________________________
+| Input(t) | Minfo(t) | Sim(t) | E(t) |
+|---|---|---|---|
+| disc curving left in the cross-wind | the wind on this pitch pushes discs toward the car park | she's excited it'll be a good throw | excited (high) |
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The failing ones are easy to spot in somebody else's work."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 23 | Student Printout
+1. Which cell has a fault? Name the rule. ______________________
+2. Write the fix. ______________________
+3. A classmate flagged one correct cell as invented. Which cell is most likely, and why is it correct? ______________________

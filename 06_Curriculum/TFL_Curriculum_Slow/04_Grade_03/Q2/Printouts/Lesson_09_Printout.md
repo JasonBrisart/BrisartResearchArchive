@@ -1,214 +1,85 @@
-# Lesson 9 Student Printout — Taking A Moment Apart
+# Lesson 9 Printout — Taking A Moment Apart
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Priya, Monday morning, at the Oak Street stop. Right now: "The 7 is late today — it'll come soon, but I'll be later than usual."
 
----
+What do you think Priya noticed? ______________________________
 
-## Today's question
+What do you think she remembered? ______________________________
 
-**Taking A Moment Apart: students decompose a described moment into three parts?**
+What do you think she expected? ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+The moment card is our class way of writing a moment:
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: taking a moment apart on purpose."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Parts that plausibly produce the stopping and looking up.
-
-| Step | What I write |
+| Line | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 Who and when | |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | |
 
-Why this is a valid example:
+Feeling box (beside the card): low / medium / high. The feeling is never written in line 5 and is never the reason for line 4.
 
-____________________________________________________________
+**Decompose:** take a right-now line apart to find the noticed, remembered and expected parts that built it.
 
-## Guided practice
+1. Read line 5. Underline the pieces that hint at parts.
+2. Line 2: what the character takes in **now** (sees, hears, smells, touches, tastes).
+3. Line 3: what comes from **before**.
+4. Line 4: what the character thinks **will happen next**.
 
-### Example one
+Take every part from the story. Never copy line 5's words into lines 2–4.
 
-The case: Two different decompositions that both work.
+## Worked example
 
-What was there before: ____________________________________________________________
+> It was Monday morning. Priya stood at the Oak Street stop with her school bag. She looked down the road: no red bus, just an empty road. The clock above the stop said 8:22. Priya did not need to read the timetable — she knew the number 7 was due at 8:15. "It'll be here in a few minutes," she thought. "The 7 is late today — it'll come soon, but I'll be later than usual."
 
-What happened: ____________________________________________________________
+| Line | |
+|---|---|
+| 1 Who and when | Priya at the Oak Street stop, Monday morning, when the stop clock says 8:22 |
+| 2 Noticed | an empty road with no red bus; the stop clock says 8:22 |
+| 3 Remembered | the number 7 is due at 8:15 |
+| 4 Expected | the bus will come in a few minutes |
+| 5 Right now | "The 7 is late today — it'll come soon, but I'll be later than usual." |
 
-How they relate: ____________________________________________________________
+Feeling box: empty (the story does not say).
 
-### Example two — this one is different
+**Not like this:** Noticed "the 7 is late" · Remembered "it'll come soon" · Expected "Priya felt cross". The first two are chopped out of line 5. The third is a feeling — it goes in the feeling box, and the story never says it.
 
-The case: Parts that would have produced a completely different behaviour.
+## Practice
 
-Is this an example of today's idea?    YES  /  NO
+> On Saturday Milo climbed the hill by the Brookfield Park pond with his red kite. Down by the pond, the reeds were bent flat by the wind. Milo knew that when the reeds bent flat, the wind was strong enough to lift his kite. He was sure the kite would go straight up the first time he let go. "Great kite wind — up it goes first try!"
 
-What is missing:
+| Line | |
+|---|---|
+| 1 Who and when | Milo on the hill by the pond, Saturday, as he gets ready to let go of the kite |
+| 2 Noticed | Milo sees ______________________ (now) |
+| 3 Remembered | Milo knew ______________________ (before) |
+| 4 Expected | Milo was sure ______________________ (next) |
+| 5 Right now | "Great kite wind — up it goes first try!" |
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+> On Saturday morning Hazel walked to bed 4 in the community garden. The tomato plants were drooping, and the soil around them was dry and cracked. It had not rained all week, she remembered. She was sure that by the afternoon the leaves would hang down even lower. "Bed 4 is thirsty — water it before the sun gets high."
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Decompose six described moments; several answers are plausible for each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Line | |
+|---|---|
+| 1 Who and when | Hazel at bed 4, Saturday morning |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Bed 4 is thirsty — water it before the sun gets high." |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> Sam stood backstage at a Monday rehearsal. The director clapped twice. Sam remembered that two claps meant "places, please". He was sure the curtain would open in a moment. "Two claps — to my place by the props table!"
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You can work backwards to the three things that built it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 9 | Student Printout
+1. Line 2 (noticed): ______________________________
+2. Line 3 (remembered): ______________________________
+3. Line 4 (expected): ______________________________

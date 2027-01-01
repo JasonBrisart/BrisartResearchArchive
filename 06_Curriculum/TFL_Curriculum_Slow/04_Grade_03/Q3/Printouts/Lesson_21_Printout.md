@@ -1,214 +1,88 @@
-# Lesson 21 Student Printout — The Question Mark Audit
+# Lesson 21 Printout — Finding Hidden Gaps
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> At 8:00 on Monday Mr Dunn unlocks the Brookfield Park boathouse. He sees two oars lying on the floor.
 
----
-
-## Today's question
-
-**The Question Mark Audit: students audit a partner's reconstruction for unmarked gaps?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You do not pick the one you like."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An audit naming line three as unsupported and unmarked.
-
-| Step | What I write |
+| Line | Support |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 2 Noticed: two oars lying on the floor | "He sees two oars lying on the floor." |
+| 3 Remembered: he left the oars on the rack on Friday | |
 
-Why this is a valid example:
+Which line would you trust less? Why? ______________________________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Hidden gap:** a line that looks sure but has no support and no question mark.
 
-### Example one
+Audit one line at a time:
 
-The case: An audit naming a line whose evidence cannot be pointed at.
+1. Is the line a **?**? Then it is honest. Move on.
+2. Is there anything in the support box?
+3. Do the words **say** the line (strong) or **hint** at it (weak)?
+4. Empty box, or words that neither say nor hint at the line, and no "?" → **hidden gap**.
 
-What was there before: ____________________________________________________________
+Labels: **strong** (the support says the line) · **weak** (the support only hints) · **?** (honest gap) · **hidden gap**. A label judges only the support written on the card. If the story has better support somewhere else, write the label, then note the better support for tomorrow's repair.
 
-What happened: ____________________________________________________________
+## Worked example
 
-How they relate: ____________________________________________________________
+> Wednesday evening is the dress rehearsal of "The Lost Lantern" in the Brookfield Primary hall. Sam is backstage by the props table. At 6:30 he picks up the lantern for Act 2, and the handle wobbles in his hand: it is loose. Sam frowns at the handle. He sets the lantern down gently. "Tape it tonight, or it'll snap at the show tomorrow!" he whispers, and reaches for the roll of tape.
 
-### Example two — this one is different
+Mia's card:
 
-The case: An audit returning the reconstruction as fully supported.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit a partner's two reconstructions for unmarked unsupported lines.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Moment card | Mia's line | Mia's support | Audit |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Sam, Wednesday 6:30, backstage at the dress rehearsal, when he picks up the lantern | "At 6:30 he picks up the lantern for Act 2" | strong |
+| 2 Noticed | the lantern handle is loose | "the handle wobbles in his hand: it is loose" | strong |
+| 3 Remembered | the props teacher said the handle was glued | (empty) | **hidden gap**: empty box, no "?" |
+| 4 Expected | the handle will break tomorrow | "Sam frowns at the handle." | weak: a frown only hints |
+| 5 Right now | "Tape it tonight, or it'll snap at the show tomorrow!" | "Tape it tonight, or it'll snap at the show tomorrow!" he whispers | strong |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**These are NOT hidden gaps:**
 
-____________________________________________________________
+| Line | Support | Why not |
+|---|---|---|
+| 4 Expected: ? | (the story never says what Nora expected) | A "?" is an honest gap. It warns the reader. |
+| 4 Expected: snow tonight | "Mr Dunn drags the grit bin to the park gate." | There is a hint, so it is weak. |
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+> On Sunday at 3:00 Kayla stands by the pond in Brookfield Park with a bag of oats for the ducks. A big grey goose waddles towards her with its neck stretched out. Last Sunday, she remembers, a goose snatched a slice of bread right out of a boy's hand. Kayla steps back from the edge. "Oats on the grass, not in my hand," she thinks.
 
-____________________________________________________________
+Mia's card:
 
-### My work is complete when
+| Moment card | Mia's line | Mia's support | Your audit and reason |
+|---|---|---|---|
+| 1 Who and when | Kayla, Sunday 3:00, by the pond, when the goose waddles towards her | "On Sunday at 3:00 Kayla stands by the pond" | |
+| 2 Noticed | a big grey goose waddling towards her | "A big grey goose waddles towards her with its neck stretched out." | |
+| 3 Remembered | geese snatch food from hands | "On Sunday at 3:00 Kayla stands by the pond" | |
+| 4 Expected | the goose will try to take the oats from her hand | "Kayla steps back from the edge." | |
+| 5 Right now | "Oats on the grass, not in my hand." | (empty) | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
+> At 4:10 on Thursday Coach Bell carries the bag of footballs out to the Brookfield Bees' pitch. One ball rolls out of the bag, soft and squashy. "That ball lost air last week too," she remembers. She drops it beside the pump. "Pump first, then practice," she says.
 
-My partner's idea:
+Mia's third card. Label each line. Give a reason for every hidden gap.
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Moment card | Line | Support given | Your audit and reason |
+|---|---|---|---|
+| 2 Noticed | a ball rolling out, soft and squashy | "One ball rolls out of the bag, soft and squashy." | |
+| 3 Remembered | that ball lost air last week too | (empty) | |
+| 4 Expected | the ball will need pumping before it can be used | "She drops it beside the pump." | |
+| 5 Right now | "Pump first, then practice." | "carries the bag of footballs out" | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At 9:00 on Saturday Nora unlocks the library door. A puddle has spread under the window by the picture-book shelf.
 
-____________________________________________________________
+Label each line strong, weak, ? or hidden gap.
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The unmarked ones are the ones to watch."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 21 | Student Printout
+| Line | Support | Label |
+|---|---|---|
+| 1 Noticed: a puddle under the window | "A puddle has spread under the window" | |
+| 2 Remembered: the window leaked last winter | (empty) | |
+| 3 Expected: ? | (the story does not say) | |

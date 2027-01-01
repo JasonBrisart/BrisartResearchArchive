@@ -1,19 +1,34 @@
-# Scoring Guide — Quarter 4 Project
+# Quarter 4 Project — Rubric
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Produce a protocol that survives an external run
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students write a complete six-component measurement package for the invented Stannard Quay study of delayed reentry (expectations about which pier a pleasure boat will dock at), manipulating intensity at encoding and cue overlap (Core 3.2), recording reentry unprompted and blind, fitting a 50-minute session without removing any Core 3.4 defining condition or Core 4.6 non-permitted item, and answering two challenge cards (arousal-only; "absence of reentry means resolved"). Marked on method and reasoning only: no marks for agreeing with TFL or for predicting results. Sessions drawn on: 22 (runnable lines), 23 (challenges), 24 (absence and resolution), 25 (reentry design), 26 (package), 27 (time budget), 28 (claims and threats).
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Construct map and manuscript anchors (Core 3.2, 4.3) | 5 | 5: rows for Sim(t) content, E(t), cue overlap, reentry and contradiction outcome, each with anchor, operation, timing, recorder, coder, score and conventions; Core 3.2 quoted exactly for the two factors; notes that Core 4.3 speaks of "later choice or action" and that a description is not a choice (or adds a choice measure) | 3–4: all five constructs mapped but one or two cells empty (typically coder or conventions), or Core 4.3's choice point absent | 1–2: E(t) operation taken after the probes or from recurrence (circular), or the belief prior written as a momentary variable, or anchors cited to sections that do not say what is claimed | 0: no construct map, or a list of constructs without operations |
+| Elicitation, blind reentry coding and agreement plan | 5 | 5: verbatim encoding prompt and response window labelled a study convention; sealing before the outcome; encoding rating before any probe by someone other than the coder; a free-description prompt that does not mention the earlier scene; agent and action lists for the piers; reentry = M on the partial-match rule, with M, P, N and unscoreable examples; coder blind to cell; a second coder on a stated share with κ and the κ ≥ 0.60 instructional convention labelled | 3–4: runnable but one element thin (for example, no unscoreable example, or agreement plan without a share or label) | 1–2: test prompt names the earlier scene or expectation (prompted reentry), or the coder knows the cell, or cue features counted as reentry | 0: no elicitation or coding section |
+| Prespecified criteria, cue overlap score, analysis plan and exclusion rules | 5 | 5: cue overlap scores T1 = 5 (high), T2 = 1 (low), T3 = 3 (not used), T4 = 4 (high), with T3 rejected; reentry outcome and both factor comparisons fixed before data; contradiction outcome coded Unchanged / Revised / Released; exclusion rules stated (for example, recurrence during the delay, unscoreable encoding responses), all reported by cell; conventions labelled; fixed date | 3–4: scores correct but one plan element left open (typically exclusions or the contradiction coding), or one score wrong with the rest of the plan sound | 1–2: analysis "to be decided", or T3 used as high or low, or exclusions chosen with reference to results | 0: no analysis plan |
+| Rival controls and Core 3.4/4.6 compliance within the time budget | 5 | 5: a session plan totalling ≤ 50 minutes; ambiguous approach clips and a contradiction element kept; operations against arousal-only (matched control content or an arousal comparison), uncertainty-only (ambiguity matched across intensity levels) and habit-based (randomised order, balanced piers, first-exposure analysis); every block's Core 3.4 rendering shown; every reduction given a Core 4.6 category | 3–4: budget met and conditions kept, but one rival without an operation, or compliance asserted rather than shown block by block | 1–2: plan over 50 minutes, or the contradiction element or the ambiguous clips removed, or fixed windows replaced by self-paced responses | 0: no rival controls and no session plan |
+| Claim and resolution declaration, and the two challenge answers | 5 | 5: the claim either way in bounded wording ("consistent with", in these invented conditions); what the observation scale can address (reentry after the delay used) and cannot (within-cycle order, reentry after days, Exploratory 3.5's "years after the event"); card 1 answered by concession, separating evidence from the design (matched control content under the same squall clips, or an arousal index with discriminant comparison) and claim change; card 2 answered with Exploratory 5.0 ("distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem") and a reportable alternative ("no reentry recorded under these cues") | 3–4: declaration present and one card answered fully, the other in part | 1–2: claim says the study would "confirm" or "prove" TFL, or card 2 accepted (absence reported as resolution) | 0: no declaration and no card answers |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+Points within a band: award the higher number when the work is runnable from the page without a question; the lower when a second reader would need to ask once.
+
+## Reference values
+
+- **Cue overlap scores for S1:** T1 shares (1)(2)(3)(4)(5) = 5 → high; T2 shares (5) only = 1 → low (the harbour office without a clock does not count); T3 shares (1)(3)(6) = 3 → not used in designs; T4 shares (2)(4)(5)(6) = 4 → high.
+- **Reference session plan (one of many):** instructions 5; encoding 10 (six approach clips, three high- and three low-intensity, each stopping when either pier is possible; a matched control expectation about a rowing boat at the slipway for each; 5-second response window, study convention; sealed response; encoding rating); delay task 10 (unrelated sorting task with two probes; recurrence during the delay is an exclusion, reported by cell); test scenes 15 (six still pictures, high or low overlap, plus a short contradiction set: two further approach clips each followed by 0, 1 or 3 disconfirming cues and a next probe coded Unchanged / Revised / Released); free description 6 (three sentences per picture, prompt that does not mention the earlier clips); debrief 4. Total 5 + 10 + 10 + 15 + 6 + 4 = 50.
+- **Any plan is accepted** that totals ≤ 50 minutes and keeps contradiction-capable and ambiguous elements, fixed windows, an encoding intensity reading, identifiable sealed content and at least one operation against each rival account.
+- **Core quotations students should use exactly:** Core 3.2 "reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation"; Core 3.4 "bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release"; Exploratory 5.0 "distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem".
+
+## Use of results
+
+- Construct map criterion low because E(t) is circular: Session 8's instrument diagnoses; Reteaching routine for misconception 3.
+- Coding criterion low because the test prompt mentions the earlier scene, or cue features are counted as reentry: Session 25 non-example and guided practice (D2).
+- Analysis criterion low (open plan, T3 used): Session 26 non-example; Session 25 exit ticket item 1.
+- Compliance criterion low (contradiction or ambiguity removed to meet the budget): Session 27 worked example; Reteaching routine for misconception 5.
+- Card 2 accepted: Reteaching routine for misconception 7 (day-3 cue probe); Session 24 worked example.
+- Strong packages go into the Portfolio (Student_Activities Portfolio_Guide) with the student's earlier Corrin Bay map for comparison of how components were completed.

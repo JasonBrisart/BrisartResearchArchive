@@ -1,214 +1,74 @@
-# Lesson 16 Student Printout — The Decomposition Review
+# Lesson 16 Printout — The Round Trip
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> On Saturday Milo's kite began to spin round and round, and its string twisted tighter and tighter. He remembered that the last time his string twisted like that, it snapped, and his kite book said twisted strings snap; he was sure this one would snap too if he kept flying.
+> Right now: "String's tangling — reel it in before it snaps!"
 
----
-
-## Today's question
-
-**The Decomposition Review: students consolidate decomposition?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Marking one is honest. Inventing parts is not."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A decomposition checked forwards and confirmed.
-
-| Step | What I write |
+| Line | Our decomposition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Round trip:** build a card, hide lines 2–4, decompose line 5 from the story, then compare with the hidden card.
 
-## Guided practice
+| Outcome | What it means |
+|---|---|
+| **same** | every line says the same thing as the hidden card (the words may differ) |
+| **different but passes** | a line differs from the hidden card, but it is in the story and the forward check passes: the story allowed more than one build |
+| **fails** | the forward check fails: find the wrong part |
 
-### Example one
+**Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-The case: A decomposition checked forwards and rejected.
+Every story today tells all three parts. If you wrote "?", read the story again.
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+Hidden card: 2 the kite spinning round and round; the string twisting tighter · 3 the last time his string twisted like that, it snapped · 4 the string will snap if he keeps flying.
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A decomposition accepted without being checked.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with eight decompositions to check forwards.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Pair 1 | Pair 2 | Pair 3 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2 Noticed | the string twisting tighter and tighter | the kite spinning and the string twisting | the kite spinning round and round |
+| 3 Remembered | last time a twisted string snapped | his kite book says twisted strings snap | last time a twisted string snapped |
+| 4 Expected | it will snap if he keeps flying | it will snap if he keeps flying | the kite will climb higher |
+| Outcome | **same** | **different but passes** | **fails** (wrong part: line 4) |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this:** marking Pair 2 "fails" because it isn't what's on the back of the card. The test is the story and the forward check.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+> Front: On Friday the number 7 pulled up at Oak Street with people standing all down the aisle, and the driver held up his hand. Priya remembered that when the 7 is that full the driver lets nobody else on, so she was sure she would have to wait for the next bus.
+> Right now: "Full — no room for me, next bus."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Line | Our decomposition | Hidden card | Same? |
+|---|---|---|---|
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 4 Expected | | | |
 
-____________________________________________________________
+Outcome: same / different but passes / fails
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Round-trip record. One row per cue card.
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Cue card | Who decomposed | Lines that differ from the hidden card | Forward check | Outcome |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> Front: At 5:55 Mr Dunn looked at the gate clock as the sky began to get dark. He remembered that the park closes at 6:00, so he was sure everyone would need to leave in five minutes. Right now: "Five minutes — time to ring the closing bell."
+> Back: 2 the gate clock says 5:55 · 3 the park closes at 6:00 · 4 everyone will need to leave in five minutes.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: how do we know any of this is true?"
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 16 | Student Printout
+1. Decomposition X: 2 the clock at 5:55 · 3 the park shuts at 6:00 · 4 everyone must leave in five minutes. Outcome: ______
+2. Decomposition Y: 2 the sky getting dark · 3 the park closes at 6:00 · 4 everyone must leave in five minutes. Outcome: ______ Why? ______________________________

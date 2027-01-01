@@ -1,37 +1,33 @@
-# Lesson 23 Homework: Another Setting - Integrate
+# Lesson 23 Homework — Cleo's Sandcastle
 
-**03_Grade_02** · Quarter 3 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: an **unclear response** is a response that could mean more than one thing. Our class rule: "This response could mean more than one thing, so we can't tell yet." Then we choose a next try that *finds out*. Read aloud; the child says or points, and you write.
 
-## 1. Recall *(1 point)*
+Read the story first: "Cleo the crab builds a sandcastle with shell windows. Cleo says, 'I think Dex will say my castle is great.' She shows it to Dex the deer. Dex says, 'Hmm,' and looks out at the sea."
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
-
-Make two setting cards and place a stated expectation beneath each. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Dex said 'Hmm' and looked at the sea. Tell me two different things that could mean." | Says two meanings. Adult writes. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+1. ______________________________ &nbsp;&nbsp; 2. ______________________________
 
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Is Dex's response a match, not a match, or can't tell yet?" | Says one. |
+
+MATCH &nbsp; NOT A MATCH &nbsp; CAN'T TELL YET
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Which next try would find out what Dex meant? a. Cleo knocks the castle down. b. Cleo asks, 'What do you think of my castle?' c. Cleo waits until Dex stops looking at the sea, then shows him again. Why?" | Chooses a, b or c; says why. |
+
+Circle: &nbsp; a &nbsp; b &nbsp; c &nbsp;&nbsp; Why? ______________________________

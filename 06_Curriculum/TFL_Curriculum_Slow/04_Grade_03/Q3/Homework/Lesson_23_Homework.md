@@ -1,79 +1,38 @@
-# Lesson 23 Homework — The Full Reconstruction
+# Lesson 23 Homework — The Lunch Bell
+**Grade 3** · Right Now · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 3**
-**Follows:** Lesson 23 — The Full Reconstruction · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The dinner supervisor at a school wrote down each day whether the lunch bell rang on time or late.
 
-Name: ______________________   Date set: ________   Due: ________
+| Day | Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|---|
+| Lunch bell | on time | late | on time | late | on time |
 
----
+**Class tally rule:** Write counts as "4 of 5 days". "Usually" needs more than half of the days; "always" needs every day; one day in the table is never enough for "always" about that weekday (weak at most).
 
-## 1. Recall *(1 point)*
+**Grades:** strong (the record shows it) · weak (the record only hints at it) · not supported (the record goes against it) · ? (the record says nothing about it)
 
-Write the sentence Lesson 23 ended on, from memory:
+## Task 1 (1 point)
 
-> "You can take any moment apart and show your working."
+How many days was the bell late? Write the count the class way.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Grade this line and give the reason: **"The lunch bell usually rings late."**
 
-## 2. The task *(2 points)*
+______________________________________________
 
-Two complete supported reconstructions, swapped for a forward check.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Grade this line: **"The lunch bell is always late on Tuesdays."**
 
-**Your teacher is looking for:** every student has two checked reconstructions with evidence throughout
+______________________________________________
 
-____________________________________________________________
+## Task 4 (1 point)
 
-____________________________________________________________
+Grade this line: **"The lunch bell rang late on Thursday."**
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Evidence Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

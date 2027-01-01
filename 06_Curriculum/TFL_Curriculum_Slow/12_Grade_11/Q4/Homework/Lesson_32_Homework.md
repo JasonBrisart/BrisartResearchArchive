@@ -1,79 +1,32 @@
-# Lesson 32 Homework — Final Assessment
+# Lesson 32 Homework — Correcting an Answer Sheet
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **review, not scored**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 32 — Final Assessment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+This sheet is review, not scored: the final is over, so it is for checking reasoning before marked papers come back. Bring it to the return meeting.
 
-Name: ______________________   Date set: ________   Due: ________
+Ilse is an invented student. Below are three of Ilse's answers on a new practice case, the Sedgemoor Card Club (also invented): members S01–S19 predict the next card; each card is first shown through a blurred panel (blur 0–10); rounds are worth 1 or 5 points, set from a schedule fixed before play (for rule cards, 1 → E 2 and 5 → E 7, a classroom convention); a side card is shown every round. Find each error and write the corrected answer. Use the conventions card from the final.
 
----
+## Task 1
 
-## 1. Recall *(1 point)*
+Round: E 5, blur 2, prior writes of the current prediction 0.
 
-Write the sentence Lesson 32 ended on, from memory:
+> Ilse: ‘TFL target; uncertainty-only target; arousal-only target + side; habit-based none. The round does not separate TFL from the uncertainty-only account.’
 
-> "Next year is gated. You will have to argue against this framework to pass."
+Correct the error, give all four outputs, and say which rivals the round separates TFL from.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2
 
-____________________________________________________________
+Member S08's record: C2, C2, C3, C2, C2, B6.
 
-____________________________________________________________
+> Ilse: ‘Course-rule persistence run for C2 = 3.’
 
-## 2. The task *(2 points)*
+Correct the run and explain where Ilse's 3 came from.
 
-The final: the constraint, an executable map, three fair rivals, the discriminating condition.
+## Task 3
 
-Use material nobody chose for you. Not the example worked through in class.
+Result: 19 members, blur 6 in every round; mean persistence runs 2.2 after 5-point rounds and 1.5 after 1-point rounds.
 
-**Your teacher is looking for:** all four outcomes are demonstrated
+> Ilse: ‘In the Sedgemoor task, longer runs follow high-stake rounds. This is a rung 1 conclusion.’
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last lesson of the year, so this prepares you for the final rather than for a new lesson.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Correct the placement and write the rung-1 version.

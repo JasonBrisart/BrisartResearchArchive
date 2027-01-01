@@ -1,37 +1,23 @@
-# Lesson 18 Homework: Repeated Congruence and Proposed Stabilization - Explain
+# Lesson 18 Homework — Persistence Needs a Later Measurement
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Oskar is on an invented school stage crew. Each round is one build session. Warmth scale 0–10 (C1, classroom convention, not a manuscript value); f(S) = S (C3, classroom convention); α = 0.5; S_1 = 3. A missing round has no update (C5, classroom convention).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Round t | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| F_t | 9 | 6 | — (session cancelled) | — (session cancelled) |
+| Record of S_{t+1} | 6 | 6 | 5.4 | 5.0 |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Compute ε_1, ΔS_1, S_2, then ε_2 and S_3. Show each step.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Name the immediate measure, the retention interval (which rounds and what happened in them), and what B.2 with C5 predicts for the states after rounds 3 and 4. Give the mismatch with the record at each.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In one sentence: what does this mismatch show about the rule in SST Appendix B.2?

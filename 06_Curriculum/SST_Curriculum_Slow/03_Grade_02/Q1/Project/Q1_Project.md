@@ -1,25 +1,54 @@
-# Quarter 1 Project: Trying Again
+# Quarter 1 Project — Juniper's Mystery Jar Book
 
-**Target outcome:** Preserve the first guess and show what new clue changes the next guess.
+**Grade 2** · Trying Again · **Quarter 1** · **three 10-minute sessions** · **25 points**
+
+Name: ______  Date: ______
+
+**Set:** Lesson 1. **Due:** after Lesson 8. **Work sessions:** three short sessions with an adult — after Lesson 2, after Lesson 5 and after Lesson 7.
+
+*The adult reads the story and every step aloud. The child draws, orders, points and says. The adult writes down what the child says (scribes). Spelling, handwriting and drawing skill are never scored.*
 
 ## The task
-Create a new fictional case or hypothetical design integrating **Changing a Guess** and **Before the Reveal**. Do not collect real-person information.
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Draw the first guess, the new clue, and the next guess in order.
-3. Apply the second distinction: Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+Make a small picture book that works like a clue ladder for Juniper the owl's guessing story: every guess she made, every clue in its place, and whether each clue changed her guess. Then tell the story aloud with the class frame.
 
-## Product
-A before/clue/after sequence.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+## The story (supplied — read aloud by the adult)
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+**Page 1.** A jar sits on the windowsill in Oak Hollow. Paper is wrapped all round it, so nobody can see inside. Juniper the owl looks at it and says, "I think there are buttons in the jar."
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+**Page 2.** Juniper shakes the jar. Clue 1: "It rattles when you shake it." Juniper says, "I still think it's buttons."
+
+**Page 3.** A note is stuck to the lid. Clue 2: "It comes from a tree." Juniper says, "Then I think it's acorns."
+
+**Page 4.** Juniper peeks at a gap in the paper. Clue 3: "It is small and brown." Juniper says, "I still think it's acorns."
+
+**Page 5.** Juniper takes the paper off the jar. The jar is full of acorns.
+
+## Class rules you will use
+
+- **Keep-it rule (class rule):** We never rub out a guess. Each new guess goes below the clue that came just before it.
+- **Change marks (class rule):** → means the guess changed. = means the guess stayed the same.
+- **Guess frame (class rule):** "First ___ guessed ___. Then the clue said ___. So next ___ guessed ___."
+
+## Steps
+
+**Session 1 (after Lesson 2).** Fold a sheet into a 4-panel book plus a back cover. Panel 1: draw the wrapped jar and Juniper's first guess (yellow). The adult writes the guess word. Back cover: leave empty for now — the reveal goes there, last.
+
+**Session 2 (after Lesson 5).** Panels 2, 3 and 4: one clue in each (blue), then the mark (= or →) and Juniper's guess after that clue (yellow), written again even when it stayed the same. Then tell the adult which clue made Juniper's guess change, and why the other two clues did not.
+
+**Session 3 (after Lesson 7).** Draw the reveal on the back cover (green). Tell the adult why "buttons" was a sensible guess after clue 1. Then tell the whole story with the guess frame while pointing to the panels.
+
+## What to hand in
+
+- The 4-panel book with its back cover.
+- The adult's sheet (below) with what the child said.
+
+| Session | What the child said (adult writes) |
+|---|---|
+| 2 — which clue made the guess change, and why the others did not | |
+| 3 — why "buttons" was sensible after clue 1 | |
+| 3 — the story told with the frame | |
+
+## Never scored
+
+The child's own guess about what is in the jar. How well the child draws. Spelling or handwriting. Whether the child likes owls, acorns or jars.

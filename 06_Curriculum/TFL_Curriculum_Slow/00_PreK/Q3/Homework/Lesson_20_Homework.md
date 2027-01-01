@@ -1,32 +1,15 @@
-# Lesson 20 Home Activity — Right But Forgotten
+# Lesson 20 Home Play — The Box Of Blocks?
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "It stuck because it mattered to you."
+You need: a soft toy (the guesser) and a closed box with a few socks inside.
 
-## 2. Do this together
-
-Today in class: hunt for right-and-forgotten examples: doors, chairs, the bell.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Being right did not make it stick."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+1. Shake the box gently. The soft toy says: "The box is full of blocks!"
+2. Play three short turns. On every turn the toy says it again: "Blocks, I'm sure!"
+3. Ask the child: "Did the toy's guess stick?" (fist or wiggle)
+4. Open the box together: socks. Ask: "Was the toy's guess right?"
+5. Say together: "It stuck, but it was not right. We only know when we look."

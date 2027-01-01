@@ -1,79 +1,23 @@
-# Lesson 9 Homework — Three Other Explanations
+# Lesson 9 Homework — Three Simpler Accounts
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 9 — Three Other Explanations · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Hawkmoor Shell Game**: a player predicts which of three shells (left, middle, right) hides a bead. Some rounds carry a big prize, others a small one; the game decides which from a schedule fixed before play, and players never choose. Use the account card from your Lesson 9 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Sort four explanations (2 points)
 
----
+A player called the middle shell four rounds running. Sort each explanation as TFL, uncertainty-only, arousal-only or habit-based, and underline the phrase that does the work.
 
-## 1. Recall *(1 point)*
+- (a) The shells were shuffled under a cloth so nobody could see the bead, and the middle shell stayed the best guess.
+- (b) The player had picked the middle shell in most earlier rounds; it is simply the one this player picks.
+- (c) After the big-prize round the player was buzzing and pointed at whatever was nearest: the middle shell, or sometimes the prize bell.
+- (d) The big prize was attached to the expectation "the middle shell", and that particular expectation was kept going into the next rounds.
 
-Write the sentence Lesson 9 ended on, from memory:
+## Task 2 — Change the account (2 points)
 
-> "A valid implementation must permit adjudication against these."
+Rewrite explanation (b) so that it becomes a TFL explanation of the same four rounds. Keep it to one or two sentences.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — The rule (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Complete a four-row differential prediction table for one scenario.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has four rows with genuinely distinct predictions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Stating A Rival Fairly**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which Core section says that a version of TFL is not permitted if it drops the comparison with these three accounts? Quote the phrase that says so.

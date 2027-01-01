@@ -1,81 +1,72 @@
-# Lesson 19 Activity Sheet — Why Did That Stick
+# Lesson 19 Printout — Big Feeling, Small Feeling
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the two heart cards and the three guess bubbles. Keep the long thin parcel wrapped (it is opened in Lesson 20).
+2. Worked example: both puppets guess "a kite" from the long thin parcel; Pip holds the big heart (4 turns), Dot the small heart (1 turn). Build the towers.
+3. Practice: the flat square parcel; both guess "a book"; Dot big heart (3 turns), Pip small heart (1 turn).
+4. On your own: the soft squashy bag; Bumble and Dot both guess "a pillow"; the child places the hearts.
+5. Always ask two questions: whose guess keeps going? and what did each puppet guess?
 
-## Today's question
+## Opening problem
 
-Why Did That Stick?
+Pip and Dot feel the same long thin parcel. Both say "a kite!" Will they keep saying it for the same number of turns?
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: That is sticking. It kept going without you playing it.)
+- **Big feeling:** caring a lot about a guess, like being very excited or very worried.
+- Big heart = the puppet cares a lot. Small heart = the puppet cares a little. (Our classroom cards.)
+- The big heart helps the guess keep going. It does **not** choose what the guess is.
 
-Draw what they say:
+## Cards to cut out
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Card | Picture |
+|---|---|
+| Big heart | a large red heart filling most of the card |
+| Small heart | a small red heart in the middle of the card |
+| Kite bubble | a bubble with a diamond-shaped kite and a tail |
+| Book bubble | a bubble with a closed picture book |
+| Pillow bubble | a bubble with a plump pillow |
 
-## Our word today
+## Worked example
 
-**guess** — saying what you think happens next.
+| | Clue | Guess | Heart | Turns said | Tower |
+|---|---|---|---|---|---|
+| Pip | long and thin | a kite | big | 1, 2, 3, 4 | 4 |
+| Dot | long and thin | a kite | small | 1 | 1 |
 
-Ask for one example. Draw it:
+Same clue. Same guess. Different hearts. Different towers.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Practice
 
-## Do this together
+| | Clue | Guess | Heart | Turns said | Tower |
+|---|---|---|---|---|---|
+| Dot | flat and square | a book | big | 1, 2, 3 | 3 |
+| Pip | flat and square | a book | small | 1 | 1 |
 
-Today in class: each child gives a reason for their own stuck item.
+## On your own
 
-At home, do the same thing once, with something you have at home.
+Place the hearts here:
 
-Draw what happened:
+| Bumble — guess: a pillow | Dot — guess: a pillow |
+|---|---|
+| heart: [      ] | heart: [      ] |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Point: whose guess keeps going? [ Bumble ] [ Dot ]
 
-## Was it what you thought?
+Point: is the guess still a pillow? [ pillow bubble ]
 
-Circle one:
+## Exit ticket
 
-     YES  /  NO  /  NOT SURE
+1. Whose kite guess kept going longer? [ Pip ] [ Dot ]
+2. What chose "kite"? [ big heart ] [ long thin shape ]
 
-**All three are fine.** Being wrong is the interesting part.
+## Adult notes
 
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "It stuck because it mattered to you."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 19 | Activity Sheet
+| Big heart given to | Q1: whose guess keeps going | Q2: still a pillow? | Merged heart into guess? | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |

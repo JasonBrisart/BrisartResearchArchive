@@ -1,37 +1,119 @@
-# Quarter 1 Quiz : Answer Key
+# Quarter 1 Quiz Key — The Flowerpot Shed
 
-**02_Grade_01** · SST: Different Guesses · **Total: 20 points**
+**Grade 1** · Different Guesses · **Quarter 1** · **15 minutes** · **20 points**
 
-Teacher only. Accept defensible alternatives; use the item criteria below.
+Teacher only.
 
-## Before you start
+**Administration.** Items 1–4 are a private written response: each child circles on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 10 minutes in all, inside the quiz period). Item 5 is a conference item: one child at a time at the conference table, about 1 minute per child, during the quiz period for early finishers and in work time on the two school days after it. Every score below is one child's own circles or words; nothing said aloud in the group is scored.
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+## Alignment and source
 
-**1.** The guesses differed and neither matched. Different guesses are possible without one puppet being bad. *(4 points)*
+| Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
+|---|---|---|---|
+| 1 | 1 | Teacher background SST 2.1; three marks (Convention 2) | A three-row guess record with all three marks; a line said after the reveal is not a guess |
+| 2 | 2 | Teacher background SST 2.1; three marks (Convention 2) | Same or different guess, then each guess marked on its own, including two same guesses that are both not a match |
+| 3 | 3 | Teacher background SST 2.2 | Close is not the same; what happened may show more than the guess said and still match |
+| 4 | 4 | Teacher background SST 2.1 | Telling describing sentences from judging ones, kind or unkind |
+| 5 | 3, 4 | Teacher background SST 2.2; describing frame (Convention 5) | Explaining why "nearly" is not a match, in describing words |
 
-Allocate 4 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+## Marking rules
 
-**2.** The guesses differed and neither matched. Different guesses are possible without one puppet being bad. Require a new inspectable application and the focus-specific record step. *(4 points)*
+- **Score only the child's own circles (items 1–4) and the child's own words at the conference (item 5).** Drawing neatness, spelling and how a circle is drawn are never scored. A child who circles two pictures in one row and does not choose when asked "Which one is your answer?" earns 0 for that row.
+- **Reading.** Each item is read two times. A third reading on request is allowed and is not a hint.
+- **Reattempt.** One supported reattempt per item, one-to-one, within the window: the adult re-reads the item exactly, points to each picture in turn while naming it, and says only "Listen again and show me your answer." The better score counts. No prompt may name or point to an answer.
+- **Partial credit** follows the element tables; each element is scored on its own.
+- **Nothing for agreeing or for luck.** No point depends on what the child would guess, on liking Cobble or Tinsel, or on a guess turning out to match. At the conference, a child who argues from the story as read in a way this key did not foresee, and whose reason fits the rules box, earns the element: for example, in item 5, "the ball was under the purple one, not the blue one, so Cobble's card isn't the same as what happened" earns all three elements, and a child who disagrees with Cobble politely ("Cobble's wrong, it's not the same bucket") is scored on the reason, not on the disagreement.
+- The rules applied are the ones taught: a line said after the reveal is not a guess (Lesson 1); can't tell yet when the story never shows what happened (Lesson 1); same or different compares two guesses, a mark compares one guess with what happened (Lesson 2); close is not the same, and a match needs only what the guess said (Lesson 3); any part that calls a character a name judges (Lesson 4).
 
-Allocate 4 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+## Item-by-item key
 
-**3.** The contrasting case changes a necessary condition or omits a needed fact. The conclusion changes or becomes indeterminate for an explicit reason. The guesses differed and neither matched. Different guesses are possible without one puppet being bad. *(4 points)*
+### Item 1 (4 points)
 
-Allocate 4 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+**Answer:** pot 1 match; pot 2 not a match; pot 3 can't tell yet; Tinsel's line was said after.
 
-**4.** The guesses differed and neither matched. Different guesses are possible without one puppet being bad. *(4 points)*
+| Element | Points |
+|---|---|
+| Pot 1 (snail → snail): match | 1 |
+| Pot 2 (worm → beetle): not a match | 1 |
+| Pot 3 (stone → never lifted): can't tell yet | 1 |
+| Tinsel's "I knew it was a beetle!": after (pot lifted) | 1 |
 
-Allocate 4 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+**Acceptable alternatives:** none needed; the pictures carry the answer channel. **Common errors:** pot 3 "not a match" because "there was no stone" (the pot was never lifted: misconception M3); Tinsel "before" because she says she knew (M2).
 
-**5.** The guesses differed and neither matched. Different guesses are possible without one puppet being bad. Require a new inspectable application and the focus-specific compare step. *(2 points)*
+### Item 2 (5 points)
 
-Allocate 2 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+**Answer:** jar 1 different guess; Cobble not a match; Tinsel match. Jar 2 same guess; both not a match.
 
-**6.** A substantive unsupported conclusion is identified, with the specific missing observation or measurement. Do not accept a generic “more research is needed.” The guesses differed and neither matched. Different guesses are possible without one puppet being bad. *(2 points)*
+| Element | Points |
+|---|---|
+| Jar 1: different guess | 1 |
+| Jar 1: Cobble (buttons → beads) not a match | 1 |
+| Jar 1: Tinsel (beads → beads) match | 1 |
+| Jar 2: same guess | 1 |
+| Jar 2: both guesses (shells → acorns) not a match — both circled | 1 |
 
-Allocate 2 points across the correct distinction, evidence-linked application, and limit or alternative. Award full credit only when all required elements are present; partial credit reflects the demonstrated elements, not agreement with SST.
+**Acceptable alternatives:** none needed. **Common errors:** jar 2 "match" for both "because they agreed" (same guess is not a match); jar 1 "match" for both "because one of them got it" (the two checks merged).
 
-## Grade bands and recovery
+### Item 3 (4 points)
 
-At least 75 percent plus required gates: ready to proceed. Below this or a failed gate: identify the missing distinction, reteach it with a shorter fictional case, and reassess a new case. Preserve both attempts. These thresholds are instructional conventions, not validated cut scores.
+**Answer:** a not a match; b match; c match; d not a match.
+
+| Element | Points |
+|---|---|
+| a. pear → apple: not a match | 1 |
+| b. car → red car: match | 1 |
+| c. spade → spade with a blue handle: match | 1 |
+| d. bucket → watering can: not a match | 1 |
+
+**Acceptable alternatives:** none needed. **Common errors:** a or d "match" because the things look alike or do the same job (close is not the same); b "not a match" because "she didn't say red" (a match needs only what the guess said; what happened can show more).
+
+### Item 4 (4 points)
+
+**Answer:** a describes; b judges; c judges; d describes.
+
+| Element | Points |
+|---|---|
+| a. "Cobble guessed buttons for jar 1." — describes | 1 |
+| b. "Cobble is no good at jars." — judges | 1 |
+| c. "Tinsel is a great guesser." — judges | 1 |
+| d. "Tinsel said beads, and the jar had beads." — describes | 1 |
+
+**Acceptable alternatives:** none needed. **Common errors:** c on describes because it is kind (kind judging is still judging: M1); a on judges because Cobble's guess was not a match (the sentence says only what he guessed).
+
+### Item 5 (3 points)
+
+**Answer:** No, it is not a match. Cobble guessed the blue bucket; the ball was under the purple bucket. Next to it is close, but close is not the same.
+
+| Element | Points |
+|---|---|
+| Says it is not a match (or "Cobble is not right") | 1 |
+| Names both: the guess (blue bucket) and what happened (purple bucket) | 1 |
+| Gives the reason: next to / nearly / close is not the same | 1 |
+
+**Acceptable alternatives:** "He said blue but it was purple" earns the second element; "nearly doesn't count" or "it has to be the same bucket" earns the third. **Common errors:** "Yes, because it was next to it"; "He's a bad guesser" (judging, 0 for the reason; note for Reteaching M1).
+
+## Illustrative responses
+
+*Illustrative, not real student work.* Each response is one child's own sheet or conference words.
+
+**Item 2 (5 points)**
+
+- **Strong** — jar 1: circles different; Cobble two different socks; Tinsel two socks the same. Jar 2: circles same; circles two different socks under both. Jar 1 different 1/1; Cobble 1/1; Tinsel 1/1; jar 2 same 1/1; both not a match 1/1. **5/5.**
+- **Partial** — jar 1: different 1/1; Cobble two different socks 1/1; Tinsel two socks the same 1/1. Jar 2: same 1/1; circles two socks the same under both. Both not a match 0/1. **4/5.**
+- **Misconception** — jar 1: circles same ("they're both little things"); Cobble two socks the same; Tinsel two socks the same. Jar 2: same; two socks the same under both. Jar 1 different 0/1; Cobble 0/1; Tinsel 1/1; jar 2 same 1/1; both not a match 0/1. **2/5.** The child is marking whether the two guesses agree, not whether each guess is what was inside.
+- **Revised after feedback** — first attempt as the partial response (4/5). On the reattempt the adult re-reads item 2, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child circles two different socks under both jar 2 guesses. Both not a match 1/1. **5/5** (the better score).
+
+**Item 5 (3 points)**
+
+- **Strong** — "No. He guessed blue and it was the purple one. Next to it isn't the same one." Not a match 1/1; names both 1/1; reason 1/1. **3/3.**
+- **Partial** — "No, it's not a match, it's a different bucket." Not a match 1/1; names both 0/1 (neither bucket named); reason 1/1 ("a different bucket" says not the same). **2/3.**
+- **Misconception** — "Yes, because it was right next to it, so he nearly got it." Not a match 0/1; names both 0/1; reason 0/1. **0/3.**
+- **Revised after feedback** — first: "Yes, it's nearly." (0/3). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child says: "Blue … purple. Not a match. Nearly isn't the same." Not a match 1/1; names both 1/1; reason 1/1. **3/3.**
+
+## Use of results
+
+- Item 1 pot 3 marked not a match → Lesson 1 Discussion prompt 2 and Reteaching M3 "The closed box" before Lesson 5. Tinsel marked before → Reteaching M2 "Check the board" before Lesson 7.
+- Item 2 jar 2 marked match (same guess taken for a match) → Lesson 2 two-tray support.
+- Item 3 a or d marked match, or item 5 "nearly counts" → Lesson 3 side-by-side support (lay the guess picture on top of what happened: if they are not the same picture, it is not a match). Item 3 b marked not a match → Lesson 3 Discussion prompt 2.
+- Item 4 kind judging sorted as describing → Lesson 4 Discussion prompt 1 and Reteaching M1 "Describe it".
+- A child with 12 or fewer points (a suggested point for extra small-group practice; an instructional convention, not a pass mark) works through the Quarter 1 practice set with an adult before the Quarter 1 Test.

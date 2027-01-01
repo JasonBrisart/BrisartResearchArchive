@@ -1,37 +1,16 @@
-# Lesson 9 Homework: Two Different Guesses - Record
+# Lesson 9 Home Play — Two Guesses, Two Cups
 
-**01_Kindergarten** · Quarter 2 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam (a sock on your hand), Spoon (a wooden spoon with a face drawn on a paper sticker), two cups of different colours, a button.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. While the child looks away, hide the button under one upturned cup.
+2. Before anyone lifts a cup, Sam says: "I think it's under the blue cup." Spoon says: "I think it's under the red cup."
+3. Ask: "Did Sam and Spoon guess the same thing or different things?" (Different.)
+4. Lift the cup that hides the button. Check each guess by itself: "Sam guessed blue — is it under blue? Spoon guessed red — is it under red?"
+5. Play again and let both puppets guess the *same* cup once. Then both guesses are checked the same way.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: two characters can guess different things about one thing. We check each guess against what happened, one at a time.

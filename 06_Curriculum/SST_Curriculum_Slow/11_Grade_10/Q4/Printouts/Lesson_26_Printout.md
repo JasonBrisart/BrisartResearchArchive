@@ -1,83 +1,65 @@
-# Lesson 26 Student Printout: Persistence Despite Contradiction - Explain
+# Lesson 26 Printout — Reading C.3 as a Proposal
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What if feedback does not produce revision?
+An invented headline:
 
-## What I think before the lesson
+> *New SST study: anxious students learn faster from criticism.*
 
-Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured.
-My first answer, before explanation: __________________________________
+What would have to exist for this headline to be accurate? List three things.
 
-## Words I need today
+1. ______________________ 2. ______________________ 3. ______________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+- SST Appendix C "outlines experimental designs to empirically test the predictions of Simulation Synchronization Theory (SST)". A design is a plan. A hypothesis is a prediction. Neither is a result.
+- SST 5.0 calls the model "empirically grounded". SST 5.1 says it "has not yet been validated through direct neural tracing studies". Report both, with sections.
+- C.3 fits **one α per participant** and varies the **direction** of feedback, not its intensity.
+- "Trait anxiety" in C.3 is studied here only as a claim. It is never applied to a character or a person.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+| Part | Content | Status |
+|---|---|---|
+| Goal | "Quantify the affective learning rate" (then the symbol α) | A stated aim |
+| Design | Repeated rounds; feedback on performance or likability; skewed positive, negative or neutral (paraphrase) | A plan |
+| Measures | Round-by-round change in self-evaluation scores; a delta-rule fit giving each participant an α (paraphrase) | A plan |
+| Hypothesis | "Higher emotional sensitivity (e.g., trait anxiety) will correlate with higher" α, "leading to faster and more volatile simulation updates" | A prediction, untested in the manuscript |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Not a result:** *Results: anxious participants had higher α.* This moves a future-tense prediction into a results row. Appendix C reports no participants and no numbers.
 
-## Guided practice
+## Practice
 
+Categories: **Proposal** (accurately states what C.3 plans or predicts) · **Result** (reports something actually found or calculated) · **Misreading** (says what the text does not say, or treats a plan or prediction as a finding).
 
+Starter: *This is a __ because the text of C.3 __ / because the number comes from __.*
 
-### Example one
+| Card | Statement | Category | Reason |
+|---|---|---|---|
+| 1 | C.3 plans to give participants feedback over repeated rounds, skewed positively, negatively or neutrally. | | |
+| 2 | C.3 showed that α is higher in people with trait anxiety. | | |
+| 3 | C.3 predicts that higher emotional sensitivity will go with a higher α. | | |
+| 4 | In C.3, the intensity of feedback is varied from round to round. | | |
+| 5 | On the invented Table A from Lesson 25, α = 0.4 had the smallest SSE of the three grid values. | | |
+| 6 | Because SST 5.0 calls the model "empirically grounded", C.3 must already have been carried out. | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+Write a three-sentence status note on C.3.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+1. *C.3 proposes …* ______________________________________________
 
-## My own work
+2. *As reported in the manuscript, C.3 has …* ______________________________________________
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+3. *If it were run, it could show … but not …* ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Classify: *C.3 measures change in self-evaluation scores round by round.* ______
+2. Classify: *C.3 proved that α is a fixed trait.* ______
+3. One sentence reporting SST 5.0 and SST 5.1 accurately, with sections:
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

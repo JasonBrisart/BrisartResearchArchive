@@ -1,82 +1,59 @@
-# Lesson 2 Student Printout: Two Different Guesses - Explain
+# Lesson 2 Printout — Two Guessers, One Record
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. The child places cards, circles, counts or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+[Picture: Ms Tully the tortoise puppet carrying a big wrapped box. Pip the penguin and Lulu the llama look at it.]
 
-## Words I need today
+Adult reads: Pip says, "I think it's a ball." Lulu says, "I think it's a drum."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: says whether Pip and Lulu said the same thing or different things, and whether one of them must be a match.
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Same guess** [two speech bubbles, same picture]: two characters said the same thing before finding out.
+**Different guess** [two speech bubbles, different pictures]: they said different things before finding out.
 
-## Worked example : we do this together
+First: the two guesses side by side. Then: open it and mark each guess by itself — [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet. Last: count the matches in each row. A closed box is not counted.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## The record (one per child)
 
-## Guided practice
+| | Big box | Small box | Soft parcel | Long tube | Matches |
+|---|---|---|---|---|---|
+| Same or different? | | | | | |
+| Pip | | | | | [ ] |
+| Lulu | | | | | [ ] |
+| What happened | | | | | |
 
+Cards to cut out: guess pictures [a ball] [a drum] [books] [books] [a hat] [a scarf] [a poster] [a telescope] · what-happened pictures [a kite] [crayons] [a scarf] [a closed box — not opened] · [same guess] ×4 · [different guess] ×4 · marks: [two socks the same] ×4 · [two different socks] ×4 · [closed box] ×4
 
+## Worked example — the big box
 
-### Example one
+Pip [a ball] · Lulu [a drum] → **different guess**. What happened: [a kite]. Pip: [two different socks] not a match. Lulu: [two different socks] not a match. Different guesses — and neither is a match.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — the small box and the soft parcel
 
-### Example two : this one is different
+Adult reads: "Small box. Pip says, 'I think it's books.' Lulu says, 'I think it's books.'" Then: "Same picture or different pictures?" The box is opened: crayons. "Soft parcel. Pip says, 'I think it's a hat.' Lulu says, 'I think it's a scarf.'" The parcel is opened: a scarf.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Child does: lays "same" or "different", then a mark card under each guess, in the record above.
 
-## My own work
+## On your own — the long tube
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: a long cardboard tube in brown paper. Second picture: Ms Tully carrying the tube out of the playroom door, still wrapped.]
 
-### My work is complete when
+Adult reads: Pip says, "I think it's a poster." Lulu says, "I think it's a telescope." Ms Tully says, "Oh, this one is for the big children's room," and carries it out, still wrapped.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Child does: finishes the long-tube column, then writes or shows the number of matches in Pip's row and in Lulu's row.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+[Picture: a small round tin with a lid; Zara the zebra and Benny the bear beside it. Second picture: the tin open, biscuits inside.]
 
-## Carry forward
+Adult reads: 1. Zara says, "I think it's buttons." Benny says, "I think it's biscuits." Same guess or different guess? 2. It is biscuits. Show Zara's mark. Show Benny's mark.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: holds up a card for each when the adult says "Show me".

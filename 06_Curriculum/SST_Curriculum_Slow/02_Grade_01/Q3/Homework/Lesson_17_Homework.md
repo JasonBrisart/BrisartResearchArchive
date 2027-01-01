@@ -1,37 +1,37 @@
-# Lesson 17 Homework: Another Setting - Record
+# Lesson 17 Homework — Gizmo the Gecko's Next Guesses
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child points, circles or says; you may write for them. Today's words: the **next guess** is the guess for the next try. It **changed** if it is different from the first guess and **stayed** if it is the same. To tell, compare only the two guesses — not what happened.
 
-## 1. Recall *(1 point)*
+Story: "Gizmo the Gecko watches his friend Fig the Ladybird fly about the garden. Before Fig lands, Gizmo always says where he thinks she will land."
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a green gecko on a wall; a ladybird in the air above a big leaf, a small leaf, a flower, a stone and a log]
 
-## 2. The task *(2 points)*
+## Task 1 (2 points)
 
-Make two setting cards and place a stated expectation beneath each. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Gizmo says, 'I think Fig will land on the big leaf.' Fig lands on the small leaf. Gizmo says, 'Next time I think she will land on the small leaf.' Was Gizmo's first guess a match or not a match? Did his next guess change or stay?" | Circles one word in each row. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Mark: [two socks the same] match · [two different socks] not a match
+Next guess: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Gizmo says, 'I think Fig will land on the flower.' Fig lands on the flower. Gizmo says, 'Next time I think she will land on the flower.' Match or not a match? Changed or stayed?" | Circles one word in each row. |
+
+Mark: [two socks the same] match · [two different socks] not a match
+Next guess: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Gizmo says, 'I think Fig will land on the stone.' Fig lands on the log. Gizmo says, 'Next time I think she will land on the stone.' Put one finger on each of Gizmo's guesses. Did his next guess change or stay?" | Circles one word. |
+
+Next guess: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed

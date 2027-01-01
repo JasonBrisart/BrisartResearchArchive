@@ -1,79 +1,32 @@
-# Lesson 9 Homework — Taking A Moment Apart
+# Lesson 9 Homework — Della and the Blue Patch
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 9 — Taking A Moment Apart · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Decompose:** take a right-now line apart to find the noticed, remembered and expected parts that built it. Take every part from the story.
 
-Name: ______________________   Date set: ________   Due: ________
+> Della knelt on the window seat on Saturday afternoon. Outside, the rain had become a thin drizzle, and a patch of blue sky showed over the church. She remembered that last Saturday the rain had stopped soon after a blue patch came. She was sure the rain would stop in a few minutes. She felt very excited. "Blue sky coming — wellies by the door, ready to go!"
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Fill lines 2, 3 and 4.
 
-Write the sentence Lesson 9 ended on, from memory:
-
-> "You can work backwards to the three things that built it."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Decompose six described moments; several answers are plausible for each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student decomposes at least four into connected parts
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Checking Forwards**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | Della at the window, Saturday afternoon |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Blue sky coming — wellies by the door, ready to go!" |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+Someone wrote line 4 as "Della felt very excited". Where should "very excited" go instead, with what value, and why?
+
+______________________________________________________________
+
+## Task 3 (1 point)
+
+Someone wrote line 2 as "blue sky coming". Why is that not what Della noticed?
+
+______________________________________________________________

@@ -1,83 +1,76 @@
-# Lesson 24 Student Printout: Stable Predictions and Favorable Predictions - Review
+# Lesson 24 Printout — Revising Overclaims about Persistence
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **50 minutes**
 
-**11_Grade_10** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Does matching mean good?
+An invented school-magazine piece:
 
-## What I think before the lesson
+> *Science shows intense praise permanently fixes who you are. SST is an empirically grounded, proven model. One loud compliment is enough to lock in a new identity.*
 
-Ari expects a proposal to be declined and it is declined. The prediction matches an unwanted outcome.
-My first answer, before explanation: __________________________________
+Underline every word or phrase that goes further than anything found this quarter. Next to each, write the lesson that shows why.
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **Overclaim:** a conclusion that goes beyond what its record, or the manuscript's own testing status, can support.
+- Status, both with sections:
 
-## Follow-along notes
+| SST 5.0 | SST 5.1 |
+|---|---|
+| "a coherent and empirically grounded model of identity formation through affective feedback loops" | "it has not yet been validated through direct neural tracing studies"; "the model remains theoretical until mapped via imaging, lesion, or stimulation methods." |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- Appendix C sets out proposed experiments; the manuscript reports no results.
+- Do not just soften the verb. Do not flip to the opposite overclaim.
 
-## Worked example : we do this together
+**This quarter's evidence list**
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Finding | Lesson |
+|---|---|
+| The persistence claim is a claim in the Abstract, separate from the weighting claim in 3.2 | 17 |
+| B.2 with C5 keeps every change until new feedback arrives | 18 |
+| Under fixed α a change's share depends only on its age | 19 |
+| Fading needs an added decay term (C9) that SST does not contain | 20 |
+| Invented records: one showed repetition tracking retention, the other intensity | 21 |
+| B.2 assumes state sufficiency; SST 5.4 names the memory gap | 22 |
+| B.2 cannot express "rejected" | 23 |
 
-## Guided practice
+## Worked example
 
+Sentence 1: *Science shows intense praise permanently fixes who you are.*
 
+| Original words | What goes beyond | Source or evidence | Bounded revision |
+|---|---|---|---|
+| Science shows | No results exist | SST 5.1; Appendix C (proposals) | SST's Abstract claims |
+| intense praise … fixes | Claimed, not shown | SST Abstract; Lesson 21 | that "Affective intensity governs simulation persistence"; |
+| permanently | B.2 has no persistence term | SST Appendix B.2; Lessons 18, 20 | the update rule in Appendix B.2 has no term for how long a change lasts, |
+| who you are | Applies a model to a real reader | Invented cases only | and the manuscript reports no test of the claim; Appendix C contains proposals only; SST 5.1 says the model "has not yet been validated through direct neural tracing studies". |
 
-### Example one
+Not a repair: *SST suggests that intense praise permanently fixes who you are.* (Same content, softer verb, and now it puts "permanently" in SST's mouth.)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Sentence | Original words | What goes beyond | Source or evidence | Bounded revision |
+|---|---|---|---|---|
+| 2 | | | | |
+| 3 | | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+*The text says ___. The evidence we have is ___ (source). So the most we can say is ___.*
 
-## My own work
+## On your own
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+An invented orchestra newsletter:
 
-### My work is complete when
+> *Tavi's big jump after the conductor's shout shows that intense feedback sticks. Our decay model with d = 0.2 fits the rehearsal record perfectly, so SST's persistence claim is correct.*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Sentence | What goes beyond | Source or evidence | Bounded revision |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Quote SST 5.1 on validation, with its section. ______________________________________________
+2. Which word is the overclaim, and why? *The SST update rule proves that changes last until new feedback arrives.*
+   ______________________________________________
+3. Overclaim means: ______________________________________________

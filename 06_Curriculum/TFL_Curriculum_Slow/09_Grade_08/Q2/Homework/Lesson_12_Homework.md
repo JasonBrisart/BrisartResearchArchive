@@ -1,79 +1,62 @@
-# Lesson 12 Homework — Three Dynamics
+# Lesson 12 Homework — Three Regimes
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
-**Follows:** Lesson 12 — Three Dynamics · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Gideon Shaw runs the hire desk at Larkfield Boat Hire. On two afternoons he waits for the hire boat *Kingfisher*. Sim A: ‘the hire boat *Kingfisher* will be back at the jetty by 5 pm’. On Friday a second simulation, B, answers a different question: ‘the 6 pm canal-trip boat will leave full’.
 
-Name: ______________________   Date set: ________   Due: ________
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes and what they are defined by, but gives no numbers)
+- **R0.** No window marked contradicts → ‘no contradiction: the card does not apply’.
+- **R1.** Find the first window marked contradicts. If fewer than 4 windows follow it → ‘too short to classify’.
+- **R2.** After-count = the number of windows after the first contradiction in which A (not A′) is active.
+- **R3.** After-count 0 or 1 → **rapid resolution**.
+- **R4.** After-count exactly 2 → **unclassified**.
+- **R5.** After-count 3 or more → **escalation** if (a) E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** (b) at least one later window is marked contradicts; otherwise **sustained recurrence**.
 
----
+Windows are numbered with no length, and E(t) is coded 0–10 (classroom conventions, not manuscript values).
 
-## 1. Recall *(1 point)*
+**Thursday**
 
-Write the sentence Lesson 12 ended on, from memory:
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | a cruiser's engine somewhere up the cut | A | unclear | 4 |
+| 2 | the *Kingfisher*'s crew phone: ‘we've only just turned round at Ashby’ | A | contradicts | 5 |
+| 3 | a customer asks about life jackets | — | — | 3 |
+| 4 | a cruiser rounds the bend, too far off to read its name | A | unclear | 5 |
+| 5 | the cruiser comes closer: it is the *Swift* | A | contradicts | 6 |
+| 6 | another engine note up the cut | A | unclear | 7 |
+| 7 | a bow wave appears at the bend | A | unclear | 7 |
 
-> "Same loop, different conditions. Not three different systems."
+**Friday**
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the *Kingfisher*'s crew phone: ‘engine trouble, we'll be late back’ | A | contradicts | 5 |
+| 2 | an engine note up the cut | A | unclear | 5 |
+| 3 | the booking sheet for the 6 pm trip shows 18 of 20 seats taken | B | unclear | 3 |
+| 4 | two more names are added to the sheet | B | agrees | 3 |
+| 5 | the trip boat's skipper counts twenty passengers aboard | B | agrees | 2 |
 
-____________________________________________________________
+## Task 1 — Thursday (2 points)
 
-____________________________________________________________
+Classify Thursday's record. Show the first contradiction, the after-count, the rise and any later contradiction.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Classify eight scenarios and state the driving condition for each.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 2 — Friday (2 points)
 
-**Your teacher is looking for:** every student classifies at least six with conditions named
+Classify Friday's record, and name the step of the card that decides it.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — What was left out? (1 point)
 
-____________________________________________________________
+A friend says Thursday is sustained recurrence, ‘because the *Kingfisher* simulation just keeps coming back’. Which part of the card did the friend leave out, and what does it show for Thursday?
 
-## 3. Explain it *(1 point)*
+______________________________________________________________________
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **Dynamics In Data**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

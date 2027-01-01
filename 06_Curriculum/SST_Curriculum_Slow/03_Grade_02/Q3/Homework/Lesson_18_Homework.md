@@ -1,37 +1,25 @@
-# Lesson 18 Homework: A Reply Is Not an Ending - Explain
+# Lesson 18 Homework — Dex's Bucket
 
-**03_Grade_02** · Quarter 3 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 3** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+**The story.** Cleo the crab said to herself, "I think Dex will nod and lend me his bucket." Cleo asked, "Can I borrow your bucket?" Dex the deer nodded, smiled and gave her his spade.
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Record the response (2 points)
 
-## 2. The task *(2 points)*
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Way | What happened |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 🙂 face | |
+| ✋ doing | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Check it part by part (2 points)
 
+1. Circle: match · not a match · can't tell yet
+2. Which part of Cleo's expectation did not match? Child says or points.
+
+## Task 3 — On the record? (1 point)
+
+Cleo's friend says, "Dex is mean." Could a camera or microphone catch that? Child says yes or no, and why.

@@ -1,37 +1,30 @@
-# Lesson 4 Homework: State the Prediction - Transfer
+# Lesson 4 Homework — Clementine at the Window
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Character's words rule (classroom convention, not from SST):** "Only the character's own words go on the expectation card. A reader's guess goes in the 'My guess' box."
 
-## 1. Recall *(1 point)*
+Read the story.
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+1. Clementine the cat sat at the window at 4:00.
+2. She watched the gate.
+3. Clementine said, "Grandpa will wave when he comes up the path."
+4. She put her paws on the glass.
+5. At 4:20 a car stopped at the gate.
 
-## 2. The task *(2 points)*
+## Task 1 — Words or guess? (3 points)
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+| Sentence | Character's words or reader's guess? | Line |
+|---|---|---|
+| Clementine expected Grandpa to wave. | | |
+| Clementine expected a visitor at the gate. | | |
+| Clementine expected to go outside. | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Fill the card (2 points)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| Expectation card |
+|---|
+| Clementine's words: "______________________________________________" |
+| Line number: ___ |

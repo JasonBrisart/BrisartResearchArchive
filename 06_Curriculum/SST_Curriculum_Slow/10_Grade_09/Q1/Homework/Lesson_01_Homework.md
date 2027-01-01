@@ -1,37 +1,39 @@
-# Lesson 1 Homework: Affective Role Simulation - Record
+# Lesson 1 Homework — What Kind of Claim Is This?
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+An invented transport-company planner wrote this leaflet about bus queues. It is not part of SST; use it to practise the four kinds of sentence.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> **The Doorstep Theory of Queues**
+> 1. A waiting passenger keeps a running guess of how long the wait will be, and leaves when the guess grows longer than their patience.
+> 2. When the countdown board at a stop is working, fewer people should leave the queue before the bus arrives.
+> 3. Think of Mrs Halloran, who stayed calmly at the stop because the board said four minutes.
+> 4. We have not yet counted how many people leave queues at any stop.
+>
+> *Closing line:* Mrs Halloran's story proves the Doorstep Theory is right.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Write the kind of each sentence 1–4: mechanism claim, prediction, illustrative example or limitation statement.
 
-## 2. The task *(2 points)*
-
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Kind |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (2 points)
 
+What is wrong with the closing line? Then rewrite the closing line so that it is accurate.
+
+What is wrong: ______________________________________________________________
+
+Rewritten line: ______________________________________________________________
+
+## Task 3 (1 point)
+
+Which sentence could a record contradict? Describe one record that would contradict it.
+
+______________________________________________________________________________

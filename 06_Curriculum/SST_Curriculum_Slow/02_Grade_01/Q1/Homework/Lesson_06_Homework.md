@@ -1,37 +1,34 @@
-# Lesson 6 Homework: Before the Reveal - Repair
+# Lesson 6 Homework — Velvet and the Curtain
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child points, draws a line or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Velvet the Bat hangs by a big curtain in the old theatre. Three things are behind the curtain, one at a time. First Velvet hears splashing and says, "I think it's a fish tank." The curtain opens: a fish tank. Next Velvet hears ticking and says, "I think it's a clock." The curtain opens: a toy robot. Last, everything is quiet. Velvet says, "I think it's a teddy." The curtain opens: a teddy.
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: Velvet the Bat hanging upside down beside a red curtain.]
 
-## 2. The task *(2 points)*
+## Task 1 — Draw the clue lines (2 points)
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+Adult reads: "What did Velvet hear before she guessed a fish tank? Before she guessed a clock?"
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Child does: draws a line from each guess to its clue.
 
-## 3. Explain it *(1 point)*
+| Guesses | | Clues |
+|---|---|---|
+| Velvet: "I think it's a clock." | | [splashing water lines] |
+| Velvet: "I think it's a fish tank." | | [tick-tock lines] |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — No clue (1 point)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "What clue did the story give before Velvet guessed a teddy?"
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Child does: points to a clue picture above, or to the closed book [a closed book] for "the story doesn't tell".
 
-## How this is marked
+## Task 3 — Marks (2 points)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Adult reads: "Velvet guessed a fish tank. What happened was a fish tank. Match or not a match?" Then: "Velvet guessed a clock. What happened was a toy robot. Match or not a match?"
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Child does: says "match" or "not a match" for each.

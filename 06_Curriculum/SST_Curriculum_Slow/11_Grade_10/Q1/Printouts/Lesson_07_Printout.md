@@ -1,83 +1,67 @@
-# Lesson 7 Student Printout: Predicted Versus Observed Feedback - Integrate
+# Lesson 7 Printout — Missing Feedback Is Not Zero
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does an error score mean?
+The orchestra manager's log, exported to a spreadsheet:
 
-## What I think before the lesson
+| Rehearsal | 1 | 2 | 3 (3 October: cancelled, hall flooded) | 4 | Average (spreadsheet) |
+|---|---|---|---|---|---|
+| Feedback (warmth) | 7 | 5 | | 9 | 5.25 |
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+How did the spreadsheet get 5.25? Is that the section's average response? ________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST Appendix B.2 runs its steps "At each time step t". It does not say what to do when nothing was sampled.
 
-## Follow-along notes
+- **missing round**: a round in which no feedback was sampled; it is not the same as feedback of 0 or an error of 0.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Reading of a blank | What it claims happened |
+|---|---|
+| Skip (C5, classroom convention): no update, S carries over | Nothing was observed |
+| Blank as F = 0 | The section responded with total coldness |
+| Blank as ε = 0 | Feedback was observed and matched the prediction |
 
-## Worked example : we do this together
+Conventions (classroom, not manuscript values): warmth 0–10; f(S) = S; α = 0.5 unless stated; C5 skip rule.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Tavi, F = 7, 5, —, 9, S_1 = 3
 
-## Guided practice
+| Round | F | Skip (C5): ε, S_{t+1} | Blank as F = 0: ε, S_{t+1} | Blank as ε = 0: ε, S_{t+1} |
+|---|---|---|---|---|
+| 1 | 7 | 4, 5 | 4, 5 | 4, 5 |
+| 2 | 5 | 0, 5 | 0, 5 | 0, 5 |
+| 3 | — | no update, 5 | −5, 2.5 | 0 (asserted), 5 |
+| 4 | 9 | 4, 7 | 6.5, 5.75 | 4, 7 |
 
+Round 2 is an observed match. Round 3 is no observation. Same state, different record.
 
+## Practice — Tavi, F = —, 8, —, 4, S_1 = 6, α = 0.5
 
-### Example one
+| Round | F | Skip (C5): S_{t+1} | Blank as F = 0: ε, S_{t+1} |
+|---|---|---|---|
+| 1 | — | | |
+| 2 | 8 | | |
+| 3 | — | | |
+| 4 | 4 | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Under skip the state ends at ______; under blank-as-0 it ends at ______; the difference comes from ______ invented cold rehearsals.
 
-### Example two : this one is different
+## On your own — Tavi, F = 4, —, —, 6, S_1 = 8, α = 0.25
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Round | F | Skip: S_{t+1} | Blank as 0: S_{t+1} |
+|---|---|---|---|
+| 1 | 4 | | |
+| 2 | — | | |
+| 3 | — | | |
+| 4 | 6 | | |
 
-## My own work
-
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(b) Gap between the two final states: ______
+(c) What does the log support? ________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S_1 = 4, α = 0.5, F = —, 6. Final state under skip: ____  under blank-as-0: ____
+2. Which reading does a log that says "rehearsal cancelled" support? Why? ____________________________

@@ -1,214 +1,86 @@
-# Lesson 7 Student Printout — The Broken Chain
+# Lesson 7 Printout — Wrong Is Not Broken
+**Grade 4** · Carry Forward · **Quarter 1** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Owen is the Fernhill Primary weather monitor. Each lunchtime he reads the rain gauge on the school field and writes the number on the class weather chart.
 
----
+**The week's weather chart**
 
-## Today's question
+| Monday | Tuesday | Wednesday | Thursday | Friday |
+|---|---|---|---|---|
+| 4 mm | 0 mm | 0 mm | 7 mm | 2 mm |
 
-**The Broken Chain: students identify the impossible row in a defective trace?**
+On Wednesday lunchtime Owen expected rain in the gauge. He found 0 mm. Look at row 2 of the Wednesday trace below. Is there something wrong with this row of the trace? ______________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **wrong expectation:** an Expects next entry that the next row shows did not happen.
+- **broken row:** a row whose Handed on entry is empty, generic, or not in the Right now of the row above.
+- Our class rule, wrong vs broken: "A wrong expectation is about the story: the next row shows it did not happen. A broken row is about the trace: its Handed on fails the link test. A row can be wrong and linked, right and broken, both, or neither. A wrong expectation never makes a row broken."
+- Judge an expectation by **the next row**. The last row: "cannot tell". Row 1: no link test.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+**Owen's Wednesday lunchtime**
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the chart shows Monday 4 mm and Tuesday 0 mm; dark clouds outside the classroom window | Monday's dark clouds came before Monday's 4 mm | the clouds will be darker by the time he is outside | Dark clouds like Monday's — they'll be darker still by the time I'm outside. |
+| 2 | dark clouds like Monday's | the clouds over the field are darker; the grass is dry | ? (the story does not say) | the gauge will show a few millimetres of rain | Darker clouds, like Monday's — the gauge will have a few millimetres in it, even if the grass is dry. |
+| 3 | the gauge will have a few millimetres | the gauge reads 0 mm | Tuesday was 0 mm too | the chart will show two 0s in a row once he writes today's number | 0 mm, like Tuesday — the chart will have two 0s in a row. |
+| 4 | the bus was late | he writes 0 under Wednesday, next to Tuesday's 0 | ? (the story does not say) | the class will groan when he reads out another 0 | Wednesday's 0 is next to Tuesday's 0 — the class will groan at another 0. |
+| 5 | Wednesday's 0 | he reads out "Wednesday: 0 millimetres" and the class groans | ? (the story does not say) | ? (the story does not say) | Another 0 and a groan — a dry middle to the week. |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Row | Check 1: expectation | Check 2: link test |
+|---|---|---|
+| 1 | came true (row 2: darker clouds) | no test (row 1) |
+| 2 | **wrong** (row 3: 0 mm) | linked |
+| 3 | came true (row 4: two 0s) | linked |
+| 4 | came true (row 5: the class groans) | **broken** ("the bus was late" is not in row 3) |
+| 5 | cannot tell (no next row) | linked |
 
-Why:
+Row 2 is **wrong but linked**. Row 4 is **right but broken**.
 
-____________________________________________________________
+**Not this:** stamping row 2 BROKEN "because the gauge said 0". Its Handed on passes the link test. The mistake was Owen's expectation, which is part of the story.
 
-## Words I need today
+## Practice
 
-**carry forward** — the moment you just had becomes the start of the next.
+Put the Wednesday rows in the grid.
 
-My own example: ____________________________________________________________
+| | Linked | Broken |
+|---|---|---|
+| **Expectation wrong** | | |
+| **Expectation came true** | | |
 
-**inherit** — what the new moment receives from the one before it.
+Which kind of row would go in the empty box? ______________________
 
-My own example: ____________________________________________________________
+Frames: "Row ___: the next row shows ___, so the expectation ___." · "Row ___: '___' is / is not in row ___'s Right now, so the row is linked / broken."
 
-**chain** — a run of moments each beginning from the one before.
+## On your own
 
-My own example: ____________________________________________________________
+**Owen's Friday lunchtime**
 
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | puddles in the playground; the chart shows Thursday 7 mm | Thursday's rain went on all afternoon | today's reading will be more than Thursday's 7 mm | Puddles everywhere after Thursday's 7 mm — today's reading will beat it. |
+| 2 | everything | the gauge reads 2 mm | ? (the story does not say) | the week's total will be more than 20 mm | Only 2 mm today — but the week will still add up to more than 20 mm. |
+| 3 | the week will still add up to more than 20 mm | he adds the chart: 4 + 0 + 0 + 7 + 2 = 13 mm | ? (the story does not say) | the total will go up on the noticeboard | The week adds up to 13 mm, not over 20 — 13 goes on the noticeboard. |
+| 4 | 13 goes on the noticeboard | he pins "Week total: 13 mm" on the noticeboard | ? (the story does not say) | ? (the story does not say) | 13 mm is up on the noticeboard — a fairly dry week. |
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Your day is one long chain, not a list of separate things."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A row marked broken because its inheritance column is empty.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A row with a wrong expectation but valid inheritance, left unmarked.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Marking a row broken because its expectation turned out wrong.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Check four supplied traces and mark the broken row in each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Row | Check 1: wrong / came true / cannot tell — because… | Check 2: linked / broken / no test — because… |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Row A Right now: *"The library van comes at 10 — it'll have the dinosaur book."*
+Row B: Handed on "the library van comes at 10"; Notices: the van arrives, but the dinosaur book is out on loan.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A chain that starts from nothing is impossible, not just badly written."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 7 | Student Printout
+1. Is row A's expectation wrong? ______ How do you know? ______________________
+2. Is row B broken? ______ How do you know? ______________________

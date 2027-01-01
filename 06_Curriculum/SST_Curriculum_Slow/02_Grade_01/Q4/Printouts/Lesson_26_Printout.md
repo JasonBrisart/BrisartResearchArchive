@@ -1,82 +1,64 @@
-# Lesson 26 Student Printout: A Reply Is Not an Ending - Explain
+# Lesson 26 Printout — One Friend, Many Jobs
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+The adult reads every line aloud. The child points, draws a line or says; the adult scribes anything said.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+Adult reads: "Which one is the real Benny?"
+Child does: points.
 
-## Words I need today
+[Picture: three drawings of Benny the bear puppet side by side — 1. in a bus-driver cap; 2. in a frilly baby bonnet; 3. in big goalkeeper gloves]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+One friend can have many game jobs — one in each game.
+A **job table** has a column for each game and a row for each puppet. One job in each box.
+If a job is said outside its game, fix it: **In the ___ game, ___ is the ___.** A sentence with two jobs gets two fixes.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+| | [Picture: toy bus] Bus Game | [Picture: little house] Family Game | [Picture: ball] Ball Game |
+|---|---|---|---|
+| Benny | [cap] bus driver | [bonnet] the baby | [gloves] goalkeeper |
+| Pip | [ticket] passenger | [tie] the dad | [football] kicker |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Two looks: "Who was the passenger in the Bus Game?" → Pip. "What job did Pip have in the Ball Game?" → kicker.
 
-## Guided practice
+At snack time Pip says, "Benny is a baby." Fixed: "In the Family Game, Benny is the baby."
 
+## Practice
 
+Adult reads each snack-time sentence. Child points to the box or boxes in the table above. Then everyone says the fix.
 
-### Example one
+| Snack-time sentence | Boxes (child points) | Fix (say together) |
+|---|---|---|
+| 1. "Pip is a passenger." | | In the ___ game, Pip is the ___. |
+| 2. "Benny is a bus driver and a goalkeeper." | | In the ___ game, Benny is the ___. In the ___ game, Benny is the ___. |
+| 3. "Benny was the baby on Monday, Tuesday and Wednesday, so Benny is a baby." | | In the ___ game, Benny is the ___. |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+Adult reads: "In the Toy Vet game Zara wears a white coat, and Lulu brings her toy rabbit to be looked at. In the Pirate game Zara wears the captain's hat, and Lulu sits on her shoulder going 'Squawk!' as the parrot. In the Concert game Zara holds the microphone, and Lulu bangs the drum."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+a. Child does: draws a line from each job picture to its box.
 
-## My own work
+| | [Picture: toy-vet bag with a cross] Toy Vet game | [Picture: pirate ship] Pirate game | [Picture: little stage] Concert game |
+|---|---|---|---|
+| Zara | [ ] | [ ] | [ ] |
+| Lulu | [ ] | [ ] | [ ] |
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Job pictures, in this order: [drum — drummer] [white coat — vet] [toy rabbit — pet owner] [microphone — singer] [parrot — parrot] [captain's hat — captain]
 
-### My work is complete when
+b. Adult reads: "Who was the parrot in the Pirate game? What job did she have in the Concert game?" Child circles: [Zara] [Lulu] · [singer] [drummer] [vet]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+c. At the adult's table, the child says the fix for: "Zara is a pirate captain and a singer." The adult writes it: ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Adult reads: "In the Ball Game, what is Pip's job?" Child points: [ticket] [tie] [football]
+2. Adult reads: "Which is right at snack time?" Child points to one:
+   A. "Benny is a goalkeeper."  B. "In the Ball Game, Benny is the goalkeeper."

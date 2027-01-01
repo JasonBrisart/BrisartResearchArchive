@@ -1,83 +1,68 @@
-# Lesson 14 Student Printout: A Role Is Not the Whole Person - Repair
+# Lesson 14 Printout — Does the Story Tell Why?
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+Juniper's card, **Saturday 3**: "Customers will buy 20 cups of lemonade before noon."
+Record: "12:00 11 cups sold." (✗)
+Juniper's card, **Saturday 4**: "Customers will buy 12 cups of lemonade before noon."
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+Did Juniper's card change? ______ Why did it change? ______________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Reason told**: the story says why something changed. **Reason not told**: the story does not say why.
+- The change is one thing. The reason is another.
+- A told reason has a line you can point to. It may be the last record, or something else.
+- A reason the reader makes up is a reader's guess. It does not go on the record.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Version A**: "Friday evening. Juniper read her Saturday 3 notebook page: '11 cups sold.' So she wrote 12 on her Saturday 4 card."
 
-## Worked example : we do this together
+| Did the card change? | Reason told or not told? | The line that says why | Where the reason comes from |
+|---|---|---|---|
+| Changed (20 → 12) | Reason told | "Juniper read her Saturday 3 notebook page: '11 cups sold.' So she wrote 12…" | the record of the last try |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not fair: "Juniper changed her card because she was sad." No line says she was sad or why she changed it.
 
-## Guided practice
+## Practice
 
+**Version B**: "Friday evening. Old Fennick told Juniper, 'The river fair is on this Saturday. Lots of customers will go there.' So Juniper wrote 12 on her Saturday 4 card."
 
+**Version C**: "Saturday 4, 8:45. Juniper wrote her card: 'Customers will buy 12 cups of lemonade before noon.'"
 
-### Example one
+| Version | Did the card change? | Reason told or not told? | The line that says why (or "no line") | Where the reason comes from |
+|---|---|---|---|---|
+| B | | | | |
+| C | | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+Marisol's card, **Saturday 4**: "When I ring the 9:00 bell, eleven animals will clap."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Friday before Saturday 5: Old Fennick told Marisol, "From now on, stall-holders wave when the bell rings, to show they are open." So Marisol wrote a new card.
 
-## My own work
+Marisol's card, **Saturday 5**: "When I ring the 9:00 bell, the stall-holders will wave."
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Marisol's card, **Saturday 6**: "When I ring the 9:00 bell, the stall-holders will wave and the crowd will clap."
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Cards | Changed or stayed the same? | Reason told or not told? | The line that says why (or "no line") |
+|---|---|---|---|
+| Saturday 4 → 5 | | | |
+| Saturday 5 → 6 | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Tobias's card, **Saturday 4**: "Mrs Plum will buy a green stone."
+On Friday, Dot told Tobias, "Mrs Plum likes to stop and look before she buys." So Tobias added "stop at my table" to his card.
+Tobias's card, **Saturday 5**: "Mrs Plum will stop at my table and buy a green stone."
 
-## Carry forward
+1. Changed or stayed the same? ______________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Reason told or not told? ______________ The why-line: ________________________________
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+3. Does the reason come from Mrs Plum's response, or something else? ______________

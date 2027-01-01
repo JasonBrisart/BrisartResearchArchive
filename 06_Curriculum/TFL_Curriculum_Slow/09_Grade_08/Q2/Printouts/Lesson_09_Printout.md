@@ -1,214 +1,131 @@
-# Lesson 9 Student Printout — Belief As A Prior
+# Lesson 9 Printout — The Prior Behind the Reading
+**Grade 8** · Contradiction and Limits · **Quarter 2** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Larkfield Halt, 07:49, thick mist. Quinn Abara, the station assistant, is on the platform. Beside her is Bastian Kroll, a relief assistant in his first week. Far down the line a single light appears, blurred by the mist. It could be the 07:52 to Ashby. It could be the track-inspection trolley, which sometimes runs before the first train. Neither of them can make out the light's colour. Quinn says: ‘That's the trolley. The 07:52 will be on time.’ Bastian says: ‘The 07:52 is early!’
 
----
+They are looking at the same light. Write two reasons — not about the light — why they might expect different things.
 
-## Today's question
+1. ______________________________________________________________________
 
-**Belief As A Prior: students identify Belief(t) constraining retrieval under ambiguity?**
+2. ______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **belief prior** is a stabilized, affectively reinforced constraint on which memories are brought forward and which simulations are formed when input is ambiguous; it operates across cycles, is not a momentary variable, and so has no (t) (Core 2.1, 2.4).
 
-My first answer to today's question:
+- Core 2.4: "Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity."
+- **Retrieval bias** is Core 4.2's name for the expectation that a stronger prior channels memory retrieval toward content consistent with the belief. Core 4.2: "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure."
+- Core 4.2 also expects the simulation to lean the same way: "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+- **Belief-congruent** means fitting what the belief prior favours.
+- The prior acts on **what is remembered** and **what is expected**. It does not change the input: Input(t) is "the information available from the environment during the current cycle" (Core 2.1).
 
-____________________________________________________________
+Convention (classroom convention, not a manuscript value): a belief prior is written once, above the map or record, never as a column.
 
-____________________________________________________________
+**The map:**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+```text
+            Belief prior (written once, above)
+                     |
+                     v
+Input(t) ---->  Minfo(t): memories brought forward  ---->  Sim(t)
+(same for both people)
+```
 
-Why:
+## Worked example — Larkfield Halt, 07:49
 
-____________________________________________________________
+Quinn's belief prior: ‘the 07:52 is never early’. Bastian: no prior about the 07:52 (first week).
 
-## Words I need today
+Memory cards (cut out one set per pair):
 
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what shapes which memories come back at all."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An ambiguous image producing different simulations from different priors.
-
-| Step | What I write |
+| Card | Memory |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| (a) | ‘Last Monday the inspection trolley came through at 07:50.’ |
+| (b) | ‘In the station log: one spring morning the 07:52 arrived at 07:49.’ |
+| (c) | ‘The 07:52 has been on time or late every day this month.’ |
+| (d) | ‘The trolley's lamp is yellow; the train's lamp is white.’ |
 
-Why this is a valid example:
+- Fits Quinn's prior: (a), (c). Goes against it: (b). No help this morning: (d), because the colour cannot be seen.
+- Retrieval bias expects Quinn's retrieval to favour (a) and (c). Bastian read the station log on his first morning; the memory that comes to him is (b).
 
-____________________________________________________________
+| | Quinn | Bastian |
+|---|---|---|
+| Belief prior (written above) | ‘the 07:52 is never early’ | none about the 07:52 |
+| Input(t) | blurred light, colour not visible | the same blurred light |
+| Minfo(t) | cards (a) and (c) | card (b) |
+| Sim(t) | ‘the light is the inspection trolley; the 07:52 will arrive at 07:52’ | ‘the 07:52 is arriving early, now’ |
 
-## Guided practice
+Same input, different memories, different simulations: the difference runs through retrieval and simulation, not through the input.
 
-### Example one
+**Not like this:** ‘Quinn's belief made the light look yellow, so she knew it was the trolley.’ Neither of them could see the colour. The prior acts on memory retrieval and simulation (Core 2.4), not on what comes in.
 
-The case: A student stating what somebody with the opposite belief would expect.
+## Practice (with your partner) — the apiary, partly completed
 
-What was there before: ____________________________________________________________
+> Thaddeus Moorcroft has kept the bees at the Larkfield Abbey Gardens apiary for eleven years. Romilly Varnam started as his apprentice on Monday. At 2 pm on a warm May afternoon they both hear a loud, deep hum from behind the hedge where hive 3 stands. A hum like that can mean a busy warm afternoon; it can also come just before a hive swarms. From the path neither of them can see the hive entrance.
 
-What happened: ____________________________________________________________
+Thaddeus's belief prior: ‘hive 3 never swarms before June’. Romilly: no prior about hive 3.
 
-How they relate: ____________________________________________________________
+| Card | Memory | Fits the prior / goes against it / no help today |
+|---|---|---|
+| (a) | ‘A swarm leaves as a cloud of bees above the hive entrance.’ | no help today: the entrance cannot be seen from the path |
+| (b) | ‘Last May hive 3 hummed loudly every warm afternoon and did not swarm.’ | |
+| (c) | ‘In eleven years hive 3 has never swarmed before June.’ | |
+| (d) | ‘This morning's beekeepers' newsletter: a hive in Ashby swarmed on 2 May.’ (Romilly read it at breakfast.) | |
 
-### Example two — this one is different
+Input(t) for both: ________________________________________________
 
-The case: A claim that belief determines what you see regardless of input.
+Thaddeus's prior: ________________________________________________
 
-Is this an example of today's idea?    YES  /  NO
+Retrieval bias expects cards ____ and ____ because ________________________________
 
-What is missing:
+Simulation constraint expects his Sim(t) to be ________________________________
 
-____________________________________________________________
+Romilly has no prior about hive 3; the account gives her card ____, so her Sim(t) is ________________________________
 
-What would have to change for it to count:
+The difference runs through ____________ and ____________, not through ____________.
 
-____________________________________________________________
+## On your own — the hill farm
 
-## My own work
+> Morag Hythe has run the sheep at Larkfield Hill Farm for twenty years. Casimir Isherwood, a volunteer, arrived this morning and spent an hour reading the farm diary. At dusk, through drifting fog, they both glimpse a pale shape on the far hillside, across the stream. It could be one of Morag's ewes; it could be a feed sack. The fog closes again before either of them sees whether it moves.
 
-**Instructions.** Trace one ambiguous situation and state what a differently-believing person would expect.
+Morag's belief prior: ‘my ewes never cross the stream’. Casimir: no prior about the ewes.
 
-Use your own material. Do not use my examples or your teacher's.
+| Card | Memory |
+|---|---|
+| (a) | ‘The farm diary, 3 April: a ewe was found on the far hillside.’ |
+| (b) | ‘After last month's gale, two empty feed sacks were found on the far hillside.’ |
+| (c) | ‘A ewe moves; a sack does not.’ |
+| (d) | ‘All spring the ewes have grazed on the near side of the stream.’ |
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+1. Which two cards does retrieval bias expect Morag to bring forward? Which card is no help to anyone this evening, and why?
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+2. Write the simulation each of them is expected to form. (The card that comes to Casimir is the one he read this morning.)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Morag: ______________________________________________________________
 
-____________________________________________________________
+Casimir: ____________________________________________________________
 
-### My work is complete when
+3. A visitor says: ‘Morag's prior made the shape look like a sack.’ Rewrite the sentence so that it is correct.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+______________________________________________________________________
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Write the course's definition of retrieval bias.
 
-____________________________________________________________
+______________________________________________________________________
 
-2. Give one example of your own.
+2. A café owner holds the belief prior ‘the milk van is always late on Mondays’. At 07:00 on a Monday she hears an engine in the lane: it could be the milk van or a neighbour's car. Memories: (i) ‘Last Monday the milk came at 08:15.’ (ii) ‘On Wednesday the milk van came at 07:00 sharp.’ Which one does retrieval bias expect to come forward for her? ______
 
-____________________________________________________________
+3. Correct this sentence: ‘Her prior made the engine sound like a car.’
 
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Same input, different prior, different simulation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 9 | Student Printout
+______________________________________________________________________

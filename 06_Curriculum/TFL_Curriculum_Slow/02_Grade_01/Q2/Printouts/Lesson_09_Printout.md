@@ -1,210 +1,62 @@
-# Lesson 9 Student Printout — The Word Because
+# Lesson 9 Printout — The Word Because
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line. The child points, circles, draws, says (the adult writes the words down exactly) or writes a word. Print Notice cards on yellow, Remember cards on blue, Expect cards on green.
 
----
+## Opening problem
 
-## Today's question
-
-**The Word Because: students join an expectation to its source?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: the word that finishes an expectation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: I expect rain because I remember the forecast.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Story time is over. Tess says: 'The bell will ring soon.' Why does Tess think so?" | Says an answer. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Because** is the word that joins an expectation to where it came from.
+The **source** is the noticing or remembering that an expectation came from.
 
-## Guided practice
+Because frame: **___ expects ___ because ___.**
 
-### Example one
+## Worked example
 
-The case: I expect the hall to be loud because it always is at lunch.
+| Notice (yellow) | Remember (blue) | Expect (green) |
+|---|---|---|
+| [picture: the teacher closes the story book] | [picture: the bell rang after story time yesterday and the day before] | [picture: Tess and a ringing bell] |
 
-What was there before: ____________________________________________________________
+Tess expects the bell to ring soon **because** story time has just ended **and** she remembers the bell rings after story time.
 
-What happened: ____________________________________________________________
+Not a because that joins: [grey card: "bells are loud"]. True, but it does not say why the bell will ring *now*.
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+| Notice (yellow) | Remember (blue) | Expect (green) |
+|---|---|---|
+| [picture: Pip by the popcorn machine; the corn has started to pop] | [picture: last film afternoon, the machine popping and the popcorn nearly ready] | [picture: Pip and a full bowl of popcorn] |
 
-The case: I expect rain because I just know — no source named.
+| Adult reads | Child does |
+|---|---|
+| "Pip expects the popcorn to be ready soon because ______." | Points to a yellow or blue card. Says the sentence. |
+| "Pip expects the popcorn soon because popcorn is yummy. Does it join?" | Thumbs up or thumbs down. |
 
-Is this an example of today's idea?    YES  /  NO
+Adult writes the child's sentence: ______________________________________
 
-What is missing:
+## On your own
 
-____________________________________________________________
+| Notice (yellow) | Remember (blue) | Expect (green) |
+|---|---|---|
+| [picture: Bruno holding his wet paws under the hand dryer] | [picture: last time, warm air blowing on Bruno's paws at the same dryer] | [picture: warm air blowing out of the dryer] |
 
-What would have to change for it to count:
+| Adult reads | Child does |
+|---|---|
+| "Bruno expects warm air to blow because ______." | Points to the card that joins, then says it or writes a word. |
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Five of their own expectations, each completed with because.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult writes the child's words: ______________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "An expectation is not finished until you say because."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 9 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Tess expects the bell because ___." Which card joins? | Points: [the story book closing] or [the bell is shiny]. |
+| 2. "Pip expects the popcorn soon because popcorn is yummy." Does it join? | Thumbs up or thumbs down. |

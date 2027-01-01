@@ -1,39 +1,54 @@
-# Lesson 29 Activity Sheet: A Careful Story Ending - Audit
+# Lesson 29 Printout — Three Days at Moss's Gate
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What matched? What do we still not know?
+> **For the adult.** The child does not read or write. Cloud cards are guesses; frame cards are what happened. Cut out the cards and give them in a mixed pile — never in story order. The child places cards, shows the hand signal (same: hands together; different: hands apart) and puts the surprise star on a different day.
 
-## Before we start : ask this
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-What does the story say first? Show or say your first answer.
+[Picture: empty try-again mat — three rows marked ☀, ☀☀, ☀☀☀; each row has a BEFORE box and an AFTER box.]
 
-Drawing or scribed response: __________________________________
+The child points to where Pip's first guess goes (one sun, BEFORE).
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+The adult says: "Day 1, Day 2, Day 3. Guess, what happened, hands. We keep the first guess."
 
-## Do this together
+## Worked example — Moss's gate
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question.
+| Day | BEFORE (cloud) | AFTER (frame) | Hands | Star |
+|---|---|---|---|---|
+| ☀ | strawberry | leaf | apart | ★ |
+| ☀☀ | leaf | leaf | together | — |
+| ☀☀☀ | leaf | leaf | together | — |
 
-Before card: __________________  After card: __________________
+## Practice — Bo at the swing
 
-## Was it what you thought?
+| Day | BEFORE (cloud) | AFTER (frame) | Hands | Star |
+|---|---|---|---|---|
+| ☀ | [Bo pushing Pip on a swing] | [Bo on the swing, speech bubble "Your turn to push me!"] | apart | ★ |
+| ☀☀ | [Bo on the swing, "Your turn to push me!"] | [same picture] | together | — |
+| ☀☀☀ | [same picture] | [same picture] | together | — |
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## On your own — Dot's stall, another week
 
-## Tell somebody
+Small try-again mat (one per pair):
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+| Day | BEFORE | AFTER | Star? |
+|---|---|---|---|
+| ☀ | [space] | [space] | [space] |
+| ☀☀ | [space] | [space] | [space] |
+| ☀☀☀ | [space] | [space] | [space] |
 
-## Say it back
+Cards (mixed pile): cloud: a bun · cloud: a pretzel · cloud: a pretzel · frame: a pretzel · frame: a pretzel · frame: a pretzel · one yellow surprise star.
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Expected: ☀ bun cloud / pretzel frame / ★; ☀☀ and ☀☀☀ pretzel cloud / pretzel frame, no star.
+
+## Exit ticket
+
+1. Child points to Pip's very first guess. (Bun cloud, Day 1 BEFORE.)
+2. Child shows where the star goes. (Day 1 only.)
+
+> **Adult notes.** Unscored: ☐ Day 1 right ☐ first guess kept ☐ star on Day 1 only ☐ told in order. Note what went wrong (first guess moved / star on every row / frame in BEFORE) and revisit with one row at a time.

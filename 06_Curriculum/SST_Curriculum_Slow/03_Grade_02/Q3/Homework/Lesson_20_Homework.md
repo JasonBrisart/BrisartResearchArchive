@@ -1,37 +1,27 @@
-# Lesson 20 Homework: A Reply Is Not an Ending - Transfer
+# Lesson 20 Homework — Cleo's Fishing Net
 
-**03_Grade_02** · Quarter 3 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 3** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read everything aloud. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+🟨 Cleo the crab expected: "Dex will let me use his fishing net."
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Try | What Cleo did | 🟩 Response | Match? (circle) |
+|---|---|---|---|
+| 1 | splashed over to the net | Dex the deer said, "Shh! You'll scare the fish!" | match · not a match · can't tell yet |
+| 2 | asked, "Can I use your net?" | Dex said, "Not yet — I'm still fishing." | match · not a match · can't tell yet |
+| 3 | asked, "Can I use it when you've caught one fish?" | Dex said, "Deal!" He caught a fish and handed Cleo the net. | match · not a match · can't tell yet |
 
-## 2. The task *(2 points)*
+## Task 1 — Mark each try (3 points)
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Circle a mark in each row of the table.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Which one is different? (1 point)
 
-## 3. Explain it *(1 point)*
+From try 2 to try 3, what changed: the expectation or the try? Child says or circles: expectation · try
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — The clue (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Which words in try 2's response did try 3 answer? Child says or points.

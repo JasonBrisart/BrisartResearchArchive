@@ -1,79 +1,46 @@
-# Lesson 15 Homework — Repairing A Trace
+# Lesson 15 Homework — Repair and Re-run
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 15 — Repairing A Trace · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Ottar is at the Scarth Moor trailhead, expecting rain. Scale: 0 = "no rain now", 10 = "rain is certainly starting now". Weights (0.6, 0.2, 0.2), threshold 5, `Sim(1)` = 5. All of these are classroom conventions, not manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+Tracing rules: **T1** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)`, never with `E(t)`. **T2** if `E(t)` ≥ 5, `Sim(t+1)` = `Sim(t)`; if `E(t)` < 5, `Sim(t+1)` = F(t) rounded (halves up). **T3** add nothing else.
 
----
+A supplied trace with two breaks:
 
-## 1. Recall *(1 point)*
+| Cycle | Input | Minfo | Sim | E | Working | F | Decision | Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 4 | 6 | 5 | 8 | 2.4 + 1.2 + 1.0 | 4.6 | persist | 5 |
+| 2 | 7 | 6 | 5 | 4 | 4.2 + 1.2 + 1.0 + 1 (dark sky) | 7.4 | release | 7 |
+| 3 | 8 | 5 | 7 | 7 | 4.8 + 1.0 + 1.4 | 7.2 | release | 7 |
+| 4 | 9 | 5 | 7 | 3 | 5.4 + 1.0 + 1.4 | 7.8 | — | — |
 
-Write the sentence Lesson 15 ended on, from memory:
+The two breaks: row 2 adds "+1 (dark sky)" (T3); row 3 releases although `E(3)` = 7 (T2).
 
-> "A break is sometimes a missing cycle, not an error."
+## Task 1 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the correct trace: F for each row and `Sim(t+1)` for rows 1–3.
 
-____________________________________________________________
+| Cycle | Correct Sim | Correct working | Correct F | Decision | Correct Sim(t+1) |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | — |
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Trace the row-2 break. Does it travel? Into which rows, and by how much does it change each value it reaches?
 
-Repair four audited traces and classify each repair type.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+_______________________________________________________________
 
-**Your teacher is looking for:** every student repairs and classifies four traces
+## Task 3 (1 point)
 
-____________________________________________________________
+Compute the final F if only the "+1" is removed, and the final F if only the row-3 decision is fixed. What do the two results show about checking a repair by its final value?
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Closure Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

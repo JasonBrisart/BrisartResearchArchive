@@ -1,79 +1,24 @@
-# Lesson 6 Homework — Measuring Persistence
+# Lesson 6 Homework — A Persistence Rule Fixed First
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 6 — Measuring Persistence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Stonechat Lab (invented) runs the **Pebble Path Task**. Before each step, a participant writes which pebble they expect next: colour (grey, white, black) + size (S, M, L), for example "grey M". Participant P03's first ten steps, already coded:
 
-Name: ______________________   Date set: ________   Due: ________
+| Step | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Code | grey M | grey M | grey L | grey M | grey M | grey M | white S | uncodeable | white S | white S |
 
----
+Course rule (Convention 7, classroom convention, not a manuscript value): from the step where a coded prediction first appears, count the immediately following steps in which the identical code is written; stop at the first step with a different code. A partial match (same colour, different size) counts as different. "Uncodeable" ends a run. Only the run that begins at the code's first appearance is counted; a later reappearance after a break does not start a new run.
 
-## 1. Recall *(1 point)*
+## Task 1 — Course rule (2 points)
 
-Write the sentence Lesson 6 ended on, from memory:
+Give the course-rule run for grey M and for white S, with working.
 
-> "Naming how your criterion could be gamed is what stops you gaming it."
+## Task 2 — Two other counts (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Give (a) the number of immediately following steps, from step 1, with the same colour as grey M; (b) the total recurrences of grey M.
 
-____________________________________________________________
+## Task 3 — A reported number (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Complete both specifications and identify a post-hoc vulnerability in their own criterion.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies a vulnerability in their own criterion
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Completing The Map**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+A Stonechat summary says: "P03 showed a persistence of 5 for grey M." Which counting rule produced that number? Using your answers to Tasks 1 and 2, explain why the summary must state a rule that was written down before the records were seen.

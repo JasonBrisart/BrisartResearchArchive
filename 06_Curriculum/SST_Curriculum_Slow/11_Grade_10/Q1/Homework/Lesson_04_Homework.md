@@ -1,37 +1,28 @@
-# Lesson 4 Homework: What Was Actually Communicated? - Transfer
+# Lesson 4 Homework — Rafe at the Chess Club
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Rafe is an invented member of an invented chess club. Conventions (classroom, not manuscript values): warmth 0–10; f(S) = S.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Rafe's state starts at 2. The club's response is warmth 7 at every meeting. α = 0.4. Complete three rows.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Meeting t | S_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|
+| 1 | 2 | | | |
+| 2 | | | | |
+| 3 | | | | |
 
-## 2. The task *(2 points)*
+## Task 2 (1 point)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Show that ε_2 ÷ ε_1 and ε_3 ÷ ε_2 are equal, say which part of the update rule that number comes from, and use it to give ε_4.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (2 points)
 
-## 3. Explain it *(1 point)*
+The club newsletter prints the table with the caption:
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+> *Rafe's state will keep rising at every meeting from now on.*
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Rewrite the caption in two or three sentences so that it says only what the table shows. Use the wording of SST Appendix B.3.

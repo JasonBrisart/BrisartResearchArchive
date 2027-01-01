@@ -1,83 +1,83 @@
-# Lesson 8 Student Printout: Match, Mismatch, or Insufficient Information - Review
+# Lesson 8 Printout — Fixing a Muddled Record
 
-**05_Grade_04** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+A row from a different morning:
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+> 9:10 | Mr Lindqvist | — | no | smiled
 
-## Words I need today
+Find two problems with this row.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+1. ______________________________________________
+2. ______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Record checklist (classroom convention).** Ask each question of every row.
 
-## Worked example : we do this together
+| # | Ask of each row | If it fails, fix it by… |
+|---|---|---|
+| 1 | Are the words in the words column exact? | copying the exact words, in quotation marks |
+| 2 | Does the channel column hold only what a camera or microphone could catch? | writing what was seen or heard, or "not recorded" |
+| 3 | Are *Who* and *To what* right? | correcting them from the script |
+| 4 | Is a gap written "not recorded", not 0 or "no"? | asking the two questions: Could anyone respond? Was anyone recording? |
+| 5 | Is the row a response someone saw at that time? | removing it |
+| 6 | Is the row already right? | leaving it exactly as it is |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## The script — Issue 2 hand-out, Friday 8:45–8:55, Room 4B door
 
-## Guided practice
+> 1. 8:46 — Lena from Room 4A took a copy. She looked at the front page and said, "Ducks! I saw them too!"
+> 2. 8:48 — Rosa gave Mr Pike a copy. He frowned at the puddle by the door and said, "Mind the wet floor." He tucked the copy under his arm.
+> 3. 8:49 — Rosa ran inside to fetch more copies. Nobody watched the door until she came back at 8:51.
+> 4. 8:51 — When Rosa came back, Sami from Room 3C was walking away down the corridor.
+> 5. 8:52 — Ms Varga opened her copy at page 3. She held it up to Amara and said, "Lovely ducks!"
+> 6. 8:53 — Ollie from Room 5A took a copy with one hand. He said, "Thanks, Rosa," and put it in his bag.
+> 7. 8:55 — The bell rang. Rosa went inside.
 
+## Rosa's record
 
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 8:46 | Lena (Room 4A) | the front page of Issue 2 | She said it was great | took a copy, looked at the front page |
+| 8:48 | Mr Pike | Rosa giving him a copy | "Mind the wet floor." | He was grumpy. |
+| 8:50 | Sami (Room 3C) | Issue 2 | 0 | didn't like it |
+| 8:52 | Ms Varga | the headline | "Lovely ducks!" | held up her copy |
+| 8:53 | Ollie (Room 5A) | Rosa handing him a copy | "Thanks, Rosa." | actions: took a copy with one hand, put it in his bag |
+| 8:55 | Theo | Issue 2 | — | everybody loved Issue 2 |
 
-### Example one
+## Worked example
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Row 8:46.** Question 1: the script says "Ducks! I saw them too!" The row has a retelling, and it adds "great".
+Fault: retelling in the words column. Fix: Exact words: "Ducks! I saw them too!"
 
-### Example two : this one is different
+**Not a fix:** adding "Ollie was polite" to row 8:53. That row was already right. Leave it.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+| Row | Checklist question | Fault | Fixed row |
+|---|---|---|---|
+| 8:48 | | | |
+| 8:50 | | | |
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+For each row write **fault** (name it and fix it), **keep**, or **remove**.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Row | Fault, keep or remove? | Why, and the fix |
+|---|---|---|
+| 8:52 | | |
+| 8:53 | | |
+| 8:55 | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| 9:00 | Mr Lindqvist | Issue 2 | "Good work, team." | proud |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which checklist question does it fail? ______
+2. Rewrite the last cell, if the helper saw nothing else. ______________________________

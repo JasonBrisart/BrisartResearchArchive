@@ -1,228 +1,89 @@
-# Lesson 27 Student Printout — Resolution And Claim Scale
+# Lesson 27 Printout — How Far the Claim Reaches
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two sentences about the same table (below):
 
----
+> S1: ‘In this sample, at blur 2, high-stake rounds were followed by runs averaging 2.1 against 1.0 for low-stake rounds.’
+> S2: ‘Emotion keeps thoughts alive.’
 
-## Today's question
+Which is better supported? What exactly is the difference between them?
 
-**Resolution And Claim Scale: students match what they claim to what they observed?**
+________________________________________________
 
-## What I think before the lesson
+## The study
 
-Answer this **before** your teacher explains anything.
+**Calder Street final crossed study** (invented): 24 participants (L01–L24); stake 1 or 5 points crossed with blur 2 or 8; a fresh deck in every block (every prediction novel); side card tracked; coders blind to condition; block order counterbalanced.
 
-My first answer to today's question:
+| | Blur 2 | Blur 8 |
+|---|---|---|
+| High stake: mean persistence run | 2.1 | 2.6 |
+| Low stake: mean persistence run | 1.0 | 1.9 |
+| Stake gap | 1.1 | 0.7 |
 
-____________________________________________________________
+Side-card recurrence: 0.3 (high stake) versus 0.3 (low stake). Convention 10 (a classroom convention): a gap of less than 0.5 rounds is "little or no difference".
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Claim scale:** how far a conclusion reaches: this sample and task; this task generally; tasks of this kind; the framework's prediction; minds in general.
 
-Why:
+| Rung | Reach | What licenses it (course rule) |
+|---|---|---|
+| 1 | this sample and task | the study's own data, with its conventions stated |
+| 2 | this task generally | the same pattern in at least one independent sample on the same task |
+| 3 | tasks of this kind | the same pattern in at least two different tasks of the kind |
+| 4 | the framework's prediction | a separating condition for each Core 4.5 rival, and no unaddressed confound or selection problem bearing on the comparison; worded "consistent with" or "counts against", never "confirms" or "proves" |
+| 5 | minds in general | not licensed by any study in this course; the Core calls TFL "a local mechanistic framework describing short-timescale recursive integration" (Core 5.4) |
 
-____________________________________________________________
+- Rungs measure **reach**, not strength. Place a sentence by asking: *who or what is it about?*
+- Hedges ("probably", "may", "suggests") do not change the rung.
 
-## Words I need today
+## Worked example
 
-**testability constraint** — the framework applies only where all variables can be measured.
+(f) ‘Emotion keeps thoughts alive.’ → about all minds: rung 5; not licensed. This design has a separating condition for each rival (blur 2 with both stakes; novel cards; side card), blind coding and counterbalancing, so rung 4 is the highest licensed.
+Rewrite: ‘In the Calder Street final crossed study (24 participants, course conventions), longer runs followed high-stake rounds at both blur levels while side-card recurrence did not differ; this is consistent with the Core 4.1 persistence prediction.’
+Does not show: other samples or tasks; emotion beyond the stake manipulation; that TFL is right.
 
-My own example: ____________________________________________________________
+**Non-example:** ‘In card-prediction games with stakes, higher stakes probably keep predictions going longer.’ Still about all such games: rung 3. "Probably" changes nothing.
 
-**operationalise** — specify how a variable will actually be measured.
+## Practice — place the six conclusions
 
-My own example: ____________________________________________________________
+(a) ‘In this sample of 24 Calder Street participants, under the course persistence rule, high-stake rounds were followed by longer runs than low-stake rounds at both blur levels (2.1 vs 1.0 at blur 2; 2.6 vs 1.9 at blur 8), and side-card recurrence did not differ (0.3 vs 0.3).’
+(b) ‘In the Lantern Task, high stakes lengthen persistence runs.’
+(c) ‘In card-prediction games with stakes, higher stakes keep predictions going longer.’
+(d) ‘The result is consistent with the Core 4.1 persistence prediction: with blur held constant at each level, higher-stake rounds were followed by longer runs, with novel cards and no rise in side-card recurrence.’
+(e) ‘This study confirms TFL's account of persistence.’
+(f) ‘Emotion keeps thoughts alive.’ (worked above)
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
+| | What it is about | Rung | Licensed? | What is missing |
+|---|---|---|---|---|
+| (a) | | | | |
+| (b) | | | | |
+| (c) | | | | |
+| (d) | | | | |
+| (e) | | | | |
 
-My own example: ____________________________________________________________
+## On your own
 
+Rewrite (b), (c) and (e) at the highest rung this study licenses. Add one thing each rewrite does not show.
 
-## Follow-along notes
+Frame: *In [sample/task], under [conventions], [result]. This does not show ….*
 
-Last lesson ended on this sentence: "Most designs cannot. Declaring that is the correct answer."
+(b) ________________________________________________
 
-Today's idea, in my teacher's words:
+(c) ________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A declaration excluding within-window conclusions.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named conclusion the design cannot support.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A declaration stating that limitations exist.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a resolution declaration naming the conclusions their design does not license.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(e) ________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Place and judge: ‘In the Lantern Task, the side card never recurs more after high stakes.’
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Rewrite it at rung 1.
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Observing at one scale and concluding at another is the commonest error in this area."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 27 | Student Printout
+   ________________________________________________

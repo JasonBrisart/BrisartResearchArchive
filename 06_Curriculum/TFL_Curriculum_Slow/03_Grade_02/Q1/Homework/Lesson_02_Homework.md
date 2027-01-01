@@ -1,79 +1,36 @@
-# Lesson 2 Homework — Why They Differed
+# Lesson 2 Homework — The Pudding Bowls
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
-**Follows:** Lesson 2 — Why They Differed · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult: please read each task aloud. The child may answer aloud and you may write the words down. Our class rule for saying why two expectations differ is: "They expect different things because ___ noticed/remembered ___ and ___ noticed/remembered ___." In this case both characters noticed the same thing, so the word to use is *remembered*.
 
----
+"At lunchtime, Mo the mole and Effie the frog both see white bowls set out on the pudding table. Mo expects jelly. Effie expects rice pudding."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 2 ended on, from memory:
-
-> "Different memories cause different expectations."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Trace both halves of their Lesson 1 comparison to two different memories.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names two different memories
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **Comparing Three**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Here are two memories. Draw a line from each character to the memory that goes with what they expect." | Draws two lines. |
 
-You may revise and resubmit this once.
+| Character | | Memory |
+|---|---|---|
+| Mo expects jelly. | | **A.** At her old school, white bowls meant rice pudding. |
+| Effie expects rice pudding. | | **B.** Last Friday, white bowls meant jelly. |
+
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Mo and Effie saw the same bowls. Circle what made their expectations different." | Circles one. |
+
+They noticed different things. &nbsp; · &nbsp; They remembered different things.
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Finish the cause sentence." | Says or writes both endings. |
+
+They expect different things because Mo remembered ______________________ and Effie remembered ______________________.

@@ -1,79 +1,28 @@
-# Lesson 22 Homework — What My Design Cannot See
+# Lesson 22 Homework — North and South
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 22 — What My Design Cannot See · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+Two invented groups ran the Ember Wheel (a counter L and a four-colour spinner: Red and Blue lower L by 1, Green lowers L by 2, Yellow raises L by 1, never above 8; the lamp stays lit while L is 3 or more). Both did 10 runs from L = 4. Neither group stopped any run early.
 
----
+**Group North** — counts: 2, 4, 3, 1, 5, 2, 3, 4, 2, 4 (mean 3.0). North counted the spin that put the lamp out.
 
-## 1. Recall *(1 point)*
+**Group South** — counts: 1, 0, 2, 3, 1, 2, 1, 4, 2, 2 (mean 1.8). Two runs from South's record:
 
-Write the sentence Lesson 22 ended on, from memory:
+| South run | Spins | L after each spin | South's count |
+|---|---|---|---|
+| 2 | Green | 2 | 0 |
+| 4 | Yellow, Red, Red, Green | 5, 4, 3, 1 | 3 |
 
-> "Naming what you cannot see makes what you can see interpretable."
+## Task 1 — What did South count? (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Use the two runs to say how South's outcome definition differs from North's. Core 4.6 says the account "does not fix a single observational scheme, exclusion logic, or comparison procedure": which of the three did the two groups fix differently?
 
-____________________________________________________________
+## Task 2 — Re-score (2 points)
 
-____________________________________________________________
+Re-score South on North's definition. Give the new mean and say why the shortcut you used is valid here.
 
-## 2. The task *(2 points)*
+## Task 3 — What remains (2 points)
 
-List three blind spots and one conclusion they are not entitled to draw.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a conclusion they cannot draw
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Defended Investigation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Find the difference that remains between the groups after re-scoring. Is it evidence that the groups disagree? What would you do to check?

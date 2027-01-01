@@ -1,214 +1,95 @@
-# Lesson 6 Student Printout — Intensity At The Time
+# Lesson 6 Printout — A Fair Comparison
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*Felix Moreau plays two Thursday games at Fernmouth Junior Chess Club. Both times his `Sim(t)` is "my opponent will castle on her next move". θ = 5, fading rate 2 (classroom conventions, not manuscript values).*
 
----
-
-## Today's question
-
-**Intensity At The Time: students rate intensity at the moment of prediction, not after?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A log nobody can check is not data."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An entry with prediction and rating in the same timestamp.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student noticing they had been rating afterwards.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An entry rated once the outcome was known.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Add four entries with intensity rated at writing and timestamped.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Game | E(1) | E(t) while active | Run |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | 9 | 9, 7, 5, 3 | 4 |
+| B | 5 | 5, 3 | 2 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Did E(1) make the difference? What else would you want to know?
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+*Board notes (read after you answer):* Game A — the position was unclear: castling and a rook move both looked possible. Game B — the board made castling obvious: nothing else made sense.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Key idea
 
-____________________________________________________________
+- **fair comparison**: a comparison of two cases that differ in only one thing, so that thing is the only possible explanation of a difference.
+- **held constant**: kept the same in both cases of a comparison, so it cannot explain a difference.
 
-### My work is complete when
+Core 4.1 (Persistence bullet): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+The Exploratory Edition says high-salience content is more likely to survive than low-salience content "carrying the same informational payload" (Exploratory 2.3). That is the Exploratory Edition's wording, not the Core's.
 
-## Compare with a partner
+**Hold-constant checklist** — only E(1) may differ:
 
-My partner's idea:
+| | Item |
+|---|---|
+| 1 | the same `Sim(t)` content |
+| 2 | the same ambiguity (how clear the input is) |
+| 3 | the same θ |
+| 4 | the same fading rate |
+| 5 | the same reinforced or recorded windows (none, or the same ones) |
 
-____________________________________________________________
+A fair comparison of invented records shows what our rule implies. It is not evidence about real people.
 
-The strongest difference between our answers:
+## Worked example — Felix, Games A and B
 
-____________________________________________________________
+| Checklist item | Game A | Game B | Held constant? |
+|---|---|---|---|
+| `Sim(t)` content | "my opponent will castle on her next move" | same | yes |
+| ambiguity | unclear: castling or a rook move | clear: castling obvious | **no** |
+| θ | 5 | 5 | yes |
+| fading rate | 2 | 2 | yes |
+| reinforced / recorded windows | none | none | yes |
+| E(1) | 9 | 5 | differs (allowed) |
 
-One question we still have:
+**Not fair:** E(1) and ambiguity both differ.
 
-____________________________________________________________
+Not this: Priya compares "the delivery van will be late" (E(1) = 9, run 4) with "the till roll will run out before noon" (E(1) = 5, run 2), same θ, same rate, both clear — *"fair, only E(1) differs."* **The content differs**, so checklist item 1 fails.
 
-## What my work showed
+## Practice — redesign Felix's comparison
 
-My evidence showed:
+*Keep the same: ______________ (content), ______________ (ambiguity), θ = ___, fading rate ___, recorded windows: ______. Change only: E(1) from ___ to ___.*
 
-____________________________________________________________
+| Game | E(1) | E(t) while active | Run |
+|---|---|---|---|
+| C | | | |
+| D | | | |
 
-The pattern I found was:
+What is the only thing that could explain the difference? ______________
 
-____________________________________________________________
+What does the comparison **not** show? ______________________________________________
 
-One result that did not fit was:
+## On your own — Marisol, two Tuesdays
 
-____________________________________________________________
+Same `Sim(t)` both days: "the anemometer will read above 20 km/h at 15:00". Both days the sky to the west was clear and the forecast board said "breezy". θ = 5 (classroom convention, not a manuscript value).
 
-This supports the limited conclusion that:
+| Day | E(1) | Fading rate | E(t) while active | Run |
+|---|---|---|---|---|
+| 1 | 10 | 1 | | |
+| 2 | 6 | 2 | | |
 
-____________________________________________________________
+(b) Every difference besides E(1): ______________________________________________
 
-This does **not** prove:
+(c) Redesign so only E(1) differs. Redesigned Day 2: E(t) ______________ Run ______
 
-____________________________________________________________
+(d) What the redesigned comparison shows, and what it does not show:
 
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Two records: same content, same θ, same fading rate, E(1) 8 versus 4, but one record has a reinforced window and the other does not. Fair? Why or why not?
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
+2. Complete: "A fair comparison differs in only ______________, so that it is the only possible ______________ of a difference."
 
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Rated afterwards, it is contaminated by knowing the outcome."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 6 | Student Printout
+3. What does Core 4.1 say must be held constant in its persistence prediction? ______________

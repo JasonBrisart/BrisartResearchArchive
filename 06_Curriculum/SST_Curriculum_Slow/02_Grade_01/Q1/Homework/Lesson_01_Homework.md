@@ -1,37 +1,41 @@
-# Lesson 1 Homework: Two Different Guesses - Record
+# Lesson 1 Homework — Biscuit's Lunchbox Week
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child circles, points or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Every day, before he opens his lunchbox, Biscuit the Beaver says what he thinks is inside.
+- Monday: Biscuit says, "I think there's a sandwich." He opens the lid. Inside is a sandwich.
+- Tuesday: Biscuit says, "I think there's a pear." He opens the lid. Inside is a muffin. Then the otter says, "It has blueberries in it!"
+- Wednesday: Biscuit says, "I think there's an apple." But he has left his lunchbox at home. The story stops.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: Biscuit the Beaver and an otter on a riverbank. Monday: an open lunchbox with a sandwich. Tuesday: an open lunchbox with a blueberry muffin. Wednesday: Biscuit with empty paws, his lunchbox on the kitchen table at home.]
 
-## 2. The task *(2 points)*
+## Task 1 — The marks (3 points)
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Preserve a first response before discussion; mark the exact story statements used.
+Adult reads: "For each day: Biscuit guessed ___. What happened was ___. Which mark?"
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Child does: circles one mark for each day.
 
-## 3. Explain it *(1 point)*
+| Day | Biscuit's guess | What happened | Mark |
+|---|---|---|---|
+| Monday | a sandwich | a sandwich | [two socks the same] [two different socks] [closed box] |
+| Tuesday | a pear | a muffin | [two socks the same] [two different socks] [closed box] |
+| Wednesday | an apple | the lunchbox is at home | [two socks the same] [two different socks] [closed box] |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Not a guess (1 point)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "Which line was said after the lunchbox opened, so it is not a guess?"
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Child does: points to one.
 
-## How this is marked
+- Biscuit: "I think there's a pear."
+- The otter: "It has blueberries in it!"
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Task 3 — Why? (1 point)
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Adult reads: "Why is Wednesday can't tell yet?"
 
+Child does: says the reason; the grown-up writes it here: ______________________

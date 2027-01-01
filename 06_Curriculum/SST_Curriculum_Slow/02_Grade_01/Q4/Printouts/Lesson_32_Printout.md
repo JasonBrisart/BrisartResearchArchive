@@ -1,82 +1,39 @@
-# Lesson 32 Student Printout: A Careful Story Ending - Review
+# Lesson 32 Printout — Final Cover Sheet
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+For the adult: this cover sheet goes on top of the Final answer sheet. It has nothing about The Balloon Meadow on it. Read it aloud before the story so far.
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+Adult reads: "Today I read everything to you, two times. You answer on your own sheet, behind your folder. Nobody says an answer out loud."
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| How you answer | Picture |
+|---|---|
+| Circle one | [Picture: a pencil circling one of two stars] |
+| Write a number | [Picture: a pencil writing 3 in a box] |
+| Make tally marks | [Picture: four strokes and one across] |
+| At the conference table, tell the adult | [Picture: two chairs at a small table] |
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Sample row (not scored, not about the story). Adult reads: "Which is a hat?" [Picture: a hat] · [Picture: a kettle]
+Circle one. To change, cross it out and circle again.
 
-## Worked example : we do this together
+## Practice
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+None today. The Final answer sheet follows.
 
-## Guided practice
+## On your own
 
-
-
-### Example one
-
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
-
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The Final, paper part: items 1 to 10, "The Balloon Meadow". The conference part (items 11 to 13) comes on your day at the conference table.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+None today. Children who finish early may draw here (not scored):
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+[Box for a quiet drawing]

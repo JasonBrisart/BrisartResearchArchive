@@ -1,83 +1,77 @@
-# Lesson 3 Student Printout: What Was Actually Communicated? - Compare
+# Lesson 3 Printout — One Step with Alpha
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Which part of feedback is explicit?
+Tavi's state is 4 (Tavi expects warmth 4). The section responds with warmth 7. Where should Tavi's state be after this rehearsal?
 
-## What I think before the lesson
+4  5.5  7  8.5   My choice: ______ because ________________________________________________
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+SST Appendix B.2, "At each time step t":
+1. Predict: F̂_t = f(S_t)
+2. Error: ε_t = F_t − F̂_t
+3. Update: S_{t+1} = S_t + α·ε_t
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **learning rate (α)**: the number that sets what fraction of the error is added to the state. B.1: "Learning rate (affective sensitivity or emotional weighting factor)".
+- **update (ΔS_t)**: ΔS_t = α·ε_t.
 
-## Follow-along notes
+Classroom conventions (not manuscript values):
+- **C3.** f(S) = S: the prediction equals the state.
+- **C4.** 0 ≤ α ≤ 1; in Quarter 1 use α = 0.5 unless the case says otherwise.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Same rule, rewritten: S_{t+1} = (1 − α)·S_t + α·F_t. The new state lies a fraction α of the way from S_t to F_t.
 
-## Worked example : we do this together
+## Worked example — Tavi
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+S_1 = 4, F_1 = 7, α = 0.5.
 
-## Guided practice
+| Step | Calculation | Value |
+|---|---|---|
+| Predict (C3) | F̂_1 = S_1 | 4 |
+| Error | 7 − 4 | 3 |
+| Update size | 0.5 × 3 | 1.5 |
+| New state | 4 + 1.5 | 5.5 |
 
+Non-examples: α = 1 gives S_2 = 7 (old state erased). α = 1.5 gives S_2 = 8.5; with the same feedback 7 next round, ε_2 = −1.5 (overshoot: the sign flips although the feedback did not change).
 
+## Practice — Tavi, α = 0.25
 
-### Example one
+S = 8, F = 6, α = 0.25.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Step | Calculation | Value |
+|---|---|---|
+| Predict | | |
+| Error | | |
+| Update size | | |
+| New state | | |
 
-### Example two : this one is different
+The new state lies ______ of the way from ______ to ______.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Tavi, α = 0.5
 
-## My own work
+S = 6, F = 3, α = 0.5.
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(a)
 
-### My work is complete when
+| Step | Calculation | Value |
+|---|---|---|
+| Predict | | |
+| Error | | |
+| Update size | | |
+| New state | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(b) Mark S_1, F_1 and S_2:
 
-## Compare with a partner
+0 —— 1 —— 2 —— 3 —— 4 —— 5 —— 6 —— 7 —— 8 —— 9 —— 10
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(c) S_2 with α = 0: ______  S_2 with α = 1: ______
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S = 2, F = 6, α = 0.5. ε = ____  ΔS = ____  new state = ____
+2. New state with α = 1: ____
+3. True or false: SST Appendix B gives α = 0.5. ______

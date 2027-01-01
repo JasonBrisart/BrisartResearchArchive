@@ -1,82 +1,71 @@
-# Lesson 9 Student Printout: What the Story Says - Record
+# Lesson 9 Printout — A Guess About Someone
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+The adult reads every line. The child points, circles, places a card or says.
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Pip the penguin puppet holding a card that shows a closed box and the words "The box has a kite."] | "Pip's card A says: 'The box has a kite.' How would we find out?" | Says. |
+| [Picture: Pip holding a card that shows Benny the bear puppet and the words "Benny will say yes."; a toy train beside Benny] | "Pip is going to ask Benny, 'Can I play with your train?' Pip's card B says: 'Benny will say yes.' How would we find out?" | Says. |
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**Reply:** what someone says or does back.
 
-## Follow-along notes
+For every guess card we ask: **How would we find out? Look at a thing, or wait for someone's reply?**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| a thing | someone |
+|---|---|
+| [Picture: a ball, a cup and a hat together] We find out by looking. | [Picture: a puppet with a curved arrow coming back from it] We find out by waiting for the reply. |
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Card | How would we find out? | Mat |
+|---|---|---|
+| [Picture: the cookie tin] "The tin has raisin cookies." | Lift the lid and look. | a thing |
+| [Picture: Ms Tully the tortoise puppet looking at Lulu's tall block tower] "Ms Tully will clap." | Wait and see what Ms Tully does back. | someone |
 
-## Guided practice
+Not this: [Picture: Zara the zebra puppet holding her closed lunchbox] "Zara's lunchbox has an apple." It has Zara's name on it, but we find out by opening the lunchbox. It goes on **a thing**.
 
+## Practice
 
+The adult reads each card. Everyone asks: "Look at a thing, or wait for a reply?" Then the child points to the mat.
 
-### Example one
+| Card | Child points |
+|---|---|
+| [Picture: the big parcel box] "The box has a kite." | a thing / someone |
+| [Picture: the playroom window with clouds] "It will be sunny." | a thing / someone |
+| [Picture: three cups, blue, yellow and green] "The button is under the blue cup." | a thing / someone |
+| [Picture: Pip holding the toy train, turning to Benny] "Benny will say yes." | a thing / someone |
+| [Picture: Pip pointing at Zara's pile of blocks] "Zara will share her blocks." | a thing / someone |
+| [Picture: Benny with a joke book, Lulu beside him] "Lulu will laugh at the joke." | a thing / someone |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+We find out by ______.
 
-### Example two : this one is different
+## On your own — Feeding time at the fish tank
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Adult reads: "It is fish-feeding time at the playroom tank. Pip is going to ask Ms Tully if he can sprinkle the food. Here are four guess cards. Put each one in the right box."
 
-## My own work
+Cut-out cards:
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+1. [Picture: the fish tank with fish in it] "The fish tank has three fish."
+2. [Picture: Ms Tully next to the tank] "Ms Tully will say 'Feeding time!'"
+3. [Picture: Ms Tully's jug] "Ms Tully's jug is full of water."
+4. [Picture: Pip holding out his flipper towards the fish-food tub, Ms Tully beside him] "Ms Tully will let Pip sprinkle the food."
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| a thing [a ball, a cup and a hat together] | someone [a puppet with an arrow curving back to it] |
+|---|---|
+| | |
+| | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child does |
+|---|---|
+| 1. "The paint pot is red." | Points: [a ball, a cup and a hat together] or [a puppet with an arrow curving back to it] |
+| 2. "Pip will give Benny a sticker." | Points: [a ball, a cup and a hat together] or [a puppet with an arrow curving back to it] |

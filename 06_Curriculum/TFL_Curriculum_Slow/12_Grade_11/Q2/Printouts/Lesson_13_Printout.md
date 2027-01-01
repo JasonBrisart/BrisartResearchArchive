@@ -1,228 +1,88 @@
-# Lesson 13 Student Printout — The Generalisation Problem
+# Lesson 13 Printout — The Rare Cell
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+In a town's records, every street with new street lights also got extra police patrols, and every street without new lights got neither. How many streets in the records can tell lights apart from patrols?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**The Generalisation Problem: students address the rarity of the discriminating condition?**
+**Natural covariation:** two variables that rise and fall together in unplanned records, so their effects cannot be separated there.
 
-## What I think before the lesson
+**Cell names (course rule).** *TFL-versus-uncertainty cell* = high stake with low blur (TFL card predicts recurrence; uncertainty-only card does not). *Mirror cell* = low stake with high blur (uncertainty-only predicts recurrence; TFL does not). Both separate the two accounts; report them separately.
 
-Answer this **before** your teacher explains anything.
+Convention 5: blur 5–10 = high, 0–4 = low. Convention 3: 5-point stake → E = 7; 1-point stake → E = 2. Rule cards: see your Lesson 12 printout (TFL: E ≥ 4 · uncertainty-only: blur ≥ 5 · arousal-only: E ≥ 4, target and side card · habit-based: 3 or more earlier writes).
 
-My first answer to today's question:
+**The Calder Street open-play log (invented).** Participants chose their own stake each round; the program set the blur. The side card was recorded in every round. Columns: row, stake (points), blur, earlier writes of the current prediction.
 
-____________________________________________________________
+| Row | Stake | Blur | Earlier writes | Row | Stake | Blur | Earlier writes |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 | 2 | 4 | 21 | 1 | 1 | 1 |
+| 2 | 5 | 9 | 3 | 22 | 1 | 1 | 0 |
+| 3 | 5 | 8 | 5 | 23 | 5 | 5 | 3 |
+| 4 | 5 | 9 | 3 | 24 | 5 | 8 | 6 |
+| 5 | 1 | 1 | 1 | 25 | 5 | 3 | 0 |
+| 6 | 1 | 1 | 4 | 26 | 5 | 8 | 5 |
+| 7 | 1 | 3 | 0 | 27 | 1 | 2 | 5 |
+| 8 | 5 | 7 | 9 | 28 | 5 | 8 | 8 |
+| 9 | 5 | 9 | 4 | 29 | 1 | 2 | 3 |
+| 10 | 5 | 9 | 4 | 30 | 5 | 6 | 5 |
+| 11 | 5 | 6 | 6 | 31 | 1 | 4 | 1 |
+| 12 | 5 | 6 | 1 | 32 | 1 | 7 | 1 |
+| 13 | 1 | 4 | 2 | 33 | 5 | 5 | 0 |
+| 14 | 1 | 1 | 0 | 34 | 1 | 2 | 3 |
+| 15 | 1 | 6 | 0 | 35 | 1 | 2 | 0 |
+| 16 | 5 | 6 | 7 | 36 | 5 | 9 | 2 |
+| 17 | 1 | 3 | 1 | 37 | 1 | 1 | 2 |
+| 18 | 1 | 4 | 0 | 38 | 5 | 9 | 4 |
+| 19 | 1 | 4 | 2 | 39 | 5 | 8 | 3 |
+| 20 | 1 | 8 | 3 | 40 | 1 | 2 | 0 |
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Rows 1–10 tallied:
 
-Why:
+| | High blur | Low blur |
+|---|---|---|
+| High stake | rows 2, 3, 4, 8, 9, 10 → 6 | row 1 → 1 |
+| Low stake | 0 | rows 5, 6, 7 → 3 |
 
-____________________________________________________________
+Only off-diagonal cells separate TFL from uncertainty-only. In rows 1–10 that is row 1, and row 1 has 4 earlier writes, so the habit card predicts recurrence there too.
 
-## Words I need today
+Not valid: *The log has 20 high-stake and 20 low-stake rounds, so it is balanced and can test TFL against the uncertainty-only account.* (Balance on stake says nothing about how stake is spread across blur.)
 
-**testability constraint** — the framework applies only where all variables can be measured.
+## Practice
 
-My own example: ____________________________________________________________
+Tally rows 11–40, then add rows 1–10.
 
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Any design that never enters that cell is not adjudicating."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A stated limit that results apply to the rare condition only.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An honest estimate that the condition is uncommon.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that the condition occurs frequently in daily life.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the generalisation limit for their own design.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | High blur | Low blur | Total |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| High stake (rows 11–40) | | | |
+| Low stake (rows 11–40) | | | |
+| High stake (all 40) | | | |
+| Low stake (all 40) | | | |
+| Total (all 40) | | | 40 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+TFL-versus-uncertainty cell: ____ /40 = ____ %  Mirror cell: ____ /40 = ____ %  Both: ____ /40 = ____ %
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+(a) Rows where the TFL and habit-based cards give different target outputs: ______________ Count ____ /40 = ____ %
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+(b) Row(s) that separate TFL from all three rivals: ______
 
-____________________________________________________________
+(c) Open-play rounds needed for 30 rounds that separate TFL from all three: ______ = ______ sessions of 40
 
-### My work is complete when
+(d) Why so few rounds separate TFL from the uncertainty-only account (use *natural covariation*):
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Laboratory results in a rare cell tell you about mechanism, not typical operation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 13 | Student Printout
+A different 40-round log: high stake/high blur 19, high stake/low blur 1, low stake/high blur 1, low stake/low blur 19.
+1. Percentage in the TFL-versus-uncertainty cell: ______
+2. Open-play rounds needed for 30 rounds in that cell: ______

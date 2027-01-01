@@ -1,37 +1,22 @@
-# Lesson 3 Homework: What Was Actually Communicated? - Compare
+# Lesson 3 Homework — Juno's Debate Rounds
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Juno is an invented member of an invented debate club. Use C1 (warmth 0–10) and C3 (f(S) = S); both are classroom conventions, not manuscript values. Each case states its α.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Juno's state is 5. The club's response to her opening speech is warmth 9. α = 0.5. Give F̂, ε, ΔS and the new state.
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 (1 point)
 
-## 2. The task *(2 points)*
+In a later round Juno's state is 7 and the club's response is warmth 2. α = 0.4. Give ε, ΔS and the new state.
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 3 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+A classmate reruns Task 1 with α = −0.5.
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+(a) What is the new state?
+(b) The next round brings warmth 9 again. What is the error now?
+(c) Explain in two sentences what has gone wrong, and say whether SST's Appendix B forbids it.

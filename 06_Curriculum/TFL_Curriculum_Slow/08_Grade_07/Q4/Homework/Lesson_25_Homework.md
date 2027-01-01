@@ -1,79 +1,33 @@
-# Lesson 25 Homework — The Whole Distinction
+# Lesson 25 Homework — Iris Cole's Watering Days
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
-**Follows:** Lesson 25 — The Whole Distinction · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Iris Cole keeps a plot at Fernmouth Allotments. These are 13 invented cards from her watering days, already sorted. Each card was written before its outcome was known.
 
-Name: ______________________   Date set: ________   Due: ________
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
 
----
+| | Accurate | Inaccurate |
+|---|---|---|
+| Long-running | 5 | 2 |
+| Short-lived | 2 | 4 |
 
-## 1. Recall *(1 point)*
+Note on the deck: five of the seven long-running cards are about the council water bowser, which comes to the allotments on a fixed timetable every Wednesday and Saturday.
 
-Write the sentence Lesson 25 ended on, from memory:
+The claim being argued: *how long a simulation persisted is not, by itself, evidence that it was accurate.*
 
-> "Next year: what contradiction actually does, and why the framework refuses to explain everything."
+The counter-result stated before the deck was sorted: *every long-running card is accurate and every short-lived card is inaccurate.*
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — Evidence (2 points)
 
-____________________________________________________________
+Write the evidence part of the argument outline for Iris's deck. Give both row rates as a fraction and a percent, and say whether all four boxes are used.
 
-____________________________________________________________
+## Task 2 — Counter-result (1 point)
 
-## 2. The task *(2 points)*
+Was the counter-result met? Give the counts that decide it.
 
-A five-part written argument with one part read aloud.
+## Task 3 — Bounded conclusion (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces all five parts with genuine content
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Defending The Argument**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a bounded conclusion of two or three sentences. It must report what the table shows, and give one thing the deck does not show, using the note on the deck or the kind of record it is.

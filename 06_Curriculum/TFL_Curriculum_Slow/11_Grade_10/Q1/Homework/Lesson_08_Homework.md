@@ -1,79 +1,20 @@
-# Lesson 8 Homework — The Gating Review
+# Lesson 8 Homework — Other Ways to Wire Affect
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 8 — The Gating Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Model Tint** (invented architecture). Before integration, Sim is replaced by Sim + 0.5·E (never above 10). Then F is computed with the classroom weights 0.5/0.3/0.2 (classroom convention, not a manuscript value).
 
-Name: ______________________   Date set: ________   Due: ________
+Cycle 1 of an invented case: Input 5, Minfo 5, Sim 4. Compare E = 2 with E = 8.
 
----
+## Task 1 — Compute (2 points)
 
-## 1. Recall *(1 point)*
+Compute F for both E values under TFL's classroom model and under Model Tint.
 
-Write the sentence Lesson 8 ended on, from memory:
+## Task 2 — Which line does it break? (2 points)
 
-> "Next time: what the architecture actually promises."
+Model Tint never puts E into the F line directly. Explain why it still conflicts with Core 2.3, quoting the phrase that decides it.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Separate them (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Review with six statements marked consistent or inconsistent with exclusive gating.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class marks at least four correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **The Guarantee Set**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write the observation that would separate Model Tint from TFL's gate, saying what must be held equal.

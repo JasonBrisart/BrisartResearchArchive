@@ -1,37 +1,31 @@
-# Lesson 15 Homework: What Was Actually Communicated? - Integrate
+# Lesson 15 Homework — The Spelling Bee
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Meant/taken table (classroom convention):** What was said | What the speaker says they meant | What the listener says they took it to mean. An empty cell is written "not recorded".
 
-## 1. Recall *(1 point)*
+> **The story.** It is the class spelling bee. Mr Ruiz is running it. Edie is spelling the word "island". She says the letters very fast.
+>
+> Mr Ruiz says to Edie: "Slow down."
+>
+> Edie whispers to the boy next to her: "He thinks I don't know the words."
+>
+> After the round, Mr Ruiz says to the class: "When I said 'Slow down', I meant say each letter clearly, so the judge can hear you."
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Fill the table after the round (3 points)
 
-## 2. The task *(2 points)*
+| What was said | What the speaker says they meant | What the listener says they took it to mean |
+|---|---|---|
+| | | |
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 2 — Find the flaw (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+A class newsletter says: "Mr Ruiz thinks Edie doesn't know the words."
 
-## 3. Explain it *(1 point)*
+What is wrong with this sentence? ______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Rewrite it so it says only what the story shows.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________

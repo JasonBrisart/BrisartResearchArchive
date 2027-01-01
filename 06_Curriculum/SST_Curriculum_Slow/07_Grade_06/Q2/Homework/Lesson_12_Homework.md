@@ -1,37 +1,27 @@
-# Lesson 12 Homework: Match, Mismatch, or Insufficient Information - Transfer
+# Lesson 12 Homework — The Ticket Window
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 2 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+At the invented Hilltop Bus Depot, a boy asks the clerk at window 1 for a ticket to the coast. An observer standing beside the window wrote this script.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> The boy says, "One ticket to the coast, please," and holds out some coins. The clerk's eyebrows go up. About 3 seconds later the clerk says, "Next window, please," quietly and slowly. The clerk points to window 2 and slides the boy's coins back across the counter.
 
-## 1. Recall *(1 point)*
+## Task 1 (4 points)
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Fill in the four-channel table with observations only.
 
-## 2. The task *(2 points)*
-
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Channel | Observation |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Tone | |
+| Expression | |
+| Timing | |
+| Behaviour | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (1 point)
 
+A classmate writes "Overall: unhelpful" under the table. What should the record say instead, and why?
+
+______________________________________________
+
+______________________________________________

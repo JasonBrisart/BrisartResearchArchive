@@ -1,214 +1,88 @@
-# Lesson 20 Student Printout — What The Relation Does Not Say
+# Lesson 20 Printout — Report Is Not Enough
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem — the Fog Signal record (invented)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
-
----
-
-## Today's question
-
-**What The Relation Does Not Say: students state the limits of the integration function?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Obtainable means somebody could actually do it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A persistence question routed to the other relation.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An accuracy question routed outside both relations.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A persistence effect attributed to an integration weight.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** List five questions the relation cannot answer and route each correctly.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Player | Report at the end: ‘Did you keep expecting departure through the ambiguous cards?’ | Ambiguous cards tapped ‘departure’ (out of 10) | Wristband reading (coded 0–10) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| P1 | yes | 8 | 7 |
+| P2 | yes | 3 | 2 |
+| P3 | no | 7 | 6 |
+| P4 | no | 2 | 3 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Which player's departure expectation was strongest? Player: ____ Reason:
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## 2. Key idea
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**simulation strength** — In the Core, described "only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior" (Core 5.1).
 
-____________________________________________________________
+**introspective report** — What a participant says about their own active content; it "cannot bear the full interpretive weight of the model on its own" (Core 5.2).
 
-### My work is complete when
+Core 5.2 (exact text): "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own. The framework becomes easier to read when subjective report, ambiguity-sensitive behavior, and some correlate of affective intensity can be considered together, even though no single observational arrangement is fixed here."
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+The wristband is a coded reading — at most a correlate of intensity, **not E(t)**.
 
-## Compare with a partner
+## 3. Worked example — P3
 
-My partner's idea:
+| Step | P3 |
+|---|---|
+| What each channel shows | Report: no. Choices: 7 of 10 ambiguous cards ‘departure’. Wristband: 6. |
+| Where they disagree | Report vs choices |
+| Core 5.2 | Report cannot settle it on its own — and the choices do not automatically overrule it |
+| Core 5.1 | Only one of two parts visible (ambiguity-sensitive behaviour); no persistence-across-windows record |
+| Also missing | No comparison rounds: ‘leaned towards departure’ means only ‘more than half’ |
 
-____________________________________________________________
+**Bounded conclusion.** In this invented record, P3's choices on ambiguous cards leaned towards ‘departure’ (7 of 10) while P3 reported not keeping that expectation. Under Core 5.2 the report cannot settle this on its own. The choices show one of the two things Core 5.1 describes simulation strength through; with no record of persistence across windows and no comparison rounds, strength is only partly visible. The record is invented and says nothing about any real person.
 
-The strongest difference between our answers:
+**Non-example:** ‘P3 said no, so P3 had no departure simulation; the 7 taps were random.’ — lets report carry the full weight and explains away the choices with no evidence.
 
-____________________________________________________________
+## 4. Practice — P2, and the two editions
 
-One question we still have:
+| Step | P2 |
+|---|---|
+| What each channel shows | |
+| Where they disagree | |
+| Core 5.2 | |
+| Core 5.1 | |
+| Also missing | |
 
-____________________________________________________________
+Frame: ‘In this invented record, ___ while ___. Under Core 5.2, ___. The record shows ___ of the two things Core 5.1 describes strength through, so ___. It does not show ___.’
 
-## What my work showed
+______________________________________________________________________
 
-My evidence showed:
+______________________________________________________________________
 
-____________________________________________________________
+**Edition wording (source tension 3)**
 
-The pattern I found was:
+| Core 5.1 | Exploratory 5.0 |
+|---|---|
+| "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior. Where neither of these remains visible, the notion loses its interpretive footing within the present account." | "Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed, and distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem." |
 
-____________________________________________________________
+Two differences, each with the words quoted:
+1. ______________________________________________________________________
+2. ______________________________________________________________________
 
-One result that did not fit was:
+## 5. On your own — P1
 
-____________________________________________________________
+An invented study note says: *‘P1's channels all agree, so P1's simulation was strong.’*
 
-This supports the limited conclusion that:
+(a) What is right about the note? ________________________________________
 
-____________________________________________________________
+(b) What does it overclaim? ________________________________________
 
-This does **not** prove:
+(c) Bounded replacement:
 
-____________________________________________________________
+______________________________________________________________________
 
-## Check myself
+______________________________________________________________________
 
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+## 6. Exit ticket
 
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Knowing what a relation is silent about is half of knowing what it says."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 20 | Student Printout
+1. Which part of Core 5.1's description does the P1–P4 table show, and which is missing?
+   ______________________________________________________________________
+2. Finish the Core 5.2 phrase: introspective report "cannot bear …" ______________________
+3. Which edition says strength is "inferred from recurrence"? ______________________

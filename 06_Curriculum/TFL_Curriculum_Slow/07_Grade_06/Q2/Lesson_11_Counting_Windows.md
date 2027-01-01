@@ -1,600 +1,150 @@
 # Lesson 11 — Counting Windows
-
 **Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Counting Windows: students estimate window counts for real activities? |
-| **Core concept** | Estimating window counts requires arithmetic rather than intuition. |
-| **Student outcome** | Students estimate window counts for real activities. |
-| **Previous lesson** | Lesson 10 — Update Rate Is Not Duration |
-| **Next lesson** | Lesson 12 — Inside One Window |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_11_Printout.md` |
-| **Homework** | `Homework/Lesson_11_Homework.md` |
+| **Question** | How many windows fit in a stretch of time, and what happens to the count if the convention changes? |
+| **By the end** | Students convert a time into seconds, divide by a labelled window length to get a window count, say which window holds a given moment using the edge rule, and redo a count under a second convention, explaining what changed and what did not. |
+| **Source** | Core 2.1 Core Variables (windows as "bounded cycles of updating", no length); the 200 ms and 250 ms window lengths are classroom conventions from Lesson 10 |
+| **Before** | [Lesson 10 — Classroom Conventions](Lesson_10_Classroom_Conventions.md) |
+| **After** | [Lesson 12 — Update Rate Is Not Duration](Lesson_12_Update_Rate_Is_Not_Duration.md) |
+| **Student material** | [Printout](Printouts/Lesson_11_Printout.md) · [Homework](Homework/Lesson_11_Homework.md) |
+| **Materials** | Printout (event table, timeline strip marked 0.0–2.0 s in 0.2 s steps, two-convention comparison table); calculators optional; for the optional demonstration only: a ramp (a board on two books), a ball and a stopwatch |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Estimating window counts requires arithmetic rather than intuition. Writing the division out is what makes the scale visible.
+Once a window length has been chosen and labelled, a stretch of time can be turned into a number of windows.
 
-**Why students need it now.** This grade owns one idea: the five declared variables and the temporal window.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Term taught today:
+- **window count** — the number of windows in a stretch of time under a stated convention: time ÷ window length.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that 100 to 300 ms is how long a thought lasts. That belief is corrected here and nowhere else in the
-quarter.
+Three habits make the arithmetic safe:
+1. **Same units first.** Write the window length in seconds: 200 ms = 0.2 s; 250 ms = 0.25 s. Write the stretch of time in seconds: 7 minutes = 420 s.
+2. **Divide.** Window count = time ÷ window length.
+3. **Say the convention with the answer.** ‘10 windows at 200 ms (classroom convention, not a manuscript value)’. A count without its convention means nothing, because the manuscripts give no length (Core 2.1).
 
-**Where it sits in the curve.** Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+Numbering windows. With 200 ms (classroom convention, not a manuscript value), window 1 covers 0.0–0.2 s, window 2 covers 0.2–0.4 s, and window *n* covers (*n* − 1) × 0.2 s to *n* × 0.2 s. Each window **includes its start time and stops just before its end time**, so a moment exactly on an edge belongs to the window that **starts** there. This **edge rule** is our classroom convention, not a manuscript value, and every lesson, key and project this year uses it:
 
-**What depends on it.** Lesson 12 — Inside One Window — opens by assuming this lesson's closing sentence is already held.
+- **Which window holds a moment?** Divide the time by 0.2, keep only the whole-number part, then add 1. 1.3 s: 1.3 ÷ 0.2 = 6.5 → 6 → **window 7** (1.2–1.4 s). Edge case, 1.6 s: 1.6 ÷ 0.2 = 8 → 8 → **window 9** (1.6–1.8 s): 1.6 s is the start of window 9, not the end of window 8.
+- **Which is the last window of a stretch?** If the stretch runs *until* an edge time, it ends in the window that finishes there: divide the end time by 0.2 and do **not** add 1. If the end time is not on an edge, use the first rule. Example: a Sim(t) active from 1.6 s until 3.6 s starts in window 9 and ends in window 3.6 ÷ 0.2 = **18** (3.4–3.6 s); 18 − 9 + 1 = 10 windows, which agrees with 2.0 s ÷ 0.2 = 10.
 
-## Teacher concept guide
+The point of the second convention. Redoing every count at 250 ms (classroom convention, not a manuscript value) shows that the count is a fact about our choice as much as about the event. The event's length in seconds stays the same; the account of what happened stays the same; only the number of windows moves. That is the misunderstanding this lesson exists to prevent: treating ‘10 windows’ as something measured in the character, when it is the result of dividing by a number we picked.
 
-### Plain-language explanation
+All values used today (checked):
 
-Estimating window counts requires arithmetic rather than intuition. Writing the division out is what makes the scale visible.
+| Event | Time in seconds | At 200 ms | At 250 ms |
+|---|---|---|---|
+| Striker's run-up as Bram watches | 2 s | 10 | 8 |
+| Wren's amber light | 3 s | 15 | 12 |
+| Mara's wait at Pier Road (7 minutes) | 420 s | 2,100 | 1,680 |
+| One 45-minute school lesson | 2,700 s | 13,500 | 10,800 |
 
-### How this is stated at this grade
+## Opening Problem (6 minutes)
 
-Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+Board: *Bram watches the striker's run-up. It lasts 2 seconds. How many windows is that?*
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, the persistence threshold, w1/w2/w3, theta.
+Give students one minute to write an answer. Then take answers.
 
-### Why the concept matters
+Likely answers and responses:
+- *‘10.’* — Ask: ‘Where did the 10 come from?’ Usually: ‘200 ms each’. Good — then the answer is ‘10 windows **at our 200 ms convention**’. Without that, the answer is not complete.
+- *‘You can't say.’* — Exactly right as a first answer: Lesson 9 showed the manuscripts give no length. Follow with: ‘What would you need?’ A chosen window length.
+- *‘2,000 windows’* or *‘0.01’* — a units slip (2 ÷ 200 or 2000 ÷ 1). Keep it on the board: it becomes the non-example.
 
-The whole grade rests on the five declared variables and the temporal window. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+## Mini-Lesson (10 minutes)
 
-### Two concrete examples
+Script:
 
-1. A forty-five minute lesson estimated at about thirteen thousand windows.
-2. A student showing the division for each estimate.
+> We can't count windows without a window length, and the manuscripts don't give one. So we use our labelled convention. Today you'll learn one rule — window count equals time divided by window length — and one habit: always say which convention you used.
 
-### One non-example
+Write the definition of **window count** and the three habits.
 
-An estimate produced without any calculation.
+### Worked example
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Bram watches the striker's run-up: 2 s.
 
-### What this activity is intended to show
+1. Same units: the window length is 200 ms (classroom convention, not a manuscript value) = 0.2 s. The time is already in seconds: 2 s.
+2. Divide: 2 ÷ 0.2 = 10.
+3. Answer with the convention: **10 windows at 200 ms (classroom convention, not a manuscript value).**
 
-That window counts can be estimated arithmetically.
+Then show it on the timeline strip: windows 1 to 10 cover 0.0–2.0 s; window 10 is 1.8–2.0 s. Ask: ‘Which window holds the moment 1.3 s?’ 1.3 ÷ 0.2 = 6.5 → whole part 6 → add 1 → window 7 (1.2–1.4 s). Then the edge case: ‘Which window holds 1.6 s?’ 1.6 ÷ 0.2 = 8 → whole part 8 → add 1 → window 9 (1.6–1.8 s). Point to the strip: 1.6 s is where window 9 starts, and a moment on an edge belongs to the window that starts there. Write the edge rule on the board; the Q2 project uses it.
 
-### What this activity does not establish
+### Non-example
 
-The exact number for any activity.
+*2 seconds ÷ 200 = 0.01 windows.*
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+The numbers are right but the units are mixed: 2 is in seconds, 200 is in milliseconds. A run-up cannot contain one-hundredth of a window and also last 2 seconds. Fix: write both in seconds (2 ÷ 0.2) or both in milliseconds (2000 ÷ 200). Either gives 10.
 
-### Scope boundary for this lesson
+## Workshop (18 minutes)
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+### Guided practice
 
-### Epistemic status reminder
+Partly completed: **Wren's amber light lasts 3 s** (the Mill Road light; about 3 s, as in Quarter 1).
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Printout frame:
+- Same units: window length = ___ s; time = ___ s.
+- Divide: ___ ÷ ___ = ___.
+- Answer with the convention: ___ windows at ___ ms (classroom convention, not a manuscript value).
 
-### Framework doctrine versus teaching inference
+Expected: 0.2 s; 3 s; 3 ÷ 0.2 = 15; **15 windows at 200 ms (classroom convention, not a manuscript value).**
 
-| Statement | Status |
-|---|---|
-| Estimating window counts requires arithmetic rather than intuition. | Framework-derived, appropriate at this grade |
-| That window counts can be estimated arithmetically. | What this specific activity can show |
-| The exact number for any activity. | Explicitly outside what this activity establishes |
+Then switch conventions together. ‘Another class uses 250 ms. Redo the run-up and the amber light.’ Run-up: 2 ÷ 0.25 = 8. Amber: 3 ÷ 0.25 = 12. Fill the first two rows of the comparison table and ask: ‘Which numbers moved? Which did not?’ The counts changed; the run-up still took 2 s and the light was still amber for 3 s.
 
-## What students should already know
+**Optional class demonstration (unscored, needs teacher approval).** Roll a ball down a ramp made from a board on two books; one student times it with a stopwatch; the class converts the shared time to windows at both conventions. This is a non-personal classroom event. Use the measured time only for practice: nothing is recorded about any student, and the result is not scored.
 
-**Prerequisite.** The content of Lesson 10 — Update Rate Is Not Duration — specifically: students distinguish update rate from content duration.
+### Independent application
 
-**How it was taught.** Through the activity: identify which of six statements confuse the two, and correct each
+1. **Mara's wait.** Mara waits 7 minutes at the Pier Road stop for the number 12 bus. Find the window count at 200 ms and at 250 ms.
+2. **A 45-minute lesson.** Find the window count at 200 ms and at 250 ms.
+3. **Which window?** At 200 ms, which window holds the moment 2.5 s after Bram's run-up began?
+4. **What moved?** In one sentence: when the convention changed from 200 ms to 250 ms, what changed and what did not?
 
-**Quick check.** Ask for the closing sentence of Lesson 10. An adequate response carries the idea in any wording.
+Expected answers:
+1. 7 × 60 = 420 s. 420 ÷ 0.2 = **2,100 windows**; 420 ÷ 0.25 = **1,680 windows**. Common error: 7 ÷ 0.2 = 35 (forgot to convert minutes).
+2. 45 × 60 = 2,700 s. 2,700 ÷ 0.2 = **13,500**; 2,700 ÷ 0.25 = **10,800**.
+3. 2.5 ÷ 0.2 = 12.5 → whole part 12 → add 1 → **window 13** (2.4–2.6 s). (The run-up has ended by then; the window still exists on the timeline.)
+4. The number of windows changed because we divided by a different chosen length; the time in seconds and the events in the account did not change.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 10: identify which of six statements confuse the two, and correct each, in miniature, using one example only. Then ask for the sentence again.
+## Discussion (7 minutes)
 
-## Vocabulary and notation
+1. **‘Mara waited 2,100 windows or 1,680 windows. Which is true?’**
+   *Expected reasoning:* Neither is a fact about Mara; each is true only under its stated convention. The fact in the account is 7 minutes.
+   *Common wrong answer:* ‘2,100, because 200 ms is our number.’
+   *Response:* ‘Our number is our choice. If the other class's choice is no worse, can ours be more true?’
 
-### Input(t)
+2. **‘Does a bigger window count mean more was going on?’**
+   *Expected reasoning:* No. A bigger count can come from a longer event or from a shorter chosen window. The same 3-second amber light gives 15 or 12.
+   *Common wrong answer:* ‘15 windows means Wren thought more.’
+   *Response:* Show the same event giving two counts.
 
-| | |
-|---|---|
-| **Teacher definition** | sensory evidence available in the current window. |
-| **Student wording** | Sensory evidence available in the current window. |
-| **Correct example** | A forty-five minute lesson estimated at about thirteen thousand windows. |
-| **Non-example** | An estimate produced without any calculation. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for sensory evidence available in the current window." |
+3. **‘Why convert minutes to seconds before dividing?’**
+   *Expected reasoning:* The window length is in seconds, and dividing quantities in different units gives a meaningless number (the 7 ÷ 0.2 = 35 slip). Strong answers name the slip.
+   *Common wrong answer:* ‘It doesn't matter, you get the same answer anyway.’
+   *Response:* Work both on the board — 7 ÷ 0.2 = 35 and 420 ÷ 0.2 = 2,100 — and ask: ‘Which one is the number of 0.2-second windows in 7 minutes? Count how many seconds 35 windows would cover.’ (7 s, not 7 minutes.)
 
-### Minfo(t)
+## Exit and Close (4 minutes)
 
-| | |
-|---|---|
-| **Teacher definition** | retrieved memory content active in the window. |
-| **Student wording** | Retrieved memory content active in the window. |
-| **Correct example** | A forty-five minute lesson estimated at about thirteen thousand windows. |
-| **Non-example** | An estimate produced without any calculation. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for retrieved memory content active in the window." |
+**Exit ticket**
+1. A 5-second event. How many windows at 200 ms (classroom convention, not a manuscript value)?
+2. The same event at 250 ms (classroom convention, not a manuscript value)?
+3. Which window holds the moment 0.9 s at 200 ms?
 
-### Sim(t)
+**Answers**
+1. 5 ÷ 0.2 = 25 windows.
+2. 5 ÷ 0.25 = 20 windows.
+3. 0.9 ÷ 0.2 = 4.5 → whole part 4 → add 1 → window 5 (0.8–1.0 s).
 
-| | |
-|---|---|
-| **Teacher definition** | the predictive simulation; the specific expected outcome. |
-| **Student wording** | The predictive simulation; the specific expected outcome. |
-| **Correct example** | A forty-five minute lesson estimated at about thirteen thousand windows. |
-| **Non-example** | An estimate produced without any calculation. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the predictive simulation; the specific expected outcome." |
+Closing sentence: ‘A window count is time divided by a chosen window length, so it always travels with its convention.’ Next lesson asks a different question about the same timelines: not how many windows there are, but how long one expectation lasts.
 
+## Support and extension
 
-Do not introduce terminology from later grades. The integration function, the persistence threshold, w1/w2/w3, theta.
+- **Support.** Give students a units strip to cut out: ‘1 minute = 60 s · 200 ms = 0.2 s · 250 ms = 0.25 s’. For division by 0.2, show the shortcut ‘÷ 0.2 is the same as × 5’ and for ÷ 0.25 "× 4" — then check one example by long division so the shortcut is not magic. Students who lose track of window numbers use the printed timeline strip and count boxes; for the edge rule, they put a finger on the edge time and read the window to its *right*.
+- **Extension.** Another class chose 300 ms (classroom convention, not a manuscript value). Mara's 420-second wait gives 420 ÷ 0.3 = 1,400 windows. Students then try 7 seconds at 300 ms: 7 ÷ 0.3 = 23.33… Ask: what does a part-window mean? Expected reasoning: the event ends partway through window 24; a count of ‘about 23⅓’ tells us the event does not line up with window edges. Our edge rule (Lesson 11, a classroom convention) says the end falls in window 24, but the count is still only 23⅓ windows' worth; neither the rule nor the count comes from the manuscripts.
 
-## Materials and preparation
+## Homework notes
 
-**Teacher materials.** Notebooks; Chart paper; A timer with a second hand; Printed five-column templates; Index cards.
+New invented cases: Kofi sprints from the umpire's chair to the net in 3 s; Tam waits 9 s in the dark for the ‘lights up’ cue.
 
-**Student materials.** One copy of `Printouts/Lesson_11_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 10, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_11_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Update rate is not content duration."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Ask how many windows are in this lesson so far."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That window counts can be estimated arithmetically.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Estimating window counts requires arithmetic rather than intuition. You just saw that when ask how many windows are in this lesson so far.
-> Last time we said: Update rate is not content duration. This is the next part of that.
-> It matters because the parts have proper names, and the system updates several times a second"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** Input(t), Minfo(t), Sim(t).
-
-**What students must not infer.** The exact number for any activity.
-
-### 4. Worked example
-
-**The example.** A forty-five minute lesson estimated at about thirteen thousand windows.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A forty-five minute lesson estimated at about thirteen thousand windows. — which demonstrates that window counts can be estimated arithmetically.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The exact number for any activity.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student showing the division for each estimate. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. An estimate produced without any calculation. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Window estimates for five activities of different lengths, with arithmetic shown.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That window counts can be estimated arithmetically.
-- *Not licensed.* The exact number for any activity.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That window counts can be estimated arithmetically.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That window counts can be estimated arithmetically.
-- *Not licensed.* The exact number for any activity.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Estimating window counts requires arithmetic rather than intuition`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: That is how often the system updates, not how long an idea lasts.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "The numbers get large very fast."
-
-**Why this sentence matters.** It is the opening question of Lesson 12, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "100 to 300 ms is how long a thought lasts"
-
-**What the student says or does.** 100 to 300 ms is how long a thought lasts — usually while otherwise engaging well.
-
-**Why it is understandable.** Conflating the update cycle with the duration of content.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Compare with frame rate. A film updates many times a second.
-
-**Say this.** "That is how often the system updates, not how long an idea lasts."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Emotion makes the prediction"
-
-**What the student says or does.** Emotion makes the prediction — usually while otherwise engaging well.
-
-**Why it is understandable.** Students assume the strongest-feeling element is the driver.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the constraint early and repeat it every session.
-
-**Say this.** "It decides whether the prediction survives, not what it is."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A feeling counts as a simulation"
-
-**What the student says or does.** A feeling counts as a simulation — usually while otherwise engaging well.
-
-**Why it is understandable.** 'I had a bad feeling' sounds like a prediction.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Apply the identifiability test.
-
-**Say this.** "If you cannot say what you expected, this model does not cover it."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide a desk card with the five variables and their plain equivalents.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to estimate how many windows a lesson contains.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, the persistence threshold, w1/w2/w3, theta.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_11_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 10 — Update Rate Is Not Duration |
-| **Leads to** | Lesson 12 — Inside One Window |
-
-**Transition in.** Lesson 10 established students distinguish update rate from content duration. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students estimate window counts for real activities. Lesson 12 assumes it and builds students state the order of operations within a window.
+- **Task 1 (2 points).** At 200 ms: Kofi 3 ÷ 0.2 = **15 windows** (1 point); Tam 9 ÷ 0.2 = **45 windows** (1 point).
+- **Task 2 (2 points).** At 250 ms: Kofi 3 ÷ 0.25 = **12** (1 point); Tam 9 ÷ 0.25 = **36** (1 point). Carry forward a consistent units error once: if Task 1 used 3 ÷ 200, mark Task 2 for method only.
+- **Task 3 (1 point).** At 200 ms, 3.7 ÷ 0.2 = 18.5, so the moment 3.7 s into Tam's wait is in **window 19** (3.6–3.8 s). Accept ‘window 19’ with or without the interval; ‘window 18’ (rounding down the division) earns 0.

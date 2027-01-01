@@ -1,79 +1,32 @@
-# Lesson 8 Homework — The Sampling Review
+# Lesson 8 Homework — Designing a Sampling Schedule
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 8 — The Sampling Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Esther Quaye is planning an invented study for the Larkfield Canal Trust. It will follow a 48-window record of a narrowboat steerer's expectation: ‘the swing bridge will open before the boat reaches it’. Each sample means radioing the steerer to ask: ‘Do you still expect the bridge to open before you reach it?’
 
-Name: ______________________   Date set: ________   Due: ________
+Design rule (classroom convention, not a manuscript value): to be sure of catching every gap of at least g windows, sample every k windows with k no larger than g, starting no later than window k. A record of N windows sampled every k windows from window k needs N ÷ k samples, rounded down.
 
----
+Core 3.2: "reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
 
-## 1. Recall *(1 point)*
+## Task 1 — The schedule Esther wants (2 points)
 
-Write the sentence Lesson 8 ended on, from memory:
+Esther wants to catch every gap of at least 4 windows. What is the largest interval she can use, and how many samples does it need, starting at window k?
 
-> "Next time: what shapes which memories come back at all."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — The schedule she can afford (2 points)
 
-____________________________________________________________
+Her budget allows only 8 samples. Which interval does that allow? What is it sure to catch, and what may it miss?
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Review with six results judged against their stated rates.
+## Task 3 — The radio question (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Explain one way the radio question could change the record Esther is trying to measure.
 
-**Your teacher is looking for:** the class identifies at least four overreaching claims
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **Belief As A Prior**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

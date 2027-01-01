@@ -1,37 +1,34 @@
-# Lesson 6 Homework: Match, Mismatch, or Insufficient Information - Repair
+# Lesson 6 Homework — The Swimming-Gala Poster
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**There or noticed (classroom convention):** "A response can explain a character's next step only if the story shows the character noticed it, or gives another way it reached them."
 
-## 1. Recall *(1 point)*
+Coral made a poster for the swimming gala. People left six notes about it on the notice board.
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> **Top of the board:** "Date too small" · "Where is the pool?"
+> **Lower down:** "Nice colours" · "Add a map" · "Spell 'gala' right" · "Start time?"
+>
+> Coral said, "I read the two at the top."
+>
+> Coral's next poster had a bigger date. It also had a map.
 
-## 2. The task *(2 points)*
+## Task 1 — Count (2 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+How many notes were available? ______
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+How many were noticed? ______
 
-## 3. Explain it *(1 point)*
+## Task 2 — The bigger date (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Which change could a noticed note explain? ______________________
 
-## 4. Carry forward *(1 point)*
+Which note? ______________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — The map (1 point)
 
-## How this is marked
+Can the note "Add a map" explain the map, from what the story shows? Write yes or no and why.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

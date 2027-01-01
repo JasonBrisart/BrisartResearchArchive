@@ -1,228 +1,93 @@
-# Lesson 6 Student Printout — Conditions For Other Claims
+# Lesson 6 Printout — Escape Clauses
+**Grade 12** · Falsification and Scope · **Quarter 1** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The notice beside the Quenby Hall lift (invented): ‘The lift goes to the top floor unless the fire panel is in test mode, in which case it stops at floor 2.’
 
----
+Describe a day that would show the notice wrong — and a way someone could make sure nothing ever does.
 
-## Today's question
+________________________________________________
 
-**Conditions For Other Claims: students write falsification conditions for non-TFL claims?**
+________________________________________________
 
-## What I think before the lesson
+## Manuscript passages
 
-Answer this **before** your teacher explains anything.
+- **Core 4.1, *Resolution through contradiction*:** "When contradiction intensifies, the model is expected to reduce the continuity of the active simulation unless belief and affective support maintain reinterpretation, in which case the loop shifts toward simulation revision rather than simple disappearance."
+- **Core 4.2, *Belief-consistent interpretation*:** "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+- **Exploratory 3.3 (one sentence; an Exploratory-only claim):** "Which of the two occurs depends jointly on how much affective support the simulation still carries and how strongly the belief prior favors reinterpretation over abandonment: well-supported, belief-congruent simulations tend toward revision under mild contradiction, while weakly supported ones tend toward outright suppression under the same pressure."
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+**escape clause** — A clause in a prediction (‘unless …’, ‘depending on …’) that lets more than one outcome fit; the prediction stays testable only if the clause's condition is recorded independently, before the outcome.
 
-____________________________________________________________
+Three jobs: (1) write the branches; (2) find the outcome **every** branch forbids; (3) record the condition that picks the branch **before, and apart from**, the outcome.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**The course's reading of Core 4.1** (not a manuscript rule): under strong contradiction, trace high before the contradiction → revision expected (branch 1); trace low → reduced continuity expected, shown in the Flare task as release (branch 2). Run 5 records the trace, not the belief prior.
 
-Why:
+## Worked example — Core 4.1, *Resolution through contradiction*
 
-____________________________________________________________
+| Under intensifying contradiction | Expected | Forbidden in this branch |
+|---|---|---|
+| Branch 1: belief and affective support maintain reinterpretation | revision | simple disappearance; continuing unchanged |
+| Branch 2: they do not | reduced continuity | continuing unchanged |
 
-## Words I need today
+Forbidden in every branch: **the simulation continuing unchanged under intensifying contradiction.** Records needed before the outcome: contradiction strength (design), support (trace before the contradiction), the belief prior.
 
-**falsification condition** — a result that would be inconsistent with the claim.
+**Non-example:** ‘If it is revised, support must have been maintained; if it fades, it was not. Either way the bullet is supported.’ The branch is read off the outcome, so the prediction forbids nothing.
 
-My own example: ____________________________________________________________
+## Practice — Flare Run 5 (invented; Quenby Hall)
 
-**circularity** — a claim built so that no result could contradict it.
+*Contradiction*: the flare shows the colour opposite to the participant's standing prediction in **one** window (mild) or **three** consecutive windows (strong), set by the program. *Trace before*: the mean trace over the three windows before the contradiction — **high** if 5 or above, **low** if below 5 (classroom convention for this run). *Outcome*, in the window after: **unchanged** (same colour), **revised** (other colour) or **released** (the "no prediction" option).
 
-My own example: ____________________________________________________________
+Criteria card: *Is the contradiction strong? Which branch does the trace pick? What does that branch expect? Fits / forbidden in every branch / against the course's reading only / not covered.*
 
-**invalid application** — a use of the framework outside what it models.
+| Episode | Contradiction | Trace before | Outcome | Classification and reason |
+|---|---|---|---|---|
+| Ep1 | strong | high | revised | |
+| Ep2 | strong | low | released | |
+| Ep3 | strong | high | unchanged | |
+| Ep4 | mild | high | unchanged | |
+| Ep5 | strong | low | revised | |
+| Ep6 | mild | low | released | |
 
-My own example: ____________________________________________________________
+## On your own — Core 4.2, *Belief-consistent interpretation*
 
+(a) Quote the escape clause exactly, and name the other split the bullet makes.
 
-## Follow-along notes
+________________________________________________
 
-Last lesson ended on this sentence: "A condition that cannot fire is decoration."
+(b) Write a two-branch reading for stronger contradiction. Does the Core give a direction? If you add one, label it.
 
-Today's idea, in my teacher's words:
+________________________________________________
 
-____________________________________________________________
+________________________________________________
 
-____________________________________________________________
+(c) The outcome every branch forbids under stronger contradiction; and what the bullet's first clause forbids under mild contradiction.
 
-Today's idea, in my own words:
+________________________________________________
 
-____________________________________________________________
+________________________________________________
 
-____________________________________________________________
+(d) Every record needed: what it is, who or what sets it, and when.
 
-One thing this idea does **not** cover:
+________________________________________________
 
-____________________________________________________________
+________________________________________________
 
-## Worked example — we do this together
+(e) An episode: mild contradiction, strong prior, high support, interpretation preserved. Which edition's claim does it fit, and which does it count against?
 
-The case: A scientific claim with a clear falsification condition.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A public claim found to have no possible disconfirmer.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An assumption that every claim can be falsified.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write falsification conditions for three outside claims.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+An invented rule: ‘Whenever the gate alarm sounds, the guard closes the gate within one minute, unless a vehicle is in the gateway, in which case the guard holds the gate open until it is clear.’
 
-____________________________________________________________
+1. Quote the escape clause. ________________________________________________
+2. What must be recorded, and when, so that clause cannot be used as an escape?
 
-2. Give one example of your own.
+   ________________________________________________
 
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some public claims have no possible disconfirming result. Now you can see that."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 6 | Student Printout
+3. Which Run 5 episode counts against the Core 4.1 wording whichever branch applies? ____________

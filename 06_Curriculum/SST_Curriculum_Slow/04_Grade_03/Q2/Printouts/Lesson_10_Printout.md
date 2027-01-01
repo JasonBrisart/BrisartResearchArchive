@@ -1,83 +1,65 @@
-# Lesson 10 Student Printout: Match, Mismatch, or Insufficient Information - Explain
+# Lesson 10 Printout — Match, Mismatch, or Can't Tell
 
-**04_Grade_03** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 2** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can the outcome be compared with the prediction?
+## Opening problem
 
-## What I think before the lesson
+Juniper says, "Both of these didn't happen." Is she right about both?
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+| Card | Record |
+|---|---|
+| Card 3: "Mrs Plum will say the lemonade is too sour." | "10:25 Mrs Plum bought a cup. What she said is not written." |
+| Card 6: "Customers will clap when Juniper rings her little bell at 11:30." | "11:30 Nobody clapped. Two customers covered their ears." |
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## Follow-along notes
+Go in order:
+1. Same thing? **No → ?**
+2. Does the record say? **No → ?**
+3. Happened as expected → **✓**. Happened differently, or did not happen → **✗**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A ✗ needs a line you can put your finger on.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Juniper's cards, said at 8:50 on Saturday 1:
 
-## Guided practice
+| Card | Record | Mark |
+|---|---|---|
+| 1. "Old Fennick will try a cup before 10:00." | "9:40 Fennick tried a cup." | ✓ — 9:40 is before 10:00 |
+| 2. "The three goslings will ask for straws." | "10:50 The goslings drank their lemonade. None asked for a straw." | ✗ — "None asked for a straw" |
 
+Not fair: card 3 marked ✗. The record does not say what Mrs Plum said. It is **?**.
 
+## Practice
 
-### Example one
+| Card | Record | Mark | Why (finger-line, or not told, or different thing) |
+|---|---|---|---|
+| 3. "Mrs Plum will say the lemonade is too sour." | "10:25 Mrs Plum bought a cup. What she said is not written." | | |
+| 4. "Tobias will wave at the stall at 9:00." | "9:00 Tobias waved at the stall." | | |
+| 5. "Dot will laugh at the new sign." | "9:10 Dot read the sign and put it straight." | | |
+| 6. "Customers will clap when Juniper rings her little bell at 11:30." | "11:30 Nobody clapped. Two customers covered their ears." | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Count all six of Juniper's cards (1–6): ✓ ___  ✗ ___  ? ___
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Saturday 3.** Dot's cards about Old Fennick's 12:15 tidy check:
 
-## My own work
-
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Record | Mark |
+|---|---|---|
+| A. "Fennick will check stall 4 at 12:15." | "12:15 Fennick checked stall 4." | |
+| B. "Fennick will say 'Well done' to Juniper." | "12:16 Fennick said to Juniper, 'Move the crate off the path, please.'" | |
+| C. "Fennick will write on his clipboard." | "12:17 Fennick walked to stall 5." | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. **Saturday 4.** Marisol's card: "When I ring the noon bell, the pigeons will fly up." Record: "12:00 The pigeons stayed on the roof." Mark: ______
 
-## Carry forward
+2. **Saturday 4.** Tobias's card: "Mrs Plum will pick up a blue stone." Record: "Mrs Plum's visit to the stone table is not written." Mark: ______
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Why is it not ✗? ________________________________________________

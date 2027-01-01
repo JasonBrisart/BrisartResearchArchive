@@ -1,79 +1,28 @@
-# Lesson 22 Homework — Explaining Carry Forward
+# Lesson 22 Homework — The Wet Play Bell
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 22 — Explaining Carry Forward · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ida, a pupil in another class, writes:
 
-Name: ______________________   Date set: ________   Due: ________
+> "After lunch a character's mind is empty. When the end-of-lunch bell rings, it starts from zero, so carrying forward is wrong."
 
----
+**The story.** Wyn is eating lunch in the Fernhill Primary dinner hall. Just before the bell, the dinner supervisor announces, "Wet play today — stay inside after lunch." The end-of-lunch bell rings. Wyn goes straight to the box of board games in the corner, instead of to the playground door.
 
-## 1. Recall *(1 point)*
+Answer Ida with a three-part reply. Use the story's own words. Do not claim more than the story can show.
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 1 — Claim (1 point)
 
-> "The question is the useful output."
+______________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Example (2 points)
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 — Reason (2 points)
 
-Explain carry-forward to a buddy; record one question they could not answer.
+______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records an unanswered question
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Audited Chain**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

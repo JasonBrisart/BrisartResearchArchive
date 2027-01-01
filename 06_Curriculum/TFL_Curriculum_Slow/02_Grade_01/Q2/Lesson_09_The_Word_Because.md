@@ -2,588 +2,128 @@
 
 **Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | The Word Because: students join an expectation to its source? |
-| **Core concept** | Because links the expectation to what produced it. |
-| **Student outcome** | Students join an expectation to its source. |
-| **Previous lesson** | Lesson 8 — The Expect Review |
-| **Next lesson** | Lesson 10 — Because Everywhere |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | five to ten minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | How do we say where an expectation came from? |
+| **By the end** | Children finish the because frame "___ expects ___ because ___." for a puppet with a because that joins to something the puppet noticed or remembered, and say why "because bells are loud" does not join. |
+| **Source** | Teacher background: Core 2.1 Core Variables; Core 2.2 Loop Structure |
+| **Before** | [Lesson 8 — Fixing A Mixed-Up Strip](../Q1/Lesson_08_Fixing_A_Mixed_Up_Strip.md) |
+| **After** | [Lesson 10 — Just Knew Is Not A Because](Lesson_10_Just_Knew_Is_Not_A_Because.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) · [Q2 Project](Project/Q2_Project.md) (set today) |
+| **Materials** | Tess (tortoise puppet), Pip (hedgehog puppet), Bruno (bear puppet); a picture book to close at "end of story time"; a toy hand bell; a paper bag of popcorn kernels (or a picture of a popcorn machine) and a shaker to make the popping sound; the because frame written large on a strip of card: `___ expects ___ because ___.`; the picture cards in the printout (yellow Notice cards, blue Remember cards, green Expect cards); one printout per child; the Q2 project sheet for each child |
+| **Timing** | Opening Problem 4 · Mini-Lesson 5 · Workshop 10 · Discussion 4 · Exit and Close 2 = 25 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Because links the expectation to what produced it. Without it, the expectation is reported but not explained.
+In Quarter 1 the children laid out expect strips: Notice, Remember, Expect. This quarter turns the strip into a sentence and then into a check. The word **because** is the joint. "Tess expects the bell to ring soon **because** story time has just ended and she remembers the bell rings after story time." The part after *because* is the **source**: the noticing or remembering that the expectation came from.
 
-**Why students need it now.** This grade owns one idea: tracing an expectation backwards to the memory that produced it.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Two definitions are taught today and used word for word all year:
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that predicting means guessing on purpose. That belief is corrected here and nowhere else in the
-quarter.
+- **because**: the word that joins an expectation to where it came from.
+- **source**: the noticing or remembering that an expectation came from.
 
-**Where it sits in the curve.** Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+A because has a job. It must point back to something on the puppet's strip (a yellow Notice card or a blue Remember card) that leads to *this* expectation. "Tess expects the bell because bells are loud" uses the word, and it is even true that bells are loud, but it does not say why Tess thinks the bell will ring *now*. That is the misunderstanding this lesson exists to prevent: that any true fact placed after "because" is a because. The test the children use is a question: "Does it tell us why Tess thinks *that* will happen?"
 
-**What depends on it.** Lesson 10 — Because Everywhere — opens by assuming this lesson's closing sentence is already held.
+The because frame `___ expects ___ because ___.` is a classroom tool, not part of the manuscripts.
 
-## Teacher concept guide
+Teacher background. Core 2.1 names, among the things kept distinct within each cycle, retrieved memory content, "the background information the system brings forward to help interpret what is happening now" (Core 2.1), and sensory evidence, "the information available from the environment during the current cycle" (Core 2.1). It describes predictive simulation functionally as "the working anticipation the system produces from current input, memory, and prior state" (Core 2.1). Core 2.2 gives the order within a cycle: "sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state" (Core 2.2). Our "because" sentence simply names the noticing and remembering that come before the expectation. Two cautions: the child's strip leaves out the step where intensity is registered (Quarter 3 deals with mattering, and only as a reason something sticks); and nothing in this lesson claims the puppets show how a brain works. The puppets are a way of practising the idea of a source.
 
-### Plain-language explanation
+## Opening Problem (4 minutes)
 
-Because links the expectation to what produced it. Without it, the expectation is reported but not explained.
+Sit Tess by the classroom door. Read the last line of a picture book and close it firmly. Say: "Story time is over." Tess says: "The bell will ring soon."
 
-### How this is stated at this grade
+Ask: "Why does Tess think the bell will ring soon?" Take three or four answers.
 
-Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+- "Because story time is finished." — Strong. "Yes. Tess noticed story time just ended."
+- "Because it always rings after story time." — Strong. "Yes. That is something Tess remembers."
+- "Because she wants to go out." — "That is a wish. Last quarter we kept wishes out of the Expect box. Is there something Tess noticed or remembered?"
+- "Because bells ring." — Hold this one. "Let's test that answer in a minute."
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Right now as a combined state, carry forward, all notation.
+Ring the hand bell. "Tess was right this time. Today we find the word that tells *why* she thought so."
 
-### Why the concept matters
+## Mini-Lesson (5 minutes)
 
-The whole grade rests on tracing an expectation backwards to the memory that produced it. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Hold up the because frame. "When we say why someone expects something, we use a joining word: **because**. Because is the word that joins an expectation to where it came from. The part after because is the **source**: the noticing or remembering that an expectation came from."
 
-### Two concrete examples
+Point at the frame as you say each part: "Who? — Tess. Expects what? — the bell to ring soon. Because… — now we look back at her strip."
 
-1. I expect rain because I remember the forecast.
-2. I expect the hall to be loud because it always is at lunch.
+### Worked example
 
-### One non-example
+Put Tess's strip on the board: yellow card "the teacher closes the story book" (Notice); blue card "the bell rang after story time yesterday and the day before" (Remember); green card "the bell will ring soon" (Expect).
 
-I expect rain because I just know — no source named.
+Say the frame slowly, touching the cards: "Tess expects the bell to ring soon **because** story time has just ended (touch yellow) **and** she remembers the bell rings after story time (touch blue)."
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Then check it aloud: "Does that tell us why Tess thinks the bell will ring *now*? Yes. Story time ending is the moment, and the remembering tells her what comes after it." Answer: both cards are sources; either one alone also makes a because that joins.
 
-### What this activity is intended to show
+### Non-example
 
-That expectations can be linked to a stated source.
+Say: "Here is another sentence: Tess expects the bell because bells are loud." Put a grey card "bells are loud" next to the strip. "Is it true that bells are loud? Yes. Does it tell us why Tess thinks the bell will ring *soon*? No. Bells are loud on every day at every minute. Being loud does not point to anything Tess noticed or remembered about this moment." Turn the grey card face down. "It has the word because, but it does not join."
 
-### What this activity does not establish
+## Workshop (10 minutes)
 
-Whether the stated source is the real one.
+### Guided practice
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Pip and the popcorn machine at the Puppet Corner film afternoon. Shake the shaker for the popping sound. Show the printout strip: yellow "Pip hears the corn start to pop in the machine"; blue "at the last film afternoon, the popping meant the popcorn was nearly ready"; green "the popcorn will be ready soon".
 
-### Scope boundary for this lesson
+Children hold up the matching coloured card as you read each one. Then together fill the frame on the printout:
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+"Pip expects ______ because ______."
 
-### Epistemic status reminder
+Support: point first to the green card ("what does Pip expect?"), then ask "Which yellow or blue card tells us why?" Children point to a card; you say the sentence and they repeat it.
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Expected sentence: "Pip expects the popcorn to be ready soon because he hears the corn start to pop" (or "because last film afternoon the popping meant it was nearly ready", or both joined by "and"). Show one sentence that does not join and ask thumbs up or down: "Pip expects the popcorn soon because popcorn is yummy." (Thumbs down: popcorn is yummy at every minute of the day, so it does not say why it will be ready *now*.)
 
-### Framework doctrine versus teaching inference
+### Independent application
 
-| Statement | Status |
-|---|---|
-| Because links the expectation to what produced it. | Framework-derived, appropriate at this grade |
-| That expectations can be linked to a stated source. | What this specific activity can show |
-| Whether the stated source is the real one. | Explicitly outside what this activity establishes |
+Bruno at the hand dryer by the Puppet Corner sink. The printout shows Bruno holding his wet paws under the hand dryer (yellow) and a blue thought bubble: last time he held his paws there, warm air blew out. The green card: "warm air will blow".
 
-## What students should already know
+Child does: points to the card that gives Bruno's because, then says (adult scribes) or writes a word or two to finish "Bruno expects warm air to blow because ______."
 
-**Prerequisite.** The content of Lesson 8 — The Expect Review — specifically: students consolidate the quarter's work on expectation.
+Expected answer: "because he is holding his paws under the dryer" or "because warm air blew out last time he held his paws there" (either joins; both together is also correct). Does not join: "because the dryer is white", "because Bruno likes warm paws" (a liking, not something he noticed or remembered).
 
-**How it was taught.** Through the activity: review relay with twelve items sorted into the three columns
+## Discussion (4 minutes)
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+**Prompt 1.** "Lulu said: 'The popcorn will be ready soon because popcorn is yummy.' Bruno said: 'The popcorn will be ready soon because the corn has started to pop.' Which because tells us why Pip expects the popcorn now?"
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: review relay with twelve items sorted into the three columns, in miniature, using one example only. Then ask for the sentence again.
+*Expected reasoning:* Bruno's, because the popping is something Pip heard just now, and last time the popping meant it was nearly ready. Popcorn is yummy all day long.
 
-## Vocabulary and notation
+*Common wrong answer:* "Both, because they both say because."
 
-### expect
+*Response:* "They both have the word. Let's ask our question about each one: does it tell us why Pip thinks the popcorn will be ready *now*? Hold up the popping card, then the yummy-popcorn card. Which one points to now?"
 
-| | |
-|---|---|
-| **Teacher definition** | the proper word for a guess about what happens next. |
-| **Student wording** | The proper word for a guess about what happens next. |
-| **Correct example** | I expect rain because I remember the forecast. |
-| **Non-example** | I expect rain because I just know — no source named. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the proper word for a guess about what happens next." |
+**Prompt 2.** "Tess's because was 'story time has just ended'. Is that something she noticed or something she remembered?"
 
-### because
+*Expected reasoning:* Noticed: she saw the book close right then.
 
-| | |
-|---|---|
-| **Teacher definition** | the word that joins a guess to where it came from. |
-| **Student wording** | The word that joins a guess to where it came from. |
-| **Correct example** | I expect rain because I remember the forecast. |
-| **Non-example** | I expect rain because I just know — no source named. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the word that joins a guess to where it came from." |
+*Common wrong answer:* "Remembered, because it was at story time."
 
+*Response:* "Story time ended right in front of her, just now. Seeing it end is noticing. What she remembered was that the bell rings after it. Both cards can go after because."
 
-Do not introduce terminology from later grades. Right now as a combined state, carry forward, all notation.
+## Exit and Close (2 minutes)
 
-## Materials and preparation
+**Exit ticket** (adult reads; child points or says)
 
-**Teacher materials.** Notebooks; Chart paper; Index cards; A familiar picture book; An audio source.
+1. "Tess expects the bell because ___." Point to the card that joins: [the story book closing] or [the bell is shiny].
+2. Thumbs up or down: "Pip expects the popcorn soon because popcorn is yummy." Does it join?
 
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
+**Answers**
 
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
+1. The story book closing (she noticed story time end; the bell rings after story time). "The bell is shiny" does not say why it will ring now.
+2. Thumbs down: it does not tell us why Pip thinks the popcorn will be ready now.
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+Closing sentence: "Because joins an expectation to where it came from." Next lesson a puppet gives a because with nothing behind it ("I just knew"), and the children find the real source.
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+Set the Q2 project today: give each child "Ollie the Owl's Night Garden" and read the first page together. The child works on it with an adult in a supported slot or at home, about 10 minutes a week; it is due at the Q2 test.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+## Support and extension
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+**Support.** For a child who gives a because that does not join, lay the two coloured cards and the grey card side by side and ask of each, "Did Pip hear this, or remember this, just before he expected the popcorn?" Let the child physically move the joining card under the word "because" on the frame strip.
 
-## Student printout
+**Extension.** Give the child Pip's popcorn strip with both cards and ask for two different because sentences, one with each card. Then ask: "Which one would still be a because if Pip were wearing ear muffs and could not hear the machine?" (Only the remembering card, and Pip would have no way to know the popping had started, so he might not expect popcorn yet.) This prepares the take-away test in Lesson 13.
 
-**File.** `Printouts/Lesson_09_Printout.md`
+## Homework notes
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+Freya the fox at Bramble Farm and the creaky gate (5 points).
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next time: the word that finishes an expectation."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Write an unfinished expectation and ask whether it is finished."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That expectations can be linked to a stated source.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Because links the expectation to what produced it. You just saw that when write an unfinished expectation and ask whether it is finished.
-> Last time we said: Next time: the word that finishes an expectation. This is the next part of that.
-> It matters because a guess is built, and I can say what it was built from"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** expect, because.
-
-**What students must not infer.** Whether the stated source is the real one.
-
-### 4. Worked example
-
-**The example.** I expect rain because I remember the forecast.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** I expect rain because I remember the forecast. — which demonstrates that expectations can be linked to a stated source.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the stated source is the real one.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. I expect the hall to be loud because it always is at lunch. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. I expect rain because I just know — no source named. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Five of their own expectations, each completed with because.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That expectations can be linked to a stated source.
-- *Not licensed.* Whether the stated source is the real one.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That expectations can be linked to a stated source.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That expectations can be linked to a stated source.
-- *Not licensed.* Whether the stated source is the real one.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Because links the expectation to what produced it`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Expecting runs all the time. Deciding to guess is one small piece.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "An expectation is not finished until you say because."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Predicting means guessing on purpose"
-
-**What the student says or does.** Predicting means guessing on purpose — usually while otherwise engaging well.
-
-**Why it is understandable.** Everyday use of the word implies deliberate effort.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about an expectation they never chose. The chair. The door.
-
-**Say this.** "Expecting runs all the time. Deciding to guess is one small piece."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "'I just knew' is a complete answer"
-
-**What the student says or does.** 'I just knew' is a complete answer — usually while otherwise engaging well.
-
-**Why it is understandable.** The source is invisible, so the expectation feels self-generated.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Push once, every time: 'Knew from what?'
-
-**Say this.** "Everything you expect came from somewhere."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A wrong expectation was a bad one"
-
-**What the student says or does.** A wrong expectation was a bad one — usually while otherwise engaging well.
-
-**Why it is understandable.** Students carry the general school rule that wrong answers lose points.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show the mark scheme. Points are for the trace, not the outcome.
-
-**Say this.** "Being wrong costs you nothing. Leaving it blank costs you the points."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the sentence frame on a desk card. Allow drawing for either half.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the student to find an expectation whose source they cannot name.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Right now as a combined state, carry forward, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Expect Review |
-| **Leads to** | Lesson 10 — Because Everywhere |
-
-**Transition in.** Lesson 8 established students consolidate the quarter's work on expectation. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students join an expectation to its source. Lesson 10 assumes it and builds students apply because to expectations from other lessons.
+- **Task 1 (2 points).** Freya hears the farm gate creak; Olive always comes through that gate in the morning; Freya expects Olive. Circle the because that joins: **A** "because the gate creaked, and it creaks when Olive comes in" (2 points). **B** "because the gate is made of wood" earns 0: true, but it does not say why Freya expects Olive now.
+- **Task 2 (3 points).** Freya sees the gate swinging in the wind and remembers it bangs shut when the wind blows. Finish "Freya expects a bang because ___." 2 points: names a source the sheet gives (the gate swinging, the wind, or the remembering that it bangs shut when the wind blows; one source is enough); 1 point: the source is joined to the expectation with "because" (said or scribed). "Because gates are noisy" earns 1 point (it uses the frame, but it is not something Freya noticed or remembered about this moment).

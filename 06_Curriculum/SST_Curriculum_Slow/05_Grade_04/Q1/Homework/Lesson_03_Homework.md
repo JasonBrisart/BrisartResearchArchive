@@ -1,37 +1,36 @@
-# Lesson 3 Homework: Record What Happened - Compare
+# Lesson 3 Homework — Rainy-Day Games
 
-**05_Grade_04** · Quarter 1 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Camera-and-microphone test (classroom convention):** "If a camera and a microphone could have caught it, it is an observation."
 
-## 1. Recall *(1 point)*
+It rained all morning, so Class 4D played indoor games. Mr Castell, their teacher, wrote these notes.
 
-Recall the distinction from memory: What information is actually available? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> 1. At 11:00 Yusuf built a tower of 14 cups.
+> 2. Clara wished she was outside.
+> 3. Mr Castell said, "Five minutes left."
+> 4. Clara's elbow hit the tower and it fell.
+> 5. Yusuf shouted, "My tower!" and stamped his foot.
+> 6. Yusuf was angry.
 
-## 2. The task *(2 points)*
+## Task 1 — Sort (3 points)
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Write **observation** or **interpretation**.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Observation or interpretation? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 2 | |
+| 4 | |
+| 6 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — The rewrite step (2 points)
 
+(a) Sentence 6 is a meaning. Which sentence did it come from? It is the one a camera or microphone caught.
+
+Sentence ______
+
+(b) Sentence 2 is a meaning too. Is there a sentence in the notes it came from? Write "yes, sentence ___" or "no".
+
+______________________________________________

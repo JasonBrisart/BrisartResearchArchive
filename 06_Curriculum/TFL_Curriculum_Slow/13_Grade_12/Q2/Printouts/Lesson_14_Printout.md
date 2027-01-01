@@ -1,228 +1,74 @@
-# Lesson 14 Student Printout — Scope In Other Frameworks
+# Lesson 14 Printout — Felt Experience and Its Limits
+**Grade 12** · Falsification and Scope · **Quarter 2** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two invented reviewers:
 
----
+> Reviewer Ostrander: ‘The Exploratory Edition says the loop generates felt experience, then says it doesn't explain how subjectivity arises. It can't have both.’
+> Reviewer Quaile: ‘Saying what experience runs on is not saying why there is experience at all.’
 
-## Today's question
+Before deciding who is right: what does each reviewer need the words “generative substrate of felt experience itself” to mean?
 
-**Scope In Other Frameworks: students examine how other models state their limits?**
+## The passages
 
-## What I think before the lesson
+**Exploratory Abstract** (whole section)
 
-Answer this **before** your teacher explains anything.
+> The continuity of conscious experience across time is one of the deepest open problems in the study of mind. The Temporal Feedback Loop (TFL) proposes that this continuity is not given, but generated — produced moment to moment by a recursive process that integrates current sensory input, reactivated memory, and a content-identifiable predictive simulation into a single integrated state, cycle after cycle, for as long as the system remains active. Affective intensity is registered on the same cycle but is not one of the ingredients of that integration; instead, it separately determines how strongly the resulting representation will persist, recur, and resist dissolution once integration has already fixed what it contains. A simulation that carries enough affective weight does not simply appear and vanish; it becomes an open loop, propagating forward through successive cycles until it is closed by action, by confirmation from the world, or by the quiet erosion of its own affective charge.
+>
+> TFL treats this recursive integration as the generative substrate of felt experience itself. What is experienced as “the present moment” is not a passive readout of the senses; it is the output of a synthesis of sensory evidence, memory-based expectation, and the currently active simulation — recomputed every cycle and carried forward as the seed of the next, with affective intensity determining how long the result survives. Belief is not a separate faculty sitting apart from perception; it is a stabilized, affectively reinforced structural prior operating across cycles rather than within any single one of them, durable enough to shape what memories are retrieved and what futures are treated as plausible when input is ambiguous.
+>
+> The mechanism is built from five variables, one integration function, one persistence rule, and one structural prior. From that single architecture, the full range of phenomena described in this edition follows directly. Loops resolve through the agent's own action, through environmental confirmation, or through affectively recognized observation of an equivalent event. Repeated, affectively supported self-referential simulation converges into identity. Loops in different individuals become partially coupled as each person's behavior functions as input for others. States in which contradiction-checking input is reduced shift the loop's balance toward simulation-dominated content, producing altered phenomenology. Persistent thought, belief stabilization, delayed motivation, identity, social synchronization, and altered states are all expressions of the same recursive loop operating under different conditions.
 
-My first answer to today's question:
+**Exploratory 1.0** (first sentence and the end of the second paragraph)
 
-____________________________________________________________
+> Why does experience feel continuous when its underlying substrate — neural firing, sensory sampling, attentional allocation — is anything but continuous?
+>
+> The felt sense of a continuous, coherent stream of experience is what this recursive carry-over feels like from the inside.
 
-____________________________________________________________
+- **Exploratory 5.0:** “It does not explain why awareness exists or how subjectivity arises, and it does not prescribe therapeutic methods, behavioral interventions, or clinical protocols.”
+- **Core 5.4:** “It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes.”
+- **Core 5.2:** “Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own.”
+- **Lesson 1, falsifiable:** A claim is falsifiable if some possible observation, under conditions the claim states, would count against it.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Key idea
 
-Why:
+**charitable reading** — The reading of a passage that makes it most coherent with the rest of its own edition, stated before it is criticised.
 
-____________________________________________________________
+- State the charitable reading first, then the conflict reading — each in its best version, each with what it must assume. Neither may rest on a guess about the author's intention.
+- Then ask whether the claim, as written, is falsifiable: does it state conditions and name an observation that would count against it?
+- Then write a **bounded conclusion**: exactly what follows, and no more.
 
-## Words I need today
+## Worked example — Quaile's charitable reading
 
-**falsification condition** — a result that would be inconsistent with the claim.
+1. The edition's stated target: “The continuity of conscious experience across time” (Abstract); why experience feels continuous (Exploratory 1.0).
+2. What it disclaims: why awareness exists, how subjectivity arises (Exploratory 5.0).
+3. Read so both hold: the loop produces the content and continuity of experience; it does not say why there is experience at all.
+4. Assumption: “felt experience itself” means the felt character and continuity; ‘treats ... as’ is a working stance.
+5. Strain: ‘itself’ is the hardest word for this reading.
 
-My own example: ____________________________________________________________
+**Non-example:** ‘Quaile is right, because the author obviously didn't mean to contradict himself.’ An appeal to intention, not a reading built from the words.
 
-**circularity** — a claim built so that no result could contradict it.
+## Practice
 
-My own example: ____________________________________________________________
+**Step 1 — Ostrander's conflict reading, best version.**
+Criteria card A: uses ‘generative’ and ‘itself’ and says what each contributes · names the exact Exploratory 5.0 clause it conflicts with · rests on no outside view, only the text · says what the edition would have to change to remove the conflict · states its own assumption.
 
-**invalid application** — a use of the framework outside what it models.
+**Step 2 — Is the Abstract's claim falsifiable as written?**
+Criteria card B: quote the definition · does the claim state any conditions? · does it name or clearly imply an observation it forbids? · how could felt experience be observed at all (Core 5.2)? · conclude, and bound the conclusion.
 
-My own example: ____________________________________________________________
+## On your own — Exploratory 1.0's felt-sense sentence
 
+> “The felt sense of a continuous, coherent stream of experience is what this recursive carry-over feels like from the inside.” (Exploratory 1.0)
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Borderline cases are decided by identifiability, not the clock."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A model with an explicit and well-defended scope statement.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A model with no stated limits, and the cost identified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An assumption that all serious models state their limits.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare three outside models' stated limits against TFL's.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) A charitable reading against Exploratory 5.0, with its assumption.
+(b) A conflict reading, naming the clause it conflicts with.
+(c) A falsifiability verdict, with the reason.
+(d) A bounded conclusion of two or three sentences.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some models state their limits. Many do not. Notice which."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 14 | Student Printout
+1. Which word in the Abstract's sentence is hardest for the charitable reading to accommodate, and why?
+2. Is the Abstract's felt-experience claim falsifiable as written? One sentence with the reason.

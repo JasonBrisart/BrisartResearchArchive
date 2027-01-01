@@ -1,214 +1,84 @@
-# Lesson 22 Student Printout — Explaining Carry Forward
+# Lesson 22 Printout — Answering Max
+**Grade 4** · Carry Forward · **Quarter 3** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Max, a pupil in another class, writes:
 
----
+> "When the whistle blows at the start of a race, a runner's mind starts from zero, so carrying forward is wrong."
 
-## Today's question
+Max's claim: ______________________________________________
 
-**Explaining Carry Forward: students explain inheritance to somebody who was not there?**
+Max's reason: ______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A reply has three parts:
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**carry forward** — the moment you just had becomes the start of the next.
-
-My own example: ____________________________________________________________
-
-**inherit** — what the new moment receives from the one before it.
-
-My own example: ____________________________________________________________
-
-**chain** — a run of moments each beginning from the one before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A gap is not a break. Something still carried across it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A listener asks where the very first moment came from.
-
-| Step | What I write |
+| Part | What it does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **Claim** | says what you think about the argument, in one sentence |
+| **Example** | gives a case, using the story's own words |
+| **Reason** | explains how the example answers the argument |
 
-Why this is a valid example:
+Then check it with our class rule (the bounded-statement frame): does the reply claim more than the story can show? No story about an invented character can show what goes on inside a real person's head, that TFL is right, or how long a moment lasts.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+**Vince at the bake sale.** Version A: the cook slides a tray of scones into the oven and sets the kitchen timer; when the timer rings, Vince expects the scones to come out. Version B: the cook sets the same timer to remind her to open the doors to customers; when the timer rings, Vince expects the doors to open.
 
-### Example one
+| Part | Reply to Max |
+|---|---|
+| Claim | In TFL's idea, Vince's mind does not start from zero when the timer rings. |
+| Example | The same timer rang in both versions. After the scones went in, Vince expected the scones to come out. After the cook set it for the doors, he expected the doors to open. |
+| Reason | If his moment started from zero, the same timer would give the same expectation both times. It didn't, so the moment at the timer started from what the moment before handed on. |
 
-The case: A listener asks what happens during sleep.
+**Claims too much:** "So this proves that everyone's mind carries forward, and Max is wrong about all minds."
 
-What was there before: ____________________________________________________________
+**Bounded instead:** "This shows how TFL's idea describes Vince's moment at the bake sale. It does not show what happens inside a real person's head."
 
-What happened: ____________________________________________________________
+## Practice
 
-How they relate: ____________________________________________________________
+**Tess's race.** Tess is in lane 3 for a race at the Fernhill ice rink. Before the whistle, the skater in lane 2 false-starts twice, shooting off early, and is called back each time. The starter lifts the whistle. When the whistle blows, Tess glances at lane 2 first, then pushes off.
 
-### Example two — this one is different
+| Part | Frame | Your reply to Max |
+|---|---|---|
+| Claim | "In TFL's idea, ___ does not start from zero when ___." | |
+| Example | "Before ___, the story says ___. When ___, ___." | |
+| Reason | "If her moment started from zero, ___. Instead ___." | |
 
-The case: Reporting that the listener understood immediately.
+**Dev's reply to Max about Tess** — cross out the part that claims too much and write a bounded ending.
 
-Is this an example of today's idea?    YES  /  NO
+> "In TFL's idea, Tess's mind does not start from zero when the whistle blows. Before the whistle she watched lane 2 false-start twice, and when the whistle blows she glances at lane 2 first. If her moment started from zero she would have no reason to look there. This proves Max is wrong about all minds."
 
-What is missing:
+Bounded ending: ______________________________________________
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+Max writes again:
 
-____________________________________________________________
+> "OK, but after a false start the race restarts. A restart wipes everything, so the skaters' minds start from zero again."
 
-## My own work
+**The story goes on.** After the lane-2 skater's second false start, the starter calls, "Last chance — one more false start and you're out." The skaters line up again. At the restart whistle Tess pushes off, but she keeps her eyes on lane 2 for her first few strides.
 
-**Instructions.** Explain carry-forward to a buddy; record one question they could not answer.
+Claim: ______________________________________________________
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
+Example: ____________________________________________________
 
 ____________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Reason: _____________________________________________________
 
 ____________________________________________________________
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+One bounded sentence: ________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The question is the useful output."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 22 | Student Printout
+1. The three parts of a reply: ______________ · ______________ · ______________
+2. Which sentence claims more than Tess's story can show?
+   (a) "This story shows how TFL's idea describes Tess's start."
+   (b) "This story proves every skater carries forward."
+   Answer: ______

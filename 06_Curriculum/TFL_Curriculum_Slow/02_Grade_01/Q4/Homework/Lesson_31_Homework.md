@@ -1,79 +1,35 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — Bramble Farm Open Day
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: this is a short mixed review before the final. Read each part aloud. The child may point, circle, draw or say the answer; you may write what the child says.
 
----
+"It is Open Day at Bramble Farm. Lots of animals have come to visit."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 31 ended on, from memory:
-
-> "Now you know what to look at before next time."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A full practice final, self-marked against the key.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies one area to review
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya the fox climbs onto the tractor-ride trailer. The seats are dry and clean, as always, and Freya sits down without looking. If the opposite happened — if the seats were soaking wet — would Freya be surprised? So what did Freya expect?" | Says yes or no. Says what Freya expected. |
 
-You may revise and resubmit this once.
+Adult writes: ______________________________
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Olive the otter expects a long queue at the pony rides. Here are two becauses. **A.** The queue was long. **B.** She sees lots of animals walking toward the 'Pony Rides' balloon. Cross out the one that cannot be a because. Say why." | Crosses out A or B. Says why. |
+
+A &nbsp;&nbsp;&nbsp;&nbsp; B
+
+Why (adult writes): ______________________________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Freya says: 'I hope I win the pumpkin prize.' Is that an expectation or a wish?" | Circles the arrow (expectation) or the heart (wish). |
+
+➡ &nbsp;&nbsp;&nbsp;&nbsp; ♥

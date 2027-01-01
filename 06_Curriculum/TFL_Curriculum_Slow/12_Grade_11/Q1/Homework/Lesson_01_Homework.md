@@ -1,79 +1,27 @@
-# Lesson 1 Homework — The Testability Constraint
+# Lesson 1 Homework — Making the Loop Visible
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 1 — The Testability Constraint · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Fernhollow Lab (invented) is planning the **Kite Card Task**. Players predict the next kite card from a deck of four colours (orange, purple, teal, white) × tail length 1–4, for example "teal 3". Each turn: the dealer announces the stake, 1 or 3 tokens, from a schedule fixed before the game; the player writes the card they expect; the card is first shown through a gauze screen (gauze level 0–10) and the player picks one of two readings the dealer offers; then the card is shown clearly.
 
-Name: ______________________   Date set: ________   Due: ________
+The six Core 4.4 items: T1 the strengthening of affective support · T2 the biasing force of prior interpretation · T3 the role of contradiction in redirecting an active simulation · K1 recurrence of content · K2 ambiguity-sensitive response · K3 shifts in affective intensity.
 
----
+## Task 1 — Which item? (2 points)
 
-## 1. Recall *(1 point)*
+For each proposed record, write the item (T1–T3, K1–K3) or "none", with one reason.
 
-Write the sentence Lesson 1 ended on, from memory:
+| Record | Item or "none" | Reason |
+|---|---|---|
+| (a) The kite card written before each turn | | |
+| (b) The stake set by the dealer for each turn | | |
+| (c) Which of the two readings the player picks through the gauze | | |
+| (d) The number of tokens each player has at the end | | |
 
-> "By the framework's own standard, most casual uses are invalid."
+## Task 2 — An operational definition (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write an operational definition that would make T2 visible in the Kite Card Task. Say what is recorded, who records it and when, and the exact rule for its value.
 
-____________________________________________________________
+## Task 3 — What is missing (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Apply the constraint to four proposals, marking each valid or invalid with reasons.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student marks at least three correctly with specific reasons
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **The Measurement Map**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name the Core 4.4 item that none of records (a)–(d) covers, and propose one record that would cover it.

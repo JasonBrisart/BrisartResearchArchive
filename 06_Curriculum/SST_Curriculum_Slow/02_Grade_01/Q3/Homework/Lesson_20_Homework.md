@@ -1,37 +1,34 @@
-# Lesson 20 Homework: Another Setting - Transfer
+# Lesson 20 Homework — Sparkle the Starfish's Three Plans
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child points, circles or says; you may write for them. Today's idea: a **plan** is one way a character could try. A plan that was tried gets its mark from the reply. If there is **no answer yet**, or the plan was **never tried**, the mark is **can't tell yet** — we don't say how it would have gone.
 
-## 1. Recall *(1 point)*
+Story: "Sparkle the Starfish wants Kelp the Seahorse to play hide-and-seek. For every plan, Sparkle guesses: 'Kelp will play.'
+Plan A: Sparkle waves from far away. Kelp is facing the other way and doesn't see.
+Plan B: Sparkle swims up close and asks, 'Will you play hide-and-seek?' Kelp says, 'Not today, I'm sleepy.'
+Plan C: Sparkle could draw Kelp a picture invitation. She never does."
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a pink starfish waving; a seahorse far away facing the other way among seaweed]
 
-## 2. The task *(2 points)*
+## Task 1 (3 points)
 
-Make two setting cards and place a stated expectation beneath each. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Circle the mark for each plan." | Circles one mark in each row. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+| Plan | Mark |
+|---|---|
+| A: waves from far away | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| B: swims up and asks | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| C: picture invitation | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Which sentence about Plan C is careful? A: 'Plan C would have worked.' B: 'We can't tell — Sparkle never tried Plan C.'" | Circles A or B. |
+
+A · B

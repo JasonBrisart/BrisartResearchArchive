@@ -1,83 +1,79 @@
-# Lesson 11 Student Printout: Match, Mismatch, or Insufficient Information - Compare
+# Lesson 11 Printout — No Reply Is Not a No
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Can the outcome be compared with the prediction?
+Bea's message to Nell: "My poster post has 31 views and nobody has said anything in 2 days. They hate it."
 
-## What I think before the lesson
+| What the record shows | What Bea has added |
+|---|---|
+| | |
+| | |
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Missing information**: something the record does not contain; it is written "not recorded", never as a score.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- Write what **was** recorded (a count, or "no reply by 9 pm").
+- Write "not recorded" for what was not, with the reason if it is known.
+- Silence is not negative. A missing form is not positive. Neither one is a response.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Fully worked.** Bea's second post had 2 comments. Comment 1: "Love the lighthouse beam!" Comment 2 was deleted by its writer before anyone copied it.
 
-## Worked example : we do this together
+| Response | Column | Entry |
+|---|---|---|
+| Comment 2 on post 2 | not recorded | Comment written and then deleted before anyone recorded its words. Content: not recorded. |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Partly completed.** Post 1 (31 views, 0 comments after 2 days).
 
-## Guided practice
+| Response | Column | Entry |
+|---|---|---|
+| Post 1, what viewers thought | | Recorded: ______________ Not recorded: ______________ |
 
+**Wrong entry:** "Post 1: negative. 31 views, 0 comments, so people didn't like it." It gives a direction to a response nobody made.
 
+## Practice
 
-### Example one
+**Part B. Sort each record: positive, negative or not recorded.**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+The **not recorded** column is for records where no response, or no direction of response, is recorded. A record can go there even if it contains a number: for example, a count of views records the views, but not whether any viewer responded or which way.
 
-### Example two : this one is different
+| # | Record | Column | Reason |
+|---|---|---|---|
+| a | Post 1: 0 comments after 2 days. | | |
+| b | Post 1: 31 views. | | |
+| c | Post 2, comment 1: "Love the lighthouse beam!" | | |
+| d | Post 2, comment 2: deleted, words unknown. | | |
+| e | At rehearsal Ms Okafor said: "The poster says Thursday; we open on Friday." | | |
+| f | Kofi did not mention the poster at lunch. | | |
+| g | The library asked Nell for 10 more copies. | | |
+| h | Someone took the poster down from the café window; nobody saw who or why. | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Starter: "This goes in ______ because the record shows / does not show ______."
 
-## My own work
+## On your own
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Case 1. The matinee feedback forms.** 40 people came. 12 forms were handed in: 9 ticked "enjoyed it", 3 ticked "too long". 28 forms were not returned. Nell writes: "28 people had no complaints."
 
-### My work is complete when
+Correct ledger line for the 28: ______________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+What is wrong with Nell's sentence? ______________________________________________
 
-## Compare with a partner
+**Case 2. Dev's message.** Dev messaged Ms Okafor at 6:10 pm: "Can I test the new bulb tomorrow at 4?" The app shows "seen 6:12 pm". No reply had arrived by 9 pm.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Ledger entry for Ms Okafor's response: ______________________________________________
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+What is wrong with the entry "Reply: no (she doesn't want him to)"? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Positive, negative or not recorded?
+   (a) Cast group chat: 6 members; 4 replied "yes" to the Sunday call time; 2 did not reply. The 2: ______________
+   (b) A parent wrote "Please make the interval shorter." on a form: ______________
+2. Fix this entry: "Observer away at 8:00 pm, so the audience response was 1."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

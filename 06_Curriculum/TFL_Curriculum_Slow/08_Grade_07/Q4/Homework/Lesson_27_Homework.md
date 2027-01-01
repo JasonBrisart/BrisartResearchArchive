@@ -1,79 +1,38 @@
-# Lesson 27 Homework — Rebuilding After Challenge
+# Lesson 27 Homework — Lulu's Inspection Round
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
-**Follows:** Lesson 27 — Rebuilding After Challenge · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lulu Okafor keeps bees at Fernmouth Allotments. These are seven invented cards from one inspection round of her colonies. Each run was found with θ = 5; each card was written before its outcome was known.
 
-Name: ______________________   Date set: ________   Due: ________
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
+- The usual cut-off is: long-running = a run of 4 windows or more; short-lived = a run of 3 windows or fewer. (classroom convention, not a manuscript value) In this homework you also use cut-offs 3 and 5.
 
----
+| Card | Sim(t) | Run (windows) | Accuracy |
+|---|---|---|---|
+| B1 | the queen will be on the third frame | 5 | accurate |
+| B2 | the hive will need a second honey box this week | 4 | inaccurate |
+| B3 | the bees will be calm when the lid comes off | 3 | inaccurate |
+| B4 | there will be capped brood on the middle frame | 3 | accurate |
+| B5 | the entrance will be blocked by dead leaves | 2 | accurate |
+| B6 | the water tray will be empty | 6 | accurate |
+| B7 | there will be wax moth in the bottom box | 4 | accurate |
 
-## 1. Recall *(1 point)*
+## Task 1 — Three cut-offs (3 points)
 
-Write the sentence Lesson 27 ended on, from memory:
+Give both row rates (fraction and percent) at cut-off 3, cut-off 4 and cut-off 5.
 
-> "Changing it because somebody made a good point is correct."
+| Cut-off | Long-running row rate | Short-lived row rate |
+|---|---|---|
+| 3 (long = 3 or more) | | |
+| 4 (long = 4 or more) | | |
+| 5 (long = 5 or more) | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — What depends on the convention? (1 point)
 
-____________________________________________________________
+Is the direction of the difference (which row is accurate more often) convention-dependent in Lulu's deck? Explain using your table.
 
-____________________________________________________________
+## Task 3 — One bounded sentence (1 point)
 
-## 2. The task *(2 points)*
-
-Revise the argument and mark what changed and why.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student revises at least one part and says why
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **The Threshold Question**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write one sentence about Lulu's deck that a reader could trust whichever cut-off they preferred. Include one thing the deck does not show.

@@ -1,79 +1,29 @@
-# Lesson 6 Homework — Conditions For Other Claims
+# Lesson 6 Homework — The Ashgill Lock Rule
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 6 — Conditions For Other Claims · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Ashgill lock (invented) posts this rule: **‘When the river gauge passes the red line, the keeper closes the upper gate within ten minutes, unless a barge is already in the lock chamber, in which case the keeper holds the gate open and sounds the horn until the barge is clear.’**
 
-Name: ______________________   Date set: ________   Due: ________
+The chamber camera records whether a barge is in the chamber at the moment the gauge passes the line. The keeper's log for six evenings:
 
----
+| Evening | Gauge past the red line? | Barge in the chamber (camera) | What the keeper did |
+|---|---|---|---|
+| E1 | yes | no | closed the upper gate within ten minutes |
+| E2 | yes | yes | held the gate open and sounded the horn until the barge was clear |
+| E3 | yes | no | held the gate open for 25 minutes, no horn |
+| E4 | yes | camera record missing | held the gate open and sounded the horn |
+| E5 | no | no | closed the upper gate |
+| E6 | yes | yes | left the gate half-open with the horn silent |
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 6 ended on, from memory:
+Classify each evening as **fits the main branch**, **fits the "unless" branch**, **forbidden by the branch that applies**, **forbidden in both branches**, **cannot be assigned** or **not covered**, with a short reason.
 
-> "Some public claims have no possible disconfirming result. Now you can see that."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+What must be recorded, by what, and when, so that the "unless" clause cannot be used as an escape? Use one evening from the log to show why it matters.
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write falsification conditions for three outside claims.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes three outside conditions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Auditing Conditions**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Core 3.4's table says: "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." Is "revised or let go" an escape clause in the Lesson 6 sense? Whatever your answer, state the outcome this sentence forbids.

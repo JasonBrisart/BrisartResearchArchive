@@ -1,82 +1,60 @@
-# Lesson 3 Student Printout: What the Story Says - Compare
+# Lesson 3 Printout — Show Me Where
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** The child points and places cards; you say every sentence. Classroom convention (show me where): a statement earns the eye card only if the child (or adult) can point to it in the picture or the adult can reread the words that say it. Otherwise it gets the question card.
 
-## What I think before the lesson
+## Card template (cut out; keep all year)
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+- **Question card** — a card with one big question mark. Says: "Question card: we don't know yet — the story has not told us or shown us."
 
-## Words I need today
+The three story cards together (classroom convention): "Cloud card: someone's guess. Eye card: the story showed it. Question card: we don't know yet — the story has not told us or shown us."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem
 
-## Follow-along notes
+Look at the picture quietly for ten seconds.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "**Shown** is what the story tells us or the picture shows. If you can point to it, the picture shows it."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Tavi at the red slide
 
-## Guided practice
+[Picture: the red slide with a ladder. Tavi the tortoise is on the second step of the ladder. Momo the monkey stands at the bottom of the slide. A yellow bucket lies on the ground to the left. Both faces are drawn plainly: two dot eyes and a short straight line for a mouth.]
 
+| Sentence the adult says | Card | Why |
+|---|---|---|
+| "Tavi is on the ladder." | 👁 eye | point to Tavi on the ladder |
+| "There is a bucket." | 👁 eye | point to the bucket |
+| "Momo is waiting for a turn." | ❓ question | we can point to Momo standing, not to "waiting for a turn" |
 
+## Practice — the same picture (together)
 
-### Example one
+| Sentence the adult says | Card space |
+|---|---|
+| "Momo is standing at the bottom of the slide." | [place a card] |
+| "Tavi is scared." | [place a card] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Rosa's plate
 
-### Example two : this one is different
+[Picture: a round white plate with 3 apple slices. Rosa the rabbit stands beside the snack-stand table. No knife anywhere in the picture.]
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Sentence the adult says | Card space |
+|---|---|
+| "There are 3 slices." | [place a card] |
+| "The slices are on a plate." | [place a card] |
+| "Rosa cut them." | [place a card] |
 
-## My own work
+## Exit ticket — the swings
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: Pip the penguin sitting on the low swing; the high swing next to it is empty.]
 
-### My work is complete when
+1. "Pip is on the low swing." [place a card]
+2. "Pip wants to go higher." [place a card]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Rosa's plate: 3 slices ____  plate ____  cut ____  Counted by touching? ____
+> Exit ticket: 1 ____  2 ____
+> Put the eye card on a feeling or a plan? ____ (if yes: window routine next lesson)

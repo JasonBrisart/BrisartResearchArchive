@@ -1,20 +1,64 @@
-# Scoring Guide — Quarter 2 Project
+# Quarter 2 Project — Rubric
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Explain why absence of support is not falsification
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students write a scope review of an invented popular-science chapter, ‘The Loop Inside Us’ by the invented author Tove Rendall: a claim table for its eight paragraphs, full five-part scope rulings (C8) for the claims in ¶2, ¶4 and ¶6, disclosures for source tensions 3, 4 and 5, and a corrected version of no more than 200 words. The project is set in Lesson 9 and due after Lesson 16; its steps follow Lessons 9–16. The chapter appears in no lesson, printout, homework, the quiz or the test. Nothing is scored on agreement with TFL, with either edition or with Rendall, or on which reading of a tension a student adopts, provided it is argued from the text.
 
-## Commonest shortfall
+## Criteria
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
-- Whether the student's conclusion favours or opposes the framework
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Claim table accurate, with sections | 7 | 7: all eight rows right on whose claim it is and the value, each with a quoted passage; ¶1 marked accurate after its quotation is checked; ¶3 and ¶5 recognised as claims no edition stands behind; ¶8 marked inaccurate although its quotation is exact | 3–6: one point off the 7 for each row whose attribution or value is wrong or has no passage (seven rows right earns 6, four rows right earns 3) | 1–2: the table treats the Exploratory Edition's claims as TFL's throughout, or marks ¶1 inaccurate and ¶4 accurate, or quotes no passages at all | 0: no table, or fewer than four rows attempted |
+| Three full scope rulings (¶2, ¶4, ¶6) | 6 | 6: ¶2 excluded with Exploratory 5.0's own exclusion noted and tension 4 flagged; ¶4 Exploratory-only (Exploratory 4.3) with Core 5.4's ‘identity formation’ quoted; ¶6 excluded in both editions; each ruling has all five parts, with both editions quoted where they differ | 3–5: 2 points for each ruling with the right value and all five parts; 1 point for a ruling with the right value but a missing or unsupported part | 1–2: values reached without the precedence rule (¶4 excluded with no Exploratory check, or ¶2 Exploratory-only), or a ¶6 ruling that says the advice does not work | 0: no rulings |
+| Tensions 3, 4 and 5 disclosed accurately | 5 | 5: tension 3 (1 point) — ¶4 and ¶5 reported with the crosswalk's reporting sentence; tension 4 (2 points) — four-part disclosure for ¶2 quoting Exploratory 2.1 and Exploratory 5.0, reading named with its assumption; tension 5 (2 points) — four-part disclosure for ¶3 quoting the Exploratory Abstract and Exploratory 5.0, with Core 5.4 beside them | 2–4: all three present with one or two parts missing (each missing part costs 1), or one or two disclosures complete | 1: a disclosure misattributes a passage (for example Exploratory 2.1 reported as the Core's) or settles a tension by appeal to the author's intention | 0: no disclosures |
+| Agency, therapy and evidence-status claims handled | 3 | 3: ¶7 rewritten under the rewriting rule from Core 4.1's bias bullet or Core 4.2, with the want dropped and ‘skate past whatever does not’ flagged against Core 4.2's ‘mild contradiction’; ¶6 ruled out of scope without saying the advice fails; ¶8 corrected from Core 6.1 and Exploratory 6.0 (falsifiable, intended to be tested, no results reported) | 2: two of the three handled fully | 1: one handled; or ¶7 rewritten with another goal verb; or ¶8 ‘corrected’ by appeal to outside evidence | 0: none handled |
+| Corrected version faithful, Exploratory claims labelled | 4 | 4: no more than 200 words; keeps ¶1's accurate content; every Exploratory claim it keeps is labelled with its section; it makes no anatomy, consciousness, therapy, agency or evidence claim beyond what an edition states; never writes ‘TFL claims’ for an Exploratory claim | 2–3: accurate overall, but one unlabelled Exploratory claim, or over 200 words, or one chapter error kept | 1: merges the editions again, or keeps two or more of the chapter's errors | 0: no corrected version |
+
+## Reference values
+
+**Claim table** (accept equivalent one-sentence claims; the attributions and values are fixed)
+
+| ¶ | Claim | Whose claim | Passages | Value | Accurate? |
+|---|---|---|---|---|---|
+| 1 | Felt intensity plays no part in what is integrated and governs only persistence; quotes Core 2.3 | Core (the Exploratory Edition agrees, Exploratory 2.2–2.3) | Core 2.3: “Affective intensity functions exclusively as a persistence condition.” (quoted exactly by Rendall); Core 2.5: “Affective state is deliberately absent from this relation.” | in scope | Yes |
+| 2 | The loop lives in the hippocampus | Neither as stated. The Exploratory Edition says only that the hippocampus's reconstructive capacity “supplies Minfo(t)” (Exploratory 2.1), one input | Exploratory 2.1, 2.2, 5.0; Core 5.4 | excluded — “exact neural circuits, anatomical substrates” (Core 5.4); Exploratory 5.0 also excludes; tension 4 | No |
+| 3 | TFL explains why we are conscious | Neither. The Exploratory Abstract treats the loop as “the generative substrate of felt experience itself”, but Exploratory 5.0 says it “does not explain why awareness exists or how subjectivity arises”; the Core excludes consciousness | Exploratory Abstract, 1.0, 5.0; Core 5.4 | excluded — “what consciousness is, why awareness exists” (Core 5.4); Exploratory 5.0 withdraws the ‘why’; tension 5 | No |
+| 4 | Repeating a felt thought makes it who you are | Exploratory-only (Exploratory 4.3), presented as TFL's; the chapter also drops 4.3's conditions (repeated affective support; repeated confirming closure) | Exploratory 4.3; Core 5.4; Exploratory 5.0 (which omits identity formation) | Exploratory-only — Exploratory 4.3 (Core bin excluded, ‘identity formation’) | No |
+| 5 | Groups literally share one loop | Neither. Exploratory 4.6 says individuals' “loops become partially coupled”; no edition says a group has one loop | Exploratory 4.6; Core 5.4 | excluded — “collective cognition” (Core 5.4); accept Exploratory-only (4.6) for the topic if the review says 4.6 claims only partial coupling of individual loops | No |
+| 6 | Closing your loops cures worry | Neither: both editions decline to prescribe | Core 5.4; Exploratory 5.0 | excluded — “therapeutic methods, behavioral interventions” (both editions) | No |
+| 7 | Your simulation wants to be proved right | Neither: agency language (Core 5.4: TFL “does not attribute agency, volition, goals, or selfhood to internal processes”) | Core 5.4; Core 4.1 (bias under ambiguity); Core 4.2 | excluded as written (agency); in scope once rewritten | No |
+| 8 | TFL has been confirmed by experiments | Neither: no edition reports a test. The Core 6.1 quotation is exact | Core 6.1; Exploratory 6.0 | not a scope question: an evidence-status error | No (quotation exact; claim false) |
+
+**Model rulings**
+
+*¶2.* (1) The chapter claims that the TFL loop is located in the hippocampus. (2) Core 5.4: “By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures”. Exploratory 5.0: “By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures”. Exploratory 2.1: “The hippocampus does not store static records; it reconstructs.” and “Within TFL, this reconstructive capacity is what supplies Minfo(t)”. Exploratory 2.2 places synthesis “at the point where distributed cortical and subcortical signals converge”. (3) **excluded** — “exact neural circuits, anatomical substrates”. Exploratory 5.0 withdraws the topic too, so the precedence rule keeps excluded. Tension 4 is flagged, and the chapter overstates even Exploratory 2.1, which gives the hippocampus one input, not the loop. (4) Neuroscience research on memory and prediction. (5) What any implementation would have to carry — the declared variables (Core 3.4) — not where it is carried.
+
+*¶4.* (1) The chapter claims that TFL explains how repeated, strongly felt thoughts become a person's identity. (2) Core 5.4: TFL does not “on its own explain ... identity formation”. Exploratory 4.3: “Identity is the convergence of recursively reinforced self-referential simulation.” and “Over time, transient self-referential simulations become durable components of self-concept.” Exploratory 5.0 leaves identity formation off its list. (3) **Exploratory-only** — Exploratory 4.3. (4) Research on self-concept and identity. (5) The Core can follow one recurring thought across windows (Core 4.1) and its reentry after an interval (Core 3.2), not identity. A strong review also notes that the chapter drops 4.3's conditions: the simulation must be “generated repeatedly, receives repeated affective support, and is repeatedly closed by behavior or feedback that confirms rather than contradicts it”.
+
+*¶6.* (1) The chapter claims that TFL shows that closing loops cures worry. (2) Core 5.4: “Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols.” Exploratory 5.0: it “does not prescribe therapeutic methods, behavioral interventions, or clinical protocols.” The Exploratory Edition's resolution conditions (Exploratory 3.4) and its account of intrusive thought (Exploratory 4.5) are claims, not treatments. (3) **excluded** — both editions. (4) Clinical research and clinical care. (5) Nothing about whether the advice helps. The Core's persistence rule (Core 2.5) and contradiction-driven revision or release (Core 3.4) describe loops; they recommend nothing. The review does not say the advice fails.
+
+**Model disclosures**
+
+- *Tension 3 (¶4, ¶5).* ‘The Exploratory Edition claims that repeated self-referential simulation converges into identity (Exploratory 4.3) and that individuals' loops become partially coupled in groups (Exploratory 4.6). The Core makes neither claim; it says TFL does not on its own explain identity formation or collective cognition (Core 5.4). No edition claims that a group shares one loop.’
+- *Tension 4 (¶2).* (1) Exploratory 2.1, “The hippocampus does not store static records; it reconstructs.”, and Exploratory 5.0, “By itself, it does not specify exact neural circuits, anatomical substrates”. (2) Read literally, they cannot both hold. (3) For example: the illustration reading, assuming that ‘exact’ governs the whole list and that 2.1 illustrates; or the contradiction reading, assuming that naming the structure that supplies a variable is specifying a substrate. (4) Anatomical statements are reported as the Exploratory Edition's, with its 5.0 beside them, never as TFL's (Core 5.4 specifies none).
+- *Tension 5 (¶3).* (1) The Exploratory Abstract, “TFL treats this recursive integration as the generative substrate of felt experience itself.”, and Exploratory 5.0, “It does not explain why awareness exists or how subjectivity arises”. Core 5.4 excludes consciousness entirely. (2) Read literally, they may not both hold. (3) Either the charitable reading (the loop produces the content and continuity of experience, not the fact that there is experience) or the conflict reading (‘generative ... itself’ is an account of how subjectivity arises), with its assumption. (4) Whichever reading is adopted, the chapter's ‘TFL explains why you are conscious’ is withdrawn even by the Exploratory Edition's 5.0 and is excluded by the Core; it is reported as no edition's claim.
+
+**¶7 rewrite (reference).** ‘Under ambiguous input, interpretation is expected to drift toward outcomes that remain congruent with the active simulation, more strongly the longer it persists (Core 4.1).’ Dropped: the want. Flagged: ‘skate past whatever does not’ claims more than the Core. Stronger priors preserve interpretation only “against mild contradiction”, while stronger contradiction redirects the loop (Core 4.2).
+
+**¶8 correction (reference).** Neither edition reports any test. The Core calls TFL “a constrained, falsifiable component within a broader cognitive framework” (Core 6.1), and the Exploratory Edition calls itself “a constrained, falsifiable architecture intended to be tested, refined, and built upon” (Exploratory 6.0). ‘Confirmed by experiments’ and ‘we now know the loop is real’ have no basis in either text.
+
+**Model corrected version** (178 words; any version meeting the Full descriptor earns 4):
+
+> The Temporal Feedback Loop (TFL), published by the Brisart Research Archive in a Core Edition and an Exploratory Edition, describes a cycle in which the mind combines what the senses report, what it remembers and its current best guess about what comes next. How strongly a moment is felt plays no part in that combination; it governs only whether a guess is carried into the next cycle (Core 2.3: “Affective intensity functions exclusively as a persistence condition.”). The Core keeps TFL narrow. It calls TFL “a local mechanistic framework” and says it does not specify brain anatomy, does not on its own explain identity formation or collective cognition, does not explain consciousness, attributes no wants to internal processes and prescribes no therapy (Core 5.4). The Exploratory Edition claims more: that repeated self-referential thoughts converge into identity (Exploratory 4.3), that people's loops become partially coupled in groups (Exploratory 4.6), and that the hippocampus supplies memory content to the loop (Exploratory 2.1), while saying it specifies no anatomy (Exploratory 5.0). Both editions call TFL falsifiable; neither reports a single test.
+
+## Use of results
+
+- **Claim table: Exploratory claims attributed to TFL (¶4, ¶5) or exclusions written as denials:** Lesson 12's crosswalk and reporting sentence; Reteaching routine R6 (Carrow Museum) in the level's Student_Activities Reteaching file.
+- **Rulings: precedence rule not applied, or no split where one was needed:** Lesson 10's precedence rule and non-example.
+- **Disclosures missing parts or settled by intention:** Lesson 13's disclosure parts and non-example; Lesson 14's charitable reading.
+- **¶7 rewritten with another goal verb; ¶6 ruled ‘does not work’:** Lesson 11; Reteaching routine R7 (Torvale Aquarium).
+- **¶8 accepted because its quotation is exact:** Quarter 1, Lesson 1 (falsifiable is not tested).
+- **Corrected version that re-merges the editions:** Lesson 12's Ludgate correction as a model of form.

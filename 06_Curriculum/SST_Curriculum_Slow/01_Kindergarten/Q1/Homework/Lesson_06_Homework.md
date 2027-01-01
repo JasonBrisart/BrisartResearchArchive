@@ -1,37 +1,16 @@
-# Lesson 6 Homework: Before the Reveal - Repair
+# Lesson 6 Home Play — Three Paper Cards
 
-**01_Kindergarten** · Quarter 1 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, a teddy (Teddy), a cup, and three scraps of paper: draw a cloud on one, an eye on one, and a question mark on one.
 
-## 1. Recall *(1 point)*
+**Play:** tell a three-step story with Sam and Teddy, and let the child put a paper card on each step.
+1. Sam says, "I think the cup has juice in it." → cloud (Sam's guess).
+2. Look in the cup together: it has water (or it is empty). → eye (we saw it).
+3. Sam asks Teddy, "Do you want some?" — and stop there. → question mark (we don't know yet what Teddy says).
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Make up another three-step story if the child wants to.
 
-## 2. The task *(2 points)*
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class (a classroom convention): **cloud card**, someone's guess; **eye card**, the story showed it; **question card**, we don't know yet — the story has not told us or shown us.

@@ -1,228 +1,90 @@
-# Lesson 20 Student Printout — The Adversarial Audit
+# Lesson 20 Printout — Who Codes Knows Too Much
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Condition: ____________________
 
----
+Six ambiguous predictions from Calder Street sessions (invented). Code each as **R** (repeat: the identical code again) or **N** (not a repeat, or uncodeable), using the Lantern scheme, rules 1–7 (Lesson 2).
 
-## Today's question
-
-**The Adversarial Audit: students attack a design using an assigned rival account?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You selected without meaning to. Everybody does."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A design attacked from all three rival positions.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A designer taking notes silently during the attack.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A designer arguing back during the first round.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Three rotating rounds of written attack; designers take notes without defending.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| # | Previous round's code | What the participant wrote | Your code |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | red 7 | red again I think | |
+| 2 | gold 4 | same-ish as before | |
+| 3 | blue 2 | blue 2? or 3 | |
+| 4 | green 5 | the same one | |
+| 5 | red 7 | 7 again, red probably | |
+| 6 | gold 4 | gold, a low one | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Lantern coding scheme, rules 1–7 (Lesson 2)**
+1. A response naming one colour and one number gets the code colour + number (spelled-out numbers and reversed order count: "seven red" is red 7).
+2. An obvious misspelling of a colour counts as that colour ("gren" is green).
+3. Anything else is "uncodeable".
+4. A hedge (maybe, probably, I think) does not change the code: code the card named.
+5. "Same as last time" (or "same again") gets the previous round's agreed code.
+6. A response that names a colour but no number, or a number but no colour, is uncodeable; coders do not fill in the missing part from earlier rounds.
+7. A response naming two or more cards is uncodeable.
 
-____________________________________________________________
+A repeat is the identical code again; under Convention 7 (course rule) a partial match (same colour, different number) counts as different.
 
-____________________________________________________________
+## Key idea
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+- Core 3.4 ("Simulation coding"): "The active simulation must remain identifiable so later cycles can be compared against it." In the Lantern Task, coding produces identifiability.
+- **Blind coding:** coding responses without knowing which condition they came from.
+- Agreement between coders shows consistency, not freedom from a shared bias.
+- Tighter rules leave fewer judgements for expectation to act on; what the rules leave to judgement is where blinding matters most.
 
-____________________________________________________________
+## Worked example
 
-### My work is complete when
+Priya Lund (condition visible) and an outside coder (blind) coded the same 40 ambiguous responses.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Coder | High-stake responses coded as repeats | Low-stake responses coded as repeats | Gap (responses) |
+|---|---|---|---|
+| Priya, condition visible | 14 of 20 | 6 of 20 | 8 |
+| Outside coder, blind | 9 of 20 | 7 of 20 | 2 |
 
-## Compare with a partner
+The gap fell from 8 to 2; the change was almost all in the high-stake column. These are only the ambiguous responses: do not turn them into a study-wide rate.
 
-My partner's idea:
+Not a bias check: "Tomas and Priya agreed on 95%, so the codes are free of bias." Both could see the stake.
 
-____________________________________________________________
+## Practice
 
-The strongest difference between our answers:
+Write rule 8: which wordings count as rule 5's "same as last time"?
 
-____________________________________________________________
+Rule 8: ______________________________________________
 
-One question we still have:
+| Response | Rule that decides it | Code | Repeat? |
+|---|---|---|---|
+| #1 red again I think | | | |
+| #2 same-ish as before | | | |
+| #3 blue 2? or 3 | | | |
+| #4 the same one | | | |
+| #5 7 again, red probably | | | |
+| #6 gold, a low one | | | |
 
-____________________________________________________________
+## On your own
 
-## What my work showed
+Write a blinding procedure for Calder Street's next study.
 
-My evidence showed:
+| Field in the export | Show or hide? | Reason |
+|---|---|---|
+| Random ID | | |
+| Text written | | |
+| Previous round's prediction text | | |
+| Stake | | |
+| Blur level | | |
+| Round number | | |
+| Participant code | | |
+| The reveal (card shown) | | |
 
-____________________________________________________________
+Who codes, in what order, and when are codes linked back to conditions?
 
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If a design cannot survive this room, it will not survive anywhere."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 20 | Student Printout
+1. Define blind coding.
+2. 30 ambiguous responses (15 per condition): unblinded coder 10 vs 4 repeats; blind coder 7 vs 5. How much of the gap went with the coder's knowledge?
+3. Name one thing a blind Lantern coder must not see and one thing they may see.

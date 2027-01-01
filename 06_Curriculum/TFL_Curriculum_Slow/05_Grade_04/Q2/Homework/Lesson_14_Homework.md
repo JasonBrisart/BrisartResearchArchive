@@ -1,79 +1,35 @@
-# Lesson 14 Homework — Repairing A Chain
+# Lesson 14 Homework — Folding The Newsletter
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 14 — Repairing A Chain · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Our class rule (repair, first half): if the Handed on entry is empty or generic, repair by naming — write a specific thing from the Right now of the row above.
 
-Name: ______________________   Date set: ________   Due: ________
+> Silas is folding the Fernhill Primary newsletter for parents' evening. There are 60 sheets in the pile. In the first minute he folds 15. "60 sheets at 15 a minute — I'll be done in 4 minutes," he thinks. Then one fold goes crooked, and he unfolds it and does it again. "Slow down a bit," he thinks. When the classroom clock shows 4 minutes have gone, there are still 3 sheets in the pile. "One more minute," he thinks.
 
----
+Lou wrote this trace and audited it.
 
-## 1. Recall *(1 point)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now | Audit |
+|---|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | 60 sheets in the pile | ? (the story does not say) | ? (the story does not say) | 60 sheets to fold for parents' evening. | (not tested) |
+| 2 | 60 sheets to fold | 15 folded in the first minute | ? (the story does not say) | he'll be done in 4 minutes | 15 in the first minute — 60 at 15 a minute is 4 minutes. | linked |
+| 3 | everything | one fold goes crooked; he unfolds it and does it again | ? (the story does not say) | ? (the story does not say) | One fold went crooked, so I did it again — slow down a bit. | ✗ generic |
+| 4 | | after 4 minutes, 3 sheets still in the pile | ? (the story does not say) | ? (the story does not say) | 3 sheets left after 4 minutes — one more minute. | ✗ empty |
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 1 (2 points)
 
-> "A break is sometimes a missing moment, not a mistake."
+Repair row 3 by naming.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Repair row 4 by naming.
 
-## 2. The task *(2 points)*
+______________________________________________________________
 
-Repair each break and classify it: missing inheritance or missing moment.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Silas expected to be done in 4 minutes, but he was not. Does row 2 need a repair? Explain.
 
-**Your teacher is looking for:** every student makes a repair and classifies it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **The Missing Moment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

@@ -1,108 +1,69 @@
-# Quarter 3 — Apply
+# Quarter 3 — Can The Simulation Be Identified?
+**Grade 6** · Naming The System · **Quarter 3** · **8 lessons of 45 minutes**
 
-**Grade 6** · Naming The System
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Core 3.4 requires that "The active simulation must remain identifiable so later cycles can be compared against it." The Core gives no test for this, so the class adopts one — the identifiability rule, a classroom test for Core 3.4's "Simulation coding" requirement: a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true. Students apply it to invented records (Lesson 17), repair vague entries only from the account (18), separate a feeling from an expected outcome (19), weigh what a character says against what the character does (20), test forecasts written for the public (21), find where Core 3.4 says TFL stops applying (22), audit a fictional classmate's trace (23), and finally see why the rule matters: without identifiable content nobody can tell whether a simulation stayed active (24). Every case is invented and set in Harbourtown; nothing asks students about themselves.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Sim_Must_Be_Sayable.md` | Lesson 17 — Sim(t) Must Be Sayable |
-| `Lesson_18_The_Third_Party_Test.md` | Lesson 18 — The Third Party Test |
-| `Lesson_19_Sharpening_Practice.md` | Lesson 19 — Sharpening Practice |
-| `Lesson_20_Feelings_Are_Not_Simulations.md` | Lesson 20 — Feelings Are Not Simulations |
-| `Lesson_21_Identifiability_Elsewhere.md` | Lesson 21 — Identifiability Elsewhere |
-| `Lesson_22_The_Boundary_List.md` | Lesson 22 — The Boundary List |
-| `Lesson_23_Auditing_For_Identifiability.md` | Lesson 23 — Auditing For Identifiability |
-| `Lesson_24_The_Identifiability_Review.md` | Lesson 24 — The Identifiability Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
+| # | Lesson | Question | What is new in this lesson |
+|---|---|---|---|
+| 17 | [The Identifiability Rule](Lesson_17_The_Identifiability_Rule.md) | Could someone else decide whether this expectation came true? | The rule as a pass/fail test; an entry that came out false can pass, one that cannot be false fails. Project set. |
+| 18 | [Sharpening A Vague Sim](Lesson_18_Sharpening_A_Vague_Sim.md) | How can a vague entry be made checkable without inventing anything? | Revising under a constraint: the sharpening rule (sharpen only to the character's own stated expectation on the entry's topic; someone else's forecast or our own inference is not enough), otherwise "not given"; leave passing entries alone. |
+| 19 | [Feeling Or Simulation](Lesson_19_Feeling_Or_Simulation.md) | Is this sentence a feeling, an expected outcome, or both? | Splitting mixed sentences into E(t) and Sim(t); Core 4.1's content-specific versus "generic autonomic activation". |
+| 20 | [What A Character Says They Expected](Lesson_20_What_A_Character_Says_They_Expected.md) | Does what a character says they expected settle what their Sim(t) was? | Report versus action under ambiguity (Core 5.2); writing what can and cannot be concluded. Quiz follows. |
+| 21 | [Checking Public Forecasts](Lesson_21_Checking_Public_Forecasts.md) | Do forecasts written for the public pass the identifiability rule? | Transfer outside TFL; a probability forecast is checkable over a record; checkable does not mean TFL. |
+| 22 | [Where The Model Stops](Lesson_22_Where_The_Model_Stops.md) | When does Core 3.4 say TFL stops applying? | Core 3.4's three boundary conditions and three examples; a silent account is not a boundary case. |
+| 23 | [Auditing A Trace](Lesson_23_Auditing_A_Trace.md) | Where does this record break the rules we have built, and what is the fix? | Entry-by-entry audit of a three-window trace against four named rules, with fixes from the account. |
+| 24 | [Why Identifiability Matters](Lesson_24_Why_Identifiability_Matters.md) | Why can't persistence be judged when the Sim(t) entries are vague? | Two traces of one event: persistence can be judged only between identifiable entries (Core 3.4, Core 5.1). Test follows. |
 
-| # | Teacher lesson | Title | Student printout | Homework |
+Terms defined this quarter (each in its own lesson): identifiability rule (17), sharpen (18), content-specific (19), report (20), boundary condition (22), audit (23).
+
+## Assessments
+
+| Assessment | When | Length | Points | File |
 |---|---|---|---|---|
-| 17 | `Lesson_17_Sim_Must_Be_Sayable.md` | Sim(t) Must Be Sayable | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_The_Third_Party_Test.md` | The Third Party Test | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_Sharpening_Practice.md` | Sharpening Practice | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_Feelings_Are_Not_Simulations.md` | Feelings Are Not Simulations | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_Identifiability_Elsewhere.md` | Identifiability Elsewhere | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_The_Boundary_List.md` | The Boundary List | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_Auditing_For_Identifiability.md` | Auditing For Identifiability | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Identifiability_Review.md` | The Identifiability Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
+| Quiz | own short period after Lesson 20 | 15 minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test | own period after Lesson 24 | 45 minutes | 46 | [Q3 Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Project — The Harbour Master's Log | set in Lesson 17, due at the Q3 Test | homework time across the quarter | 25 | [Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework follows every lesson: about 20 minutes, 5 points, on a new invented case; answers are in each lesson's Homework notes.
 
-| Step | Do this | Open |
+## Reading
+
+Teacher reading for this quarter (Core Edition only; no Exploratory or SST material is used):
+
+- **Core 1.0 Introduction** — the phrase "content-identifiable predictive simulations" (Lesson 17).
+- **Core 2.1 Core Variables** — the Sim(t) bullet and the E(t) table row (Lessons 18, 19).
+- **Core 2.3 Affective Salience as Gain Control** — E(t) adds no content (Lessons 19, 23).
+- **Core 2.5 Core Integration and Persistence Structure** — the persistence rule (Lesson 24).
+- **Core 3.4 Variable Closure and Boundary Conditions** — the "Simulation coding" row (all quarter) and the opening paragraph's conditions and examples (Lesson 22).
+- **Core 4.1 Affective Salience and Persistent Thought** — last paragraph only (Lesson 19).
+- **Core 5.1 Quantifying Simulation Strength** — persistence of identifiable content (Lessons 20, 24).
+- **Core 5.2 Limits of Introspective Report** — report "cannot bear the full interpretive weight of the model on its own" (Lesson 20).
+
+Classroom conventions used this quarter, always labelled as such: the identifiability rule itself; "not given"; the audit rules R1–R4 (Lesson 23); E(t) levels low / medium / high. Core 3.4 does not pair its three examples with its three conditions; Lesson 22's pairings are reasoned readings, and other reasoned pairings earn credit.
+
+## Materials to prepare
+
+- Lesson 17: one copy of the Q3 Project per student.
+- Lesson 18: two highlighter colours per pair; optional cut-up phrase strips of Dale's Friday page (Support).
+- Lesson 19: two coloured pencils per student.
+- Lesson 21: the four statement cards (A–D) cut from the printout, one set per group.
+- Lesson 22: three wall cards, one per Core 3.4 condition in plain words.
+- Lesson 23: highlighters; optional rule strips with check-boxes (Support).
+- Lesson 24: optional coloured paper strips for the persistence routine (Support).
+
+## Printing
+
+| Lesson | Print per student | Also print |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Sim(t) Must Be Sayable | `Lesson_17_Sim_Must_Be_Sayable.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: The Third Party Test | `Lesson_18_The_Third_Party_Test.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: Sharpening Practice | `Lesson_19_Sharpening_Practice.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: Feelings Are Not Simulations | `Lesson_20_Feelings_Are_Not_Simulations.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: Identifiability Elsewhere | `Lesson_21_Identifiability_Elsewhere.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: The Boundary List | `Lesson_22_The_Boundary_List.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: Auditing For Identifiability | `Lesson_23_Auditing_For_Identifiability.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Identifiability Review | `Lesson_24_The_Identifiability_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
-
-
-## The pivot lesson of this quarter
-
-**Lesson 21 — Identifiability Elsewhere.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
-
-## Do not move on until
-
-- **Lesson 17:** every student marks at least one as unsharpenable
-- **Lesson 18:** every student rejects at least two of their own
-- **Lesson 19:** every student shows an intermediate step for at least six
-- **Lesson 20:** every student sorts at least nine correctly
-- **Lesson 21:** every student tests five outside predictions
-- **Lesson 22:** every student lists five excluded categories
-- **Lesson 23:** every student receives an audit marking at least one failure
-- **Lesson 24:** the class marks at least eight correctly
-
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 17 | force every vague statement into a fake specific one | Praise the marked ones: they show where the model stops. |
-| 18 | accept their own statements because they know what they meant | Have a partner apply the test instead. |
-| 19 | jump straight to a specific statement unrelated to the original | Require the intermediate: show me the halfway version. |
-| 20 | treat a strong feeling as evidence of a simulation | Ask for the content: what specifically did you expect? |
-| 21 | accept vague public predictions | Ask what specifically would count as that prediction coming true. |
-| 22 | treat exclusion as a weakness | Reframe: a model that applies to everything explains nothing. |
-| 23 | pass everything | Require one per set. There always is one. |
-| 24 | accept vague statements under time pressure | Re-run the third-party test on every disputed item. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+| 17 | [Printout](Printouts/Lesson_17_Printout.md), [Homework](Homework/Lesson_17_Homework.md) | [Q3 Project](Project/Q3_Project.md) |
+| 18 | [Printout](Printouts/Lesson_18_Printout.md), [Homework](Homework/Lesson_18_Homework.md) | — |
+| 19 | [Printout](Printouts/Lesson_19_Printout.md), [Homework](Homework/Lesson_19_Homework.md) | — |
+| 20 | [Printout](Printouts/Lesson_20_Printout.md), [Homework](Homework/Lesson_20_Homework.md) | [Q3 Quiz](Quiz/Q3_Quiz.md) for the following period |
+| 21 | [Printout](Printouts/Lesson_21_Printout.md), [Homework](Homework/Lesson_21_Homework.md) | one extra printout per group for cutting cards |
+| 22 | [Printout](Printouts/Lesson_22_Printout.md), [Homework](Homework/Lesson_22_Homework.md) | — |
+| 23 | [Printout](Printouts/Lesson_23_Printout.md), [Homework](Homework/Lesson_23_Homework.md) | — |
+| 24 | [Printout](Printouts/Lesson_24_Printout.md), [Homework](Homework/Lesson_24_Homework.md) | [Q3 Test](Test/Q3_Test.md) for the following period |

@@ -1,39 +1,55 @@
-# Lesson 30 Activity Sheet: A Careful Story Ending - Repair
+# Lesson 30 Printout — This Time, Not Always
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What matched? What do we still not know?
+> **For the adult.** The child does not read or write. The child puts one counter for each time (or each friend) we saw, puts the grey don't-know-yet card on what we did not see, and says the careful words. You say the words of the frame; the child fills the number.
 
-## Before we start : ask this
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-What does the story say first? Show or say your first answer.
+Bo kicked the red ball on Monday and on Tuesday. Gus says: "Bo ALWAYS kicks the ball!" The child counts the counters.
 
-Drawing or scribed response: __________________________________
+## Key idea
 
-## Our word today
+The adult says: "We saw it ___ times. We don't know about next time."
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Worked example — Bo and the red ball
 
-## Do this together
+| Monday | Tuesday | Wednesday |
+|---|---|---|
+| ● (Bo kicked) | ● (Bo kicked) | before: [grey don't-know-yet card] · after: [Picture in a square frame: Bo rolling the ball back] |
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question.
+Careful words: "We saw Bo kick it two times. We don't know about next time."
 
-Before card: __________________  After card: __________________
+| Pip's careful sentence | Gus's change |
+|---|---|
+| "Bo kicked it two times." | "Bo ALWAYS kicks it." |
+| same two counters | same two counters |
 
-## Was it what you thought?
+## Practice — Dot's stall
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| [Picture: Pip's face] | [Picture: Bo's face] | [Picture: Rumi's face] | [Picture: Moss's face] |
+|---|---|---|---|
+| ● (bun) | ● (bun) | [don't-know-yet card] | [don't-know-yet card] |
 
-## Tell somebody
+Careful words: "We saw two friends get buns. We don't know yet about Rumi and Moss."
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — Moss
 
-## Say it back
+Gus says: "Moss is ALWAYS slow to reply!" We saw Moss reply slowly one time.
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Counting mat (one per pair):
+
+| Box 1 | Box 2 | Box 3 |
+|---|---|---|
+| [space for counters] | [space] | [space] |
+
+Expected: one counter in Box 1; don't-know-yet card in Box 2; the child says "We saw it one time. We don't know about next time."
+
+## Exit ticket
+
+1. Child shows how many times Bo kicked before Wednesday. (Two.)
+2. Child points to a friend not seen at Dot's stall. (Rumi or Moss.)
+
+> **Adult notes.** Unscored. Write the child's careful words as said: ____________________. ☐ counted correctly ☐ placed don't-know-yet ☐ said the number instead of "always". Note any child who still says "always" (revisit: finger on each counter, then the empty box).

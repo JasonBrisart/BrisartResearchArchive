@@ -1,83 +1,87 @@
-# Lesson 12 Student Printout: Match, Mismatch, or Insufficient Information - Transfer
+# Lesson 12 Printout — Four Kinds of Cue
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Can the outcome be compared with the prediction?
+> Ines finishes the narrator's opening speech. Ms Okafor says nothing for about 4 seconds. Then she says, "Thank you, that's fine," at the same volume as her earlier instructions, with no rise at the end. She looks at her watch. She writes in her notebook for about 10 seconds. As Ines walks to the door, Ms Okafor smiles.
 
-## What I think before the lesson
+Kofi: "She hated it, she checked her watch." Bea: "She liked it, she smiled."
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Who is right? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Cue**: one piece of feedback in one channel: tone, expression, timing or behaviour (SST 2.2).
 
-## Follow-along notes
+| Channel | Checkable entries look like | Not an observation |
+|---|---|---|
+| Tone (how the words sounded) | the exact words; loud or quiet; fast or slow; pitch rising or level at the end | "cold", "sarcastic" |
+| Expression (face) | smiled; eyebrows raised; looked down; mouth turned down | "pleased", "annoyed" |
+| Timing (when) | a 4-second pause before speaking; answered at once | "hesitant" |
+| Behaviour (what the body did) | checked her watch; wrote in notebook; walked away | "couldn't wait to leave" |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- Mixed cues stay mixed. Do not pick one, and do not add an overall verdict.
+- A channel nobody could see is "not recorded".
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Fully worked.** The audition.
 
-## Guided practice
+| Channel | Observation |
+|---|---|
+| Tone | Said "Thank you, that's fine" at the same volume as her earlier instructions; no rise at the end. |
+| Expression | Smiled as Ines walked to the door. Face during the speech: not recorded. |
+| Timing | About 4 seconds of silence before speaking. |
+| Behaviour | Looked at her watch; wrote in her notebook for about 10 seconds. |
 
+Note: *mixed cues. No overall verdict recorded.*
 
+**Not an observation:** Tone: flat and bored · Expression: pleased · Timing: hesitant · Behaviour: wanted to leave · Overall: lukewarm. Every line is a meaning; nobody could check it.
 
-### Example one
+The partly completed example is Part B in **Practice** below: you finish it together with your teacher.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+**Part B — partly completed (guided practice, done with your teacher).** The caretaker, Mr Lund.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+> Dev asks, "Could I stay until 7 tonight to fix the spotlight?" Mr Lund answers at once, "Fine by me," quickly and loudly. He doesn't look up from the boiler gauge he is reading. He hands Dev the side-door key and keeps reading the gauge.
 
-## My own work
+| Channel | Observation |
+|---|---|
+| Tone | "Fine by me", ______________ |
+| Expression | |
+| Timing | |
+| Behaviour | Did not look up; ______________ |
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Starter: "The script says ______, so I write ______."
 
-### My work is complete when
+Mixed? ______ Why: ______________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+**Part C.** Bea asks Ms Reyes, owner of the café across the road, if her poster can go in the window. Kofi is watching from behind Ms Reyes.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+> Bea holds up the poster and asks, "Could this go in your window?" Ms Reyes says, "Oh! Yes, of course," loudly, with her voice going up at the end. She answers before Bea has finished the word "window". She takes the poster with both hands and tapes it to the window straight away.
 
-## What my work showed
+| Channel | Observation |
+|---|---|
+| Tone | |
+| Expression | |
+| Timing | |
+| Behaviour | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Mixed cues? yes / no
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Why I did or did not write an overall verdict: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Which channel?
+   (a) "Answered after a 6-second pause." ______________
+   (b) "Folded her arms." ______________
+   (c) "Said 'Great' in a whisper." ______________
+2. Fix this entry: "Expression: disappointed."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

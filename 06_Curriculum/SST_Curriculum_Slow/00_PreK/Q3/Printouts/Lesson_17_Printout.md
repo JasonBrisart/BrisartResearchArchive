@@ -1,39 +1,73 @@
-# Lesson 17 Activity Sheet: A Job for This Game - Record
+# Lesson 17 Printout — Jobs in the Pretend Shop
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+## For the adult
 
-## Before we start : ask this
+1. Print the job cards and prop cards once per pair; cut them out.
+2. Play the Pretend Shop: Dot (duck) in the blue apron behind the counter, Pip (penguin) with the basket and coin, Bo (bear) with the broom.
+3. Say: "The hat tells us the job in this game." The apron, basket and broom count as "the hat" today.
+4. The child points, places or says. The child never reads or writes.
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Dot ties on the blue apron and stands behind the counter. What is Dot doing in this game?
 
-## Our word today
+[Picture: Dot the duck in a blue apron behind a low counter with three buns on it.]
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+The hat tells us the job in this game.
 
-Assign one fictional character two game jobs. Draw the game label beside each job.
+## Job cards (cut out; one set per pair)
 
-Before card: __________________  After card: __________________
+| Card | Picture |
+|---|---|
+| Shopkeeper | a shop counter seen from the front, three buns on it, an empty space behind it where someone would stand |
+| Shopper | a coin on the edge of a counter and a line of footprints walking up to it |
+| Sweeper | a floor with a few crumbs being pushed into a dustpan |
 
-## Was it what you thought?
+## Prop cards (cut out; one set per pair; stack them in this order: broom, coin, apron, basket)
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Card | Picture |
+|---|---|
+| Apron | a blue apron with two ties |
+| Basket | a small empty shopping basket |
+| Coin | one round cardboard coin |
+| Broom | a small broom |
 
-## Tell somebody
+## Worked example
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Dot — apron — shopkeeper.
 
-## Say it back
+[Picture space: apron card placed under the shopkeeper card.]
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## Practice
+
+Pip has the basket and a coin. Which job card?
+
+[Picture space: basket and coin cards under the shopper card.]
+
+## On your own
+
+Job mat: put each prop card under its job card. Then point to the thing that tells us Bo's job.
+
+| Shopkeeper | Shopper | Sweeper |
+|---|---|---|
+| [   ] | [   ] [   ] | [   ] |
+
+**Then the chain (say or point):** Bo has the broom → his job is sweeper → when Pip drops crumbs, Bo will sweep them up.
+
+## Exit ticket
+
+1. Point to the thing that tells us Dot's job. [apron] [basket] [broom]
+2. Bo has the broom. Show me Bo's job card. [shopkeeper] [shopper] [sweeper]
+
+## Adult notes
+
+| Pair / child | All four props placed? | Pointed to the broom for Bo? | Exit 1 | Exit 2 | Notes |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |

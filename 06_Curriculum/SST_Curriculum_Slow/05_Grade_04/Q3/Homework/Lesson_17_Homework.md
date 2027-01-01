@@ -1,37 +1,33 @@
-# Lesson 17 Homework: More Than One Interpretation - Record
+# Lesson 17 Homework — The Castle Trip Cards
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Expectation labels (classroom convention):** *stated expectation* · *hope or wish* · *reader's guess* · *said afterwards*. Only stated expectations, said before, are compared.
 
-## 1. Recall *(1 point)*
+Ms Pellow's class is going to a castle on Thursday. On Monday they wrote planning cards. Here are some lines from the story.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> Monday:
+> 1. Rory: "The coach will leave at 9:00."
+> 2. Rory: "I hope we see the dungeon."
+> 3. Narrator: "Ms Pellow seemed to expect rain."
+> 4. Ms Pellow: "We'll be back by 3:30."
+>
+> Thursday at 4:00 pm, after the trip:
+> 5. Rory: "I knew the gift shop would be shut."
 
-## 2. The task *(2 points)*
+## Task 1 — Label lines 1 to 4 (4 points)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Line | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Line 5 (1 point)
 
+Rory's words in line 5 say "I knew". Why can't we compare line 5 with what happened on the trip?
+
+______________________________________________

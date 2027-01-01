@@ -1,79 +1,33 @@
-# Lesson 7 Homework — Comparing With A Partner
+# Lesson 7 Homework — The Sound In The Woods
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
-**Follows:** Lesson 7 — Comparing With A Partner · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult: please read each task aloud. The child may answer aloud and you may write the words down. A clue is **unclear** when it could mean more than one thing. A **usually idea** is something a character has thought many times, which tips what they expect when a clue is unclear.
 
----
+"Rowan the hare and Tilly the hedge-sparrow are walking in Ashcombe Wood. A long *whoo-oo* sound comes through the trees. Rowan has walked here many times, and every time he has thought: 'A *whoo-oo* here is the steam train on the hill.' He expects the steam train. Tilly has never walked here before. She expects an owl."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 7 ended on, from memory:
-
-> "One event. Two different expectations."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Both reconstruct, then compare and name the cause of the difference.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every pair names a cause
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Comparison Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Why is the *whoo-oo* an unclear clue? Say two things it could be." | Says or writes two things. |
 
-You may revise and resubmit this once.
+It could be ______________ or ______________.
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Who has a usually idea? What does it tip them to expect?" | Says both. |
+
+Who: ______________ It tips them to expect: ______________
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Tilly has no usually idea about the sound. Is her expectation still reasonable? Why?" | Circles YES or NO and says why. |
+
+YES &nbsp; NO &nbsp; Why: ______________________________

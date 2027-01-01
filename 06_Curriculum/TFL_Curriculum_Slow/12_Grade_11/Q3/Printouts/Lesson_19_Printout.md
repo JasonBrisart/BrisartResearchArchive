@@ -1,228 +1,60 @@
-# Lesson 19 Student Printout — Selection Effects
+# Lesson 19 Printout — The Logbook Problem
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tomas Reyes kept a logbook during three Lantern sessions he ran on one day (invented). He wrote up the rounds he found notable: 40 rounds, and in 28 of them the participant wrote the same card again in the next round. He writes: *Repeats in 70% of rounds — persistence is the norm in the Lantern Task.* What would you want to see before accepting 70%?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**Selection Effects: students identify bias in which predictions get recorded?**
+- **Selection effect:** a distortion caused by which records were kept or included, rather than by what happened.
+- Test: did the decision to keep a record depend on what happened in it?
+- Compute three rates: everything, kept, left out.
+- Core 4.6: the account "does not fix a single observational scheme, exclusion logic, or comparison procedure". The researcher writes the inclusion rule, before the data exist, and reports exclusions by condition.
 
-## What I think before the lesson
+## Worked example
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "This is the confound most designs miss."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A log audited and found to over-represent surprising events.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A stated direction for the bias with a reason.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that every prediction was logged.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit their own historical logs for selection bias and estimate its direction.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Records | Rounds | Repeats | Repeat rate |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Full record (three sessions) | 120 | 36 | 30% |
+| Logbook (kept) | 40 | 28 | 70% |
+| Left out | 80 | 8 | 10% |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Tomas kept 28 of the 36 repeats but only 12 of the 84 non-repeats. The 70% describes his choice of rounds, not the task.
 
-____________________________________________________________
+Not a selection effect: every third round, chosen by a rule written before the sessions. The rule does not look at what happened.
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Write an inclusion rule for the Calder Street Lantern study.
 
-____________________________________________________________
+| Which records enter the analysis | |
+|---|---|
+| Who decides, and when | |
+| What may exclude a record | |
+| How exclusions are reported | |
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+The same 120 rounds and the same logbook, split by stake.
 
-## Compare with a partner
+| Records | High stake | Low stake | Gap (high − low) |
+|---|---|---|---|
+| Full record | 24 repeats of 60 rounds = ___% | 12 of 60 = ___% | |
+| Logbook | 21 of 30 = ___% | 7 of 10 = ___% | |
 
-My partner's idea:
+(b) What would the logbook lead someone to conclude about stake? What does the full record show?
 
-____________________________________________________________
+(c) How did the logbook produce its result?
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You selected without meaning to. Everybody does."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 19 | Student Printout
+1. Define selection effect.
+2. Full record: 200 rounds, 50 repeats. "Highlights" file: 20 rounds, 14 repeats. Rates for full, kept, left out?
+3. Which is a selection effect: (A) analysing the first 10 rounds of every session, chosen in advance; (B) analysing the rounds the session leader marked "interesting"?

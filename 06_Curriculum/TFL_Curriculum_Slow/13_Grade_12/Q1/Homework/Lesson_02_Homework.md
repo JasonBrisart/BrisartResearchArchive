@@ -1,79 +1,26 @@
-# Lesson 2 Homework — What Falsification Requires
+# Lesson 2 Homework — The Dunlow Ferry
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 2 — What Falsification Requires · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Dunlow harbour office (invented) claims: **‘The 06:50 Dunlow ferry is cancelled whenever the 06:00 wave-buoy reading is above 3 m.’**
 
-Name: ______________________   Date set: ________   Due: ________
+The harbour keeps two records: the **06:00 buoy reading**, stored in its electronic log (no paper printouts from the buoy are kept), and the **sailing log**, which records each sailing as *sailed* (with its departure time) or *cancelled*.
 
----
+**The four tests** (course tool, not in either edition): a falsification condition passes if it is (1) **in advance** — written before results are seen; (2) **observable** — it names something a record could show; (3) **producible** — the planned design could actually produce it; (4) **inconsistent** — the claim, as written, forbids it under the stated conditions.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 2 ended on, from memory:
+Name the one test each candidate fails, and give the reason.
 
-> "Notice the controls. Without them an alternative explains it."
+(a) ‘The ferry sailed on a morning when the 06:00 buoy reading was 2.1 m.’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(b) ‘On a morning with a 06:00 reading of 3.6 m, the 06:50 sailed; the reading will be taken from the buoy's 06:00 printout.’
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Write one falsification condition for the claim that passes all four tests. Name the records it uses and say when it is written.
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Write four falsification conditions, one per framework claim.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every condition names an observation rather than an absence
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **The Circularity Trap**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+A passenger writes to the harbour office: ‘The 06:50 was cancelled on a morning when the buoy read 2.6 m. That counts against your claim.’ Does it? Explain.

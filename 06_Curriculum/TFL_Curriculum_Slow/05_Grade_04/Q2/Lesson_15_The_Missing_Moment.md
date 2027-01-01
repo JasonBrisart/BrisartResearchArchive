@@ -1,600 +1,176 @@
 # Lesson 15 — The Missing Moment
-
 **Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | The Missing Moment: students find breaks caused by a skipped moment? |
-| **Core concept** | A gap caused by a skipped moment is not an error in the rows that are present. |
-| **Student outcome** | Students find breaks caused by a skipped moment. |
-| **Previous lesson** | Lesson 14 — Repairing A Chain |
-| **Next lesson** | Lesson 16 — The Long Chain Review |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten to fifteen minutes |
-| **Student printout** | `Printouts/Lesson_15_Printout.md` |
-| **Homework** | `Homework/Lesson_15_Homework.md` |
+| **Question** | How do we fix a break when the thing is not in the row above at all? |
+| **By the end** | Pupils use the whole repair rule to decide, for a Handed on entry that is not in the row above, whether the story has a moment in between (repair by inserting a "b" row that keeps the entry) or not (repair by naming: the entry is invented, or it belongs in this row's own Notices), and write an inserted row in full. |
+| **Source** | Teacher background: Core 2.2 Loop Structure. The repair rule is a classroom convention, not a manuscript rule. |
+| **Before** | [Lesson 14 — Repair By Naming](Lesson_14_Repair_By_Naming.md) |
+| **After** | [Lesson 16 — Honest Or Long](Lesson_16_Honest_Or_Long.md) |
+| **Student material** | [Printout](Printouts/Lesson_15_Printout.md) · [Homework](Homework/Lesson_15_Homework.md) |
+| **Materials** | The printout (the Model Railway Club story; Pat's six-row trace; a blank "2b" row strip; Marla's book-stall story and rows 3–4; Zed's bird-table story and Dev's rows 1–2; exit ticket); a large copy of Pat's Gus trace on the board, cut between rows 2 and 3 so a strip can be taped in; scissors and tape |
+| **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** A gap caused by a skipped moment is not an error in the rows that are present. Inserting the missing row repairs it without changing anything else.
+The third audit reason, "not in the row above", hides two different faults. Sometimes the writer skipped a moment: the story describes something happening between two rows, and the trace jumped over it, so the next row's Handed on names a thing that really was handed on — from the skipped moment. Then the entry is right and the trace is missing a row. Other times nothing in the story connects the entry to the row above at all: the writer made it up. Then the entry is wrong and must be replaced.
 
-**Why students need it now.** This grade owns one idea: carry-forward. The hardest idea in the primary years.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The story decides which. The whole classroom convention, not a manuscript rule — **our class rule (repair)**:
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that the loop starts over each time. That belief is corrected here and nowhere else in the
-quarter.
+> If the Handed on entry is empty or generic: repair by naming — write a specific thing from the Right now of the row above. If it names something that is not in the row above: look in the story. If the story describes a moment in between where that thing happened, repair by inserting — add that moment as a new row numbered with a b (for example, 2b) and keep the entry. If the story has no such moment, repair by naming (the entry is invented, or it belongs in this row's own Notices).
 
-**Where it sits in the curve.** Multi-step written explanation. Reasoning shown at each step, not implied. A trace must demonstrate inheritance across several moments.
+An inserted row is a full row. Its Handed on must pass the link test against the row above it, and its Right now must contain the thing the next row's Handed on names — otherwise the insertion has not mended the link.
 
-**What depends on it.** Lesson 16 — The Long Chain Review — opens by assuming this lesson's closing sentence is already held.
+Teacher background: Core 2.2 Loop Structure summarises the loop as "encode, retrieve, simulate, integrate, propagate, update, and reloop" — a cycle after a cycle, with no cycle skipped. A trace that jumps over a moment the story describes misrepresents that: it shows one moment handing on to another that did not come next.
 
-## Teacher concept guide
+**The terms this lesson teaches.** **missing moment**: a moment the story describes but the trace skipped. **repair by inserting**: fixing a broken row by adding the missing moment above it.
 
-### Plain-language explanation
+**The misunderstanding this lesson exists to prevent:** "Every break is fixed the same way." Pupils who learned naming yesterday will name everything, throwing away a correct entry and leaving the skipped moment out.
 
-A gap caused by a skipped moment is not an error in the rows that are present. Inserting the missing row repairs it without changing anything else.
+## Opening Problem (5 minutes)
 
-### How this is stated at this grade
+Read the story (printout):
 
-Multi-step written explanation. Reasoning shown at each step, not implied. A trace must demonstrate inheritance across several moments.
+> Gus is driving the club's green engine round the big layout at the Fernhill Model Railway Club. It pulls three coal trucks. On the first lap the train runs through the tunnel and past the little station. "First lap done," Gus thinks. On the second lap the train comes out of the tunnel, heading for the station. Then Gus sees the signal at the station turn red. "I must stop before the platform," he thinks, and turns the speed knob down. The train stops just before the platform. Ahead, a blue engine crosses over the points. "I'll wait for green," Gus thinks. The signal turns green. Gus turns the knob up, and the train moves off. On the third lap, at the far bend, the last coal truck tips off the track.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-All variable names, persistence threshold, integration.
+Show Pat's rows 2 and 3:
 
-### Why the concept matters
+| Moment | Handed on | Notices | … | Right now |
+|---|---|---|---|---|
+| 2 | first lap done | the train comes out of the tunnel on lap 2 | … | Out of the tunnel on lap 2, heading for the station. |
+| 3 | the signal is red | he turns the knob down; the train stops just before the platform | … | Knob down — the train has stopped just before the platform. |
 
-The whole grade rests on carry-forward. The hardest idea in the primary years. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Ask: "Audit row 3." (✗ not in the row above — row 2 says nothing about a signal.) "Yesterday we'd repair by naming. Should we throw 'the signal is red' away?"
 
-### Two concrete examples
+- "Yes, write 'heading for the station'": "Is it true that the signal was red?" (Yes, the story says so.) "Then why throw away a true thing?"
+- "No, the signal really was red": "So where did it come from? Find it in the story." (Between "heading for the station" and "turns the speed knob down".)
 
-1. A break repaired entirely by inserting one row.
-2. A trace where both rows were correct but non-adjacent.
+## Mini-Lesson (9 minutes)
 
-### One non-example
+Script: "When a Handed on entry names something that isn't in the row above, look in the story. Sometimes the trace skipped a moment. A **missing moment** is a moment the story describes but the trace skipped. Then we **repair by inserting**: fixing a broken row by adding the missing moment above it. We number it with a b — 2b comes between 2 and 3 — and we keep the entry. But if the story has no such moment, the entry was made up. Then it is invented, and we repair by naming, as yesterday. That's our class rule (repair), both halves."
 
-Classifying a skipped-moment gap as a writing error.
+Draw the decision on the board:
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+1. Empty or generic? → repair by naming.
+2. Specific but not in the row above? → look in the story between the two rows.
+   - The story describes a moment where it happened → repair by inserting (keep the entry).
+   - The story has no such moment → repair by naming (the entry is invented, or it belongs in this row's own Notices).
 
-### What this activity is intended to show
+### Worked example
 
-That some breaks are absences rather than errors.
+Pat's trace (Pat is a fictional pupil):
 
-### What this activity does not establish
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the green engine and three coal trucks go through the tunnel and past the station | ? (the story does not say) | ? (the story does not say) | My engine and three coal trucks are running well — first lap done. |
+| 2 | first lap done | the train comes out of the tunnel on lap 2 | ? (the story does not say) | it will reach the station | Out of the tunnel on lap 2, heading for the station. |
+| 3 | the signal is red | he turns the knob down; the train stops just before the platform | ? (the story does not say) | ? (the story does not say) | Knob down — the train has stopped just before the platform. |
+| 4 | the train has stopped just before the platform | a blue engine crosses over the points ahead | ? (the story does not say) | the signal will turn green | Stopped at the platform while a blue engine crosses — I'll wait for green. |
+| 5 | the club member waved | the signal turns green | ? (the story does not say) | ? (the story does not say) | Green — knob up, and we're off. |
+| 6 | knob up, and we're off | on lap 3 the last coal truck tips off the track at the far bend | ? (the story does not say) | ? (the story does not say) | The last coal truck has tipped off at the far bend! |
 
-How to tell without attempting the repair.
+Row 3, step by step:
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+1. Audit: ✗ not in the row above.
+2. Look in the story between row 2 ("heading for the station") and row 3 ("turns the speed knob down"): "Then Gus sees the signal at the station turn red. 'I must stop before the platform,' he thinks." That is a moment: something new to notice.
+3. Decision: repair by inserting. Keep "the signal is red".
+4. Write row 2b in full (cut the board copy and tape in the strip):
 
-### Scope boundary for this lesson
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 2b | heading for the station | the signal at the station turns red | ? (the story does not say) | he must stop before the platform | The signal is red — I must stop before the platform. |
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+5. Check both links: 2b's Handed on "heading for the station" is in row 2's Right now; row 3's Handed on "the signal is red" is in 2b's Right now. Both linked.
 
-### Epistemic status reminder
+Answer: row 3 is mended by inserting 2b; its entry stays.
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+### Non-example
 
-### Framework doctrine versus teaching inference
+Row 5: "the club member waved". Not in row 4's Right now. Look in the story between row 4 and row 5: a blue engine crosses, Gus thinks "I'll wait for green", the signal turns green. Nobody waves. A pupil who inserts a row "4b — a club member waves at Gus" has invented a moment to rescue an invented entry. The rule allows inserting only a moment the story describes. Here the entry is invented: repair by naming — "a blue engine crosses" or "I'll wait for green" (both in row 4's Right now).
 
-| Statement | Status |
-|---|---|
-| A gap caused by a skipped moment is not an error in the rows that are present. | Framework-derived, appropriate at this grade |
-| That some breaks are absences rather than errors. | What this specific activity can show |
-| How to tell without attempting the repair. | Explicitly outside what this activity establishes |
+## Workshop (17 minutes)
 
-## What students should already know
+### Guided practice
 
-**Prerequisite.** The content of Lesson 14 — Repairing A Chain — specifically: students repair a broken chain rather than rewriting it.
+Row 5 together, using the decision steps on the printout. Support: a two-column box — "Between row ___ and row ___ the story says: ___" · "Is there a moment where ___ happened? yes → insert / no → name".
 
-**How it was taught.** Through the activity: repair each break and classify it: missing inheritance or missing moment
+Expected: no moment → invented → repair by naming with "a blue engine crosses" or "I'll wait for green" (accept "stopped at the platform"). Then audit rows 2, 4 and 6: all linked. Final count: one break mended by inserting (row 3), one by naming (row 5).
 
-**Quick check.** Ask for the closing sentence of Lesson 14. An adequate response carries the idea in any wording.
+### Independent application
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 14: repair each break and classify it: missing inheritance or missing moment, in miniature, using one example only. Then ask for the sentence again.
+Two breaks, one of each kind. Pupils decide with the rule, give the story reason, and repair.
 
-## Vocabulary and notation
+1. **Marla at the book stall** (Pat's trace, rows 3–4). Row 4's Handed on, "the front table is full", is not in row 3's Right now.
 
-### carry forward
+> Marla carries a box of books across the Fernhill fete to the book stall. "I'll put them on the front table," she thinks. She reaches the stall. The front table is already covered in jigsaw boxes. She puts her box on the back table instead.
 
-| | |
-|---|---|
-| **Teacher definition** | the moment you just had becomes the start of the next. |
-| **Student wording** | The moment you just had becomes the start of the next. |
-| **Correct example** | A break repaired entirely by inserting one row. |
-| **Non-example** | Classifying a skipped-moment gap as a writing error. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the moment you just had becomes the start of the next." |
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 3 | carry the books to the book stall | she reaches the book stall | ? (the story does not say) | the books will go on the front table | Here's the book stall — I'll put the books on the front table. |
+| 4 | the front table is full | jigsaw boxes covering the front table; she puts her box on the back table | ? (the story does not say) | ? (the story does not say) | The front's full of jigsaws, so the books go on the back table. |
 
-### inherit
+2. **Zed at the bird table** (Dev's trace, rows 1–2). Row 2's Handed on, "the cat has gone", is not in row 1's Right now.
 
-| | |
-|---|---|
-| **Teacher definition** | what the new moment receives from the one before it. |
-| **Student wording** | What the new moment receives from the one before it. |
-| **Correct example** | A break repaired entirely by inserting one row. |
-| **Non-example** | Classifying a skipped-moment gap as a writing error. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for what the new moment receives from the one before it." |
+> Zed scatters seeds on the bird table in the Fernhill Primary garden. "The robin will come first," he thinks. A cat jumps up onto the fence, and all the birds fly off. Zed claps his hands, and the cat runs away. Then a robin lands on the bird table.
 
-### chain
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the seeds scattered on the bird table | ? (the story does not say) | the robin will come first | Seeds are out — the robin will come first. |
+| 2 | the cat has gone | a robin lands on the bird table | ? (the story does not say) | ? (the story does not say) | The robin's here! |
 
-| | |
-|---|---|
-| **Teacher definition** | a run of moments each beginning from the one before. |
-| **Student wording** | A run of moments each beginning from the one before. |
-| **Correct example** | A break repaired entirely by inserting one row. |
-| **Non-example** | Classifying a skipped-moment gap as a writing error. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a run of moments each beginning from the one before." |
+Expected:
 
+1. Marla row 4: in the story, between reaching the stall (row 3) and seeing the jigsaw boxes (row 4's own Notices) there is no other moment; Marla finds the front table full *in* row 4. The story has no such moment → **repair by naming**: "I'll put the books on the front table" (accept "here's the book stall"). "The front table is full" is true in the story, but it belongs in this row's own Notices, not in Handed on. Pupils who insert a row "3b — the front table is full" have copied row 4's own moment above itself: ask, "What would row 4 then notice that is new?"
+2. Zed row 2: the story has the cat moment ("A cat jumps up onto the fence, and all the birds fly off. Zed claps his hands, and the cat runs away.") → **repair by inserting**, keep "the cat has gone":
 
-Do not introduce terminology from later grades. All variable names, persistence threshold, integration.
+| 1b | the robin will come first | a cat jumps onto the fence and the birds fly off; he claps and the cat runs away | ? (the story does not say) | ? (the story does not say) | A cat scared the birds, but I clapped and the cat has gone. |
 
-## Materials and preparation
+Check the new row: its Handed on is in row 1's Right now, and its Right now holds "the cat has gone", so row 2 is now linked. Accept any 1b Right now that contains the cat going.
 
-**Teacher materials.** Notebooks; Chart paper; One small object to pass; Printed trace tables; Index cards.
+## Discussion (6 minutes)
 
-**Student materials.** One copy of `Printouts/Lesson_15_Printout.md` per student.
+1. "Why do we keep the entry when we insert, but throw it away when we name?"
+   *Expected reasoning:* When we insert, the entry was true — it really was handed on, from the moment the trace skipped. When it is invented, the story never gave it, so keeping it would keep something made up.
+   *Common wrong answer:* "Because inserting is harder, so you get to keep it."
+   *Response:* "Is 'the signal is red' in the story? Is 'the club member waved'?" The story decides, not how hard the repair is.
+2. "Could we mend Gus's row 3 by naming instead — writing 'heading for the station'?"
+   *Expected reasoning:* The link test would pass, but the trace would still skip the moment when the signal turned red, and it would lose a true entry. The rule says: if the story describes a moment in between, insert.
+   *Common wrong answer:* "Yes, it's quicker and it passes the link test."
+   *Response:* "Read the trace from row 2 to row 3 with that repair. Why did Gus stop?" The trace no longer says. Inserting keeps the chain true to the story.
+3. "Marla's 'the front table is full' is true in the story. Why don't we keep it or insert a row for it?"
+   *Expected reasoning:* Because nothing in the story shows Marla seeing the full table before row 4. She finds out in row 4 itself, so it belongs in row 4's own Notices. That is the second case at the end of the rule: the story has no moment in between, so we repair by naming — the entry was not made up, but it is in the wrong row.
+   *Common wrong answer:* "It's true, so we should insert."
+   *Response:* "Find the moment between row 3 and row 4 where Marla sees the jigsaw boxes." There isn't one — it happens in row 4. "Then what does the rule say?"
 
-**Prior student data required.** Work produced in Lesson 14, kept in the student's folder.
+## Exit and Close (3 minutes)
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+**Exit ticket** (on the printout).
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+*Story: "Rain starts. A man at the Fernhill bus shelter opens his umbrella. The wind blows it inside out. He shuts it and stands at the back of the shelter." A trace has row 1 "Rain starts" and row 2 with Handed on "the umbrella is inside out", Notices "he shuts it and stands at the back of the shelter".*
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+1. Is row 2's Handed on in the row above?
+2. Does the story describe a moment in between where it happened?
+3. Which repair?
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+**Answers**
 
-## Student printout
+1. No.
+2. Yes — the wind blows the umbrella inside out (after he opens it).
+3. Repair by inserting: add row 1b for the umbrella blowing inside out, and keep "the umbrella is inside out".
 
-**File.** `Printouts/Lesson_15_Printout.md`
+Close: "Now we can fix every kind of break — and the story always decides which fix. Next lesson, two whole traces of one story: a long full one and a short honest one. Which is better?"
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+## Support and extension
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+- **Support:** give pupils who struggle the story with the two rows' Notices highlighted in two colours. They look only at the words *between* the highlights. If there is a new thing to notice there, they insert; if the gap between highlights is empty, they name.
+- **Extension:** "Pat skipped one moment in Gus's story and the trace has one 'not in the row above' break because of it. Could skipping one moment ever cause *no* break?" (Yes — if the next row's Handed on happens to name something from the row above that is still true. Example: skip 2b and write row 3's Handed on as "heading for the station"; the link test passes, but the trace still skips the signal. Lesson 18 returns to how a skipped moment shows up in a long trace.)
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+## Homework notes
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+Homework: [Lesson 15 Homework](Homework/Lesson_15_Homework.md) — Lou's trace of Wanda at the Fernhill drawbridge. 5 points.
 
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "A break is sometimes a missing moment, not a mistake."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Put up a trace where two rows are too far apart to connect."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That some breaks are absences rather than errors.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "A gap caused by a skipped moment is not an error in the rows that are present. You just saw that when put up a trace where two rows are too far apart to connect.
-> Last time we said: A break is sometimes a missing moment, not a mistake. This is the next part of that.
-> It matters because nothing starts from zero. Each moment begins with what the last one handed it"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** carry forward, inherit, chain.
-
-**What students must not infer.** How to tell without attempting the repair.
-
-### 4. Worked example
-
-**The example.** A break repaired entirely by inserting one row.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A break repaired entirely by inserting one row. — which demonstrates that some breaks are absences rather than errors.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** How to tell without attempting the repair.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A trace where both rows were correct but non-adjacent. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Classifying a skipped-moment gap as a writing error. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Six traces, each classified as missing inheritance or missing moment.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That some breaks are absences rather than errors.
-- *Not licensed.* How to tell without attempting the repair.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That some breaks are absences rather than errors.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That some breaks are absences rather than errors.
-- *Not licensed.* How to tell without attempting the repair.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "The loop starts over each time" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `A gap caused by a skipped moment is not an error in the rows that are present`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Nothing starts from zero.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Sometimes nothing is wrong. Something is absent."
-
-**Why this sentence matters.** It is the opening question of Lesson 16, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "The loop starts over each time"
-
-**What the student says or does.** The loop starts over each time — usually while otherwise engaging well.
-
-**Why it is understandable.** Cycles are usually taught as resets.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The purple elephant demonstration, then the passing chain.
-
-**Say this.** "Nothing starts from zero."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Carrying forward means remembering on purpose"
-
-**What the student says or does.** Carrying forward means remembering on purpose — usually while otherwise engaging well.
-
-**Why it is understandable.** The chain activity is deliberate, so students generalise the effort.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Contrast the effortful chain with the automatic version.
-
-**Say this.** "Normally it happens without you doing anything."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A trace is four good descriptions in a row"
-
-**What the student says or does.** A trace is four good descriptions in a row — usually while otherwise engaging well.
-
-**Why it is understandable.** Each moment is well written, so the work looks complete.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Cover every column but the inheritance one and ask what remains.
-
-**Say this.** "The inheritance is the trace."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Use the physical object chain rather than written traces.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for the longest honest chain, with the point where it fades marked.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: All variable names, persistence threshold, integration.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_15_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 14 — Repairing A Chain |
-| **Leads to** | Lesson 16 — The Long Chain Review |
-
-**Transition in.** Lesson 14 established students repair a broken chain rather than rewriting it. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students find breaks caused by a skipped moment. Lesson 16 assumes it and builds students consolidate long-chain work.
+- **Task 1 (1 point):** row 3: repair by inserting — the story describes the bell ringing and the red light coming on between row 2 and row 3 (1).
+- **Task 2 (2 points):** inserted row 2b: Handed on specific and in row 2's Right now ("a sailing boat is coming up the river" or "it's heading for the bridge") (1); Notices "a bell rings and a red light comes on at the end of the bridge", and a Right now that contains the thing row 3 hands on ("the red light is on") (1).
+- **Task 3 (1 point):** row 5: no moment in the story where a sailor waved → the entry is invented → repair by naming (1).
+- **Task 4 (1 point):** row 5 repaired with a specific thing from row 4's Right now: "the bridge is lifting" or "the boat will fit underneath" (1).

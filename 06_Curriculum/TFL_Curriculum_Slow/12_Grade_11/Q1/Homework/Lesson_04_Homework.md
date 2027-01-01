@@ -1,79 +1,25 @@
-# Lesson 4 Homework — The Four Failure Modes
+# Lesson 4 Homework — Described or Inferred?
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
-**Follows:** Lesson 4 — The Four Failure Modes · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bramblecote Lab (invented) runs the **Spindle Task**. Before each spin, a participant writes which of eight numbered segments they expect the spindle to stop on. On some spins the spindle is first seen through a haze and the participant picks one of two segment readings; a choice is *congruent* if it picks the segment they wrote that spin.
 
-Name: ______________________   Date set: ________   Due: ________
+| Participant | Spins 1–8, written predictions | Hazy trials |
+|---|---|---|
+| B02 | segment 3, segment 6, segment 1, segment 8, segment 2, segment 7, segment 4, segment 5 | All hazy-trial records were lost in a software fault |
+| B07 | segment 5, segment 5, segment 5, segment 5, segment 2, segment 6, segment 6, segment 1 | Congruent on 3 of 4 hazy trials |
 
----
+Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior." / "Where neither of these remains visible, the notion loses its interpretive footing within the present account."
 
-## 1. Recall *(1 point)*
+## Task 1 — The indicators (2 points)
 
-Write the sentence Lesson 4 ended on, from memory:
+For each participant, report each of the two Core 5.1 indicators, or say that it is not available.
 
-> "Knowing the four means you can spot them in anybody's work."
+## Task 2 — Has the notion lost its footing? (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+A Bramblecote note says: *For B02, simulation strength loses its interpretive footing, so B02 must be dropped.* Is that what Core 5.1 says about this record? What can be said about B02?
 
-____________________________________________________________
+## Task 3 — Rewrite (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Audit four described protocols for the four failure modes.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies at least three failure modes correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Measuring E(t)**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite: "B07's simulation strength was directly observed to be high."

@@ -1,82 +1,67 @@
-# Lesson 15 Student Printout: Changing a Guess - Integrate
+# Lesson 15 Printout — Same Guess, Different Place
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+The adult reads every line and acts the puppets. The child points, circles or says (the adult writes the words down exactly).
 
-## What I think before the lesson
+## Opening problem — Pip's funny hat
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Pip the penguin puppet in a paper hat with a big pom-pom; the Guess Board with his card "Benny will laugh at my hat."] | "Pip's guess: 'Benny will laugh at my hat.'" | Listens. |
+| [Picture: the playroom, toys and blocks; Benny the bear puppet laughing out loud] | "In the playroom, Benny laughs out loud. Match or not a match?" | Says. |
+| [Picture: the library corner, bookshelf and cushions, a sign "Quiet, please"; Benny with a finger to his lips, smiling] | "In the library corner, Benny puts a finger to his lips and smiles. Match or not a match?" | Says. |
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**Place:** where the story happens. The same guess can match in one place and not in another.
 
-## Follow-along notes
+Each place gets its own card and its own mark.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+| Place | What the place shows | Benny's reply | Mark |
+|---|---|---|---|
+| the playroom | toys, noise | laughs out loud | match |
+| the library corner | "Quiet, please" sign | finger to his lips and smiles | not a match |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Why? The place was different.
 
-## Guided practice
+Which card fits the library corner? [card: "Benny will laugh out loud."] or [card: "Benny will smile quietly."]
 
+Not this: one mark for both places, "match, because it matched in the playroom".
 
+## Practice — Lulu calls Zara
 
-### Example one
+Lulu's card: "Zara will run to me."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Place | Picture | Adult reads | Child circles |
+|---|---|---|---|
+| the garden | [Picture: grass and a ball; Zara the zebra puppet running towards Lulu the llama puppet] | "In the garden, Lulu calls Zara. Zara runs to her." | match / not a match |
+| the playroom | [Picture: a sign "Walk inside"; Zara walking towards Lulu] | "In the playroom, Lulu calls Zara. Zara walks over." | match / not a match |
 
-### Example two : this one is different
+In the ___, Zara ___.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Pip shouts?
 
-## My own work
+Benny's card: "Pip will shout 'Hooray!'"
 
-Draw the first guess, the new clue, and the next guess in order. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Place | Picture | Adult reads | Child circles |
+|---|---|---|---|
+| the garden | [Picture: Pip kicking a ball into a small goal, flippers up, beak wide open] | "In the garden, Pip scores a goal in the ball game. He shouts, 'Hooray!'" | match / not a match |
+| the story-time rug | [Picture: puppets sitting quietly on the rug; Ms Tully closing a book; Pip clapping softly] | "On the story-time rug, Ms Tully finishes a story Pip loves. Everyone is sitting quietly. Pip claps quietly." | match / not a match |
 
-### My work is complete when
+Why are the marks different? Child circles: [the place was different] / [Pip doesn't like stories]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Adult writes the child's words: "On the story-time rug, Pip ______________________."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: "Zara's card: 'Lulu will sing loudly.' On the music mat, with the drums out, Lulu sings loudly. In the nap corner, next to sleeping Benny, Lulu hums softly."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child points |
+|---|---|
+| 1. "The mark for the music mat? The mark for the nap corner?" | [two socks the same] / [two different socks], twice |
+| 2. "Why are the marks different?" | [the place was different] / [Lulu is grumpy] |

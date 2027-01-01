@@ -1,79 +1,27 @@
-# Lesson 12 Homework — The Discriminating Condition
+# Lesson 12 Homework — Four Rule Cards
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 12 — The Discriminating Condition · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Ollerton Tile Study (invented).** Participants predict the pattern of the next tile. Each tile is first shown under a shade (shade level 0–10, used as the ambiguity level). Each round has a value, set by the study from a schedule fixed before the session (participants never choose it), which the study converts to an E value for the rule cards. A small border tile is shown every round and is never the target (it is the side item).
 
-Name: ______________________   Date set: ________   Due: ________
+Use the four rule cards from your Lesson 12 printout, with shade in place of blur. Write each output as target/side.
 
----
+| Round | E | Shade | Earlier writes of the prediction |
+|---|---|---|---|
+| H1 | 5 | 7 | 3 |
+| H2 | 1 | 6 | 0 |
+| H3 | 8 | 1 | 2 |
+| H4 | 3 | 2 | 7 |
 
-## 1. Recall *(1 point)*
+## Task 1 — Rounds H1 and H2 (2 points)
 
-Write the sentence Lesson 12 ended on, from memory:
+Write the four card outputs for H1 and for H2.
 
-> "Any design that never enters that cell is not adjudicating."
+## Task 2 — Rounds H3 and H4 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the four card outputs for H3 and for H4.
 
-____________________________________________________________
+## Task 3 — The separating round (1 point)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Identify the discriminating condition and state whether their design enters it.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states honestly whether their design enters it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **The Generalisation Problem**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which round separates TFL from all three rivals? Give the three conditions that make it do so.

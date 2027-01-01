@@ -1,79 +1,40 @@
-# Lesson 30 Homework — The Year In Chains
+# Lesson 30 Homework — Quentin at the Apple-Bobbing Stall
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 30 — The Year In Chains · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Quentin is at the apple-bobbing stall at the Fernhill autumn fair.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (2 points)
 
----
+| | Version A | Version B |
+|---|---|---|
+| Moment 1 | Quentin watches the girl in front of him catch an apple with her teeth on her first try. | Quentin watches the girl in front of him try for a whole minute and catch nothing. |
+| Moment 2 (the same in both) | The stall holder says, "Your turn — you've got one minute." | The stall holder says, "Your turn — you've got one minute." |
 
-## 1. Recall *(1 point)*
+What does Quentin expect in version A? In version B? What made the difference?
 
-Write the sentence Lesson 30 ended on, from memory:
+_______________________________________________________________
 
-> "Next year: why you cannot see the loop when it is working."
+_______________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (3 points)
 
-____________________________________________________________
+Lou wrote this trace of Quentin's turn, then audited it.
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the water in the barrel is cold | ? (the story does not say) | the apples will be easy to bite | "Cold water — I'll be quick." |
+| 2 | I'll be quick | an apple bumps his nose and bobs away | ? (the story does not say) | pushing an apple against the side will hold it still | "It bobbed away — push one against the side." |
+| 3 | the stuff before | he pins an apple against the side of the barrel with his chin | ? (the story does not say) | he can bite it now | "Pinned against the side — bite now." |
+| 4 | bite now | he bites the apple and lifts it out | ? (the story does not say) | ? (the story does not say) | "Got it!" |
 
-## 2. The task *(2 points)*
+Lou's audit: "Row 1 is broken, because the apples were not easy to bite."
 
-Compare a Lesson 3 trace with a Lesson 23 trace and write what changed.
+Our class rules: the link test — "(1) Is the Handed on entry specific? (2) Can you find that thing in the Right now of the row above? Two yeses: the row is linked. Any no: the row is broken." Row 1 is not given the link test. A wrong expectation never makes a row broken.
 
-Use material nobody chose for you. Not the example worked through in class.
+(a) Which row is really broken, and why? ______________________________
 
-**Your teacher is looking for:** every student compares an early and a late trace
+(b) Which row is the first break? ______
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(c) Is Lou right about row 1? Why? ______________________________

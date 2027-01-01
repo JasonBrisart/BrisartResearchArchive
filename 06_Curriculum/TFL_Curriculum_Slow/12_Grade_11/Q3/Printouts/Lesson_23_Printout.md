@@ -1,228 +1,67 @@
-# Lesson 23 Student Printout — The Adjudicating Design
+# Lesson 23 Printout — Two Labs Disagree
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two invented studies of the same question.
 
----
+| | Calder Street crossed study (blur 6 rounds) | Ashcombe replication |
+|---|---|---|
+| Stakes (high versus low) | 5 versus 1 point | 2 versus 1 point |
+| Blur level | 6 | 1 |
+| Participants | 24 | 20 |
+| Mean persistence run, high versus low stake | 2.4 versus 1.2 | 1.6 versus 1.5 |
+| Manipulation check (0–10 rating before the card), high versus low | 7.1 versus 2.9 | 4.4 versus 4.1 |
+| Coding | Coders could see the condition | Blind |
 
-## Today's question
+Dr Mensah's draft sentence: *Ashcombe could not replicate the Calder Street stake effect.* True? The whole story?
 
-**The Adjudicating Design: students present a design that distinguishes the four accounts?**
+______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- Method: list the differences → turn each into a candidate explanation → check each against the data → name a resolving observation.
+- **Resolving observation:** an observation that would show which of two candidate explanations of a disagreement between studies is right. If both candidates predict the same outcome, it resolves nothing.
+- Core 4.1: when affective support "increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations." Support must actually increase; ambiguity is held constant within the comparison, at a level the Core does not name.
+- Convention 10 (classroom convention, not a manuscript value): less than 0.5 rounds between two mean persistence runs is "little or no difference".
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+Candidate (1), weak manipulation at Ashcombe. Predicts a small check gap at Ashcombe. Data: Calder Street check gap 4.2; Ashcombe 0.3. Standing and strongly supported. If intensity barely differed, the TFL card itself predicts little or no persistence difference: the Ashcombe study did not test the claim. It does not rule out candidate (2), because Ashcombe also changed the blur.
 
-____________________________________________________________
+Not a resolving observation: rerunning Ashcombe exactly as before with 40 participants. Candidates (1) and (2) both predict little or no gap again.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Practice
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You do not pick the one you like."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Four predictions that genuinely differ.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A presentation answering each rival advocate.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Four predictions differing only in phrasing.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A six-minute presentation facing one question from each rival advocate.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Candidate | What it predicts about the two results | What the supplied data show | Still standing? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| (2) Different ambiguity (blur 6 versus 1) | | | |
+| (3) Chance | | | |
+| (4) Coding (Calder Street unblinded, Ashcombe blind) | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Resolving observation for (1) versus (2):
 
-____________________________________________________________
+If (1) is right, it shows: ______________________________
 
-____________________________________________________________
+If (2) is right, it shows: ______________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own
 
-____________________________________________________________
+Ashcombe reruns at blur 1 with stakes 5 versus 1 point, blind coding. Two possible outcomes:
 
-### My work is complete when
+| | Mean run, high versus low | Manipulation check, high versus low |
+|---|---|---|
+| Outcome X | 2.2 versus 1.3 | 6.9 versus 3.0 |
+| Outcome Y | 1.7 versus 1.6 | 7.0 versus 3.1 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+For each outcome: which candidates does it weaken, which are still standing, and what should be done next?
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: what would make you abandon this."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 23 | Student Printout
+1. Define resolving observation.
+2. Why does "rerun with more participants" not separate candidates (1) and (2)?
+3. A third lab runs blur 6, stakes 5 versus 1, blind coding: 2.3 versus 1.3, check 7.0 versus 3.0. Which candidate for Calder Street's original gap does this most weaken?

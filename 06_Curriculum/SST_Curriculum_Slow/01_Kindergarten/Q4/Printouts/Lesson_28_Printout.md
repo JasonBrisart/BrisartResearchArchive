@@ -1,82 +1,65 @@
-# Lesson 28 Student Printout: Another Setting - Transfer
+# Lesson 28 Printout — Telling a Careful Ending
 
-**01_Kindergarten** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 4** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+> **For the adult.** In the Gather only, read the three ending cards aloud twice; the symbol (sun, moon, star) lets the child choose without reading. After that there are no cards: the child tells each ending in the frame while you scribe, laying each picture on the eye half of the two-halves mat and the blank page on the question half.
 
-## What I think before the lesson
+Classroom convention (careful-ending frame): "The story showed ___. We don't know yet ___."
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+## Two-halves mat (cut one per child)
 
-## Words I need today
+| 👁 The story showed… | ❓ We don't know yet… |
+|---|---|
+| [space for the pictures we can point to] | [space for the blank last page] |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Gather
 
-## Follow-along notes
+[Tavi's bean string: green, white, green, green.] "Momo said Tavi always waters the beans. Always?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: Rosa hanging a bird-feeder on the fence. The page ends.]
 
-## Worked example : we do this together
+| Card | Ending (adult reads) |
+|---|---|
+| ☀ | "Rosa hung the feeder and a bird ate all the seeds." |
+| 🌙 | "Rosa was the kindest gardener." |
+| ⭐ | "Rosa hung the feeder on the fence. We don't know yet if a bird comes." |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Key idea
 
-## Guided practice
+The adult says: "A **careful ending** says only what the story showed, and says 'we don't know yet' for the rest. Two halves — and today we tell them ourselves."
 
+## Worked example — the sunflower seed
 
+| Picture 1 | Picture 2 | Last page |
+|---|---|---|
+| Momo pushing a sunflower seed into the soil | Pip pouring water from the watering can on the same spot | [blank — the page ends] |
 
-### Example one
+Told: "The story showed Momo planting a seed and Pip watering it. We don't know yet if it grows."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — the wheelbarrow (together)
 
-### Example two : this one is different
+| Picture 1 | Picture 2 | Last page |
+|---|---|---|
+| Tavi putting leaves in the wheelbarrow until it is full | Rosa pushing the full wheelbarrow to the Garden gate (Rosa's face drawn plain) | [blank — the page ends] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Gus's extra bits: "…and Rosa tipped the leaves on a big pile." "…and Rosa was tired from pushing." For each: "Can we point to it?"
 
-## My own work
+## On your own — the strawberry (no cards)
 
-Make two setting cards and place a stated expectation beneath each. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Picture 1 | Picture 2 | Last page |
+|---|---|---|
+| Pip picking a strawberry | Pip holding the strawberry out to Momo | [blank — the page ends] |
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The adult says: "The story showed ___. We don't know yet ___." Scribe the child's words: ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+[Picture: Rosa opening the garden gate; Tavi walking through. The page ends.] "What did the story show?" "We don't know yet ___."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Gather choice ____
+> Strawberry — first half ____ second half ____ added anything not shown? ____
+> Left out what was shown (Gus's mistake)? ____
+> Exit ticket: 1 ____ 2 ____

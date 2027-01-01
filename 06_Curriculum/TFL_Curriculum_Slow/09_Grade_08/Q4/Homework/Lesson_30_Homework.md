@@ -1,79 +1,38 @@
-# Lesson 30 Homework — The Year In Limits
+# Lesson 30 Homework — Writing a Limits Notice
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 30 — The Year In Limits · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented Easterby Science Week has printed this leaflet about TFL:
 
-Name: ______________________   Date set: ________   Due: ________
+> (1) ‘TFL shows which brain cells hold our expectations.’
+> (2) ‘TFL can tell teachers which pupils are anxious.’
+> (3) ‘TFL explains how an expectation can come back after an interval.’
+> (4) ‘TFL proves that every thought lasts exactly one window.’
 
----
+Sources you may use:
+- Core 2.3: affective intensity's role is "determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay."
+- Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active."
+- Core 5.4: "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures" and "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols."
+- Neither edition gives a window length.
+- Person rule (course rule): We never apply TFL to a real person — not a student, a family member or a public figure — and never use it to diagnose, explain or treat anyone. Regime words describe records, not people.
 
-## 1. Recall *(1 point)*
+## Task 1 — Keep, cut or rewrite (3 points)
 
-Write the sentence Lesson 30 ended on, from memory:
+For each leaflet line write keep, cut or rewrite, and the source that shows why.
 
-> "Next year: the equations, and why one variable is missing from them."
+(1) ______________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(2) ______________________________________________________________
 
-____________________________________________________________
+(3) ______________________________________________________________
 
-____________________________________________________________
+(4) ______________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 2 — Two lines for a limits notice (2 points)
 
-Write the year's honest limitations list with an example for each.
+Write two lines for a limits notice. Each must name something TFL does not do and tie it to a concrete invented case.
 
-Use material nobody chose for you. Not the example worked through in class.
+1. ______________________________________________________________
 
-**Your teacher is looking for:** every student lists at least four real limitations with examples
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+2. ______________________________________________________________

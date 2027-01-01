@@ -1,82 +1,71 @@
-# Lesson 18 Student Printout: Changing a Guess - Explain
+# Lesson 18 Printout — Guesses in Order
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+> **For the adult.** The child does not read or write. You act the stories; the child places clouds and cards, points and says. Guess keeper rule (classroom convention): "We never throw away a guess. The new guess goes after the old one." Retelling frame: "First ___ guessed ___. Then ___ guessed ___, because ___."
 
-## What I think before the lesson
+## New template — the three-row day strip
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+Like the two-row strip from Lesson 17, with a third row marked with **three suns**.
 
-## Words I need today
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | | | |
+| ☀☀ | | | |
+| ☀☀☀ | | | |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Tavi and Momo
 
-## Follow-along notes
+- **Picture A:** the swing. **Picture B:** the bench. **Picture C:** a kite.
+- Tavi said "I think Momo wants the swing." Momo said "I want the bench." Point to a new guess that uses the story, and say why.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "The **first guess** is the guess before the reveal. A **new guess** is a guess made after it. Both stay on the strip — and the new guess goes after the reveal it used."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Rosa's snack stand, Days 1 and 2
 
-## Guided practice
+- **Pictures:** an apple, a pear (three copies), a banana.
 
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | pink cloud on apple | different ⚪🔺 | eye on pear |
+| ☀☀ | pink cloud on pear | same ⚪⚪ | eye on pear |
 
+"First Rosa guessed an apple. Then she guessed a pear, because Pip picked the pear." Gus's swapped strip (pear first, apple second) tells a story that did not happen.
 
-### Example one
+## Practice — Day 3 (together)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀☀☀ | [pink cloud on pear] | [card] | [eye on banana] |
 
-### Example two : this one is different
+Questions: How many guesses? On which day was the guess the same? Which is the first guess?
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Tavi's boats
 
-## My own work
+- **Pictures:** red boat · yellow boat ×2 · green boat ×2.
+- Told once: "Day 1: Tavi guessed, and then Pip sailed the yellow boat. Day 2: Tavi guessed again, using Day 1, and then Pip sailed the green boat. Day 3: Tavi guessed again, using Day 2, and Pip sailed the green boat." Tavi's three clouds (red, yellow, green boat) are given shuffled.
 
-Draw the first guess, the new clue, and the next guess in order. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Day | Guess | Same or different | What happened |
+|---|---|---|---|
+| ☀ | [green cloud] | [card] | [eye card] |
+| ☀☀ | [green cloud] | [card] | [eye card] |
+| ☀☀☀ | [green cloud] | [card] | [eye card] |
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(a) "Which is Tavi's first guess?" (b) "Why did Tavi guess the yellow boat?" (c) "On which day was Tavi's guess the same?"
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+- **Picture D:** the sandbox. **Picture E:** the swing (twice — one under Day 1's eye card).
+- Told once: "Momo guessed on Day 1, and then Pip played on the swing. On Day 2 Momo guessed again, using Day 1." Two yellow clouds (sandbox, swing) given loose.
+- "Which goes in Day 1?" "First Momo guessed ___. Then she guessed ___, because ___."
 
-## Carry forward
+[Pointing space]
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Boats: row 1 ____ row 2 ____ row 3 ____  (a) ____ (b) ____ (c) ____
+> Kept every guess? ____  Used the reveals to order the clouds? ____
+> Exit ticket: order ____ retelling ____

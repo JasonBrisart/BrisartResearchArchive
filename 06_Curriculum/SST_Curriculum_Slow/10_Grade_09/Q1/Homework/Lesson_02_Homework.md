@@ -1,37 +1,28 @@
-# Lesson 2 Homework: Affective Role Simulation - Explain
+# Lesson 2 Homework — The Affective Simulation Engine
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 1 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+The Pinecroft Folk-Dance Society (invented) has a new caller, Mirelle, who announces each dance and teaches the steps.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+> Before her first evening, Mirelle expects the dancers to laugh if she demonstrates the tricky turn herself, is anxious about her voice carrying, and plans to use the microphone.
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Others' expected response (future) | Own present feeling (now) | Planned action |
+|---|---|---|
+| | | |
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+> Mirelle is delighted with the hall and plans to start with a slow waltz.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Does this sentence state a role simulation? Explain using the three columns.
 
-## 3. Explain it *(1 point)*
+______________________________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (1 point)
 
-## 4. Carry forward *(1 point)*
+Someone writes: *Mirelle's simulation is her anxiety.* What is wrong with this?
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________________________

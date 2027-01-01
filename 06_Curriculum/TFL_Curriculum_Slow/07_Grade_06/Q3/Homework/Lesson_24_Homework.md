@@ -1,79 +1,33 @@
-# Lesson 24 Homework — The Identifiability Review
+# Lesson 24 Homework — Why Identifiability Matters
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 24 — The Identifiability Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two fictional classmates traced the same four windows: Hal, the cook on the *Marigold*, as the ferry approaches the pier. Only the Sim(t) columns are shown; the other columns are the same in both traces.
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | Trace P — Sim(t) | Trace Q — Sim(t) |
+|---|---|---|
+| 1 | the 11:15 crossing will dock at Pier 2 | the docking thing |
+| 2 | the 11:15 crossing will dock at Pier 2 | the docking thing |
+| 3 | the 11:15 crossing will dock at Pier 2 | the docking thing |
+| 4 | the 11:15 crossing will dock at Pier 2 | the docking thing |
 
----
+## Task 1 — Where can persistence be judged? (2 points)
 
-## 1. Recall *(1 point)*
+In which trace can you judge whether the same simulation stayed active? Across which windows, and for how many windows? (Count inclusively.)
 
-Write the sentence Lesson 24 ended on, from memory:
+______________________________________________________________________
 
-> "Next time: what decides whether a simulation survives."
+## Task 2 — Why not in the other? (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Explain why persistence cannot be judged in the other trace. Use the identifiability rule or Core 3.4.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 — Correct a claim (1 point)
 
-Review with ten statements marked valid or invalid Sim(t).
+A classmate writes: *Trace Q shows Hal's expectation persisted for 4 windows, because the entry is the same every time.* Write a corrected sentence.
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the class marks at least eight correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **Persistence Named**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

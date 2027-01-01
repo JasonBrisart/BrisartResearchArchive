@@ -1,79 +1,24 @@
-# Session 24 Homework — Measurement In Your Own Field
+# Session 24 Homework — The Zennor Construct List
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 24 — Measurement In Your Own Field · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A planning group (invented) is preparing a study at Zennor in which participants watch short clips of walkers reaching a fork in a coastal footpath and say which way the signpost will send them. The group has listed five things it would like the study to measure. For each, give:
 
-Name: ______________________   Date set: ________   Due: ________
+- the bin: **measurable with design**, **measurement limit** (a construct the account includes but that current designs cannot yet observe cleanly) or **scope limit** (a topic the Core says it does not explain, Core 5.4, so no measurement can test TFL on it);
+- the manuscript section that places it there, with a short exact quotation where one exists;
+- what it would need (for a measurement limit), how a design would record it (for measurable with design), or why nothing would test TFL on it (for a scope limit).
 
----
+## Task 1 — Classify the Zennor list (10 points: 2 per part)
 
-## 1. Recall *(1 point)*
+Work through the five parts in order; for each, give the bin, the section with a short exact quotation where one exists, and what it would need, how a design would record it, or why nothing would test TFL on it.
 
-Write the sentence Session 24 ended on, from memory:
+(a) The rate at which affective support for a signpost expectation fades, as a number per minute.
 
-> "Every field has this problem. Some handle it better."
+(b) Whether expectations rated high in intensity at encoding recur on more probes than expectations rated low.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(c) Whether a group of walkers who watch the clips together come to share one expectation (collective cognition).
 
-____________________________________________________________
+(d) How a signpost expectation is consolidated into long-term memory over the following months.
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare three measurement practices from their own field against this course's standard.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares three outside practices
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 25 is **The Year In Protocols**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(e) Whether recurrence of the expected route is tied to that content rather than to general arousal after the climb up to the cliff path.

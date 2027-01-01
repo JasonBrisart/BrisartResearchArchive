@@ -1,79 +1,33 @@
-# Session 27 Homework — Final Preparation
+# Session 27 Homework — The Carrick Time Budget
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 27 — Final Preparation · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Carrick study (invented) shows clips of a bowl rolling across a Carrick bowling green; each clip stops before the bowl comes to rest, and the participant says where it will stop. The protocol runs 55 minutes. The green's pavilion is booked for 40 minutes.
 
-Name: ______________________   Date set: ________   Due: ________
+| Block | Minutes | What it does |
+|---|---|---|
+| Instructions | 5 (fixed) | Task explanation and consent wording |
+| Practice | 7 | 7 practice clips to learn the prompt and the 3-second window; no data kept |
+| Encoding | 9 | Target–control clip pairs; sealed expectation and encoding rating for each clip |
+| Probe series | 14 | Probes every 30 seconds — a study convention — during a filler task |
+| Ambiguous trials | 8 | Ambiguous clips: does the choice drift toward the active simulation? |
+| Clear trials | 6 | Clear clips: plain preference for the same response |
+| Contradiction | 6 | 0, 1 or 3 disconfirming cues; next-probe outcome coded Unchanged / Revised / Released |
 
----
+Core 3.4's defining conditions: "bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release." Core 4.6 permits adaptations of "task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings" and does not permit eliminating "fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
 
-## 1. Recall *(1 point)*
+## Task 1 (5 points)
 
-Write the sentence Session 27 ended on, from memory:
+Write a cut table that brings the protocol to 40 minutes or less. For each cut, give the Core 4.6 category, and show that no defining condition loses its only rendering.
 
-> "That is the last useful thing before the final."
+## Task 2 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+The Carrick team proposes two further savings. Rule each, quoting the Core wording that decides it.
 
-____________________________________________________________
+- (a) Drop the contradiction phase entirely.
+- (b) Let participants answer whenever they are ready instead of within the 3-second window.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
-
-Targeted review of each student's two weakest areas.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has worked on two identified weaknesses
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 28 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Name two costs of your Task 1 cuts, each stated as a change to what the study will be able to claim.

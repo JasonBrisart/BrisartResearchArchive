@@ -1,79 +1,35 @@
-# Lesson 20 Homework — Designing The Capstone
+# Lesson 20 Homework — The Locked Plan
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 20 — Designing The Capstone · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 21.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Reread the persistence bullet of Core 4.1: "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
 
-## 1. Recall *(1 point)*
+Copy the phrase that a decision rule turns into "mean persistence run". Then copy the phrase that a plan line such as "the horn is muffled for both groups" carries out.
 
-Write the sentence Lesson 20 ended on, from memory:
+## Team Petrel's foghorn task (invented)
 
-> "The gate is executability."
+Coded participants predict whether a foghorn's next blast will be long or short. The horn is muffled for both groups. A correct prediction earns 1 token or 10 tokens. Seven participants per group.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Plan version 1, dated 5 April:** check C5 (the 10-token group's mean trace at least 2.0 above the 1-token group's); decision rule C6 comparing group **means** (condition met if the 10-token mean run is no more than 1.0 above the 1-token mean; equal counts as met); missing traces excluded (C12); runs of 12 kept.
 
-____________________________________________________________
+**Results, first seen 12 April:** 1-token runs 2, 3, 3, 3, 4, 6, 10. 10-token runs 4, 4, 5, 5, 5, 5, 6. Mean traces 3.1 (1-token) and 6.2 (10-token). No trace missing.
 
-____________________________________________________________
+**Report, dated 16 April**, with three analyses:
+- (A) means compared with a margin of 1.0;
+- (B) medians compared with a margin of 1.0, ‘because medians resist extreme values’;
+- (C) means after removing the 1-token participant with a run of 10, ‘who was clearly not paying attention’.
 
-## 2. The task *(2 points)*
+The report's headline uses (B).
 
-Draft all seven sections and swap for an executability check.
+## Task 2 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Label (A), (B) and (C) confirmatory or exploratory, giving the date reason. Then show, with numbers, which of them give a different verdict from the plan's own rule.
 
-**Your teacher is looking for:** every student receives an executability check with unrunnable lines marked
+## Task 3 (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **The Inference Ceiling**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Carry out the locked analysis and write the confirmatory result using the C7 verdict words exactly, with the numbers. C7 (course tool, not in either edition): **condition met** — counts against the target claim in this test, under these conventions; **condition not met** — the target claim survives this test; **test not entered** — the design did not create the condition the claim is about.

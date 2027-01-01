@@ -1,79 +1,26 @@
-# Lesson 29 Homework — Explaining Right Now
+# Lesson 29 Homework — Lou's Letter
+**Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 4**
-**Follows:** Lesson 29 — Explaining Right Now · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lou is a pen-pal at a school in another town. Lou's class has just heard about moment cards, and Lou wrote this letter to explain them.
 
-Name: ______________________   Date set: ________   Due: ________
+> (a) Line 5 is where you write what the person sees. (b) If two people stand in the same spot they always have the same right now. (c) When a person is very scared, you write "very scared" on line 5 because it's the biggest part.
+>
+> Here is my example. Tess looks out of the window and sees deep snow. She remembers that school shuts when the snow is deep. She expects no school today.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+For each of Lou's sentences (a), (b) and (c): say why it is wrong and write a better sentence.
 
-Write the sentence Lesson 29 ended on, from memory:
+| | That is wrong because | A better sentence |
+|---|---|---|
+| (a) | | |
+| (b) | | |
+| (c) | | |
 
-> "The question is the useful output."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write Tess's line 5 as one combined thing.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Each student explains right now to a buddy and records one question asked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records a question they could not answer
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Reconstructions**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+5 Right now: ______________________________________________

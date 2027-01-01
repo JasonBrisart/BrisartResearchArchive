@@ -1,214 +1,85 @@
-# Lesson 4 Student Printout — Below The Threshold
+# Lesson 4 Printout — Fading Without Reinforcement
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> *Marisol Reyes volunteers at Beacon Hill weather station. Looking west at 12:40 she expects "the cloud bank will reach the station before 15:00". Window 1: E(1) = 9. The record gives nothing else about E(t).* θ = 5 (classroom convention, not a manuscript value).
 
----
+How long is the persistence run? What would you need to know to answer?
 
-## Today's question
+______________________________________________________________________
 
-**Below The Threshold: students name the three outcomes when intensity fails to clear the bar?**
+## Key idea
 
-## What I think before the lesson
+Core 2.5: "Conditions of fading govern how quickly affective support and simulation strength diminish when the loop is not reinforced". Core 3.3 calls it "the pace at which unsupported continuity diminishes across windows". Neither gives a rate.
 
-Answer this **before** your teacher explains anything.
+- **fading rate**: the amount E(t) falls in each window when the simulation is not reinforced (a classroom convention for Core 2.5's "conditions of fading").
+- **reinforced window**: a window in which the record gives E(t) a stated new value instead of applying the fading rate.
 
-My first answer to today's question:
+**Conventions box**
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Two minutes here prevents six years of a predictable error."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A simulation that decayed with nothing replacing it.
-
-| Step | What I write |
+| | Wording |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C2 | The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value) |
+| C3 | A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value) |
+| C4 | With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. (classroom convention, not a manuscript value) |
 
-Why this is a valid example:
+- E(1) is never faded. Fading starts with window 2.
+- A larger fading rate never gives a longer run.
+- "Reinforced" means only that the record states a value. It does **not** mean the simulation was confirmed.
 
-____________________________________________________________
+## Worked example — Marisol, three rates
 
-## Guided practice
+`Sim(t)`: "the cloud bank will reach the station before 15:00". E(1) = 9, θ = 5.
 
-### Example one
+| Fading rate | E(t) while active | Carried out of windows | First window below θ | Run |
+|---|---|---|---|---|
+| 1 | 9, 8, 7, 6, 5, 4 | 1–5 | 6 (E = 4) | 6 |
+| 2 | 9, 7, 5, 3 | 1–3 | 4 (E = 3) | 4 |
+| 3 | 9, 6, 3 | 1–2 | 3 (E = 3) | 3 |
 
-The case: A simulation replaced by a different expectation.
+Not this: *"Rate 2: E(t) = 7, 5, 3, so the run is 2."* Window 1 was faded (it should be 9), and carries were counted instead of active windows.
 
-What was there before: ____________________________________________________________
+## Practice — Marisol with a reinforced window (partly completed)
 
-What happened: ____________________________________________________________
+Rate 2, θ = 5. The record states **E(3) = 8**.
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A simulation described as having vanished entirely.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Classify eight described cases into the three outcomes with justifications.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Window | Rule used | E(t) | Carried out? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | given | 9 | yes |
+| 2 | 9 − 2 | 7 | yes |
+| 3 | **reinforced: stated** | 8 | |
+| 4 | | | |
+| 5 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Run = ______ (without the reinforcement it was 4).
 
-____________________________________________________________
+## On your own — Otto
 
-____________________________________________________________
+Otto Lind on the Gull Island ferry. `Sim(t)`: "the ramp chain will jam on the first pull". E(1) = 8, θ = 5.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Part | Setting | E(t) while active | Run |
+|---|---|---|---|
+| (a) | fading rate 3 | | |
+| (b) | fading rate 3; the record states E(2) = 9 | | |
+| (c) | fading rate 7 | | |
 
-____________________________________________________________
+(d) Is there any fading rate that makes this run 1 window? Explain.
 
-### My work is complete when
+______________________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. E(1) = 7, fading rate 2, θ = 5. Write the E(t) column and the run.
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
+2. Same record, but the record states E(2) = 10. Write the column and the run.
 
-____________________________________________________________
+   ______________________________________________________________________
 
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Three things happen, and vanishing is not one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 4 | Student Printout
+3. True or false: *in a reinforced window we subtract the fading rate from the stated value.* ________

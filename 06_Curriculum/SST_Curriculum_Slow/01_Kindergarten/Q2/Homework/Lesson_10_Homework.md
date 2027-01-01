@@ -1,37 +1,16 @@
-# Lesson 10 Homework: Two Different Guesses - Explain
+# Lesson 10 Home Play — Two Colour Clouds
 
-**01_Kindergarten** · Quarter 2 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Spoon (the wooden-spoon puppet), two paper clouds in two colours (say red for Sam, green for Spoon), two small toys (a toy car and a toy block), a cushion.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Hide one toy behind the cushion while the child looks away.
+2. Sam says: "I think the car is behind the cushion." The child puts Sam's red cloud on the car.
+3. Spoon says: "I think the block is behind the cushion." The child puts Spoon's green cloud on the block.
+4. Put the puppets away. Point to a cloud: "Whose guess is this?"
+5. Lift the cushion. "Whose guess was the same as what was there?"
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: **whose guess** means which character said the guess. Each character's cloud has its own colour, and the cloud goes on what that character said.

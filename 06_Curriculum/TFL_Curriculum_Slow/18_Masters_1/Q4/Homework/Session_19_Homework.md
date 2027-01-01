@@ -1,79 +1,35 @@
-# Session 19 Homework — What This Design Cannot See
+# Session 19 Homework — Replicating the Weir Gauge Study
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 19 — What This Design Cannot See · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-19 (a study team's original study, WG-O19; invented).** Weir Gauge Task: a gauge board stands below a weir; the water surges; the participant predicts which of three painted bands (green, white, red) the next surge will reach.
 
-Name: ______________________   Date set: ________   Due: ________
+- 36 participants; stakes 1 or 10 points for a correct prediction, varied within person.
+- One fixed medium **mist** level over the weir on every prediction trial (the ambiguity).
+- The surge clip runs for **3 seconds**, then the participant types a **sealed prediction**. *The 3-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.*
+- *Probes every 15 seconds — a study convention*, coded M / P / N by blind coders with the **lenient** partial-match rule; a persistence run of **2 or more** counts as persistent (study convention).
+- A **heart-rate index** is compared between stakes levels.
+- Each gauge recording is used **once**.
+- On a quarter of trials a **contradiction view** (a second camera) shows the surge reaching a different band.
+- **Result:** persistence runs longer at 10 points, dz = .39 (95% CI [.05, .73]).
 
----
+Use the replication classification rule from Session 19 (list changes → non-permitted check → permitted check → direct or conceptual) and Core 4.6's two lists.
 
-## 1. Recall *(1 point)*
+## Task 1 — Five proposals (5 points)
 
-Write the sentence Session 19 ended on, from memory:
+Classify each proposal as **direct**, **conceptual (framework-preserving)** or **not a TFL test**, and name the step and the Core 4.6 item or category that decides it.
 
-> "Naming what you cannot see makes the rest interpretable."
+- **A.** Probes every 30 seconds instead of 15, to reduce interruptions. Everything else as WG-O19.
+- **B.** A second site runs WG-O19 with every prompt played from an audio recording instead of being read aloud by the experimenter. Everything else identical.
+- **C.** To make high stakes feel 'more like a real flood watch', the mist is on for every 10-point trial and the view is clear on every 1-point trial. Everything else as WG-O19.
+- **D.** The bands are relabelled 1, 2 and 3 (lowest to highest) in the instructions, the response keys and the codebook. Everything else identical.
+- **E.** The recordings are replaced by a software animation of the gauge that follows the same surge schedule. Everything else as WG-O19.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — A label that does not fit (3 points)
 
-____________________________________________________________
+A third team writes: 'Our study is a direct replication of WG-O19. The only change is that a run of 3 or more, not 2 or more, counts as persistent.' Explain why the label is wrong, say whether the study still tests TFL, and say what a reader may and may not conclude if its estimate is much smaller than WG-O19's.
 
-____________________________________________________________
+## Task 3 — Repair (2 points)
 
-## 2. The task *(2 points)*
-
-List three blind spots and one conclusion not licensed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a conclusion they cannot draw
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 20 is **The Design Portfolio**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite proposal C so that it becomes framework-preserving while still serving its team's aim. Say which item on Core 4.6's second list your repair restores.

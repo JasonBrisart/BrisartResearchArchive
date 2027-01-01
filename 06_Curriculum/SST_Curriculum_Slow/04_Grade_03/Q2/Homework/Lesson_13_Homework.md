@@ -1,37 +1,27 @@
-# Lesson 13 Homework: A Role Is Not the Whole Person - Audit
+# Lesson 13 Homework — Poppy's Bake-Off Cards
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Next expectation**: the expectation the character says before the next try. **Changed**: it is different from the one before. **Stayed the same**: it is the same.
 
-## 1. Recall *(1 point)*
+Poppy the pig enters the village bake-off every month with a cherry tart. Mrs Sorrel the sheep is the judge. Before each bake-off Poppy writes a card about when Mrs Sorrel will taste her tart.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Changed or stayed the same? (3 points)
 
-## 2. The task *(2 points)*
+The marks are filled in for you. Write **changed** or **stayed the same** for each next card (1 point each).
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+| Bake-off | Poppy's card | Record | Mark | Next card | Changed or stayed the same? |
+|---|---|---|---|---|---|
+| 1 | "Mrs Sorrel will taste my cherry tart first." | "Mrs Sorrel tasted the plum cake first." | ✗ | "Mrs Sorrel will taste my cherry tart second." | |
+| 2 | "Mrs Sorrel will taste my cherry tart second." | "Mrs Sorrel tasted the cherry tart second." | ✓ | "Mrs Sorrel will taste my cherry tart second." | |
+| 3 | "Mrs Sorrel will taste my cherry tart second." | "Mrs Sorrel tasted the cherry tart last." | ✗ | "Mrs Sorrel will taste my cherry tart second." | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Is staying the same wrong? (2 points)
 
-## 3. Explain it *(1 point)*
+After Bake-off 3, Poppy kept the same card. Is that wrong? Answer (1 point) and say why (1 point).
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+____________________________________________________________________
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________________________________

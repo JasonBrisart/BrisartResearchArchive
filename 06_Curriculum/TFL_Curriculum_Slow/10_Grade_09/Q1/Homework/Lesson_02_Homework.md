@@ -1,79 +1,48 @@
-# Lesson 2 Homework — Reading The Relation
+# Lesson 2 Homework — The Missing Argument
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 2 — Reading The Relation · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**Setting (invented).** Petra, an invented student, has written a revision sheet on the Harbour Town fish-quay case (Wren listening for the auction bell). Check her work against the Core.
 
----
+## Task 1 (1 point)
 
-## 1. Recall *(1 point)*
+Three relations appear on Petra's sheet. For each, list its arguments and say whether it matches Core 2.5. For any that does not, name exactly what is wrong.
 
-Write the sentence Lesson 2 ended on, from memory:
+| | Relation | Arguments | Matches Core 2.5? What is wrong? |
+|---|---|---|---|
+| (a) | `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` | | |
+| (b) | `F(t) = Integration[Input(t), Minfo(t), Sim(t), E(t)]` | | |
+| (c) | `F(t) = Integration[Input(t), Sim(t)]` | | |
 
-> "The integrated state is the weighted combination of input, memory, and simulation."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Petra's two notes. For each, say faithful or not faithful, and support your verdict with a Core section (quote the words if you can).
 
-____________________________________________________________
+P1. *E(t) decides how much each input counts in F(t).*
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+P2. *If E(t) is high, Sim(t) is more likely to be carried into the next cycle.*
 
-Write the relation from memory and produce three translations of increasing precision.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (2 points)
 
-**Your teacher is looking for:** every student reads it aloud as a sentence without the board
+Petra writes: *"The Core 2.1 second table says affect is part of integration, so the course should put E(t) in the bracket."*
 
-____________________________________________________________
+Write a paragraph of four to six sentences for Petra's revision sheet that:
 
-____________________________________________________________
+1. reports what the second Core 2.1 table says, and what at least one other passage says, each with its section;
+2. states the relation the course uses;
+3. gives one reason from the Core for that choice;
+4. says what Petra gets right, so that the paragraph is fair to her.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 3. Explain it *(1 point)*
+______________________________________________________________________
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **Weights And Behaviour**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

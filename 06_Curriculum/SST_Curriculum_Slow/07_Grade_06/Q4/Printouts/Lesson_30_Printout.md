@@ -1,83 +1,86 @@
-# Lesson 30 Student Printout: What Remains Unknown? - Repair
+# Lesson 30 Printout — From Overclaim to Bounded Claim
 
-**07_Grade_06** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **45 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When is a loop incomplete?
+## Opening problem
 
-## What I think before the lesson
+*Our class ledgers prove that robots can read people's feelings.*
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+Underline the words that go beyond our records. What do our records actually show?
 
-## Words I need today
+______________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+**Overclaim:** a statement that says more than its records or sources support.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The limits SST gives itself:
+- "it has not yet been validated through direct neural tracing studies" (SST 5.1)
+- "Identity simulations unfold rapidly, often below conscious awareness." (SST 5.2)
+- "it does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3)
+- "Current SST formulations are based on predominantly Western psychological models and affective assumptions." (SST 5.6)
 
-## Worked example : we do this together
+Class rule: SST and our ledgers are never used to work out what a real person feels.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Three checks: (1) What exactly does the sentence claim? (2) Which record or section speaks to it? (3) Rewrite to say only what that supports, and name it.
 
-## Guided practice
+Watch out: the opposite of an overclaim is usually another overclaim. A rewrite that cites a section says no more than that section's words: 5.1 is about "direct neural tracing studies"; 5.3 is about predicting responses "in a universal way".
 
+## Worked example
 
+**Fully worked — sentence 1:** *Science has proved SST.*
 
-### Example one
+| Check | Answer |
+|---|---|
+| 1. What does it claim? | that tests have shown SST works |
+| 2. What speaks to it? | SST 5.1: "it has not yet been validated through direct neural tracing studies"; no test result is reported in the manuscript |
+| 3. Bounded rewrite | *SST is a proposal; its own manuscript says it "has not yet been validated through direct neural tracing studies" (SST 5.1).* |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Not a fix: *Science has proved SST wrong.* (No source says that either.)
 
-### Example two : this one is different
+**Partly completed — sentence 2:** *SST can tell what any audience will feel.*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Check | Answer |
+|---|---|
+| 1. What does it claim? | ______________________ |
+| 2. What speaks to it? | SST 5.3: "______________________" |
+| 3. Bounded rewrite | ______________________ |
 
-## My own work
+## Practice
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> **Robots and People Sync Up!**
+> (1) Science has proved SST. (2) SST can tell what any audience will feel. (3) SST works the same way in every country. (4) Mesa's ledger shows visitors' brains syncing with the robot. (5) Readers can use SST to work out what their friends really feel. (6) Everyone knows when their own simulation has gone wrong, so just ask them.
 
-### My work is complete when
+**Sentence 4**
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Check | Answer |
+|---|---|
+| 1. What does it claim? | |
+| 2. What speaks to it? (a lesson record) | |
+| 3. Bounded rewrite | |
 
-## Compare with a partner
+Frame: *[What the record or source shows], so [what that does and does not allow us to say] (section).*
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## On your own
 
-## What my work showed
+Rewrite sentences 3, 5 and 6.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Sentence | What it claims | What limits it (section or rule) | Bounded rewrite |
+|---|---|---|---|
+| 3 | | | |
+| 5 | | | |
+| 6 | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Rewrite each as a bounded claim and name what limits it.
 
-## Carry forward
+1. *SST explains how every person's identity forms.*
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
+2. *Tilde's eight matches prove SST.*
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

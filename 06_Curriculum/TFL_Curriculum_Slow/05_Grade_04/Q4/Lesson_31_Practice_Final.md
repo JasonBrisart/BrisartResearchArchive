@@ -1,600 +1,185 @@
 # Lesson 31 — Practice Final
-
 **Grade 4** · Carry Forward · **Quarter 4** · **40 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Practice Final: students rehearse the final under conditions? |
-| **Core concept** | The practice final locates gaps while there is time to close them. |
-| **Student outcome** | Students rehearse the final under conditions. |
-| **Previous lesson** | Lesson 30 — The Year In Chains |
-| **Next lesson** | Lesson 32 — Final Assessment |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten to fifteen minutes |
-| **Student printout** | `Printouts/Lesson_31_Printout.md` |
-| **Homework** | `Homework/Lesson_31_Homework.md` |
+| **Question** | Where are the gaps before the final? |
+| **By the end** | Pupils sit a 15-point practice paper in 15 minutes, mark items 1–2 themselves against printed element tables and items 3–4 against the teacher's tables, name the item where they lost most points and the Student_Activities routine that matches it, and know exactly how the final will run (date, four timed sections, what to bring, how answers are marked). |
+| **Source** | Teacher background: all year — Core 2.1 Core Variables; Core 2.2 Loop Structure; Core 4.6 Scope of Empirical Specification. |
+| **Before** | [Lesson 30 — Review Stations](Lesson_30_Review_Stations.md) (the Quarter 4 test came between, in its own period) |
+| **After** | [Lesson 32 — Final Assessment](Lesson_32_Final_Assessment.md) |
+| **Student material** | [Printout](Printouts/Lesson_31_Printout.md) · [Homework](Homework/Lesson_31_Homework.md) |
+| **Materials** | The printout in two parts: the practice paper (pages 1–2, with the opening card and the final-setup box) and the self-marking sheet for items 1–2 (page 3, printed separately and handed out at minute 15 of the Workshop); a second-colour pen per pupil; the element tables for items 3–4 below, displayed; a timer visible to the class; the sample item for the final written on the board before the lesson, covered |
+| **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The practice final locates gaps while there is time to close them. Self-marking turns the score into a review list.
+The final (Lesson 32) is 50 points in one 40-minute period: four sections, A to D, timed by the teacher, with 3 minutes at the end to check. The practice paper today is 15 points in 15 minutes, a minute a point. The final is a little faster overall (50 points in 37 minutes of working time, about three-quarters of a minute a point), because several of its items are quick sorts or single cells worth a point each, and its cases are short; the practice paper samples the slower kinds of item (a twin story, a wrong-versus-broken check, an audit and repair, a bounded statement) so that pupils feel the pace where it bites.
 
-**Why students need it now.** This grade owns one idea: carry-forward. The hardest idea in the primary years.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+All four practice items are on cases used nowhere else this year (Jem, Sky, Odette). The trace authors are Dev, a fictional pupil whose traces the class has met in lessons.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that the loop starts over each time. That belief is corrected here and nowhere else in the
-quarter.
+What the lesson is for: not a score, but a list. Each pupil leaves knowing which item cost most points and which routine in Student_Activities (Reteaching.md, the named routine) to use before Lesson 32. The practice paper is not recorded.
 
-**Where it sits in the curve.** Multi-step written explanation. Reasoning shown at each step, not implied. A trace must demonstrate inheritance across several moments.
+Marking rules match the final: element-by-element points; "?" earns full credit wherever the story is silent; no points for agreeing with TFL or for an expectation coming true; a well-argued answer that disagrees can earn full marks if it uses the story.
 
-**What depends on it.** Lesson 32 — Final Assessment — opens by assuming this lesson's closing sentence is already held.
+**The misunderstanding this lesson exists to prevent:** "Writing more gets more marks." The element tables show that each point is for one specific element; a long answer that misses the element gets nothing for its length.
 
-## Teacher concept guide
+## Opening Problem (5 minutes)
 
-### Plain-language explanation
+On the printout, an opening card (not part of the practice paper):
 
-The practice final locates gaps while there is time to close them. Self-marking turns the score into a review list.
+> Item: "Row 3's Handed on is 'the thing from before'. Is row 3 linked or broken? Give the reason." *(2 points)*
+>
+> Answer A: "Broken."
+> Answer B: "I think row 3 is probably broken because when you look at the Handed on column it doesn't look right and you have to be careful with Handed on entries because they have to be good."
+> Answer C: "Broken: 'the thing from before' is generic."
 
-### How this is stated at this grade
+Ask: "Each answer is out of 2. Score them." (2 minutes in pairs.)
 
-Multi-step written explanation. Reasoning shown at each step, not implied. A trace must demonstrate inheritance across several moments.
+Expected: A = 1 (the right decision, no reason); B = 1 (the right decision; "doesn't look right" is not a reason from our rules); C = 2 (decision and the reason, "generic", in one line).
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-All variable names, persistence threshold, integration.
+- A pair who gives B the most: "Which words in B are the reason? Underline them." (None name the rule.)
+- A pair who gives A zero: "Was 'broken' right?" Yes: one element earned.
 
-### Why the concept matters
+## Mini-Lesson (9 minutes)
 
-The whole grade rests on carry-forward. The hardest idea in the primary years. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Script (4 minutes): "Three habits for the practice paper and the final. One: a minute a point. A 3-point item should take about three minutes; if you are stuck, write what you can and move on. Two: for any trace item, put your finger on the row above before you write a Handed on. Three: '?' is honest and earns full credit wherever the story is silent; an invented entry earns nothing."
 
-### Two concrete examples
+### Worked example
 
-1. A student identifying the backward extension as their weak point.
-2. A student finding their inheritance entries are still generic.
+Model one item from the start to the mark, on the board:
 
-### One non-example
+> "A Handed on entry is 'still worried'. Specific or generic? *(1 point)*"
 
-Treating the practice score as the grade.
+1. Find the rule: the specific test on the rules card.
+2. Apply it: a feeling word alone names nothing you could point to in the row above.
+3. Write the answer with its reason in one line: "Generic: a feeling word alone."
+4. Mark it against the element table: | Generic with the reason | 1 |. Full marks in eleven words.
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Non-example
 
-### What this activity is intended to show
+A pupil writes: "It depends what she was worried about — she might have been worried about the dog, or the rain, or the bus, so it could be specific if you know." This is thoughtful but answers a different question. The item asks about the entry as written, "still worried", and the rule decides it: generic. Show how the extra sentences cost time without earning the point.
 
-Where each student is weakest.
+Then (1 minute): hand out the practice paper face down. "When I say start, you have 15 minutes. Pencil only."
 
-### What this activity does not establish
+## Workshop (17 minutes)
 
-The final grade.
+### Guided practice
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Minutes 0–15: the practice paper (printout pages 1–2), sat in silence. Call the time at 5, 10 and 13 minutes. The teacher's role during the paper: no help on content; read a word aloud for a pupil who asks.
 
-### Scope boundary for this lesson
+Practice paper, with answers for the teacher:
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+**Item 1 — Jem (twin story) (3 points).** Jem's class is lined up at the classroom door, ready for PE. Version A, moment 1: the teacher says, "The fire drill is at 10:00 — when the bell rings, we walk out to the playground." Version B, moment 1: the teacher says, "The caretaker is testing the fire bell at 10:00 — when it rings, we stay right here." Moment 2 (the same in both): at 10:00 the fire bell rings.
 
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Element | Points |
 |---|---|
-| The practice final locates gaps while there is time to close them. | Framework-derived, appropriate at this grade |
-| Where each student is weakest. | What this specific activity can show |
-| The final grade. | Explicitly outside what this activity establishes |
+| A: Jem expects to walk out to the playground (the drill is starting) | 1 |
+| B: Jem expects to stay where he is (it is only a test of the bell) | 1 |
+| The difference is what the teacher said in moment 1 (not the bell, which is the same in both) | 1 |
 
-## What students should already know
+**Item 2 — Sky (wrong vs broken) (3 points).** Dev's trace of Sky on the Fernhill park swings:
 
-**Prerequisite.** The content of Lesson 30 — The Year In Chains — specifically: students review the year using their own traces.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the left chain of her swing squeaks every time she swings back | ? (the story does not say) | ? (the story does not say) | "The left chain squeaks every swing." |
+| 2 | the left chain squeaks | a park worker walks over carrying an oil can | ? (the story does not say) | the worker will oil the left chain | "He's got an oil can — he'll oil my squeaky chain." |
+| 3 | what happened before | the worker walks past the swings and oils the gate hinge | ? (the story does not say) | the chain will keep squeaking | "He oiled the gate, not the swing — the squeak will go on." |
+| 4 | the squeak will go on | the left chain squeaks on the next swing back | ? (the story does not say) | ? (the story does not say) | "Still squeaking, like I thought." |
 
-**How it was taught.** Through the activity: compare a Lesson 3 trace with a Lesson 23 trace and write what changed
-
-**Quick check.** Ask for the closing sentence of Lesson 30. An adequate response carries the idea in any wording.
-
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 30: compare a Lesson 3 trace with a Lesson 23 trace and write what changed, in miniature, using one example only. Then ask for the sentence again.
-
-## Vocabulary and notation
-
-### carry forward
-
-| | |
+| Element | Points |
 |---|---|
-| **Teacher definition** | the moment you just had becomes the start of the next. |
-| **Student wording** | The moment you just had becomes the start of the next. |
-| **Correct example** | A student identifying the backward extension as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the moment you just had becomes the start of the next." |
+| Wrong row: row 2 (expected the worker to oil the chain; row 3 shows he oiled the gate) | 1 |
+| Broken row: row 3 | 1 |
+| Reason: "what happened before" is generic | 1 |
 
-### inherit
+Accept "row 2 is wrong and linked" for the first point; "row 3 is broken and right" for the second.
 
-| | |
+**Item 3 — Odette (audit and repair) (6 points).** Story: *At 5:20 Odette looks at her watch. She is walking to the post box on the corner of the market square with a letter, and she remembers that the box's plate says "Last collection 5:30". She hurries. She reaches the box at 5:27. A red post van pulls up beside it. The driver unlocks the box and empties every letter into his sack. Odette holds out her letter to the driver. He takes it and drops it into his sack.*
+
+Dev's trace:
+
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | her watch says 5:20 | the box's plate: "Last collection 5:30" | she must hurry to get there by 5:30 | "5:20, and the last collection is 5:30 — hurry." |
+| 2 | stuff from before | she reaches the box at 5:27 | ? (the story does not say) | she will post the letter before the van comes | "5:27 — I'm in time to post it." |
+| 3 | 5:27 | a red post van pulls up beside the box | ? (the story does not say) | the driver will empty the box | "The van's here at 5:27 — the driver will empty the box." |
+| 4 | the box has been emptied | Odette holds out her letter to the driver | ? (the story does not say) | the driver will take it | "The box is empty — I'll hand my letter to the driver." |
+| 5 | hand my letter to the driver | he takes it and drops it into his sack | ? (the story does not say) | ? (the story does not say) | "It's in his sack — posted." |
+
+Tasks: (a) mark each broken row with its reason; (b) repair each broken row with the repair rule.
+
+| Element | Points |
 |---|---|
-| **Teacher definition** | what the new moment receives from the one before it. |
-| **Student wording** | What the new moment receives from the one before it. |
-| **Correct example** | A student identifying the backward extension as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for what the new moment receives from the one before it." |
+| Row 2 marked broken | 1 |
+| Reason: generic | 1 |
+| Row 4 marked broken | 1 |
+| Reason: not in the row above ("the box has been emptied" is not in row 3's Right now) | 1 |
+| Row 2 repaired by naming with a specific thing from row 1's Right now: "5:20", "last collection 5:30" or "hurry" | 1 |
+| Row 4 repaired by inserting row 3b, because the story has the moment: Notices "the driver unlocks the box and empties every letter into his sack", with a Right now that holds "the box has been emptied" (or equivalent); row 4's entry kept | 1 |
 
-### chain
+No other row is broken. A pupil who also marks a linked row broken (for example row 3, "because the van came") keeps the points earned above; take the error to Discussion. Row 2's expectation ("before the van comes") was wrong (the van arrived while she was there): not a break. If a pupil repairs row 4 by naming ("the driver will empty the box"), the repair passes the link test but breaks the repair rule (the story has the moment): 0 for the last element.
 
-| | |
+**Item 4 — bounded statement about Dev's Odette trace (3 points).**
+
+| Element | Points |
 |---|---|
-| **Teacher definition** | a run of moments each beginning from the one before. |
-| **Student wording** | A run of moments each beginning from the one before. |
-| **Correct example** | A student identifying the backward extension as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for a run of moments each beginning from the one before." |
+| "The trace shows…" with something specific the trace really shows (for example: row 5 started from "hand my letter to the driver"; Odette expected the driver to empty the box) | 1 |
+| "It does not show…" naming one of: what goes on inside a real person's head; that TFL is right; how long a moment lasts | 1 |
+| A reason: Odette is a story character / the trace was written from a story, so it cannot show that | 1 |
 
+### Independent application
 
-Do not introduce terminology from later grades. All variable names, persistence threshold, integration.
+Minutes 15–17: hand out the self-marking sheet (printout page 3) with the element tables for items 1 and 2. Pupils mark their own items 1–2 in the second colour, element by element, and write the score in the margin. Circulate and check three or four papers for honest marking.
 
-## Materials and preparation
+## Discussion (6 minutes)
 
-**Teacher materials.** Notebooks; Chart paper; One small object to pass; Printed trace tables; Index cards.
+Display the element tables for items 3 and 4 (2 minutes): pupils mark their own items 3–4 in the second colour. Then:
 
-**Student materials.** One copy of `Printouts/Lesson_31_Printout.md` per student.
+1. "In item 3, some people repaired row 4 by writing 'the driver will empty the box' from row 3. Why does that lose the point?"
+   *Expected reasoning:* The entry "the box has been emptied" names something that is not in row 3, and the story describes the moment it happened (the driver unlocks the box and empties it). The repair rule says: if the story has the moment, insert it and keep the entry.
+   *Common wrong answer:* "It passes the link test, so it should be fine."
+   *Response:* "Passing the link test is the goal of every repair. The repair rule says *which* repair. Which question does the rule ask first?" ("Is it in the row above? If not, does the story have the moment?")
+2. "In item 4, an answer said: 'The trace shows Odette posted her letter. It does not show anything else.' What is it missing?"
+   *Expected reasoning:* The "does not show" half must name something a trace of a story character cannot show (inside a real head, that TFL is right, how long a moment lasts) and say why. "Anything else" names nothing.
+   *Common wrong answer:* "It's fine; it has both halves."
+   *Response:* "Both halves are there, but is the second half *specific*? Use the same test as for Handed on: could you point to it?"
 
-**Prior student data required.** Work produced in Lesson 30, kept in the student's folder.
+Last minute: each pupil writes at the bottom of page 2 the item where they lost most points and the routine from the table on the printout (item 1: Reteaching, "Twin cards"; item 2: "Two stamps"; item 3: "Point to it" for a generic entry, or the Quarter 2 practice set, "The Fernhill Post Office", for audits; item 4: "Shows / does not show cards"). This is about their practice paper, not about them, and it is not collected.
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+## Exit and Close (3 minutes)
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+**Final setup** (2 minutes; the same information is in the box on page 2 of the printout).
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+- When and where: Lesson 32, in this room, the whole period. The paper will be face down on your desk when you come in.
+- Four sections, called by the teacher. Section A: 5 minutes, items 1–2, 6 points. Section B: 8 minutes, items 3–5, 10 points. Section C: 15 minutes, items 6–8, 22 points (the trace item is here). Section D: 9 minutes, items 9–11, 12 points. Then 3 minutes to check. You may go on to the next section early if you finish.
+- Every class rule an item needs is printed on the paper, at the start of its section.
+- Bring: two pencils, an eraser, a ruler. Nothing else.
+- Uncover the sample item on the board and read it with the class (below). It is not on the final.
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+**Exit ticket** (the sample item and one setup question).
 
-## Student printout
+1. Sample item: "A Handed on entry is 'the last bit'. Specific or generic? Give the reason."
+2. Which section of the final has the trace item, and how long does it get?
 
-**File.** `Printouts/Lesson_31_Printout.md`
+**Answers**
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+1. Generic: "the last bit" names nothing in particular you could point to in the row above. (An answer of "specific, because it's about the last moment" is the non-example: the last moment is not one particular thing.)
+2. Section C, 15 minutes.
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+Close: "Next lesson the paper gets the whole period. Tonight, do the homework task that matches the routine you wrote down."
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+## Support and extension
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+- **Access arrangements** agreed for the final are used today too, so pupils practise with them: a reader reads the cases aloud (never the answers); pupils with extra time get 19 minutes for the paper (15 × 1.25 = 18.75, rounded up) and do the self-marking after the lesson.
+- **Support for item 3:** pupils who freeze on the audit use the four steps from Lesson 19 and station 3 of Lesson 30: first a finger on each Handed on and on the row above (link test only, marking each ✗), then the repair rule card for the first ✗, then a recheck below it.
+- **Extension:** pupils who finish early write a twin version of item 1 in which version B gives the *same* expectation as version A for a different reason (for example: "There is no drill today, but the bell means walk out whenever it rings"), and say whether item 1's element table would still work.
 
-**Collected.** Yes, at the end of the session.
+## Homework notes
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
+Homework: [Lesson 31 Homework](Homework/Lesson_31_Homework.md) — Marisol at the Fernhill bus depot: one task per practice item, on new cases; pupils spend longest on the task that matches the routine they wrote down. 5 points.
 
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next year: why you cannot see the loop when it is working."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: same as the real one."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Where each student is weakest.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The practice final locates gaps while there is time to close them. You just saw that when say: same as the real one.
-> Last time we said: Next year: why you cannot see the loop when it is working. This is the next part of that.
-> It matters because nothing starts from zero. Each moment begins with what the last one handed it"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** carry forward, inherit, chain.
-
-**What students must not infer.** The final grade.
-
-### 4. Worked example
-
-**The example.** A student identifying the backward extension as their weak point.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student identifying the backward extension as their weak point. — which demonstrates where each student is weakest.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The final grade.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student finding their inheritance entries are still generic. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Treating the practice score as the grade. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A full practice final, self-marked.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Where each student is weakest.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "The loop starts over each time" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The practice final locates gaps while there is time to close them`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Nothing starts from zero.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Now you know what to review."
-
-**Why this sentence matters.** It is the opening question of Lesson 32, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "The loop starts over each time"
-
-**What the student says or does.** The loop starts over each time — usually while otherwise engaging well.
-
-**Why it is understandable.** Cycles are usually taught as resets.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** The purple elephant demonstration, then the passing chain.
-
-**Say this.** "Nothing starts from zero."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Carrying forward means remembering on purpose"
-
-**What the student says or does.** Carrying forward means remembering on purpose — usually while otherwise engaging well.
-
-**Why it is understandable.** The chain activity is deliberate, so students generalise the effort.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Contrast the effortful chain with the automatic version.
-
-**Say this.** "Normally it happens without you doing anything."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A trace is four good descriptions in a row"
-
-**What the student says or does.** A trace is four good descriptions in a row — usually while otherwise engaging well.
-
-**Why it is understandable.** Each moment is well written, so the work looks complete.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Cover every column but the inheritance one and ask what remains.
-
-**Say this.** "The inheritance is the trace."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Use the physical object chain rather than written traces.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for the longest honest chain, with the point where it fades marked.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: All variable names, persistence threshold, integration.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_31_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 30 — The Year In Chains |
-| **Leads to** | Lesson 32 — Final Assessment |
-
-**Transition in.** Lesson 30 established students review the year using their own traces. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students rehearse the final under conditions. Lesson 32 assumes it and builds students demonstrate the year's outcomes.
+- **Task 1 (1 point):** version A (screen: "Route 9: driver change at 8:30"): Marisol expects a new driver to get on and the bus to go out again; version B (screen: "Route 9: bus out of service"): she expects the bus to stay in the depot. Both expectations, each tied to the screen in moment 1: 1.
+- **Task 2 (1 point):** wrong row: row 2 (expected the 9:00 to be late; it left at 9:00); broken row: row 3 ("what happened" is generic). Both needed for the point.
+- **Task 3 (2 points):** row 3 broken because "the brush stopped with a clunk" is not in row 2's Right now (1); repair by inserting row 2b, because the story has the moment: Notices "one brush stops with a clunk", Right now holding "the brush has stopped with a clunk"; row 3's entry kept (1).
+- **Task 4 (1 point):** a bounded statement with both halves: something specific the bus-wash trace shows, and one thing it does not show (inside a real person's head; that TFL is right; how long a moment lasts) (1).

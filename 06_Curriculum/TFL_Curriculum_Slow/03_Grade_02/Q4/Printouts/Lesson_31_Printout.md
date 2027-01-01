@@ -1,214 +1,92 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** "Next lesson is our final. You sit behind your own folder. I read every item twice. You can hold up your read-again card. Nobody says an answer out loud. The paper has four parts: A, B, C and D. Items marked *Conference* are asked later, just you and me at the conference table."
 
-## Today's question
+**Child does:** If an item says "circle one", how many do you circle? ______ If the story does not tell you, what do you write? ______
 
-**Practice Final: students rehearse the final under conditions?**
+## Key idea
 
-## What I think before the lesson
+Listen for the **doing word**: circle, tick, ring, write the letter, finish.
 
-Answer this **before** your teacher explains anything.
+Use the class rule the item needs. If you need it again, hold up your card.
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+**Sample item** (2 points, not scored).
 
-____________________________________________________________
+**Adult reads:** "Here is Dot's row from a chart. Ring the box with the fault. Then circle what kind of fault it is."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Dot** | the bus is not at the stop | the bus came late on Monday | "The bus will be late." | **(ringed)** Dot is sure the bus is late |
 
-Why:
+Kind: &nbsp; wrong column &nbsp; · &nbsp; made up &nbsp; · &nbsp; **(circled)** cannot be pointed at
 
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next year: all of this fits into one single moment."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student identifies the evidence column as their weak point.
-
-| Step | What I write |
+| Element | Points |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Ring on Dot's Evidence box | 1 |
+| Circles "cannot be pointed at" | 1 |
 
-Why this is a valid example:
+## Practice
 
-____________________________________________________________
+**Practice paper — not scored. 9 minutes. 10 points.** Folder screens up.
 
-## Guided practice
+> **Picture card — The Garden Gate.** A tall green gate in a brick wall, shut. On the left, Gus (a boy with a red cap). On the right, Lily (a girl with a yellow coat). Behind the wall, the top of an apple tree.
 
-### Example one
+**1.** *(3 points)*
+**Adult reads:** "Gus and Lily both see that the garden gate is shut. Gus remembers the gardener opens it every Saturday at 10. Gus thinks, 'The gate will open soon.' Lily remembers the gate was locked all last week. Lily thinks, 'The gate will stay shut.'"
+**Child does:**
+a. ______ expects ______________, but ______ expects ______________. (2)
+b. Circle the cause: different clue · different usually idea · different memory (1)
 
-The case: A student finds they cannot name causes reliably.
+**2.** *(2 points)*
+**Adult reads:** "Here is a claim: 'Lily expected the gate to stay shut.' Circle passes or does not pass for each."
+a. In the picture, Lily walks round to the side path. — passes · does not pass
+b. Lily is very sure. — passes · does not pass
 
-What was there before: ____________________________________________________________
+**3.** *(3 points)*
+**Adult reads:** "Gus's chart. Each Saturday, would the gardener be at the gate at 10? The gardener came on Saturday 1. From Saturday 2 he was working in another garden and did not come. On Saturday 7 Gus saw the gardener's wheelbarrow left by the gate, just like on the Saturdays the gardener came. The gardener was not there."
 
-What happened: ____________________________________________________________
+| | Sat 1 | Sat 2 | Sat 3 | Sat 4 | Sat 5 | Sat 6 | Sat 7 | Sat 8 |
+|---|---|---|---|---|---|---|---|---|
+| **Gus expected** | yes | yes | yes | yes | no | no | yes | no |
+| **Happened** | yes | no | no | no | no | no | no | no |
 
-How they relate: ____________________________________________________________
+**Child does:**
+a. The first change day is Saturday ______ (1)
+b. How many surprises came before it? ______ (1)
+c. An old expectation came back on Saturday ______ (1)
 
-### Example two — this one is different
+**4.** *(2 points)*
+**Adult reads:** "Here is Lily's row from a chart. Ring the box with the fault. Then circle what kind of fault it is."
 
-The case: Treating the practice as the graded assessment.
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Lily** | the gate is shut | the gate was locked all last week | "The gate will stay shut." | Lily said it loudly |
 
-Is this an example of today's idea?    YES  /  NO
+**Child does:** Ring one box. Kind: &nbsp; wrong column &nbsp; · &nbsp; made up &nbsp; · &nbsp; cannot be pointed at
 
-What is missing:
+## On your own
 
-____________________________________________________________
+**Self-marking, 3 minutes.** When the adult hands it out, use this answer card to mark items 1–3 in green. Write the points beside each part.
 
-What would have to change for it to count:
+> **Answer card — items 1 to 3**
+> **1a** (2): "Gus expects the gate will open soon, but Lily expects it will stay shut." 1 point for each half in the right place. Either order is fine.
+> **1b** (1): different memory.
+> **2** (2): a passes · b does not pass. 1 point each.
+> **3a** (1): Saturday 5. **3b** (1): 3. **3c** (1): Saturday 7.
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked against the key.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+My items 1–3: ______ out of 8.  One part I missed: ______  The class rule it needed: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item. Hold up one or two fingers.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to look at."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 31 | Student Printout
+1. Is the change day (1) the first surprise, or (2) the first day the Expected box changes?
+2. A conference item: do you (1) write it on the paper, or (2) tell the adult alone at the conference table?

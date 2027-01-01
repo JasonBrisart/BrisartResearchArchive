@@ -1,83 +1,74 @@
-# Lesson 19 Student Printout: More Than One Interpretation - Compare
+# Lesson 19 Printout — Match, Mismatch, or Not Enough Information
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+> Felix's card: "Four people will stop at the photo wall every half hour."
+> 11:00 to 11:30: not recorded. (Felix was carrying raffle tables.)
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+Did Felix's expectation come true from 11:00 to 11:30? ______________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
 
-## Follow-along notes
+**The ladder.** Go down the steps in order.
+1. Same question? No → **not enough information** (different question).
+2. Recorded for the whole time? No → **not enough information** (not recorded).
+3. Clear enough to check? No → **not enough information** (too vague).
+4. Same as expected? Yes → **match**. No → **mismatch**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Part of the time missing? Ask: could what happened in the missing time change the answer? If yes → **not enough information**.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Felix's card: "Four people will stop at the photo wall every half hour." The Fair ran from 10:00 am to 1:00 pm.
 
-## Guided practice
+| Row | Half hour | Expected | Recorded | Label |
+|---|---|---|---|---|
+| 1 | 10:00–10:30 | 4 | 4 | **match** (same number) |
+| 2 | 10:30–11:00 | 4 | 6 | **mismatch** (different number) |
+| 3 | 11:00–11:30 | 4 | not recorded | **not enough information** (not recorded) |
 
+**Not right:** "Row 3: 0 people — mismatch." Nobody counted. It is not 0.
 
+## Practice
 
-### Example one
+| Row | Card | Expected | Recorded | Label | Reason |
+|---|---|---|---|---|---|
+| 4 | Felix, 11:30–12:00 | 4 | 4 | | |
+| 5 | Felix, 12:00–12:30 | 4 | 3 | | |
+| 6 | Felix, 12:30–1:00 | 4 | 4 | | |
+| 7 | Rosa: "We'll give out 30 copies at the fair." | 30 | 24 given out | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+| Row | Card | Record | Label | Reason |
+|---|---|---|---|---|
+| 8 | Juniper: "The puzzle will go well." | 15 answers in the Fair puzzle box | | |
+| Extra | Felix: "Four people will stop at the photo wall every half hour." | "The photo wall got 2 compliments." | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Count rows 1 to 8.
 
-## My own work
-
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Match | Mismatch | Not enough information |
+|---|---|---|
+| | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Label each row and give the reason.
 
-## Carry forward
+1. Theo's card: "Eight people will ask me about the lunchbox story." Theo's tally: 8.
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
+2. Juniper's card: "We'll get 12 answers in the fair puzzle box." Record: "Juniper gave out 20 pencils."
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________
+
+3. Rosa's card on Monday: "Ten letters to the editor will come in by Friday." Record: Rosa counted 6 letters on Wednesday. Then the letters box was moved, and nobody counted on Thursday or Friday.
+
+______________________________________________

@@ -1,37 +1,15 @@
-# Lesson 21 Homework: A Job for This Game - Audit
+# Lesson 21 Home Play — Sam's Café Badge
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, a paper circle for a badge, a spoon and a cup.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Draw a cup on the paper circle: Sam's waiter badge. "For this game, Sam is the waiter."
+2. Teddy orders a pretend drink; Sam brings it.
+3. Ring the spoon on the cup 3 times: "The game is over." The badge comes off.
+4. Teddy says: "Sam is a waiter." Help the child say it carefully: "In the café game, Sam was the waiter."
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **job** is what a character does in this game; the job belongs to the game. A careful job sentence names the game.

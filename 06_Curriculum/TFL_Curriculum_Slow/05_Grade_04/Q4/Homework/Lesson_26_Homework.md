@@ -1,79 +1,32 @@
-# Lesson 26 Homework — Joining And Leaving
+# Lesson 26 Homework — Ansel's Sunflower Seeds
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 26 — Joining And Leaving · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ansel is planting sunflower seeds in the window box outside the Fernhill library. Here is the **last row** of a trace of his story. The story ends here.
 
-Name: ______________________   Date set: ________   Due: ________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 6 | three holes, one finger deep | the seed packet says "Shoots in 10 days" | ? (the story does not say) | green shoots in about 10 days | "Three seeds planted in the window box — shoots should show in 10 days." |
 
----
+Our class rule for the after row: its Handed on is a specific thing from the last row's Right now. Notices, Remembers, Expects next and Right now are all "? (the story does not say)".
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 26 ended on, from memory:
+Write the Handed on for Ansel's after row.
 
-> "You sampled it. You did not capture it."
+_______________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Fill in the rest of the after row.
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| *after the trace* | (your Task 1 answer) | | | | |
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Estimate the true length of the chain their eight rows sampled.
+Lou wrote this in the after row's Notices: "a green shoot pokes up after 10 days". Why is that not allowed?
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states that their trace sampled a longer chain
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Nothing Starts From Zero**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

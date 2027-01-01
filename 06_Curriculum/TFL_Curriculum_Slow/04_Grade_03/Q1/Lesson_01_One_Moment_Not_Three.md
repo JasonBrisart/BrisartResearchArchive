@@ -1,590 +1,168 @@
 # Lesson 1 — One Moment, Not Three Things
-
 **Grade 3** · Right Now · **Quarter 1** · **35 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | One Moment, Not Three Things: students recognise that experience arrives combined? |
-| **Core concept** | Experience does not arrive in three separate pieces that the person assembles. |
-| **Student outcome** | Students recognise that experience arrives combined. |
-| **Previous lesson** | None. First lesson of the year. |
-| **Next lesson** | Lesson 2 — Building Right Now |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | ten minutes |
-| **Student printout** | `Printouts/Lesson_01_Printout.md` |
-| **Homework** | `Homework/Lesson_01_Homework.md` |
+| **Question** | Does a moment arrive in pieces or as one thing? |
+| **By the end** | Students sort six right-now lines into "one combined thing" and "list" using the list test, say which part a one-part line repeats, and rewrite a list line as one combined thing. |
+| **Source** | Teacher background: Core Abstract; Core 1.0 Introduction; Core 2.5 Core Integration and Persistence Structure. |
+| **Before** | [Grade 2, Lesson 32 — Final Assessment](../../03_Grade_02/Q4/Lesson_32_Final_Assessment.md) |
+| **After** | [Lesson 2 — The Moment Card](Lesson_02_The_Moment_Card.md) |
+| **Student material** | [Printout](Printouts/Lesson_01_Printout.md) · [Homework](Homework/Lesson_01_Homework.md) |
+| **Materials** | The printout (the kiosk sign, Milo's story, the five-line board layout, the six sentence cards to cut out, the exit ticket); scissors and two sorting mats per pair, one labelled ONE THING and one labelled LIST (A5 paper is enough); a mixing bowl, a cup of flour, an egg and a picture of a cake for the "combine" demonstration (or the three pictures only); the [Q1 Project](Project/Q1_Project.md) sheet to hand out at the end |
+| **Timing** | Opening Problem 5 · Mini-Lesson 8 · Workshop 14 · Discussion 5 · Exit and Close 3 = 35 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Experience does not arrive in three separate pieces that the person assembles. It arrives already combined, and the three parts are recovered afterwards by analysis.
+This year has one idea: the moment a character is having is **one combined thing**, made from what the character notices, remembers and expects. The Core describes cognition as a system "in which sensory input, retrieved memory, and predictive simulation are combined within discrete temporal windows" (Core Abstract), and says that within each cycle these are integrated "into a unified internal state" (Core 1.0). Core 2.5 states the relation compactly:
 
-**Why students need it now.** This grade owns one idea: that experience arrives already combined, and can be decomposed afterwards.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+```text
+F(t) = Integration[Input(t), Minfo(t), Sim(t)]
+```
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that right now is just what I am seeing. That belief is corrected here and nowhere else in the
-quarter.
+and adds that this compact form "is offered only as a notational summary" (Core 2.5). Students never see the notation. The plain words map onto it like this all year:
 
-**Where it sits in the curve.** Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
-
-**What depends on it.** Lesson 2 — Building Right Now — opens by assuming this lesson's closing sentence is already held.
-
-## Teacher concept guide
-
-### Plain-language explanation
-
-Experience does not arrive in three separate pieces that the person assembles. It arrives already combined, and the three parts are recovered afterwards by analysis.
-
-### How this is stated at this grade
-
-Short structured paragraphs. A claim, the evidence, and the cause, in complete sentences. Drawing supports but no longer substitutes.
-
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Carry forward, integrated state, all notation.
-
-### Why the concept matters
-
-The whole grade rests on that experience arrives already combined, and can be decomposed afterwards. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
-
-### Two concrete examples
-
-1. Something felt off when I walked in — one statement covering all three parts.
-2. The room seemed wrong today — a combined judgement, not a list.
-
-### One non-example
-
-I noticed the chairs, I remembered assembly, I expected noise — three things joined by commas.
-
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
-
-### What this activity is intended to show
-
-That experience is reported as one thing before it is analysed into parts.
-
-### What this activity does not establish
-
-The order in which the parts arrive, which is Grade 6.
-
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
-
-### Scope boundary for this lesson
-
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
-
-### Epistemic status reminder
-
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
-
-### Framework doctrine versus teaching inference
-
-| Statement | Status |
+| Classroom word | Core term (teacher only) |
 |---|---|
-| Experience does not arrive in three separate pieces that the person assembles. | Framework-derived, appropriate at this grade |
-| That experience is reported as one thing before it is analysed into parts. | What this specific activity can show |
-| The order in which the parts arrive, which is Grade 6. | Explicitly outside what this activity establishes |
+| noticed | sensory evidence, `Input(t)` (Core 2.1) |
+| remembered | retrieved memory content, `Minfo(t)` (Core 2.1) |
+| expected | predictive simulation, `Sim(t)` (Core 2.1) |
+| right now | integrated current state, `F(t)`, formed from those three (Core 2.5) |
 
-## What students should already know
+From Lesson 6 a fifth word joins them, the **feeling box**, which maps to the affective state `E(t)`; Core 2.5 keeps it outside the relation above.
 
-**Prerequisite.** The student builds and repairs a four-column comparison table.
+Today's words: **right now** — the one moment a person is having, made by combining what they notice, what they remember and what they expect. **Combine** — join things so that they become one new thing, not a list. **List test** — the check that line 5 says one combined thing and is not the other lines joined by commas or "and".
 
-**How it was taught.** It is assumed on entry rather than taught here.
+The list test is a classroom convention. Its question, written on the board all year, is: "Does line 5 say one combined thing, or is it lines 2–4 joined by commas or 'and'?" A line 5 that only repeats one of lines 2–4 also fails: that is one part, not the combined moment.
 
-**Quick check.** No check required.
+Today the parts are written in a numbered board layout (2 noticed, 3 remembered, 4 expected, 5 right now). Tomorrow it becomes the full moment card with line 1. The moment card is our classroom recording format; the manuscripts do not give it.
 
-**If the prerequisite is missing.** Not applicable.
+**The misunderstanding this lesson exists to prevent (M2):** "Line 5 is the other lines joined together." Copying the three parts with "and" between them feels complete and safe. It is a list of ingredients, not the cake. The opening also meets M1 ("right now is just what you see"): Milo's tug on its own does not say "dive coming".
 
-## Vocabulary and notation
+## Opening Problem (5 minutes)
 
-### right now
+**Entry check (unscored; from Grade 2).** Read aloud from the printout:
 
-| | |
+*Hattie and Kwame meet at the ice-cream kiosk in Brookfield Park on a Sunday in June. Hattie expects it to be open, because it was open last Sunday. Kwame expects it to be shut, because it was shut when he last came, in January. A sign on the kiosk reads "Open weekends, April to September, 10:00–5:00".*
+
+Students write on the printout:
+
+a. How are the two expectations different?
+b. What memory is behind each one?
+
+Expected: (a) Hattie expects open, Kwame expects shut. (b) Hattie: it was open last Sunday. Kwame: it was shut in January.
+
+- A student who answers (a) with the sign ("it's open weekends") has jumped to the evidence. Say: "That settles who is right. First tell me what each of them expected before reading it."
+- A student who cannot name a memory for (b): point to the word "because" in each sentence. If several students miss (b), reteach with Grade 2's comparison routine in `../../03_Grade_02/` before Lesson 3, where memory carries the lesson.
+
+Close the opening: "Each of them had a memory and an expectation, and each was standing in front of the same kiosk. Today we ask how those parts make one moment."
+
+## Mini-Lesson (8 minutes)
+
+**Combine (2 minutes).** Put the flour, the egg and the cake picture on the desk. "Flour. Egg. Is this a cake?" (No.) "When they are mixed and baked, can you still pick the egg out?" (No; it has become one new thing.) "That is what **combine** means: join things so that they become one new thing, not a list."
+
+**Milo's moment (6 minutes).** Read Milo's story from the printout:
+
+*Milo, who is 8, flies his red kite on the hill by the Brookfield Park pond every Saturday. This Saturday the string tugs hard in his hands. He remembers that last Saturday a hard tug came just before the kite dived. He expects a dive.*
+
+Write the board layout:
+
+| Line | Milo |
 |---|---|
-| **Teacher definition** | everything combined into the moment you are actually having. |
-| **Student wording** | Everything combined into the moment you are actually having. |
-| **Correct example** | Something felt off when I walked in — one statement covering all three parts. |
-| **Non-example** | I noticed the chairs, I remembered assembly, I expected noise — three things joined by commas. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for everything combined into the moment you are actually having." |
+| 2 Noticed | the string tugs hard |
+| 3 Remembered | last Saturday a hard tug came just before the kite dived |
+| 4 Expected | the kite will dive |
+| 5 Right now | ? |
 
-### combine
+Say: "Milo does not have three things happen to him one after another. He has one moment. We call it his **right now**: the one moment a person is having, made by combining what they notice, what they remember and what they expect. Here are two ways someone wrote line 5."
 
-| | |
+- Line A: "Dive coming — pull the string in now!"
+- Line B: "I feel a tug and I remember last week and I expect a dive."
+
+Introduce the **list test**: "Does line 5 say one combined thing, or is it lines 2–4 joined by commas or 'and'?"
+
+### Worked example
+
+Run the list test on both lines aloud, pointing at the board.
+
+1. Line B: cover the words "I feel a tug". They are line 2. Cover "I remember last week": line 3. Cover "I expect a dive": line 4. Nothing is left over, and the pieces are joined by "and". **Fails**: it is the three parts in a row, a list.
+2. Line A: try to cover line 2 inside it. "Dive coming" is not the tug; it is what the tug *means* to Milo, now that he remembers last week. "Pull the string in now!" is what that moment is about to make him do. You cannot cut it back into three pieces. **Passes**: one combined thing.
+
+Answer: Line A is Milo's right now; line B is a list of its parts.
+
+### Non-example
+
+Line C: "The string tugs hard." It is short and has no "and", so it looks as if it passes. It fails, because it only repeats line 2: that is one part, not the combined moment. It also shows why "right now is just what you see" is wrong: a hard tug alone does not tell anyone a dive is coming. Only with last Saturday remembered does the tug become "dive coming".
+
+## Workshop (14 minutes)
+
+### Guided practice
+
+Pairs cut out the six sentence cards on the printout. Each is a right-now line from a different instant of Milo's Saturday on the hill.
+
+| Card | Line |
 |---|---|
-| **Teacher definition** | three things arriving together as one. |
-| **Student wording** | Three things arriving together as one. |
-| **Correct example** | Something felt off when I walked in — one statement covering all three parts. |
-| **Non-example** | I noticed the chairs, I remembered assembly, I expected noise — three things joined by commas. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for three things arriving together as one." |
+| 1 | "Clouds coming, last time it rained, the kite will get wet." |
+| 2 | "Rain on the way — wind the kite in before it gets soggy!" |
+| 3 | "I hear the string hum and I know that means strong wind and I think the kite will climb." |
+| 4 | "Big wind — this is the moment to let out more string!" |
+| 5 | "The kite is near the oak tree, and it got stuck there in March, and it will get stuck again." |
+| 6 | "Too close to the oak — steer left before it snags!" |
 
-### decompose
+Do cards 1 and 2 together. Model the cover test for card 1: "Clouds coming" (noticed), "last time it rained" (remembered), "the kite will get wet" (expected), joined by commas: LIST. Card 2: cannot be cut into the three parts: ONE THING. Pairs sort cards 3–6 onto the mats. Sentence starter on the printout: "Card __ is a list because I can cover ___, ___ and ___." / "Card __ is one thing because ___."
 
-| | |
-|---|---|
-| **Teacher definition** | taking a moment apart to see what built it. |
-| **Student wording** | Taking a moment apart to see what built it. |
-| **Correct example** | Something felt off when I walked in — one statement covering all three parts. |
-| **Non-example** | I noticed the chairs, I remembered assembly, I expected noise — three things joined by commas. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for taking a moment apart to see what built it." |
+Expected sort: ONE THING — 2, 4, 6. LIST — 1, 3, 5.
 
+If a pair puts card 4 under LIST "because it has a dash": "The test is not about dashes. Can you cover a noticed part, a remembered part and an expected part inside it?" (They cannot.) If a pair puts card 5 under ONE THING "because it is all about the oak tree": cover its three pieces with them, one at a time.
 
-Do not introduce terminology from later grades. Carry forward, integrated state, all notation.
+### Independent application
 
-## Materials and preparation
+Each student rewrites card 3 as one combined thing on the printout, then runs the list test on their own sentence by trying to cover the three parts.
 
-**Teacher materials.** Notebooks; Chart paper; A partly obscurable object and cloth; Printed five-line templates; A timer.
+Expected: a line such as "String's humming — up she goes, let out string!" or "Strong wind — the kite's going to shoot up!" Accept any line that (a) cannot be cut back into lines 2, 3 and 4 and (b) still fits the hum and the climb. Not accepted: "The string is humming." (repeats one part only) or "Humming, strong wind, climbing." (commas join the three parts).
 
-**Student materials.** One copy of `Printouts/Lesson_01_Printout.md` per student.
+## Discussion (5 minutes)
 
-**Prior student data required.** None.
+1. "Line B has all three of Milo's parts in it. Nothing is missing. So why is it not his right now?"
+   *Expected reasoning:* Because a right now is one combined thing. Line B keeps the three parts side by side, the way flour and egg sit on a table; nothing has been made from them.
+   *Common wrong answer:* "It's too long."
+   *Response:* "Here is a long line that passes: 'Dive coming — pull the string in hard and run back towards the pond!' Long is fine. What makes line B fail?" Steer back to the cover test: line B's pieces are exactly lines 2, 3 and 4.
+2. "Kayla says Milo's right now is just 'the string tugs hard', because that is what is really happening. Is she right?"
+   *Expected reasoning:* No. The tug is what he notices. On its own it does not say what is coming. With last Saturday remembered and a dive expected, the tug becomes "dive coming".
+   *Common wrong answer:* "Yes, because the rest is just in his head."
+   *Response:* "Then why does Milo pull the string in? The tug alone doesn't tell him to." Point to line A: the pull comes from the combined moment, not from the tug alone.
+3. "Two pairs wrote different one-thing lines for card 3. Can both pass?"
+   *Expected reasoning:* Yes. The list test checks whether line 5 is one combined thing. Different words can both be one combined thing, as long as both still fit what Milo noticed and expected.
+   *Common wrong answer:* "No, only one answer is right."
+   *Response:* Write both on the board and run the cover test on each. "Both pass. The story decides what the moment is about; the list test decides whether it is written as one thing."
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+## Exit and Close (3 minutes)
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+**Exit ticket** (on the printout). Kayla is holding Milo's spare spool. Here are three right-now lines for her. Write PASS or FAIL beside each and give the reason in a few words.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+1. "Milo's kite is wobbling, and it wobbled before it fell last time, and it will fall."
+2. "It's going to fall — grab the spool!"
+3. "The kite is wobbling."
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+**Answers**
 
-## Student printout
+1. FAIL — it is three parts joined by "and" (a list).
+2. PASS — one combined thing.
+3. FAIL — it only repeats what she noticed: one part, not the combined moment.
 
-**File.** `Printouts/Lesson_01_Printout.md`
+Close: "A moment is not three things in a row. It is one thing made from three. Tomorrow we give it a proper card, with a first line that says whose moment it is and when."
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+Hand out the [Q1 Project](Project/Q1_Project.md), "Saturday at Brookfield Market", due at the Quarter 1 test. Say which parts use which lessons: the list test (today), the card (Lesson 2), the unclear moment (Lesson 4), the two places (Lesson 5), the feeling box (Lesson 6) and fixing a card (Lesson 8).
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+## Support and extension
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+- **Support:** a cover strip: a piece of card with three windows labelled NOTICED, REMEMBERED, EXPECTED. The student lays it over a sentence card. If each window can be filled with words from the sentence and nothing is left over, the line is a list. Use it on the six cards before writing the rewrite.
+- **Support for the rewrite:** the frame "___ — so ___!" (for example "Strong wind — so up she goes!"), with the first blank for what the moment is about and the second for what Milo is about to do.
+- **Extension:** give a line that is half and half: "Dive coming, and last week it dived too." Ask: does it pass? (No: "dive coming" is combined, but "and last week it dived too" adds line 3 back on as a separate piece.) Then ask the student to write the shortest line they can that still passes and still fits Milo's story, and to explain why it cannot be cut into three parts.
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
+## Homework notes
 
-**Collected.** Yes, at the end of the session.
+Homework: [Lesson 1 Homework](Homework/Lesson_01_Homework.md) — Tilly blowing bubbles in a breeze. 5 points.
 
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-This is the first lesson of the year, so there is nothing to retrieve. Instead ask: "What do you think this course is about?" Take three answers and write them where they can be revisited at the end of the year. Do not correct them.
-
-### 2. Hook
-
-**Exact wording.** "Ask them to describe exactly what happened in the last ten seconds. Read three aloud."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That experience is reported as one thing before it is analysed into parts.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Experience does not arrive in three separate pieces that the person assembles. You just saw that when ask them to describe exactly what happened in the last ten seconds.
-> This is where we start.
-> It matters because noticing, remembering, and expecting combine into one moment"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** right now, combine, decompose.
-
-**What students must not infer.** The order in which the parts arrive, which is Grade 6.
-
-### 4. Worked example
-
-**The example.** Something felt off when I walked in — one statement covering all three parts.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Something felt off when I walked in — one statement covering all three parts. — which demonstrates that experience is reported as one thing before it is analysed into parts.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The order in which the parts arrive, which is Grade 6.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. The room seemed wrong today — a combined judgement, not a list. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. I noticed the chairs, I remembered assembly, I expected noise — three things joined by commas. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Rewrite one Grade 2 comparison row as a single sentence describing the whole moment.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That experience is reported as one thing before it is analysed into parts.
-- *Not licensed.* The order in which the parts arrive, which is Grade 6.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That experience is reported as one thing before it is analysed into parts.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That experience is reported as one thing before it is analysed into parts.
-- *Not licensed.* The order in which the parts arrive, which is Grade 6.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Experience does not arrive in three separate pieces that the person assembles`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Right now is what you notice, plus what you remember, plus what you expect.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "You have one moment. We take it apart afterwards."
-
-**Why this sentence matters.** It is the opening question of Lesson 2, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Right now is just what I am seeing"
-
-**What the student says or does.** Right now is just what I am seeing — usually while otherwise engaging well.
-
-**Why it is understandable.** Perception feels direct and unconstructed.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show an ambiguous stimulus and collect differing reports.
-
-**Say this.** "Right now is what you notice, plus what you remember, plus what you expect."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "The combination sentence is a list"
-
-**What the student says or does.** The combination sentence is a list — usually while otherwise engaging well.
-
-**Why it is understandable.** Students rewrite the three parts with commas and call it combined.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Refuse the list and ask what the moment added up to.
-
-**Say this.** "That is three things with commas. Give me the one thing."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "Everybody here has the same right now"
-
-**What the student says or does.** Everybody here has the same right now — usually while otherwise engaging well.
-
-**Why it is understandable.** The shared setting implies shared experience.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Put two reconstructions of the same event side by side.
-
-**Say this.** "The event was shared. The moment was not."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the five-line template with the final line pre-started.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask for a reconstruction from somebody else's point of view.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Carry forward, integrated state, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_01_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Nothing. First lesson of the year. |
-| **Leads to** | Lesson 2 — Building Right Now |
-
-**Transition in.** This lesson opens the year.
-
-**Transition out.** This lesson establishes students recognise that experience arrives combined. Lesson 2 assumes it and builds students name the three inputs that fed one moment.
+- **Task 1 (3 points):** (a) "I see the bubbles drift and I remember the wind took them yesterday and I think they will float to the fence." — LIST (1). (b) "Breeze is taking them — they'll pop on the fence!" — ONE THING (1). (c) "The bubbles are drifting." — ONE PART ONLY: it repeats what she noticed (1). For (c), "one thing" earns 0; "list" earns 0 unless the student adds that it is only one part.
+- **Task 2 (2 points):** rewrite (a) as one combined thing. 1 point: it cannot be cut back into the three parts (no "and" or commas joining them, and not just one part). 1 point: it still fits the story (the breeze carries the bubbles towards the fence). Example: "Off they go to the fence — the breeze has them!"

@@ -1,37 +1,22 @@
-# Lesson 26 Homework: Persistence Despite Contradiction - Explain
+# Lesson 26 Homework — The Debate Club Bulletin
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Juno's invented debate club prints a monthly bulletin. This month's "Science Corner" makes four statements about SST Appendix C.3. Categories: **Proposal** (accurately states what C.3 plans or predicts), **Result** (reports something actually found or calculated), **Misreading** (says what the text does not say, or treats a plan or prediction as a finding).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+> (a) *C.3 is one of several designs the manuscript proposes for testing SST.*
+>
+> (b) *C.3 found that people's learning rates become more volatile when feedback is negative.*
+>
+> (c) *Our own debate-practice log, fitted with a delta rule, gave α = 0.35 for the invented speaker "Speaker K".*
+>
+> (d) *SST is empirically grounded and C.3 confirms it.*
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Recall the distinction from memory: What if feedback does not produce revision? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Classify statements (a), (b) and (c). For each, give a one-sentence reason that refers to what C.3 actually says.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Rewrite statement (d) so that it is accurate. Your rewrite must say what C.3 is and quote SST 5.0 and SST 5.1 with their section numbers.

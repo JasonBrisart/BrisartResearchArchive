@@ -1,83 +1,77 @@
-# Lesson 9 Student Printout: Affectively Weighted Feedback - Record
+# Lesson 9 Printout — What Section 3.2 Claims
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-Which feedback properties are distinct?
+An invented orchestra newsletter printed this line (it is not a quotation from the manuscript):
 
-## What I think before the lesson
+> *Our new section leader Tavi should remember the rule from SST: loud feedback is the only feedback that changes a person.*
 
-Two favorable fictional comments differ in stated significance. This does not by itself demonstrate different updating.
-My first answer, before explanation: __________________________________
+List every way this line differs from the SST 3.2 sentence below.
 
-## Words I need today
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
+4. ______________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+**The passages.**
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- SST 3.2 Affective Weighting of Feedback: "Not all feedback is treated equally. SST emphasizes that emotional salience modulates the updating process: emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine"
+- SST Appendix A, Emotional Salience Modulation: "The weighting of feedback based on emotional intensity. SST posits that highly affective feedback exerts greater influence on simulation recalibration than neutral feedback."
+- SST 2.3: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." Unexpected feedback is feedback with a large error.
 
-## Worked example : we do this together
+**Emotional salience modulation** is Appendix A's term: "The weighting of feedback based on emotional intensity."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+A paraphrase is **faithful** if it keeps the conditions, effects and comparison and adds nothing. It is **stronger than the text** if it claims more (more cases, more certainty, a sharper rule). It is **weaker than the text** if it claims less (fewer cases, hedged words).
 
-## Guided practice
+Classifying a paraphrase is about what the text says, not about whether the claim is true.
 
+## Worked example
 
+| Box | Words from SST 3.2 |
+|---|---|
+| Condition 1 | "emotionally intense" (feedback) |
+| Condition 2 | "unexpected" (feedback) |
+| Joined by | "or": either condition is enough |
+| Effect 1 | "carries greater weight" |
+| Effect 2 | "leads to stronger recalibration of the simulation engine" |
+| Compared with? | not stated in 3.2; Appendix A gives "than neutral feedback" for highly affective feedback only |
 
-### Example one
+Paraphrase: *Feedback that is emotionally intense, or that is unexpected, is given more weight in updating than other feedback.*
+Both conditions kept with "or"; effect 1 kept; the comparison "than other feedback" adds nothing the text forbids. **Faithful.**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Use the frame for each card: *This paraphrase keeps ______. It adds ______ / drops ______. So it is (faithful / stronger / weaker).*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Card | Paraphrase | Keeps | Adds or drops | Category |
+|---|---|---|---|---|
+| P1 | Feedback that is surprising, or that is delivered with strong emotion, gets extra weight when the simulation is updated. | | | |
+| P2 | Unexpected feedback always changes the simulation more than expected feedback does, whatever its intensity. | | | |
+| P3 | Intense feedback may sometimes have some effect on updating. | | | |
+| P4 | Feedback that is both intense and unexpected carries greater weight. | | | |
+| P5 | Unexpected feedback carries greater weight, and the weight is exactly proportional to how unexpected it was. | | | |
+| P6 | Feedback with strong emotion has more influence on recalibration than feedback with no emotion in it. | | | |
 
-## My own work
+Hint for P4: draw a 2×2 grid (intense yes/no × unexpected yes/no). How many cells does 3.2 make a claim about? How many does P4?
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Classify each and give a one-line reason.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+- **I1** *Surprising feedback recalibrates the simulation more strongly than feedback that was predicted.* ______________________
+- **I2** *Emotionally intense feedback is what creates a person's identity.* ______________________
+- **I3** *SST says calm, expected feedback has no effect on the simulation.* ______________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Write the two conditions and the two effects in the 3.2 sentence.
+   ______________________________________________
+2. Classify, with a reason: *Intense feedback carries greater weight than any other feedback, including unexpected feedback.*
+   ______________________________________________
+3. What does the Appendix A entry compare highly affective feedback with?
+   ______________________________________________

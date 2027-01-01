@@ -1,79 +1,25 @@
-# Lesson 21 Homework — Identifiability Elsewhere
+# Lesson 21 Homework — Checking Public Forecasts
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 21 — Identifiability Elsewhere · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Use the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement) on statements printed around Harbourtown: could a second reader decide whether the statement came true?
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Pass or fail (4 points)
 
----
+Write **Pass** or **Fail** and a reason for each. A decision with no reason earns no point.
 
-## 1. Recall *(1 point)*
+| | Source and statement | Pass / Fail | Reason |
+|---|---|---|---|
+| (a) | Library notice: "The Harbourtown Library will open at 9:30 am on Saturdays from 1 March." | | |
+| (b) | Fun-run poster: "Everyone will have a fantastic morning." | | |
+| (c) | Gazette: "40% chance of snow on Pier Road on Thursday." | | |
+| (d) | Ferry notice: "Winter crossings could be disrupted." | | |
 
-Write the sentence Lesson 21 ended on, from memory:
+## Task 2 — One Thursday (1 point)
 
-> "Most public predictions fail this test."
+It snowed on Pier Road on Thursday. A fictional classmate says statement (c) was wrong because it only gave a 40% chance. Is the classmate right? Explain in one or two sentences.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Five outside predictions tested for identifiability.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student tests five outside predictions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **The Boundary List**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

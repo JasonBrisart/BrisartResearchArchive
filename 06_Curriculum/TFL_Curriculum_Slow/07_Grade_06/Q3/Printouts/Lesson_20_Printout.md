@@ -1,214 +1,78 @@
-# Lesson 20 Student Printout — Feelings Are Not Simulations
+# Lesson 20 Printout — What A Character Says They Expected
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Fog again at the Pier Road stop. At 8:06 a large pale shape came round the bend about 80 m away. Mara looked up, picked up her bag, stepped to the kerb and raised her hand. The shape was the bakery's delivery van, and it drove past. At 8:10 the 12 arrived and Mara got on. On the bus she told Olu, "I was sure it was the van."
 
----
+Mara's belief prior (Lesson 5): the 12 is always the first vehicle round the bend after 8:00.
 
-## Today's question
+What was Mara's Sim(t) at 8:06? ______________________________________________
 
-**Feelings Are Not Simulations: students separate affective states from predicted content?**
+## Key idea
 
-## What I think before the lesson
+**report** — what a character says they expected.
 
-Answer this **before** your teacher explains anything.
+Core 5.2: "Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own."
 
-My first answer to today's question:
+A report is evidence. What the character does — especially when the input is unclear — is evidence too. Neither is a verdict.
 
-____________________________________________________________
+Write two sentences about the **record**:
+- **Can be concluded:** what the account actually shows.
+- **Cannot be concluded:** what it does not show, and why.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| | Evidence in the account | What it suggests about Sim(t) at 8:06 |
+|---|---|---|
+| Report | "I was sure it was the van." (said afterwards) | a van is coming |
+| Action under ambiguity | picked up her bag, stepped to the kerb, raised her hand (in fog) | the 12 is coming |
 
-Why:
+Readings that fit: (1) she expected the 12, and her memory shifted once she saw the van; (2) she expected the van but stepped forward to be ready for the 12; (3) her expectation changed as the shape came closer.
 
-____________________________________________________________
+**Can be concluded:** The report and the action point to different expectations, so the account does not settle Mara's Sim(t) at 8:06.
+**Cannot be concluded:** which expectation she held, or that she was lying — report cannot carry the weight alone (Core 5.2), and the action has more than one reading.
 
-## Words I need today
+Not acceptable: *Mara said van, so that's settled.* · *She stepped to the kerb, so she's lying.*
 
-**Input(t)** — sensory evidence available in the current window.
+**Partly completed.** Wren at the Mill Road crossing:
 
-My own example: ____________________________________________________________
+> As Wren neared the Mill Road crossing, the light turned amber with the stop line about 25 m ahead. Wren stopped pedalling and squeezed both brakes at once, stopping at the line as the light turned red. Later Wren told Kofi, "I thought the amber would last long enough to get across."
 
-**Minfo(t)** — retrieved memory content active in the window.
+| | Evidence | What it suggests about Sim(t) at amber |
+|---|---|---|
+| Report | "I thought the amber would last long enough to get across." | the light will stay amber until I am across |
+| Action | stopped pedalling and braked at once | ______________________ |
 
-My own example: ____________________________________________________________
+## Practice
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+Finish Wren's case.
 
-My own example: ____________________________________________________________
+Can be concluded: the account gives a report that suggests ______________ and an action that suggests ______________, so ______________________________.
 
+Cannot be concluded: ______________________________, because ______________________________ (Core 5.2).
 
-## Follow-along notes
+One more reading that fits both pieces of evidence: ______________________________________________
 
-Last lesson ended on this sentence: "Sharpening has steps. It is not one leap."
+## On your own
 
-Today's idea, in my teacher's words:
+> At 5:50 Pia hung a second scale beside the first and laid out an extra stack of wrapping paper. The lobster boat came in at 6:10 with a full catch. At 6:30 Pia told a customer, "I knew the lobster boat would bring in a big catch today."
 
-____________________________________________________________
+| | Evidence | What it suggests about Sim(t) at 5:50 |
+|---|---|---|
+| Report | | |
+| Action | | |
 
-____________________________________________________________
+Can be concluded: ______________________________________________
 
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: I felt nervous, sorted as E(t).
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: I expected to be called on, sorted as Sim(t).
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A strong feeling treated as evidence that a prediction existed.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sort twelve statements into feelings, simulations, and both.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Cannot be concluded: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Kofi, ball boy at the tennis final. A high lob goes up. Kofi runs straight to the corner where balls that land out are collected. Afterwards he says, "I expected the lob to land out."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A feeling is E(t). A prediction is Sim(t). Different lines."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 20 | Student Printout
+1. What does the report suggest? What does the action suggest? ______________________________
+2. Does the report settle Kofi's Sim(t)? Give a reason from Core 5.2. ______________________________
+3. True or false: *When a report and an action disagree, the action settles Sim(t).* ________

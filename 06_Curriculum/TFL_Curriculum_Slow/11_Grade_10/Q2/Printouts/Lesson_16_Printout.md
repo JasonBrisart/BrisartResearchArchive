@@ -1,214 +1,89 @@
-# Lesson 16 Student Printout — The Guarantee Review
+# Lesson 16 Printout — Answering an Objection
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A critic says: *Your school's late-homework rule is unfair because it punishes students who were ill.*
 
----
+- Reply 1: *The rule says late homework loses marks. So it is fair.*
+- Reply 2: *The rule allows an extension with a note from home, so illness is covered. You are right that it says nothing about illness on the due date itself; that case needs a decision.*
 
-## Today's question
+Which reply is stronger, and why? ______________________________
 
-**The Guarantee Review: students consolidate the guarantee set?**
+## Key idea
 
-## What I think before the lesson
+**A four-part rebuttal**
 
-Answer this **before** your teacher explains anything.
+| Part | What it does | Peer score (practice) |
+|---|---|---|
+| 1. Restate | states the objection fairly, in its strongest form | 1 |
+| 2. Answer from the text | uses the manuscripts, quoted or cited by section, to show where the objection goes wrong | 2 |
+| 3. Concede | names what the objection gets right, specifically | 1 |
+| 4. Bound | says what the answer shows and what it leaves open | 1 |
 
-My first answer to today's question:
+Repeating TFL's claim is not an answer. Agreeing with TFL earns nothing; a careful answer that finds the objection partly right can score full marks.
 
-____________________________________________________________
+**Passages**
+- Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint, and it does not require additional latent stages beyond these components." Table, belief prior row: "Cross-cycle constraint, not a momentary variable".
+- Core 2.4: "It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined."
+- Exploratory 2.5: "Belief does not add a sixth variable to the integration function — it conditions how the existing variables are populated, in the same way a lens does not appear inside a photograph but determines what the photograph can show."
+- Core 3.3: "For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle."
+- Core 4.1 (persistence): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+- Core 4.1 (resolution): "When contradiction intensifies, the model is expected to reduce the continuity of the active simulation unless belief and affective support maintain reinterpretation, in which case the loop shifts toward simulation revision rather than simple disappearance."
+- Core 4.2: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+- Core 4.4: "Any later empirical translation of TFL would need some way of making visible three broad functional tendencies: the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation."
+- Core 4.6: "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
+- Core 6.1: "TFL is therefore best understood as a constrained, falsifiable component within a broader cognitive framework."
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Objection (a):** *The belief prior is a sixth variable in disguise.*
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A guarantee you cannot defend is a slogan after all."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A guarantee named with its violation.
-
-| Step | What I write |
+| Part | Rebuttal |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Restate | The critic says that TFL claims five variables but quietly relies on a sixth, the belief prior, so the claim of a minimal declared set is misleading. |
+| Answer from the text | The Core gives the belief prior a different role: a "Cross-cycle constraint, not a momentary variable" (Core 2.1), which "does not function as an independent stage within each cycle" (Core 2.4). It shapes which memories are retrieved and which simulations are kept under ambiguity; it is not an argument of integration. The Exploratory Edition makes the same point with a lens image (Exploratory 2.5). |
+| Concede | The critic is right that it is a sixth declared element (Core 2.1: "together with a belief-based prior constraint"), and neither edition says how its strength would be measured. |
+| Bound | The objection succeeds if "variable" means any declared element and fails if it means a quantity computed within each cycle. The Core is open about including the prior; it denies only a per-cycle role. |
 
-Why this is a valid example:
+**Weak version (not a rebuttal):** *TFL says belief is a structural prior, not a variable. So the critic is wrong.* It repeats the doubted claim, cites nothing, concedes nothing, and overstates.
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+**Objection (b):** *A theory with no numbers cannot be tested.*
 
-### Example one
+| Part | Rebuttal |
+|---|---|
+| Restate | The critic says that because the Core gives no … |
+| Answer from the text | The Core's predictions are comparative, for example "…" (Core 4.1), so … |
+| Concede | The critic is right that … This matters because … |
+| Bound | So TFL can be counted against in direction without numbers, but … |
 
-The case: A violation judged genuinely observable.
+## On your own
 
-What was there before: ____________________________________________________________
+**Objection (c):** *Revision or suppression lets the loop explain anything.*
 
-What happened: ____________________________________________________________
+| Part | Rebuttal |
+|---|---|
+| Restate | |
+| Answer from the text | |
+| Concede | |
+| Bound | |
 
-How they relate: ____________________________________________________________
+**Peer-scoring card** (practice only, not recorded). Partner's name is not written on this sheet.
 
-### Example two — this one is different
-
-The case: A guarantee named with no violation offered.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with the full set recalled and four violations produced.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | Score | One comment on the weakest part |
+|---|---|---|
+| Restate (0–1) | | |
+| Answer from the text (0–2) | | |
+| Concede (0–1) | | |
+| Bound (0–1) | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: designing something somebody else could run."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 16 | Student Printout
+1. Which part is missing from this rebuttal, and which part goes too far? *The critic says TFL's simulations could be anything, so the theory cannot be checked. But Core 3.4 requires distinguishable simulation content: "The active simulation must remain identifiable so later cycles can be compared against it." Therefore the objection fails completely.*
+   ______________________________
+2. Write a concession for the objection *TFL's threshold is just invented.*
+   ______________________________

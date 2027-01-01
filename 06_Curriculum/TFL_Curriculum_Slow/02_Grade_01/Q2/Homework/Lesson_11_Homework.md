@@ -1,79 +1,24 @@
-# Lesson 11 Homework — Finding The Source
+# Lesson 11 Homework — Freya In The Pumpkin Patch
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 11 — Finding The Source · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read each card aloud. Ask, "Is it happening while Freya expects, or did it happen before?" The child points to NOW or BEFORE, draws a line, or says the word.
 
-Name: ______________________   Date set: ________   Due: ________
+Freya the fox is standing in the Bramble Farm pumpkin patch. Freya expects to find a big pumpkin.
 
----
+## Task 1 (4 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 11 ended on, from memory:
-
-> "You can walk backwards from an expectation."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Six sourceless expectations, each given a plausible memory.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** each student sources at least four of six
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Tracing Backwards**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| a. "Freya sees orange shapes under the leaves." | NOW / BEFORE |
+| b. "Big pumpkins grew by the fence last autumn." | NOW / BEFORE |
+| c. "The farmer is standing in the patch. Freya hears him say, 'The pumpkins are ready.'" | NOW / BEFORE |
+| d. "Last week Olive told Freya the pumpkins were huge." | NOW / BEFORE |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Why does Olive's card go on BEFORE?" | Says why. |
+
+Adult writes the child's words: ______________________________________

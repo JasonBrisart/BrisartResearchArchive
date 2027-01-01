@@ -1,79 +1,33 @@
-# Lesson 17 Homework — The Eight Row Trace
+# Lesson 17 Homework — The Bell Tower
+**Grade 4** · Carry Forward · **Quarter 3** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 3**
-**Follows:** Lesson 17 — The Eight Row Trace · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Imogen is at bell-ringing practice in the Fernhill church tower. Each ringer holds a rope with a fluffy striped grip on it, called a sally.
 
-Name: ______________________   Date set: ________   Due: ________
+1. The tower captain calls, "Look to!" — the signal to get ready.
+2. Imogen takes hold of the sally on her rope.
+3. She holds it tightly.
+4. The captain calls, "Go!" and the first bell rings out above them.
+5. Imogen hears her own bell sound too early, clashing with the bell before it.
+6. The captain calls out, "Imogen, hold back a little."
 
----
+Our class rule (genuine moment): "Start a new row only when the story gives the character something new to notice. Smaller steps of the same noticing stay in one row."
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 17 ended on, from memory:
+Circle the numbers of the **two** sentences that do **not** start a new row.
 
-> "Eight rows is a long way to carry something honestly."
+1  2  3  4  5  6
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Explain why sentence 3 does not start a new row.
 
-____________________________________________________________
+______________________________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________________________
 
-An eight-row trace on one real episode.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has eight rows with inheritance in rows two to eight
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **Auditing Eight Rows**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+How many rows does Imogen's trace need for this passage? ______

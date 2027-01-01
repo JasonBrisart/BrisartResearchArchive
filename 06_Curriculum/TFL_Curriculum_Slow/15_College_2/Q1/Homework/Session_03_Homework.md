@@ -1,79 +1,29 @@
-# Session 3 Homework — The Confabulation Objection
+# Session 3 Homework — Permitted and Not Permitted
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 3 — The Confabulation Objection · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Dunmore lift-lobby task (invented).** Participants watch an animation of a lobby with three lifts, A, B and C. Indicator lights change, and in a fixed 3-second response window the participant says which lift door will open next. On 15 of 45 trials two indicator lights flicker together, so two lifts are equally plausible. A hand-grip pressure sensor is recorded as a correlate of affective intensity. A control block repeats the trials after a sudden content-free buzzer, so that general arousal can be compared with content-specific effects.
 
-Name: ______________________   Date set: ________   Due: ________
+Core 4.6: "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings. Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
 
----
+## Task 1 — Rule six changes (6 points)
 
-## 1. Recall *(1 point)*
+For each change, write permitted / not permitted / permitted only if argued, and the Core 4.6 category that decides it.
 
-Write the sentence Session 3 ended on, from memory:
+| Change | Ruling | Core 4.6 category |
+|---|---|---|
+| (a) Replace the lift-lobby animation with a car park with three barrier gates | | |
+| (b) Shorten the response window from 3 seconds to 2 seconds for all trials | | |
+| (c) Remove the 15 flicker trials | | |
+| (d) Replace the grip sensor with a wrist skin-temperature sensor | | |
+| (e) Rename the codes "A / B / C" as "left / middle / right" | | |
+| (f) Remove the response window: participants answer whenever they are ready | | |
 
-> "The answer is not clever. It is just timing."
+## Task 2 — Declare the window (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write the sentence the Dunmore methods section should use for the 2-second window in change (b).
 
-____________________________________________________________
+## Task 3 — The channel argument (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-State the objection in its strongest form and assess what proportion of their data it threatens.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states the objection without weakening it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 4 is **Prespecification**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+For change (d), say what the lab must show before the swap counts as permitted, and describe one way the Dunmore lab could show it.

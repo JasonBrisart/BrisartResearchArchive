@@ -1,83 +1,83 @@
-# Lesson 1 Student Printout: What Was Actually Communicated? - Record
+# Lesson 1 Printout — Reading the Update Symbols
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Which part of feedback is explicit?
+An invented character, Edda, expects warmth 6 from her swimming club after a race and gets warmth 4.
 
-## What I think before the lesson
+(a) Compute the error. ____________
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+(b) Name the SST 2.x component in which the manuscript places this mismatch. ____________________________
 
-## Words I need today
+(c) Name one thing SST 5.1 says has not been done. ________________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+Appendix B.1 of SST lists six symbols:
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Symbol | Read as | SST Appendix B.1 description (exact words) |
+|---|---|---|
+| S_t | S sub t | "Internal identity simulation at time t" |
+| F_t | F sub t | "External emotional feedback sampled at time t" |
+| F̂_t | F-hat sub t | "Predicted emotional feedback at time t" |
+| ε_t | epsilon sub t | "Affective prediction error at time t", computed as ε_t = F_t − F̂_t |
+| ΔS_t | delta S sub t | "Update to the simulation at time t, based on error signal" |
+| α | alpha | "Learning rate (affective sensitivity or emotional weighting factor)" |
 
-## Worked example : we do this together
+- **simulation state (S_t)**: the number that stands for the internal identity simulation at round t in a classroom model.
+- **observed feedback (F_t)**: the feedback actually recorded at round t, on the case's declared scale.
+- **predicted feedback (F̂_t)**: the feedback the simulation expects at round t, produced from S_t by the predictive function.
+- **prediction error (ε_t)**: observed minus predicted: ε_t = F_t − F̂_t.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The SST Abstract gives a different list, {S(t), R(t), E(t), F(t), A(t)}, "representing Simulation, Role, Environmental feedback, Feedback valence, and Affective weight." The manuscript never says which Abstract symbol matches which B.1 symbol.
 
-## Guided practice
+Warmth scale used today: 0 (coldest) to 10 (warmest). This is classroom convention C1, not a manuscript value.
 
+## Worked example — Tavi, round 1
 
+**Card 1.** Tavi, the new second-violin section leader of the invented Linden Park Youth Orchestra, pictures the section as friendly but reserved and expects a warm welcome: 6. The section's recorded response is cool: 4.
 
-### Example one
+| Symbol | In this round |
+|---|---|
+| S_1 | Tavi's picture of the section as friendly but reserved (words, no number) |
+| F̂_1 | 6 |
+| F_1 | 4 |
+| ε_1 | 4 − 6 = −2 |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Tavi, round 2
 
-### Example two : this one is different
+**Card 2.** Tavi now pictures the section as cautious and expects lukewarm feedback: 5. The section responds warmly: 7.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Symbol | Sentence starter | Your answer |
+|---|---|---|
+| S_2 | S_2 is … (in words) | |
+| F̂_2 | F̂_2 = … because the simulation predicts … | |
+| F_2 | F_2 = … because the recorded response is … | |
+| ε_2 | ε_2 = F_2 − F̂_2 = … − … = … | |
 
-## My own work
+**Crosswalk table** (rows 1–2 together; rows 3–6 on your own)
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Abstract symbol (Abstract word) | B.1 symbol that might pair with it | Does the manuscript state the pairing? (Yes/No) | Reason for the pairing / reason against |
+|---|---|---|---|
+| S(t) (Simulation) | | | |
+| F(t) (Feedback valence) | | | |
+| R(t) (Role) | | | |
+| E(t) (Environmental feedback) | | | |
+| A(t) (Affective weight) | | | |
+| (none) | which B.1 symbols are left over? | — | |
 
-### My work is complete when
+## On your own — Tavi, round 3
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Card 3.** Tavi pictures the section as settled and expects 7. The recorded response is 7.
 
-## Compare with a partner
+S_3 = ______________________  F̂_3 = ______  F_3 = ______  ε_3 = ______
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Then finish the crosswalk table rows 3–6.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Tavi pictures the section as hostile and expects 3; the section responds with warmth 8. F̂ = ____  F = ____  ε = ____
+2. Copy B.1's description of α exactly: ______________________________________________
+3. One reason F_t in B.1 cannot be assumed to be the Abstract's F(t): ____________________________________________

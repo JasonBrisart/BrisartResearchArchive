@@ -1,108 +1,76 @@
-# Quarter 3 — Apply
+# Quarter 3 — What a Claim Rests On
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **8 lessons of 45 minutes**
 
-**Grade 8** · Contradiction and Limits
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+In Quarters 1 and 2 students learned to make claims about records: a simulation was kept, a log shows a gap, a record shows sustained recurrence. Quarter 3 asks what each such claim rests on. Students learn the falsity test that separates an assumption from a restatement (Lesson 17), rank assumptions to find the weakest (18), dig hidden assumptions out of other people's reports (19) and find the ones built into a method — the sampling interval, the codes, the cut-offs — seeing that changing a classroom convention can change a label while the Core, which gives no numbers, cannot say which convention is right (20). They try the same tools on published facts from science (21), learn what happens to claims when an assumption fails — they survive, narrow or collapse, by one rule — using the full record that Lesson 7 kept back (22), sort the conditions the Core states for its own account from the classroom's conventions and the Core's predictions (23), and finish by writing a five-part audited claim (24). Support fades through the quarter: Lessons 17–18 give every step; Lessons 22–24 ask for judgments with only a frame.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_Stating_An_Assumption.md` | Lesson 17 — Stating An Assumption |
-| `Lesson_18_Ranking_Assumptions.md` | Lesson 18 — Ranking Assumptions |
-| `Lesson_19_Auditing_Assumptions.md` | Lesson 19 — Auditing Assumptions |
-| `Lesson_20_The_Assumption_Behind_The_Method.md` | Lesson 20 — The Assumption Behind The Method |
-| `Lesson_21_Assumptions_In_Other_Subjects.md` | Lesson 21 — Assumptions In Other Subjects |
-| `Lesson_22_When_An_Assumption_Fails.md` | Lesson 22 — When An Assumption Fails |
-| `Lesson_23_The_Audited_Claim.md` | Lesson 23 — The Audited Claim |
-| `Lesson_24_The_Assumption_Review.md` | Lesson 24 — The Assumption Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Order: Lesson 17 (project set) → 18 → 19 → 20 → **Quarter 3 Quiz** (own short period) → 21 → 22 → 23 → 24 → project due → **Quarter 3 Test** (own period).
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
+| Lesson | Question | What is new in this lesson |
+|---|---|---|
+| [17 — What a Claim Rests On](Lesson_17_What_A_Claim_Rests_On.md) | Which sentences does a claim need, and which only repeat it? | *assumption*, *restatement*, *falsity test*; the two-step check (restatement check first); the Core 3.4 "Simulation coding" row as the assumption under almost every claim; the project is set |
+| [18 — The Weakest Assumption](Lesson_18_The_Weakest_Assumption.md) | Which assumption, if it failed, would do the most damage, and which is most in doubt? | *weakest assumption*; the two-column ranking (need first, then doubt, then the tie-break); a convention is not ‘weak’ just because it is ours |
+| [19 — Hidden Assumptions](Lesson_19_Hidden_Assumptions.md) | What does someone else's claim need that it never says? | *hidden assumption*; three audit questions; Pim Castell's report on Quinn's Lesson 7 log; a ‘because’ that a log of codes cannot support |
+| [20 — The Assumption Inside a Method](Lesson_20_The_Assumption_Inside_A_Method.md) | What does each choice in making a record assume, and what happens if we change a convention? | *method assumption*; recomputing a label under a changed cut-off; which choices a label actually rests on; source tension 2 (no numbers) |
+| [21 — Assumptions Outside TFL](Lesson_21_Assumptions_Outside_TFL.md) | Do claims in science and everyday life rest on assumptions in the same way? | transfer to published facts (boiling point, pendulum clock, map scale); fail outright or need narrowing; writing a condition into a claim |
+| [22 — When an Assumption Fails](Lesson_22_When_An_Assumption_Fails.md) | When an assumption turns out false, which claims fall and which survive in a smaller form? | *collapses*, *narrows*; the consequence check and its two guard rails; Quinn's full 40-window record revealed; found facts versus lost windows |
+| [23 — Conditions the Core States](Lesson_23_Conditions_The_Core_States.md) | Which conditions does the Core itself state, and which did our classroom add? | *stated condition*; sorting stated condition, prediction and classroom convention with quotations from Core 3.3, 3.4, 4.1, 4.2, 5.1, 5.3 |
+| [24 — The Audited Claim](Lesson_24_The_Audited_Claim.md) | How do we write a claim so its support, needs and limits are all on the page? | *audited claim*; *bounded conclusion* (restated); the five parts written from a worked, a partly completed and an independent record |
+
+## Assessments
+
+| Assessment | When | Length | Points | Files |
 |---|---|---|---|---|
-| 17 | `Lesson_17_Stating_An_Assumption.md` | Stating An Assumption | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_Ranking_Assumptions.md` | Ranking Assumptions | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_Auditing_Assumptions.md` | Auditing Assumptions | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_The_Assumption_Behind_The_Method.md` | The Assumption Behind The Method | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_Assumptions_In_Other_Subjects.md` | Assumptions In Other Subjects | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_When_An_Assumption_Fails.md` | When An Assumption Fails | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_The_Audited_Claim.md` | The Audited Claim | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Assumption_Review.md` | The Assumption Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
+| Quarter 3 Quiz (Oren Malik, Tidewell Bakery) | its own short period after Lesson 20 | 15 minutes | 20 | [Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Quarter 3 Test (Dina Kerr, Hillcrest Observatory) | its own period after Lesson 24 | 45 minutes | 46 | [Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Quarter 3 Project — Audit of the Snow-Gate Report | set in Lesson 17; due before the test | about 3 hours outside lessons, in five parts | 25 | [Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-## Run it in this order
+Homework follows every lesson: about 20 minutes, 5 points, always on a new invented case; answers are in each lesson's **Homework notes**. The quiz covers Lessons 17–20 and the test Lessons 17–24; every case on both papers is new to the level, and every card or rule an item needs is printed on the paper.
 
-| Step | Do this | Open |
+## Reading
+
+Core is the only manuscript used this quarter. Teachers should read these passages before the lessons that use them.
+
+| Section | Used in | What it supplies |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: Stating An Assumption | `Lesson_17_Stating_An_Assumption.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: Ranking Assumptions | `Lesson_18_Ranking_Assumptions.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: Auditing Assumptions | `Lesson_19_Auditing_Assumptions.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: The Assumption Behind The Method | `Lesson_20_The_Assumption_Behind_The_Method.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: Assumptions In Other Subjects | `Lesson_21_Assumptions_In_Other_Subjects.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: When An Assumption Fails | `Lesson_22_When_An_Assumption_Fails.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: The Audited Claim | `Lesson_23_The_Audited_Claim.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Assumption Review | `Lesson_24_The_Assumption_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| Core 3.1 Stability, Recurrence, and Escalation | Lessons 18, 20, 23, 24 | the three regimes and the changes that define them — with no numbers, so the rule card's cut-offs are classroom conventions (source tension 2) |
+| Core 3.2 Time-Displaced Reentry | Lesson 19 | what reentry "is expected to depend on" — which a log of codes cannot show, so any ‘because’ in a report on a log is a hidden assumption |
+| Core 3.3 Conditions of Discernibility (second paragraph) | Lessons 18, 19, 22, 23 | what must remain traceable for the loop to be interpretable |
+| Core 3.4 Variable Closure and Boundary Conditions | Lessons 17–20, 22, 23 | the "Simulation coding" row (the coding assumption) and the first sentence, a stated condition |
+| Core 4.1 Affective Salience and Persistent Thought; Core 4.2 Belief-Congruent Perception | Lesson 23 and the test | predictions ("is expected to") and one stated condition (Core 4.1's interpretive-value sentence) |
+| Core 4.4 Minimal Empirical Outline | Lesson 19; Homework 23 | what any observational rendering would need |
+| Core 4.6 Scope of Empirical Specification | Lessons 20, 24 | the account "does not fix a single observational scheme"; any public rendering is "one illustrative expression of the framework" |
+| Core 5.1 Quantifying Simulation Strength; Core 5.3 Generalizability and Individual Differences | Lesson 23 | stated conditions for two of the account's notions |
 
+Classroom conventions used this quarter (each labelled where it is used): window numbering with no length; E(t) coded 0–10; the record layout and Match marks; content codes A, A′, B; the next-window outcome rule; runs, gaps and recurrences; the sampling rules; the regime rule card; the two-column ranking (new, Lesson 18); the consequence check (new, Lesson 22); the five-part audited claim (new, Lesson 24); and the person rule (a course rule, from Lesson 16).
 
-## The pivot lesson of this quarter
+## Materials to prepare
 
-**Lesson 21 — Assumptions In Other Subjects.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+- **Lesson 17:** one copy of the Q3 Project per student, handed out during the Workshop.
+- **Lesson 18:** a large two-column table on the board.
+- **Lesson 19:** highlighters in two colours.
+- **Lesson 20:** optional strips of card with holes cut at the sampled windows, for students who need to see a log being taken.
+- **Lesson 21:** optional: any printed walking map with a scale bar, and a copy reduced to half size.
+- **Lesson 22:** students' own Lesson 19 tables of Pim's hidden assumptions.
+- **Lesson 23:** optional: the ten cards cut out per pair, and three sorting mats.
+- **Lesson 24:** nothing beyond the printout.
 
-## Do not move on until
+## Printing
 
-- **Lesson 17:** every claim has two genuine assumptions
-- **Lesson 18:** every student justifies a weakest assumption for three claims
-- **Lesson 19:** every student receives an audit naming at least one per claim
-- **Lesson 20:** every student names at least three method assumptions
-- **Lesson 21:** every student audits three outside claims
-- **Lesson 22:** every student states what survives for three claims
-- **Lesson 23:** every student has a five-part claim, audited and repaired
-- **Lesson 24:** the class finds at least four hidden assumptions
+| For | Print |
+|---|---|
+| Lesson 17 | [Printout](Printouts/Lesson_17_Printout.md) · [Homework](Homework/Lesson_17_Homework.md) · [Project](Project/Q3_Project.md) |
+| Lesson 18 | [Printout](Printouts/Lesson_18_Printout.md) · [Homework](Homework/Lesson_18_Homework.md) |
+| Lesson 19 | [Printout](Printouts/Lesson_19_Printout.md) · [Homework](Homework/Lesson_19_Homework.md) |
+| Lesson 20 | [Printout](Printouts/Lesson_20_Printout.md) · [Homework](Homework/Lesson_20_Homework.md) |
+| Quiz | [Q3 Quiz](Quiz/Q3_Quiz.md), one per student |
+| Lesson 21 | [Printout](Printouts/Lesson_21_Printout.md) · [Homework](Homework/Lesson_21_Homework.md) |
+| Lesson 22 | [Printout](Printouts/Lesson_22_Printout.md) · [Homework](Homework/Lesson_22_Homework.md) |
+| Lesson 23 | [Printout](Printouts/Lesson_23_Printout.md) · [Homework](Homework/Lesson_23_Homework.md) |
+| Lesson 24 | [Printout](Printouts/Lesson_24_Printout.md) · [Homework](Homework/Lesson_24_Homework.md) |
+| Test | [Q3 Test](Test/Q3_Test.md), one per student |
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
-|---|---|---|
-| 17 | list restatements of the claim as assumptions | Test each: if that were false, would the claim fall? |
-| 18 | rank by how obvious the assumption is | Ask what happens to the claim if each one fails. |
-| 19 | return an audit saying the claims were fine | Require a minimum: every claim leans on something unstated. |
-| 20 | treat method choices as neutral | Ask what breaks: if gaps were shorter than your interval, then what? |
-| 21 | think it only applies here | Do the first one from another subject, aloud. |
-| 22 | assume the whole claim always collapses | Show one where the claim narrows rather than falls. |
-| 23 | submit a claim with no stated limits | Return it: what could your method not have seen? |
-| 24 | list restatements as assumptions | Re-run the falsity test on every listed assumption. |
-
-## Honest data rule
-
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+Keys and the rubric are for the teacher only and are not printed for students.

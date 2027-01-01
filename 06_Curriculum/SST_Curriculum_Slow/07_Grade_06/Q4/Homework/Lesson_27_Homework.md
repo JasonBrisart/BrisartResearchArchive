@@ -1,37 +1,26 @@
-# Lesson 27 Homework: Predicted Versus Observed Feedback - Compare
+# Lesson 27 Homework — Linnea's Glasshouse Tours
 
-**07_Grade_06** · Quarter 4 · **Points: 5**
+**Grade 6** · Expectations Meet Feedback · **Quarter 4** · **20 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Linnea guides visitors through the invented Fernside Glasshouse. Before each tour Linnea writes the warmth expected from the group at the end of the tour; a second guide scores the response on the warmth scale.
 
-## 1. Recall *(1 point)*
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Tour | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Expected | 3 | 4 | 2 | 3 | 4 | 3 | 3 | 4 |
+| Observed | 5 | 2 | 3 | 4 | 3 | 3 | 4 | 4 |
 
-## 2. The task *(2 points)*
+## Task 1 (1 point)
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Write the size of mismatch for each tour (observed minus expected, without its sign).
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+Find the average size for tours 1–4 and for tours 5–8. Show the division.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A newsletter says: *Linnea and the visitors are now synchronized.* Write a bounded conclusion instead: name the records and the numbers, and give one thing these records do not show.

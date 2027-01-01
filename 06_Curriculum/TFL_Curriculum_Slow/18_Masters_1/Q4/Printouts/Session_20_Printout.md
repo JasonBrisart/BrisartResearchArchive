@@ -1,228 +1,99 @@
-# Session 20 Student Printout — The Design Portfolio
+# Session 20 Printout — Did It Replicate?
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.6, second paragraph: "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself. The present manuscript remains confined to the structural logic of TFL."
 
----
+Is a public rendering the framework? What follows for replications?
 
-## Today's question
+______________________________________________________________
 
-**The Design Portfolio: students assemble the complete design package?**
+______________________________________________________________
 
-## What I think before the session
+## The studies (Five Harbours Replication Network; Dr Jonah Westerley, coordinator; invented)
 
-Answer this **before** your teacher explains anything.
+**LC-O (original).** Between-person Lantern Corridor Task: a courier walks a corridor with red, green and blue doors; the lanterns dim at the 4-second mark; the participant types a sealed prediction of the exit door. *The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.* Stakes 1 or 10 points, **50 per group**. *Probes every 20 seconds — a study convention*, coded M / P / N blind, strict rule; persistence run of 2 or more (study convention). **Result: d = .58, SE .20.**
 
-My first answer to today's question:
+**LC-R.** LC-O's materials, conventions and analysis run at three network sites, **200 per group**. **Result: d = .16, SE .10.**
 
-____________________________________________________________
+Which kind of replication is LC-R (Session 19 rule)? ______________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- **replication criterion** — the rule used to call a replication a success (significance in both; estimate inside the original's CI; estimate inside the prediction interval).
+- **inverse-variance weight** — w = 1/SE².
+- **pooled estimate (fixed effect)** — Σw·d / Σw, with SE = √(1/Σw).
+- **prediction interval (replication)** — d_orig ± 1.96·√(SE_orig² + SE_rep²): where a replication estimate should fall if both studies estimate the same effect.
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Naming what you cannot see makes the rest interpretable."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A portfolio with all nine components present.
-
-| Step | What I write |
+| Criterion (exact classroom definition) | The question it answers |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **Significance in both:** each study's 95% CI (d ± 1.96·SE) excludes 0, same direction | Did each study, alone, detect an effect? |
+| **Inside the original's CI:** the replication's estimate lies inside the original's 95% CI | Is the new estimate where the original says the effect lies? |
+| **Inside the prediction interval:** the replication's estimate lies inside d_orig ± 1.96·√(SE_orig² + SE_rep²) | Are the two estimates compatible with one common effect? |
 
-Why this is a valid example:
+**Convention 14 (pooling and heterogeneity):** w = 1/SE²; pooled = Σw·d/Σw; SE = √(1/Σw); 95% CI = ±1.96·SE; prediction interval for a replication = d_orig ± 1.96·√(SE_orig² + SE_rep²); Q = Σw(d − pooled)², df = k − 1; I² = (Q − df)/Q, 0 if negative. Fixed-effect only.
 
-____________________________________________________________
+**Convention 15 (rounding):** Correlations, d, reliabilities, SEs and CIs to two decimals (three where the comparison needs it); percentages to one decimal; I² to whole percent.
 
-## Guided practice
+## Worked example — three criteria for LC-O and LC-R
 
-### Example one
+| Criterion | Computation | Result |
+|---|---|---|
+| Significance in both | LC-O: .58 ± .392 → [.188, .972]. LC-R: .16 ± .196 → [−.036, .356] | fails |
+| Inside the original's CI | .16 < .188 | fails |
+| Inside the prediction interval | √(.20² + .10²) = .2236; 1.96 × .2236 = .438; .58 ± .438 → [.142, 1.018] | consistent |
 
-The case: A feasibility statement declaring estimation infeasible.
+**Non-example.** *'LC-R failed to replicate LC-O (p = .11), so the Lantern Corridor stakes effect is not real.'* What exactly is wrong?
 
-What was there before: ____________________________________________________________
+______________________________________________________________
 
-What happened: ____________________________________________________________
+______________________________________________________________
 
-How they relate: ____________________________________________________________
+## Practice — pool LC-O and LC-R, then write the verdict
 
-### Example two — this one is different
+| Study | d | SE | w = 1/SE² | w × d |
+|---|---|---|---|---|
+| LC-O | .58 | .20 | | |
+| LC-R | .16 | .10 | | |
+| Sum | | | | |
 
-The case: A portfolio with eight components and no feasibility statement.
+Pooled = ______  SE = ______  95% CI = [ ______ , ______ ]
 
-Is this an example of today's idea?    YES  /  NO
+Simple average of .58 and .16 = ______. Why is the pooled estimate different?
 
-What is missing:
+______________________________________________________________
 
-____________________________________________________________
+**Verdict frame.** *By [criterion], LC-R [result]. LC-R's estimate [value, CI] is [compatible / not compatible] with LC-O's [value] (prediction interval [ , ]). If both estimate one effect, the pooled estimate is [value] (95% CI [ , ]). The network's registered criterion was [ ].*
 
-What would have to change for it to count:
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-## My own work
+## On your own — LC-R2
 
-**Instructions.** Assemble all nine components and self-audit against the gate.
+A fourth network site ran a second direct replication of LC-O with **102 per group**. **Result: d = 1.12, SE .14.**
 
-Use your own material. Do not use my examples or your teacher's.
+| Criterion | Computation | Result |
+|---|---|---|
+| Significance in both | | |
+| Inside the original's CI | | |
+| Inside the prediction interval | | |
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+Pooled (LC-O with LC-R2) = ______  SE = ______  95% CI = [ ______ , ______ ]
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Verdict (name the criterion; say whether the pooled estimate should be reported, and why):
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Original d = .40 (SE .15); replication d = .25 (SE .15).
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The gate is executability. Everything else is points."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 20 | Student Printout
+1. Is the replication inside the original's 95% CI?
+2. Compute the prediction interval. Is .25 inside it?
+3. Under which of the three criteria does this replication fail?

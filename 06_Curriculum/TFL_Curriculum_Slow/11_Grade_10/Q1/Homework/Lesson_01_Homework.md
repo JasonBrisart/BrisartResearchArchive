@@ -1,79 +1,31 @@
-# Lesson 1 Homework — Where E(t) Lives
+# Lesson 1 Homework — Two Relations, Not One
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 1 — Where E(t) Lives · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Use the conventions card from the printout (weights 0.5/0.3/0.2; carried if and only if E ≥ 4). These are classroom conventions, not manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+**Kestrel Hill signal box** (invented). Dov, the signal operator, forms expectations about whether a freight train will be held at the junction. All features are on a 0–10 "hold expected" scale. Row A is cycle 1 on Monday; Row B is cycle 1 on Tuesday.
 
----
+| Row | Input(t) | Minfo(t) | Sim(t) | E(t) | Fresh Sim available for cycle 2 |
+|---|---|---|---|---|---|
+| A (Monday) | 6 | 4 | 2 | 8 | 5 |
+| B (Tuesday) | 2 | 6 | 9 | 3 | 5 |
 
-## 1. Recall *(1 point)*
+## Task 1 — Compute (2 points)
 
-Write the sentence Lesson 1 ended on, from memory:
+Compute F(t) for Row A and for Row B. Show the three products for each.
 
-> "Two relations. E(t) in one of them and nowhere else."
+## Task 2 — Same F, same next cycle? (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+A classmate says: *Monday and Tuesday have the same F in cycle 1, so cycle 2 will start from the same expectation on both days.* For each day, say which Sim value enters cycle 2 (the cycle-1 Sim carried forward, or the fresh 5), and why. Is the classmate right?
 
-____________________________________________________________
+## Task 3 — Correct a study sheet (2 points)
 
-____________________________________________________________
+An invented study sheet writes the persistence relation as a sum:
 
-## 2. The task *(2 points)*
+> Sim(t+1) = 0.5·Sim(t) + 0.5·E(t)
 
-Write both relations from memory and annotate which variables appear where.
+and works Monday's example: *Sim(2) = 0.5·2 + 0.5·8 = 5.0.*
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes both and states which variables appear where
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **Exclusive Gating**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a two-sentence correction. Sentence 1 says what is wrong with the sheet's rule and cites a Core section. Sentence 2 writes the persistence relation exactly as Core 2.5 does and gives the Sim value that the classroom conventions say enters Monday's cycle 2.

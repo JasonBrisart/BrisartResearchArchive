@@ -1,228 +1,82 @@
-# Session 11 Student Printout — Persistence And Sampling
+# Session 11 Printout — Windows, Probes and Persistence Criteria
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+W5's record: M M P P P M N N. Is W5 persistent? Write yes or no and the rule you used.
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**Persistence And Sampling: students prespecify a criterion and justify an interval?**
+Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior." Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle." No value is given in either edition (source tension 2).
 
-## What I think before the session
+- **probe** — one scheduled observation point at which the participant's current content is recorded.
+- **persistence criterion** — the prespecified rule that turns a sequence of probe codes into a persistence score.
+- **partial-match rule** — the codebook rule that decides whether a response sharing some but not all of the identified content counts as a match.
 
-Answer this **before** your teacher explains anything.
+**Conventions box**
+- Operational window: "The 5-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length."
+- Probe interval: "Probes every 30 seconds — a study convention."
+- Partial-match rule: "Same agent and same action = Match (M), whatever the timing word; same agent, different action = Partial (P); different agent or no content = No match (N); unscoreable responses are excluded and counted."
+- Persistence criteria: "C1 (strict): count consecutive probes coded M from probe 1, stopping at the first P or N. C2 (lenient): count consecutive probes coded M or P from probe 1, stopping at the first N. A participant is 'persistent' if the run is 3 or more. These criteria and the cut are classroom conventions; Core 2.5 names a persistence threshold but gives no value." A run that starts with N (or, under C1, with P) is 0.
 
-My first answer to today's question:
+## Wrenfield probe records (invented)
 
-____________________________________________________________
+Sealed expectation about a 20-second canal-lock clip: "the lock-keeper opens the lower gate before the barge moves". Blind coder.
 
-____________________________________________________________
+| Participant | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 |
+|---|---|---|---|---|---|---|---|---|
+| W1 | M | M | M | P | N | N | N | N |
+| W2 | M | P | M | M | N | N | N | N |
+| W3 | M | M | M | M | M | N | N | N |
+| W4 | P | N | N | N | N | N | N | N |
+| W5 | M | M | P | P | P | M | N | N |
+| W6 | M | N | M | N | M | N | N | N |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+W1 (M M M P N N N N): C1 = 3 (P stops it); C2 = 4 (N at probe 5 stops it). Persistent under both.
+W5 (M M P P P M N N): C1 = 2; C2 = 6. Not persistent under C1; persistent under C2.
 
-____________________________________________________________
+Non-example: scoring both ways, then reporting the lenient one because it gives "most participants (4 of 6)". The defect is the order.
 
-## Words I need today
+## Practice — score the rest
 
-**confabulation** — constructing the expectation after the outcome.
+*C1: where is the first P or N?  C2: where is the first N?*
 
-My own example: ____________________________________________________________
+| Participant | C1 run | C2 run | Persistent C1? | Persistent C2? |
+|---|---|---|---|---|
+| W1 | 3 | 4 | yes | yes |
+| W2 | | | | |
+| W3 | | | | |
+| W4 | | | | |
+| W5 | 2 | 6 | no | yes |
+| W6 | | | | |
+| Count persistent | | | | |
 
-**prespecification** — recording what will be measured before the data exist.
+## On your own
 
-My own example: ____________________________________________________________
+(a) C3: *count the probes coded M among probes 1–4; persistent if 3 or more.*
 
-**blind coding** — scoring by somebody who does not know the condition.
+| Participant | M codes in probes 1–4 | Persistent under C3? |
+|---|---|---|
+| W1 | | |
+| W2 | | |
+| W3 | | |
+| W4 | | |
+| W5 | | |
+| W6 | | |
+| Count persistent | | |
 
-My own example: ____________________________________________________________
+(b) Counts persistent: C1 ____ · C2 ____ · C3 ____. One sentence on what they show:
 
-
-## Follow-along notes
-
-Last session ended on this sentence: "An instrument that runs perfectly can still measure the wrong thing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A criterion with an explicit partial-match rule.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named vulnerability in the student's own criterion.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A criterion with borderline cases left unspecified.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete both specifications and identify a post-hoc vulnerability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(c) Prespecification paragraph (four to six lines): partial-match rule, primary criterion, cut, handling of unscoreable probe responses, and which numbers are conventions.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Naming how it could be gamed is what stops you gaming it."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 11 | Student Printout
+1. Score this record under C1 and C2: P M M M M N N N.
+2. Is the participant persistent under each criterion?
+3. Name every number in today's scoring that is a convention.

@@ -1,214 +1,109 @@
-# Lesson 16 Student Printout — The Long Chain Review
+# Lesson 16 Printout — Honest Or Long
+**Grade 4** · Carry Forward · **Quarter 2** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Pat's trace has 6 rows and some question marks. Dev's trace has 8 rows and every cell filled. A pupil in another class says, "Dev's must be the better trace — it's fuller." Is that a good reason? ______  Why? ______________________________
 
----
+### The story: The Lighthouse Steps
 
-## Today's question
+> It is open day at Fernhill Point lighthouse. A sign by the door says: "120 steps to the lamp room. Landing windows at steps 40 and 80." Marnie reads it. "I'll see the bay from the first window," she thinks. She starts to climb. The stone steps wind round and round.
+>
+> At step 40 she reaches the first landing window. Through it she can see Fernhill Bay and the roofs of the village. "Forty more steps to the next window," she thinks.
+>
+> Somewhere past step 60, Marnie's legs start to ache. She slows down and holds the rail. She remembers the sign: the next window is at step 80. "I'll rest there," she thinks.
+>
+> At step 80 she reaches the second window. A gull is sitting on the ledge outside, so close that she can see its yellow eye. It flaps away. Marnie remembers that the sign said 120 steps. "Only 40 to go," she thinks.
+>
+> The last steps are narrower and steeper. Near the top, Marnie hears a low humming from above. She remembers the guide at the door saying that the great lamp still turns every night. "That must be the lamp," she thinks.
+>
+> At step 120 she pushes open a small door into the lamp room. The great glass lamp is turning slowly, and the humming is coming from its motor. "I'll watch it go all the way round," she thinks.
 
-**The Long Chain Review: students consolidate long-chain work?**
+## Key idea
 
-## What I think before the lesson
+- **invented entry:** an entry the story does not support.
+- **supported:** an entry is supported when you can point to the words in the story that show it.
+- A whole row for a moment the story never describes is invented too.
+- **Our class rule (question mark):** When the story does not say, write "? (the story does not say)". A question mark in Notices, Remembers or Expects next is honest and earns full credit; it is never broken.
+- Ask "Can I check it against the story?", not "Is it longer?"
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+**Pat's trace**
 
-____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the sign: 120 steps, windows at 40 and 80 | ? (the story does not say) | she'll see the bay from the first window | 120 steps, windows at 40 and 80 — I'll see the bay from the first one. |
+| 2 | I'll see the bay from the first window | at step 40, Fernhill Bay and the roofs of the village | ? (the story does not say) | the next window is 40 more steps up | There's the bay from step 40 — forty more steps to the next window. |
+| 3 | forty more steps to the next window | past step 60 her legs ache; she slows and holds the rail | the sign: the next window is at step 80 | she'll rest at step 80 | My legs ache past step 60 — I'll rest at the window at 80. |
+| 4 | I'll rest at the window at 80 | at step 80, a gull on the ledge with a yellow eye; it flaps away | the sign said 120 steps | only 40 to go | A gull at the step-80 window — only 40 steps to go. |
+| 5 | only 40 steps to go | narrower, steeper steps; a low humming from above | the guide said the lamp still turns every night | that must be the lamp | Humming above the steep steps — that must be the lamp. |
+| 6 | that must be the lamp | the great glass lamp turning slowly; humming from its motor | ? (the story does not say) | she'll watch it go all the way round | The lamp is turning and humming — I'll watch it go all the way round. |
 
-____________________________________________________________
+Row 2 in Dev's trace is the same as Pat's, except Remembers: "her grandad was a lighthouse keeper". The story does not say this. It is an **invented entry**. Pat's "?" is honest.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Not a good reason:** "Marnie *might* have a grandad who was a keeper." Might be true is not supported.
 
-Why:
+## Practice
 
-____________________________________________________________
+**Dev's trace.** Highlight yellow what you can find in the story, pink what you cannot. Write the story's words, or "not found".
 
-## Words I need today
+| Moment | Handed on | Notices | Remembers | Expects next | Right now | Find it |
+|---|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the sign: 120 steps, windows at 40 and 80 | she has climbed lots of towers before | she'll see the bay from the first window | 120 steps, windows at 40 and 80 — I'll see the bay from the first one. | |
+| 2 | I'll see the bay from the first window | at step 40, Fernhill Bay and the roofs of the village | her grandad was a lighthouse keeper | the next window is 40 more steps up | There's the bay from step 40 — forty more steps to the next window. | |
+| 3 | forty more steps to the next window | past step 60 her legs ache; she slows and holds the rail | the sign: the next window is at step 80 | she'll rest at step 80 | My legs ache past step 60 — I'll rest at the window at 80. | |
+| 4 | I'll rest at the window at 80 | at step 70 she stops to drink from her water bottle | she packed the bottle that morning | she'll feel better | A drink at step 70 — I'll feel better now. | |
+| 5 | I'll feel better now | at step 80, a gull on the ledge with a yellow eye; it flaps away | the sign said 120 steps | only 40 to go | A gull at the step-80 window — only 40 steps to go. | |
+| 6 | only 40 steps to go | narrower, steeper steps; a low humming from above | the guide said the lamp still turns every night | that must be the lamp | Humming above the steep steps — that must be the lamp. | |
+| 7 | that must be the lamp | at step 100 a ship's horn sounds from the bay | ships pass the lighthouse every night | she'll see the ship from the top | A ship's horn at step 100 — I'll see the ship from the top. | |
+| 8 | I'll see the ship from the top | the great glass lamp turning slowly; humming from its motor | she has seen the lamp on a postcard | she'll watch it go all the way round | The lamp is turning and humming — I'll watch it go all the way round. | |
 
-**carry forward** — the moment you just had becomes the start of the next.
+Invented entries: ______________________________________________
 
-My own example: ____________________________________________________________
+Invented rows: ______________________________________________
 
-**inherit** — what the new moment receives from the one before it.
+Rows that pass the link test but start from an invented row: ______________________________
 
-My own example: ____________________________________________________________
+## On your own
 
-**chain** — a run of moments each beginning from the one before.
+Inez's painting. Read the story. Which trace is better? Give two reasons, each tied to the story's words.
 
-My own example: ____________________________________________________________
+> On Friday at 3:00 pm Inez paints a blue fish in the Fernhill Primary art room. The paint is still wet and shiny. The art teacher says, "Leave it on the drying rack until Monday." Inez slides it onto the top shelf of the rack. "I hope it doesn't smudge," she thinks. On Monday at 9:00 am Inez checks the rack. Her fish is dry and flat, but one fin has a smudge where the shelf above touched it.
 
+**Trace X**
 
-## Follow-along notes
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (Fri 3:00 pm) | ? (the story does not say) | her blue fish; the paint is wet and shiny | ? (the story does not say) | ? (the story does not say) | My fish is still wet and shiny. |
+| 2 | my fish is still wet | the teacher says, "Leave it on the drying rack until Monday"; she slides it onto the top shelf | ? (the story does not say) | it might smudge | It's on the top shelf till Monday — I hope it doesn't smudge. |
+| — gap: not traced — | | | | | |
+| 3 (Mon 9:00 am) | ? (gap — not traced) | the fish is dry and flat; one fin has a smudge where the shelf above touched it | she put it on the rack on Friday | ? (the story does not say) | It's dry, but one fin got smudged. |
 
-Last lesson ended on this sentence: "Sometimes nothing is wrong. Something is absent."
+**Trace Y**
 
-Today's idea, in my teacher's words:
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (Fri 3:00 pm) | ? (the story does not say) | her blue fish; the paint is wet and shiny | she painted a red fish last term | it will win a prize | My fish is wet and shiny — it'll win a prize. |
+| 2 | it'll win a prize | the teacher says, "Leave it on the drying rack until Monday"; she slides it onto the top shelf | paint dries in an hour | it might smudge | It's on the top shelf till Monday — I hope it doesn't smudge. |
+| 3 (Fri 3:15 pm) | I hope it doesn't smudge | she shows her friend the fish on the rack | ? (the story does not say) | her friend will like it | I've shown my friend — she'll like it. |
+| 4 (Mon 9:00 am) | she'll like it | the fish is dry and flat; one fin has a smudge where the shelf above touched it | she put it on the rack on Friday | she will paint it again on Tuesday | One fin's smudged — I'll paint it again on Tuesday. |
 
-____________________________________________________________
+The better trace is ______ because:
 
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A short honest trace scored as highly as a long one.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A long trace with invented rows correctly identified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Praising the longest trace without checking its later rows.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with the term's longest traces compared for honest fading.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. ______________________________________________________________
+2. ______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*Story: "A girl at the Fernhill Café counter reads the menu board: 'Soup of the day: tomato'. She orders a bowl." Three entries from one row:*
 
-____________________________________________________________
+- A. Notices: the board says "Soup of the day: tomato"
+- B. Remembers: tomato is her favourite soup
+- C. Expects next: ? (the story does not say)
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: two chains that touch, and what that does."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 16 | Student Printout
+1. Which entry is invented? ______
+2. Which entry is honest and earns full credit? ______
+3. Which entry is supported? ______

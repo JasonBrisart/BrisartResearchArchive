@@ -1,79 +1,37 @@
-# Lesson 18 Homework — Counting The Breaks
+# Lesson 18 Homework — Two Library Sets
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 18 — Counting The Breaks · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two invented record sets were kept at Fernmouth Library. Bertram Shaw, the librarian, kept the Reading Room set. Dov Brenner, who drives the library van, kept the Van Round set. Every card is prospective; runs were counted with θ = 5 (a classroom convention, not a manuscript value).
 
-Name: ______________________   Date set: ________   Due: ________
+Rules (classroom conventions, not manuscript values): Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. To pool, add matching boxes, then work out the rates.
 
----
+| Set | Long-running: accurate / cards | Short-lived: accurate / cards |
+|---|---|---|
+| Reading Room set | 2 / 5 | 3 / 4 |
+| Van Round set | 1 / 1 | 3 / 9 |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 18 ended on, from memory:
+Give both row rates for each set (fraction and percent).
 
-> "You tested a claim instead of accepting it."
+| Set | Long-running row rate | Short-lived row rate |
+|---|---|---|
+| Reading Room set | | |
+| Van Round set | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Pool the two sets.
 
-____________________________________________________________
+| | Accurate | Inaccurate | Row total | Row rate |
+|---|---|---|---|---|
+| Long-running | | | | |
+| Short-lived | | | | |
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-A three-break trial in pairs with class numbers pooled and compared to predictions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares the pooled number with their prediction
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
+Write one sentence comparing the pooled table with the two sets.
 
 ____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **When My Data Disagrees**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.

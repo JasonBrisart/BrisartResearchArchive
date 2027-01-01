@@ -1,19 +1,13 @@
-# Lesson 29 Home Activity: A Careful Story Ending - Audit
+# Lesson 29 Home Play — A Three-Day Spoon Story
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What matched? What do we still not know?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, three spoons in a row (Day 1, Day 2, Day 3), a cup and three socks.
 
-## 2. Do this together
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
-
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+**Play.**
+1. **Day 1 (first spoon).** The toy guesses: "You will give me the cup." A grown-up at home gives it a sock. Put the cup (the guess) and the sock (what happened) by the first spoon. "Different — a surprise!"
+2. **Day 2 (second spoon).** The toy tries again: "You will give me a sock." It gets a sock. "Same!"
+3. **Day 3 (third spoon).** The guess stays: "a sock". It gets a sock. "Same again!"
+4. The child tells the story from Day 1, touching each spoon. The cup stays by the first spoon: we keep the first guess.

@@ -1,37 +1,20 @@
-# Lesson 32 Homework: A Careful Story Ending - Review
+# Lesson 32 Homework — Nimbus the Cloud (a story to share)
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · Not scored
 
-Learner code: __________  Date set: ________  Due: ________
+For the family adult: this is an optional story to read aloud and talk about. It is not scored and nothing comes back to school. The story is about an invented cloud. Talk only about the story — there is no need to ask about your child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## The story
 
-## 1. Recall *(1 point)*
+1. Nimbus the Cloud floats over a field. It looks down at a farmer's dry carrots.
+2. Nimbus says, "I think the carrots want rain." That is Nimbus's guess.
+3. A little wind comes and pushes Nimbus towards the hill.
+4. Nimbus is over the hill now. The story stops.
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a round grey cloud with a small smile over a field of carrots; then the same cloud drifting towards a green hill]
 
-## 2. The task *(2 points)*
+## Things to talk about (no right answers to hand in)
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+- What did Nimbus guess? (Nimbus guessed the carrots want rain.)
+- Did it rain on the carrots? (The story stops before we find out — we can't tell yet.)
+- Try a careful ending together: "The story tells us ___. The story does not tell us ___."

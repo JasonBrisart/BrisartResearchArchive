@@ -1,214 +1,75 @@
-# Lesson 11 Student Printout — Counting Windows
+# Lesson 11 Printout — Counting Windows
+**Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bram watches the striker's run-up. It lasts 2 seconds. How many windows is that?
 
----
+Answer: ______________________  What did you need to know? ______________________
 
-## Today's question
+## Key idea
 
-**Counting Windows: students estimate window counts for real activities?**
+- **Window count:** the number of windows in a stretch of time under a stated convention: time ÷ window length.
+- Same units first: 200 ms = 0.2 s · 250 ms = 0.25 s (both classroom conventions, not manuscript values) · 1 minute = 60 s.
+- Always write the convention with the answer, e.g. ‘10 windows at 200 ms (classroom convention, not a manuscript value)’.
+- Window *n* covers (*n* − 1) × 0.2 s to *n* × 0.2 s at 200 ms. Each window includes its start time and stops just before its end time.
+- **Edge rule** (classroom convention, not a manuscript value):
+  - *Which window holds a moment?* time ÷ 0.2 → keep the whole-number part → add 1. A moment exactly on an edge belongs to the window that **starts** there: 1.6 s → 8 → **window 9**.
+  - *Last window of a stretch that runs until an edge time?* end time ÷ 0.2, and do **not** add 1: a stretch until 3.6 s ends in window 18.
 
-## What I think before the lesson
+Timeline strip at 200 ms (classroom convention, not a manuscript value):
 
-Answer this **before** your teacher explains anything.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Covers (s) | 0.0–0.2 | 0.2–0.4 | 0.4–0.6 | 0.6–0.8 | 0.8–1.0 | 1.0–1.2 | 1.2–1.4 | 1.4–1.6 | 1.6–1.8 | 1.8–2.0 |
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+Bram watches the striker's run-up: 2 s.
+1. Same units: window length 200 ms = 0.2 s; time = 2 s.
+2. Divide: 2 ÷ 0.2 = 10.
+3. Answer: **10 windows at 200 ms (classroom convention, not a manuscript value).**
 
-____________________________________________________________
+Which window holds 1.3 s? 1.3 ÷ 0.2 = 6.5 → whole part 6 → add 1 → **window 7** (1.2–1.4 s).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Edge case: which window holds 1.6 s? 1.6 ÷ 0.2 = 8 → whole part 8 → add 1 → **window 9** (1.6–1.8 s). 1.6 s is where window 9 starts.
 
-Why:
+**Not like this:** *2 seconds ÷ 200 = 0.01 windows.* Seconds were divided by milliseconds. Put both in the same unit first.
 
-____________________________________________________________
+**Partly completed:** Wren's amber light lasts 3 s.
+- Same units: window length = ______ s; time = ______ s.
+- Divide: ______ ÷ ______ = ______.
+- Answer: ______ windows at ______ ms (classroom convention, not a manuscript value).
 
-## Words I need today
+## Practice — two conventions
 
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Update rate is not content duration."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A forty-five minute lesson estimated at about thirteen thousand windows.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student showing the division for each estimate.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An estimate produced without any calculation.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Window estimates for five activities of different lengths, with arithmetic shown.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Event | Time in seconds | At 200 ms | At 250 ms |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Striker's run-up as Bram watches | 2 s | | |
+| Wren's amber light | 3 s | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+What moved when the convention changed? ____________________________________
 
-____________________________________________________________
+What did not change? ________________________________________________________
 
-____________________________________________________________
+## On your own
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+1. Mara waits 7 minutes at the Pier Road stop for the number 12 bus.
+   Time in seconds: ______  At 200 ms: ______ windows  At 250 ms: ______ windows
 
-____________________________________________________________
+2. One 45-minute school lesson.
+   Time in seconds: ______  At 200 ms: ______ windows  At 250 ms: ______ windows
 
-### My work is complete when
+3. At 200 ms, which window holds the moment 2.5 s after Bram's run-up began? Window ______
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+4. In one sentence: when the convention changed from 200 ms to 250 ms, what changed and what did not?
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The numbers get large very fast."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 11 | Student Printout
+1. A 5-second event. How many windows at 200 ms (classroom convention, not a manuscript value)? ______
+2. The same event at 250 ms (classroom convention, not a manuscript value)? ______
+3. Which window holds the moment 0.9 s at 200 ms? ______

@@ -1,210 +1,77 @@
-# Lesson 22 Student Printout — When The Interrupt Is Wrong
+# Lesson 22 Printout — Which Reminder Brings It Back?
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The adult reads every line in the left column. The child draws matching lines, circles, points or says (the adult writes spoken answers word for word).
 
----
+The time line and the matching lines are classroom tools, not part of the manuscripts.
 
-## Today's question
+## Opening problem
 
-**When The Interrupt Is Wrong: students analyse an interrupt whose expectation failed?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can do this anywhere."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A wrong interrupt about who would be at the door.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| On Monday Lulu expects a clown with a red nose at Saturday's circus. On Thursday she sees a red round sweet and a green leaf. Which one could bring the circus back? | Points: **[red round sweet]** / **[green leaf]** |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**reminder**: something noticed now that is like something from before and brings an old expectation back.
 
-## Guided practice
+Two old expectations? Match each new thing to the one it is **like**, or to **neither**. A brand-new expectation did not come back.
 
-### Example one
+## Worked example — Pip's week
 
-The case: A wrong interrupt about which page the book opened to.
+**Monday.** Pip sees a poster: a drum parade on Saturday. He expects drums. Lulu tells him the library van will bring a pirate book on Friday. He expects a pirate book.
+**Tuesday and Wednesday.** Pip thinks about neither.
+**Thursday.** Pip notices a biscuit tin tapped like a drum, a toy boat with a pirate flag, and the bus horn. When he hears the rat-a-tat, he says: "The drum parade is on Saturday!"
 
-What was there before: ____________________________________________________________
+| Noticed on Thursday | Like | Could bring back |
+|---|---|---|
+| [biscuit tin and spoon] | the drums | the parade |
+| [boat with pirate flag] | the pirate book | the pirate book |
+| [bus] | neither | nothing |
 
-What happened: ____________________________________________________________
+The reminder in the story: the biscuit tin.
 
-How they relate: ____________________________________________________________
+## Practice — Tess's week
 
-### Example two — this one is different
+**Monday.** Tess expects the swimming trip on Friday and the new glitter paints next week.
+**Thursday.** Tess notices Nia's towel smelling of the swimming pool, a sparkly card on the wall, and Bruno's cheese sandwich. She sniffs the towel and says, "Swimming tomorrow!"
 
-The case: A correct interrupt offered instead, which shows nothing.
+| Noticed on Thursday | | Old expectation |
+|---|---|---|
+| [towel] | | glitter paints |
+| [sparkly card] | | neither |
+| [sandwich] | | swimming trip |
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| Draw a line from each Thursday thing to what it is like. | Draws lines. |
+| Which reminder brought something back in the story? | Points. |
 
-What is missing:
+## On your own — Bruno's week
 
-____________________________________________________________
+**Monday.** Bruno expects a bouncy castle at the fair on Sunday. He also expects Mr Fennel to make lemon buns on Friday.
+**Tuesday and Wednesday.** Bruno thinks about neither.
+**Thursday.** Bruno notices a yellow lemon on Lulu's lunch tray, Pip bouncing on a cushion (*boing, boing*), and a red toy car. When he sees Pip bouncing, he says: "The bouncy castle is on Sunday!"
 
-What would have to change for it to count:
+| Noticed on Thursday | | Old expectation |
+|---|---|---|
+| [lemon] | | bouncy castle |
+| [Pip bouncing] | | lemon buns |
+| [red car] | | neither |
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each wrong interrupt traced backwards and written up.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Adult reads | Child does |
+|---|---|
+| Draw a line from each Thursday thing to what it is like. | Draws lines. |
+| Which reminder brought an expectation back in the story? | Circles one picture. |
+| What might the lemon bring back? | Says it. |
+| Bruno sees a snail and says, "That snail will go slowly." Did an old expectation come back? | Circles **comes back** / **brand-new** |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The wrong ones are the ones we can see."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 22 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| On Monday Nia expects a picnic by the river on Sunday and a new bus-route map on Friday. On Thursday she notices (a) a picnic basket, (b) a squiggly drawing of roads, (c) a blue cup. 1. Which could bring back the picnic? | Points: **a** / **b** / **c** |
+| 2. Which is like neither? | Points: **a** / **b** / **c** |

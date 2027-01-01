@@ -1,79 +1,45 @@
-# Lesson 20 Homework — The Assumption Behind The Method
+# Lesson 20 Homework — The Assumption Inside a Method
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 20 — The Assumption Behind The Method · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bertram Oyelaran is a keeper at the invented Hartwell Zoo. At feeding time he is on the sea-lion rocks. Sim A: ‘the sea lions will refuse their 3 pm feed’.
 
-Name: ______________________   Date set: ________   Due: ________
+Windows are numbered 1, 2, 3 … with no length; E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. (Classroom conventions, not manuscript values.)
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the sea lions lie on the rocks and do not look up | A | unclear | 3 |
+| 2 | at the clatter of the bucket, the biggest sea lion slides into the water | A | contradicts | 4 |
+| 3 | the others stay on the rocks | A | unclear | 5 |
+| 4 | a visitor asks Bertram the way to the penguins | — | — | 3 |
+| 5 | two sea lions swim to the feeding platform | A | contradicts | 6 |
+| 6 | the first fish is thrown; nobody takes it at once | A | agrees | 7 |
 
-## 1. Recall *(1 point)*
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes but gives no numbers). Find the first window marked "contradicts"; at least 4 windows must follow it. After-count = windows after it with A active. After-count 0 or 1 → rapid resolution; exactly 2 → unclassified; 3 or more → **escalation** if the rise (E(t) in the last window minus E(t) in the first contradiction window) is at least the cut-off **and** a later window is marked "contradicts"; otherwise **sustained recurrence**.
 
-Write the sentence Lesson 20 ended on, from memory:
+## Task 1 — The card with a cut-off of 2 (2 points)
 
-> "Every measurement choice is an assumption in disguise."
+Give the after-count, the rise and whether there is a later contradiction. Then give the label.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________
 
-____________________________________________________________
+## Task 2 — Change the convention (1 point)
 
-____________________________________________________________
+What is the label with a cut-off of 4? Show the step that changes.
 
-## 2. The task *(2 points)*
+______________________________________________
 
-List the assumptions behind three of their own measurement choices.
+## Task 3 — What the label rests on (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+(a) Name the method assumption that the label in Task 1 rests on.
 
-**Your teacher is looking for:** every student names at least three method assumptions
+______________________________________________
 
-____________________________________________________________
+Core 3.1, in full:
+- "System behavior may take the form of rapid resolution, sustained recurrence, or escalation under unresolved contradiction." (Core 3.1)
+- "These regimes are defined by changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input." (Core 3.1)
 
-____________________________________________________________
+(b) Using Core 3.1's words above, explain why the Core cannot settle which cut-off is right.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Assumptions In Other Subjects**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

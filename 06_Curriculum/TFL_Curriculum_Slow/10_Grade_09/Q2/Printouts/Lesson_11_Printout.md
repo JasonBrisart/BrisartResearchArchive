@@ -1,214 +1,88 @@
-# Lesson 11 Student Printout — The Cost Of Adding
+# Lesson 11 Printout — What an Extra Variable Costs
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented Harbour Town weather board shows this forecast every day: *Tomorrow it will either rain or not rain.*
 
----
+Over a year, the forecast was never wrong. Is it a good forecast? What would a forecast need to say for a day's weather to prove it wrong?
 
-## Today's question
+_______________________________________________________________
 
-**The Cost Of Adding: students quantify what a sixth variable would cost?**
+_______________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Testable claim:** A claim that some possible record could contradict.
 
-My first answer to today's question:
+Classroom model (classroom convention, not a manuscript value): `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)`, 0–10 scale, weights at least 0 and adding to 1, fixed for the run.
 
-____________________________________________________________
+Extended model with a free extra term: `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) + X`, where X can be chosen after the record is seen.
 
-____________________________________________________________
+- A free X can always close the gap to the record, so no record could contradict the extended model.
+- A fixed X (decided in advance) is testable, but it is still an undeclared term, so it breaks closure (Core 3.4).
+- Core 6.1 calls TFL "a constrained, falsifiable component within a broader cognitive framework". The Core does not itself link closure to falsifiability; that link is our reasoning.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+Tamsin's cycle: `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 6; weights (0.5, 0.3, 0.2), a classroom convention. Invented coded record: 7.0.
 
-____________________________________________________________
+1. Run: F = 0.5·2 + 0.3·8 + 0.2·6 = 1.0 + 2.4 + 1.2 = 4.6.
+2. Record 7.0 ≠ 4.6, so the record contradicts this run.
+3. Free X: 4.6 + X = 7.0, so X = 2.4.
+4. The extended model fits, only because X was chosen after seeing the record.
 
-## Words I need today
+Not a correct conclusion: *The record contradicts the run, so TFL is false.* (The record contradicts one run built on classroom conventions. Other weights, such as (0, 0.5, 0.5), give 7.0 exactly, and TFL itself gives no weights.)
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+## Practice
 
-My own example: ____________________________________________________________
+Tamsin's cycle, F without X = 4.6.
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Partly is a real answer. Forcing it either way is not."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A contradicting persistence result absorbed by a new variable.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named result that the addition would explain away.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A cost stated as reduced parsimony with no example.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** For three proposals, name a currently-contradicting result the addition would absorb.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Record | Equation | X | Fits? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1.0 | | | |
+| 4.6 | | | |
+| 0 | | | |
+| 10 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+For any record r on the 0–10 scale, X = r − 4.6, which is between ______ and ______. So no record ______________________________.
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+**Ticket-office case (invented).** At the Harbour Town ticket office, Dev codes one cycle for an invented clerk expecting the 9:20 ferry to be announced: `Input(t)` = 5, `Minfo(t)` = 9, `Sim(t)` = 2. Weights (0.2, 0.5, 0.3), a classroom convention, not a manuscript value.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+1. Compute F.
 
-____________________________________________________________
+   _______________________________________________________________
 
-### My work is complete when
+2. Two invented records: 3.0 and 8.5. Does each contradict the run?
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+   _______________________________________________________________
 
-## Compare with a partner
+3. With a free X, find X for each record.
 
-My partner's idea:
+   _______________________________________________________________
 
-____________________________________________________________
+4. A second student proposes X fixed at +1, decided in advance. What does that version predict? Does record 8.5 contradict it? Is that version testable? Does it respect closure?
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Version | Prediction | Can a record contradict it? | Respects closure? |
+|---|---|---|---|
+| No X | | | |
+| Free X | | | |
+| Fixed X = +1 | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Define *testable claim*.
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. A run gives F = 5.3. With a free X, what X fits a record of 2.0?
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
+3. One sentence: why can no record contradict a model with a free extra term?
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If it can absorb any result, it can never fail."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 11 | Student Printout
+   _______________________________________________________________

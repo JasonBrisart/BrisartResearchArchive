@@ -1,82 +1,67 @@
-# Lesson 10 Student Printout: Two Different Guesses - Explain
+# Lesson 10 Printout — Whose Guess Is It?
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+> **For the adult.** The child does not read or write. You speak every guess with the puppets and ask "Whose guess? Which colour?" before each cloud is placed. Colour rule (classroom convention): Pip blue, Momo yellow, Tavi green, Rosa pink. Gus has no cloud. A cloud goes on what the character **said**.
 
-## What I think before the lesson
+## Card templates (cut out; keep all year)
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+- **Colour clouds** — the same cloud shape as the Lesson 2 cloud card, coloured in: blue (Pip), yellow (Momo), green (Tavi), pink (Rosa). Make two of each colour per child.
+- **Colour key strip** — four small boxes in a row: Pip's picture + blue cloud · Momo's picture + yellow cloud · Tavi's picture + green cloud · Rosa's picture + pink cloud.
 
-## Words I need today
+## Opening problem
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+[Picture: a sand bucket covered by the play cloth; Pip, Momo and Tavi sitting round it.]
 
-## Follow-along notes
+"Three friends will guess. How will we know whose cloud is whose?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "**Whose guess** means which character said the guess. Each friend's cloud has its own colour."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the sand bucket
 
-## Guided practice
+| Picture | Cloud placed | Said by |
+|---|---|---|
+| a spade | blue | Pip: "I think there's a spade." |
+| a toy crab | yellow | Momo: "I think there's a toy crab." |
+| a shell | green + 👁 | Tavi: "I think there's a shell." Cloth up: a shell. |
 
+"Whose guess was the crab?" → Momo's (yellow).
 
+## Practice — Rosa's hat (together)
 
-### Example one
+Pictures: **H1** a sun hat · **H2** a cap · **H3** a woolly hat. Rosa comes out wearing the cap.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Picture | Cloud space | Said by |
+|---|---|---|
+| H1 sun hat | [cloud] | Momo: "Rosa will wear the sun hat." |
+| H2 cap | [cloud] [eye] | Tavi: "Rosa will wear the cap." |
+| H3 woolly hat | [cloud] | Pip: "Rosa will wear the woolly hat." |
 
-### Example two : this one is different
+## On your own — Gus's ride
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Pictures: **R1** the high swing · **R2** the low swing · **R3** the red slide. Gus goes down the red slide.
 
-## My own work
+The adult says the guesses: Rosa: "Gus will go down the red slide." Pip: "Gus will go on the high swing." Momo: "Gus will go on the low swing."
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| R1 high swing | R2 low swing | R3 red slide |
+|---|---|---|
+| [cloud space] | [cloud space] | [cloud space] [eye space] |
 
-### My work is complete when
+"Whose guess was the high swing?" "Point to Rosa's cloud."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Exit ticket — Momo's toy
 
-## Compare with a partner
+Pictures: **K1** a kite with a blue cloud on it · **K2** a ball with a green cloud on it.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+"Whose guess was the kite?" "Point to Tavi's cloud."
 
-## What my work showed
+[Pointing space]
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Gus's ride: pink ____ blue ____ yellow ____ eye ____
+> Placed a cloud by "what they like" rather than what was said? ____
+> Exit ticket: 1 ____ 2 ____

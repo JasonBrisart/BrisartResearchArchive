@@ -1,79 +1,35 @@
-# Lesson 24 Homework — The Parameter Review
+# Lesson 24 Homework — Platform 2 Records
+**Grade 9** · The Formal System · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 3**
-**Follows:** Lesson 24 — The Parameter Review · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Invented records from a Platform 2 station study at Harbour Town (0 = ‘the train is certainly not departing now’, 10 = ‘certainly departing now’). Use the classroom model: F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t), weights at least 0 and adding to 1 (classroom conventions, not manuscript values).
 
-Name: ______________________   Date set: ________   Due: ________
+| Record | Input | Minfo | Sim | Coded F |
+|---|---|---|---|---|
+| J | 8 | 2 | 4 | 4.4 |
+| K | 2 | 6 | 10 | 6.0 |
+| L | 5 | 1 | 9 | 4.6 |
+| M | 3 | 3 | 3 | 4.0 |
 
----
+## Task 1 — Estimate the weights (3 points)
 
-## 1. Recall *(1 point)*
+Use F − Sim = w1·(Input − Sim) + w2·(Minfo − Sim) for records J and K. Write both equations, solve, and check both records.
 
-Write the sentence Lesson 24 ended on, from memory:
+Equation from J: ______________________ Equation from K: ______________________
 
-> "Next time: arguing about the structure itself."
+w1 = ____ w2 = ____ w3 = ____
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Check J: ______________________ Check K: ______________________
 
-____________________________________________________________
+## Task 2 — Check (1 point)
 
-____________________________________________________________
+Does record L fit your estimate? Show the working.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Review with six parameters judged for observational support.
+## Task 3 — The odd record (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Explain why record M fits no classroom weights at all, and say what that points to instead.
 
-**Your teacher is looking for:** the class judges at least four correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **The Structural Argument**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,83 +1,68 @@
-# Lesson 7 Student Printout: Record What Happened - Integrate
+# Lesson 7 Printout — Not Told Is Not No
 
-**04_Grade_03** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 1** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What information is actually available?
+## Opening problem
 
-## What I think before the lesson
+A friend reads Dot's page and says, "Nobody came to the free taste." Is that what the page says?
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+**Dot's market notebook, Saturday 1 — the page for 10:55 to 12:00**
 
-## Words I need today
+| Time | Entry |
+|---|---|
+| 10:55 | Juniper put up her sign: "Free taste at 11:00!" |
+| 11:00 – 11:15 | ░░░░░ *(a rain spot has blurred these lines; they cannot be read)* ░░░░░ |
+| 11:20 | 3 cups sold since the rain stopped. |
+| 12:00 | No reply from Fennick yet. |
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Juniper's note, given to Old Fennick at 9:30:** "Please may I have a bigger table next Saturday? — Juniper"
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Not told**: the story or record does not say. We write "not told" and never guess or write "no".
+- **Not told rule (classroom convention, not from SST):** "If the record does not say, write 'not told'. Never write 'no' and never guess."
+- A **no** needs its own line: someone saying no, or the record saying it did not happen.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+What was Fennick's answer to Juniper's note?
+- A line where Fennick says yes? No.
+- A line where Fennick says no? No.
+- So: **not told**.
 
-## Guided practice
+Record line: "9:30 Juniper asked Fennick for a bigger table (note). 12:00 No reply seen. Fennick's answer: not told."
 
+Not fair: "Fennick said no." The page shows no reply — not a no.
 
+## Practice
 
-### Example one
+| Question | Line on the page? | Our record |
+|---|---|---|
+| Who came for a free taste, 11:00–11:15? | | |
+| What did tasters say? | | |
+| How many cups were sold after the rain stopped, up to 11:20? | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Fix the friend's sentence. "The page does not say ________, so we write ________."
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+> At 11:50 Marisol asked Dot, "Did anyone buy the striped stones?" Dot looked through the notebook. There is no line about striped stones anywhere on the page.
 
-## My own work
+1. Record line for striped-stone sales: ______________________________
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+2. Fix this sentence: "Nobody bought any striped stones."
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+____________________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. At 11:40 Mrs Plum asked Tobias, "Will you have red stones next Saturday?" The page ends at 12:00. There is no line with Tobias's answer. Which record line is fair? Circle one.
+   (A) "Tobias said no."
+   (B) "Tobias's answer: not told."
+   (C) "Tobias didn't want to make red stones."
 
-## Carry forward
+2. What line would have to be on the page for "Tobias said no" to be fair?
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+____________________________________________________________________

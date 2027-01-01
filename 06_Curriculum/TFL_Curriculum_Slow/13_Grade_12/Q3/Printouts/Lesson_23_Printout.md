@@ -1,228 +1,65 @@
-# Lesson 23 Student Printout — Confirmatory And Exploratory
+# Lesson 23 Printout — Reviewing a Design
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Team Bittern — Waymark word-list task — plan dated 24 March, submitted for review before locking** (invented)
+> 1. Target claim: Core 4.2 predicts that belief "biases memory retrieval toward confirmatory content".
+> 2. Participants: 24 invented participants, B01–B24, in two groups of 12.
+> 3. Building the prior: each participant follows 30 trail waymarks on screen, pressing the direction each one shows. In the strong-prior group 27 of the 30 point to the coast path; in the weak-prior group, 16 of the 30.
+> 4. Word list: a 16-word list (8 coast words, 8 forest words) is then shown once, for 40 seconds. The strong-prior group sees it through a mist overlay that blurs some letters; the weak-prior group sees it clearly, because the mist file was not ready for the second session.
+> 5. Measure: free recall; *coast lean* = coast words recalled minus forest words recalled (−8 to +8).
+> 6. Check: after the waymarks, each participant predicts the direction of three more; the test is entered only if the strong-prior group predicts "coast" at least 1.0 time more on average than the weak-prior group (classroom convention). Decision rule: condition met if the strong-prior group's mean coast lean is no more than [margin] above the weak-prior group's; the margin will be decided once we see how spread out the recall scores are.
+> 7. Rival comparison: none; this study tests TFL, not other accounts.
+> 8. Exclusions: we don't expect to need any.
+> 9. Extra step: to check that the task is realistic, we will also ask our classmates which path they believe they would take, and whether their own recall leans the same way.
 
----
+You have four minutes to warn Team Bittern about one thing before it locks this plan. Which line, and why that one?
 
-## Today's question
+## Passages (exact text)
 
-**Confirmatory And Exploratory: students separate prespecified tests from exploration?**
+**Core 4.2** (opening sentence): "Belief-congruent perception emerges when stabilized priors channel retrieval and simulation generation in a direction that remains compatible with ambiguous input"
+- Retrieval bias: "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure."
+- Simulation constraint: "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+- Belief-consistent interpretation: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
 
-## What I think before the lesson
+**Exploratory 4.2**: "Once a belief has been reinforced enough times with sufficient affective backing, it biases memory retrieval toward confirmatory content, constrains simulated futures toward belief-consistent outcomes, and filters ambiguous incoming information so that confirmatory readings are favored."
 
-Answer this **before** your teacher explains anything.
+**Core 4.6** (last sentence): "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+**Review report:** A written assessment of someone else's plan: summary, major points (would change the verdict or its meaning), minor points, each with a requested change.
 
-____________________________________________________________
+**Review-point card** (course tool, not in either edition)
+1. **Location** — the plan line.
+2. **Problem** — what the line says or omits.
+3. **Why it matters** — what it would do to the verdict or to what the verdict means (major or minor).
+4. **Requested change** — specific enough to carry out and to check.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The test for major or minor: *if the team ignored this point, could the verdict be wrong or mean nothing?*
 
-Why:
+## Worked example
 
-____________________________________________________________
+> **Major point 1 (line 4): the two groups read the list under different conditions.** The strong-prior group sees the words through mist; the weak-prior group sees them clearly. *Why it matters:* ambiguity and prior strength change together, so a difference in coast lean could come from the mist rather than the prior; the uncertainty-only account alone could produce it. *Requested change:* the same overlay for both groups (or mist crossed with prior strength, comparing priors within each mist level); state that ambiguity is held constant.
 
-## Words I need today
+Not a usable point: ‘Line 4: the mist is different for the two groups.’ No reason, no requested change.
 
-**falsification condition** — a result that would be inconsistent with the claim.
+## Practice: lines 6, 7 and 1
 
-My own example: ____________________________________________________________
+| Line | Problem | Why it matters | Major or minor | Requested change |
+|---|---|---|---|---|
+| 6 | | | | |
+| 7 | | | | |
+| 1 | | | | |
 
-**circularity** — a claim built so that no result could contradict it.
+## On your own: the complete review report
 
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "This half is neglected and it is the more useful one."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An analysis marked confirmatory before data collection.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An analysis marked exploratory and reported as such.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An analysis left unlabelled pending the results.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Mark every planned analysis as confirmatory or exploratory before any data exist.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Find any problems not yet discussed. Write each as a four-part point and classify it. Then write the report in order: a summary of two or three sentences; major points; minor points.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Prespecify the confirmatory test, label everything else, report both."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 23 | Student Printout
+1. Major or minor, with a reason: Bittern's line 5 calls the measure "coast lean", but the plan's analysis section (not printed) calls it "coast score".
+2. Turn this into a usable review point: ‘Your check is weak.’ The plan line it refers to says: ‘The check will be applied if the results look odd.’

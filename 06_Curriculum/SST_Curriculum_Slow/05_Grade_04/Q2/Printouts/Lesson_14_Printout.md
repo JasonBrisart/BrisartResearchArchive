@@ -1,83 +1,75 @@
-# Lesson 14 Student Printout: What Was Actually Communicated? - Repair
+# Lesson 14 Printout — Who Was the Response For?
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+Your teacher reads a joke. At that exact moment, a box of paper clips falls and clips go everywhere. Someone laughs.
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+What were they laughing at? How could you tell? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Who a response is for:** the person or thing a response is aimed at.
 
-## Follow-along notes
+**Who a response is for (classroom convention):** for [name or thing] · for something else (name it) · can't tell.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Target clues (classroom convention):**
+- the words name the person or thing;
+- the character looks or points at it;
+- the character's actions deal with it.
 
-## Worked example : we do this together
+No target clue → **can't tell**. When two things happen at once, the time is not a target clue.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## The newsroom, Tuesday, 2:40 pm
 
-## Guided practice
+> Theo stood up and read his Issue 3 headline aloud: "Big Puddle Swallows Football". At that exact moment, Felix dropped a box of 200 paper clips. They scattered across the floor.
+> - Juniper laughed.
+> - Amara laughed, pointing at the clips on the floor.
+> - Rosa said, "Not again!" She was looking at the floor.
+> - Mr Lindqvist said, "Good headline, Theo."
 
+## Worked example
 
+| Response | Label | Target clue |
+|---|---|---|
+| Mr Lindqvist: "Good headline, Theo." | for Theo's headline | his words name the headline |
+| Juniper laughed. | can't tell | none — no words, no looking, no pointing |
 
-### Example one
+**Not right:** "Juniper laughed for the headline, because she laughed straight after he read it." The clips fell at the same moment.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Response | Label | Target clue |
+|---|---|---|
+| Amara | | |
+| Rosa | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+> **Friday, 12:20, Felix's photo wall outside Room 4B.** Felix pinned up a new photo of a snail on the school garden wall. At that moment, the dinner trolley rolled past, full of trays.
+> - Lena pointed at the photo and said, "Look at its shell!"
+> - Ollie said, "Chips today!"
+> - Sami turned his head and smiled.
+> - Ms Varga said, "Mind out!" and pulled her bag out of the trolley's way.
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Labels: **for the photo** · **for something else (name it)** · **can't tell**
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Response | Label | Target clue |
+|---|---|---|
+| Lena | | |
+| Ollie | | |
+| Sami | | |
+| Ms Varga | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Juniper held up her finished crossword. At that moment, the window blind fell down with a bang.
+> - Felix said, "Wow!" He was looking at the window.
+> - Rosa said, "Ten clues — perfect!"
 
-## Carry forward
+Felix: ______________________ Clue: ______________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Rosa: ______________________ Clue: ______________________

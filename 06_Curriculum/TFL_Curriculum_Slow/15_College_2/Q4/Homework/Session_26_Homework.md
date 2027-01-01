@@ -1,79 +1,26 @@
-# Session 26 Homework — Practice Final
+# Session 26 Homework — The Bramhall Package
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 26 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Bramhall package (invented) is for a study in which participants watch clips of a weather vane on a barn roof. Each clip stops as a gust arrives; the participant says which way the vane will swing and what it will do. Some gusts come from a clear direction (shown by a flag on the next barn); some are ambiguous (the flag hangs loose). Training induces a prior: one group sees the vane swing east on 70% of training clips, the other on 50%. Here is the package as submitted (abridged).
 
-Name: ______________________   Date set: ________   Due: ________
+> **Codebook and coding procedure.** Agent list: "vane", "cockerel", "it" (referring to the vane). Action list: "swings east", "turns east", "points to the barn door" = same action. Partial-match rule: same agent and same action = M; same agent, different action = P; different agent or no content = N; unscoreable responses (no specific outcome, e.g. "it'll move") are excluded and counted. Coded by a second assistant who did not run the session and does not see the group. Two coders code 20% of probes; κ ≥ 0.60 is an instructional convention for "acceptable agreement" in this course.
+>
+> **Analysis plan.** Primary: C1 persistence (consecutive M from probe 1, stopping at the first P or N; persistent = run ≥ 3, classroom convention), ambiguous versus clear gusts, over six probes. Secondary: bias index, 70% versus 50% group. Exclusions: participants with more than half their responses unscoreable. Fixed before data.
+>
+> **Rival controls.** A matched control content (a gate on the same barn: will it bang shut?) is elicited and probed alongside each vane clip. Clip order is randomised per participant.
+>
+> **Claim and resolution.** If ambiguous-gust expectations persist longer than clear-gust ones, the study may say: in this task, expectations formed under ambiguity persisted longer. The design cannot address events shorter than the probe interval or anything after the session.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Which two of the six package components are missing? Name each by its number and name.
 
-Write the sentence Session 26 ended on, from memory:
+## Task 2 (5 points)
 
-> "Now you know what to review."
+Write the missing elicitation and timing component in full for Bramhall: verbatim prompt; response window (start, end, label); sealing procedure; when any intensity reading is taken and by whom; probe interval and probe question. Label every number the manuscripts do not give.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (3 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A full practice final, self-marked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies one area to review
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 27 is **Final Preparation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Check the components that are present against Core 4.4's three contours ("recurrence of content, ambiguity-sensitive response, and shifts in affective intensity"). For each contour, say which part of the package keeps it in view, or that nothing does, and what would add it.

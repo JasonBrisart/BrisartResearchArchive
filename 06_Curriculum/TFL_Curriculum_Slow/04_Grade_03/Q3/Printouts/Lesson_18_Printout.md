@@ -1,214 +1,75 @@
-# Lesson 18 Student Printout — Strong And Weak Lines
+# Lesson 18 Printout — Strong And Weak Support
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Line: **4 Expected: rain soon.**
 
----
+- Support A: "Rafi expects rain soon."
+- Support B: "Rafi zips up his coat."
 
-## Today's question
+Which support would you rather have? Why?
 
-**Strong And Weak Lines: students rank the lines of a reconstruction by evidential strength?**
+______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A classroom way of grading support:
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A line you cannot support gets a question mark, not a deletion."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The noticing line ranked strongest because others saw it.
-
-| Step | What I write |
+| Grade | What it means |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **strong** | **Strong support:** support where the story says the line in its own words or shows it in a record. |
+| **weak** | **Weak support:** support where the story only hints at the line, so we have to guess one step. |
+| **?** | Nothing to point at. Write ? on the line. |
 
-Why this is a valid example:
+When you grade a line weak, say the guessing step. "It sounds likely" is not support.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+> Saturday, 9:30. Coach Bell walks onto the Brookfield Bees' pitch for the 10:00 match. Grey clouds hang low, and puddles shine along the touchline. She knows the pitch floods at the corner flag whenever it rains overnight. She walks to the corner flag and presses her boot into the grass. Water comes up round it. She glances at the bench where the spare boots are kept. "Corner's a pond — we'll keep the ball at the far end," she says to her players.
 
-### Example one
+The moment: Coach Bell, Saturday 9:30, when water comes up round her boot at the corner flag.
 
-The case: The remembering line ranked weakest because only the student has it.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Ranking by how confident the student feels about each line.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rank the five lines of their own reconstruction from strongest to weakest.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Support | Grade | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2 Noticed: water coming up round her boot at the corner flag | "She walks to the corner flag and presses her boot into the grass. Water comes up round it." | strong | The story says it. |
+| 4 Expected: her players will need dry boots | "She glances at the bench where the spare boots are kept." | weak | The story only shows a glance. We guess one step: she expects wet boots. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this:** line 4 graded strong with no support and the reason "anyone would think that".
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+Same story. Fill in the support, the grade and the reason.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Line | Support | Grade | Reason |
+|---|---|---|---|
+| 3 Remembered: the pitch floods at the corner flag after overnight rain | | | |
+| 5 Right now: "Corner's a pond — we'll keep the ball at the far end." | | | |
+| 4 Expected: the match will be called off | | | |
 
-____________________________________________________________
+Sentence starters: "Strong, because the story says ___." · "Weak, because the story only shows ___, and we guess ___." · "?, because the story never says ___."
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+> Tuesday, 6:00. Mr Okafor unlocks the back door of Crumb & Co. By the step he sees a torn flour sack and a white trail of flour. "Last winter a mouse got into the sacks," he says aloud. He reaches for the broom and looks along the bottom of the wall. "Mouse again — I'll check every sack," he thinks.
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Line | Grade (strong, weak or ?) | Reason |
+|---|---|---|
+| 2 Noticed: a torn flour sack by the step | | |
+| 3 Remembered: a mouse got into the sacks last winter | | |
+| 4 Expected: he will find a mouse hole along the wall | | |
+| 4 Expected: the flour delivery will be late | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At 6:58 Kenji ties on his apron at Crumb & Co. "The shop opens at 7:00," he remembers. He looks at the door.
 
-____________________________________________________________
+Grade each line strong, weak or ?.
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some lines are better supported than others."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 18 | Student Printout
+| Line | Grade |
+|---|---|
+| 1 Remembered: the shop opens at 7:00 | |
+| 2 Expected: customers will come in soon | |
+| 3 Remembered: Kenji used to work at a café | |

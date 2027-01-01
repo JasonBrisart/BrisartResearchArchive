@@ -1,214 +1,116 @@
-# Lesson 2 Student Printout — Counting The Breaks
+# Lesson 2 Printout — Kept, Revised or Let Go
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> Quinn Abara is the station assistant at Larkfield Halt. She expects: the 07:52 will arrive on time. At 07:47 the board changes to "07:52 — delayed 6 min".
 
----
+Write three different things Quinn could be expecting one moment later.
 
-## Today's question
+1. ____________________________________________________________
 
-**Counting The Breaks: students measure how many contradictions produce durable change?**
+2. ____________________________________________________________
 
-## What I think before the lesson
+3. ____________________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+After a contradiction, look at the **next window**:
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Revision. Suppression. Not deletion. Your own numbers showed it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A pooled figure compared against a written prediction.
-
-| Step | What I write |
+| Outcome | Meaning |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **kept** | After a contradiction, the same simulation content is active in the next window. |
+| **revised** | After a contradiction, a changed version of the simulation — one that answers the same question differently — is active in the next window (Core 3.4 "revision"). |
+| **let go** | After a contradiction, no version of the simulation is active in the next window; the Core's table says the simulation becomes "more likely to be revised or let go" (Core 3.4), and its text calls this "release" (Core 3.4) or "suppression" (Core 1.0, 4.2). |
 
-Why this is a valid example:
+**Codes and rule** (classroom conventions, not manuscript values)
+- Sim(t) codes: **A** = the original simulation · **A′** = a changed version that answers the same question differently · **B, C …** = simulations that answer a different question · **—** = no simulation recorded.
+- Next-window outcome rule: ‘After a contradiction, look at the next window only: the same content → kept; A′ → revised; no A or A′ → let go.’ A later return of A after "let go" is a recurrence, not a change to the outcome. If the contradiction is in the last window, the outcome is "not shown".
+- Test for A′ or B: *What question does A answer? Does the new simulation answer the same question?*
 
-____________________________________________________________
+**The Core's words**
 
-## Guided practice
+| Passage | Words |
+|---|---|
+| Core 1.0 (third commitment) | "contradiction redirects the loop through revision or suppression" |
+| Core 3.3 | "the degree to which contradiction redirects the loop toward revision or release" |
+| Core 3.4 (table) | "Mismatch can trigger revision or release of the active simulation." · "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." |
+| Core 3.4 (defining conditions) | "the possibility of contradiction-driven revision or release" |
+| Core 4.2 (third bullet) | "stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation" |
+| Core 4.6 | "contradiction-driven updating or suppression" |
+| Core 2.3 (not about contradiction alone) | "remains active across temporal windows or is released, replaced, or allowed to decay" |
 
-### Example one
+The Core does not say whether release and suppression differ. This course uses one outcome, **let go**, for both, and keeps the Core's word when quoting.
 
-The case: A student whose prediction was substantially off.
+Only the Exploratory Edition defines the words: in revision "the anticipated outcome is edited rather than abandoned"; in suppression "the active simulation stops recurring without being replaced by a revised version" (Exploratory 3.3). These are that edition's definitions, not the Core's.
 
-What was there before: ____________________________________________________________
+## Worked example — Quinn's three windows and three cards
 
-What happened: ____________________________________________________________
+Sim A: ‘the 07:52 will arrive on time’.
 
-How they relate: ____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | 07:44; the board shows "07:52 Ashby — on time" | A | agrees | 4 |
+| 2 | a faint rumble down the line | A | unclear | 4 |
+| 3 | the board changes to "07:52 — delayed 6 min" | A | contradicts | 6 |
 
-### Example two — this one is different
+Cut out the three cards. Each is a possible window 4.
 
-The case: A prediction reported after the measurement was known.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A three-break trial in pairs, pooled, compared against predictions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Sim(t) in window 4 | Outcome | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| X | A ‘the 07:52 will arrive on time’ | kept | same content as window 3 |
+| Y | A′ ‘the 07:52 will arrive at 07:58’ | revised | same question (when will the 07:52 arrive?), different answer |
+| Z | B ‘the parcel van will come at 08:00’; no expectation about the train | let go | no A or A′: the train question is no longer being answered |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not like this:** "Card Z is a revision, because Quinn is still thinking about the station." Same place is not the same question. Z is **let go**.
 
-____________________________________________________________
+## Practice (with your partner) — Quinn's Saturday, partly completed
 
-____________________________________________________________
+Sim A: ‘the 09:10 will stop at platform 1’.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the screen shows the 09:10 at platform 1 | A | agrees | 4 |
+| 2 | a porter says they sometimes switch it on Saturdays | A | unclear | 4 |
+| 3 | announcement: the 09:10 will arrive at platform 2 | A | contradicts | 6 |
+| 4 | the screen still shows platform 1 | A | agrees | 6 |
+| 5 | the screen changes to platform 2 | A | contradicts | 7 |
+| 6 | the train's lights appear down the line | A′ ‘the 09:10 will stop at platform 2’ | unclear | 5 |
+| 7 | the train pulls in at platform 2 | A′ | agrees | 2 |
 
-____________________________________________________________
+Done for you: *Contradiction in window 3 → look at window 4 → A → **kept**.*
 
-### My work is complete when
+Your turn: *Contradiction in window __ → look at window __ → Sim(t) is __ → it answers the same question / a different question / no question → outcome __.*
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Why is window 6 marked "unclear"? ______________________________________
 
-## Compare with a partner
+## On your own — Marek's afternoon
 
-My partner's idea:
+Sim A: ‘the hire boat *Puffin* will moor below the lock for the night’. Sim B: ‘Marek will have to wedge the top gate himself before dark’.
 
-____________________________________________________________
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | the *Puffin* slows beside the moorings | A | agrees | 5 |
+| 2 | no rope is thrown; the engine revs | A | contradicts | 6 |
+| 3 | the *Puffin* passes the last mooring post | A | contradicts | 6 |
+| 4 | the top gate creaks in the wind; no volunteer on duty | B | agrees | 4 |
+| 5 | a figure in a high-visibility jacket walks along the towpath | B | unclear | 3 |
+| 6 | a volunteer wedges the top gate | B | contradicts | 3 |
 
-The strongest difference between our answers:
+Find every contradiction. Give its outcome and the reason.
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Contradiction in window | Next window | Sim(t) there | Outcome | Reason |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Sim A ‘the library will open at 9:00’. Window 3: a notice says "Opening at 9:30 today" (contradicts). Window 4: Sim(t) is ‘the library will open at 9:30’. Outcome: ______________
 
-____________________________________________________________
+2. The two words the Core uses for letting go, with one section for each: ______________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You tested a claim instead of accepting it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 2 | Student Printout
+3. A record ends with a contradiction in its last window. Outcome: ______________

@@ -1,83 +1,90 @@
-# Lesson 24 Student Printout: Sampling External Feedback - Review
+# Lesson 24 Printout — A Fair Conclusion from a Table
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What reaches the learner’s record?
+## Opening problem
 
-## What I think before the lesson
+> Felix's photo-wall table (Lesson 23): 3 match · 4 mismatch · 1 not enough information (Friday 3). 3 out of 7 comparable rows matched.
+> Sentence A: "Felix is bad at expecting."
+> Sentence B: "Felix's expectations matched 3 of the 7 Fridays that were recorded."
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+Which sentence could you prove from the table, row by row? ______________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Fair conclusion:** a sentence that says only what the records show and names which records it is about.
 
-## Follow-along notes
+**Fair-conclusion frame (classroom convention):** "In [which records], [what the records show, with the count]. The records do not show [what goes beyond them]."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Five problems in unfair sentences:
 
-## Worked example : we do this together
+| Problem | What it does |
+|---|---|
+| person label | says what the character is like |
+| "always" or "every" | says it happens every time, but some rows do not show it |
+| not recorded read as nothing | treats a missing row as 0 or "nobody" |
+| beyond the record | says what will happen next, or why |
+| wrong count | gets the numbers wrong |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Felix's table:
 
+| Friday | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Expected | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
+| Recorded | 2 | 3 | not recorded | 4 | 6 | 4 | 3 | 4 |
+| Label | mismatch | mismatch | not enough information | match | mismatch | match | mismatch | match |
 
+Fair conclusion: "In Felix's photo-wall counts for Fridays 1 to 8, his expectation matched on 3 of the 7 Fridays that were recorded; Friday 3 was not recorded. The records do not show why the other 4 Fridays were different, or what will happen on later Fridays."
 
-### Example one
+**Not right:** "He got 3 out of 8 right, so he isn't very good at it yet. The records do not show everything." Wrong count. A person label. And "everything" does not name anything.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Sentence | Fair or unfair? | Problem |
+|---|---|---|
+| (a) "Felix always expects too many." | | |
+| (b) "Felix's expectations matched 3 of the 7 Fridays that were recorded." | | |
+| (c) "Felix matched every week after Friday 3." | | |
+| (d) "On Friday 3 nobody stopped." | | |
+| (e) "Felix's expectations will match from now on." | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Rewrite sentence (a) with the frame.
 
-## My own work
+______________________________________________
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Rosa's draft tray (Lesson 23):
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Tuesday | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Expected | 4 | 4 | 3 | 3 | 4 | 4 |
+| Drafts in the tray | 4 | 2 | 3 | not recorded | 4 | 4 |
 
-## Compare with a partner
+1. Rewrite: "Rosa always knows how many drafts will come."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+______________________________________________
 
-## What my work showed
+2. Rewrite: "On Tuesday 4 the tray was empty."
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________
 
-## Check myself
+3. Write your own fair conclusion about the whole table.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+In ______________________________________________
+
+The records do not show ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A table has 5 rows: 3 match, 1 mismatch, 1 not enough information (row 2).
 
-## Carry forward
+1. "The character never gets it wrong." Fair or unfair? Name the problem.
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Finish: "In rows 1 to 5, ______________________. The records do not show ______________________."

@@ -1,81 +1,58 @@
-# Lesson 2 Activity Sheet — You Knew Already
+# Lesson 2 Printout — Before We Find Out
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out card A (thought-bubble card, from Lesson 1 or reprint), card E (peek card), the order strip and scene cards 1–4.
+2. **Opening problem** (Show): Scene A — Pip says "the round box!" and then lifts the lid. Hop.
+3. **Key idea** (say it): find out means look, listen or touch to see what is really there or what really happened. A guess comes before you find out. If the puppet looks first and then says it, that is telling what it saw, not a guess (the peek rule, our classroom convention).
+4. **Worked example:** Scene A (guess). **Non-example:** Scene B — Pip lifts the square lid, looks, then says "the square box!" Sit.
+5. **Practice:** Dot's Scenes C and D with the order strip.
+6. **On your own:** one scene card per child.
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Cards to cut out
 
-You Knew Already?
+**Card A — thought-bubble card.** A white cloud shape with three small trailing bubbles.
 
-## Before we start — ask this
+**Card E — peek card.** A large open eye looking over the edge of an open box.
 
-"What did we say at the end last time?" (The answer was: Next time I will hide something else and you will guess again.)
+## Order strip (adult taps; child watches which comes first)
 
-Draw what they say:
+| First | Then |
+|---|---|
+| Mouth picture (an open mouth with a speech line) | Eye picture (an open eye) |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+The adult taps the mouth picture when the puppet speaks and the eye picture when the puppet looks. Tap order mouth → eye means a guess; eye → mouth means peeked.
 
-## Our word today
+## Scene cards (adult reads, then acts)
 
-**guess** — saying what you think happens next.
+| Card | Picture on the card | The adult acts |
+|---|---|---|
+| 1 | Pip with a speech line, both lids on | Pip says "the round box!", then lifts the lid |
+| 2 | Bumble's eye over the square box | Bumble lifts the square lid, peeks, closes it, says "the square box" |
+| 3 | Dot's eye over the round box | Dot lifts the round lid, peeks, closes it, says "I guess the round box" |
+| 4 | Dot with a speech line, both lids on | Dot says "the square box!", then lifts the lid; the star is not there |
 
-Ask for one example. Draw it:
+## Pointing space
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Hop — guess | Sit — peeked |
+|---|---|
+| Thought-bubble card picture | Peek card picture |
 
-## Do this together
+## Exit ticket (adult asks, child hops, sits or points)
 
-Today in class: play it four times with different targets: the window, the hallway, the door colour, the ceiling.
+1. Bumble says "the square box!" with both lids on, then lifts the lid.
+2. Pip lifts the round lid, looks in, closes it, then says "the round box".
 
-At home, do the same thing once, with something you have at home.
+## Adult notes
 
-Draw what happened:
-
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your guesses are already in there, even when nobody asks."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 2 | Activity Sheet
+| Child | Scene card | Hop / sit | What the child said or did |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |

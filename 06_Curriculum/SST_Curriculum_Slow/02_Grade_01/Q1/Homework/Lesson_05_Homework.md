@@ -1,37 +1,40 @@
-# Lesson 5 Homework: Before the Reveal - Audit
+# Lesson 5 Homework — Splash's Puddle Cards
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child circles, points or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: In the morning, Splash the Tadpole puts up three cards about the puddles in the lane.
+- Card 1: "The big puddle will be dry at lunch."
+- Card 2: "The little puddle will be dry at lunch."
+- Card 3: "The muddy puddle will be dry tomorrow."
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+At breakfast, Splash's friend the newt sees that the little puddle is still wet. At lunch, the big puddle is still wet and the little puddle is dry. The story ends that evening.
 
-## 2. The task *(2 points)*
+[Picture: Splash the Tadpole beside three puddles — big, little and muddy. Breakfast: all three wet. Lunch: the big puddle wet, the little puddle dry, the muddy puddle wet. A moon and a stop sign: the story ends that evening.]
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 1 — The marks (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Adult reads: "For each card: what time does it name? What happened at that time?"
 
-## 3. Explain it *(1 point)*
+Child does: circles one mark for each card.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Card | Mark |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1. big puddle dry at lunch | [two socks the same] [two different socks] [closed box] |
+| 2. little puddle dry at lunch | [two socks the same] [two different socks] [closed box] |
+| 3. muddy puddle dry tomorrow | [two socks the same] [two different socks] [closed box] |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — When do we check? (1 point)
 
+Adult reads: "The newt says card 2 is not a match, because the little puddle was wet at breakfast. When do we check card 2?"
+
+Child does: circles: [breakfast] [lunch]
+
+## Task 3 — Why? (1 point)
+
+Adult reads: "Why is card 3 can't tell yet?"
+
+Child does: says the reason; the grown-up writes it here: ______________________

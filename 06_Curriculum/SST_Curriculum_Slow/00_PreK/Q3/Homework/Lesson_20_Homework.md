@@ -1,19 +1,16 @@
-# Lesson 20 Home Activity: A Job for This Game - Transfer
+# Lesson 20 Home Play — Café Closed
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Assign one fictional character two game jobs. Draw the game label beside each job. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy and a tea towel.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. Play a quick pretend café: the soft toy wears the tea towel and is the waiter.
+2. A grown-up at home says: "The café game is over." Take off the tea towel and hang it over a chair. The toy stays where it is.
+3. The grown-up makes the toy do something else: a nap, a roll on the rug, a little song.
+4. Ask the child: "Is the toy still the waiter?" (No — the game is over.) "When is it the waiter?" (In the café game.)
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Talk only about the toy and its pretend game.

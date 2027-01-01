@@ -1,210 +1,59 @@
-# Lesson 1 Student Printout — The Proper Word
+# Lesson 1 Printout — Expect Means Next
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**The Proper Word: students use expect in place of guess?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first lesson of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: I expect the bell to ring at eleven.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Pip watches the green toy car roll to the edge of the table. Pip says: 'Oh no! It fell off yesterday!' Point to what Pip notices right now. Point to what Pip remembers." | Points to the car picture (notice) and to Pip's thought cloud (remember). |
+| "Finish for Pip: Pip remembers ___ so he guesses ___." | Says the sentence. |
 
-Why this is a valid example:
+Picture: a hedgehog puppet beside a low table; a small green car is rolling towards the edge. Above the hedgehog, a thought cloud shows the same car upside down on the floor.
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Expect** — to think something will happen next.
+**Expectation** — what someone thinks will happen next.
 
-### Example one
+Next words: **will · soon · after** (green arrow). Now or before words: **is · has · was · yesterday** (clock).
 
-The case: I expect the door to be unlocked.
+## Worked example
 
-What was there before: ____________________________________________________________
+| Card | Pip says | Where it goes |
+|---|---|---|
+| (a) | "The car will fall off the table." | ➡ Next — an expectation |
+| (b) | "The tin has 12 buttons in it." | 🕒 Now or before |
 
-What happened: ____________________________________________________________
+## Practice (together)
 
-How they relate: ____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| Card (c): "The car is green." | Thumb forward (next) or back (now or before). |
+| Card (d): "The bell will ring after story time." | Thumb forward or back. |
 
-### Example two — this one is different
+Frame: "This is about ___ (next / now / before) because I heard ___."
 
-The case: I expect to have fun today, which names a hope rather than an outcome.
+## On your own
 
-Is this an example of today's idea?    YES  /  NO
+| Adult reads | Child does |
+|---|---|
+| Card (e): "Mr Fennel's shop was shut yesterday." | Draws a line to the arrow or the clock. |
+| Card (f): "The toast will pop up soon." | Draws a line to the arrow or the clock. |
 
-What is missing:
+(e) ○ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ➡ NEXT
 
-____________________________________________________________
+(f) ○ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🕒 NOW OR BEFORE
 
-What would have to change for it to count:
+## Cards to cut out (print on white card)
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rewrite four Kindergarten frames using EXPECT, in notebooks.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) "The car will fall off the table." · (b) "The tin has 12 buttons in it." · (c) "The car is green." · (d) "The bell will ring after story time." · (e) "Mr Fennel's shop was shut yesterday." · (f) "The toast will pop up soon." · Non-example: "The car fell off the table yesterday."
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Expect is the word. Next time we line up all three parts."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 1 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. Tess says: "The kettle will boil soon." | Thumb forward or back. |
+| 2. Tess says: "The cat is asleep on the mat." | Thumb forward or back. |

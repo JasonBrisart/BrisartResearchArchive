@@ -1,108 +1,67 @@
-# Quarter 1 — Establish
+# Quarter 1 — What Comes Next
 
-**Grade 1** · Where Guesses Come From
-**Lessons 1–8** · **8 lessons**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **8 lessons of 25 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_01_The_Proper_Word.md` | Lesson 1 — The Proper Word |
-| `Lesson_02_Three_Parts_In_A_Row.md` | Lesson 2 — Three Parts In A Row |
-| `Lesson_03_Expecting_The_Ordinary.md` | Lesson 3 — Expecting The Ordinary |
-| `Lesson_04_Expecting_At_School.md` | Lesson 4 — Expecting At School |
-| `Lesson_05_Expecting_At_Home.md` | Lesson 5 — Expecting At Home |
-| `Lesson_06_Expectations_You_Never_Made.md` | Lesson 6 — Expectations You Never Made |
-| `Lesson_07_Comparing_Expectations.md` | Lesson 7 — Comparing Expectations |
-| `Lesson_08_The_Expect_Review.md` | Lesson 8 — The Expect Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Children learn the word *expect* — to think something will happen next — and learn to tell an expectation from a sentence about now or before (Lesson 1). They build the three-box expect strip, Notice → Remember → Expect, and learn that the Remember card must help (Lesson 2). They find expectations nobody says with the break test (Lesson 3) and read them backwards from a puppet's surprise (Lesson 4). Two puppets who notice the same thing can expect different things because they remember different things, and neither is silly (Lesson 5). Children then find expectations inside a read-aloud story at the moment of each stop (Lesson 6), separate wishes from expectations (Lesson 7), and finish as "strip doctors", repairing strips with three checks (Lesson 8). All work is about puppets and story characters: the adult reads, the child points, circles, draws or says.
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 1 | `Lesson_01_The_Proper_Word.md` | The Proper Word | `Printouts/Lesson_01_Printout.md` | `Homework/Lesson_01_Homework.md` |
-| 2 | `Lesson_02_Three_Parts_In_A_Row.md` | Three Parts In A Row | `Printouts/Lesson_02_Printout.md` | `Homework/Lesson_02_Homework.md` |
-| 3 | `Lesson_03_Expecting_The_Ordinary.md` | Expecting The Ordinary | `Printouts/Lesson_03_Printout.md` | `Homework/Lesson_03_Homework.md` |
-| 4 | `Lesson_04_Expecting_At_School.md` | Expecting At School | `Printouts/Lesson_04_Printout.md` | `Homework/Lesson_04_Homework.md` |
-| 5 | `Lesson_05_Expecting_At_Home.md` | Expecting At Home | `Printouts/Lesson_05_Printout.md` | `Homework/Lesson_05_Homework.md` |
-| 6 | `Lesson_06_Expectations_You_Never_Made.md` | Expectations You Never Made | `Printouts/Lesson_06_Printout.md` | `Homework/Lesson_06_Homework.md` |
-| 7 | `Lesson_07_Comparing_Expectations.md` | Comparing Expectations | `Printouts/Lesson_07_Printout.md` | `Homework/Lesson_07_Homework.md` |
-| 8 | `Lesson_08_The_Expect_Review.md` | The Expect Review | `Printouts/Lesson_08_Printout.md` | `Homework/Lesson_08_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q1_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_01_Printout.md` |
-| 3 | Teach Lesson 1: The Proper Word | `Lesson_01_The_Proper_Word.md` |
-| 4 | Decide on homework | `Homework/Lesson_01_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_02_Printout.md` |
-| 6 | Teach Lesson 2: Three Parts In A Row | `Lesson_02_Three_Parts_In_A_Row.md` |
-| 7 | Decide on homework | `Homework/Lesson_02_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_03_Printout.md` |
-| 9 | Teach Lesson 3: Expecting The Ordinary | `Lesson_03_Expecting_The_Ordinary.md` |
-| 10 | Decide on homework | `Homework/Lesson_03_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_04_Printout.md` |
-| 12 | Teach Lesson 4: Expecting At School | `Lesson_04_Expecting_At_School.md` |
-| 13 | Decide on homework | `Homework/Lesson_04_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q1_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_05_Printout.md` |
-| 16 | Teach Lesson 5: Expecting At Home | `Lesson_05_Expecting_At_Home.md` |
-| 17 | Decide on homework | `Homework/Lesson_05_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_06_Printout.md` |
-| 19 | Teach Lesson 6: Expectations You Never Made | `Lesson_06_Expectations_You_Never_Made.md` |
-| 20 | Decide on homework | `Homework/Lesson_06_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_07_Printout.md` |
-| 22 | Teach Lesson 7: Comparing Expectations | `Lesson_07_Comparing_Expectations.md` |
-| 23 | Decide on homework | `Homework/Lesson_07_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_08_Printout.md` |
-| 25 | Teach Lesson 8: The Expect Review | `Lesson_08_The_Expect_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_08_Homework.md` |
-| 27 | Collect the project | `Project/Q1_Project.md` |
-| 28 | **Quarter 1 test** | `Test/Q1_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [1 — Expect Means Next](Lesson_01_Expect_Means_Next.md) | What is the word for thinking something will happen next? | The words *expect* and *expectation*; sorting a puppet's bubbles into next versus now or before |
+| [2 — Notice, Remember, Expect](Lesson_02_Notice_Remember_Expect.md) | What comes before an expectation, and in what order? | The expect strip; ordering cards; a Remember card that does not help |
+| [3 — Expectations Nobody Says](Lesson_03_Expectations_Nobody_Says.md) | Can a character expect something without ever saying it? | The break test, and the case where it finds no expectation |
+| [4 — Surprise Shows The Expectation](Lesson_04_Surprise_Shows_The_Expectation.md) | What can a character's surprise tell us? | The surprise frame; "no surprise" does not mean "no expectation" |
+| [5 — Same Sight, Different Expectations](Lesson_05_Same_Sight_Different_Expectations.md) | Why can two puppets notice the same thing and expect different things? | Two strips side by side; the Remember card makes the difference |
+| [6 — Expectations In A Story](Lesson_06_Expectations_In_A_Story.md) | How do we find a character's expectations inside a story? | Stop-and-say in a read-aloud; what happens later is not yet expected |
+| [7 — Wish Or Expectation](Lesson_07_Wish_Or_Expectation.md) | Is this what Bruno expects, what he wishes, what he notices or what he remembers? | The word *wish*; a four-way sort with the expectation boundary rule |
+| [8 — Fixing A Mixed-Up Strip](Lesson_08_Fixing_A_Mixed_Up_Strip.md) | What is wrong with this strip, and how do we fix it? | Three checks (Right box? Wish? Does it help?); leaving a healthy strip alone |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Teacher file |
+|---|---|---|---|---|---|
+| Quiz | Its own short period after Lesson 4; conference item in the next two days | 15 minutes (paper part); about 1 minute per child at the conference table | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test | Its own period after Lesson 8; conference item in the next two days | 25 minutes (paper part); about 1 minute per child at the conference table | 46 | [Q1 Test](Test/Q1_Test.md) | [Key](Test/Q1_Test_KEY.md) |
+| Project — Suki's Rainy Walk | Set in Lesson 1; due at the Q1 test | About 10 minutes a week in a supported class slot | 25 | [Project](Project/Q1_Project.md) | [Rubric](Project/Q1_Project_RUBRIC.md) |
+| Homework | After each lesson | About 10 minutes; an adult reads | 5 each | In `Homework/` | Answers in each lesson's Homework notes |
 
-**Lesson 5 — Expecting At Home.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+Every paper is given the same way: a **paper part**, with each child's own sheet behind a standing folder screen, every item read aloud twice and answered only on the sheet (about 2 minutes an item, inside the paper's own period); and a **conference part**, where the items that need an explanation are answered one-to-one at the conference table and the adult writes the child's words exactly (about 1 minute per item per child, in work time on the days after). One supported reattempt per item is given at the conference table. Projects are done in supported class slots, each child on their own sheet, with spoken parts taken one-to-one. Every paper states its own window and times.
 
-## Do not move on until
+## Reading
 
-- **Lesson 1:** every student writes EXPECT in at least two sentences
-- **Lesson 2:** most students have two rows connecting across all three columns
-- **Lesson 3:** every student lists five routine expectations
-- **Lesson 4:** every student has three dated expectations
-- **Lesson 5:** every student writes five home expectations
-- **Lesson 6:** every student applies the break test
-- **Lesson 7:** each pair identifies one such row
-- **Lesson 8:** the class sorts at least nine of twelve correctly
+Children read no manuscript text. Teachers use these Core Edition sections as background (each lesson's "The idea" quotes the exact words it relies on):
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | What it supports |
 |---|---|---|
-| 1 | use expect and guess interchangeably | Accept the meaning and restate: yes, and in here we say expect. |
-| 2 | write three unrelated things in a row | Point at the middle column and ask what it makes them expect. |
-| 3 | claim they had no expectation about routine things | Run the break test aloud: imagine the light did nothing. |
-| 4 | write events rather than expectations | Ask for the sentence: I expect ___ to happen. |
-| 5 | reuse school examples | Ask for the room: in the kitchen, what do you expect there? |
-| 6 | claim there was no expectation | Run the break test with them, aloud, item by item. |
-| 7 | conclude one of them is wrong | Remove correctness from the question. |
-| 8 | confuse noticing and remembering under time pressure | Re-run the timing test on every disputed item. |
+| Core 2.1 Core Variables | Lessons 1, 2, 3, 5, 6, 7 | *Expect* as the plain word for predictive simulation, "the internally generated expectation of what may happen next"; *notice* and *remember* as plain words for sensory evidence and retrieved memory content |
+| Core 2.2 Loop Structure | Lessons 2, 6, 8 | The order Notice → Remember → Expect (the child's strip leaves out the step where affective intensity is registered) |
+| Core 3.3 Conditions of Discernibility | Lesson 3 | Why a never-spoken expectation can still be traced (the break test) |
+| Core 3.4 Variable Closure and Boundary Conditions (Contradiction handling row) | Lesson 4 | A surprise as a visible sign of mismatch |
+| Core 5.3 Generalizability and Individual Differences | Lesson 5 | Background only: differences between individuals are expected; the lesson's point rests on Core 2.1 |
 
-## Honest data rule
+The expect strip, break test, surprise frame, expectation boundary rule and three checks are classroom tools, not part of the manuscripts.
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+## Materials to prepare
+
+- Puppets: Pip (hedgehog), Lulu (duck), Bruno (bear), Tess (tortoise), Mr Fennel (badger, with an apron), Nia (rabbit, driver of the blue Number 4 bus).
+- Objects: the green wind-up toy car; the button tin (12 buttons, plus a few marbles for the Lesson 4 swap); Tess's mystery box (a shoebox with 6 crayons) and a pinecone; a toy clock; a cardboard tap, toy door, cereal box and bread bin; a kettle picture; a card cloud; a hand bell; a toy bus or chairs set out as a bus; a red traffic-light card.
+- Card sets: Notice cards on yellow, Remember on blue, Expect on green. For sorting lessons (1, 7, 8) print the bubble or strip cards on **white** so colour does not give the answer.
+- A large board strip (Notice · Remember · Expect), the four-part sorting mat (Lesson 7), heart and arrow cards for each child, a STOP card (Lesson 6), the three-checks card (Lesson 8).
+
+## Printing
+
+| Lesson | Print for each child | Print once for the teacher |
+|---|---|---|
+| 1 | Printout pages (on-your-own lines and exit ticket) | Bubble cards (a)–(f) and the non-example, on white |
+| 2 | Printout with Bruno's three cards to cut and the blank strip | Pip's, Tess's and the cake cards in colour |
+| 3 | Printout with the two break-test tables | Postbox picture |
+| 4 | Printout with the bread-bin questions | Surprise-frame card |
+| 5 | Printout with the kitchen-timer matching table | Cloud strips and shop-door cards in colour |
+| 6 | Printout with the story and three green Expect cards | STOP card |
+| 7 | Printout with the small mat | Eight bubble cards on white; large four-part mat |
+| 8 | Printout with strip 3 | Strips 1, 2 and the non-example on white; three-checks card |
+| Quiz, Test | One paper per child, plus the adult's script | Picture cards named in each item |
+| Project | One project booklet per child (story pages and answer pages) | — |

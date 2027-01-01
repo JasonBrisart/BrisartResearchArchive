@@ -1,228 +1,92 @@
-# Lesson 25 Student Printout — What Cannot Be Measured
+# Lesson 25 Printout — What Can Be Traced?
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dr Ada Fenwick (Calder Street Lab, invented) drafts this sentence:
 
----
+> ‘With the written predictions, the blurred-card choices and the stake, the Lantern Task traces the whole loop.’
 
-## Today's question
+For each element TFL declares (Core 2.1), write the Lantern record that traces it, or "none".
 
-**What Cannot Be Measured: students identify framework claims that currently resist measurement?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: measuring things nobody has measured yet."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A within-window claim listed as currently untestable.
-
-| Step | What I write |
+| Declared element | Lantern record, or "none" |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Sim(t) | |
+| ambiguity-sensitive response | |
+| E(t) | |
+| Input(t) | |
+| Minfo(t) | |
+| F(t) | |
+| belief prior | |
 
-Why this is a valid example:
+Is Dr Fenwick's sentence right? Rewrite it: ________________________________________________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+Core 3.3: "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle."
 
-### Example one
+**Traceable in principle:** the Core 3.3 requirement that "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle"; a claim meets it if a tracing route can be described, even if no one has built it.
 
-The case: A requirement naming the resolution that would be needed.
+| Bin | Rule |
+|---|---|
+| **Traced now** | A study of this course (the Lantern Task with our labelled conventions) already records something for every part of the claim. |
+| **Traceable in principle only** | No study this year records it, but a route can be described from the three kinds of record Core 3.3 names, even if nobody has built it. |
+| **No route given** | Neither edition describes a route, and none can be described from those records, because the claim is about something they cannot reach (what an experience is like; that something is gone for good). |
 
-What was there before: ____________________________________________________________
+The third bin does not mean *false*. It means *not checkable with these records*. Label every claim Core or Exploratory-only.
 
-What happened: ____________________________________________________________
+Three questions for every card: (1) Do our records reach every part? (2) Could I describe a route from the three kinds of record? (3) Is the claim about experience or permanence?
 
-How they relate: ____________________________________________________________
+## Worked example
 
-### Example two — this one is different
+**Card A.** When affective support attached to an active simulation increases while ambiguity is held constant, the simulation is maintained across more successive windows (paraphrase of the Core 4.1 persistence prediction).
 
-The case: A claim that everything is measurable in principle.
+| Part of the claim | Lantern record |
+|---|---|
+| affective support increases | stake, manipulated; manipulation check 6.8 vs 3.1 (Lesson 5) |
+| ambiguity held constant | same blur level in both stake conditions (Lesson 7) |
+| more successive windows | persistence run, course rule (Convention 7); one round = one window (Convention 4) — classroom conventions, not manuscript values |
 
-Is this an example of today's idea?    YES  /  NO
+Bin: **traced now**. Deciding passages: Core 4.1, Core 3.3. Edition: Core. (Traced is not the same as confirmed.)
 
-What is missing:
+**Non-example — Card E.** Exploratory 4.7: "The distinctive phenomenology of these states is a direct consequence of this shift in loop dominance, not evidence of a separate cognitive architecture."
+Placing it "in principle — ask people after a dream" is wrong: report alone "cannot bear the full interpretive weight of the model on its own" (Core 5.2), and phenomenology is out of reach of all three records. Core 5.4: TFL "does not explain what consciousness is, why awareness exists, or how subjectivity arises". Bin: **no route given**. Edition: Exploratory-only.
 
-____________________________________________________________
+## The claim cards
 
-What would have to change for it to count:
+- **A.** (worked above)
+- **B.** Relative integration weights determine how strongly Input(t), Minfo(t) and Sim(t) contribute to the current state (Core 2.5).
+- **C.** The belief prior, "an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity" (Core 2.4), shapes which reading a participant picks for a blurred card.
+- **D.** L05 stopped writing blue 2 after round 8; the simulation is dormant, not resolved.
+- **E.** (non-example above)
+- **F.** E(t) can be measured on one scale across all contexts. (Exploratory 5.0: turning E(t) into something measurable "across contexts as different as a fleeting irritation and a years-long grief is a substantial undertaking".)
+- **G.** Participants differ in how readily simulations persist. (Core 5.3: "Such differences remain meaningful only if the same underlying content and affective tendencies can still be followed with reasonable consistency.")
+- **H.** L03's simulation was stronger than L15's. (Lesson 4 records: L03 persistence run 5, gold reading on 4 of 5 blurred trials; L15 run 2, blue reading on 2 of 5.)
 
-____________________________________________________________
+## Practice — Cards B, C, D (with the class)
 
-## My own work
+| Card | Parts of the claim | Record for each part, or none | Bin | Deciding passage | Edition |
+|---|---|---|---|---|---|
+| B | | | | | |
+| C | | | | | |
+| D | | | | | |
 
-**Instructions.** List four currently untestable claims and say what would be needed for each.
+## On your own — Cards F, G, H
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Card | Parts of the claim | Record for each part, or none | Bin | Deciding passage | Edition |
+|---|---|---|---|---|---|
+| F | | | | | |
+| G | | | | | |
+| H | | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Which bin, and which passage decides it? *"A participant's integrated state F(t) gave more weight to the card on screen than to memory."*
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Label the edition: *"Simulation strength is, at present, inferred from recurrence."*
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some of it is not testable yet. That is a real state of affairs."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 25 | Student Printout
+   ________________________________________________

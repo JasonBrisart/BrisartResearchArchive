@@ -1,79 +1,37 @@
-# Lesson 8 Homework — The Relation Review
+# Lesson 8 Homework — One Record, Two Answers
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 8 — The Relation Review · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**Setting (invented).** An invented record from the Harbour Town lock gate. Scale (classroom convention, not a manuscript value): 0 = "the gate is certainly not opening now", 10 = "certainly opening now". Record: `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 5, `F(t)` = 5.0.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Test each weight set against the record. Show the three products and the sum, then say whether it fits.
 
-Write the sentence Lesson 8 ended on, from memory:
+| Weights (w1, w2, w3) | 2·w1 | 8·w2 | 5·w3 | `F(t)` | Fits 5.0? |
+|---|---|---|---|---|---|
+| (0.4, 0.4, 0.2) | | | | | |
+| (0.25, 0.25, 0.5) | | | | | |
+| (0.5, 0.3, 0.2) | | | | | |
 
-> "Next time: why the framework refuses to add variables."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Write one sentence that states what this record shows about the weights and what it does not show.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
+A second invented record from the same gate, coded on the same scale: `Input(t)` = 6, `Minfo(t)` = 2, `Sim(t)` = 8, `F(t)` = 4.8. Assume, as the classroom model does (convention C2), that the weights are the same for both records.
 
-Review with eight statements marked correct or incorrect about the relation.
+(a) Test the two weight sets that fitted the first record against this second record, showing the products.
 
-Use material nobody chose for you. Not the example worked through in class.
+(b) What do the two records together tell you about the weights? What do they still not tell you? Write two or three sentences.
 
-**Your teacher is looking for:** the class marks at least six correctly
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **Variable Closure**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

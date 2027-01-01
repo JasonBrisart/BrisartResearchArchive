@@ -1,32 +1,13 @@
-# Lesson 13 Home Activity — The Counting Skip
+# Lesson 13 Home Play — Where Is The Blanket?
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** You need a soft toy (the guesser) and a small cloth to be the toy's blanket.
 
-Ask: "What did we say at the end last time?" The answer was: "Your hands knew what was coming. That was a guess too."
+1. While the child watches, put the blanket on a chair. The toy says: "My blanket is on the sofa!" Walk the toy to the sofa: no blanket. Walk to the chair: there it is. "Teddy thought the sofa, but it was on the chair!"
+2. Ask the child: "Tomorrow Teddy wants the blanket again. Where will Teddy look first now? Why?" Help the toy say its new guess.
+3. Swap: the child hides the blanket somewhere new while the toy "naps", and the toy guesses its last place again. Let the child show the surprise and say the toy's next guess.
 
-## 2. Do this together
-
-Today in class: four counting skips of increasing subtlety.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You knew what number was coming before I said it."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

@@ -1,79 +1,38 @@
-# Lesson 21 Homework — Assumptions In Other Subjects
+# Lesson 21 Homework — Assumptions Outside TFL
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 21 — Assumptions In Other Subjects · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two claims from outside TFL. For each, find what it silently needs, test it, and decide what happens to the claim if the condition fails.
 
-Name: ______________________   Date set: ________   Due: ________
+**Remember.** A claim **needs narrowing** if it is about many cases and stays true where its condition holds (write the condition in). It **fails outright** if it is about one particular thing and the condition fails for that very thing.
 
----
+## Task 1 — ‘Ice melts at 0 °C.’ (3 points)
 
-## 1. Recall *(1 point)*
+Useful fact: ice made from salt water melts at a lower temperature than ice made from fresh water. That is why salt is spread on icy roads.
 
-Write the sentence Lesson 21 ended on, from memory:
+(a) The hidden assumption:
 
-> "Every claim anywhere is standing on something."
+______________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(b) The falsity test (‘If that were false, …’):
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+(c) Does the claim fail outright or need narrowing? If it narrows, write the narrowed claim.
 
-## 2. The task *(2 points)*
+______________________________________________
 
-Audit three outside claims for assumptions and rank each set.
+## Task 2 — The sundial sign (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+A sign beside the sundial in the invented Wexcombe Park says: **‘This sundial shows the same time as the station clock, all year round.’**
 
-**Your teacher is looking for:** every student audits three outside claims
+Useful facts: a sundial shows the time by the sun. In summer, clocks are put forward an hour. Even in winter, a sundial and a clock usually differ by several minutes.
 
-____________________________________________________________
+(a) The hidden assumption:
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+(b) Does the sign's claim fail outright or need narrowing? Explain, using what the sign is about.
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 22 is **When An Assumption Fails**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

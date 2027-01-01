@@ -1,81 +1,50 @@
-# Lesson 4 Activity Sheet — Guessing the Weather
+# Lesson 4 Printout — What Happened Before
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the four day-card strips (each: three day cards and a "today" card) and the choice cards. Fold each "today" card in half so the picture is hidden.
+2. **Opening problem** (Show): Pip's basket strip, then the covered basket. Pip guesses "a banana".
+3. **Key idea** (say it): a guess can come from what happened before, even when there is nothing to see or hear right now.
+4. **Worked example:** Pip's basket strip. **Non-example:** Bumble taps the covered basket — thump — and Pip guesses "a block" from the sound.
+5. **Practice:** Dot's pond gate strip with the fill-in "Monday — ___. Tuesday — ___. Wednesday — ___."
+6. **On your own:** Bumble's chair strip or the doorstep strip, with two choice cards.
+7. **Exit ticket:** one of the two questions below.
 
-## Today's question
+## Day-card strips (the adult names the days; the child does not read)
 
-Guessing the Weather?
+| Strip | Monday | Tuesday | Wednesday | Today |
+|---|---|---|---|---|
+| Pip's basket | blue basket with a banana | blue basket with a banana | blue basket with a banana | blue basket under a cloth |
+| Dot's pond gate | wooden gate with a snail on the top bar | same | same | folded card |
+| Bumble's chair | Bumble's chair with his round brown hat on the seat | same | same | chair behind a cloth |
+| Little House doorstep | the blue door with Pip's red boots on the step | same | same | folded card |
 
-## Before we start — ask this
+## Choice cards
 
-"What did we say at the end last time?" (The answer was: Your guesses come from things that already happened to you.)
+- Snail · Butterfly (for Dot's gate)
+- Hat (round, brown) · Teapot (for Bumble's chair)
+- Red boots · Umbrella (for the doorstep)
 
-Draw what they say:
+## Pointing space
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Where did the guess come from? | |
+|---|---|
+| What happened before (a picture of three day cards in a row) | A clue right now (the ear card from Lesson 3) |
 
-## Our word today
+## Exit ticket (adult asks, child points)
 
-**guess** — saying what you think happens next.
+1. Dot's pond gate strip, today folded: what does Dot guess? Where did it come from?
+2. Bumble taps the covered basket — thump. Did "a block" come from the day cards or from the thump?
 
-Ask for one example. Draw it:
+## Adult notes
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Do this together
-
-Today in class: three window guesses across the session, each checked immediately.
-
-At home, do the same thing once, with something you have at home.
-
-Draw what happened:
-
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
-
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Guessing first and checking after is how we play."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 4 | Activity Sheet
+| Child | Strip | Choice tapped | Reason shown (strip / said) |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |

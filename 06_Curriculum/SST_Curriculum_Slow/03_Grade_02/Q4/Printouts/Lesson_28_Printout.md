@@ -1,82 +1,68 @@
-# Lesson 28 Student Printout: A Job for This Game - Transfer
+# Lesson 28 Printout — One Game Does Not Tell Everything
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+*For the adult: read every part aloud. The child circles, points or says. You may scribe.*
 
-## What I think before the lesson
+## Opening problem
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+[picture: Hazel the hedgehog holding up one score card — Tuesday: Pip's team ⚽⚽⚽, other team ⚽]
 
-## Words I need today
+Hazel says: "Pip always wins!" How many games did Hazel watch?
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+A **too-big sentence** is a sentence that says more than the story showed, often with words like always, never, everyone or forever.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Class rule: **Circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?**
 
-## Worked example : we do this together
+## Worked example — Part A: Pip's football week
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Day | Pip's team | Other team | Result |
+|---|---|---|---|
+| Tuesday | ⚽⚽⚽ (3) | ⚽ (1) | won |
+| Wednesday | (0) | ⚽⚽ (2) | lost |
+| Thursday | ⚽ (1) | ⚽ (1) | draw |
+| Friday | ⚽⚽ (2) | ⚽⚽⚽⚽ (4) | lost |
 
-## Guided practice
+Hazel: "Pip **always** wins." → Did the story show that? No — won 1 of 4.
+Rewrite: "Pip's team won on Tuesday. On the other three days they did not win."
 
+## Practice — Part B: Hazel's painting shop
 
+In the pretend painting-shop game, Hazel is the shopkeeper. Did she sell a painting that day?
 
-### Example one
+| Mon | Tue | Wed | Thu |
+|---|---|---|---|
+| yes | no | yes | no |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Moss says: "Hazel sells a painting every day."
 
-### Example two : this one is different
+1. Circle the too-big word: Hazel sells a painting every day.
+2. What does the record show? ______________________________
+3. Rewrite: Hazel sold a painting on ______. On ______ she did not.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Part C: Moss the line leader
 
-## My own work
+Was the line at the library door before the bell?
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|
+| yes | yes | no | no | no |
 
-### My work is complete when
+Pip says: "Moss is never late."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Circle the too-big word.
+2. What does the record show? ______________________________
+3. Say the rewrite: ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Circle the too-big word: Everyone in Pip's team scored a goal.
+2. Pip's team won 1 of 4 games. Is "Pip always wins" too big? yes / no
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult notes | |
+|---|---|
+| What the child said or did | |

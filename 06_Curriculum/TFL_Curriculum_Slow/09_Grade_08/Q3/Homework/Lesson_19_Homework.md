@@ -1,79 +1,36 @@
-# Lesson 19 Homework — Auditing Assumptions
+# Lesson 19 Homework — Hidden Assumptions
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 19 — Auditing Assumptions · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ingrid Sall is the engineer for the lifts at the invented Granary Wharf flats. Sim A: ‘the service lift will stall between floors 3 and 4’. Her record ran to window 15. She sampled it every 3 windows from window 3:
 
-Name: ______________________   Date set: ________   Due: ________
+| Window | 3 | 6 | 9 | 12 | 15 |
+|---|---|---|---|---|---|
+| Sim(t) | A | A | — | A | A |
 
----
+Ingrid's report:
 
-## 1. Recall *(1 point)*
+> ‘My log shows that the stall simulation came back exactly once, after a two-window break, because the lift's motor started humming again. Nothing else happened in between.’
 
-Write the sentence Lesson 19 ended on, from memory:
+**Sampling rules** (classroom convention, not a manuscript value): (i) a gap of k or more windows is always caught; (ii) a gap shorter than k windows may be missed; (iv) a gap seen at one sample between two A samples at windows p and q lies within windows p + 1 to q − 1.
 
-> "The unstated ones are the ones that break claims."
+**Three audit questions:** Where did the evidence come from? How was it coded? Which words reach further than the record?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — Find them (3 points)
 
-____________________________________________________________
+Find **three** hidden assumptions in Ingrid's report. For each, copy the words of the report it sits under.
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Audit a partner's four claims and return the unstated assumptions.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives an audit naming at least one per claim
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **The Assumption Behind The Method**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Words in the report | Hidden assumption |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| | |
+| | |
+| | |
 
-You may revise and resubmit this once.
+## Task 2 — Test two (2 points)
+
+Choose two of your hidden assumptions. For each, write the falsity test: if it were false, which words of the report would fail or need narrowing, and why?
+
+1. ______________________________________________
+
+2. ______________________________________________

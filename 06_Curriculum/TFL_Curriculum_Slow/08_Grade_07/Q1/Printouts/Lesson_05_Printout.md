@@ -1,214 +1,90 @@
-# Lesson 5 Student Printout — Logging Properly
+# Lesson 5 Printout — Three Ways Out
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+θ = 5, fading rate 2 (classroom conventions, not manuscript values). All three simulations stop being active.
 
----
+- **A:** E(t) 6, 4.
+- **B:** E(t) 9, then window 2 states E = 0.
+- **C:** E(t) 8, 6; in window 3 a different `Sim(t)` is active.
 
-## Today's question
+Sort them into groups. What is the difference?
 
-**Logging Properly: students improve their log entries against the four rules?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+Core 2.3: E(t)'s role "is restricted to determining whether simulated content remains active across temporal windows or is released, replaced, or allowed to decay." The Core gives the words, **not** a test for telling them apart.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Three things happen, and vanishing is not one."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An entry naming a specific checkable outcome.
-
-| Step | What I write |
+| Ending | Definition |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **decayed** | ended because E(t), falling by the fading rate, dropped below the threshold |
+| **replaced** | ended because a different Sim(t) was active in the next window |
+| **released** | ended because E(t) dropped below the threshold in one recorded fall larger than the fading rate |
 
-Why this is a valid example:
+C5: These labels are our reading of Core 2.3's words 'released, replaced, or allowed to decay'; the Core does not say how to tell them apart. (classroom convention, not a manuscript value)
 
-____________________________________________________________
+**Ending decision steps**
+1. Find the **last active window** and its E(t).
+2. **At or above θ?** E(t) did not stop it. Different `Sim(t)` active next → **replaced**. (Record just stops → "at least *n* windows".)
+3. **Below θ?** Fell by exactly the fading rate → **decayed**. Recorded fall **larger** than the fading rate → **released**.
+4. Edge cases: formed with E(1) below θ → **decayed**. Recorded fall not larger than the fading rate → **decayed**.
 
-## Guided practice
+An ending label is about the **run**. It says nothing about whether the simulation came true.
 
-### Example one
+## Worked example — Priya
 
-The case: An entry rewritten after failing the third-party test.
+θ = 5, fading rate 2.
 
-What was there before: ____________________________________________________________
+| Simulation | E(t) while active | Last active window: E(t) vs θ | How it got there / what came next | Run | Ending |
+|---|---|---|---|---|---|
+| "the 9:00 van will bring two crates" | 7, 5, 3 | window 3: 3, below | 5 − 2 = 3, a fading step | 3 | decayed |
+| "the van will park at the side door" | 8, then window 2 states 1 | window 2: 1, below | recorded fall 7, larger than 2 | 2 | released |
+| "the first customer will ask for brie" | 9, 7; window 3: "the first customer will ask for cheddar" | window 2: 7, at or above | different `Sim(t)` in window 3 | 2 | replaced |
 
-What happened: ____________________________________________________________
+Not this: *"Two crates: released, because E(t) dropped below θ."* The fall 5 → 3 equals the fading rate, so it is **decayed**.
 
-How they relate: ____________________________________________________________
+## Practice — Nell
 
-### Example two — this one is different
+θ = 5, fading rate 1.
 
-The case: An entry predicting that things will go fine.
+| Simulation | Record |
+|---|---|
+| (a) "the cruiser Heron will ask to go through first" | E(1) = 9, no other values recorded |
+| (b) "the upstream paddle will stick halfway" | E(t) 9, 8; in window 3 "the paddle will open fully" is active |
+| (c) "the lock will need topping up from the weir" | E(t) 7, 6; window 3 states E = 1 |
 
-Is this an example of today's idea?    YES  /  NO
+| | Last active window | Its E(t) | At or above θ? | How it got there / what came next | Run | Ending |
+|---|---|---|---|---|---|---|
+| (a) | | | | | | |
+| (b) | | | | | | |
+| (c) | | | | | | |
 
-What is missing:
+## On your own — Otto
 
-____________________________________________________________
+θ = 5, fading rate 4.
 
-What would have to change for it to count:
+| Simulation | Record |
+|---|---|
+| (a) "the gangway will be raised before the horn" | E(1) = 9, no other values recorded |
+| (b) "the wind will push the bow off the berth" | E(t) 10, 6; in window 3 "the bow will hold against the berth" is active |
+| (c) "the deck hose will burst" | E(1) = 7; window 2 states E = 0 |
+| (d) "a gull will land on the ticket booth" | E(1) = 3 |
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit and rewrite the first entries; add four more that pass all four rules.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| | E(t) while active | Run | Ending | Deciding detail |
+|---|---|---|---|---|
+| (a) | | | | |
+| (b) | | | | |
+| (c) | | | | |
+| (d) | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+θ = 5, fading rate 3.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A log nobody can check is not data."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 5 | Student Printout
+1. E(t) 8, 5, 2. Run ______ Ending ______________
+2. E(t) 9; window 2 states E = 1. Run ______ Ending ______________
+3. E(t) 7; in window 2 a different `Sim(t)` is active. Run ______ Ending ______________

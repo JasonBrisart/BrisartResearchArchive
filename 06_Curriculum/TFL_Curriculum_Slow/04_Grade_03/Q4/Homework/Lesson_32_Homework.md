@@ -1,79 +1,31 @@
-# Lesson 32 Homework — Final Assessment
+# Lesson 32 Homework — The Lion and the Mouse
+**Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 4**
-**Follows:** Lesson 32 — Final Assessment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Lion and the Mouse (our retelling).** A lion caught a little mouse that had run across his paw. "Let me go," begged the mouse, "and one day I will help you." The lion laughed and let him go. Some days later the lion was caught in a hunter's net. He roared and pulled, but the ropes held. Then he heard a small gnawing sound and saw the same little mouse at the ropes. He remembered the day he had let the mouse go. Soon the mouse had chewed through the ropes, and the lion was free.
 
-Name: ______________________   Date set: ________   Due: ________
+**Rules.** Write a line only if the story tells it. If the story does not tell a line, write **?** — never a guess. If any of lines 2–4 is ?, write the forward check as "forward check: not complete — line n is ?".
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Fill lines 2, 3 and 4 of the lion's card, for the instant he sees the mouse at the ropes.
 
-Write the sentence Lesson 32 ended on, from memory:
-
-> "Next year: nothing starts from zero."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-The final: a full supported reconstruction, a decomposition checked forwards, two viewpoints.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** all four outcomes are demonstrated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last lesson of the year, so this prepares you for the final rather than for a new lesson.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Moment card | The lion |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 Who and when | the lion, caught in the net, when he hears the gnawing |
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
 
-You may revise and resubmit this once.
+## Task 2 (1 point)
+
+Write the forward check for the lion's card.
+
+______________________________________________
+
+## Task 3 (1 point)
+
+Name one thing on the lion's card that comes from an earlier moment in the fable. Which line is it on?
+
+______________________________________________

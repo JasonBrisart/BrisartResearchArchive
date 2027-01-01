@@ -1,83 +1,91 @@
-# Lesson 25 Student Printout: What Remains Unknown? - Record
+# Lesson 25 Printout — What Changed on the Next Try?
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When is a loop incomplete?
+## Opening problem
 
-## What I think before the lesson
+> Issue 1: Rosa's sign said **FREE PAPER** in black pen. It was taped on the left of the Room 4B door.
+> Issue 2: Rosa's sign said **FREE PAPER — TAKE ONE** in red pen. It was taped on the left of the Room 4B door.
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+What is different? ______________________________________________
 
-## Words I need today
+What stayed the same? ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Next try:** the character's next attempt at the same task after a response.
+- **Before/after table (classroom convention):** Feature | Try 1 | Try 2 | Changed or stayed.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Three rules:
+1. Both tries are the **same task**.
+2. Only **features of the try** go in. How people responded goes in a response record.
+3. If one try is **not recorded**, write "can't tell".
 
-## Worked example : we do this together
+The last column says **changed**, **stayed** or **can't tell**. Never "better" or "worse".
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+> **Issue 3 crossword:** 10 clues on an 8×8 grid. No bonus clue. Readers put 14 answer cards in the puzzle box. 13 were correct.
+> **Issue 4 crossword:** 12 clues on an 8×8 grid, plus one hard bonus clue. Readers put 9 answer cards in the puzzle box. 6 were correct.
 
+| Feature | Try 1 (Issue 3) | Try 2 (Issue 4) | Changed or stayed |
+|---|---|---|---|
+| Number of clues | 10 | 12 | changed |
+| Grid size | 8×8 | 8×8 | stayed |
+| Bonus clue | none | one hard bonus clue | changed |
 
+**Not a good row:**
 
-### Example one
+| Feature | Try 1 (Issue 3) | Try 2 (Issue 4) | Changed or stayed |
+|---|---|---|---|
+| Answer cards | 14 (13 correct) | 9 (6 correct) | changed — harder |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+The answer cards are the readers' response, not part of the crossword. "Harder" is a judgement.
 
-### Example two : this one is different
+## Practice — Amara's cartoon
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+> **Issue 2:** 4 panels. The words were 3 mm high. There were 3 ducks. No duck had a name. The pond was drawn in pencil.
+> **Issue 3:** 4 panels. The words were 6 mm high. There were 3 ducks. One duck was called "Captain Quack". Nobody wrote down how the pond was drawn.
 
-## My own work
+| Feature | Try 1 (Issue 2) | Try 2 (Issue 3) | Changed, stayed or can't tell |
+|---|---|---|---|
+| Panels | | | |
+| Height of the words | | | |
+| Ducks | | | |
+| Duck's name | | | |
+| How the pond was drawn | | | |
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Felix's photo wall
 
-### My work is complete when
+> **Friday 1:** 12 photos. No captions. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. All the photos were in colour. 2 people stopped to look.
+> **Friday 2:** 8 photos. A handwritten caption under each photo. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. Nobody wrote down whether the photos were in colour. 3 people stopped to look.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Feature | Try 1 (Friday 1) | Try 2 (Friday 2) | Changed, stayed or can't tell |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
-## Compare with a partner
+Which line in the story does **not** belong in the table? Why?
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Rosa's planning board for Issue 4 had 6 sticky notes, all yellow, pinned by the window. Her board for Issue 5 had 6 sticky notes, yellow and green, pinned by the window.
 
-## Carry forward
+1. Fill the table.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Feature | Issue 4 board | Issue 5 board | Changed or stayed |
+|---|---|---|---|
+| Number of notes | | | |
+| Colours | | | |
+| Place | | | |
 
-## After this lesson, I can
+2. A helper wrote "Colours: changed — better". Fix the last column.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

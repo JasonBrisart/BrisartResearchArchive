@@ -1,79 +1,45 @@
-# Lesson 1 Homework — What Is Missing
+# Lesson 1 Homework — Five Variables and a Prior
 
-**Grade 9** · The Formal System · **Quarter 1**
-**Follows:** Lesson 1 — What Is Missing · **Points:** 5 · **Optional:** yes
+**Grade 9** · The Formal System · **Quarter 1** · **25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+**The case (invented).** Harbour Town fish quay, 6:29 in the morning. Wren, an invented market porter, is listening for the auction bell through the noise of gulls and engines.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Give each card its declared variable (symbol) or "belief prior", and its role from the Core 2.1 table. Half a point per card; both parts are needed.
 
-Write the sentence Lesson 1 ended on, from memory:
+| Card | Text | Variable or prior | Role |
+|---|---|---|---|
+| W1 | a clang that might be the auction bell or a dropped crate | | |
+| W2 | the notice Wren read on the auction-hall door yesterday: "Bidding starts 6:30" | | |
+| W3 | expecting the bidding to begin within the minute | | |
+| W4 | the sharpness with which that clang registers for Wren, stronger than any sound since she arrived | | |
+| W5 | Wren's overall take at 6:29, once what she hears, what she recalls and what she expects are put together | | |
+| W6 | a long-settled expectation that the quay bell always rings on time | | |
 
-> "One variable is missing from that relation. That absence is this year's spine."
+## Task 2 (1 point)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+A classmate adds a seventh card: "Wren's tiredness after an early start — a sixth variable." Explain in one or two sentences why this is not a declared variable. Name the section you rely on.
 
-____________________________________________________________
+_____________________________________________________________________________
 
-____________________________________________________________
+_____________________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Write and seal a prediction of what the absence means, opened at Lesson 17.
+Write two new cards for the same moment at the quay that a classmate could easily sort wrongly:
 
-Use material nobody chose for you. Not the example worked through in class.
+- one that uses a feeling word ("feels", "sure", "hopes") but is really `Sim(t)`;
+- one about the auction's timing that is really `Minfo(t)` but could be mistaken for the belief prior.
 
-**Your teacher is looking for:** every student has written and sealed a prediction
+Under each card, write the question that settles where it belongs, and answer it.
 
-____________________________________________________________
+Card 1: _____________________________________________________________________
 
-____________________________________________________________
+Settling question and answer: ______________________________________________
 
-____________________________________________________________
+Card 2: _____________________________________________________________________
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **Reading The Relation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Settling question and answer: ______________________________________________

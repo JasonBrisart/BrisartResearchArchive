@@ -1,79 +1,24 @@
-# Session 3 Homework — Measuring E(t) Without Circularity
+# Session 3 Homework — Reliability, Length and Attenuation
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
-**Follows:** Session 3 — Measuring E(t) Without Circularity · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset BR-3 (a study team's pilot; invented).** 28 participants each complete 8 Bell Rope trials. The persistence score (matched probes per trial, averaged over the 8 trials) has reliability **.52**. The team's intensity index — grip force on a handheld sensor when the predicted rope's bell icon appears on a later screen, minus grip force for the other ropes' icons — has reliability **.66**. Across participants, the observed correlation between the intensity index and persistence is **r = .19**.
 
-Name: ______________________   Date set: ________   Due: ________
+Use Convention 5 (reliability and attenuation): Spearman–Brown r′ = k·r/(1 + (k − 1)·r); k = r′(1 − r)/(r(1 − r′)); round the number of trials or probes up to a whole number. Ceiling √(rₓₓ·r_yy); corrected r = r/√(rₓₓ·r_yy), "an estimate that adds no data". Show every step.
 
----
+## Task 1 — Lengthening (2 points)
 
-## 1. Recall *(1 point)*
+The team could run 20 trials instead of 8. Predict the persistence score's reliability.
 
-Write the sentence Session 3 ended on, from memory:
+## Task 2 — Planning a length (2 points)
 
-> "A student who cannot produce one has built the circle in."
+The team sets a reliability target of .85 for the persistence score (a study convention, not a manuscript value: neither edition gives thresholds). How many trials does the score need?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Ceiling, correction and what the score can carry (4 points)
 
-____________________________________________________________
+Compute the ceiling the pilot's reliabilities place on the observed correlation and the corrected correlation. Then draft one sentence the team may publish about the relation between intensity and persistence in this pilot. Finally, the team also wants to say that participants differ in how readily their predictions persist. Judge whether the 8-trial persistence score can carry that between-person claim, citing what Core 5.3 makes such differences depend on.
 
-____________________________________________________________
+## Task 4 — Two errors (2 points)
 
-## 2. The task *(2 points)*
-
-Build the instrument and run the three-question self-audit.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces a genuine alternative explanation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 4 is **Persistence Criterion And Sampling**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+A draft of the team's report says: *After correction the bonus effect is a moderate .32, so the bonus manipulation clearly raises intensity.* Identify two distinct errors in this sentence and say why each is an error.

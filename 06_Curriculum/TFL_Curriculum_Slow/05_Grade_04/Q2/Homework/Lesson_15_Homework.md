@@ -1,79 +1,45 @@
-# Lesson 15 Homework — The Missing Moment
+# Lesson 15 Homework — The Drawbridge
+**Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 2**
-**Follows:** Lesson 15 — The Missing Moment · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Our class rule (repair): If the Handed on entry is empty or generic: repair by naming — write a specific thing from the Right now of the row above. If it names something that is not in the row above: look in the story. If the story describes a moment in between where that thing happened, repair by inserting — add that moment as a new row numbered with a b (for example, 2b) and keep the entry. If the story has no such moment, repair by naming (the entry is invented, or it belongs in this row's own Notices).
 
-Name: ______________________   Date set: ________   Due: ________
+> Wanda is cycling along the river path towards the Fernhill drawbridge. As she gets close, she sees a sailing boat with a tall mast coming up the river. "It's heading for the bridge," she thinks. A bell rings, and a red light comes on at the end of the bridge. "The bridge is going to lift," she thinks. The barrier comes down in front of her. Slowly, the middle of the bridge lifts up into the air. "The boat will fit underneath now," she thinks. The boat sails through the gap. Then the bridge comes down again, the barrier lifts, and Wanda cycles across.
 
----
+Lou's trace:
 
-## 1. Recall *(1 point)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the drawbridge just ahead | ? (the story does not say) | ? (the story does not say) | The drawbridge is just ahead. |
+| 2 | the drawbridge is just ahead | a sailing boat with a tall mast coming up the river | ? (the story does not say) | it's heading for the bridge | A sailing boat is coming up the river — it's heading for the bridge. |
+| 3 | the red light is on | the barrier comes down in front of her | ? (the story does not say) | ? (the story does not say) | The barrier's down in front of me. |
+| 4 | the barrier's down | the middle of the bridge lifts up into the air | ? (the story does not say) | the boat will fit underneath | The bridge is lifting — the boat will fit underneath now. |
+| 5 | a sailor waved | the boat sails through the gap | ? (the story does not say) | ? (the story does not say) | The boat has sailed through the gap. |
+| 6 | the boat has sailed through the gap | the bridge comes down; the barrier lifts | ? (the story does not say) | ? (the story does not say) | Bridge down, barrier up — I can cycle across. |
 
-Write the sentence Lesson 15 ended on, from memory:
+## Task 1 (1 point)
 
-> "Sometimes nothing is wrong. Something is absent."
+Row 3 is broken (not in the row above). Which repair does it need, and what in the story tells you?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+Write the row you would insert.
 
-## 2. The task *(2 points)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| | | | | | |
 
-Six traces, each classified as missing inheritance or missing moment.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Row 5 is broken (not in the row above). Which repair does it need, and why?
 
-**Your teacher is looking for:** every student classifies at least four correctly
+______________________________________________________________
 
-____________________________________________________________
+## Task 4 (1 point)
 
-____________________________________________________________
+Write row 5's repaired Handed on.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Long Chain Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________

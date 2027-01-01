@@ -1,37 +1,28 @@
-# Lesson 12 Homework: Avoid Reconstructing the Prediction Afterward - Transfer
+# Lesson 12 Homework — The Robot Club Log
 
-**05_Grade_04** · Quarter 2 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Three labels (classroom convention):** *the story shows it* — a line says it · *fair guess* — the story does not say it, but a clue points to it · *the story doesn't tell us* — no line says it and no clue points to it.
 
-## 1. Recall *(1 point)*
+> **Robot Club log — Wednesday — written by Kai**
+> - 3:30 Our robot, Bolt, ran 3 metres. Then it stopped. One wheel came off.
+> - 3:40 Fixed the wheel with tape.
+> - 3:45 Bolt ran 5 metres and turned left.
+> - 3:55 Packed Bolt in its box for Friday's robot race.
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Label each statement (4 points)
 
-## 2. The task *(2 points)*
-
-Design a four-column record and demonstrate a correction without hiding the original entry. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Statement | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1. Bolt ran 5 metres at 3:45. | |
+| 2. The tape helped Bolt run further. | |
+| 3. Kai built Bolt by himself. | |
+| 4. Bolt will win the robot race on Friday. | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — The clue (1 point)
 
+One statement is a fair guess. What clue in the log points to it?
+
+______________________________________________________________

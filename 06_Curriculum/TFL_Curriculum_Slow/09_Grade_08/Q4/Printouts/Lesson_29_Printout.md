@@ -1,214 +1,100 @@
-# Lesson 29 Student Printout — Explaining The Limits
+# Lesson 29 Printout — A Challenge With New Facts
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the Larkfield Regatta the finish judge rules that boat 3 crossed the line first. Two challenges arrive.
 
----
+(a) The boat 4 crew, loud and certain: ‘We definitely won. Everyone saw it.’
+(b) A spectator hands in a photo taken from the finish post. It shows boat 4's bow ahead of boat 3's at the line.
 
-## Today's question
+Which challenge should make the judge look again? Why? ______________________________
 
-**Explaining The Limits: students explain the model's boundaries to somebody else?**
+## Key idea
 
-## What I think before the lesson
+**Is it a new fact about this case?** Something the account did not say, or a correction of what it said. **Not** new facts: a general truth everyone already knew, a feeling, someone's certainty or status, the same point said again.
 
-Answer this **before** your teacher explains anything.
+1. No new fact → the decision stands. Say which rule part or Core section it rested on.
+2. New fact → which part (S1, S2, S3) does it touch? Re-run that part. Give the decision now, and say what stays the same.
 
-My first answer to today's question:
+> **Scope rule** (classroom convention, not a manuscript value). A case is inside TFL's reach only if: S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold (predictive content distinguishable, affective intensity can plausibly govern persistence, contradiction can meaningfully alter the loop); S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. How long ago something happened does not by itself decide scope. A failed S1 or S2 → *reach limited (Core 3.4)*; a failed S3 → *scope limit (Core 5.4)*. If S1 fails, S2 cannot be checked. The rule is used only on invented cases (person rule).
 
-____________________________________________________________
+Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active." Core 5.4 begins: "TFL is a local mechanistic framework describing short-timescale recursive integration across sensory input, retrieved memory content, predictive simulation, affective persistence, and the integrated current state." Core 5.4 phrases: "long-term memory consolidation", "collective cognition".
 
-____________________________________________________________
+**Decisions from Lesson 28**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| | Case | Decision |
+|---|---|---|
+| D1 | Elif's frost simulation, back after three weeks (woodsmoke); why did it come back? | inside |
+| D2 | The Larkfield Choir's expectation of the downbeat; did it persist? | outside: reach limited (S1 fails) and scope limit ("collective cognition") |
+| D3 | Tobi's ‘something's off with the robot’; did it persist? | outside: reach limited (S1 fails) |
+| D4 | Hester's chime simulation during the fire alarm (bells, strobes, a recorded voice, all at once); kept, revised or let go? | outside: reach limited (S2 fails: chaotic input) |
+| D5 | Clemency's letter in the invented novel *The Salt Road*; kept, revised or let go? | inside |
 
-Why:
+**A reply in four moves:** (1) the decision and what it rested on; (2) new fact or not, and what it is; (3) the re-run, or the reason the decision stands; (4) a courteous close. Write about the case, never about the challenger.
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+**Fully worked.** *Challenge 1 (to D2).* The programme also prints the soprano Ama Osei's own words before the concert: her expectation was ‘the downbeat comes after the long breath’.
 
-**revision** — a simulation being modified after contradiction.
-
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A rejection you cannot defend is just an opinion."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An explanation presenting the limits as part of the design.
-
-| Step | What I write |
+| Step | Answer |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| New fact? | Yes: one singer's specific simulation is now stated. |
+| Part touched | S1, for a new question: *Did Ama's simulation persist through the long pause?* S1 met, S2 met, S3 met → **inside**. |
+| Stays the same | The question about the choir as one still fails S1 and S3 → **D2 stands for the choir**. |
 
-Why this is a valid example:
+Reply: ‘Thank you — the programme does give Ama Osei's own expectation, which we had not used. Her simulation passes S1, S2 and S3, so whether it persisted through the pause is inside TFL's reach. The question about the choir as a whole is still outside: it asks about a group as one, which Core 5.4 calls "collective cognition".’
 
-____________________________________________________________
+**Not a reason to change:** the club captain says, ‘I'm certain Tobi meant the robot would miss the blue marker — I've known him for years.’ That is certainty, not a fact about what Tobi said. S1 needs the simulation *stated*. D3 stands.
 
-## Guided practice
+**Partly completed.** *Challenge 2 (to D2).* ‘Choirs are made of people, and people have TFL loops, so the choir's expectation is in scope.’
 
-### Example one
+| Step | Answer |
+|---|---|
+| New fact? | No: that choirs are made of people was known when D2 was made. |
+| Part touched | ______ |
+| Decision | ______ |
 
-The case: A listener asking why the framework does not cover more.
+## Practice
 
-What was there before: ____________________________________________________________
+Frame:
 
-What happened: ____________________________________________________________
+> New fact? ______ (what is it?)
+> Part touched: ______. Re-run: ______.
+> Decision now: ______. Stays the same: ______.
 
-How they relate: ____________________________________________________________
+*Challenge 3 (to D3).* The club's video, transcribed, shows Tobi saying a minute later: ‘the robot will miss the blue marker’.
 
-### Example two — this one is different
+______________________________________________________________________
 
-The case: An explanation apologising for what the framework cannot do.
+______________________________________________________________________
 
-Is this an example of today's idea?    YES  /  NO
+## On your own
 
-What is missing:
+For each challenge: new fact or not; the re-run or the reason; the decision. Then write a reply in four moves.
 
-____________________________________________________________
+*Challenge 4 (to D1).* ‘Three weeks is far too long. TFL is about short cycles, so Elif's frost simulation coming back cannot be TFL's business.’
 
-What would have to change for it to count:
+______________________________________________________________________
 
-____________________________________________________________
+Reply: ______________________________________________________________
 
-## My own work
+______________________________________________________________________
 
-**Instructions.** Explain the exclusions to a buddy; record the hardest question.
+*Challenge 5 (to D4).* ‘The caretaker's log, found later, says there was no fire alarm at 14:59 at all: a smoke detector on the stairs gave a single short test beep, once.’
 
-Use your own material. Do not use my examples or your teacher's.
+______________________________________________________________________
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+Reply: ______________________________________________________________
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+New fact or not? What happens to the decision?
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most people find the limits more surprising than the content."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 29 | Student Printout
+1. To D3: Tobi is the club's best builder, so his ‘something's off’ must have meant something specific. ______________________
+2. To D5: a note in a later printing says *The Salt Road* is not a novel at all: it is a true account, and Clemency is a real innkeeper living in Larkfield today. ______________________
+3. A challenge brings no new fact. Name the two things the reply must contain. ______________________

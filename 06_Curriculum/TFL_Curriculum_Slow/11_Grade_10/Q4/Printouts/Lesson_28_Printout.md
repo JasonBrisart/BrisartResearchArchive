@@ -1,214 +1,85 @@
-# Lesson 28 Student Printout — Redesigning To Separate
+# Lesson 28 Printout — Designing a Reentry Investigation
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem — Team Avocet's design (invented)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> *We will run the extended Gate Box ten times with start E 5 and low cues, and ten times with start E 8 and high cues. We will see whether it comes back more for the second group.*
 
----
-
-## Today's question
-
-**Redesigning To Separate: students revise a design so it can distinguish explanations?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
+What could a stranger not do from this page? Which flaw would extra detail never fix?
 
 ____________________________________________________________
 
-____________________________________________________________
+## Key idea
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+A complete design has six parts: **question** · **outcome definition** · **crossed conditions** · **runs fixed in advance** · **stop rules** · **record sheet**. Then a paragraph on **what it cannot show**.
 
-Why:
+- **Confounded:** two factors change together, so a difference could come from either.
+- Compute the expected values from the card **before** running. If the card fixes the answer, the runs test your method and show chance scatter — nothing about minds, and nothing about the form of the Core 3.2 dependence.
+- Core 4.6: "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself."
 
-____________________________________________________________
+## Card for designs (classroom convention, not a manuscript value)
 
-## Words I need today
+Rules 1–4 of the Lesson 27 card; no hidden *resolved* cards. Stored E = start E. Active while E ≥ 4; released when E first falls below 4. Reentry at a cue if **stored E + overlap + die ≥ 13**; low overlap = 2, high = 5. Active-phase limit: 30 rolls.
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
+| Stored E | Chance at one low cue | Chance at one high cue |
+|---|---|---|
+| 5 | 1/6 | 2/3 |
+| 6 | 1/3 | 5/6 |
+| 7 | 1/2 | 1 |
+| 8 | 2/3 | 1 |
+| 9 | 5/6 | 1 |
 
-My own example: ____________________________________________________________
+## Worked example — a complete design
 
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You separate them by finding what they disagree about."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A redesign adding a condition that only one explanation predicts.
-
-| Step | What I write |
+| Part | Text |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Question | In the extended Gate Box, how do stored E (5 or 8) and cue overlap (low 2, high 5) change the percentage of runs that re-enter at the first cue? |
+| Outcome definition | After release, count quiet steps from 1. Give one cue at quiet step 3. Roll one die. *Re-entered at the first cue* = yes if stored E + overlap + die ≥ 13, otherwise no. |
+| Conditions | A: 5 low. B: 5 high. C: 8 low. D: 8 high. Overlap set by the condition card before the run. |
+| Runs and order | 20 per condition, 80 in all, in the order A, B, C, D, A, B, C, D … |
+| Stop rules | Active phase: stop at release or after 30 rolls (a run with no release is recorded *not released*, excluded, and counted). Quiet phase: stop after the first cue's die. |
+| Record sheet | run · condition · each active-phase die · roll of release · quiet step of cue · cue die · total · re-entered (yes/no). Filled in as each die is read. |
+| Expected (from the card) | A ≈ 16.7%; B ≈ 66.7%; C ≈ 66.7%; D = 100%. Cue difference ≈ 50 points at stored 5, ≈ 33.3 at stored 8; interaction ≈ 16.7 points. |
+| Cannot show | The pattern, including the interaction, is built in by rule 4 and the 100% ceiling. The runs check the method and show scatter. Nothing about the form of the Core 3.2 dependence or about minds. Numbers are conventions. |
 
-Why this is a valid example:
+**Not complete:** Team Merlin gives the cue at quiet step 3 in high-overlap conditions and at quiet step 10 in low-overlap conditions. Now overlap and timing change together.
 
-____________________________________________________________
+## Practice — repair Team Avocet's design
 
-## Guided practice
+| Part | Your repair |
+|---|---|
+| Question | |
+| Outcome definition — *a run counts as … if …* | |
+| Conditions — *each level of stored E appears with each level of overlap: …* | |
+| Runs and order | |
+| Stop rules — *stop the active phase when …; stop the quiet phase when …* | |
+| Record sheet columns | |
+| Expected (from the card) | |
+| Cannot show | |
 
-### Example one
+Trial: run two runs with your template. Could you follow it without asking anyone? ______
 
-The case: A measurement justified by naming which explanation it threatens.
+## On your own
 
-What was there before: ____________________________________________________________
+Question: *How do stored E 6 and 9 and cue overlap low and high change the percentage of runs that re-enter at the first cue?*
 
-What happened: ____________________________________________________________
+Write all six parts, the expected percentages from the card, and a *cannot show* paragraph.
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A redesign adding three measurements with no separation gained.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Redesign one investigation so it produces separating evidence.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Part | Your design |
+|---|---|
+| Question | |
+| Outcome definition | |
+| Conditions | |
+| Runs and order | |
+| Stop rules | |
+| Record sheet columns | |
+| Expected (from the card) | |
+| Cannot show | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now it would tell you something either way."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 28 | Student Printout
+1. A design uses stored E 5 only with low cues and stored E 8 only with high cues. Name the flaw in one word and fix it in one line. ______________________
+2. Stored E 7, low cue: expected percentage re-entering at the first cue? ______________________
+3. One thing a reentry investigation in this model can never show. ______________________

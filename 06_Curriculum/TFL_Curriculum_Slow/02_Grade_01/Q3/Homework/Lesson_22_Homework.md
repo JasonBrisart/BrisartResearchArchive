@@ -1,79 +1,38 @@
-# Lesson 22 Homework — When The Interrupt Is Wrong
+# Homework 22 — The Tractor Horn
 
-**Grade 1** · Where Guesses Come From · **Quarter 3**
-**Follows:** Lesson 22 — When The Interrupt Is Wrong · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 3** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read the story twice, then each line in the left column. The child draws lines, circles or says the answer; write spoken answers word for word.
 
----
+**reminder**: something noticed now that is like something from before and brings an old expectation back.
 
-## 1. Recall *(1 point)*
+**The story.**
+**Monday.** Freya the fox expects a hay ride on Saturday: Olive's tractor will pull the hay cart. She also expects to pick blackberries next week.
+**Tuesday and Wednesday.** Freya does not think about the hay ride or the blackberries.
+**Thursday.** Freya notices three things: **A** the tractor's horn, *parp parp*; **B** purple juice on Olive's paws; **C** a cow mooing. When Freya hears the horn, she says: "The hay ride is on Saturday!"
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 1 — Match (3 points)
 
-> "The wrong ones are the ones we can see."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Each wrong interrupt traced backwards and written up.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student analyses at least one wrong interrupt
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **Sorting What Stuck**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| Draw a line from each Thursday thing to the old expectation it is like, or to "neither". | Draws three lines. |
 
-You may revise and resubmit this once.
+| Thursday | | |
+|---|---|---|
+| A — tractor horn | | blackberries |
+| B — purple juice | | neither |
+| C — cow mooing | | hay ride |
+
+## Task 2 — The reminder (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| Which thing brought an expectation back in the story? | Circles **A**, **B** or **C**. |
+
+## Task 3 — Back or new? (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| Freya sees a rain cloud and says, "It will rain soon." Did an old expectation come back, or is it brand-new? | Circles **comes back** / **brand-new** |

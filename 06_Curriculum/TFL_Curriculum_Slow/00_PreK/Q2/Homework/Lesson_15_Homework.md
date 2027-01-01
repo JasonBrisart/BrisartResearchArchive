@@ -1,32 +1,13 @@
-# Lesson 15 Home Activity — Surprise At Home
+# Lesson 15 Home Play — The Toy's Lunchbox
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** Sit a soft toy next to a lunchbox. Say: "Teddy guesses there is a spoon in the lunchbox." Out of the child's sight, put a spoon in and close the lid. Open it together.
 
-Ask: "What did we say at the end last time?" The answer was: "Your face does that when something different happened than you guessed."
+Ask the child: "Same or different?" The child shows hands flat for "same — no surprise" or hands up for "different — surprise".
 
-## 2. Do this together
+Play three or four times. Sometimes put the spoon in; sometimes put in something else (a sock, a crayon, a leaf).
 
-Today in class: each child shares one home surprise and says what they expected instead.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Surprises happen everywhere, not only here."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+There is nothing to write down and nothing to bring to school.

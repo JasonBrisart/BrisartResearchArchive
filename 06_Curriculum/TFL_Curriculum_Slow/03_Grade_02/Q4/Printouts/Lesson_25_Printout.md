@@ -1,214 +1,83 @@
-# Lesson 25 Student Printout — The Comparison Table
+# Lesson 25 Printout — The Comparison Chart
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** Story card A aloud, with the puppets.
 
-## Today's question
+> **Story card A — Kite Day on Bramble Hill.**
+> It is Kite Day on Bramble Hill. Pip is at the top of the hill. He sees the flag on the school roof flapping hard. He remembers his kite flew high on the last windy day. Pip thinks, "My kite will fly high!" He carries his kite to the very top. Dot is at the bottom of the hill. She sees the trees hardly moving. She remembers that in Saltby, kites flew only on the beach. Dot thinks, "My kite will not fly." She keeps her kite in its bag.
 
-**The Comparison Table: students build a four-column comparison unaided?**
+**Child does:** Answer out loud. The adult writes the answers on sticky notes.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+A **comparison chart** is a chart with one row for each character and four columns — Noticed, Remembered, Expected, Evidence — with a Difference sentence and a Cause sentence under it.
 
-My first answer to today's question:
+Our class rule: one kind of thing in each box.
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: the table that holds all of it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A row with all four columns filled and pointable evidence.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A row crossed out because the evidence could not be supplied.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A row with three columns filled and evidence left blank.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four complete rows about one shared event, two people plus a self-comparison.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Noticed (eye) | Remembered (thought cloud) | Expected (arrow forward) | Evidence (pointing hand) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| What did the story say they noticed? | What did the story say they remembered? (A usually idea goes here.) | What do they think will happen? | What did they do that I can point at? |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+If the story does not tell us, we write **?**
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+Kite Day on Bramble Hill.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the flag on the school roof flapping hard | his kite flew high on the last windy day | "My kite will fly high." | he carries his kite to the very top |
+| **Dot** | the trees hardly moving | in Saltby, kites flew only on the beach | "My kite will not fly." | she keeps her kite in its bag |
 
-____________________________________________________________
+Difference: Pip expects his kite will fly high, but Dot expects her kite will not fly.
 
-### My work is complete when
+Cause: They expect different things because Pip noticed the flag flapping hard and remembered his kite flying high, and Dot noticed the trees hardly moving and remembered that kites in Saltby flew only on the beach.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## Practice
 
-## Compare with a partner
+**Adult reads:** Story card B, then each column question. Fill the chart together.
 
-My partner's idea:
+> **Story card B — Biscuit's Tunnel.**
+> The teacher puts a new cardboard tunnel in Biscuit's cage. Pip looks in the far end. He sees something small and orange inside. It could be a piece of carrot, or it could be the orange bead that fell off Dot's bracelet. Pip has thought many times, "Dot always leaves a carrot at the end of a new tunnel." Pip thinks, "Biscuit will run through the tunnel." He sits at the far end to watch. Dot sees that the tunnel is dark inside. She remembers that on Monday Biscuit would not go into a dark box. Dot thinks, "Biscuit will not go in." She puts a carrot by Biscuit's house instead.
 
-____________________________________________________________
+**Child does:** Write a few words in each box (or say them for the adult to write).
 
-The strongest difference between our answers:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | | | | |
+| **Dot** | | | | |
 
-____________________________________________________________
+Difference: ______ expects ______________________, but ______ expects ______________________.
 
-One question we still have:
+Cause: They expect different things because ______ noticed/remembered ______________________ and ______ noticed/remembered ______________________.
 
-____________________________________________________________
+## On your own
 
-## What my work showed
+**Adult reads:** Story card C twice.
 
-My evidence showed:
+> **Story card C — The Book-Return Box.**
+> After school, Pip and Dot take library books back. The return box stands outside the library door. Pip sees that the flap of the box is open. He remembers his book slid straight in yesterday. Pip thinks, "My book will slide in." He holds his book up to the slot. Dot sees books sticking out of the slot. Dot thinks, "The box is full." She walks to the library door to hand her book to Ms Ama.
 
-____________________________________________________________
+**Child does:** Fill the chart. Write **?** if the story does not tell you.
 
-The pattern I found was:
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | | | | |
+| **Dot** | | | | |
 
-____________________________________________________________
+Difference: ______________________________________________
 
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Cause: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each sentence. **Child does:** point to the column card or say the column.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The table is the tool."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 25 | Student Printout
+1. "She keeps her kite in its bag." Which column? ______
+2. "The trees are hardly moving." Which column? ______
+3. What two lines go under the chart? ______ and ______

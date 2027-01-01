@@ -1,79 +1,40 @@
-# Lesson 10 Homework — The Absorption Exercise
+# Lesson 10 Homework — Absorb or Add
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 10 — The Absorption Exercise · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Pell is a trader at the Harbour Town fish market. It is 5:58 a.m. and Pell is expecting the auction bell to ring at any moment. Scale (classroom convention, not a manuscript value): 0 = "the bell is certainly not ringing now", 10 = "the bell is certainly ringing now".
 
-Name: ______________________   Date set: ________   Due: ________
+Use the three verdicts from the lesson: **absorbed**, **partly absorbed**, **not absorbed — reach limited**.
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Give a verdict for each proposed factor and name the checklist item (or the Core 3.4 condition).
 
-Write the sentence Lesson 10 ended on, from memory:
+| Factor | Verdict | Checklist item or Core 3.4 condition |
+|---|---|---|
+| (a) Seagulls screeching over the hall, drowning other sounds | | |
+| (b) The auction schedule Pell read yesterday, now remembered | | |
+| (c) A long-held view that the auctioneer always starts late | | |
+| (d) A wiring fault makes every alarm, bell and buzzer in the market sound at once for several minutes | | |
 
-> "Partly is a real answer. Forcing it either way is not."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Factor: *which stall Pell is looking at when the bell might ring.*
 
-____________________________________________________________
+1. Give a verdict.
+2. Write the mapping in two sentences: what the factor could be written as in the classroom model, and what the Core does or does not say about that link.
 
-____________________________________________________________
+_______________________________________________________________
 
-## 2. The task *(2 points)*
+_______________________________________________________________
 
-Attempt absorption on four proposals, marking each yes, no, or partly.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 3 (1 point)
 
-**Your teacher is looking for:** every student marks at least one as partly and justifies it
+Another trader writes: *The auctioneer's reputation for lateness goes into `Input(t)`.* Explain what is wrong with this mapping and give a better one.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **The Cost Of Adding**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

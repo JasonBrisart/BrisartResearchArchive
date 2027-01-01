@@ -1,79 +1,26 @@
-# Lesson 10 Homework — Simulations Are Not Wishes
+# Lesson 10 Homework — The Kingsmead Assembly Proposal
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 10 — Simulations Are Not Wishes · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Kingsmead School (invented) lets its Science Club give one assembly talk a term. The club's two ideas for next term have reached the staff adviser, who wants a scope ruling for each before either goes ahead.
 
-Name: ______________________   Date set: ________   Due: ________
+Use C8 (five parts: application; passages with sections, both editions where they differ; value; where it belongs; what TFL can still say) and the precedence rule from Lesson 10. Passages you may need, from your Lesson 9 and Lesson 10 printouts: Core 5.4, Core 2.1, Core 4.1, Exploratory 5.0.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+The first proposal:
 
-Write the sentence Lesson 10 ended on, from memory:
+> ‘Using TFL to explain how children's expectations about thunderstorms change between the ages of 5 and 11.’
 
-> "The moment somebody says the system wants something, it has been misread."
+Write the full five-part ruling.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+A club member drafted a ruling on the second proposal:
 
-____________________________________________________________
+> ‘Proposal: use TFL to work out how many milliseconds the pupils take to react to the fire bell. Ruling: excluded.’
 
-## 2. The task *(2 points)*
+(a) Is the value right? If not, give the right value and the reason, with the passage that decides it.
 
-Rewrite six agency-laden statements in non-agentive terms.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student removes agency from at least five
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Formal Rejection**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(b) Supply one of the parts the draft leaves out.

@@ -1,83 +1,65 @@
-# Lesson 6 Student Printout: Predicted Versus Observed Feedback - Repair
+# Lesson 6 Printout — The Unstated Prediction Function
+**Grade 10** · Affective Weight and Persistence · **Quarter 1** · **50 minutes**
 
-**11_Grade_10** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does an error score mean?
+Bram, on an invented school canoe club, has state 5. The club's response is warmth 6. α = 0.5.
 
-## What I think before the lesson
+> Answer A: F̂ = 5, ε = 1, ΔS = 0.5, new state 5.5.
+> Answer B: F̂ = 4, ε = 2, ΔS = 1.0, new state 6.
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+Both did the arithmetic correctly. How can they disagree? What did B assume? ________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST Appendix B.2, step 1: F̂_t = f(S_t), "where f is a predictive function mapping the current simulation to expected emotional feedback". B.2 does not say what f is.
 
-## Follow-along notes
+- **predictive function (f)**: the rule that turns the state S_t into predicted feedback F̂_t; B.2 names it but does not specify it.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Rules used today (all classroom choices, not manuscript values): f(S) = S (convention C3); f(S) = S − 1; f(S) = 0.5·S + 2.5.
 
-## Worked example : we do this together
+## Worked example — Bram
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+S = 5, F = 6, α = 0.5.
 
-## Guided practice
+| | f(S) = S | f(S) = S − 1 |
+|---|---|---|
+| F̂ | 5 | 4 |
+| ε | 1 | 2 |
+| ΔS | 0.5 | 1.0 |
+| New state | 5.5 | 6 |
 
+Same record, different f, different error.
 
+## Practice — Tavi, state 6, feedback 6, α = 0.5
 
-### Example one
+| | f(S) = S | f(S) = S − 1 | f(S) = 0.5·S + 2.5 |
+|---|---|---|---|
+| F̂ | | | |
+| ε | | | |
+| ΔS | | | |
+| New state | | | |
+| Does the round "match"? | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Under ______ the round is a perfect match; under ______ the same round produces an error of ______.
 
-### Example two : this one is different
+## On your own — Tavi under f(S) = S − 1
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+S_1 = 8, F = 8 at two rehearsals, α = 0.5.
 
-## My own work
+| Round | S_t | F̂_t = S_t − 1 | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(b) The state is heading toward ______; the prediction is heading toward ______.
+(c) Under this f, what does "S = 9" mean? ________________________________
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+**Declaration frame:** In this record, f(S) = ______, chosen because ____________________. SST Appendix B.2 does not specify f.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S = 3, F = 5. Under f(S) = S + 1: F̂ = ____ ε = ____. Under f(S) = S: ε = ____.
+2. Which error does SST Appendix B.2 say is correct? ______________________

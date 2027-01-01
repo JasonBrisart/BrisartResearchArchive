@@ -1,83 +1,80 @@
-# Lesson 20 Student Printout: Affective Role Simulation - Transfer
+# Lesson 20 Printout — What the Sign Tells You
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+Tilde's notebook, side door, Tuesday: *Expected 3. Observed 1. Difference −2.*
+A museum visitor says: "Minus two — those visitors must have been rude to the robot."
 
-## What I think before the lesson
+Is the visitor right? What would you need to know first?
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+_______________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Sign:** whether a difference is positive (observed higher on this scale), negative (observed lower) or zero; it does not mean good or bad.
 
-## Follow-along notes
+A sign means nothing until you name the scale.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## Worked example : we do this together
+**Tilde's coolness scale** (classroom convention, not a value from the manuscript) — the same anchors in reverse order. Coolness = 6 − warmth. Warmth = 6 − coolness.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Coolness | Anchor | Warmth |
+|---|---|---|
+| 1 | laughs, asks a question and stays over a minute | 5 |
+| 2 | smiles and chats briefly | 4 |
+| 3 | says at least one word back | 3 |
+| 4 | stops, looks, no words | 2 |
+| 5 | walks past without stopping | 1 |
 
-## Guided practice
+Difference is always **observed minus expected**, on whichever scale the row is written in.
 
+## Worked example
 
+| | Expected | Observed | Difference |
+|---|---|---|---|
+| Warmth | 3 | 5 | 5 − 3 = +2 |
+| Coolness (6 − warmth) | 3 | 1 | 1 − 3 = −2 |
 
-### Example one
+Meaning: on warmth, +2 = observed two steps warmer than expected. On coolness, −2 = observed two steps *less cool*. Same visitors: they laughed, asked a question and stayed over a minute.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not like this:** *Coolness −2, so the visitors were 2 steps colder than expected.* What went wrong? ______________________________
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Frame: convert expected → convert observed → difference on coolness → one-sentence meaning (use the anchor words).
 
-## My own work
+| Row | Warmth expected | Warmth observed | Warmth difference | Coolness expected | Coolness observed | Coolness difference |
+|---|---|---|---|---|---|---|
+| A | 4 | 2 | | | | |
+| B | 2 | 2 | | | | |
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Meaning of row A: _____________________________________________
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Row C** (warmth): expected 1, observed 4.
 
-## Compare with a partner
+| Warmth difference | Coolness expected | Coolness observed | Coolness difference |
+|---|---|---|---|
+| | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+What did the visitors actually do (anchor words)? ______________________________
 
-## What my work showed
+**Row D** (recorded by Tilde in coolness): expected 2, observed 5.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Coolness difference | Warmth expected | Warmth observed | Warmth difference |
+|---|---|---|---|
+| | | | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+What did the visitors actually do? ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Warmth: expected 2, observed 3. Difference on warmth: ______ Difference on coolness: ______
+2. On Tilde's coolness scale a row has difference −1. Were the visitors warmer or cooler than expected? Explain using the scale.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+_______________________________________________________________

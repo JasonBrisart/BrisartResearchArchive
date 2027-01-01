@@ -1,37 +1,42 @@
-# Lesson 16 Homework: Changing a Guess - Review
+# Lesson 16 Homework — Fizz's Bubble Games
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child draws tally marks, says the numbers (you may write them) and circles. From class: a **tally** is a mark for each one counted, in bundles of five. One mark per game; the three counts must add up to the number of games.
 
-## 1. Recall *(1 point)*
+**Story.** Fizz the Fish plays six bubble games with the crab. Before each game, Fizz puts up the same guess card: "The crab will clap."
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Game | Picture | Adult reads | Mark |
+|---|---|---|---|
+| 1 | [the crab clapping its claws] | "The crab claps." | [two socks the same] match |
+| 2 | [the crab clapping its claws] | "The crab claps." | [two socks the same] match |
+| 3 | [the crab swimming away, claws down] | "The crab swims away without clapping." | [two different socks] not a match |
+| 4 | [the crab clapping its claws] | "The crab claps." | [two socks the same] match |
+| 5 | [Fizz waving goodbye; the crab still waiting for a turn] | "The bubble game ends before the crab has a turn." | [closed box] can't tell yet |
+| 6 | [the crab clapping its claws] | "The crab claps." | [two socks the same] match |
 
-## 2. The task *(2 points)*
+## Task 1 (3 points)
 
-Draw the first guess, the new clue, and the next guess in order. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Make a tally. One mark for each game in the right row." | Draws tally marks. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+| Row | Tally | Count |
+|---|---|---|
+| match | | |
+| not a match | | |
+| can't tell yet | | |
 
+## Task 2 (1 point)
+
+| Adult reads | Child says |
+|---|---|
+| "Add the three rows. How many games?" | ___ + ___ + ___ = ___ |
+
+## Task 3 (1 point)
+
+| Adult reads | Child circles |
+|---|---|
+| "Which sentence describes the tally?" | "4 of Fizz's 6 guesses matched." / "Fizz is a great guesser." |

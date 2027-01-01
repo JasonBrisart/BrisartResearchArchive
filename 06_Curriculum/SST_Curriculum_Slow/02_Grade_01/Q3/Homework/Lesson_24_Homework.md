@@ -1,37 +1,38 @@
-# Lesson 24 Homework: A Job for This Game - Review
+# Lesson 24 Homework — Rocket the Rooster's Three-Try Strip
 
-**02_Grade_01** · Quarter 3 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: please read everything aloud. Your child circles, points or says; you may write for them. Today's idea: a **story strip** keeps every try in order. For each try: the guess, the reply, the mark (**match** / **not a match** / **can't tell yet**), and whether the next guess **changed** or **stayed**.
 
-## 1. Recall *(1 point)*
+Story: "Rocket the Rooster wants a ride on Barley the Horse.
+Try 1: Rocket's card says, 'Barley will say yes.' Rocket asks. Barley says, 'Not now, I'm eating hay.' Rocket puts a next card beside the first: 'Barley will say yes after his hay.'
+Try 2: After the hay, Rocket asks again. Barley says, 'Not now, I'm sleepy.' Rocket puts up another card: 'Barley will say yes after his hay.'
+Try 3: The next day, after the hay, Rocket asks. Barley says, 'Yes! Hop on!'"
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a rooster standing beside a brown horse eating hay]
 
-## 2. The task *(2 points)*
+| | Try 1 | Try 2 | Try 3 |
+|---|---|---|---|
+| Guess | Barley will say yes. | Barley will say yes after his hay. | Barley will say yes after his hay. |
+| Reply | "Not now, I'm eating hay." | "Not now, I'm sleepy." | "Yes! Hop on!" |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Circle the mark for each try." | Circles one word in each row. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Try 1: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
+Try 2: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
+Try 3: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet
 
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "After Try 1, did Rocket's next guess change or stay? After Try 2?" | Circles one word in each row. |
+
+After Try 1: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
+After Try 2: [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed

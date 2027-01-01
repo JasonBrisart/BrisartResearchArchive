@@ -1,37 +1,36 @@
-# Lesson 23 Homework: What Was Actually Communicated? - Integrate
+# Lesson 23 Homework — Olive Changes Instrument
 
-**04_Grade_03** · Quarter 3 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Role-change rule (classroom convention, not from SST):** "When a character's role changes, count the tries before and after the change separately."
 
-## 1. Recall *(1 point)*
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Recall the distinction from memory: Which part of feedback is explicit? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Olive is an ostrich in the Thornby Town Band. Her card at every practice: "The band leader will nod at me after my part."
 
-## 2. The task *(2 points)*
+| Practice | Olive's role | Mark |
+|---|---|---|
+| 1 | flute player | ✓ |
+| 2 | flute player | ✗ |
+| 3 | flute player | ✓ |
+| 4 | The leader says, "From today Olive plays the drum." — drum player | ✗ |
+| 5 | drum player | ? |
+| 6 | drum player | ✗ |
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+## Task 1 — Flute tally (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+✓ ___ ✗ ___ ? ___
 
-## 3. Explain it *(1 point)*
+As flute player: ___ out of the ___ tries that could be checked; ___ can't tell.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Drum tally (2 points)
 
-## 4. Carry forward *(1 point)*
+✓ ___ ✗ ___ ? ___
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+As drum player: ___ out of the ___ tries that could be checked; ___ can't tell.
 
-## How this is marked
+## Task 3 — Why split? (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________________________

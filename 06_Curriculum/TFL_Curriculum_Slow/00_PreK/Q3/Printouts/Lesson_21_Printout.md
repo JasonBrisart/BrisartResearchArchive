@@ -1,81 +1,68 @@
-# Lesson 21 Activity Sheet — Wrong But Stuck
+# Lesson 21 Printout — The Guess That Came Back
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the cards and the gap card. Make two copies of the oak-leaf card.
+2. Worked example: Dot, the blue bucket, "a fish!"; two games (faded); the red cup (nothing); the same blue bucket ("a fish!" again).
+3. Practice: Pip, the oak-leaf card, "an acorn!"; two games; the pine-cone card (nothing); the same oak-leaf card ("an acorn!").
+4. On your own: Bumble, the green pipe cleaner, "a caterpillar!"; two games; the wooden brick (nothing); a pipe cleaner the same as the first ("a caterpillar!").
+5. When a faded guess comes back, the tower gets a gap card, then one more cube.
 
-## Today's question
+## Opening problem
 
-Wrong But Stuck?
+Dot's fish guess went away. Later she says "a fish!" again. What brought it back?
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Being right did not make it stick.)
+A faded guess **comes back** when something looks, sounds or feels the same as before. Coming back needs going away first.
 
-Draw what they say:
+## Cards to cut out
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Card | Picture |
+|---|---|
+| Fish bubble | a bubble with an orange fish |
+| Acorn bubble | a bubble with an acorn |
+| Caterpillar bubble | a bubble with a green caterpillar |
+| Oak-leaf card (×2) | a green oak leaf with wavy edges |
+| Pine-cone card | a brown pine cone |
+| Gap card | a blank white card the width of one cube |
 
-## Our word today
+## Worked example
 
-**guess** — saying what you think happens next.
+| Turn | What Dot sees | What Dot says | Tower |
+|---|---|---|---|
+| 1 | the blue bucket | "A fish!" | cube |
+| 2 | a clapping game | — | (faded) |
+| 3 | a hopping game | — | (faded) |
+| later | the red cup | — | |
+| later | the same blue bucket | "A fish!" | gap card, cube |
 
-Ask for one example. Draw it:
+What brought it back? The same blue bucket.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Practice
 
-## Do this together
+Pip's acorn guess came back when he saw the same ___.
 
-Today in class: hunt for wrong-and-stuck examples from the term's surprises.
+[ pine-cone card ]  [ oak-leaf card ]
 
-At home, do the same thing once, with something you have at home.
+## On your own
 
-Draw what happened:
+Which one brought Bumble's caterpillar guess back?
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+[ wooden brick ]  [ green fuzzy pipe cleaner ]
 
-## Was it what you thought?
+## Exit ticket
 
-Circle one:
+A new mini-show with real objects: a fluffy white pompom (Pip: "A lamb!"), put away; a blue spoon (Pip says nothing); the same pompom again (Pip: "A lamb!").
+1. Which one brought Pip's lamb guess back? [ white pompom ] [ blue spoon ]
+2. Pip's lamb tower: [ cube ] [ gap card ] [ cube ]
 
-     YES  /  NO  /  NOT SURE
+## Adult notes
 
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Wrong and stuck. That happens a lot."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 21 | Activity Sheet
+| Choice in On your own | Reason said or shown | Needed side-by-side support? | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |

@@ -1,214 +1,68 @@
-# Lesson 11 Student Printout — The Strongest Cell
+# Lesson 11 Printout — Why The Core Keeps Them Apart
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Clara (a Grade 7 student) writes about Casebook card C12:
 
----
+> 'Felix's simulation — his opponent's clock will run out before her next move — lasted 7 windows. That's the longest run in the Casebook, so Felix must have been right.'
 
-## Today's question
+Is Clara's reasoning good? What would you need to check her conclusion?
 
-**The Strongest Cell: students examine the inaccurate-and-persisted cell?**
+____________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Premise:** a statement an argument starts from. A good premise is true and does work toward the conclusion.
+- The Core: "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5). "Affective intensity functions exclusively as a persistence condition." (Core 2.3). "It does not contribute representational content to the integrated state and does not alter integration weighting." (Core 2.3).
+- Two dials: one decides how long a simulation stays on; the other decides what it says. Reading the first tells you nothing about whether the second was right.
 
-My first answer to today's question:
+## Cards to cut out
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Being right does not make it stick. Mattering does."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An entry that was wrong, rated high intensity, and persisted for days.
-
-| Step | What I write |
+| | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **P1.** Whether a `Sim(t)` is carried into the next window depends on E(t); that is E(t)'s only job. | **P2.** E(t) "does not contribute representational content to the integrated state and does not alter integration weighting". |
+| **P3.** Whether a `Sim(t)` entry is accurate depends on what it says and on what the outcome record shows. | **C.** How long a simulation persisted is not, by itself, evidence that it was accurate. |
+| **D1.** Within each cycle, affective intensity is registered. | **D2.** E(t) is one of the things combined into F(t). |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A pooled count showing this cell is not rare.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Dismissing the cell as containing a few odd cases.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write a paragraph on their own inaccurate-persisted entries with the E(t) rating of each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Step | Card | Source | What it adds |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | P1 | Core 2.5; Core 2.3 | The run is set by E(t). |
+| 2 | P2 | Core 2.3 | E(t) has no say in what is predicted. |
+| 3 | P3 | Accuracy rule (classroom convention, not a manuscript value) | Accuracy is content checked against the outcome. |
+| → | C | follows from P1–P3 | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+D1: true (Core 2.2) but does no work. D2: false — "Affective state is deliberately absent from this relation." (Core 2.5).
 
-____________________________________________________________
+Not this: "C12 lasted 7 windows and was wrong, so long-running simulations are wrong." That still reads accuracy off a run.
 
-____________________________________________________________
+## Practice (partly completed)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Casebook card C14: Arlo Penn, 'the 8:20 tram will leave the depot on time'. Run: 4 windows. Outcome record: left 8:20 (accurate).
 
-____________________________________________________________
+> C14 was long-running and accurate. Does its run support the label "accurate"?
+> Premise about the run: ________________________________ (source ______)
+> Premise about content: E(t) adds no representational content (Core 2.3).
+> Premise about accuracy: ________________________________ (Lesson 9 rule)
+> So the evidence for "accurate" is: ________________________, not the run.
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Clara's C12 argument (Opening problem). Outcome record for C12: she moved with 0:04 left.
+1. Which premise does Clara's argument ignore, and why? ______________________________
+2. Which record settles C12's accuracy, and what label does it give? ______________________________
+3. A corrected sentence (30 words or fewer): ______________________________
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Casebook card C9: Priya Desai, 'the customer in the green coat will buy the smoked cheddar'. E(t) while active: 9, 8, 7, 6, 5, 4 (θ = 5; classroom convention, not a manuscript value). Run: 6 windows. Outcome record: she bought brie.
+- It lasted because … ______________________________
+- It was / was not right because … ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Wrong and stuck. That is why the distinction matters."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 11 | Student Printout
+1. Section for: E(t) "does not contribute representational content to the integrated state". ________
+2. Why is D2 rejected, and which section shows it? ______________________________
+3. Circle the bounded conclusion: (a) Long runs are accurate. (b) Long runs are inaccurate. (c) How long a simulation persisted is not, by itself, evidence that it was accurate.

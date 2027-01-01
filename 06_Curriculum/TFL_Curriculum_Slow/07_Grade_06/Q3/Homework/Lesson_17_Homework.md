@@ -1,79 +1,26 @@
-# Lesson 17 Homework — Sim(t) Must Be Sayable
+# Lesson 17 Homework — The Identifiability Rule
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 17 — Sim(t) Must Be Sayable · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Nell drives the Harbourtown library book van. A fictional classmate kept a record of Nell's Sim(t) entries on one Tuesday. Use the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement): a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 — Pass or fail (3 points)
 
----
+For each entry, write **Pass** or **Fail** and one sentence of reason.
 
-## 1. Recall *(1 point)*
+| | Sim(t) entry | What happened next | Pass / Fail | Reason |
+|---|---|---|---|---|
+| (a) | the van will reach the Hilltop school stop before 10:00 | The van reached the Hilltop school stop at 10:12. | | |
+| (b) | the route will be annoying | Nell drove the route and finished at 3:30. | | |
+| (c) | Mr Penrose will return the three overdue atlases today | Mr Penrose returned all three atlases at the Ropewalk Lane stop. | | |
 
-Write the sentence Lesson 17 ended on, from memory:
+## Task 2 — An entry that cannot lose (2 points)
 
-> "This is a boundary of the model, not a failing of you."
+The classmate's last entry for Nell is: *the day will go somehow.*
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+This entry is certain to come true. Explain why it still **fails** the identifiability rule.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write five vague expectations and attempt to sharpen each; mark the unsharpenable.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student marks at least one as unsharpenable
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **The Third Party Test**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

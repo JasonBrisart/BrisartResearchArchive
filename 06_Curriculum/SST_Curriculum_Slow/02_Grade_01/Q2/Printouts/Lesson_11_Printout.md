@@ -1,82 +1,67 @@
-# Lesson 11 Student Printout: What the Story Says - Compare
+# Lesson 11 Printout — Saw It, or Thinks It Means?
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+The adult reads every line. The child holds up a card, points, places a strip or says.
 
-## What I think before the lesson
+Cut out and keep: [Picture: a toy camera] camera card · [Picture: a toy microphone] microphone card · [Picture: a thought cloud] thought-cloud card
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+## Opening problem
 
-## Words I need today
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Ms Tully the tortoise puppet at her desk, mouth wide open, arms stretched up high] | "What did you see? Could a camera catch it?" | Says; holds up the camera card or the thought cloud. |
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+| [camera] [microphone] **saw or heard** | [thought cloud] **thinks it means** |
+|---|---|
+| what a camera or a microphone could catch | what someone thinks it tells us |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask: **Could a camera or a microphone catch it?**
 
-## Worked example : we do this together
+## Worked example — Zara tells what Lulu did at the swing
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+[Picture: Lulu the llama puppet walking away from the swing towards the sandpit; Zara the zebra puppet watching]
 
-## Guided practice
+| Zara's sentence | Column |
+|---|---|
+| "Lulu walked away from the swing." | saw or heard (a camera could film it) |
+| "Lulu is cross." | thinks it means (no camera can film "cross") |
 
+Not this: "I saw Lulu being cross." The word "saw" does not make it saw or heard. A camera could catch a frown, not "cross".
 
+## Practice — Zara's other sentences
 
-### Example one
+| Adult reads | Child holds up | Column |
+|---|---|---|
+| "Lulu said 'My turn is over.'" | camera / microphone / thought cloud | |
+| "Lulu doesn't like swings." | camera / microphone / thought cloud | |
+| "Lulu went to the sandpit." | camera / microphone / thought cloud | |
+| "Lulu wants to be alone." | camera / microphone / thought cloud | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Pip tells what Benny did at the paint table
 
-### Example two : this one is different
+[Picture: Benny the bear puppet at the paint table; his brush lying on the table next to a half-painted paper]
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Cut-out strips:
 
-## My own work
+1. "Benny put down his brush."
+2. "Benny is bored."
+3. "Benny said 'All done.'"
+4. "Benny doesn't like painting."
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| [camera] [microphone] saw or heard | [thought cloud] thinks it means |
+|---|---|
+| | |
+| | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child holds up |
+|---|---|
+| 1. "Ms Tully stretched her arms up high." | camera / microphone / thought cloud |
+| 2. "Ms Tully is sleepy." | camera / microphone / thought cloud |
+| 3. "Ms Tully said 'Story time is over.'" | camera / microphone / thought cloud |

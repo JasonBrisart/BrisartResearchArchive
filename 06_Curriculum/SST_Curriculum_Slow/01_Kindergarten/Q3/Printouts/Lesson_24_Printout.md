@@ -1,82 +1,61 @@
-# Lesson 24 Student Printout: A Job for This Game - Review
+# Lesson 24 Printout — Swapping Jobs Each Round
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+> **For the adult.** The child does not read or write. Characters go down the side of the chart; rounds go across the top; each badge goes in one box. The tidy-up bell rings 3 times between rounds (classroom convention: "The badge is for this game. When the bell rings 3 times, the game is over and badges go back in the basket."). The toy bus bell is rung once at a pretend stop; ringing it is the bus-bell-ringer's job.
 
-## What I think before the lesson
+## New templates
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+**New badges:** **driver** (a steering wheel) · **rider** (a bus ticket) · **bus-bell-ringer** (a small bell with one sound line) · **customer** (a coin) · **shopper** (a shopping basket) · **shopkeeper** (a little shop counter). Reuse **baker** (Lesson 23). Make two of each badge for the bus game (one per round).
 
-## Words I need today
+**Job chart:** a grid with a picture of each character's face at the left of each row (Pip: penguin; Momo: monkey; Rosa: rabbit; Tavi: tortoise) and "1" and "2" at the top of the columns, each number shown with one or two dots.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Rosa at the shop
 
-## Follow-along notes
+| Last game 1 | Last game 2 | Today: guess | Today: what happened |
+|---|---|---|---|
+| Rosa: shopper | Rosa: shopper | [Pip's blue cloud] — "I think Rosa will be the shopper again." | [eye card] — "Today I want to sell." |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "Each badge goes in one box: one character, one round."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — the bus game, round 1
 
-## Guided practice
+| | Round 1 | Round 2 |
+|---|---|---|
+| Pip | driver | |
+| Momo | rider | |
+| Rosa | bus-bell-ringer | |
 
+## Practice — the bus game, round 2 (together)
 
+| | Round 1 | Round 2 |
+|---|---|---|
+| Pip | driver | [badge] |
+| Momo | rider | [badge] |
+| Rosa | bus-bell-ringer | [badge] |
 
-### Example one
+"Who rang the bus bell in round 2?" "Was Pip the driver in both rounds?"
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — the bakery game
 
-### Example two : this one is different
+| | Round 1 | Round 2 |
+|---|---|---|
+| Tavi | [badge] | [badge] |
+| Rosa | [badge] | [badge] |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Story (adult reads): "In round 1, Tavi is the baker and Rosa is the customer. The bell rings 3 times. In round 2, Rosa is the baker and Tavi is the customer."
+"Who was the baker in round 2?" "Was Tavi the baker in both rounds?"
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Use the completed bus-game chart.
+"Point to Momo's job in round 1." "Who was the rider in round 2?"
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: four badges placed ____ baker in round 2 ____ Tavi in both rounds? ____
+> Exit ticket: Momo round 1 ____ rider round 2 ____
+> What the child said: ________________________________

@@ -1,82 +1,66 @@
-# Lesson 20 Student Printout: Changing a Guess - Transfer
+# Lesson 20 Printout — Many Ways to Try
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+> **For the adult.** The child does not read or write. Lay the way cards out before you tell each story. Way cards (classroom convention): each way to try is one card, laid out before the story shows which way was used; ways not tried stay on the table. A way the story did not try gets the question card: we don't know yet if it would work.
 
-## What I think before the lesson
+## New template — way cards
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+Each way card is a picture of one way, about the size of a playing card, with a small footprint drawn in the top corner (so children know it is a way card).
 
-## Words I need today
+## Opening problem — Momo and the leaf
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| Try | Picture | Pebble |
+|---|---|---|
+| 1 | Momo jumping; the leaf above her hand | [ ] |
+| 2 | Momo jumping again; the leaf above her hand | [ ] |
+| 3 | Momo standing with her hand held flat; the leaf on her hand | [ ] |
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+The adult says: "A **way to try** is one plan for doing something. There can be more than one."
 
-## Worked example : we do this together
+## Worked example — Tavi and the swing
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Way card | Picture | Card placed |
+|---|---|---|
+| Ask | Tavi with a speech bubble towards Pip on the swing | question card |
+| Wait in line | Tavi standing behind a line drawn on the ground | eye card (the story showed it) |
+| Offer a swap | Tavi holding out his bucket towards Pip | question card |
 
-## Guided practice
+## Practice — Pip and the sand castle (together)
 
+| Way card | Picture | Card placed |
+|---|---|---|
+| Ask | Pip with a speech bubble: "Can I build too?" | [ ] |
+| Start a tower beside them | Pip with a bucket, building next to the castle | [ ] |
+| Wait and watch | Pip standing beside the sandbox, watching | [ ] |
 
+Frame (adult says): "Pip tried by ___. We don't know yet about ___."
 
-### Example one
+## On your own — Rosa and the jar
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Way card | Picture | Card placed |
+|---|---|---|
+| Stand on the step | Rosa on a small step, reaching up | [ ] |
+| Ask Momo | Rosa looking up at Momo, who is taller | [ ] |
+| Use the grabber | Rosa holding a long toy grabber | [ ] |
 
-### Example two : this one is different
+Story: Rosa asks Momo; Momo reaches up and passes the jar down.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Exit ticket — Pip and the spade
 
-## My own work
+| Way card | Picture |
+|---|---|
+| Ask Momo | Pip with a speech bubble towards Momo, who holds a yellow spade |
+| Wait | Pip sitting beside Momo, watching |
+| Use the other spade | Pip holding a different spade from the sandbox |
 
-Draw the first guess, the new clue, and the next guess in order. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+"Point to the way the story showed." "Would asking Momo have worked?"
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: ways named (number) ____ eye card on "ask Momo" ____ question cards on the others ____
+> Exit ticket: way shown ____ said "we don't know yet" ____
+> What the child said: ________________________________

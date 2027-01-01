@@ -1,83 +1,79 @@
-# Lesson 29 Student Printout: Possible Role Revision - Audit
+# Lesson 29 Printout — A Careful Ending
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+A reader writes: "Mrs Plum always buys lemonade before 10:30." Is "always" what the record shows?
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+**Juniper's record. Card each Saturday: "Mrs Plum will buy a cup of lemonade before 10:30."**
 
-## Words I need today
+| Saturday | Record | Mark |
+|---|---|---|
+| 1 | bought a cup at 10:25 | ✓ |
+| 2 | walked past at 10:40 without stopping | ✗ |
+| 3 | bought a cup at 10:15 | ✓ |
+| 4 | notebook page wet | ? |
+| 5 | bought a cup at 10:05 | ✓ |
+| 6 | bought a cup at 10:28 | ✓ |
+| 7 | bought a cup at 10:12 | ✓ |
+| 8 | stayed home in the rain (Old Fennick said so) | ✗ |
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Careful ending**: "The record shows ___. The record does not show ___." — saying only what the record shows.
+- **Overclaim**: saying more than the record shows (always, everyone, what someone feels inside, or a label).
+- **Careful ending frame (classroom convention, not from SST):** "The record shows ___. The record does not show ___." Words that turn an ending into an overclaim: always, never, everyone, loves/hates (what someone feels inside), and labels.
+- **Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Tally: 5 ✓, 2 ✗, 1 ? → "5 out of the 7 tries that could be checked; 1 try can't tell."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**The record shows** Mrs Plum bought a cup before 10:30 on 5 out of the 7 Saturdays that could be checked; Saturday 4 can't tell. **The record does not show** what she did on Saturday 4, or what she will do on Saturday 9.
 
-## Guided practice
+Not careful: "Mrs Plum always buys lemonade."
 
+## Practice
 
+Circle the overclaim word. Then write a careful ending.
 
-### Example one
+| Overclaim | Kind | Careful ending |
+|---|---|---|
+| "Mrs Plum loves Juniper." | | |
+| "Everyone in Kettle Square buys Juniper's lemonade." | | |
+| "Juniper is the best lemonade seller." | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Kinds: always/never · everyone · inside feeling · label
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Mr Finch's choir register. Card: "Marisol will be in her place by 6:00."**
 
-## My own work
+| Tuesday | Record | Mark |
+|---|---|---|
+| 1 | in place at 5:55 | ✓ |
+| 2 | in place at 5:58 | ✓ |
+| 3 | in place at 5:50 | ✓ |
+| 4 | in place at 6:10 | ✗ |
+| 5 | in place at 5:56 | ✓ |
+| 6 | register page torn | ? |
+| 7 | in place at 5:59 | ✓ |
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+1. Tally: ✓ ____ ✗ ____ ? ____ → ____ out of the ____ tries that could be checked; ____ can't tell.
 
-### My work is complete when
+2. Rewrite "Marisol is never late for choir." as a careful ending.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+The record shows ______________________________________________________.
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+The record does not show _______________________________________________.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Circle the overclaim word in each sentence, or write "careful".
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "The goslings hate mint lemonade."
+2. "The record shows the goslings ran to the fountain on Saturday 5."
+3. "Everybody at the market claps at the 9:00 bell."

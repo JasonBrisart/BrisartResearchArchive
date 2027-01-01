@@ -1,79 +1,27 @@
-# Lesson 2 Homework — Three Parts In A Row
+# Lesson 2 Homework — Freya At The Hen House
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
-**Follows:** Lesson 2 — Three Parts In A Row · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: read each part aloud. The child may point, number, draw lines or say the answer; you may write what the child says. The **expect strip** has three boxes in a row: Notice, Remember, Expect.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 2 ended on, from memory:
-
-> "Three parts, every time, in that order."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three-column page, four rows about this room, each connecting across.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** most students have two rows connecting across all three columns
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 3 is **Expecting The Ordinary**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Freya the fox is at the hen house. Here are three cards: **A.** Freya expects eggs in the nest boxes. **B.** Freya hears the hens clucking. **C.** Freya remembers that eggs come after the clucking. Which card goes in Notice? Which in Remember? Which in Expect?" | Writes A, B or C in each box, or points. |
 
-You may revise and resubmit this once.
+| Notice | Remember | Expect |
+|---|---|---|
+| | | |
+
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Olive the otter wants to put a different card in Freya's Remember box. She has two: **D.** Freya remembers the eggs came after the clucking yesterday. **E.** Freya remembers her red wagon is new. Which card does **not** help Freya expect eggs? Why?" | Circles D or E and says why. |
+
+D &nbsp;&nbsp;&nbsp;&nbsp; E
+
+Why (adult writes): ______________________________

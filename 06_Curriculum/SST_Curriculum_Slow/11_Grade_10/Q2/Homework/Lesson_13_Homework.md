@@ -1,37 +1,31 @@
-# Lesson 13 Homework: Carrying a Revised Expectation Forward - Audit
+# Lesson 13 Homework — Two Rules from the Chess Club
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Two invented members of Rafe's chess club each wrote a rule meant to say what SST 3.2 says. Feedback is on the 0–10 warmth scale and f(S) = S (classroom conventions C1 and C3, not manuscript values), so ε_t = F_t − S_t.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+- **Rule R1:** α_t = 0.5 on H rounds and α_t = 0.5 on L rounds.
+- **Rule R2:** α_t = 0.15·|ε_t|, plus 0.3 on H rounds (plus nothing on L rounds). No cap.
 
-## 1. Recall *(1 point)*
+## Task 1 — R1 (1 point)
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Explain why R1 cannot give intense feedback greater weight, even though it mentions H and L.
 
-## 2. The task *(2 points)*
+## Task 2 — Run R2 (2 points)
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+Each row is a separate round.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Round | S_t | F_t | code | ε_t | α_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|---|
+| 1 | 2 | 6 | H | | | | |
+| 2 | 8 | 2 | H | | | | |
+| 3 | 5 | 7 | L | | | | |
 
-## 3. Explain it *(1 point)*
+## Task 3 — Find and repair the problem (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+One row of Task 2 shows a problem with R2. Which row, what is the problem, and how would you repair the rule?
 
-## 4. Carry forward *(1 point)*
+## Task 4 — Declare (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Which reading of B.1's α parenthesis does R2 adopt? Does the manuscript say that the Abstract's A(t) is the same as α?

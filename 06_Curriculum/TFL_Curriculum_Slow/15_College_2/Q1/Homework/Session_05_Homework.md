@@ -1,79 +1,27 @@
-# Session 5 Homework — Capturing Sim(t)
+# Session 5 Homework — Confabulation and Prespecification
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 5 — Capturing Sim(t) · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Farrow Street post-office queue reports (invented).** 36 participants waiting at a post-office counter gave an expectation of which of the two counter clerks would serve them. Before joining the queue, a coin toss assigned each participant to one of two report types. *After-the-fact:* once served, the participant was asked which clerk they had expected. *Sealed:* on joining the queue, the participant pressed one of two buttons on a box that logged the press with the time and could not be changed. A record "matched" if the expected clerk was the one who served them.
 
-Name: ______________________   Date set: ________   Due: ________
+| Report type | Reports | Matched |
+|---|---|---|
+| After-the-fact | 22 | 17 |
+| Sealed | 14 | 5 |
 
----
+## Task 1 — Compute (3 points)
 
-## 1. Recall *(1 point)*
+Compute each match rate to one decimal place, the gap in percentage points, and the percentage of all 36 records that can serve as prespecified records of the expectation. Show your working.
 
-Write the sentence Session 5 ended on, from memory:
+## Task 2 — Explain the gap (2 points)
 
-> "The unscoreable example forces you to confront unusable data."
+Explain the gap. Say what the coin toss rules out and what it does not.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Design (3 points)
 
-____________________________________________________________
+The post office wants every participant to give a sealed record in the next study. Write the procedure: what is recorded and when; how it is stored; who sees it and when; what happens to a changed or missing record.
 
-____________________________________________________________
+## Task 4 — Limits (2 points)
 
-## 2. The task *(2 points)*
-
-Write the full protocol with verbatim prompt, timing, scoring, and three worked examples.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every protocol includes an unscoreable worked example
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 6 is **Blind Coding And Reliability**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+State two things a sealed record from this study still does not fix. Cite a section for at least one.

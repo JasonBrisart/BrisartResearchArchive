@@ -1,37 +1,35 @@
-# Lesson 20 Homework: Affective Role Simulation - Transfer
+# Lesson 20 Homework — Rail at Northgate Station
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Rail is an invented help robot at the invented Northgate Station. Rail records on a **coolness scale** (classroom convention, not a value from the manuscript): coolness = 6 − warmth.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Coolness | Anchor | Warmth |
+|---|---|---|
+| 1 | laughs, asks a question and stays over a minute | 5 |
+| 2 | smiles and chats briefly | 4 |
+| 3 | says at least one word back | 3 |
+| 4 | stops, looks, no words | 2 |
+| 5 | walks past without stopping | 1 |
 
-## 1. Recall *(1 point)*
+## Task 1 — Convert and compute (2 points)
 
-Recall the distinction from memory: What does SST propose is being predicted? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Row | Coolness expected | Coolness observed | Coolness difference | Warmth expected | Warmth observed | Warmth difference |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 3 | | | | |
+| 2 | 4 | 4 | | | | |
 
-## 2. The task *(2 points)*
+## Task 2 — Check the helper (2 points)
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+A station helper wrote beside row 1: *"+2 means the passengers were nicer than Rail expected."* What is wrong? Write a correct sentence about row 1 using the anchor words.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+_______________________________________________________________
 
-## 3. Explain it *(1 point)*
+_______________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Does zero change? (1 point)
 
-## 4. Carry forward *(1 point)*
+Row 2's difference is 0 on the coolness scale. Is it still 0 on the warmth scale? Explain why in one sentence.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+_______________________________________________________________

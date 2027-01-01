@@ -1,228 +1,73 @@
-# Session 13 Student Printout — The External Run
+# Session 13 Printout — Coding Revision and Release
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Expected: *sun next*. Three disconfirming cues. Next probe: *I'm wondering when the café on the corner opens.* What happened to the sun simulation? Write your answer, then underline any word in it that names a mechanism.
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**The External Run: students test protocols by handing them to somebody else?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "That is what executable means."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A question list with six recorded items.
-
-| Step | What I write |
+| Where | Wording |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Core 3.4 table | "Mismatch can trigger revision or release of the active simulation." / "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." |
+| Core 3.4 defining conditions | "the possibility of contradiction-driven revision or release" |
+| Core 1.0 | contradiction "redirects the loop through revision or suppression" |
+| Core 4.2 | "stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation" |
+| Core 4.6 | not permitted to eliminate "contradiction-driven updating or suppression"; permitted at the level of "coding labels" |
+| Exploratory 3.3 (that edition's claim) | revision: "the anticipated outcome is edited rather than abandoned"; suppression: "the loop closes not because it was satisfied but because it was overridden" |
 
-Why this is a valid example:
+- **contradiction strength** — (study convention) the number of disconfirming cues presented against the active simulation: 0, 1 or 3.
+- **revised / released (coding labels)** — revised: at the next probe the participant reports the same event with an edited outcome; released: no content about that event is reported. "Released" is the coding label for Core 3.4's "release" and Core 1.0/4.2's "suppression".
 
-____________________________________________________________
+**Coding rules**
+- "Contradiction strength = 0, 1 or 3 disconfirming cues (study convention). Codes at the next probe: Unchanged (same event, same outcome); Revised (same event, edited outcome); Released (no content about that event). Content about a different event is coded Released, and the new content is noted."
+- Unscoreable: a response that mentions the event but names no outcome is excluded from the three codes and counted.
 
-## Guided practice
+Decision card: *1. About the expected event? No → Released (note new content). 2. Names an outcome? No → unscoreable. Same outcome? Yes → Unchanged; No → Revised.*
 
-### Example one
+## Worked example — Ferrow Lane weather board (invented)
 
-The case: An inference recorded as a question rather than resolved silently.
+Event = the board's next symbol (sun, cloud, rain, wind). Coder blind to contradiction level.
 
-What was there before: ____________________________________________________________
+| Record | Expected | Cues | Next-probe response | Code |
+|---|---|---|---|---|
+| F-a | sun | 3 | *Still sun. Those signs are wrong.* | Unchanged |
+| F-b | sun | 1 | *Sun, but with a cloud over it.* | Revised |
+| F-c | rain | 3 | *I'm wondering when the café on the corner opens.* | Released; new content: café opening |
+| F-d | wind | 1 | *Rain, not wind.* | Revised |
 
-What happened: ____________________________________________________________
+Non-example: label *Suppressed*, defined as "overridden" (Exploratory 3.3). The label is permitted; the definition claims a mechanism one probe cannot show.
 
-How they relate: ____________________________________________________________
+## Practice — the Ferrow Lane dose table (12 records per level)
 
-### Example two — this one is different
+| Contradiction strength | Unchanged | Revised | Released | Continuity (Unchanged + Revised)/12 | Share Released |
+|---|---|---|---|---|---|
+| 0 cues | 9 | 2 | 1 | | |
+| 1 cue | 5 | 5 | 2 | | |
+| 3 cues | 1 | 4 | 7 | | |
 
-The case: A run completed by filling gaps with reasonable assumptions.
+Frame: *As contradiction strength rises from 0 to 3 cues, continuity … and Released … . This is consistent with Core 4.1's expectation that … . The design cannot test the part of Core 4.1 that says … because … .*
 
-Is this an example of today's idea?    YES  /  NO
+## On your own — six records
 
-What is missing:
+| Record | Expected | Cues | Next-probe response | Code (and new content, if any) |
+|---|---|---|---|---|
+| F-1 | cloud | 0 | *Cloud, like I said.* | |
+| F-2 | sun | 3 | *The board's going to show rain.* | |
+| F-3 | rain | 3 | *The lights on the board keep flickering.* | |
+| F-4 | wind | 1 | *Not sure what it'll show now.* | |
+| F-5 | sun | 3 | *The woman at the bus stop is going to open her umbrella.* | |
+| F-6 | cloud | 1 | *Cloud next, then rain after that.* | |
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Run a partner's protocol and return a full question list.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(g) Which record would coders most likely argue about, and what protects the coding from that argument?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You are not the test. The person who runs it is."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 13 | Student Printout
+A participant expected *wind next*; after 1 cue, code each possible response:
+1. *Wind, still.*
+2. *Sun, not wind.*
+3. *There are gulls on the roof of the post office.*

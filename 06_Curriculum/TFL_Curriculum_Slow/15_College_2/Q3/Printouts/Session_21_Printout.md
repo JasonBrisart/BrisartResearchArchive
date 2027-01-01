@@ -1,228 +1,92 @@
-# Session 21 Student Printout — The Complete Protocol
+# Session 21 Printout — Writing the Referee Report
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read Core 5.4 and Exploratory 4.3. Then read the Brennock Harbour report below and list its claims.
 
----
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
+4. ______________________________________________
 
-## Today's question
+## The Brennock Harbour report (invented)
 
-**The Complete Protocol: students assemble a full measurement package?**
+**Encoding intensity and the persistence of mooring expectations, with implications for identity**
+Dr Omar Fenn
 
-## What I think before the session
+¶1 **Abstract.** Thirty-four participants watched harbour clips and typed sealed expectations about where a boat would moor. Clips with a bonus point at stake were followed by longer persistence of the expectation than clips without. Affective intensity drives persistence, as the Temporal Feedback Loop predicts, and our results show identity convergence.
 
-Answer this **before** your teacher explains anything.
+¶2 **Aim.** We tested the persistence prediction in Core 4.1 of the TFL Core Edition: stronger affective support should keep a simulation active across more successive windows.
 
-My first answer to today's question:
+¶3 **Participants.** Thirty-six adult volunteers took part. Under our prespecified rule (exclude any participant with more than 2 of 8 unscoreable probes on more than half of their clips), two were excluded, leaving 34.
 
-____________________________________________________________
+¶4 **Task and intensity.** Each participant watched eight clips of a fishing boat approaching the Brennock harbour mouth. Each clip stopped before the boat turned towards the north or the south quay. During a 5-second response window on a grey screen, the participant typed an expectation (for example, "turns north and ties up behind the red boat") into a form that was time-stamped and locked before the outcome was shown. Four clips carried a bonus point for a correct expectation (high stakes); four did not (low stakes), in counterbalanced order. A research assistant who did not code probes recorded intensity at encoding on a 1–7 scale: mean 5.4 for high-stakes clips and 2.9 for low-stakes clips.
 
-____________________________________________________________
+¶5 **Probes and coding.** After each clip the participant did a 4-minute counting task; every 30 seconds a tone sounded and they said what they were thinking about (8 probes). Two coders who did not know the stakes condition or the hypothesis coded each probe Match, Partial or No match against the sealed expectation, using a codebook with a partial-match rule and an unscoreable category. Agreement: κ = 0.71.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+¶6 **Persistence criterion (prespecified).** Consecutive probes coded Match from probe 1, stopping at the first Partial or No match; a clip was "persistent" if the run was 3 or more.
 
-Why:
+¶7 **Content probed.** Probes were coded for mooring content only.
 
-____________________________________________________________
+¶8 **Results.** High-stakes clips: 55 of 136 persistent (40.4%), mean run 2.6. Low-stakes clips: 21 of 136 persistent (15.4%), mean run 1.3.
 
-## Words I need today
+¶9 **Discussion.** Expectations formed under higher affective intensity persisted across more probes, exactly as Core 4.1 predicts. Affective intensity drives persistence.
 
-**confabulation** — constructing the expectation after the outcome.
+¶10 **Identity.** At debrief, several participants who had expected the north quay on most clips described themselves as "north-quay people". This is identity convergence: Exploratory 4.3 states that "Identity is the convergence of recursively reinforced self-referential simulation." Our results therefore show that TFL explains how identity forms.
 
-My own example: ____________________________________________________________
+## Opening problem
 
-**prespecification** — recording what will be measured before the data exist.
+Which of the report's claims does the design support best, and which least? Why?
 
-My own example: ____________________________________________________________
+______________________________________________________________
 
-**blind coding** — scoring by somebody who does not know the condition.
+## Key idea
 
-My own example: ____________________________________________________________
+- **Referee report:** a structured review of a study report: summary in the authors' terms, major concerns, minor concerns, requested analyses, recommendation.
+- **Major concern:** a problem that, unless fixed, prevents the report's main claim from being licensed.
+- **Recommendation:** the referee's decision — accept, minor revision, major revision, reject — with the reasons that drive it.
 
+**Major or minor?** *Can the main claim be licensed if this is not fixed?* Yes → minor. No → major.
 
-## Follow-along notes
+Core 5.4: TFL does not "on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience".
+Exploratory 4.3: "Identity is the convergence of recursively reinforced self-referential simulation."
 
-Last session ended on this sentence: "Any measure you add brings its own assumptions."
+## Worked example — summary in the authors' terms
 
-Today's idea, in my teacher's words:
+*The report tests the persistence prediction in Core 4.1 with 34 invented participants (36 recruited; 2 excluded under a prespecified rule) who watched eight harbour clips and typed sealed, time-stamped expectations about which quay a boat would moor at. Four clips carried a bonus point for a correct expectation (high stakes) and four did not; a research assistant recorded intensity at encoding (means 5.4 and 2.9 on 1–7). Two blind coders coded eight probes after each clip (κ = 0.71), and persistence was scored with a prespecified strict criterion. High-stakes clips were persistent on 55 of 136 clips (40.4%) against 21 of 136 (15.4%) for low-stakes clips. The authors conclude that affective intensity drives persistence, as Core 4.1 predicts, and that the results show identity convergence (Exploratory 4.3).*
 
-____________________________________________________________
+**Not fair:** *The authors claim, without any control condition, that stakes drive persistence, and then make an unsupported leap to identity, which the Core excludes. Recommendation: reject, since TFL has never been validated and studies of it are premature.* What is wrong? ______________________________________________
 
-____________________________________________________________
+## Practice — the two major concerns (together)
 
-Today's idea, in my own words:
+| | What the report does (¶) | Why the main claim cannot be licensed | Fix | Major? (test) |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
 
-____________________________________________________________
+## On your own — complete the referee report
 
-____________________________________________________________
+**Minor concerns** (at least two, with ¶):
 
-One thing this idea does **not** cover:
+1. ______________________________________________
+2. ______________________________________________
 
-____________________________________________________________
+**Requested analyses** (at least two, answerable from data the authors already have):
 
-## Worked example — we do this together
+1. ______________________________________________
+2. ______________________________________________
 
-The case: A package with all six components present.
+**Recommendation and reasons:**
 
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A package audited and the missing declaration found.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A package with five components and no resolution declaration.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Assemble the complete package and swap for a full audit.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+A report's main claim is that intensity at encoding lengthens persistence runs. Major or minor? Give the test.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is a measurement package. Next year it gets adjudicated."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 21 | Student Printout
+1. The 6-second response window is not labelled as a study convention. ______________________
+2. The coders knew which clips were high-intensity. ______________________

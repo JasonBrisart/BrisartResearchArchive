@@ -1,600 +1,174 @@
 # Lesson 28 — Checking The Notation
-
 **Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Checking The Notation: students audit a trace for misused notation? |
-| **Core concept** | The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result. |
-| **Student outcome** | Students audit a trace for misused notation. |
-| **Previous lesson** | Lesson 27 — Longer Traces |
-| **Next lesson** | Lesson 29 — Explaining The Notation |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_28_Printout.md` |
-| **Homework** | `Homework/Lesson_28_Homework.md` |
+| **Question** | Is every symbol in this trace used the way the Core defines it? |
+| **By the end** | Students audit a five-column trace for four kinds of notation fault (a mood in Sim(t); E(t) written into F(t); F(t) placed as Input(t); the belief prior given a momentary entry each window), name the Core definition each breaks, and write a repaired cell from the narration, while leaving correct but unusual entries alone. |
+| **Source** | Core 2.1 Core Variables (bullet list and first table); Core 2.4 Belief as Structural Prior; Core 2.5 Core Integration and Persistence Structure |
+| **Before** | [Lesson 27 — Same Content, Different Persistence](Lesson_27_Same_Content_Different_Persistence.md) |
+| **After** | [Lesson 29 — What A Trace Cannot Show](Lesson_29_What_A_Trace_Cannot_Show.md) |
+| **Student material** | [Printout](Printouts/Lesson_28_Printout.md) · [Homework](Homework/Lesson_28_Homework.md) |
+| **Materials** | Printout (Lio narration; Rory's trace of Lio; Anya's trace of Femi with its narration; the audit table); the Core 2.1 first table printed on the printout; red pens |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result.
+Lesson 23 audited a trace for recording faults (invented memories, vague Sim(t) entries). This lesson audits for **notation** faults: a symbol used with a meaning the Core does not give it. An **audit** (Lesson 23) checks a record entry by entry against stated rules and writes a specific fix for each fault. Today the rules are the Core's own definitions:
 
-**Why students need it now.** This grade owns one idea: the five declared variables and the temporal window.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+| Symbol | What the Core says it is | Fault it rules out |
+|---|---|---|
+| `Sim(t)` | "the internally generated expectation of what may happen next" (Core 2.1) | a mood or feeling in the Sim(t) column ("excited", "nervous") |
+| `F(t)` | made by `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`; "Affective state is deliberately absent from this relation." (Core 2.5) | F(t) written as a sum that includes a feeling |
+| `Input(t)` | "the information available from the environment during the current cycle" (Core 2.1) | the previous window's F(t) copied into Input(t) |
+| belief prior | "Cross-cycle constraint, not a momentary variable" (Core 2.1 table); it "does not function as an independent stage within each cycle" (Core 2.4) | a "Belief" column with a new entry every window |
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that 100 to 300 ms is how long a thought lasts. That belief is corrected here and nowhere else in the
-quarter.
+The third fault needs care. F(t) *does* shape the next window: Core 2.2 says the resulting state "is then propagated forward as a prior that conditions subsequent simulation and updating". But a prior is not sensory evidence. Putting F(2) into the Input(3) cell says the world showed the character his own previous state. The prior's influence shows up in how Sim(3) and F(3) are formed, not as a new input.
 
-**Where it sits in the curve.** Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+The fourth fault is the one most worth slowing down for. A "Belief" column is tempting because every other declared element has a column. But a column invites a new entry every window, and a belief prior that changes every 200 ms is no longer a steady constraint built across many cycles. The repair is to delete the column and write one line above the table.
 
-**What depends on it.** Lesson 29 — Explaining The Notation — opens by assuming this lesson's closing sentence is already held.
+**The misunderstanding this lesson prevents.** "The belief prior is a sixth variable with a new value every window" (and its cousin, "a feeling is a kind of expectation"). A second aim: students who have just learned to hunt for faults over-correct and "fix" entries that are fine, such as a Sim(t) that changes between windows or a "not given" cell. The non-example trains them to leave correct entries alone.
 
-## Teacher concept guide
+## Opening Problem (6 minutes)
 
-### Plain-language explanation
+Board:
 
-The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result.
+> Lio crews a dinghy in the Harbourtown sailing-club race. Here is one cell from a trace of him: **F(1) = what he saw + remembered + expected + steadiness**
+> Which word should not be there? Which Core sentence says so?
 
-### How this is stated at this grade
+Students answer on mini-whiteboards.
 
-Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+Likely answers:
+- "Steadiness. Core 2.5 says affective state is absent from integration." Correct. Ask where the steadiness belongs instead (E(t), last column, here "low").
+- "Expected, because F(t) is what happened, not what he expected." This is the old Sim/F confusion (Lesson 3). Respond: F(t) is integrated from Input(t), Minfo(t) and Sim(t), so the expectation is one of the three things in it.
+- "Nothing; it's a good summary." Read Core 2.5's sentence aloud and ask them to find the four things in the cell and the three in the relation.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, the persistence threshold, w1/w2/w3, theta.
+## Mini-Lesson (10 minutes)
 
-### Why the concept matters
+Script: "An audit is slow on purpose. Take one column at a time. For each cell ask: is this the kind of thing the Core says belongs here? If not, name the fault, give the Core definition it breaks, and write a repair using only the narration. If a cell looks odd but fits the definition, leave it alone and say why."
 
-The whole grade rests on the five declared variables and the temporal window. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Hand out the Lio narration and Rory's trace of it (both on the printout).
 
-### Two concrete examples
+> Lio has long held that a dark patch on the water always means a gust is coming.
+> **Window 1.** A dark patch of ripples spreads across the water about 40 m upwind. Lio remembers that at the start, an hour ago, a patch like this hit the boat as a hard gust. He expects a gust to heel the boat over. He feels steady. He leans out over the side.
+> **Window 2.** The patch is closer, but it is hard to tell whether it is ripples from the wind or the shadow of a cloud. He still expects a gust to heel the boat over. His excitement rises. He hooks his feet under the toe strap.
+> **Window 3.** The ripples reach the bow and the sail fills hard. He now expects the boat to tip until the rail touches the water. His excitement is at its peak. He leans fully out.
+> **Window 4.** The rail is about 10 cm above the water. He expects the rail to touch the water in the next moment. His excitement stays at its peak. He eases the sail rope.
 
-1. An audit catching a mood in the Sim(t) column.
-2. An audit catching E(t) described as generating content.
+Rory used 200 ms windows (classroom convention, not a manuscript value) and the low / medium / high E(t) scale (classroom convention, not a manuscript value).
 
-### One non-example
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) | Belief |
+|---|---|---|---|---|---|---|
+| 1 | dark patch of ripples about 40 m upwind | at the start a patch like this hit the boat as a hard gust | a gust will heel the boat over | what he saw + remembered + expected + steadiness | low | wind is unpredictable |
+| 2 | patch closer; ripples or a cloud shadow, hard to tell | not given | excited | patch closer, unclear, read as a gust to heel us over: feet under the strap | medium | a gust will heel the boat over |
+| 3 | patch closer, unclear, read as a gust to heel us over: feet under the strap | not given | the boat will tip until the rail touches the water | sail filling hard at the bow, tipping to the rail: lean fully out | high | Lio is a strong sailor |
+| 4 | rail about 10 cm above the water | not given | the rail will touch the water in the next moment | rail 10 cm up, touching the water next: ease the sail rope | high | racing is easy in a breeze |
 
-An audit catching only the most obvious of the three.
+### Worked example
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Fault 1, done aloud and written into the audit table:
 
-### What this activity is intended to show
+1. **Where:** Sim(2).
+2. **What is wrong:** "excited" is a feeling. It says nothing about what may happen next, so a second reader could not decide whether it came true.
+3. **Definition broken:** Core 2.1 defines Sim(t) as "the internally generated expectation of what may happen next".
+4. **Repair from the narration:** Window 2 says "He still expects a gust to heel the boat over." → Sim(2) = "a gust will heel the boat over".
+5. **Where the feeling goes:** "His excitement rises" is the evidence for E(2) = medium, which Rory already has. Nothing else changes.
 
-That notation misuse is detectable by audit.
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| a feeling written as a simulation | Sim(2) | Sim(t) is an expectation of what may happen next (Core 2.1) | a gust will heel the boat over |
 
-### What this activity does not establish
+### Non-example
 
-Whether the trace's content is accurate.
+Anya wants to add two more faults: "Sim(3) should be 'a gust will heel the boat over' like windows 1–2, because a Sim(t) can't just change", and "Minfo(2), Minfo(3), Minfo(4) are blank, so they're faults."
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Both are wrong:
+- A Sim(t) may change between windows. The narration says, in window 3, "He now expects the boat to tip until the rail touches the water." Rory recorded exactly that. Changing content is something a trace is supposed to show (Lesson 26 ends runs at such changes).
+- "Not given" is not a blank. It is the correct entry when the narration supplies no memory (Lesson 7). Rory followed the rule.
 
-### Scope boundary for this lesson
+An auditor who "fixes" correct cells damages the record. Each fault claimed must name a definition the cell breaks.
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+## Workshop (18 minutes)
 
-### Epistemic status reminder
+### Guided practice
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Faults 2 and 3 in Rory's trace, with this frame on the printout: "In ___ (cell), Rory wrote ___. The Core defines ___ as ___ (section). The repair from the narration is ___."
 
-### Framework doctrine versus teaching inference
+Teacher answers:
 
-| Statement | Status |
-|---|---|
-| The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result. | Framework-derived, appropriate at this grade |
-| That notation misuse is detectable by audit. | What this specific activity can show |
-| Whether the trace's content is accurate. | Explicitly outside what this activity establishes |
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| E(t) written into the integrated state | F(1) | `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`; "Affective state is deliberately absent from this relation." (Core 2.5) | dark patch 40 m upwind, one like it hit hard at the start, gust coming to heel us over: lean out |
+| the previous F(t) placed as sensory input | Input(3) | Input(t) is "the information available from the environment during the current cycle" (Core 2.1); F(2) is a prior carried forward (Core 2.2), not something in the environment | ripples reach the bow; the sail fills hard |
 
-## What students should already know
+The repaired F(1) must still pass the F test (Lesson 7): it holds the input (the patch 40 m upwind), the memory (the gust at the start) and the expectation (a gust to heel the boat over). A repair that only deletes "+ steadiness" and leaves "what he saw + remembered + expected" is better but still not an integrated state: it names the kinds of thing without their content.
 
-**Prerequisite.** The content of Lesson 27 — Longer Traces — specifically: students extend the notated trace to six windows.
+For fault 3, ask: "Is the influence of F(2) lost if we take it out of Input(3)?" No: it is the prior that shapes how Sim(3) and F(3) are formed. Students should see that the fix removes a *placement* error, not the carry-forward itself.
 
-**How it was taught.** Through the activity: a six-row five-column trace with honest marking where it fades
+### Independent application
 
-**Quick check.** Ask for the closing sentence of Lesson 27. An adequate response carries the idea in any wording.
+Two parts.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 27: a six-row five-column trace with honest marking where it fades, in miniature, using one example only. Then ask for the sentence again.
+**Part A.** Fault 4 in Rory's trace. Expected: the "Belief" column, with a different entry in each window, treats the belief prior as a momentary variable. Core 2.1's table calls it "Cross-cycle constraint, not a momentary variable", and Core 2.4 says it "does not function as an independent stage within each cycle". Repair: delete the column; above the table write `Belief prior: a dark patch on the water always means a gust is coming` (the narration's long-held view). Note that Rory's entries are of mixed kinds anyway: "a gust will heel the boat over" is a Sim(t), "Lio is a strong sailor" is a judgement the narration never makes. Window 2 is where the belief prior does its work: the patch could be wind or a cloud shadow, and Lio reads it as a gust (Core 2.4, "under ambiguity").
 
-## Vocabulary and notation
+**Part B.** Anya's trace of Femi, who referees the Harbourtown junior basketball final (narration and trace on the printout, windows 5–6). Three faults; find all three, leave the rest.
 
-### Input(t)
+> **Window 5.** The shot clock shows 4.0 seconds; the attacking team passes the ball back to half-court. Femi remembers that this team has let the clock run down to zero twice already this game. She expects the clock to reach zero before anyone shoots. Her unease jumps to a moderate level. She lifts the whistle toward her mouth.
+> **Window 6.** The clock shows 3.8 seconds; the ball is passed sideways. She still remembers that the team has run the clock down twice. She still expects the clock to reach zero before anyone shoots. Her unease stays at the same moderate level. She holds the whistle at her lips.
 
-| | |
-|---|---|
-| **Teacher definition** | sensory evidence available in the current window. |
-| **Student wording** | Sensory evidence available in the current window. |
-| **Correct example** | An audit catching a mood in the Sim(t) column. |
-| **Non-example** | An audit catching only the most obvious of the three. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for sensory evidence available in the current window." |
+| Window | Input(t) | E(t) | Minfo(t) | Sim(t) | F(t) |
+|---|---|---|---|---|---|
+| 5 | shot clock at 4.0 s; ball passed back to half-court | medium | the team has run the clock down to zero twice this game | the clock will reach zero before anyone shoots | 4.0 s + ran it down twice + zero coming + unease: whistle up |
+| 6 | clock at 3.8 s; ball passed sideways | medium | the clock will reach zero before anyone shoots | the clock will reach zero before anyone shoots | 3.8 s, sideways pass, ran it down twice, zero before a shot: whistle at her lips |
 
-### Minfo(t)
+Expected answers:
 
-| | |
-|---|---|
-| **Teacher definition** | retrieved memory content active in the window. |
-| **Student wording** | Retrieved memory content active in the window. |
-| **Correct example** | An audit catching a mood in the Sim(t) column. |
-| **Non-example** | An audit catching only the most obvious of the three. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for retrieved memory content active in the window." |
+| Fault | Where | Definition broken (section) | Repair |
+|---|---|---|---|
+| E(t) placed among the integration inputs | the E(t) column, second from left | E(t) is "Persistence control only — not an integration input" (Core 2.1 table); our layout puts it last, labelled persistence only | move E(t) to the last column, headed E(t) (persistence only) |
+| an expectation written as memory | Minfo(6) | Minfo(t) is "previously stored context that becomes relevant again in the present cycle" (Core 2.1); "zero before anyone shoots" is what she expects next | the team has run the clock down to zero twice this game (narration window 6) |
+| unease written into F(t) | F(5) | Core 2.5 relation; affective state absent | 4.0 s, ball back to half-court, ran it down twice, zero before a shot: whistle up |
 
-### Sim(t)
+Not a fault: Sim(5) and Sim(6) are identical; that is a persistence run, not a copying error, because the narration says "She still expects the clock to reach zero before anyone shoots." F(6) is also correct: it carries the input (3.8 s, sideways pass), the memory (run down twice) and the expectation (zero before a shot), so it passes the F test.
 
-| | |
-|---|---|
-| **Teacher definition** | the predictive simulation; the specific expected outcome. |
-| **Student wording** | The predictive simulation; the specific expected outcome. |
-| **Correct example** | An audit catching a mood in the Sim(t) column. |
-| **Non-example** | An audit catching only the most obvious of the three. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the predictive simulation; the specific expected outcome." |
+## Discussion (7 minutes)
 
+1. "Rory's Belief column had four different entries. Suppose instead he had written the *same* sentence in all four rows. Is that still a fault?"
+   *Expected reasoning:* Yes, though smaller: the column format still suggests a value that belongs to each window, and Core 2.4 says the belief prior is not a stage within each cycle. One line above the table says the same thing without that suggestion.
+   *Common wrong answer:* "No, because it doesn't change."
+   *Response:* The trouble is the column itself, which invites change and presents the prior as a momentary variable; the Core 2.1 table calls it a "Cross-cycle constraint, not a momentary variable".
+2. "Why is putting F(2) into Input(3) a problem, if F(2) really does affect window 3?"
+   *Expected reasoning:* Because it affects window 3 as a prior, not as evidence from the surroundings; Input(t) records only what the environment supplies (Core 2.1). If the prior sits in Input(t), the trace can no longer show what Lio actually saw (the ripples reaching the bow, the sail filling).
+   *Common wrong answer:* "It doesn't matter: the columns are just labels."
+   *Response:* The labels are the definitions being audited. Cover the Input(3) cell and ask what Lio saw in window 3; with F(2) in the cell, the trace cannot answer.
+3. "Which of today's four faults would change a conclusion about persistence, and which would not?"
+   *Expected reasoning:* Fault 1 (a mood in Sim(2)) breaks the run: "excited" is not the same content as "a gust will heel the boat over", so a reader would wrongly end the run at window 1. The others distort the record but do not change the Sim(t) column. This links auditing to the run-finding of Lesson 26.
+   *Common wrong answer:* "All of them change the run, because every fault makes the trace wrong."
+   *Response:* Ask where runs are read from (the Sim(t) column only, Lesson 26). Then check each fault: only fault 1 sits in Sim(t).
 
-Do not introduce terminology from later grades. The integration function, the persistence threshold, w1/w2/w3, theta.
+## Exit and Close (4 minutes)
 
-## Materials and preparation
+**Exit ticket**
+1. A trace of Hana rowing into the Harbourtown slipway has Sim(3) = "nervous". Name the fault and the section.
+2. A trace has F(2) = "kettle rattling, boil coming: reach for the handle", and Input(3) = "kettle rattling, boil coming: reach for the handle". What is wrong with Input(3)?
+3. True or false, with a reason: "A trace in which Sim(t) changes between window 2 and window 3 has a notation fault."
 
-**Teacher materials.** Notebooks; Chart paper; A timer with a second hand; Printed five-column templates; Index cards.
+**Answers**
+1. A feeling in the Sim(t) column; Core 2.1 defines Sim(t) as an expectation of what may happen next.
+2. It copies the previous F(t) into Input(t); Input(t) is what the environment supplies now (Core 2.1); F(2) is carried forward as a prior (Core 2.2), not as input.
+3. False: Sim(t) may change between windows; a change is recorded when the narration gives one.
 
-**Student materials.** One copy of `Printouts/Lesson_28_Printout.md` per student.
+Close: "The trace is now clean. Next lesson asks the hardest question about a clean trace: what are we allowed to conclude from it?" The quiz follows this lesson in its own short period.
 
-**Prior student data required.** Work produced in Lesson 27, kept in the student's folder.
+## Support and extension
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+- **Support.** Give each student four column cards, each with the Core definition printed on it (Sim(t), F(t), Input(t), belief prior). They hold a card against the matching column and test each cell against it before writing anything. For Part B, tell students there are exactly three faults and one tempting non-fault.
+- **Extension.** Core 2.1's bullet list says Sim(t) is produced "from current input, memory, and prior state". Ask: Rory's fault 3 put F(2) into Input(3). Write a short note explaining where, in a five-column trace, the influence of F(2) on window 3 can be *seen* without breaking the notation (answer: in Sim(3) or F(3) content that follows from F(2), e.g. the expectation narrowing from "a gust will heel the boat over" to "the boat will tip until the rail touches the water" once he is already braced under the strap).
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+## Homework notes
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+The homework gives a fictional classmate's three-window trace of Bo, a potter watching the test cone through the spyhole of the Harbourtown pottery kiln, with three faults and one tempting non-fault.
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_28_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "It gets harder. Marking it is the honest move."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Put up a trace with three planted notation errors and ask them to find them."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That notation misuse is detectable by audit.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result. You just saw that when put up a trace with three planted notation errors and ask them to find them.
-> Last time we said: It gets harder. Marking it is the honest move. This is the next part of that.
-> It matters because the parts have proper names, and the system updates several times a second"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** Input(t), Minfo(t), Sim(t).
-
-**What students must not infer.** Whether the trace's content is accurate.
-
-### 4. Worked example
-
-**The example.** An audit catching a mood in the Sim(t) column.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** An audit catching a mood in the Sim(t) column. — which demonstrates that notation misuse is detectable by audit.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether the trace's content is accurate.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. An audit catching E(t) described as generating content. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. An audit catching only the most obvious of the three. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Audit a partner's trace for the same three error types.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That notation misuse is detectable by audit.
-- *Not licensed.* Whether the trace's content is accurate.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That notation misuse is detectable by audit.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That notation misuse is detectable by audit.
-- *Not licensed.* Whether the trace's content is accurate.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The three common notation errors are a mood in the Sim(t) line, E(t) described as building the prediction, and F(t) treated as one of the inputs rather than the result`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: That is how often the system updates, not how long an idea lasts.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "The E(t) error is the one to watch for."
-
-**Why this sentence matters.** It is the opening question of Lesson 29, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "100 to 300 ms is how long a thought lasts"
-
-**What the student says or does.** 100 to 300 ms is how long a thought lasts — usually while otherwise engaging well.
-
-**Why it is understandable.** Conflating the update cycle with the duration of content.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Compare with frame rate. A film updates many times a second.
-
-**Say this.** "That is how often the system updates, not how long an idea lasts."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Emotion makes the prediction"
-
-**What the student says or does.** Emotion makes the prediction — usually while otherwise engaging well.
-
-**Why it is understandable.** Students assume the strongest-feeling element is the driver.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the constraint early and repeat it every session.
-
-**Say this.** "It decides whether the prediction survives, not what it is."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A feeling counts as a simulation"
-
-**What the student says or does.** A feeling counts as a simulation — usually while otherwise engaging well.
-
-**Why it is understandable.** 'I had a bad feeling' sounds like a prediction.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Apply the identifiability test.
-
-**Say this.** "If you cannot say what you expected, this model does not cover it."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide a desk card with the five variables and their plain equivalents.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to estimate how many windows a lesson contains.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, the persistence threshold, w1/w2/w3, theta.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_28_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 27 — Longer Traces |
-| **Leads to** | Lesson 29 — Explaining The Notation |
-
-**Transition in.** Lesson 27 established students extend the notated trace to six windows. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students audit a trace for misused notation. Lesson 29 assumes it and builds students explain the five variables to somebody who does not know them.
+1. *(3 points)* One point per fault, each with its definition and repair: (a) Sim(2) = "worried" → "the cone tip will touch the shelf before I count to sixty" (Core 2.1 Sim); (b) F(3) = "halfway bend + last month's firing + shelf before sixty + worry" → remove "worry" and write one combined state, e.g. "cone bent halfway, went too far past halfway last month, tip on the shelf before sixty: pull the damper half out" (Core 2.5); (c) a "Belief" column with entries "kilns run hot", "glazes always run", "I'm a careful potter" → delete; write "Belief prior: not given" above (the narration gives none) (Core 2.1 table or Core 2.4). Half credit is not given; a fault named without a repair earns nothing for that fault.
+2. *(1 point)* The non-fault: Minfo(2) = "not given" is correct because the narration gives no memory in window 2.
+3. *(1 point)* One sentence on which fault would mislead a reader looking for persistence runs: fault (a), because "worried" would break the run of "the cone tip will touch the shelf before I count to sixty" between windows 1 and 3.

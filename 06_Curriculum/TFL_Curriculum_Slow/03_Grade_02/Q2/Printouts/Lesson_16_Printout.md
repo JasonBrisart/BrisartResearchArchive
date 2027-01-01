@@ -1,214 +1,65 @@
-# Lesson 16 Student Printout — The Evidence Review
+# Lesson 16 Printout — Evidence In Other Subjects
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads: "This shape has 4 corners." Then: "This shape has 4 corners because I am good at shapes."
+Child does: point at each corner and count. Say which way showed it.
 
-## Today's question
+## Key idea
 
-**The Evidence Review: students consolidate evidence?**
+> **The pointing test** (our class rule): Can you point at it in the picture, the story or the chart? If you can, it can be evidence. If you cannot, it is not evidence yet.
 
-## What I think before the lesson
+In maths, science and reading, ask one more thing: **does the part I point at show the claim?**
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+Claim: **34 is more than 25.**
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Evidence works everywhere."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The timetable sorted as evidence.
-
-| Step | What I write |
+| 34 | 25 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| ▮▮▮ (3 tens) ▪▪▪▪ (4 ones) | ▮▮ (2 tens) ▪▪▪▪▪ (5 ones) |
 
-Why this is a valid example:
+Point at the **tens**: 3 tens and 2 tens. 3 tens is more, so 34 is more than 25.
+Pip pointed at the ones (4 and 5) and said 25 is more. He pointed at the wrong part.
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+> **Picture card — Magnet Tray.** A bar magnet is held above the class tray. A paper clip hangs from the end of the magnet. A wooden bead lies still on the tray underneath.
 
-### Example one
+Claim: **The magnet picks up the paper clip, not the wooden bead.**
 
-The case: Being certain sorted as not-evidence.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Sorting by whether the claim seems true.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with eight items sorted into evidence and not-evidence.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| What someone offers | Shows the claim | Can point, but does not show it | Not evidence |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| a. The paper clip hanging from the magnet, and the bead still on the tray | | | |
+| b. The magnet's red end | | | |
+| c. Pip says, "Magnets like metal." | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Sentence helper: "I point at ___. It shows ___."
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+**1. Maths.** Claim: **41 is more than 14.**
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| 41 | 14 |
+|---|---|
+| ▮▮▮▮ (4 tens) ▪ (1 one) | ▮ (1 ten) ▪▪▪▪ (4 ones) |
 
-____________________________________________________________
+Circle the part to point at: **tens** / **ones**
+I point at ____ tens in 41 and ____ ten in 14.
 
-### My work is complete when
+**2. Reading.** Claim: **The owl was sleepy.**
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Card A | Card B | Card C |
+|---|---|---|
+| "The owl yawned" | "and tucked her head under her wing." | "The moon was bright." |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Circle the card that shows it best. Cross out the card that does not help.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: how many times it takes to change an expectation."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 16 | Student Printout
+1. "63 is more than 48." What part do you point at? ______________
+2. Pip says, "Magnets are cool." Is that evidence that the magnet picked up the clip? **evidence** / **not evidence**

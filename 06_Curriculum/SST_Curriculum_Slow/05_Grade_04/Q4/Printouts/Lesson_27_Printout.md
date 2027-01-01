@@ -1,83 +1,81 @@
-# Lesson 27 Student Printout: What Remains Unknown? - Compare
+# Lesson 27 Printout — Same Response, Different Next Steps
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When is a loop incomplete?
+## Opening problem
 
-## What I think before the lesson
+> At 2:55 pm on Tuesday, Mr Lindqvist said to the whole Post team, "Five minutes left."
+> Theo kept writing. Rosa started taking sticky notes off the planning board. Felix asked, "Five minutes until what?"
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+Same words to everyone. Did anyone do it wrong? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+When several characters get the same response:
+1. **Check it was the same:** same words? same channel? same time?
+2. **Record each next step:** what they did or said next.
+3. **Find what differs** in the story: the task, what each asked or knew, what each said.
 
-## Follow-along notes
+We do **not** pick the right next step. We record each one.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Branch table:** Who | The response (exact words) | Their task | What they did or said next | What else the story shows
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> On Monday Rosa wrote **"Needs a title"** in red pen on three Issue 6 drafts.
+> - **Juniper's word search:** On Tuesday Juniper wrote the title "Space Search" at the top.
+> - **Felix's photo of the new bike shed:** Felix asked Rosa, "Do photos need titles or captions?" Rosa said, "Captions." On Wednesday Felix added a caption under the photo.
+> - **Amara's cartoon:** Amara wrote back on the draft, "Cartoons in the Post never have titles." She left the cartoon without a title.
 
-## Guided practice
+Same response? Yes: same words, written in red pen, on the same day.
 
+| Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
+|---|---|---|---|---|
+| Juniper | "Needs a title" | word search | wrote the title "Space Search" at the top | gives no reason |
 
+**Not fair:** "Amara ignored Rosa's note." She wrote a reply. "Ignored" is a judgement.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
+|---|---|---|---|---|
+| Felix | "Needs a title" | photo | | |
+| Amara | "Needs a title" | cartoon | | |
 
-### Example two : this one is different
+What differs between the three? ______________________________________________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+> On Thursday Mr Lindqvist wrote **"Check the spelling"** on three drafts.
+> - **Theo's report on the school garden:** Theo took the class dictionary and corrected 2 words.
+> - **Rosa's editor's note:** Rosa wrote back, "I checked twice. Which word?"
+> - **Juniper's word search:** Juniper said, "There are no sentences — only words." Then she checked the word list against the grid. She changed nothing.
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+1. Was the response the same for all three? How do you know?
 
-### My work is complete when
+______________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+2. Fill the table.
 
-## Compare with a partner
+| Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+3. Write one sentence about something that differs between them.
 
-## What my work showed
+______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Write one sentence about why the record does not show a "right" next step.
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Ms Varga said "Thank you!" to Lena and to Sami when each took a copy of Issue 6. Lena said, "You're welcome!" Sami walked away reading.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Was the response the same for both? How do you know? ______________________________________________
+2. Write Sami's next step as a record, not a judgement. ______________________________________________

@@ -1,83 +1,92 @@
-# Lesson 10 Student Printout: Avoid Reconstructing the Prediction Afterward - Explain
+# Lesson 10 Printout — Which Clue Fits Which Meaning?
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+> **Thursday.** Amara's cartoon for Issue 3 came back from Rosa. At the top Rosa had written "See me" and drawn a smiley face.
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+Meaning A: ______________________________ because ______________________________
 
-## Words I need today
+Meaning B: ______________________________ because ______________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+A **supporting clue** is a detail in the story that makes one meaning more likely than another.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask of every detail: **Does this make A more likely than B, or B more likely than A?** If neither, it is "no help".
 
-## Worked example : we do this together
+**Clue table (classroom convention):** Clue | Fits meaning A | Fits meaning B | No help (fits both or neither)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Weighing the clues (classroom convention):**
+- If the helpful clues fit only one meaning, that meaning is **more likely — not certain**.
+- If there are helpful clues for both meanings, **both stay possible**.
+- If no clue helps, **we can't tell yet**.
 
-## Guided practice
+Clues are not votes.
 
+## Worked example
 
+**Meaning A:** Rosa wants a change to the cartoon. **Meaning B:** Rosa has good news about the cartoon.
 
-### Example one
+The details:
+1. Rosa drew a smiley face next to "See me".
+2. This week Rosa wrote "See me" on 3 other items. Two of them needed changes. One got good news.
+3. Rosa's planning board says: "Front page: cartoon?"
+4. The cartoon is 2 cm too wide for its box on page 3.
+5. Amara's pencil is blunt.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) | Reason |
+|---|---|---|---|---|
+| 1 smiley face | | ✓ | | A smiley is more likely next to good news. |
+| 2 "See me" on 3 other items | | | ✓ | Rosa has used "See me" for changes **and** for good news. It fits both. |
 
-### Example two : this one is different
+**Not right:** "Clue 2 fits A, because two out of three were changes." That counts votes. Rosa used "See me" for good news too.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+| Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) | Reason |
+|---|---|---|---|---|
+| 3 "Front page: cartoon?" | | | | |
+| 4 2 cm too wide | | | | |
+| 5 blunt pencil | | | | |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+What does the whole table support? Use the weighing rule.
 
-### My work is complete when
+______________________________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+> **Monday.** Juniper gave Rosa a word search she had made, as well as her Issue 3 crossword. Rosa looked at the word search for a minute. She put it in a tray on her desk and said, "Maybe next time."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Meaning A:** Rosa wants to use the word search in a later issue.
+**Meaning B:** Rosa does not want to use the word search at all.
 
-## What my work showed
+- (a) The tray is labelled "Ideas for Issue 4".
+- (b) The puzzle page for Issue 3 is already full: the crossword fills it.
+- (c) Last week Rosa said "Maybe next time" about Felix's extra photo. That photo was in the next issue.
+- (d) The word search is about birds.
+- (e) Rosa's desk is messy.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) | Reason |
+|---|---|---|---|---|
+| (a) | | | | |
+| (b) | | | | |
+| (c) | | | | |
+| (d) | | | | |
+| (e) | | | | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Conclusion: ______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Theo's first headline for his puddle story came back from Rosa with the word "Hmm" on it.
+**Meaning A:** Rosa wants a different headline. **Meaning B:** Rosa is still deciding about the headline.
 
-## Carry forward
+Write **A**, **B** or **no help**.
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Rosa writes "Hmm" on things she likes and on things she doesn't. ______
+2. Rosa had already written a different headline for the story in her page plan. ______
+3. It was raining that day. ______

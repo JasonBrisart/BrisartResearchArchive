@@ -1,79 +1,30 @@
-# Lesson 6 Homework — When Sim(t) Is Unclear
+# Lesson 6 Homework — Mapping A Described Moment
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 6 — When Sim(t) Is Unclear · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+> *Rosa is locking up the bike-hire hut at 6 p.m. She sees a rider pedalling fast along the seafront toward the hut, waving a ticket. She remembers that this rider booked the last tandem and was due back at 5:30. She expects him to ask her to stay open for five more minutes. She feels a small flicker of annoyance. It all comes together: key still in the lock, she turns to wait for him.*
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Start a map of this moment. Fill the first three rows; quote the words from the account in the last column. One point per row.
 
-Write the sentence Lesson 6 ended on, from memory:
+**Map — Rosa, locking up.** Belief prior (only if the account shows one): ______________________
 
-> "Marking one is honest. Inventing a Sim(t) is not."
+| Variable | Entry | Words in the account |
+|---|---|---|
+| Input(t) | | |
+| Minfo(t) | | |
+| Sim(t) | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Finish the map. One point per row. Record E(t) as low, medium or high (classroom convention, not a manuscript value).
 
-____________________________________________________________
+| Variable | Entry | Words in the account |
+|---|---|---|
+| F(t) | | |
+| E(t) (persistence only) | | |
 
-## 2. The task *(2 points)*
-
-Attempt five maps and mark any where Sim(t) cannot be stated.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student marks at least one as unmappable
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Comparing Maps**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Check before you hand it in: does your F(t) contain something from Input(t), Minfo(t) and Sim(t)? Does anything in F(t) come from E(t)? (It should not.)

@@ -1,214 +1,56 @@
-# Lesson 9 Student Printout — Pointing At Evidence
+# Lesson 9 Printout — Pointing At Evidence
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
+**Grade 2** · Comparing and Checking · **Quarter 2** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Adult reads: "I will say a sentence. Point if you can show me."
+Child does: point, or keep your hands still.
 
-## Today's question
+## Key idea
 
-**Pointing At Evidence: students support a claim by pointing at something?**
+A **claim** is a sentence that says something is true.
+**Evidence** is something you can point at that helps show a claim is true.
 
-## What I think before the lesson
+> **The pointing test** (our class rule): Can you point at it in the picture, the story or the chart? If you can, it can be evidence. If you cannot, it is not evidence yet.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
+> **Picture card — Library Morning.** A rainy Thursday at Bramble Hill Library. Rain runs down the window. Dot carries a big cushion towards the reading corner. Dot's sun hat hangs on the peg by the door. Pip stands at the garden door with his hand on the handle.
 
-____________________________________________________________
+| Claim | Can we point? | What we point at |
+|---|---|---|
+| Dot expected story time inside. | yes | Dot carrying the cushion into the reading corner |
+| Pip expected story time in the garden. | yes | Pip's hand on the garden door handle |
+| Dot was cross. | no | not evidence yet |
 
-____________________________________________________________
+## Practice
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+> **Picture card — Sports Day Morning.** The Bramble Hill School sports field. Pip sits on the bench tying the laces of his running shoes. A paper number 7 is pinned to his front. Dot stands by the start line holding a spoon with a wooden egg on it. Mr Reyes holds a whistle.
 
-Why:
+Adult reads each claim. Child does: circle yes or no, then say or write what you point at.
 
-____________________________________________________________
+| Claim | Can we point? | What we point at |
+|---|---|---|
+| Pip expected to run in a race. | yes / no | |
+| Dot expected the egg-and-spoon race. | yes / no | |
+| Pip felt brave. | yes / no | |
 
-## Words I need today
+Sentence helper: "I can point at ___. It shows ___."
 
-**compare** — put two things side by side and say how they differ.
+## On your own
 
-My own example: ____________________________________________________________
+> **Picture card — Snack Time.** Class 2's snack table. Moss holds his empty cup out towards the milk jug. Dot has a paper napkin tucked under her chin and a ripe peach on her plate. Pip's chair is empty.
 
-**evidence** — the thing you point at to show your answer is right.
+Adult reads each claim. Child does: draw an arrow to the thing in the picture you would point at, or write "not evidence yet".
 
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: how you show your answer is right."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Pointing at the timetable to support an expectation about the next lesson.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Pointing at the sky to support an expectation about rain.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Saying you are certain, with nothing to point at.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four of their own claims, each given pointable evidence or crossed out.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Moss expected a drink of milk. ______________________
+2. Dot expected her snack to be messy. ______________________
+3. Dot was very happy. ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If you cannot point at it, it is not evidence yet."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 9 | Student Printout
+1. Look at "Sports Day Morning". Point at the evidence for "Dot expected the egg-and-spoon race."
+2. "Mr Reyes was excited." Can you point at it? Circle: **yes** / **no — not evidence yet**

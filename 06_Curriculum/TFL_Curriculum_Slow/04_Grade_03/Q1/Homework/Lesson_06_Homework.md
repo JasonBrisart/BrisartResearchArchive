@@ -1,79 +1,32 @@
-# Lesson 6 Homework — Two People, One Event
+# Lesson 6 Homework — The Spelling Bee
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 6 — Two People, One Event · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Feeling box** (class convention): low, medium or high, chosen from the story's words — calm, relaxed, not bothered → low; quite, fairly, a bit → medium; very, so, really → high. The feeling box never goes into line 5.
 
-Name: ______________________   Date set: ________   Due: ________
+**At practice, Monday.** Pablo feels relaxed. The judge says the word "rhythm". Pablo remembers practising "rhythm" last week: R-H-Y-T-H-M. He expects to spell it right. "I know this one — R-H-Y-T-H-M," he thinks.
 
----
+**At the final, Saturday.** Pablo feels really nervous. The judge says the word "rhythm". Pablo remembers practising "rhythm" last week: R-H-Y-T-H-M. He expects to spell it right. "I know this one — R-H-Y-T-H-M," he thinks.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 6 ended on, from memory:
+Fill in the feeling box for each moment.
 
-> "One event produces a different moment for everyone in it."
+| | Practice, Monday | Final, Saturday |
+|---|---|---|
+| Feeling box | | |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Which lines of Pablo's two cards are the same? Why do they stay the same even though his feeling is different?
 
-____________________________________________________________
+______________________________________________
 
-## 2. The task *(2 points)*
+______________________________________________
 
-Both reconstruct; compare side by side and name the differing line.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Someone wrote Pablo's line 5 at the final as "So nervous — R-H-Y-T-H-M." Rewrite it correctly.
 
-**Your teacher is looking for:** every student names at least one differing line
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **The Invisible Right Now**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

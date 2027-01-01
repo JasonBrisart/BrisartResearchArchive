@@ -1,39 +1,65 @@
-# Lesson 10 Activity Sheet: Two Different Guesses - Explain
+# Lesson 10 Printout — Keep the First Guess
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+## For the adult
 
-## Before we start : ask this
+1. Make the try-again mat: a long card with four rows marked one sun, two suns, three suns, four suns. Each row has a BEFORE box (closed-box picture) and an AFTER box (open-box picture). Today use rows one and two. Keep the mat; Lessons 11 and 16 use it.
+2. Make Gus's bin: a small basket with a bin picture taped on.
+3. "We keep the first guess." The first guess card is never removed.
+4. The child points, places and says. Nothing is read or written by the child.
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Bo's ball clouds from Lesson 9: [Picture: Bo rolling the red ball back] and [Picture: Bo kicking the red ball]. Gus drops the first one in his bin.
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "When the guess changes, we keep the first guess."
 
-## Do this together
+## Worked example — Rumi's bus
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses.
+| Row | BEFORE (cloud) | AFTER (frame) | Hands |
+|---|---|---|---|
+| One sun | [Picture: Rumi the rabbit at the bus door, mouth open, "Hop on!" lines] | [Picture: Rumi ringing the bus bell, "ding-ding"] | apart + surprise star |
+| Two suns | [Picture: Rumi ringing the bus bell] | [Picture: Rumi ringing the bus bell] | together |
 
-Before card: __________________  After card: __________________
+Non-example: the same mat with the one-sun cloud in Gus's bin.
 
-## Was it what you thought?
+## Practice — Bo's door
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Row | BEFORE (cloud) | AFTER (frame) |
+|---|---|---|
+| One sun | [Picture: Bo opening the blue door] | [Picture: Bo at the window, calling "Come in!"] |
+| Two suns | [Picture: Bo at the window, calling] | [Picture: Bo opening the blue door] |
 
-## Tell somebody
+## On your own — Moss and the watering can
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Four cards per pair, cut out and mixed:
+- cloud [Picture: Moss watering the flowers]
+- frame [Picture: Moss with the watering can on his head like a hat]
+- cloud [Picture: Moss with the watering can on his head]
+- frame [Picture: Moss with the watering can on his head]
 
-## Say it back
+Small try-again mat (rows one sun and two suns only):
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| Row | BEFORE | AFTER |
+|---|---|---|
+| One sun | [space for a card] | [space for a card] |
+| Two suns | [space for a card] | [space for a card] |
+
+## Exit ticket
+
+1. On the Bo's-door mat, the child points to the first guess.
+2. Thumbs up (keep) or thumbs down (bin) for the first-guess card.
+
+## Adult notes
+
+| Child | Built both rows correctly | Stopped Gus or rescued the first guess | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

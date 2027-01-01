@@ -88,4 +88,4 @@ Students map three real moments to all five components.
 
 ## Reading
 
-`00_START_HERE/SCOPE_AND_BOUNDARIES_HIGHER_ED.md`.
+`00_Teaching_Guide/SCOPE_AND_BOUNDARIES_HIGHER_ED.md`.

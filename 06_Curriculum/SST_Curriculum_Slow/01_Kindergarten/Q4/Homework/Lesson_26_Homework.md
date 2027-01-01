@@ -1,37 +1,14 @@
-# Lesson 26 Homework: Another Setting - Explain
+# Lesson 26 Home Play — Sam Guesses at the Bookshelf and the Sink
 
-**01_Kindergarten** · Quarter 4 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam; a bookshelf (or a pile of books); the kitchen sink (or a bowl) with a cup and a spoon nearby.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. At the bookshelf, Sam says: "I think the grown-up will pick a book, because we're at the bookshelf!" The grown-up picks something — a book, or something else on the shelf.
+2. At the sink, Sam says: "I think the grown-up will pick a cup, because we're at the sink!" The grown-up picks a cup or the spoon.
+3. Ask: "Why did Sam guess a cup?" (Because they were at the sink — Sam said so.) "Did the sink make the grown-up pick the cup?" (No — Sam had to wait and see.)
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Make two setting cards and place a stated expectation beneath each. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: the place can help a character choose a guess. We know that only when the story tells us. A guess that fits the place is still a guess.

@@ -1,81 +1,82 @@
-# Lesson 32 Activity Sheet — Show What You Know
+# Lesson 32 Printout — Final Play Day: Adult Run Sheet
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+This sheet is for the adults running the final's window. The script, cards and each child's recording sheet are in the Final Exam; marking is in the Final Exam KEY. The children read and write nothing.
 
-## Today's question
+Classroom convention used for recording (observation scoring): saying, pointing, moving, gesturing or placing a card count equally; ask the question first, repeat it once, then offer the two printed picture choices once; one supported reattempt per item after re-showing the scene; nothing depends on whether a guess turned out right.
 
-Show What You Know?
+## Opening problem — the order board
 
-## Before we start — ask this
+One child at a time at the final table, no other child within earshot. Sitting 1 (items 1–5) in the Lesson 32 period and on days 1–2; sitting 2 (items 6–9) on days 3–4, in the same order; day 5 for anyone away or upset. Children whose Lesson 31 notes ask for a quiet room or an early sitting go first.
 
-"What did we say at the end last time?" (The answer was: You did all of this. Next time we show what you know.)
+| Order | Child | Note from Lesson 31 (quiet room, early sitting, pointing room) | Sitting 1: day, done? | Sitting 2: day (later than sitting 1), done? |
+|---|---|---|---|---|
+| 1 | | | Lesson 32 | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
 
-Draw what they say:
+(Continue the list on the back for the whole class.)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Key idea — the stations and the timing
 
-## Our word today
+| Place | Who | What happens |
+|---|---|---|
+| Final table (quiet corner or next room) | one assessing adult and one child | the Final Exam script, word for word; the trays behind a low screen |
+| Play stations (book corner, drawing table, block corner) | the second adult and everyone else | reading, drawing, building; no guessing games, no lesson puppets |
 
-**guess** — saying what you think happens next.
+| Sitting | Items | Points | Minutes per child |
+|---|---|---|---|
+| 1, "Picnic morning" | hello ½; items 1–5, about a minute each; goodbye ½ | 27 | about 6 |
+| 2, "Picnic afternoon" | hello and the sock-and-sunglasses set-up 1; items 6–9, about a minute each; goodbye ½ | 23 | about 5½ |
 
-Ask for one example. Draw it:
+Reset between children: about a minute (about seven sittings in a 45-minute play-time block).
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Worked example — running an item
 
-## Do this together
+1. Take out only this item's tray from behind the screen.
+2. Act the scene exactly as the script says.
+3. Ask the questions as written, once.
+4. If needed: repeat once; then offer the two printed choices once; one reattempt after re-showing the scene.
+5. Write what the child said or did on the child's own sheet.
+6. Put the tray away.
 
-Today in class: the final task: each child guesses, reports a surprise, names a stuck and a gone thing, and shows the circle.
+## Practice — things not to do
 
-At home, do the same thing once, with something you have at home.
+- Do not hint at the answer in the question.
+- Do not offer the two choices before one repeat, and do not skip them for a silent child.
+- Do not correct the child or say whether an answer is right.
+- Do not let another child sit in, watch or listen.
+- Do not give sitting 1 and sitting 2 to a child on the same day.
 
-Draw what happened:
+## On your own — reset before each child
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Sitting 1:
+- Shadow screen pegged, melon behind it, lamp off.
+- Trays 1–5 in order behind the screen; F-cards back in their trays; bread roll back in the bread bag (tray 5).
+- A fresh Final Exam sheet with the child's name.
 
-## Was it what you thought?
+Sitting 2:
+- Grey sock poking out of the picnic basket; sunglasses beside it.
+- Trays 6–9 in order behind the screen; cricket bat back in the long thin bag, bag closed (trays 6–7); the circle mat to hand.
+- The child's own Final Exam sheet from sitting 1.
 
-Circle one:
+## Exit ticket
 
-     YES  /  NO  /  NOT SURE
+None: the final is scored only at the final table.
 
-**All three are fine.** Being wrong is the interesting part.
+## Adult notes
 
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You are guessing right now, and you will still be guessing tomorrow."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 32 | Activity Sheet
+| Child | Items given on another day in the window? | Answer marked "heard" and re-given? | Why (time, upset, quiet room needed) |
+|---|---|---|---|
+| | | | |
+| | | | |

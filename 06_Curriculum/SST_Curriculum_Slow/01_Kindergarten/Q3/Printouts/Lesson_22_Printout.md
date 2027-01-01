@@ -1,82 +1,61 @@
-# Lesson 22 Student Printout: A Job for This Game - Repair
+# Lesson 22 Printout — Same Puppet, Different Jobs
 
-**01_Kindergarten** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 3** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+> **For the adult.** The child does not read or write. Job badges and the tidy-up bell (classroom convention, from Lesson 21): "The badge is for this game. When the bell rings 3 times, the game is over and badges go back in the basket." Careful job sentence: "In the ___ game, ___ was the ___."
 
-## What I think before the lesson
+## New templates — game pictures and badges
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+**Game pictures** (each about half a page):
+- **Space game** — a cardboard-box rocket with a round window.
+- **Camping game** — a blanket draped over two chairs as a tent.
+- **Sandbox game** — a hole in the sand with a spade beside it.
+- **Pond-race game** — two toy boats on the pond, a small flag at the edge.
 
-## Words I need today
+**New badges** (same size as Lesson 21): **astronaut** (a space helmet) · **tent-builder** (a little tent) · **digger** (a spade). Make two of each. Reuse **starter** and **racer** from Lesson 21.
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem — Pip's racer badge
 
-## Follow-along notes
+**Picture A:** Pip with the racer badge at the pond. **Picture B:** the basket.
+"The bell rings 3 times. Where does Pip's badge go? Say it carefully: In the ___ game, Pip was the ___."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+The adult says: "One character can have different jobs. The job belongs to the game. We can count the games."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Momo's three games
 
-## Guided practice
+| Game | Space game | Camping game | Sandbox game |
+|---|---|---|---|
+| Momo's badge | astronaut | tent-builder | digger |
 
+"In how many games was Momo the astronaut?" One — not every game.
 
+## Practice — Rosa's three games (together)
 
-### Example one
+| Game | Pond-race game | Space game | Camping game |
+|---|---|---|---|
+| Rosa's badge | [badge] | [badge] | [badge] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Story: "In the pond race, Rosa said 'Go!' In the space game, Rosa said '3, 2, 1, blast off!' In the camping game, Rosa pegged the tent." Count the starter badges.
 
-### Example two : this one is different
+## On your own — Tavi's three games
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Game | Sandbox game | Pond-race game | Space game |
+|---|---|---|---|
+| Tavi's badge | [badge] | [badge] | [badge] |
 
-## My own work
-
-Assign one fictional character two game jobs. Draw the game label beside each job. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Story (adult reads): "In the sandbox game Tavi dug the hole. In the pond race Tavi pushed a boat. In the space game Tavi climbed into the rocket."
+"In how many games was Tavi the racer?" Gus: "Tavi is a racer." Say it carefully.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Momo's three game pictures (space, camping, sandbox); badges astronaut, tent-builder, digger loose.
+"Put Momo's tent-builder badge on its game." "Was Momo the digger in the space game?"
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: digger→sandbox ____ racer→pond race ____ astronaut→space ____ count ____ careful sentence ____
+> Exit ticket: tent-builder placed ____ answer about the space game ____
+> What the child said: ________________________________

@@ -1,214 +1,85 @@
-# Lesson 19 Student Printout — Sharpening Practice
+# Lesson 19 Printout — Feeling Or Simulation
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Hal is the cook on the ferry *Marigold*. The water is rough. Hal says to the deckhand: **"I had a bad feeling all morning."**
 
----
+A fictional classmate, Rory, recorded: **Sim(t): something bad will happen.**
 
-## Today's question
+Is Rory's entry fair to what Hal said? ______________________________________________
 
-**Sharpening Practice: students sharpen vague statements systematically?**
+## Key idea
 
-## What I think before the lesson
+- **E(t)** — the affective intensity of the current window; it affects whether Sim(t) carries into the next window and adds nothing to what F(t) contains.
+- **Sim(t)** — the expectation, formed in the current window, of what may happen next.
+- **content-specific** — tied to a particular expected outcome, not only to a level of feeling.
 
-Answer this **before** your teacher explains anything.
+Core 2.3: "Affective intensity functions exclusively as a persistence condition."
 
-My first answer to today's question:
+Core 4.1: "The model is intended to be read in a way that keeps content-specific recurrence distinct from generic autonomic activation."
+(*Generic autonomic activation* — the body stirred up in general: heart pounding, quick breathing, a knotted stomach.)
 
-____________________________________________________________
+**Split routine**
+1. Colour the feeling words (E colour).
+2. Colour the outcome words (Sim colour).
+3. Ask: **what would count** as it coming true? If nothing — it is not an outcome.
+4. Write the Sim(t) part on its own, with no feeling word in it.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Hal: *I was nervous the pot would slide when we hit the swell.*
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Checkable by somebody else is the standard."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Bad feeling, then worried about the test, then expected question four to be hard.
-
-| Step | What I write |
+| Step | Result |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Feeling words | nervous |
+| Outcome words | the pot would slide when we hit the swell |
+| What would count? | the pot moving across the stove as the ferry meets the swell |
+| E(t) | nervous |
+| Sim(t) | the pot will slide when the ferry hits the swell |
 
-Why this is a valid example:
+Not a simulation: Hal: *My heart was pounding.* Nothing could count as this "coming true". E(t): heart pounding. Sim(t): **not given**.
 
-____________________________________________________________
+**Partly completed.** Hal: *I'm calm — the bread tray is clipped down, so it won't move.*
 
-## Guided practice
+| Step | Result |
+|---|---|
+| Feeling words | calm |
+| What Hal sees now (Input(t), not part of the Sim) | the bread tray is clipped down |
+| Outcome words | ______________________ |
+| Sim(t) | ______________________ |
 
-### Example one
+## Practice
 
-The case: An intermediate step shown for each sharpening.
+| # | Hal says | E only / Sim only / both | E(t) part | Sim(t) part |
+|---|---|---|---|---|
+| 1 | *I had a bad feeling all morning.* | | | |
+| 2 | *The soup pot will slide off the stove when we pass the breakwater.* | | | |
+| 3 | *I was nervous the pot would slide when we hit the swell.* | | | |
+| 4 | *My heart was pounding.* | | | |
+| 5 | *I'm calm — the bread tray is clipped down, so it won't move.* | | | |
+| 6 | *The 11:15 crossing will be twenty minutes late.* | | | |
 
-What was there before: ____________________________________________________________
+Frame: *The feeling part is ___. The outcome part is ___. What would count: ___.*
 
-What happened: ____________________________________________________________
+## On your own
 
-How they relate: ____________________________________________________________
+Tam is on stage crew for the school play. These sentences are from the story of opening night.
 
-### Example two — this one is different
+| # | Tam says | E only / Sim only / both | E(t) part | Sim(t) part |
+|---|---|---|---|---|
+| a | *My stomach was in knots.* | | | |
+| b | *I was excited that the curtain would open on time at 7:00.* | | | |
+| c | *The follow-spot will fail in the second act, like at the last rehearsal.* | | | |
+| d | *I was dreading the whole evening.* | | | |
 
-The case: A leap from a vague feeling to an unrelated specific claim.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sharpen eight vague statements, showing the intermediate step for each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Is any part of these sentences neither a feeling nor an outcome? Which variable is it? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Sharpening has steps. It is not one leap."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 19 | Student Printout
+1. Hal: *I was jittery all through the crossing.* E only / Sim only / both: __________
+2. Hal: *The Marigold will reach Pier 2 by 11:40.* E only / Sim only / both: __________
+3. Hal: *I was scared the gangway would slip when the ferry bumped the pier.*
+   E(t) part: ______________________ Sim(t) part: ______________________

@@ -1,82 +1,63 @@
-# Lesson 10 Student Printout: What the Story Says - Explain
+# Lesson 10 Printout — Four Ways to Reply
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+The adult reads every line and acts the puppets. The child points, sticks an icon, draws or says (the adult writes the words down exactly).
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Benny the bear puppet reading a picture book; Pip the penguin puppet standing next to him] | "Pip asks, 'Benny, do you want to build a tower?' Watch Benny reply." | Watches. |
+| | "How did Benny reply?" | Says. |
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A reply can come in **four ways** at once. We fill all four boxes.
 
-## Follow-along notes
+| [Speech bubble] **Words** | [Face outline] **Face** | [Hand] **Doing** | [Clock] **Waiting** |
+|---|---|---|---|
+| what the character says | what the face shows | what the body does (a nod is doing; where it keeps looking is doing) | "waited" or "at once" |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A mixed reply stays mixed. There is no single yes or no box.
 
-## Worked example : we do this together
+## Worked example — Benny's reply to Pip
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Words | Face | Doing | Waiting |
+|---|---|---|---|
+| "Maybe later." | a small smile | keeps looking at his book | waited a little |
 
-## Guided practice
+Not this: one box that says **Benny said NO.** Benny's words were "Maybe later", and the chart has lost his face, his doing and his waiting.
 
+## Practice — Pip and the crayons
 
+[Picture: Ms Tully the tortoise puppet pointing at the crayons on the table; Pip beside the crayon tub]
 
-### Example one
+Adult reads: "Ms Tully asks Pip, 'Can you put the crayons away, please?' Watch Pip reply."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Words | Face | Doing | Waiting |
+|---|---|---|---|
+| | | | |
 
-### Example two : this one is different
+Pip's words were ___. His face ___. He ___. He waited / He replied at once.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — Lulu and the red block
 
-## My own work
+[Picture: Lulu the llama puppet and Zara the zebra puppet at the block table; a red block in front of Zara]
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Adult reads: "Lulu asks Zara, 'Can I have the red block?' Watch Zara reply." (The adult acts it twice.)
 
-### My work is complete when
+| Words | Face | Doing | Waiting |
+|---|---|---|---|
+| | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Icon cut-outs to stick or copy: [speech bubble] [face outline] [hand] [clock]
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child points |
+|---|---|
+| 1. "Ms Tully hears the tidy-up song and claps her hands. Which box does the clapping go in?" | [speech bubble] [face outline] [hand] [clock] |
+| 2. "Benny asks Lulu, 'Want to see my drawing?' Lulu gives a big grin. Which box does the grin go in?" | [speech bubble] [face outline] [hand] [clock] |

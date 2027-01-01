@@ -1,37 +1,23 @@
-# Lesson 18 Homework: Possible Role Revision - Explain
+# Lesson 18 Homework — Indicator Is Not Construct
+**Grade 9** · The SST Proposal · **Quarter 3** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 3 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+A fictional study at Saltgate Lighthouse Museum (invented; not a real study) uses two indicators for its new guide, Nadia:
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Row | Symbol | Indicator |
+|---|---|---|
+| (a) | F_t | After each tour, visitors may fill in a survey card. The next morning the volunteer coordinator reads the cards and gives the tour one code from −3 to +3 (feedback scale, classroom convention, not a manuscript value). |
+| (b) | S_t | The number of minutes Nadia spends rehearsing her tour script before each tour. |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+For row (a): name the construct in the words of SST Appendix B.1, and name one thing the construct includes that this indicator misses.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+For row (b): say what the indicator actually records, and explain what it misses about S_t as SST describes it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (1 point)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Name one thing, other than Nadia's simulation, that could change the number of minutes she rehearses.

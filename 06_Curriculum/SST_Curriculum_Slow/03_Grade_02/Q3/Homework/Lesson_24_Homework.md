@@ -1,37 +1,30 @@
-# Lesson 24 Homework: Another Setting - Review
+# Lesson 24 Homework — Dex's Boat
 
-**03_Grade_02** · Quarter 3 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 3** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult: read the story aloud, then each task. The child circles, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+**The story.** Dex the deer thought, "Cleo will row the boat with me." Dex rowed off alone, shouting, "Come on!" Cleo the crab stood still on the beach. Dex rowed back and asked, "Will you row with me?" Cleo said, "Hmm…" and looked at the waves. Dex asked, "Do you want a life jacket first?" Cleo said, "Yes please — then I'll row!" She put it on, climbed in and rowed with Dex.
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Match? asks: does the response show the expected thing? **Not a match** — it shows something different, even if we don't know why. **Can't tell yet** — no answer yet, or an answer that could mean yes or no.
 
-## 2. The task *(2 points)*
+| | Try | Response | Match? (circle) |
+|---|---|---|---|
+| **Expect:** Cleo will row the boat with me. | | | |
+| 1 | rowed off alone, shouting, "Come on!" | Cleo stood still on the beach. | match · not a match · can't tell yet |
+| 2 | asked, "Will you row with me?" | "Hmm…" and looked at the waves | match · not a match · can't tell yet |
+| 3 | asked, "Do you want a life jacket first?" | "Yes please — then I'll row!" and rowed with Dex | match · not a match · can't tell yet |
 
-Make two setting cards and place a stated expectation beneath each. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 — Mark each row (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Circle a mark in each row above.
 
-## 3. Explain it *(1 point)*
+## Task 2 — The finding-out try (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Which row was a try that asked a question to find out what Cleo wanted? Circle: row 1 · row 2 · row 3
 
-## 4. Carry forward *(1 point)*
+## Task 3 — The broken box (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Another map of this story says, in row 1's response box: "Cleo was scared of Dex." Why doesn't that belong in a response box? Child says; the adult may write it.

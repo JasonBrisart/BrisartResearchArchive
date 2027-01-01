@@ -1,79 +1,43 @@
-# Lesson 5 Homework — Running The Sampling
+# Lesson 5 Homework — Delayed Reentry
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 5 — Running The Sampling · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Wendell Price is the caretaker at Larkfield Primary School. One Monday he expected: the boiler will cut out before the morning bell. The expectation was not active again that day. Here are four invented versions of the next morning.
 
-Name: ______________________   Date set: ________   Due: ________
+| Episode | E(t) attached to A on Monday | Next morning's cue | Cue overlap |
+|---|---|---|---|
+| W | 3 | the dinner trolley rattles past | low |
+| X | 9 | the same clank from the boiler room | high |
+| Y | 3 | the same clank from the boiler room | high |
+| Z | 9 | the dinner trolley rattles past | low |
 
----
+Core 3.2: "Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
 
-## 1. Recall *(1 point)*
+Ordering rule (classroom convention, not a manuscript value): one episode's return is more expected than another's only when the first is at least as high on both conditions and higher on at least one. E(t) is coded 0–10 (classroom convention, not a manuscript value).
 
-Write the sentence Lesson 5 ended on, from memory:
+**Invented outcomes** (made up for this homework): *A came back in X and Y. It did not come back in W and Z.*
 
-> "Now you have data with a known rate."
+## Task 1 — Most and least (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Which episode does Core 3.2 most expect A to come back in, and which least? Give the comparison that shows each.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+## Task 2 — The pair the Core cannot order (2 points)
 
-A five-checkpoint sampling log run across a full day.
+Name the two episodes the Core cannot order, and explain why not.
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student has a completed five-checkpoint log
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — The outcomes box (1 point)
 
-____________________________________________________________
+Does the outcomes box show that cue overlap matters more than intensity? Explain in one or two sentences.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Reading Your Own Sampling**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

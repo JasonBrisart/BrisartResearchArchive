@@ -1,79 +1,38 @@
-# Lesson 29 Homework — Explaining The Limits
+# Lesson 29 Homework — A Challenge With New Facts
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Limits · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Jasper Kell is groundsman at the invented Wexford Road cricket ground. Last week two scope decisions were made.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Case | Decision |
+|---|---|---|
+| D-A | On 6 June Jasper expected: ‘the covers will be needed before tea’. The expectation was not active again until 20 June, when he smelled cut grass and rain together, as on 6 June, and again expected: ‘the covers will be needed before tea’. Question: why did it come back on 20 June? | inside (S1, S2, S3 met; two weeks does not by itself decide scope) |
+| D-B | The match report says: ‘The crowd expected rain to stop play before three o'clock.’ Question: did the crowd's expectation persist through the afternoon? | outside: reach limited (Core 3.4; S1 fails, no single system's simulation) and scope limit (Core 5.4, "collective cognition") |
 
----
+> **Scope rule** (classroom convention, not a manuscript value). Inside only if: S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold (predictive content distinguishable, affective intensity can plausibly govern persistence, contradiction can meaningfully alter the loop); S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. How long ago something happened does not by itself decide scope.
 
-## 1. Recall *(1 point)*
+Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active."
 
-Write the sentence Lesson 29 ended on, from memory:
+Two challenges arrive:
 
-> "Most people find the limits more surprising than the content."
+- **Challenge 1 (to D-A).** ‘Two weeks is a long time; the simulation must have been gone for good.’
+- **Challenge 2 (to D-B).** The scorer's notes show that the words in the match report came from one steward, Dora Keble, who said at 13:00: ‘rain will stop play before three o'clock’.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 — New fact or not? (2 points)
 
-____________________________________________________________
+For each challenge, say whether it brings a new fact about the case, with one reason.
 
-____________________________________________________________
+Challenge 1: ______________________________________________________
 
-## 2. The task *(2 points)*
+Challenge 2: ______________________________________________________
 
-Explain the exclusions to a buddy; record the hardest question.
+## Task 2 — Re-decide (3 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+For the question *Did Dora's simulation persist through the afternoon?*, re-run S1, S2 and S3 and give the decision with its label. Then say what happens to the original question about the crowd.
 
-**Your teacher is looking for:** every student records the hardest question
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Limits**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

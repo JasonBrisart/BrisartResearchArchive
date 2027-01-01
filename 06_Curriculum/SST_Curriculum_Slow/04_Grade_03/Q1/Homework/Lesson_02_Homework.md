@@ -1,37 +1,29 @@
-# Lesson 2 Homework: State the Prediction - Explain
+# Lesson 2 Homework — Nutmeg's Acorn-Cake Sale
 
-**04_Grade_03** · Quarter 1 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Nutmeg the squirrel has baked 12 acorn cakes for the sale at the oak tree. The sale opens at 10:00 and ends at noon.
 
-## 1. Recall *(1 point)*
+**Three-question card (classroom convention, not from SST):** "A clear expectation answers three questions: Who? What will they do (something you could see or hear)? When?"
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Repair a vague card (3 points)
 
-## 2. The task *(2 points)*
+Nutmeg says, "The cakes will go well." Rewrite it as a clear expectation about her cakes.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+| Who? | What will they do? | When? |
+|---|---|---|
+| | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+My clear card: ________________________________________________.
 
-## 3. Explain it *(1 point)*
+## Task 2 — What is missing? (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Nutmeg also says, "The baker next door will buy a cake."
 
-## 4. Carry forward *(1 point)*
+Which question does this card not answer? Who / What / When (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Add the missing part and write the whole card again (1 point):
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+________________________________________________.

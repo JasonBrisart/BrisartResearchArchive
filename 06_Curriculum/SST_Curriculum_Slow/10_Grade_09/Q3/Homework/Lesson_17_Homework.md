@@ -1,37 +1,26 @@
-# Lesson 17 Homework: Possible Role Revision - Record
+# Lesson 17 Homework — Observed, Inferred or Unmeasured
+**Grade 9** · The SST Proposal · **Quarter 3** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 3 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Fenwick Chess Club (invented). The club secretary's minutes of the first veterans' rapid-play afternoon that Teodor announced (a separate series from the club tournaments):
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+1. Before the afternoon Teodor told me he expected the players to stay quiet while he read the pairings.
+2. He read the pairings in alphabetical order of surname.
+3. A player at board 4 called out, "Board order, please!" Teodor repeated, "Board order — noted," and carried on.
+4. After Teodor had gone home, two players pinned notes on the notice board asking for the pairings to be posted on the wall as well.
+5. Before the second veterans' afternoon Teodor told me he expected the players to want the pairings read by board number.
 
-## 1. Recall *(1 point)*
+Use the marks **observed**, **inferred** or **unmeasured**, and give a line number (or "no line") with every mark.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
+Mark 2.2 (sampling) and 2.3 (error detection). For each, write one sentence saying what the line records and, if you marked it inferred, what you had to conclude.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Preserve a first response before discussion; mark the exact story statements used.
+## Task 2 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Mark 2.4 (recalibration) and 2.5 (stabilization), with a reason for each.
 
-## 3. Explain it *(1 point)*
+## Task 3 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Which line records feedback that was available but not sampled? Say how you know.

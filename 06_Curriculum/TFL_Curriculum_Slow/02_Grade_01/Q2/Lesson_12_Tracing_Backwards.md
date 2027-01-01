@@ -2,588 +2,120 @@
 
 **Grade 1** · Where Guesses Come From · **Quarter 2** · **25 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Tracing Backwards: students formalise the backward trace? |
-| **Core concept** | Tracing means starting at the expectation and naming the remembered content behind it. |
-| **Student outcome** | Students formalise the backward trace. |
-| **Previous lesson** | Lesson 11 — Finding The Source |
-| **Next lesson** | Lesson 13 — Two Sources |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | five to ten minutes |
-| **Student printout** | `Printouts/Lesson_12_Printout.md` |
-| **Homework** | `Homework/Lesson_12_Homework.md` |
+| **Question** | How do we go backwards from an expectation to where it came from? |
+| **By the end** | Starting from a filled Expect box, children fill the Remember box and then the Notice box of a puppet's strip from right to left, draw back-arrows, and leave out story events that are not where the expectation came from. |
+| **Source** | Teacher background: Core 2.2 Loop Structure |
+| **Before** | [Lesson 11 — Noticed Now Or Remembered](Lesson_11_Noticed_Now_Or_Remembered.md) |
+| **After** | [Lesson 13 — The Take-Away Test](Lesson_13_The_Take_Away_Test.md) |
+| **Student material** | [Printout](Printouts/Lesson_12_Printout.md) · [Homework](Homework/Lesson_12_Homework.md) |
+| **Materials** | Pip (hedgehog puppet), Tess (tortoise puppet), Mr Fennel (badger puppet); a toy toaster or a picture of one; three large empty strip boxes taped to the board (Notice yellow, Remember blue, Expect green); three large paper back-arrows (←); the picture cards for Pip, Tess and Mr Fennel (printout) |
+| **Timing** | Opening Problem 4 · Mini-Lesson 5 · Workshop 10 · Discussion 4 · Exit and Close 2 = 25 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Tracing means starting at the expectation and naming the remembered content behind it. The endpoint is a memory, not an event.
+In Quarter 1 the children built strips from left to right: first notice, then remember, then expect. Real stories rarely hand us the strip that way. Usually we meet the expectation first (a character says "The toast will pop!") and have to work out where it came from. **Trace** is the name for that: going backwards from an expectation to the remembering and noticing it came from.
 
-**Why students need it now.** This grade owns one idea: tracing an expectation backwards to the memory that produced it.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The method is fixed, so children can do it alone:
+1. Put the expectation in the Expect box (green).
+2. Ask "What did they remember that helps?" Put it in the Remember box (blue). Draw a back-arrow ← from Expect to Remember.
+3. Ask "What did they notice right then?" Put it in the Notice box (yellow). Draw a back-arrow ← from Remember to Notice.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that predicting means guessing on purpose. That belief is corrected here and nowhere else in the
-quarter.
+The misunderstanding this lesson exists to prevent: thinking that tracing means retelling the story from the beginning. A child who writes "Pip woke up" in the Notice box and "Pip got the bread out" in the Remember box has listed things that happened, but they are not where the expectation came from. A trace answers "where did this come from?", so it starts at the expectation and only picks up what leads to it.
 
-**Where it sits in the curve.** Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+The back-arrows are a classroom tool, not part of the manuscripts.
 
-**What depends on it.** Lesson 13 — Two Sources — opens by assuming this lesson's closing sentence is already held.
+Teacher background. Core 2.2 states the loop in order ("encode, retrieve, simulate, integrate, propagate, update, and reloop") and says that at each cycle "sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed" (Core 2.2). Tracing reads that order in reverse. The child's strip leaves out the intensity step; that is deliberate at this grade.
 
-## Teacher concept guide
+## Opening Problem (4 minutes)
 
-### Plain-language explanation
+Tape only the green Expect card to the board: Pip and a toaster with toast popping up. Pip says, "My toast will pop up!" The Notice and Remember boxes stay empty.
 
-Tracing means starting at the expectation and naming the remembered content behind it. The endpoint is a memory, not an event.
+Ask: "We know what Pip expects. We want to know where it came from. Which empty box should we fill first?"
 
-### How this is stated at this grade
+- "The first one, Notice." — "That's how we built strips last quarter, starting at the beginning. Today we're starting from the expectation and walking backwards. Which box is right next to Expect?"
+- "Remember." — Strong.
+- "Put 'Pip likes toast' in." — "Is that something he noticed or remembered that tells him it will pop?" (No: it is about what he likes.)
 
-Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+## Mini-Lesson (5 minutes)
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Right now as a combined state, carry forward, all notation.
+"Going backwards from an expectation to the remembering and noticing it came from is called **tracing**. When we trace, we start at Expect and walk left. Each step, we ask a question and draw an arrow pointing back."
 
-### Why the concept matters
+### Worked example
 
-The whole grade rests on tracing an expectation backwards to the memory that produced it. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Model it, touching each box:
 
-### Two concrete examples
+1. Expect (green, already there): "Pip expects his toast to pop up."
+2. Ask: "What does Pip remember that helps?" Place the blue card: "the toaster pops just after the ticking stops." Draw ← from Expect to Remember.
+3. Ask: "What did Pip notice right then?" Place the yellow card: "Pip hears the ticking stop." Draw ← from Remember to Notice.
 
-1. Expected the bus late, traced to remembering it was late yesterday.
-2. Expected the door stuck, traced to remembering it sticking before.
+Read it back, right to left: "Pip expects the toast to pop **because** he remembers it pops just after the ticking stops, **and** he hears the ticking stop." Answer: Remember = the toaster pops just after the ticking stops; Notice = the ticking stops.
 
-### One non-example
+### Non-example
 
-Tracing to it was raining, which is an event, not something remembered.
+Show a second strip made by a muddled helper: Notice "Pip woke up"; Remember "Pip got the bread out"; Expect "the toast will pop up". Ask: "These things happened in Pip's morning. Do they tell us why Pip thinks the toast will pop *now*?" No. Waking up and getting the bread out happen every morning, toast or no toast; they do not tell him the moment it pops. "This strip tells the story from the start. It is not a trace. A trace starts at the expectation and asks where it came from."
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+## Workshop (10 minutes)
 
-### What this activity is intended to show
+### Guided practice
 
-That expectations have traceable sources in memory.
+Tess on the swing. Tape the green card: "Tess expects the swing to swing back toward her." The printout shows the three story pictures in a jumble: (a) Tess sees the empty swing going up, away from her; (b) Tess remembers the swing always comes back down after it goes up; (c) Tess's red shoes.
 
-### What this activity does not establish
+Together: "Start at Expect. What does Tess remember that helps?" Children point to (b); place it in Remember; everyone draws ← on the printout. "What does Tess notice right then?" Children point to (a); place it in Notice; draw ←. "Which picture did we not use?" (c), Tess's red shoes: true, but it does not tell us why she expects the swing back.
 
-Whether memory is accurate.
+Frame for reading it back: "Tess expects ______ because she remembers ______ and she sees ______."
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+### Independent application
 
-### Scope boundary for this lesson
+Mr Fennel expects the door bell to ring. The printout strip has the Expect box filled and two empty boxes, plus three pictures to choose from: Pip's shadow on the glass of the shop door; a thought bubble of the bell ringing when someone opens the door; a tray of buns on the counter.
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Child does: fills Remember, then Notice (draws, pastes the picture, or says it for the adult to write), and draws two back-arrows.
 
-### Epistemic status reminder
+Expected answer: Remember = the bell rings when someone opens the door; Notice = Pip's shadow at the glass of the door; arrows pointing from Expect to Remember and from Remember to Notice. The tray of buns is left out.
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+## Discussion (4 minutes)
 
-### Framework doctrine versus teaching inference
+**Prompt 1.** "In Tess's story we did not use her red shoes. Why not? They were in the picture."
 
-| Statement | Status |
-|---|---|
-| Tracing means starting at the expectation and naming the remembered content behind it. | Framework-derived, appropriate at this grade |
-| That expectations have traceable sources in memory. | What this specific activity can show |
-| Whether memory is accurate. | Explicitly outside what this activity establishes |
+*Expected reasoning:* The shoes do not tell us why Tess expects the swing to come back. A trace only picks up what leads to the expectation.
 
-## What students should already know
+*Common wrong answer:* "We forgot them" or "They should go in Notice because she can see them."
 
-**Prerequisite.** The content of Lesson 11 — Finding The Source — specifically: students identify what a stated expectation came from.
+*Response:* "She can see her shoes, true. Ask our trace question: does seeing her red shoes tell her the swing will come back? If not, it stays out of the strip."
 
-**How it was taught.** Through the activity: six sourceless expectations, each given a plausible memory
+**Prompt 2.** "Why do we fill Remember before Notice when we trace?"
 
-**Quick check.** Ask for the closing sentence of Lesson 11. An adequate response carries the idea in any wording.
+*Expected reasoning:* Because we are walking backwards from Expect, and Remember is the next box back.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 11: six sourceless expectations, each given a plausible memory, in miniature, using one example only. Then ask for the sentence again.
+*Common wrong answer:* "Because remembering is more important."
 
-## Vocabulary and notation
+*Response:* "Both boxes matter the same. We go Remember first only because it is the next step back from Expect. Point to the arrows: they always walk left."
 
-### expect
+## Exit and Close (2 minutes)
 
-| | |
-|---|---|
-| **Teacher definition** | the proper word for a guess about what happens next. |
-| **Student wording** | The proper word for a guess about what happens next. |
-| **Correct example** | Expected the bus late, traced to remembering it was late yesterday. |
-| **Non-example** | Tracing to it was raining, which is an event, not something remembered. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the proper word for a guess about what happens next." |
+**Exit ticket** (adult reads; child points or says)
 
-### because
+1. "We are tracing. Which box do we fill first after Expect?" Point: Notice or Remember.
+2. "Pip expects his toast to pop. Which card is part of the trace?" Point: [the ticking stops] or [Pip woke up].
 
-| | |
-|---|---|
-| **Teacher definition** | the word that joins a guess to where it came from. |
-| **Student wording** | The word that joins a guess to where it came from. |
-| **Correct example** | Expected the bus late, traced to remembering it was late yesterday. |
-| **Non-example** | Tracing to it was raining, which is an event, not something remembered. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the word that joins a guess to where it came from." |
+**Answers**
 
+1. Remember (the next box back from Expect).
+2. The ticking stops.
 
-Do not introduce terminology from later grades. Right now as a combined state, carry forward, all notation.
+Closing sentence: "Tracing starts at the expectation and walks backwards." Tell the class the Q2 quiz is next, in its own short period, and that the adult will read every question aloud. After the quiz, Lesson 13 asks whether every card in a trace is really needed.
 
-## Materials and preparation
+## Support and extension
 
-**Teacher materials.** Notebooks; Chart paper; Index cards; A familiar picture book; An audio source.
+**Support.** Give the child physical cards and the three boxes on a table. Put the green card down for them. Hold the child's finger on the green card and slide it left one box as you ask "What does Mr Fennel remember?" Then slide again: "What does he see?" The arrows can be paper arrows placed rather than drawn.
 
-**Student materials.** One copy of `Printouts/Lesson_12_Printout.md` per student.
+**Extension.** Give the child a strip with only Notice filled: "Mr Fennel smells burning from the oven." Ask: what might he remember, and what might he expect? Then ask the child to check it backwards with arrows. (For example, Remember: "last time he smelt burning the buns were black"; Expect: "the buns will be burnt".) The child explains that building forwards and tracing backwards should land on the same strip.
 
-**Prior student data required.** Work produced in Lesson 11, kept in the student's folder.
+## Homework notes
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+Freya and the kettle (5 points). The sheet's story: Freya puts the kettle on the farm stove. She sees steam puffing out of the spout. She remembers that the kettle whistles after the steam puffs out. Freya expects a whistle. The strip shows the Expect box filled.
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_12_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "You can walk backwards from an expectation."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Draw a backwards arrow on the chart and name it tracing."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That expectations have traceable sources in memory.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Tracing means starting at the expectation and naming the remembered content behind it. You just saw that when draw a backwards arrow on the chart and name it tracing.
-> Last time we said: You can walk backwards from an expectation. This is the next part of that.
-> It matters because a guess is built, and I can say what it was built from"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** expect, because.
-
-**What students must not infer.** Whether memory is accurate.
-
-### 4. Worked example
-
-**The example.** Expected the bus late, traced to remembering it was late yesterday.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** Expected the bus late, traced to remembering it was late yesterday. — which demonstrates that expectations have traceable sources in memory.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Whether memory is accurate.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. Expected the door stuck, traced to remembering it sticking before. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Tracing to it was raining, which is an event, not something remembered. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Trace six of their own expectations from this week backwards.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That expectations have traceable sources in memory.
-- *Not licensed.* Whether memory is accurate.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That expectations have traceable sources in memory.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That expectations have traceable sources in memory.
-- *Not licensed.* Whether memory is accurate.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Tracing means starting at the expectation and naming the remembered content behind it`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Expecting runs all the time. Deciding to guess is one small piece.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Start at the expectation and walk back."
-
-**Why this sentence matters.** It is the opening question of Lesson 13, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Predicting means guessing on purpose"
-
-**What the student says or does.** Predicting means guessing on purpose — usually while otherwise engaging well.
-
-**Why it is understandable.** Everyday use of the word implies deliberate effort.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about an expectation they never chose. The chair. The door.
-
-**Say this.** "Expecting runs all the time. Deciding to guess is one small piece."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "'I just knew' is a complete answer"
-
-**What the student says or does.** 'I just knew' is a complete answer — usually while otherwise engaging well.
-
-**Why it is understandable.** The source is invisible, so the expectation feels self-generated.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Push once, every time: 'Knew from what?'
-
-**Say this.** "Everything you expect came from somewhere."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A wrong expectation was a bad one"
-
-**What the student says or does.** A wrong expectation was a bad one — usually while otherwise engaging well.
-
-**Why it is understandable.** Students carry the general school rule that wrong answers lose points.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show the mark scheme. Points are for the trace, not the outcome.
-
-**Say this.** "Being wrong costs you nothing. Leaving it blank costs you the points."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the sentence frame on a desk card. Allow drawing for either half.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the student to find an expectation whose source they cannot name.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Right now as a combined state, carry forward, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_12_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 11 — Finding The Source |
-| **Leads to** | Lesson 13 — Two Sources |
-
-**Transition in.** Lesson 11 established students identify what a stated expectation came from. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students formalise the backward trace. Lesson 13 assumes it and builds students find expectations with more than one source.
+- **Task 1 (2 points).** Remember box: "the kettle whistles after the steam puffs out" (2). A reasonable paraphrase ("it whistles when it steams") earns 2. "Freya likes tea" earns 0.
+- **Task 2 (2 points).** Notice box: "she sees steam puffing out of the spout" (2). "Freya put the kettle on" earns 1: it is in the story and came before, but it is the start of the story, not what tells her the whistle is coming now.
+- **Task 3 (1 point).** Two back-arrows pointing left: one from Expect back to Remember, one from Remember back to Notice. Only one arrow, or arrows pointing right, earns 0.

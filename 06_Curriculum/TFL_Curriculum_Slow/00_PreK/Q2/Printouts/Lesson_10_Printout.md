@@ -1,81 +1,67 @@
-# Lesson 10 Activity Sheet — The Wrong Ending
+# Lesson 10 Printout — The Surprise Page
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Use the "Pip's Puddle Walk" book from Lesson 9. Pages 5 and 6 stay clipped until Show.
+2. Cut out the card pairs below. Each pair is a thought-bubble card (the guess) and a what-happened card. The thought-bubble card is our classroom way of showing a puppet's guess.
+3. The surprise frame (a classroom convention): "___ thought ___, but ___." Any wording that names both the guess and what happened counts; pointing to each card and saying "but" counts.
 
-## Today's question
+## Opening problem
 
-The Wrong Ending?
+"Every page had a puddle. What did Pip guess for the next page?" Put the puddle picture on Pip's thought-bubble card.
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Next time I am going to tell it wrong on purpose.)
+A surprise is when what happens is not what the guess said. We say both parts: what the puppet guessed, and what happened.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Page 5: [Pip landing in a pile of brown leaves — CRUNCH].
+Thought-bubble card: [puddle]. What happened: [leaves].
+"Pip thought there would be a puddle, but there were leaves."
 
-## Our word today
+Non-example: page 4, thought-bubble card [puddle], page [puddle — SPLASH]. They match: no surprise, even though SPLASH is loud.
 
-**guess** — saying what you think happens next.
+## Practice
 
-Ask for one example. Draw it:
+Page 6: [a puddle with a paper flap over the middle]. Thought-bubble card: [plain water]. Under the flap: [a paper boat].
+"Pip thought there was just water, but there was a boat."
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## On your own
 
-## Do this together
+| Card pair | Thought-bubble card | What-happened card |
+|---|---|---|
+| Cardboard tube | [a ball, beside Pip] | [a cotton reel rolling out of a cardboard tube] |
+| Little House bed | [Pip asleep under a blanket, beside Dot] | [a blanket pulled back: a pile of socks] |
+| Doorbell | [a bell with "ding-dong" lines, beside Bumble] | [a bell with a cow face — "moo"] |
+| Rice shaker | [a shaker with rattle lines, beside Pip] | [an open, empty shaker; no lines] |
 
-Today in class: three more wrong endings: a song that stops, a counting skip, a phrase ending wrong.
+Pointing space: the child touches the thought-bubble card, then the what-happened card.
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. Bumble's spoon: thought-bubble [spoon in a drawer] — happened [crayon in the drawer].
+2. Dot's sock: thought-bubble [sock in a basket] — happened [sock in the basket]. Thumbs up (surprise) or down (no surprise).
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Drawing space (optional, after the lesson; one sheet per child)
 
-## Was it what you thought?
+The child may draw Pip's surprise on page 5: in the cloud, what Pip thought would be there; in the box, what was really there. The adult writes underneath the frame the child says (for example, "Pip thought a puddle, but it was leaves"). Nothing here is scored. The drawing is about Pip, never about the child's own surprises.
 
-Circle one:
+| What Pip thought (cloud) | What happened (box) |
+|---|---|
+| (drawing space) | (drawing space) |
 
-     YES  /  NO  /  NOT SURE
+Adult's note of the frame the child said: ______________________________
 
-**All three are fine.** Being wrong is the interesting part.
+## Adult notes
 
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Surprise is how we catch a guess."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 10 | Activity Sheet
+| Child | Card pair | Named the guess | Named what happened | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

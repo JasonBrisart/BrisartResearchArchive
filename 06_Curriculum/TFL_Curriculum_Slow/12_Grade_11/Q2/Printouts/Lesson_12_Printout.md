@@ -1,228 +1,104 @@
-# Lesson 12 Student Printout — The Discriminating Condition
+# Lesson 12 Printout — Four Rule Cards
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Four weather apps forecast rain for tomorrow. App 1: rain if the pressure is falling. App 2: rain if it rained today. App 3: rain if humidity is over 80%. App 4: rain if it is a weekday.
+Today: pressure falling, no rain today, humidity 85%, it is Tuesday.
+Which apps forecast rain? If it rains, which app has it shown to be better than the others?
 
----
+______________________________________________
 
-## Today's question
+## Key idea
 
-**The Discriminating Condition: students identify where the four accounts come apart?**
+**Rule-card model:** a classroom model that turns one account into explicit if–then rules so its output can be worked out round by round (Convention 8).
+**Discriminating condition:** a set of circumstances under which two accounts predict different results; a design must include it to tell them apart.
 
-## What I think before the lesson
+**The four rule cards** (Convention 8; classroom statements, not manuscript rules)
 
-Answer this **before** your teacher explains anything.
+| Card | Target prediction recurs next round if … | Side card |
+|---|---|---|
+| TFL | E ≥ 4 | never recurs because of E |
+| uncertainty-only | blur ≥ 5; E plays no role | never recurs |
+| arousal-only | E ≥ 4 | **both** target and side card recur if E ≥ 4; neither if E < 4 |
+| habit-based | target written in 3 or more earlier rounds; E and blur play no role | never recurs |
 
-My first answer to today's question:
+A round **separates** two accounts when their cards give different outputs (target or side) for it.
+Convention 3 (Lantern rounds only): 1-point round → E = 2; 5-point round → E = 7.
+The TFL card is a classroom model of the Core 4.1 persistence prediction, which is stated "while ambiguity is held constant". The Core does not say what happens when blur changes.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+R1: E = 7, blur 8, 0 earlier writes.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Fitting is not supporting. Distinguishing requires a design."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A condition satisfying all four criteria.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An honest statement that the design does not enter the cell.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim of entry without meeting all four criteria.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Identify the discriminating condition and state whether their design enters it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card | Rule applied | Target | Side |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| TFL | 7 ≥ 4 | Y | N |
+| uncertainty-only | 8 ≥ 5 | Y | N |
+| arousal-only | 7 ≥ 4 → both | Y | Y |
+| habit-based | 0 < 3 | N | N |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+R1 separates TFL from arousal-only (side card) and from habit-based (target). It does not separate TFL from uncertainty-only.
 
-____________________________________________________________
+Not valid: *In R5 the target recurred, exactly as the TFL card said, so R5 supports TFL.* (In R5 every card says the target recurs.)
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Input table**
 
-____________________________________________________________
+| Round | E | Blur | Earlier writes of the prediction |
+|---|---|---|---|
+| R1 | 7 | 8 | 0 |
+| R2 | 2 | 8 | 1 |
+| R3 | 7 | 2 | 0 |
+| R4 | 2 | 2 | 4 |
+| R5 | 7 | 8 | 4 |
+| R6 | 2 | 2 | 0 |
+| R7 | 7 | 2 | 5 |
+| R8 | 2 | 8 | 5 |
 
-### My work is complete when
+**Output grid** (write target/side, e.g. Y/N)
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Round | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| R1 | Y/N | Y/N | Y/Y | N/N |
+| R2 | | | | |
+| R3 | | | | |
+| R4 | | | | |
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+| Round | TFL | Uncertainty-only | Arousal-only | Habit-based |
+|---|---|---|---|---|
+| R5 | | | | |
+| R6 | | | | |
+| R7 | | | | |
+| R8 | | | | |
 
-____________________________________________________________
+**Separation grid** (tick where the round separates TFL from that rival)
 
-The strongest difference between our answers:
+| Round | from uncertainty-only | from arousal-only | from habit-based |
+|---|---|---|---|
+| R1 | | ✓ (side) | ✓ |
+| R2 | | | |
+| R3 | | | |
+| R4 | | | |
+| R5 | | | |
+| R6 | | | |
+| R7 | | | |
+| R8 | | | |
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Which round separates TFL from all three rivals? ______
+(b) Which round separates no pair at all? ______
+(c) Discriminating condition for TFL against each rival, in words:
+- vs uncertainty-only: ______________________________
+- vs arousal-only: ______________________________
+- vs habit-based: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Any design that never enters that cell is not adjudicating."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 12 | Student Printout
+Round X: E = 2, blur 9, 3 earlier writes.
+1. Outputs: TFL ____ · uncertainty-only ____ · arousal-only ____ · habit-based ____
+2. Which rivals does Round X separate from TFL? ______________

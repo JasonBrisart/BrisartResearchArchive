@@ -1,32 +1,16 @@
-# Lesson 17 Home Activity — Stuck In Your Head
+# Lesson 17 Home Play — The Boat Guess
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "Every surprise means a guess was there first."
+You need: a soft toy (the guesser), two toy boats or two floating cups of different colours, and a bath or a bowl of water.
 
-## 2. Do this together
+1. The soft toy guesses: "The red boat will float to me first!"
+2. Play three short turns (push the boats, swish the water, pour a little water). On each turn the grown-up makes the soft toy ask again: "Is my red boat coming?"
+3. Ask the child: "Is the toy's guess sticking or fading?" The child can show a closed fist (sticks) or wiggling fingers (fades).
+4. Play again, but this time the toy says its guess once and then talks about something else. Fist or wiggle now?
 
-Today in class: fold paper in half.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Some things stick and some go. Both happened to you."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guess. There is nothing to write down.

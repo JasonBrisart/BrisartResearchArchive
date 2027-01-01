@@ -1,600 +1,198 @@
 # Lesson 31 — Practice Final
-
 **Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Practice Final: students rehearse the final under conditions? |
-| **Core concept** | The practice final locates gaps while there is time to close them. |
-| **Student outcome** | Students rehearse the final under conditions. |
-| **Previous lesson** | Lesson 30 — Everything Named |
-| **Next lesson** | Lesson 32 — Final Assessment |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | fifteen minutes |
-| **Student printout** | `Printouts/Lesson_31_Printout.md` |
-| **Homework** | `Homework/Lesson_31_Homework.md` |
+| **Question** | Where are the gaps before the final? |
+| **By the end** | Students sit a 22-point practice paper in 17 minutes (about the final's pace of 0.8 minutes a point), mark two of its items against element tables in class (the other two at home), classify each lost point by the error behind it, and know how Lesson 32 will run, section by section. |
+| **Source** | All year: Core 2.1, 2.3, 2.4, 2.5 (Quarter 1); Core 2.1, 2.2, 3.4 (Quarter 2); Core 3.4, 4.1, 5.2 (Quarter 3); Core 4.6, 5.1, 5.2 (Quarter 4) |
+| **Before** | [Lesson 30 — Explaining To A Newcomer](Lesson_30_Explaining_To_A_Newcomer.md) |
+| **After** | [Lesson 32 — Final Assessment](Lesson_32_Final_Assessment.md) |
+| **Student material** | [Printout](Printouts/Lesson_31_Printout.md) (the practice paper and the error-analysis grid) · [Homework](Homework/Lesson_31_Homework.md) (includes the element tables for items 1 and 2) · the [Lesson 32 printout](Printouts/Lesson_32_Printout.md) (the final's cover sheet, handed out in Exit and Close) |
+| **Materials** | Printout; a timer the whole class can see; a pen of a second colour for marking; the element tables for items 3 and 4, ready to display; the list of reteaching routines (Student_Activities folder, Reteaching file) on the board; one Lesson 32 cover sheet per student |
+| **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** The practice final locates gaps while there is time to close them. Self-marking converts the score into a review list.
+Today's paper counts for nothing and is not recorded; its value lies in what each student does next. After the sitting, every lost point is traced to the *kind* of error behind it, and each kind has a routine that repairs it.
 
-**Why students need it now.** This grade owns one idea: the five declared variables and the temporal window.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The paper has four items on new invented cases (Morwen, keeper of the Harbourtown lighthouse; Pip and Dara in the bucket relay at the Harbourtown beach games): the five names, window arithmetic, the identifiability rule, and a five-column trace (which also carries E(t)'s role). It is sat in 17 minutes: 22 points at about 0.77 minutes a point, close to the final's 50 points in its 41 minutes of writing time (about 0.82). The final asks for more than this paper: most of its items combine two of these skills (a dispute between two maps settled by quotation, the Core 2.1 table tension argued, a stretch measured with the edge rule, a step order audited, a later report weighed inside a bounded conclusion), and it prints no answer frames. The practice paper rehearses the pace and the four skills those items are built from; the parts it leaves out are practised elsewhere today, so the paper fits its time: E(t)'s role in a one-sentence correction (homework task 3), the update-rate question (the Mini-Lesson sample item) and the bounded conclusion, label B (the Mini-Lesson's partly completed example and homework task 4). Items 3 and 4, which carry the most kinds of error, are marked in class in the Discussion; items 1 and 2, which are quick to mark, are marked at home with the element tables printed on the homework sheet.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that 100 to 300 ms is how long a thought lasts. That belief is corrected here and nowhere else in the
-quarter.
+Students classify each lost point with one of five error labels, printed on the grid:
 
-**Where it sits in the curve.** Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+| Label | Meaning | Typical sign |
+|---|---|---|
+| N (name) | wrong variable for an entry | Minfo(t) and Sim(t) swapped; belief prior given (t) |
+| E (E(t) role) | E(t) used as content or as an integration input | "so nervous that she expected…"; a feeling in F(t) |
+| C (convention) | a number used without its label, or a convention treated as a manuscript value | "windows are 200 ms" with no label; "the Core says" |
+| I (identifiability) | a vague entry passed, or an entry sharpened with detail or an expectation the account does not give as the character's own | "something will happen" accepted |
+| B (bound) | a conclusion that says more than the evidence | "proves", "shows how minds work" |
 
-**What depends on it.** Lesson 32 — Final Assessment — opens by assuming this lesson's closing sentence is already held.
+Each label maps to one or two reteaching routines (Student_Activities, Reteaching file): N → "Arrow card" or "House rules"; E → "Same cards, different dial"; C → "Find the sentence" or "Frames and scenes"; I → "What would count?" or "Highlighter proof"; B → "Claim ladder".
 
-## Teacher concept guide
+The last four minutes set up the final, so that Lesson 32 can give all 45 minutes to the paper: students read the cover sheet, the section times, the sample item and its non-example, and the rule for the item 7 model trace.
 
-### Plain-language explanation
+**The misunderstanding this lesson prevents.** "My score tells me what to revise." A mark of 17 out of 22 cannot tell anyone whether to practise labels, names or bounds; two students on 17 can need opposite routines.
 
-The practice final locates gaps while there is time to close them. Self-marking converts the score into a review list.
+## Opening Problem (6 minutes)
 
-### How this is stated at this grade
+Error analysis before the paper. Board (also on the printout):
 
-Formal vocabulary required. Claims stated with the correct term. A student may no longer say 'the expecting part' once notation is released.
+> Rory's answer to a practice item about Odo, who walks dogs on Harbourtown beach: "Odo's Sim(t) 'the spaniel will chase the ball into the sea' was active in windows 6–15. That is 9 windows. Because windows are 200 ms, that is 1.8 seconds. His excitement made him expect the chase."
+> The item was worth 4 points: run windows (1), count (1), seconds with the convention labelled (1), E(t)'s role (1). Rory scored 1.
+> Which points did he lose, and what label (N, E, C, I, B) goes with each?
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-The integration function, the persistence threshold, w1/w2/w3, theta.
+Expected, element by element:
+- run windows 6–15: kept (1 point);
+- count: lost. 15 − 6 + 1 = 10, not 9. This is an arithmetic slip (inclusive counting, Lesson 12), not one of the five labels;
+- seconds: lost. 9 × 0.2 = 1.8 s is the correct conversion of *his* count, so error carried forward would protect it, but "Because windows are 200 ms" has no convention label → C;
+- E(t)'s role: lost. "His excitement made him expect the chase" makes E(t) the source of the content → E.
 
-### Why the concept matters
+Likely answers: many students label the count error C ("it's about windows"). Response: a slip in counting is a slip; C is for a number that lacks its label or is treated as a manuscript value. Make the point that error carried forward protects the conversion step but not the missing label. Two labels (C and E) tell Rory exactly which routines to use.
 
-The whole grade rests on the five declared variables and the temporal window. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+## Mini-Lesson (10 minutes)
 
-### Two concrete examples
+Script: "Today you will sit a short paper for 17 minutes and then mark it with element tables. An element table breaks an item into the pieces that each earn a point; you tick or cross each piece, never the answer as a whole. Then, for every point you lost, write one label. Let me show you on a sample item that is not on your paper."
 
-1. A student identifying the gating constraint as their weak point.
-2. A student finding they confuse Minfo(t) and Sim(t) under pressure.
+### Worked example
 
-### One non-example
+Sample item (6 points, not on the paper): a swimmer has 3.0 seconds to touch and turn at the pool wall. (a) How many windows at 200 ms? (b) At 250 ms? (c) A Sim(t) is active in windows 4 to 11 inclusive (200 ms windows): how many windows and seconds? (d) State the update rate at 200 ms and say why it is a different quantity from (c). Anya's answer:
 
-Treating the practice score as the grade.
+> Anya: "(a) 3.0 ÷ 0.2 = 15 windows. (b) 3.0 ÷ 0.25 = 12 windows. (c) windows 4 to 11 = 8 windows = 1.6 s. (d) update rate is 5 per second. It is different because it is how often the windows happen, not how long the expectation lasts."
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+| Element | Points | Anya |
+|---|---|---|
+| 15 windows at 200 ms | 1 | 1 |
+| 12 windows at 250 ms | 1 | 1 |
+| both window lengths labelled as classroom conventions | 1 | 0 (no label anywhere) |
+| run counted inclusively: 11 − 4 + 1 = 8 windows | 1 | 1 |
+| 8 × 0.2 = 1.6 s | 1 | 1 |
+| update rate 5 per second, and why it differs from content duration | 1 | 1 |
 
-### What this activity is intended to show
+Anya: 5/6, one point lost, label C. Routine: "Find the sentence". Her reasoning was sound; the lost point is a habit, and the routine targets the habit.
 
-Where each student is weakest.
+### Non-example
 
-### What this activity does not establish
+Rory marks Anya's sample like this: "She got the right numbers so 6/6." He skipped the element table. The labelling element is a separate point: an unlabelled 200 ms is the year's most frequent error, and the final marks it separately. Self-marking by "it looks right" hides exactly the habits the practice final exists to find.
 
-The final grade.
+**Partly completed (printout, last two minutes of the Mini-Lesson).** Rory's answer to a sample bounded-conclusion item about Morwen's trace, in which her Sim(t) is active for windows 3–8: "Morwen's trace probably shows her simulation lasted about 1.2 seconds, which suggests TFL explains how lighthouse keepers think." Students finish the marking. Answer: run of 6 windows not stated (0); 1.2 s given without saying it follows from the 200 ms classroom convention (0, label C); nothing about what the trace cannot show about a real person (0, label B); "suggests TFL explains" softens the overclaim instead of removing it (0, label B); no section (0, label B). Score 0/5; labels C and B; routines "Find the sentence" and "Claim ladder".
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+## Workshop (18 minutes)
 
-### Scope boundary for this lesson
+### Guided practice
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+First minute, together: read the time plan printed at the top of the paper aloud (item 1: 2 min · item 2: 4 min · item 3: 5 min · item 4: 6 min = 17 minutes). Point out the two places students lose time: copying narration into trace cells word for word (use short phrases) and rewriting a whole entry when only part must change. Answer questions about instructions only; give no content hints.
 
-### Epistemic status reminder
+### Independent application
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+17 minutes: students sit the paper alone, silently. Call out time at each item boundary (minutes 2, 6 and 11 of the sitting). Students who finish early check every number for its label and every Sim(t) against the identifiability rule.
 
-### Framework doctrine versus teaching inference
+The practice paper, as printed on the printout, with its answers and element tables:
 
-| Statement | Status |
+**Item 1 (4 points). Morwen, the lighthouse keeper.** On a stormy night Morwen sees a light low on the horizon. Label each entry Input(t), Minfo(t), Sim(t) or F(t): (i) "a light blinking low on the horizon to the north-east"; (ii) "the supply boat came in from the north-east last Thursday"; (iii) "the light will turn toward the harbour mouth within a minute"; (iv) "light to the north-east, supply-boat route, turning soon: switch on the harbour beacon".
+
+| Element | Points |
 |---|---|
-| The practice final locates gaps while there is time to close them. | Framework-derived, appropriate at this grade |
-| Where each student is weakest. | What this specific activity can show |
-| The final grade. | Explicitly outside what this activity establishes |
+| (i) Input(t) | 1 |
+| (ii) Minfo(t) | 1 |
+| (iii) Sim(t) | 1 |
+| (iv) F(t) | 1 |
 
-## What students should already know
+Entry (iv) passes the F test: it holds the input (the light to the north-east), the memory (the supply-boat route) and the expectation (turning soon). Label for errors: N. (Marked at home.)
 
-**Prerequisite.** The content of Lesson 30 — Everything Named — specifically: students produce and defend a fully notated trace.
+**Item 2 (5 points). The bucket relay.** Pip and Dara have 4.0 seconds in the changeover box. (a) How many windows at 200 ms? (b) At 250 ms? The paper tells students to label both window lengths and that the label is a marked element, as the final does. (c) Dara's Sim(t) "the bucket will reach my hands before the end of the box" is active in windows 7 to 15 inclusive (200 ms windows). How many windows, and how many seconds?
 
-**How it was taught.** Through the activity: a four-row trace, audited, repaired, with one row explained aloud
-
-**Quick check.** Ask for the closing sentence of Lesson 30. An adequate response carries the idea in any wording.
-
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 30: a four-row trace, audited, repaired, with one row explained aloud, in miniature, using one example only. Then ask for the sentence again.
-
-## Vocabulary and notation
-
-### Input(t)
-
-| | |
+| Element | Points |
 |---|---|
-| **Teacher definition** | sensory evidence available in the current window. |
-| **Student wording** | Sensory evidence available in the current window. |
-| **Correct example** | A student identifying the gating constraint as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for sensory evidence available in the current window." |
+| 20 windows at 200 ms | 1 |
+| 16 windows at 250 ms | 1 |
+| both window lengths labelled as classroom conventions | 1 |
+| run counted inclusively: 15 − 7 + 1 = 9 windows | 1 |
+| 9 × 0.2 = 1.8 s (error carried forward from the count) | 1 |
 
-### Minfo(t)
+Answers: 4.0 ÷ 0.2 = 20; 4.0 ÷ 0.25 = 16; 9 windows, 1.8 s. Labels: C for a missing label; arithmetic slips are slips; giving the 4.0 s in the box as the length of Dara's simulation is C (the Lesson 12 distinction between update rate and content duration; routine "Frames and scenes"). (Marked at home.)
 
-| | |
+**Item 3 (6 points). Morwen's log.** Her own note for the evening (no line is copied from anyone else): "Wind backing to the north. Supply boat due at the jetty at 9 pm. North light's bulb flickered twice this evening; I expect it to fail before morning, like the last two that flickered." Her log has three Sim(t) entries: (A) "the supply boat will reach the jetty by 9 pm"; (B) "something will go wrong with the north light"; (C) "the night will be interesting". (a) Pass or fail each using the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement). (b) Sharpen the failing entry that the note supports, using only the note. (c) What do you write for the other failing entry? The sharpening rule and its "same topic" definition from Lesson 18 are printed under the item.
+
+| Element | Points |
 |---|---|
-| **Teacher definition** | retrieved memory content active in the window. |
-| **Student wording** | Retrieved memory content active in the window. |
-| **Correct example** | A student identifying the gating constraint as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for retrieved memory content active in the window." |
+| A pass | 1 |
+| B fail | 1 |
+| C fail | 1 |
+| (b) B sharpened to Morwen's own stated expectation, from the note only: "the north light's bulb will fail before morning" | 2 |
+| (c) C becomes "not given": "the night" is only a stretch of time, and the note gives no expectation of hers about what would make the night interesting (the bulb and the boat are events in the night, not what C is about) | 1 |
 
-### Sim(t)
+B is on the same topic as the bulb line under Lesson 18's definition: B is about a thing, the north light, and the note gives Morwen's own expectation about exactly that thing. Marking a sharpened entry (Lesson 18; the same ruling in every key and rubric this year): for (b), give 1 of 2 if the sharpened entry is checkable but adds a detail not in the note (e.g. "before midnight") or leaves out one the note gives; give 0 if the rewrite still fails the identifiability rule (e.g. "the north light will play up badly tonight"). The printed rule says so. Labels: I.
 
-| | |
+**Item 4 (7 points). Build a trace.** Narration: "Dara has long held that Pip always lets go of the bucket early. Window 1: Pip is 5 m away, arms pumping, the bucket swinging. Dara remembers that in practice Pip handed over just inside the box. Dara expects the bucket to reach her hands just inside the box. She feels a little tense. She starts to jog. Window 2: Pip's arms swing forward, the bucket held out. Dara expects the bucket to reach her hands just inside the box. Her tension rises to a moderate level. She reaches back." Build a two-window five-column trace.
+
+Answer:
+
+Belief prior: Pip always lets go of the bucket early.
+
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | Pip 5 m away, arms pumping, bucket swinging | in practice Pip handed over just inside the box | the bucket will reach my hands just inside the box | Pip 5 m away with the bucket swinging, handed over just inside in practice, bucket just inside the box: start to jog | low |
+| 2 | Pip's arms swing forward, bucket held out | not given | the bucket will reach my hands just inside the box | arms swinging forward, bucket held out, reaching my hands just inside the box: reach back | medium |
+
+| Element | Points |
 |---|---|
-| **Teacher definition** | the predictive simulation; the specific expected outcome. |
-| **Student wording** | The predictive simulation; the specific expected outcome. |
-| **Correct example** | A student identifying the gating constraint as their weak point. |
-| **Non-example** | Treating the practice score as the grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the predictive simulation; the specific expected outcome." |
+| belief prior written once above the table, no (t) | 1 |
+| Input(t) correct in both windows | 1 |
+| Minfo(1) correct and Minfo(2) "not given" | 1 |
+| Sim(t) correct in both windows | 1 |
+| F(t) combines Input(t), Minfo(t) and Sim(t) in window 1, and Input(t) and Sim(t) in window 2 (Minfo(2) not given); F(1) draws its memory from Minfo(1), not from the belief prior ("early let-go" in F(1) is belief-prior content and loses this element) | 1 |
+| F(t) in window 2 contains no feeling, and no F(t) or Sim(t) cell gives a feeling as a reason | 1 |
+| E(t) levels taken from the narration's words: "a little tense" → low; "a moderate level" → medium | 1 |
 
+Labels: N (wrong column, belief prior as a column), E (a feeling in F(t) or Sim(t), or an E(t) level not read from the narration's words).
 
-Do not introduce terminology from later grades. The integration function, the persistence threshold, w1/w2/w3, theta.
+## Discussion (7 minutes)
 
-## Materials and preparation
+First 4 minutes: display the element tables for items 3 and 4. In the second colour, students mark those two items and put a label beside each point they lost, on the error-analysis grid. Then two prompts (3 minutes):
 
-**Teacher materials.** Notebooks; Chart paper; A timer with a second hand; Printed five-column templates; Index cards.
+1. "In item 3, is 'the north light's bulb will fail before midnight' an acceptable sharpening?"
+   *Expected reasoning:* It is checkable, but "before midnight" is not in the note: Morwen wrote "before morning". It earns 1 of 2: sharpening stops where the character's own words stop.
+   *Common wrong answer:* "Yes: midnight is before morning, so it is even sharper."
+   *Response:* "Sharper than the note is not what we want. Whose expectation would 'midnight' be? Put your finger on it in the note. If you cannot, it comes out." Label I; routine "Highlighter proof".
+2. "In item 4, a student put 'Pip always lets go of the bucket early' in the Minfo(t) column of window 1. Which label, and why?"
+   *Expected reasoning:* N: it is a steady view held across many handovers, so it is the belief prior and goes once above the table. The practice memory ("in practice Pip handed over just inside the box") is the Minfo(t).
+   *Common wrong answer:* "It's fine in Minfo(t), because it's something Dara knows from before."
+   *Response:* "Both are from before. Which one is a single remembered event, and which one is a view she has 'long held' that shapes every handover?" Then point to Core 2.1's table row for the belief prior, "Cross-cycle constraint, not a momentary variable". Routine "House rules".
 
-**Student materials.** One copy of `Printouts/Lesson_31_Printout.md` per student.
+Items 1 and 2 are marked at home with the element tables printed on the homework sheet.
 
-**Prior student data required.** Work produced in Lesson 30, kept in the student's folder.
+## Exit and Close (4 minutes)
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+**Setting up the final (3 minutes).** Give each student the Lesson 32 printout, the final's cover sheet, and go through it aloud together:
+- the section times (A 6 · B 10 · C 18 · D 7 minutes, then 4 minutes of checking and collection) and the rule: "When I call the end of a section, turn to the next section even if you have not finished; you may come back in the last four minutes";
+- the answer sheets: the paper prints cases, tables and rules but no answer lines, so answers go on the answer sheets;
+- the item 7 rule: "For item 7 you will be handed a separate model trace. Use that trace, not your own item 5";
+- the two checks before handing in (every convention labelled; no feeling given as a reason in Sim(t) or F(t));
+- the sample item and its non-example. Ask: "The non-example gets the numbers right and still loses a point. Which error label is that?" (C: it treats 200 ms as a TFL value instead of a classroom convention, as the reason printed under it says.)
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+Collect the cover sheets with names on them; place them on desks before Lesson 32 so the paper can start at minute 0.
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+**Exit ticket** (1 minute, on the printout)
+1. A Sim(t) is active in windows 10 to 14 inclusive, with 200 ms windows. How many windows, and how many seconds?
+2. In the final, which trace do you use for item 7?
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+**Answers**
+1. 14 − 10 + 1 = 5 windows; 5 × 0.2 = 1.0 s under the 200 ms classroom convention (not a manuscript value). The label is part of the answer.
+2. The separately printed model trace, not your own answer to item 5.
 
-## Student printout
+Close: "Tomorrow the paper starts the moment you sit down; everything you need to know about how it runs, you know now. Tonight: mark items 1 and 2, finish the grid, and start the homework with the task for your most frequent label."
 
-**File.** `Printouts/Lesson_31_Printout.md`
+## Support and extension
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+- **Support.** Any student who will have extra time, a reader or a scribe in the final has the same arrangement today, so the rehearsal matches the real sitting; with 25% extra time the paper takes about 21 minutes, so they finish marking items 3 and 4 at home with items 1 and 2. A student who freezes may start with item 4, the trace, the format practised most this quarter.
+- **Extension.** Students with full marks on items 3 and 4 write a new 4-point item for one element they lost on items 1–2 (or, if they lost none, for the bounded-conclusion label), with its element table, on a fresh invented case. The item must be answerable from the year's lessons and must not repeat a case from the paper.
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+## Homework notes
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
+The homework starts with about 5 minutes of marking: students mark items 1 and 2 of the practice paper with the element tables printed on the homework sheet, label each lost point and complete the error-analysis grid. This marking is not scored and nothing from the practice paper is recorded. Then Noor, keeper of the Harbourtown swing bridge, in four short tasks, one for each group of labels; each student begins with the task that matches their most frequent label.
 
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next year: persistence and being right are completely different things."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: same as the real one."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Where each student is weakest.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "The practice final locates gaps while there is time to close them. You just saw that when say: same as the real one.
-> Last time we said: Next year: persistence and being right are completely different things. This is the next part of that.
-> It matters because the parts have proper names, and the system updates several times a second"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** Input(t), Minfo(t), Sim(t).
-
-**What students must not infer.** The final grade.
-
-### 4. Worked example
-
-**The example.** A student identifying the gating constraint as their weak point.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student identifying the gating constraint as their weak point. — which demonstrates where each student is weakest.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** The final grade.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student finding they confuse Minfo(t) and Sim(t) under pressure. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Treating the practice score as the grade. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A full practice final, self-marked.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Where each student is weakest.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Where each student is weakest.
-- *Not licensed.* The final grade.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `The practice final locates gaps while there is time to close them`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: That is how often the system updates, not how long an idea lasts.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Now you know what to review."
-
-**Why this sentence matters.** It is the opening question of Lesson 32, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "100 to 300 ms is how long a thought lasts"
-
-**What the student says or does.** 100 to 300 ms is how long a thought lasts — usually while otherwise engaging well.
-
-**Why it is understandable.** Conflating the update cycle with the duration of content.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Compare with frame rate. A film updates many times a second.
-
-**Say this.** "That is how often the system updates, not how long an idea lasts."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Emotion makes the prediction"
-
-**What the student says or does.** Emotion makes the prediction — usually while otherwise engaging well.
-
-**Why it is understandable.** Students assume the strongest-feeling element is the driver.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** State the constraint early and repeat it every session.
-
-**Say this.** "It decides whether the prediction survives, not what it is."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A feeling counts as a simulation"
-
-**What the student says or does.** A feeling counts as a simulation — usually while otherwise engaging well.
-
-**Why it is understandable.** 'I had a bad feeling' sounds like a prediction.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Apply the identifiability test.
-
-**Say this.** "If you cannot say what you expected, this model does not cover it."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide a desk card with the five variables and their plain equivalents.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask them to estimate how many windows a lesson contains.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: The integration function, the persistence threshold, w1/w2/w3, theta.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_31_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 30 — Everything Named |
-| **Leads to** | Lesson 32 — Final Assessment |
-
-**Transition in.** Lesson 30 established students produce and defend a fully notated trace. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students rehearse the final under conditions. Lesson 32 assumes it and builds students demonstrate the year's outcomes.
+1. *(2 points)* The bridge takes 11 seconds to swing open: 11 ÷ 0.2 = 55 windows at 200 ms; 11 ÷ 0.25 = 44 windows at 250 ms. 1 point for both numbers correct; 1 point for labelling both as classroom conventions.
+2. *(1 point)* "Something will be off with the bridge today" fails the identifiability rule; "the bridge will stick before it is fully open" passes. 1 point for both decisions correct.
+3. *(1 point)* "Noor's alarm went into F(t)" corrected: E(t) is not part of F(t) (Core 2.5); it affects whether Sim(t) carries into the next window.
+4. *(1 point)* Bounded rewrite of "Noor's trace shows bridge keepers think in 200 ms steps": the trace of this invented case uses 200 ms windows as a classroom convention; it shows nothing about how any real person thinks or how long their cycles are.

@@ -1,32 +1,16 @@
-# Lesson 29 Home Activity — The Circle At Home
+# Lesson 29 Home Play — Hide The Spoon
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 4** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Not scored. Nothing to return.
 
-## 1. Remember together
+## One play idea for a family
 
-Ask: "What did we say at the end last time?" The answer was: "The arrow goes back to where it started."
+You need: a soft toy (the guesser), a wooden spoon, and a few pasta shells or buttons.
 
-## 2. Do this together
+1. The grown-up hides the spoon. The soft toy guesses: "It's under the cushion!" Look together: not there.
+2. Make the toy keep the same guess: "It must be under the cushion!" Each time the toy goes round with the same guess, the child puts down one pasta shell.
+3. After two or three goes, the grown-up gives a clue: "Try the bookshelf." The toy changes its guess, and they find the spoon.
+4. Count the shells together: "How many times did the toy keep its guess? What made it change?"
 
-Today in class: each child names one home example of guess, find out, guess again.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "It is running at home too. It does not stop when you leave."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+The game is only about the soft toy's guesses. There is nothing to write down.

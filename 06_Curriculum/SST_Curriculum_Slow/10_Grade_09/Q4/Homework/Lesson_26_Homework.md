@@ -1,37 +1,21 @@
-# Lesson 26 Homework: Carrying a Revised Expectation Forward - Explain
+# Lesson 26 Homework — The Bell Tower Record
+**Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 4 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Invented case. Linnet is the new ringing master at St Aldric's bell tower. After each practice the tower captain codes the band's response to Linnet's calls on the feedback scale −3 to +3. Use f(S) = S, α = 0.5, and the congruent-run rule (three or more consecutive steps with |ε_t| ≤ 0.5). All of these are classroom conventions, not manuscript values.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Compute, then look for a run (2 points)
 
-## 1. Recall *(1 point)*
+S_1 = 2. The captain codes F = 1, 1, 1, 1 for practices 1–4. Complete a table with columns t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1} · |ε_t| ≤ 0.5?, then state any congruent run.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — A second record (1 point)
 
-## 2. The task *(2 points)*
+A later block of five practices has ε = 0.5, 1, 0.5, −0.5, 0.75. Is there a congruent run? Show the yes/no row.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+## Task 3 — Repair a claim (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The tower newsletter prints this line: ‘Linnet is synchronized: her last three errors were 0.25, 0 and −0.25.’
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+(a) What does this record show, under our convention?
+(b) What can it not show, and which section of SST makes that so?

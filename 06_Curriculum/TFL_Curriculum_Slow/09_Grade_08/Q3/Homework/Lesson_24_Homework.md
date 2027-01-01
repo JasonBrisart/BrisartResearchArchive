@@ -1,79 +1,51 @@
-# Lesson 24 Homework — The Assumption Review
+# Lesson 24 Homework — The Audited Claim
+**Grade 8** · Contradiction and Limits · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 3**
-**Follows:** Lesson 24 — The Assumption Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Ambrose Tey is the groundsman at the invented Eastfield Rugby Club. It is the morning of Saturday's match. Sim A: ‘the pitch will flood before kick-off’.
 
-Name: ______________________   Date set: ________   Due: ________
+Windows are numbered 1, 2, 3 … with no length; E(t) is coded from 0 (no affective intensity) to 10 (very high); the manuscripts give no scale. (Classroom conventions, not manuscript values.)
 
----
+| Window | Input(t) | Sim(t) | Match | E(t) (persistence only) |
+|---|---|---|---|---|
+| 1 | rain drums on the clubhouse roof | A | unclear | 3 |
+| 2 | the radio forecast: ‘showers clearing by noon’ | A | contradicts | 4 |
+| 3 | a puddle forms by the try line | A | unclear | 4 |
+| 4 | Ambrose answers the clubhouse phone: a delivery of corner flags | — | — | 2 |
+| 5 | the rain stops; patches of blue sky | A | contradicts | 5 |
+| 6 | water stands in the dip near the halfway line | A | unclear | 6 |
+| 7 | the referee arrives and walks the pitch | A | unclear | 6 |
 
-## 1. Recall *(1 point)*
+*Notes.* Ambrose filled in Input(t), Sim(t) and Match as he went and numbered windows 1–7 on one sheet. One volunteer coded all the E(t) values that evening, using a printed word list.
 
-Write the sentence Lesson 24 ended on, from memory:
+**Regime rule card** (classroom convention, not a manuscript value; Core 3.1 names the regimes but gives no numbers). First window marked "contradicts"; at least 4 windows must follow it. After-count = windows after it with A active. After-count 3 or more → **escalation** if E(t) in the last window minus E(t) in the first contradiction window is 2 or more **and** a later window is marked "contradicts"; otherwise **sustained recurrence**.
 
-> "Next time: what this model refuses to explain."
+**Claim:** ‘Under the regime rule card, Ambrose's record shows escalation.’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+**Two-column ranking:** how much of the claim needs it (all / part / little); reason to doubt it (high / some / low, with the reason). Weakest = needed by all, with the highest doubt.
 
-____________________________________________________________
+## Task 1 — Evidence (1 point)
 
-____________________________________________________________
+Give the evidence with window numbers: the first contradiction, the after-count (which windows), the rise, and the later contradiction.
 
-## 2. The task *(2 points)*
+______________________________________________
 
-Review with six claims audited for hidden assumptions.
+## Task 2 — Assumptions (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Write two assumptions the claim needs, each with its two-column marks. Mark the weakest and give the reason it is the weakest. (Hint: would the label be the same with a cut-off of 3?)
 
-**Your teacher is looking for:** the class finds at least four hidden assumptions
+______________________________________________
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+## Task 3 — Limits and bounded conclusion (2 points)
 
-____________________________________________________________
+(a) Two things this record cannot show:
 
-____________________________________________________________
+______________________________________________
 
-## 3. Explain it *(1 point)*
+(b) A bounded conclusion that names the conventions used and uses this Core sentence correctly, with its section:
+- "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself." (Core 4.6)
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **What The Model Refuses**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

@@ -1,214 +1,93 @@
-# Lesson 25 Student Printout — When The Moment Was Wrong
+# Lesson 25 Printout — When The Expectation Was Wrong
+**Grade 3** · Right Now · **Quarter 4** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Thursday, 8:15. Priya waits at the Oak Street stop. A bus turns the corner, too far away to read its number. "The 7 comes at 8:15," she remembers. She takes her bus pass out of her pocket. "My bus — step up," she thinks.
 
----
-
-## Today's question
-
-**When The Moment Was Wrong: students reconstruct a moment whose expectation failed?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what happens to a moment when the next one starts."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The noticing changed; the remembering did not.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student notices their memory could not have changed that fast.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that all three parts changed in half a second.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Both moments reconstructed in full; identify which part changed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Card 1 | Priya | Support | Grade |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Priya, a Thursday, 8:15, at the Oak Street stop, when a bus turns the corner | "Thursday, 8:15." | — |
+| 2 Noticed | a bus turning the corner, too far away to read its number | "A bus turns the corner, too far away to read its number." | strong |
+| 3 Remembered | the number 7 comes at 8:15 | "'The 7 comes at 8:15,' she remembers." | strong |
+| 4 Expected | it is the red number 7 | "She takes her bus pass out of her pocket." | weak |
+| 5 Right now | "My bus — step up." | "'My bus — step up,' she thinks." | strong |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+The bus comes closer. It is green. The sign on the front says **9 Station**.
 
-____________________________________________________________
+Was Priya's moment card wrong? ______________________________________________
 
-____________________________________________________________
+## Key idea
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+A moment card is a record of **one instant**. If the character's expectation does not match what happens next:
 
-____________________________________________________________
+- put a red dot on the **one line that did not match** what happened;
+- give the dot the **grade of that line's support**: ● strong or ● weak. A mismatch is only as sure as the support for its line;
+- if two accounts disagree about what happened, the dot waits: ● ? — look for a settling clue;
+- leave card 1 as it was — it is still a true record of that instant;
+- start **card 2** for the next instant, with its own support column. Its noticed line starts with what is noticed now. If the story does not tell a line of card 2, write **?**.
 
-### My work is complete when
+## Worked example
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Priya puts her pass back in her pocket and stays on the pavement. "Not mine — wait," she thinks.
 
-## Compare with a partner
+| Card 2 | Priya | Support | Grade |
+|---|---|---|---|
+| 1 Who and when | Priya, the same Thursday, a moment later, when the bus pulls in | "The bus comes closer." | — |
+| 2 Noticed | a green bus with "9 Station" on the front | "It is green. The sign on the front says 9 Station." | strong |
+| 3 Remembered | the number 7 comes at 8:15 | said a moment before | weak |
+| 4 Expected | the number 7 will come next | "stays on the pavement" | weak |
+| 5 Right now | "Not mine — wait." | "'Not mine — wait,' she thinks." | strong |
 
-My partner's idea:
+Card 1: lines 2 and 3 still match ✓. Line 4 did not match ● weak (its support is only a hint).
 
-____________________________________________________________
+**Not like this:** rubbing out card 1 and writing "noticed: a green number 9" on it. At 8:15 the bus was too far away to read, so that line would have no support. The green 9 belongs on card 2.
 
-The strongest difference between our answers:
+## Practice
 
-____________________________________________________________
+Kenji is Mr Okafor's new helper at Crumb & Co. on Mill Lane. On Friday at 6:50, before the shop opens, he hears a knock at the back door. He knows the flour delivery comes to the back door on Fridays. He expects the van driver with the flour sacks. "Flour's here — prop the door open," he thinks. He opens the door. It is Mr Okafor, holding up an empty key ring. "Forgot my key," says Mr Okafor.
 
-One question we still have:
+**Card 1.** Fill each line, its support and its grade. Put a red dot ● on the line that did not match, and grade the dot.
 
-____________________________________________________________
+| Card 1 | Kenji's line | Support | Grade |
+|---|---|---|---|
+| 1 Who and when | | | — |
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 4 Expected | | | |
+| 5 Right now | | | |
 
-## What my work showed
+**Card 2.** Kenji, Friday, a moment later, when he opens the back door. Write **?** on any line the story does not tell.
 
-My evidence showed:
+| Card 2 | Kenji's line | Support | Grade |
+|---|---|---|---|
+| 2 Noticed | Kenji now sees ___ | | |
+| 3 Remembered | Kenji brings back ___ | | |
+| 4 Expected | Kenji now expects ___ | | |
+| 5 Right now | (one combined thing) | | |
 
-____________________________________________________________
+Forward check for card 2: ______________________________
 
-The pattern I found was:
+## On your own
 
-____________________________________________________________
+Lily is in her garden on Sunday at 3:00. Her friend Rafi said he would come round at 3:00. She hears the garden gate click. She expects Rafi to walk in. "Rafi's here — get the ball!" she thinks. She looks up. The gate is swinging open in the wind and nobody is there. Her dog Biscuit, who got out through the gate last month, is trotting towards it.
 
-One result that did not fit was:
+| | Card 1 | Support and grade | Card 2 | Support and grade |
+|---|---|---|---|---|
+| 1 Who and when | | — | | — |
+| 2 Noticed | | | | |
+| 3 Remembered | | | | |
+| 4 Expected | | | | |
+| 5 Right now | | | | |
 
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Put a red dot on the line of card 1 that did not match, and grade the dot. Which of lines 2, 3 and 4 still match? ______________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Mei is playing chess with Dev at Brookfield chess club. Her card 1: noticed Dev's hand moving towards his knight; remembered Dev moves his knight when it is in danger; expected Dev will move his knight; right now "He's saving his knight — my bishop can go." Then Dev picks up his queen instead.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "One part changed and the whole moment changed with it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 25 | Student Printout
+1. Which line of Mei's card 1 did not match what happened? ______________
+2. Write the noticed line of Mei's next card. ______________________________
+3. The only support for Mei's line 4 is "Mei moves her hand to her bishop." Grade it, and say how sure the mismatch is. ______________

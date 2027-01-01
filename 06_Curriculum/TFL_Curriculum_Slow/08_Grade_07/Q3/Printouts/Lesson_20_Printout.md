@@ -1,214 +1,83 @@
-# Lesson 20 Student Printout — Persistence Is Mechanical
+# Lesson 20 Printout — A Rate Is Not A Verdict
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Q21** (Otto) — Sim(t): 'the 16:40 ferry will leave the island pontoon at 16:40'. Event type: timetabled. Run: 6 windows. Prospective. Added to the Quayside collection after the 20 cards were counted.
+> Outcome record: ______________________________ (fill in when it is revealed)
 
----
+What we know from Lesson 19 (the 20 counted Quayside cards):
 
-## Today's question
+| | Accurate / cards | Row rate |
+|---|---|---|
+| Long-running | 9 / 10 | 90% |
+| Short-lived | 3 / 10 | 30% |
 
-**Persistence Is Mechanical: students keep persistence low-stakes and non-clinical?**
+| | Timetabled: accurate / cards | Other: accurate / cards |
+|---|---|---|
+| Long-running | 8 / 8 | 1 / 2 |
+| Short-lived | 3 / 3 | 0 / 7 |
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
+Was Q21 accurate? What did you use to decide?
 
 ____________________________________________________________
 
-## Words I need today
+## Key idea
 
-**theta_persistence** — the persistence threshold required for carry-over.
+- A **pattern claim** is a claim about how often something happens across many episodes.
+- A **case claim** is a claim about one episode.
+- A pattern claim is supported when the counts show it and it names the records that were counted. A table of counts cannot support a claim that something *makes* simulations accurate.
+- A case claim is supported only by that episode's own record (its outcome record for accuracy; its card for its run).
 
-My own example: ____________________________________________________________
+Accuracy rule (classroom convention, not a manuscript value): Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. Cannot be judged: the entry fails the identifiability rule, or there is no outcome record.
 
-**accuracy** — whether Sim(t) matched what actually happened.
+Cut-off (classroom convention, not a manuscript value): Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer.
 
-My own example: ____________________________________________________________
+## Worked example
 
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Reporting the awkward case is the job."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A persistent expectation about a football result.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A persistent expectation about tomorrow's timetable.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A persistent worry about a family situation.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rewrite four persistence examples so every one is mechanical and low-stakes.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Statement | Pattern or case? | Supported? | What decides it |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| S1. *In the Quayside Deck, 9 of 10 long-running cards were accurate.* | pattern | yes | The four-box table: long row 9 of 10. |
+| S2. *Q21 was accurate.* | case | not yet | Only Q21's outcome record. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Partly completed.** *This is a ______ claim because it is about ______. It is ______ by ______.*
 
-____________________________________________________________
+| Statement | Pattern or case? | Supported? | What decides it |
+|---|---|---|---|
+| S5. *In the Quayside Deck, all 11 timetabled cards were accurate.* | | | |
+| S6. *Q10 was inaccurate.* (Q10's outcome record: the queens stayed on until move 31; its Sim(t) said 'his opponent will trade queens before move 20'.) | case | | |
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Cut out and sort.
 
-____________________________________________________________
+| S3. *Q21 is very likely accurate because it is timetabled and long-running.* |
+|---|
 
-### My work is complete when
+| S4. *Long runs make simulations accurate.* |
+|---|
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Statement | Pattern or case? | Supported? | What decides it |
+|---|---|---|---|
+| S3 | | | |
+| S4 | | | |
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+**The Lock Log** — 12 invented prospective cards Nell kept at Fernmouth Lock: long-running 7 cards (2 accurate); short-lived 5 cards (4 accurate). Card N13 was added afterwards: short-lived, run 2 windows, outcome not yet read.
 
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Statement | Pattern or case? | Supported? | What decides it |
+|---|---|---|---|
+| (i) *In the Lock Log, 4 of 5 short-lived cards were accurate.* | | | |
+| (ii) *N13 will turn out accurate, because 80% of short-lived Lock Log cards were.* | | | |
+| (iii) *Short runs make Nell's simulations accurate.* | | | |
+| (iv) *N13 ran for 2 windows.* | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The Sluice Sheet (invented): long-running 3 cards (3 accurate); short-lived 4 cards (1 accurate). A new long-running card, SL8, was added after the sheet was counted.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Persistence just means it carried into the next cycle."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 20 | Student Printout
+1. *In the Sluice Sheet, every long-running card was accurate.* Pattern or case? ______ Supported? ______
+2. *SL8 must have been accurate.* Pattern or case? ______ Supported? ______ If not, what record would settle it? ______________________

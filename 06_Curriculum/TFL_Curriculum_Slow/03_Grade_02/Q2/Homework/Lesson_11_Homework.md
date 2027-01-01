@@ -1,79 +1,32 @@
-# Lesson 11 Homework — Evidence For A Memory
+# Lesson 11 Homework — Has The Paint Dried?
 
-**Grade 2** · Comparing and Checking · **Quarter 2**
-**Follows:** Lesson 11 — Evidence For A Memory · **Points:** 5 · **Optional:** yes
+**Grade 2** · Comparing and Checking · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+An adult may read the words to you. Our class rule: strong evidence shows the answer and does not fit the other answers. Weak evidence fits the answer but fits another answer too. If you cannot point at it, it is not evidence.
 
----
+Bryony painted a big poster of a fox at 9 o'clock.
 
-## 1. Recall *(1 point)*
+Claim: **The paint on Bryony's poster has dried.**
 
-Write the sentence Lesson 11 ended on, from memory:
+> **Other answer.** The paint is still wet.
 
-> "A question mark is honest. Inventing evidence is not."
+> **Picture card — The Fox Poster.** Bryony's fox poster hangs on the art room wall. Bryony has pressed a tissue on the fox's tail. The tissue is still white.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (3 points)
 
-____________________________________________________________
+Adult reads each clue. Child does: circle one word for each.
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Three memory claims, each with evidence or a question mark.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student marks at least one with a question mark
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 12 is **Collecting Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Clue | Circle one |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| a. Bryony pressed a tissue on the paint and it stayed white. | strong / weak / not evidence |
+| b. The poster is hanging on the wall. | strong / weak / not evidence |
+| c. Bryony says she is sure it is dry. | strong / weak / not evidence |
 
-You may revise and resubmit this once.
+## Task 2 (2 points)
+
+Adult reads: "Pick the weak clue. What other answer does it fit too?"
+Child does: say or write one line.
+
+______________________________________________

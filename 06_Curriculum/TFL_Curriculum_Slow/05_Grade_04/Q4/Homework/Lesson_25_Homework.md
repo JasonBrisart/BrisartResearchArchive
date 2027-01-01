@@ -1,79 +1,28 @@
-# Lesson 25 Homework — The Loop Closes
+# Lesson 25 Homework — Dot at the Millpond
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 25 — The Loop Closes · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the story, then answer the three tasks.
 
-Name: ______________________   Date set: ________   Due: ________
+> Dot is skimming stones on the Fernhill millpond. **Moment 1:** her first stone sinks straight away with a plop. **Moment 2:** she picks a flat stone and throws it low over the water. It bounces twice, then sinks. Dot remembers a library book that showed a stone held flat between finger and thumb. She thinks: "Two bounces with a flat stone thrown low — a flatter one should get three." She expects a flatter stone, thrown lower, to bounce three times. **Moment 3:** she finds the flattest stone on the bank, throws it low, and it bounces four times.
 
----
+Our class rule for the loop diagram: five stations clockwise — Notices → Remembers → Expects next → Right now → Hand on — then an arrow to the start of the next moment, labelled with the specific thing handed on.
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 25 ended on, from memory:
+Draw one circle for **moment 2** with the five stations in order. Write Dot's entry at each of the first four stations (Notices, Remembers, Expects next, Right now).
 
-> "It is a loop you joined partway through."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+At the Hand on station, write one specific thing that moment 2 hands on, and draw the arrow to moment 3 with that label.
 
-____________________________________________________________
+In which column of moment 3's row in a trace table would this label be written?
 
-____________________________________________________________
+_______________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Redraw their own trace as a loop with a written justification.
+Lou labelled the arrow from moment 2 to moment 3 "what happened before". Why does this label not pass our class rule?
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student redraws as a loop with a justification
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Joining And Leaving**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

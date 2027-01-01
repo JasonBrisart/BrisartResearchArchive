@@ -1,37 +1,37 @@
-# Lesson 31 Homework: A Careful Story Ending - Integrate
+# Lesson 31 Homework — At the Seaside Library
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult at home: read each part aloud. The child draws, points or says; you may write the child's words.*
 
-## 1. Recall *(1 point)*
+Dara the dolphin and Milo the mole visit the seaside library.
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Milo's clue ladder (2 points)
 
-## 2. The task *(2 points)*
+A wrapped parcel sits on the library desk. Milo's first guess: "a book". The clue: "It is round and you can bounce it." Milo's next guess: "a ball".
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Keep-it rule: We never rub out a guess. Each new guess goes below the clue that came just before it.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Draw or say Milo's clue ladder.
 
-## 3. Explain it *(1 point)*
+| Milo's clue ladder |
+|---|
+| |
+| |
+| |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Three bins (3 points)
 
-## 4. Carry forward *(1 point)*
+The story: Dara sat by the window. Milo said, "I think the library closes at 4." Dara read a book about whales.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Three bins: Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us.
 
-## How this is marked
+Put a tick in one bin for each card.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+| Card | Shown | Guessed | Not told |
+|---|---|---|---|
+| "Dara sat by the window." | | | |
+| Milo: "I think the library closes at 4." | | | |
+| "Milo borrowed a book." | | | |

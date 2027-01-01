@@ -1,83 +1,93 @@
-# Lesson 21 Student Printout: Sampling External Feedback - Audit
+# Lesson 21 Printout — Scales That Do Not Fit
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What reaches the learner’s record?
+A recipe card says: bake at **180**. Hattie's oven thermometer reads **350**. Hattie says: "350 − 180 = 170 degrees too hot! Turn it right down."
 
-## What I think before the lesson
+Is Hattie right? What would you check first?
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+_______________________________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Compatible scales:** scales with the same steps and the same direction, so their scores can be subtracted.
 
-## Follow-along notes
+**Can we subtract?** — the checklist
+1. **Same dimension?** (both about the same kind of response)
+2. **Same steps?** (same number of steps, each fixed by the same anchor)
+3. **Same direction?** (higher means the same thing on both)
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+If any answer is "no", choose a move:
+- **convert exactly** (only when every step has one exact partner, like warmth and coolness)
+- **re-record** on the same scale
+- **declare a conversion as a choice** — a labelled classroom convention, written before comparing
+- **write "cannot tell"**
 
-## Worked example : we do this together
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Coolness scale** (classroom convention, not a value from the manuscript): coolness = 6 − warmth; 1 = laughs, asks a question and stays over a minute · 2 = smiles and chats briefly · 3 = says at least one word back · 4 = stops, looks, no words · 5 = walks past without stopping
 
-## Guided practice
+## Worked example
 
+Kofi, before Saturday's curtain call: *warmth 4 on our 1–5 scale.* Oskar's sticky note afterwards: *audience: 7 out of 10.*
 
+| Check | Yes / no | Evidence |
+|---|---|---|
+| Same dimension? | unknown | the note doesn't say what the 7 is about |
+| Same steps? | no | 10 steps with no anchors vs 5 anchored steps |
+| Same direction? | unknown | we don't know what "higher" meant to Oskar |
+| **Move** | cannot tell | fix: score the curtain call with the warmth anchors |
 
-### Example one
+7 − 4 = 3 means nothing.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not like this:** *7 out of 10 is 3.5 out of 5, so 3.5 − 4 = −0.5.* What has been assumed without being recorded?
 
-### Example two : this one is different
+_______________________________________________________________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+Bea, before Friday: *at least 25 of the 40 seats will clap at the curtain call.* Volunteer's score: *warmth 4.*
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Check | Yes / no | Evidence |
+|---|---|---|
+| Same dimension? | | |
+| Same steps? | | |
+| Same direction? | | |
+| **Move** | | |
 
-### My work is complete when
+What record would fit Bea's expectation? __________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+**Case 1.** Nell expected *warmth 3 at the Sunday curtain call, on our 1–5 scale*. A parent helper wrote: *★★★★ (4 out of 5 stars).* The card doesn't say what the stars are for.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Check | Yes / no | Evidence |
+|---|---|---|
+| Same dimension? | | |
+| Same steps? | | |
+| Same direction? | | |
+| **Move** | | |
 
-## What my work showed
+**Case 2.** Nadia, a side-door volunteer at the museum, expected *coolness 2 on Tilde's scale* for a group at the side door. Mesa's volunteer, covering for the day, recorded *warmth 4* for that group.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Check | Yes / no | Evidence |
+|---|---|---|
+| Same dimension? | | |
+| Same steps? | | |
+| Same direction? | | |
+| **Move** | | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+If you can compare case 2, what is the difference? ______
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Expected *warmth 2*; observed *noise level 2 out of 5 on the hall's sound meter*. Can you subtract? Which check fails?
 
-## Carry forward
+_______________________________________________________________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Expected *coolness 5*; observed *warmth 1*. Can you subtract? If so, what is the difference on the warmth scale?
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+_______________________________________________________________

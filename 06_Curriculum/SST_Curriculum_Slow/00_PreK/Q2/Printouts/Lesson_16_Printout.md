@@ -1,39 +1,72 @@
-# Lesson 16 Activity Sheet: Changing a Guess - Review
+# Lesson 16 Printout — Help Gus Fix His Mat
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+## For the adult
 
-## Before we start : ask this
+1. Before the lesson, set up the class try-again mat as Gus's mat (below). Put Gus's bin beside it.
+2. Tell the story first, without the mat (Gather). Then bring out Gus's mat.
+3. Gus is a bit muddled. His muddles are about the cards, never about a child.
+4. The child points, places and says. Nothing is read or written by the child.
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-What does the story say first? Show or say your first answer.
+## Opening problem — the story as it happened
 
-Drawing or scribed response: __________________________________
+Pip the penguin brings Bo the bear a cotton-wool snowball.
 
-## Our word today
+| Row | Pip's guess | What happened |
+|---|---|---|
+| One sun (Monday) | Bo will throw it | Bo balances it on his nose |
+| Two suns (Tuesday) | Bo will balance it on his nose | Bo balances it on his nose |
+| Three suns (Wednesday) | Bo will balance it on his nose | Bo balances it on his nose |
+| Four suns (Thursday) | Bo will balance it on his nose | Bo is digging in the sandbox, back turned: no reply yet |
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+Adult says: "A fixed mat shows what really happened: first guess kept, guesses in BEFORE, what happened in AFTER, not yet is not a no."
 
-Draw the first guess, the new clue, and the next guess in order.
+## Gus's mat (set up like this)
 
-Before card: __________________  After card: __________________
+| Row | BEFORE | AFTER | Gus's bin |
+|---|---|---|---|
+| One sun | (empty) | frame [Picture: Bo with the snowball on his nose] + surprise star | cloud [Picture: Bo throwing the snowball] |
+| Two suns | cloud [Picture: Bo with the snowball on his nose] and frame [Picture: Bo with the snowball on his nose] | (empty) | |
+| Three suns | cloud [Picture: Bo throwing the snowball] | (empty; the frame is placed after the fix) | |
+| Four suns | cloud [Picture: Bo with the snowball on his nose] | no card [Picture: a puppet shaking its head] | |
 
-## Was it what you thought?
+Spare cards: cloud [Picture: Bo with the snowball on his nose] (for row three); frame [Picture: Bo with the snowball on his nose] (for row three); grey not-yet card; yes card.
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+## Worked example
 
-## Tell somebody
+Row one sun: the first guess comes out of the bin and goes back in BEFORE. Frame and star stay.
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+Non-example: Gus takes the surprise star off row one. It goes back.
 
-## Say it back
+## Practice
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+Row two suns: frame to AFTER. Row three suns: Gus's throwing cloud swapped for Pip's nose cloud; then the frame.
+
+## On your own — Thursday row (one per pair)
+
+| BEFORE | AFTER |
+|---|---|
+| cloud [Picture: Bo with the snowball on his nose] | no card (Gus's) |
+
+Spare cards per pair: grey not-yet card, yes card, four way cards (wave, call, ring a bell, tap).
+
+[Picture: Bo digging in the sandbox, back turned to Pip]
+
+## Exit ticket
+
+1. Point to the card in the wrong box on row two (as Gus left it).
+2. Point to Pip's first guess on the fixed mat.
+
+## Adult notes
+
+| Child | Fixed Thursday (not-yet card) | Way card Bo could notice | Left correct cards alone | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

@@ -1,79 +1,24 @@
-# Lesson 28 Homework — The Threshold Question
+# Lesson 28 Homework — The Van Timetable In The Newsletter
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
-**Follows:** Lesson 28 — The Threshold Question · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dov Brenner drives the Fernmouth library van. The van's timetable is printed in the monthly Fernmouth Newsletter. The editor copies the timetable into every issue without checking it.
 
-Name: ______________________   Date set: ________   Due: ________
+| Month | What the newsletter printed | What the van actually did |
+|---|---|---|
+| January–August | Tuesdays: Allotments 10:00, Lock 11:30 | Tuesdays: Allotments 10:00, Lock 11:30 |
+| September | Tuesdays: Allotments 10:00, Lock 11:30 | route changed: Thursdays, Lock 9:30, Allotments 11:00 |
+| October–December | Tuesdays: Allotments 10:00, Lock 11:30 | Thursdays, Lock 9:30, Allotments 11:00 |
 
----
+## Task 1 — Staying (2 points)
 
-## 1. Recall *(1 point)*
+What decided how long the printed timetable stayed in the newsletter? How long did it stay?
 
-Write the sentence Lesson 28 ended on, from memory:
+## Task 2 — Being true (2 points)
 
-> "That one is still open. You are allowed to know that."
+What decided whether the printed timetable was true? In which months was it true, and in which was it false?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Not TFL (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Write what would have to be measured to answer it, and why nobody has.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student states what would have to be measured
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 29 is **Explaining The Distinction**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Give one reason the printed timetable is not a TFL simulation, using what TFL describes.

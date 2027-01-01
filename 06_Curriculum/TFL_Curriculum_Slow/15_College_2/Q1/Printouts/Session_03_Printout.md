@@ -1,228 +1,82 @@
-# Session 3 Student Printout — The Confabulation Objection
+# Session 3 Printout — Permitted and Not Permitted
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: find any window length in either edition. Where did you look, and what did you find?
 
----
+______________________________________________________________
 
-## Today's question
+Copy and number the two Core 4.6 lists.
 
-**The Confabulation Objection: students state the objection that threatens all self-report?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "You are going to settle this for yourselves by attempting it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An assessment that most retrospective entries are threatened.
-
-| Step | What I write |
+| Permitted (Core 4.6: "Adaptations are permitted at the level of ...") | Not permitted (Core 4.6: "Adaptations are not permitted if they eliminate ...") |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. | 1. |
+| 2. | 2. |
+| 3. | 3. |
+| 4. | 4. |
+| 5. | 5. |
+| 6. | 6. |
+| 7. | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+- **permitted adaptation** — a change Core 4.6 allows: task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, signal-processing settings.
+- **non-permitted adaptation** — a change that eliminates something Core 4.6 lists: fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only and habit-based alternatives.
+- **operational window** — the fixed time span a study declares as its unit of observation; a study convention, because neither edition gives a window length (Core 4.6 requires "fixed temporal windows").
 
-## Guided practice
+Three questions for every change: (1) Does it alter one of the seven permitted things? (2) Does it eliminate any of the six? (3) If it swaps a channel, has equivalence been argued?
 
-### Example one
+Declaration sentence for any window: *The [N]-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length.*
 
-The case: The objection stated at full strength before any answer.
+## The Wrenfield Tone Task — baseline (invented)
 
-What was there before: ____________________________________________________________
+48 tone sequences. Each sequence is followed by a fixed 4-second listening window in which the participant says what the next tone will be. 16 of the 48 sequences are ambiguous (the pattern supports two next tones equally). A pupil index is recorded throughout as a correlate of affective intensity. An arousal-control condition presents the same tones after a brief loud, content-free noise burst, so that general arousal can be compared with content-specific effects. The 4-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length.
 
-What happened: ____________________________________________________________
+**Change cards**
 
-How they relate: ____________________________________________________________
+1. Replace the tones with coloured lights flashing in sequences of the same structure.
+2. Relabel the codes "rising / falling" as "up / down".
+3. Change the window from 4 seconds to 6 seconds for all trials.
+4. Let each participant decide, trial by trial, how long to listen before answering.
+5. Drop the 16 ambiguous sequences to save time.
+6. Replace the pupil index with a skin-conductance index.
+7. Drop the arousal-control condition.
+8. Change the smoothing setting applied to the pupil signal.
 
-### Example two — this one is different
+## Worked example
 
-The case: The objection dismissed because the reports felt authentic.
+**Change 1** — permitted (task materials); nothing on the second list is eliminated.
+**Change 4** — not permitted: eliminates fixed temporal windows. It does not set a new window value; it abolishes a fixed one.
 
-Is this an example of today's idea?    YES  /  NO
+**Non-example.** "Change 6: permitted — Core 4.6 lists equivalent measurement channels." Incomplete: nobody has argued the two channels are *equivalent* for this task.
 
-What is missing:
+## Practice
 
-____________________________________________________________
+"This change alters ______, which is on the ______ list; it does / does not eliminate ______."
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** State the objection in its strongest form and assess what proportion of their data it threatens.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Change | Permitted? | Core 4.6 category | What must be declared or argued |
 |---|---|---|---|
-| 1 | | | |
 | 2 | | | |
 | 3 | | | |
+| 5 | | | |
+| 6 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+| Change | Permitted? | Core 4.6 category | What must be declared or argued |
+|---|---|---|---|
+| 7 | | | |
+| 8 | | | |
 
-____________________________________________________________
+Declaration for Change 3: ______________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Which of the eight changes must be reported in a methods section even though permitted? ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The answer is not clever. It is just timing."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 3 | Student Printout
+1. Rule, with category: "Replace the participant's spoken answer with a key press on a four-key pad."
+2. Rule, with category: "Remove the ambiguous trials but keep everything else."
+3. Write the declaration for a 3-second window.

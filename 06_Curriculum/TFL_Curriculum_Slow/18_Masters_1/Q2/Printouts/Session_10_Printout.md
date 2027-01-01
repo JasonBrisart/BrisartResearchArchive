@@ -1,228 +1,104 @@
-# Session 10 Student Printout — The Analysis Plan
+# Session 10 Printout — Which Rule Is Being Tested?
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem (Reading Check)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question (Core 2.1 both tables, 2.3, 2.5): copy the two Core passages that disagree about affect and integration. Check every word against the manuscript.
 
----
+1. ______________________________________________________________ (Core ___)
+2. ______________________________________________________________ (Core ___)
 
-## Today's question
+If a study found that raising E(t) changed interpretation in the same moment, which of the two passages would the result agree with? ______________________
 
-**The Analysis Plan: students fix every consequential decision before data exist?**
+## Key idea — the passages
 
-## What I think before the session
+- Core 2.1, first table, role of `E(t)`: "Persistence control only — not an integration input"
+- Core 2.1, second table (column "Illustrative description"), integrated current state: "The current state reflects the best available integration of input, memory, simulation, and affect."
+- Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
+- Core 2.5: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` and `Persistence of Sim(t) into the next cycle depends on E(t)`. "Affective state is deliberately absent from this relation." The compact form "is offered only as a notational summary of what the preceding subsections already state in full."
+- Core 4.1, second bullet: "As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation."
 
-Answer this **before** your teacher explains anything.
+Definitions:
+- **Specification target**: the declared rule a study tests, written out (e.g. Core 2.5's `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` with persistence depending on E(t)).
+- **Immediate effect / carried-over effect**: an effect on interpretation in the same operational window as the manipulation / an effect seen only in later windows.
 
-My first answer to today's question:
+**Three candidate targets**
 
-____________________________________________________________
+| Target | What it says | Outcome it forbids |
+|---|---|---|
+| A — the declared rule (Core 2.3, 2.5) | affect absent from integration; persistence of Sim(t) depends on E(t) | |
+| B — the second Core 2.1 table read as a rule | the current state integrates "input, memory, simulation, and affect" | |
+| C — a classroom model | a weighted sum is a classroom model someone might test; the Core's relation is `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, which Core 2.5 says 'is offered only as a notational summary'. Here the model adds a weight on E(t) and asks whether it is zero | |
 
-____________________________________________________________
+## Worked example — Study OG-T (invented)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Dr Elias Fenmore, Halden Methods Unit. Orchard Gate Task, within person, N = 96, fog on every trial. The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.
 
-Why:
+- Input held fixed: the same approach clip on every trial.
+- Minfo held fixed: the same primer card before every trial, 'yesterday's cart took the east row'.
+- Sim held fixed: the stakes screen (1 or 10 points) appears only after the prediction is sealed.
+- Manipulation check (separate): rated intensity 5.0 at 10 points against 3.1 at 1 point; arousal 90% CI [−0.20, 0.35], inside ±0.5.
+- Probe: a fogged cart equally consistent with the predicted row and the next row, shown within the same 4-second window as the stakes screen or three windows later; 12 trials per participant in each of the four combinations.
 
-____________________________________________________________
+| Probe read toward the predicted row | Same window | Three windows later |
+|---|---|---|
+| High E (10 points) | 54% | 63% |
+| Low E (1 point) | 52% | 49% |
+| Difference (paired) | 2 points, 95% CI [−1.2, 5.2] | 14 points, 95% CI [10.8, 17.2] |
 
-## Words I need today
+**Classroom reading rule:** a *shift* is a high-minus-low difference whose 95% CI excludes 0; *no shift detected* means the CI includes 0, which is not evidence that the shift is zero.
 
-**executable** — runnable by a competent stranger with no clarification.
+**Specification target for OG-T** (write it, then check it against the passages):
 
-My own example: ____________________________________________________________
+*This study tests ___ (Core 2.5), which predicts ___ in the same window and ___ in later windows, given the assumption that ___.*
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+______________________________________________________________
 
-My own example: ____________________________________________________________
+**The four patterns** (fill the last column before you place OG-T)
 
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The seventh one ruined your undergraduate logs and nobody noticed."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A plan with an explicit rule for unscoreable responses.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A peer audit confirming the falsification condition could fire.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A plan with nine items and no unscoreable rule.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete the ten-item plan and peer-audit whether the condition could fire.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Pattern | Same window | Later windows | What the result bears on, and in which direction |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | no shift detected | shift | |
+| 2 | shift | shift | |
+| 3 | shift | no shift detected | |
+| 4 | no shift detected | no shift detected | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+OG-T is pattern ___. Stated answer:
 
-____________________________________________________________
+______________________________________________________________
 
-____________________________________________________________
+Starter for pattern 2: *Pattern 2 counts against ___ because ___; the second Core 2.1 table cannot rescue it because ___.*
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Non-example
 
-____________________________________________________________
+Same OG-T data, pooled over the two probe timings: high E (54 + 63)/2 = 58.5%; low E (52 + 49)/2 = 50.5%; difference 8.0 points. The team writes: *E(t) shifted interpretation by 8 points, as TFL's integration of affect predicts.* Give two reasons the sentence fails.
 
-### My work is complete when
+______________________________________________________________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — Study OG-T2 (invented)
 
-## Compare with a partner
+A second Halden sample run to the same written procedure, with the same target and window assumption stated in advance. N = 64; manipulation check passed as in OG-T.
 
-My partner's idea:
+| Probe read toward the predicted row | Same window | Three windows later |
+|---|---|---|
+| High E (10 points) | 61% | 64% |
+| Low E (1 point) | 50% | 51% |
+| Difference (paired) | 11 points, 95% CI [6.8, 15.2] | 13 points, 95% CI [8.8, 17.2] |
 
-____________________________________________________________
+A co-author drafts: *Both timings show a shift, so OG-T2 supports TFL twice over: the immediate shift fits the Core 2.1 integration of affect and the later shift fits persistence.*
 
-The strongest difference between our answers:
+(a) Classify the pattern.
 
-____________________________________________________________
+(b) Which Core passages does the result bear on, in which direction, and on what assumption?
 
-One question we still have:
+(c) Answer the co-author.
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) Is the later 13-point shift a carried-over effect? What does it add?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A falsification condition that cannot fire is decorative."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 10 | Student Printout
+1. Write OG-T's specification target in one line.
+2. A study finds a same-window difference of 9 points (95% CI [4, 14]) and a later-window difference of 10 points (95% CI [5, 15]). Which pattern is it, and which Core passage does it bear on?
+3. Why is a weighted sum with a weight on E(t) not the Core's rule?

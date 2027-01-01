@@ -1,228 +1,65 @@
-# Lesson 22 Student Printout — The Reverse Ladder
+# Lesson 22 Printout — What a Result Licenses
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## The Flare v3 result (Lesson 21)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Locked plan of 12 February; P06 excluded (missing trace); check passed (mean traces 6.83 and 3.0); 10-token mean run 6.0 against 3.4, a difference of 2.6. Verdict: **condition not met — the target claim survives this test.** Flare v3 held the flare dim for both groups; it recorded no non-target item and no count of earlier predictions.
 
----
+## Opening problem
 
-## Today's question
+> **Westmere Reading Circle — Bulletin No. 7** (invented)
+> (1) ‘In Flare v3, the 10-token group's mean persistence was 6.0 windows and the 1-token group's 3.4.’
+> (2) ‘Core 4.1's persistence prediction survived the Flare v3 test.’
+> (3) ‘Flare v3 confirms the persistence prediction.’
+> (4) ‘Flare v3 shows that the arousal-only account cannot explain the stakes effect.’
+> (5) ‘Whenever the Flare task is run, the 10-token group will hold its predictions longer.’
+> (6) ‘Quenby Hall has shown that strong feelings make thoughts last.’
 
-**The Reverse Ladder: students state what a null result licenses?**
+Rank the six sentences from the one that reaches least far to the one that reaches furthest. Ties are allowed.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**Claim scale** (recalled from Grade 11): "how far a conclusion reaches: this sample and task; this task generally; tasks of this kind; the framework's prediction; minds in general". Rung 1 is this sample and task; rung 5 is minds in general. Rungs measure reach, not strength; hedges do not lower a rung.
 
-My first answer to today's question:
+**C9 — Verdict-to-claim-scale rule** (course tool, not in either edition): *A single locked-plan result supports a finding only at rung 1 (this sample and task). Its verdict bears on rung 4 (the framework's prediction) only in two forms: "condition met — counts against the prediction in this test" or "condition not met — the prediction survives this test". It says something about a named rival only if the design contained the discriminating condition for that rival. Rungs 2, 3 and 5 are not reached by any single study in this course.*
 
-____________________________________________________________
+**Licensed claim:** The highest rung of the claim scale (Grade 11) that a result supports, stated together with its verdict (C7), using the rule in C9.
 
-____________________________________________________________
+Core 4.5: TFL's "explanatory value depends on whether persistence, recurrence, ambiguity-driven bias, and contradiction-driven updating remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Core 6.1: TFL "is therefore best understood as a constrained, falsifiable component within a broader cognitive framework."
 
-Why:
+## Worked example: sentence (6)
 
-____________________________________________________________
+About feelings and thoughts in anyone: rung 5; not licensed. Also: "shown" claims more than any verdict; "strong feelings" replaces a stake checked by an invented trace; "thoughts" replaces a predicted colour.
 
-## Words I need today
+Licensed rewrite: ‘In Flare v3 (dim flare for both groups, five and six participants, course conventions), the 10-token group's mean persistence run was 6.0 windows against 3.4; the persistence condition was not met, so Core 4.1's persistence prediction survives this test.’
 
-**falsification condition** — a result that would be inconsistent with the claim.
+Still rung 5: ‘Quenby Hall's results suggest that strong feelings may make thoughts last.’
 
-My own example: ____________________________________________________________
+## Practice: sentences (1)–(5)
 
-**circularity** — a claim built so that no result could contradict it.
+Criteria: rung from the sentence's subject; licence from C9; rewrite at the highest licensed rung; say what it does not touch.
 
-My own example: ____________________________________________________________
+| Sentence | Rung | Licensed by C9? | Reason | Rewrite if needed |
+|---|---|---|---|---|
+| (1) | | | | |
+| (2) | | | | |
+| (3) | | | | |
+| (4) | | | | |
+| (5) | | | | |
 
-**invalid application** — a use of the framework outside what it models.
+## On your own: the Pellbridge buoy study (invented)
 
-My own example: ____________________________________________________________
+Coded participants predict whether a harbour buoy's light will next flash once or twice; heavy spray for both groups. A correct prediction earns 1 token or 10 tokens; 8 participants per group. Every window they also predict the colour of a small pier light (never the target, no tokens). **Locked plan:** Core 4.1 persistence; C5 (check: at least 2.0); C6 (margin 1.0; equal counts as met); C12; runs of 12 kept; named rival arousal-only, with the rule *if the pier-light run is at least 1.0 window longer at 10 tokens than at 1 token, the target difference is recorded as "not separable from arousal-only"*. No count of earlier predictions was recorded.
 
+**Results:** no exclusions; mean traces 2.9 (1 token) and 6.4 (10 tokens); mean target runs 3.5 and 5.1; mean pier-light runs 0.9 and 2.3.
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Nobody sets out to overclaim. It happens because you have lived with the hypothesis."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A reverse ladder stating the null would not fire the condition.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A reverse ladder stating it would, with the controls verified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A claim that a null refutes the framework.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the reverse ladder and state whether their condition would fire.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Write the licensed-claim paragraph: the verdict in C7's words; the rung-1 finding; the rung-4 sentence in C9's form; one sentence for each of the three rivals (a licensed statement, or why none is licensed); one sentence on what the study does not show.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "This half is neglected and it is the more useful one."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 22 | Student Printout
+1. Place on the claim scale, and say whether C9 licenses it for Flare v3: ‘Flare v3 is consistent with TFL being how minds work.’
+2. A study's verdict was "test not entered". Write its licensed claim.

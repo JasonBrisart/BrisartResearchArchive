@@ -1,79 +1,34 @@
-# Lesson 5 Homework — Right Now, Just Now
+# Lesson 5 Homework — The Concert
+**Grade 3** · Right Now · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 1**
-**Follows:** Lesson 5 — Right Now, Just Now · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At a school concert in a town hall, Rowan is up on the balcony and Ellis is singing in the back row of the choir on the stage. The music teacher stands on the floor in front of the stage, facing the choir. Her music is on a low stand beside her, below the edge of the stage, so the choir cannot see it. From the balcony you can look straight down at it. In the middle of a song, her music slides off the stand.
 
-Name: ______________________   Date set: ________   Due: ________
+| Line | Rowan (balcony) | Ellis (choir, on the stage) |
+|---|---|---|
+| 1 Who and when | Rowan, concert evening, when the teacher stops conducting | Ellis, same instant |
+| 2 Noticed | the music sliding off the stand | the teacher stopping conducting |
+| 3 Remembered | at the last concert the teacher picked up dropped music quickly | when the teacher stops, there is a pause before the loud part |
+| 4 Expected | a short pause while she picks up the music | the loud part will start |
+| 5 Right now | "Quick pause — she'll grab the music." | "Big breath — loud bit next!" |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Which line is the first to differ? ______ Why does it differ?
 
-Write the sentence Lesson 5 ended on, from memory:
+______________________________________________
 
-> "The closer to the moment, the more you can recover."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+How is line 4 different for the two of them? Why is line 5 different?
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+______________________________________________
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Three rapid reconstructions of moments from within the lesson.
+Write one sentence about what *where they were* had to do with it.
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student completes three same-session reconstructions
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Two People, One Event**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

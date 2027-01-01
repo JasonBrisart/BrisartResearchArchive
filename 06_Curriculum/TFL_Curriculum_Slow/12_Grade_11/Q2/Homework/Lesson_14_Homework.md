@@ -1,79 +1,20 @@
-# Lesson 14 Homework — Redesigning To Discriminate
+# Lesson 14 Homework — Filling the Empty Cells
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 14 — Redesigning To Discriminate · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Sorrel Lane Picture Task (invented).** Participants predict which of six pictures will appear next. Each picture is first shown through fog (fog level 0–10). Rounds are worth 1 or 6 points, set by the program from a schedule fixed before the session; players never choose it. A small frame symbol appears in the corner every round and is never the target.
 
-Name: ______________________   Date set: ________   Due: ________
+Draft design: every 6-point round is shown at fog 8 and every 1-point round at fog 1. The frame symbol is not recorded. 18 participants take part.
 
----
+## Task 1 — Cross it (2 points)
 
-## 1. Recall *(1 point)*
+Redesign the study as a crossed design and list the four cells. Then state one further change needed so that the design can also separate TFL from the arousal-only account.
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 2 — Count it (1 point)
 
-> "Entering the cell costs something. Say what."
+With 24 test rounds per participant split equally across your cells, how many rounds per cell per participant, and how many rounds per cell in total?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Justify and cost it (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Redesign one investigation to enter the cell and state the cost.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student's redesign enters the cell
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Rivals From Elsewhere**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Using the rule cards, name the cell where the TFL card predicts recurrence and the uncertainty-only card does not. Then name one cost of your design.

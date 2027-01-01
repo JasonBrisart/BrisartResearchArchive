@@ -1,37 +1,15 @@
-# Lesson 20 Homework: Changing a Guess - Transfer
+# Lesson 20 Home Play — Two Ways for Sam
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, a small toy, a sofa cushion (or a high pile of pillows), a low stool or box.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Put the toy on the cushion, just out of Sam's reach.
+2. Before Sam does anything, lay out two ways with your hands or two paper squares: "Sam could climb on the stool. Sam could ask Teddy to pass it."
+3. Act one way: Sam asks Teddy, and Teddy passes the toy.
+4. "Which way did Sam use? Would the stool have worked?" ("We don't know yet — Sam didn't try it.")
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Draw the first guess, the new clue, and the next guess in order. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **way to try** is one plan for doing something; there can be more than one. Ways not tried stay on the table.

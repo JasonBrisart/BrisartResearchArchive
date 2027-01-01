@@ -1,79 +1,37 @@
-# Lesson 8 Homework — The Five Names Review
+# Lesson 8 Homework — Two Maps, One Moment
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 8 — The Five Names Review · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+> *Agnes Pell sees the fishing boat swing wide of the green buoy. She remembers that the sandbar starts just past that buoy. She expects the boat to scrape the sandbar. Her pulse quickens. It all comes together: radio in hand, ready to call the skipper.*
 
----
+Two fictional classmates mapped this moment. E(t) is recorded as low / medium / high (classroom convention, not a manuscript value).
 
-## 1. Recall *(1 point)*
+| Variable | Map P | Map Q |
+|---|---|---|
+| Input(t) | boat swings wide of the green buoy | boat goes round the outside of the green buoy |
+| Minfo(t) | sandbar starts just past that buoy | sandbar starts just past that buoy |
+| Sim(t) | the boat will scrape the sandbar | radio in hand, ready to call the skipper |
+| F(t) | boat wide of the buoy, sandbar just past it, scrape expected — radio in hand, ready to call | the boat will scrape the sandbar |
+| E(t) (persistence only) | medium | medium |
 
-Write the sentence Lesson 8 ended on, from memory:
+## Task 1 (2 points)
 
-> "Next time: how fast this runs."
+Which rows hold the real disagreement? Is it one disagreement or two? Explain.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Quote the words in the account that settle each row of the disagreement, and say which map is supported.
 
-Review with twelve items sorted into the five variables.
+Sim(t): "______________________________________________" → Map ______
 
-Use material nobody chose for you. Not the example worked through in class.
+F(t): "______________________________________________" → Map ______
 
-**Your teacher is looking for:** the class sorts at least nine correctly
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **How Fast**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Which row differs only in wording? ______________________________

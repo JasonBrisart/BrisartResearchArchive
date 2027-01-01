@@ -1,82 +1,64 @@
-# Lesson 19 Student Printout: Another Setting - Compare
+# Lesson 19 Printout — A Clue for the Change
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+For the adult: read everything aloud. The child draws lines, circles or says; you write anything that needs writing.
 
-## What I think before the lesson
+## Opening problem — Mr Wheels the toy bus
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Day 1: Pip's card says, 'Mr Wheels will be on time at the bell.' Mr Wheels is late. Pip looks at the road and says, 'Look — blocks on the road!' Day 2: the blocks are still there. Pip's card says, 'Mr Wheels will be late.' Was there something Pip saw before his Day 2 guess?" | Points and says. |
 
-## Words I need today
+[Picture: a toy bus with a smiling face stuck behind a pile of blocks on a paper road; Pip the penguin puppet pointing at the blocks]
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+**clue** — something a character saw, heard or smelled in the story before guessing.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+When a guess **changed**, look back in the story:
+- the story shows a clue → draw a line to it;
+- the story shows no clue → circle **the story doesn't tell** [closed book].
 
-## Worked example : we do this together
+We never make up a clue.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Pip and Lulu
 
-## Guided practice
+| | Day 1 card | Day 2 card | Changed? | Clue |
+|---|---|---|---|---|
+| Pip | on time | late | changed | the blocks on the road |
+| Lulu | on time | late | changed | the story doesn't tell (Lulu was at the painting table; the story shows nothing she saw or heard about the bus) |
 
+## Practice (together) — Zara and the cushions
 
+| Adult reads | Child does |
+|---|---|
+| "Day 1: Zara's card says, 'Benny will sit on the red cushion at story time.' Benny sits on the blue cushion. Zara looks at the blue cushion and sees a name sticker on it: BENNY. Day 2: Zara's card says, 'Benny will sit on the blue cushion.' Changed or stayed? What did Zara see before her Day 2 card?" | Circles a word; draws a line from CHANGED to one picture. |
 
-### Example one
+[two different guess cards, arrow] changed · [two same guess cards, arrow] stayed
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+[Picture 1: a blue cushion with a name sticker "BENNY"] · [Picture 2: a red cushion with nothing on it] · [Picture 3: a small brass bell] · [the story doesn't tell]
 
-### Example two : this one is different
+## On your own — two changes
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Adult reads | Child does |
+|---|---|
+| "(a) Benny's card says, 'Pip will build a tower.' Benny walks past the easel and sees Pip's drawing of a bridge. Benny's next card says, 'Pip will build a bridge.'" | Draws a line from (a) to a clue picture, or circles the story doesn't tell. |
+| "(b) Ms Tully's card says, 'Zara will bring her blue lunchbox.' Ms Tully's next card says, 'Zara will bring her red lunchbox.' The story shows nothing Ms Tully saw, heard or smelled in between." | Draws a line from (b) to a clue picture, or circles the story doesn't tell. |
 
-## My own work
+(a) · (b)
 
-Make two setting cards and place a stated expectation beneath each. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+[Picture: a drawing of a bridge on an easel] · [Picture: a red lunchbox on a shelf] · [Picture: a stack of tower blocks]
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(a) the story doesn't tell · (b) the story doesn't tell
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "1. Pip's card says, 'Zara will have jam on her toast.' Zara has honey. Pip smells honey from Zara's plate. Pip's next card says, 'Zara will have honey on her toast.' What is the clue? 2. Lulu's card says, 'Benny will wear his hat outside.' Lulu's next card says, 'Benny will not wear his hat outside.' The story shows nothing Lulu saw, heard or smelled. Clue, or the story doesn't tell?" | Says or points. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. [Picture: a nose sniffing a plate of toast with honey] · [Picture: a jar of jam] · [Picture: a hat]
+2. CLUE · [closed book] the story doesn't tell

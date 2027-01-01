@@ -2,588 +2,140 @@
 
 **Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Practice Final: students rehearse the final under conditions? |
-| **Core concept** | A practice final is a diagnostic, not a verdict. |
-| **Student outcome** | Students rehearse the final under conditions. |
-| **Previous lesson** | Lesson 30 — The Year In Traces |
-| **Next lesson** | Lesson 32 — Final Assessment |
-| **Materials** | Notebooks; chart paper |
-| **Preparation** | five to ten minutes |
-| **Student printout** | `Printouts/Lesson_31_Printout.md` |
-| **Homework** | `Homework/Lesson_31_Homework.md` |
+| **Question** | Which kinds of item do we still get wrong, and why? |
+| **By the end** | Children answer one practice item of every kind on the final, at the final's pace (each item read twice, about 2 minutes an item), on their own sheet behind a folder screen; mark two of the items themselves while the adult reads the answers; and say what is wrong with three puppet answers of the kinds asked at the conference table. |
+| **Source** | Teacher background: as Lessons 1–30 (Core 2.1 Core Variables; Core 2.2 Loop Structure; Core 2.3 Affective Salience as Gain Control; Core 3.4 Variable Closure and Boundary Conditions) |
+| **Before** | [Lesson 30 — The Year In One Story](Lesson_30_The_Year_In_One_Story.md) |
+| **After** | [Lesson 32 — Final Assessment](Lesson_32_Final_Assessment.md) |
+| **Student material** | [Printout](Printouts/Lesson_31_Printout.md) (contains the practice paper) · [Homework](Homework/Lesson_31_Homework.md) |
+| **Materials** | The Lesson 31 printout (practice paper), one per child; one standing folder screen per child; pencils and crayons; a walrus picture and a heron picture; the rule cards from the Final paper, enlarged for the board; a class timer; Bruno puppet and "Bruno's conference answers" (three enlarged speech bubbles, described under Discussion); name labels for Lesson 32 seats; the conference timetable for the final week |
+| **Timing** | Opening Problem 4 · Mini-Lesson 5 · Workshop 10 · Discussion 4 · Exit and Close 2 = 25 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** A practice final is a diagnostic, not a verdict. Its purpose is to locate what needs review while there is still time to review it.
+The final has a paper part (Lesson 32's period: seven items, each read twice, about 2 minutes an item, answered only on the child's own sheet behind a folder screen) and a conference part (three items during the final week, one-to-one, where the child explains and the adult writes the words exactly). A Grade 1 child cannot show what they know if either part is new on the day, so this lesson rehearses both on a practice paper about Wilbur the walrus and Hester the heron at the Seaside Ferry, a case that appears nowhere else in the year.
 
-**Why students need it now.** This grade owns one idea: tracing an expectation backwards to the memory that produced it.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+The practice paper has one item of every kind on the final's paper part, each a little shorter than the final's:
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that predicting means guessing on purpose. That belief is corrected here and nowhere else in the
-quarter.
+| Practice item | Final item it rehearses | Where in this lesson |
+|---|---|---|
+| 1 Sort four cards: notice, remember, expect, wish | 1 | Opening Problem, then self-marked |
+| 2 Surprise grid and surprise frame for two characters with different sources | 2 | Mini-Lesson, worked aloud by the teacher |
+| 3 Cross out the card from after, circle the card that is not a source, trace back | 3 | Workshop, guided, self-marked as it goes |
+| 4 Three questions about two expectations | 4 | Workshop, independent |
+| 5 Match things noticed now to quiet expectations; circle the reminder | 5 | Workshop, independent |
+| 6 Judge each join in a three-round chain; write the mending card | 6 | Workshop, independent |
+| 7 Choose the change that shows; cross the two-thing change | 7 | Workshop, independent |
 
-**Where it sits in the curve.** Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+The final's three conference items (walking the wool, answering a listener with the break test, repairing a claim) are rehearsed in the Discussion with Bruno's invented answers, never with a child's.
 
-**What depends on it.** Lesson 32 — Final Assessment — opens by assuming this lesson's closing sentence is already held.
+Three things are practised, in this order: **privacy** (screens up, answers only on your own sheet, nobody says answers aloud during the paper part); **pace** (each item read twice, then about 2 minutes); and **error analysis** (children mark items 1 and 3 themselves while the adult reads the answers; the teacher marks items 4–7 after the lesson). Nothing on this paper is recorded as a grade. It tells the teacher which item kinds need a reminder before Lesson 32 and which children need a quieter seat.
 
-## Teacher concept guide
+Teacher background. No new Core material. The items rest on the sections used all year: Core 2.1 (what an expectation is), 2.2 (the loop and the carry-forward), 2.3 (mattering governs sticking, not content) and 3.4 (contradiction and the cycle).
 
-### Plain-language explanation
+The one misunderstanding this lesson exists to prevent: *a final is a test of writing* (children who cannot write a word think they cannot answer, and children who know an answer think they must say it aloud).
 
-A practice final is a diagnostic, not a verdict. Its purpose is to locate what needs review while there is still time to review it.
+## Opening Problem (4 minutes)
 
-### How this is stated at this grade
+Screens up. Read practice item 1 twice: four things Wilbur says — tick notice, remember, expect or wish for each. Wait about 2 minutes while children tick on their own sheets.
 
-Short written sentences. One sentence per idea, two joined with 'so' or 'because'. Drawing remains an acceptable substitute for any answer.
+Then screens down for self-marking (1 minute): the adult reads the answers — "(a) remember, (b) wish, (c) expect, (d) notice" — and each child puts a crayon tick by each answer that matches.
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Right now as a combined state, carry forward, all notation.
+Likely answers and what to do:
+- A child calls out "That's a wish!" while the item is being read → "Show me on your paper. On the final, nobody says answers aloud; your paper does the talking."
+- A child ticks two boxes in one row → "Each card gets one tick. Which box does it belong in: now, before, next, or a want?"
 
-### Why the concept matters
+## Mini-Lesson (5 minutes)
 
-The whole grade rests on tracing an expectation backwards to the memory that produced it. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Script: "Next lesson is the final. It has two parts. First, the paper part: I read every question twice, you answer on your own paper behind your screen — tick, circle, draw a line, draw or write a word — and nobody says answers out loud. Second, this week and next, the conference part: you come to the conference table on your own, I read a question twice, you tell me your thinking, and I write your words exactly."
 
-### Two concrete examples
+### Worked example
 
-1. A student identifies the because half as their weak point.
-2. A student finds they cannot produce a second cycle.
+Practice item 2, worked aloud by the teacher while the children watch (screens down; nobody answers). Read the story twice: "Every morning the ferry leaves at 9 o'clock. Wilbur remembers this. This morning Hester the heron read a note on the ferry hut: 'Ferry at 10 today.' Wilbur did not see the note."
 
-### One non-example
+Think aloud: "First the grid. If the ferry leaves at 9, would Wilbur be surprised? No: he expects 9. Would Hester? Yes: she read 'Ferry at 10'. If the ferry leaves at 10, Wilbur: yes, surprised; Hester: no." Circle the four answers on the enlarged sheet. "The ferry leaves at 10, and one of them stares at the empty jetty. Who? Wilbur. Surprise frame: Wilbur expected the ferry at 9 o'clock. Then it left at 10." Write "Wilbur", "9", "10" in the frame. Answer: grid no/yes, yes/no; Wilbur's frame.
 
-Treating the practice score as the final grade.
+### Non-example
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Bruno puppet fills his grid with "no" in every box: "A ferry is a ferry. Nobody minds." Ask: "Is the grid about what is nice, or about what each one expected?" What each one expected. Hester read the note, so a 9 o'clock ferry would surprise her. Bruno's grid answers a different question.
 
-### What this activity is intended to show
+## Workshop (10 minutes)
 
-Where each student's preparation is weakest.
+### Guided practice
 
-### What this activity does not establish
+Practice item 3 at the final's pace, done together and marked as we go (about 2 minutes). Screens up. Read it twice: "Wilbur expects to get splashed on the ferry. **A.** Wilbur sees big waves by the jetty. **B.** On the last windy trip, the spray splashed the whole bench. **C.** Wilbur got splashed on the way across. **D.** Wilbur's hat is red." Children (i) cross out the card from after, (ii) circle the card that is not a source, (iii) write the Remember and Notice letters in the strip with back-arrows. Then screens down: read each answer and children tick their own — C crossed out (it happened on the way across, after); D circled (covering the red hat changes nothing); Remember B, Notice A, arrows from Expect back to Remember and to Notice.
 
-What the final score will be.
+### Independent application
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Practice items 4–7 under final conditions: screens up, each item read twice, then about 2 minutes (8 minutes in all). No help except reading again word for word. Collect the sheets; the teacher marks items 4–7 after the lesson.
 
-### Scope boundary for this lesson
+Expected answers (for the teacher):
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+| Item | Points | Answer |
+|---|---|---|
+| 4 | 6 | Wilbur (the ice-cream boat): came true — no; because — good (he noticed the sign on the jetty; in the story; before; connects); fades (never thinks of it again). Hester (a fish): came true — yes; because — not good ("my beak is big" is not something she noticed or remembered about fish today, and does not connect); fades. |
+| 5 | 4 | A (orange jacket) → new life jacket; B (crab) → neither; C (toy sailing boat) → boat race. Reminder in the story: C. |
+| 6 | 4 | Join from try 1 to try 2: holds ("last try, the knot slipped" is try 1's find-out). Join from try 2 to try 3: broken (try 3's card is try 1's old Remember card, not try 2's find-out). Mending card: "Last try, the double knot held." |
+| 7 | 3 | Circle A (take the cushion away). Cross B (takes the cushion away and paints the bench: two changes). |
 
-### Epistemic status reminder
+## Discussion (4 minutes)
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+Hold up Bruno's three conference answers (enlarged, invented). Each one is the kind of question the conference table asks; children say what is wrong and what a complete answer needs. Unlike the practice items, these are talked about aloud, because they are Bruno's answers, not anyone's paper.
 
-### Framework doctrine versus teaching inference
+**Prompt 1** (walking the wool, like final item 8). Bruno's answer about practice item 6: "The join from try 2 to try 3 is fine, because 'a dry rope knot held last week' is true."
 
-| Statement | Status |
-|---|---|
-| A practice final is a diagnostic, not a verdict. | Framework-derived, appropriate at this grade |
-| Where each student's preparation is weakest. | What this specific activity can show |
-| What the final score will be. | Explicitly outside what this activity establishes |
+*Expected reasoning:* Being true is not enough. Try 3's Remember card has to come from try 2's find-out, which was that the double knot held. The dry-rope card is try 1's old card copied down, so that join is broken.
 
-## What students should already know
+*Common wrong answer:* "Bruno's right, it did hold last week."
 
-**Prerequisite.** The content of Lesson 30 — The Year In Traces — specifically: students review the year using their own traces.
+*Response:* "It did. Now walk the wool: start on try 2's Find out — 'the double knot holds'. Where does the wool land? On the dry-rope card. Same thing? No. So the join is broken, even though the card is true."
 
-**How it was taught.** Through the activity: students order their own traces by term and mark how they changed
+**Prompt 2** (answering a listener with the break test, like final item 9). Bruno's answer about practice item 2: "Hester wasn't surprised at 10 o'clock, so she didn't expect anything."
 
-**Quick check.** Ask for the closing sentence of Lesson 30. An adequate response carries the idea in any wording.
+*Expected reasoning:* Hester did expect something: the ferry at 10, because she read the note. The break test shows it: if the ferry had left at 9, she would have been surprised.
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 30: students order their own traces by term and mark how they changed, in miniature, using one example only. Then ask for the sentence again.
+*Common wrong answer:* "She was just calm, so she didn't expect anything."
 
-## Vocabulary and notation
+*Response:* "Calm means it matched. Ask the break test: if the ferry had gone at 9, would Hester be surprised? Yes. So she was expecting 10. Where did that come from? The note she read."
 
-### expect
+**Prompt 3** (repairing a claim, like final item 10). Bruno's answer about practice item 4: "Hester's fish expectation came true, so her because must have been good."
 
-| | |
-|---|---|
-| **Teacher definition** | the proper word for a guess about what happens next. |
-| **Student wording** | The proper word for a guess about what happens next. |
-| **Correct example** | A student identifies the because half as their weak point. |
-| **Non-example** | Treating the practice score as the final grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the proper word for a guess about what happens next." |
+*Expected reasoning:* Coming true does not make a because good. "My beak is big" is not something Hester noticed or remembered about fish today, so it fails the because check.
 
-### because
+*Common wrong answer:* "It's good, she got the fish."
 
-| | |
-|---|---|
-| **Teacher definition** | the word that joins a guess to where it came from. |
-| **Student wording** | The word that joins a guess to where it came from. |
-| **Correct example** | A student identifies the because half as their weak point. |
-| **Non-example** | Treating the practice score as the final grade. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for the word that joins a guess to where it came from." |
+*Response:* "She did get it. That answers 'came true?'. Now run the because check on 'my beak is big': did she notice it or remember it about fish today? Does it connect? Two different questions, two different answers."
 
+## Exit and Close (2 minutes)
 
-Do not introduce terminology from later grades. Right now as a combined state, carry forward, all notation.
+**Exit ticket** (adult reads; children answer on their sheet with a tick)
 
-## Materials and preparation
+1. "On the final's paper part, do you say your answers out loud?" ☐ yes ☐ no
+2. "At the conference table, does the adult write your words down exactly?" ☐ yes ☐ no
 
-**Teacher materials.** Notebooks; Chart paper; Index cards; A familiar picture book; An audio source.
+**Answers**
 
-**Student materials.** One copy of `Printouts/Lesson_31_Printout.md` per student.
+1. No: you answer on your own paper.
+2. Yes.
 
-**Prior student data required.** Work produced in Lesson 30, kept in the student's folder.
+Final setup for Lesson 32 (done now, before children leave): put a name label on each seat for Lesson 32; stand a folder screen at each place; put a pencil and the Lesson 32 answer card in each tray; seat children who wrote least today where an adult can reread items quietly; pin up the conference timetable for the final week (about six children a day, in class-list order); check the [Final paper](../Final/Final_Exam.md) is printed, one per child.
 
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
+Closing sentence: "In the final I read every question twice; you answer on your own paper, and at the conference table you tell me your thinking." Lesson 32 is the final.
 
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
+## Support and extension
 
-**Room setup.** Whole group for the hook, then pairs for the work step.
+Support: a child who freezes during the practice items may do them one-to-one with an adult behind a screen in the reading corner while the others work; the adult reads each item twice and the child points to the answer. A child who needs more time on item 6 may follow the chain row by row with a finger while the adult reads it again.
 
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
+Extension: a child who finishes early turns over the sheet and draws a fourth try for Wilbur's rope, then writes or draws what goes in its Remember box (it must come from try 3's find-out). Not marked.
 
-## Student printout
+## Homework notes
 
-**File.** `Printouts/Lesson_31_Printout.md`
+"Bramble Farm Open Day", mixed review (5 points). No item repeats the practice paper.
 
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
+Task 1 (2 points): break test on Freya's tractor-ride trailer seats (dry and clean as always). Would Freya be surprised if the seats were soaking wet? Yes (1). What did she expect? The seats would be dry (1).
 
-**Completed before instruction.** Today's question, and the initial-thinking section.
+Task 2 (2 points): Olive expects a long queue at the pony rides. Becauses: A — "the queue was long"; B — she sees lots of animals walking toward the "Pony Rides" balloon. Crosses out A (1); why: A is what she found out, it came after (1).
 
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Look at the difference between the first and the last."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say: same as the real one. Find out now what you need."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** Where each student's preparation is weakest.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "A practice final is a diagnostic, not a verdict. You just saw that when say: same as the real one.
-> Last time we said: Look at the difference between the first and the last. This is the next part of that.
-> It matters because a guess is built, and I can say what it was built from"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** expect, because.
-
-**What students must not infer.** What the final score will be.
-
-### 4. Worked example
-
-**The example.** A student identifies the because half as their weak point.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A student identifies the because half as their weak point. — which demonstrates where each student's preparation is weakest.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** What the final score will be.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A student finds they cannot produce a second cycle. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Treating the practice score as the final grade. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** A full practice final, self-marked against the key.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* Where each student's preparation is weakest.
-- *Not licensed.* What the final score will be.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* Where each student's preparation is weakest.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* Where each student's preparation is weakest.
-- *Not licensed.* What the final score will be.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `A practice final is a diagnostic, not a verdict`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: Expecting runs all the time. Deciding to guess is one small piece.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Now you know what to look at before next time."
-
-**Why this sentence matters.** It is the opening question of Lesson 32, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Predicting means guessing on purpose"
-
-**What the student says or does.** Predicting means guessing on purpose — usually while otherwise engaging well.
-
-**Why it is understandable.** Everyday use of the word implies deliberate effort.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about an expectation they never chose. The chair. The door.
-
-**Say this.** "Expecting runs all the time. Deciding to guess is one small piece."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "'I just knew' is a complete answer"
-
-**What the student says or does.** 'I just knew' is a complete answer — usually while otherwise engaging well.
-
-**Why it is understandable.** The source is invisible, so the expectation feels self-generated.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Push once, every time: 'Knew from what?'
-
-**Say this.** "Everything you expect came from somewhere."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "A wrong expectation was a bad one"
-
-**What the student says or does.** A wrong expectation was a bad one — usually while otherwise engaging well.
-
-**Why it is understandable.** Students carry the general school rule that wrong answers lose points.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Show the mark scheme. Points are for the trace, not the outcome.
-
-**Say this.** "Being wrong costs you nothing. Leaving it blank costs you the points."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Provide the sentence frame on a desk card. Allow drawing for either half.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the student to find an expectation whose source they cannot name.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Right now as a combined state, carry forward, all notation.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_31_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 30 — The Year In Traces |
-| **Leads to** | Lesson 32 — Final Assessment |
-
-**Transition in.** Lesson 30 established students review the year using their own traces. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes students rehearse the final under conditions. Lesson 32 assumes it and builds students demonstrate the year's outcomes.
+Task 3 (1 point): "I hope I win the pumpkin prize" is a wish (1).

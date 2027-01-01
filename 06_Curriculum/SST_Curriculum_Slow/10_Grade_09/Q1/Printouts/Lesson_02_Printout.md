@@ -1,83 +1,72 @@
-# Lesson 2 Student Printout: Affective Role Simulation - Explain
+# Lesson 2 Printout — The Affective Simulation Engine
+**Grade 9** · The SST Proposal · **Quarter 1** · **50 minutes**
 
-**10_Grade_09** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+> Before his first Saturday request show, Pell expects callers to sound warm when he reads requests early, is nervous, and plans to read the list first.
 
-## What I think before the lesson
+SST says the engine forecasts how others will respond. Underline the words that are that forecast.
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+What the manuscript says:
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- "The cognitive-affective mechanism responsible for generating internal simulations of expected emotional feedback in social contexts. It forecasts how others will feel or respond to one’s behavior or presence." (SST Appendix A, Affective Simulation Engine)
+- The simulation "encodes predicted emotional responses (e.g., warmth, disapproval) and anticipated shifts in relational dynamics" (SST 2.1).
 
-## Follow-along notes
+| Term | Definition |
+|---|---|
+| affective simulation engine | In SST, "The cognitive-affective mechanism responsible for generating internal simulations of expected emotional feedback in social contexts" (SST Appendix A). |
+| role simulation | SST's proposed internal forecast of how others will respond emotionally to a person acting in a role; the Abstract says such simulations comprise "identity expectations, behavioral templates, and emotionally weighted narratives". |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask three questions of every sentence: **Whose response? When? To what?**
 
-## Worked example : we do this together
+Colour code: **blue** = others' expected response (future) · **red** = own present feeling (now) · **green** = planned action.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| Others' expected response (future) | Own present feeling (now) | Planned action |
+|---|---|---|
+| callers will sound warm *if* he reads requests early | nervous | read the request list first |
 
+The role simulation in the text is ‘callers will sound warm when he reads requests early’.
 
+**Not like this:** ‘Pell's simulation is that he feels nervous.’ Nervousness is Pell's own feeling now; it forecasts nothing about anyone else.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+> Before her first outing as crew captain, Ilse expects the crew to look pleased if she calls a short warm-up, feels proud to have been chosen, and plans to keep the warm-up to ten minutes.
 
-### Example two : this one is different
+| Others' expected response (future) | Own present feeling (now) | Planned action |
+|---|---|---|
+| | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Frames:
 
-## My own work
+- The expected response of others is ________________, from ________ (who), in response to ________________ (what Ilse does).
+- Ilse's own present feeling is ________; it is not the simulation because ________________________________.
+- Ilse's planned action is ________________; it is what the forecast is about, not the forecast.
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> (a) Before her first tour, Nadia expects visitors to look delighted when she plays the old foghorn recording, feels unsure about the steep stairs, and plans to start the tour in the lamp room.
+>
+> (b) On the morning of her second tour, Nadia is excited and plans to tell the shipwreck story first.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| | Others' expected response (future) | Own present feeling (now) | Planned action |
+|---|---|---|---|
+| (a) | | | |
+| (b) | | | |
 
-## Compare with a partner
+If a column is not stated in the sentence, write ‘—’. Do not invent it.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which sentence states a role simulation? ______ Which does not, and why? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+*Before the club's quiz evening, the Fenwick Chess Club secretary expects members to cheer if she announces the prizes first, feels tired after work, and plans to keep the rules short.*
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. The expected response of others: ______________________________________________
+2. The secretary's present feeling: ____________. Why it is not the simulation: ______________________________________________

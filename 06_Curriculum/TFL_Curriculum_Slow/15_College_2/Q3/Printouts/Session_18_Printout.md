@@ -1,228 +1,90 @@
-# Session 18 Student Printout — Critiquing Your Own Protocol
+# Session 18 Printout — Claim Scale and Resolution
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 5.4: "TFL is a local mechanistic framework describing short-timescale recursive integration". Core 2.2 lists the order inside one cycle but gives no duration. Exploratory 3.2 (the Exploratory Edition's claim): an unresolved simulation circulates "across timescales ranging from sub-second micro-loops to reactivation that surfaces only after days or longer".
 
----
+Preparation question: what is the shortest event a once-a-day diary could catch?
 
-## Today's question
+______________________________________________________________
 
-**Critiquing Your Own Protocol: students apply the critique standard to their own work?**
+## Opening problem — the paper strip
 
-## What I think before the session
+Your strip is one day: 24 cm = 24 hours. Mark the evening diary entry at 21 cm. Mark a 10-minute episode (about 1.7 mm) anywhere.
 
-Answer this **before** your teacher explains anything.
+What would a design need to "see" that episode? What does the diary actually have?
 
-My first answer to today's question:
+______________________________________________________________
 
-____________________________________________________________
+## The Ashcombe Institute diary study (invented)
 
-____________________________________________________________
+25 participants follow an online puzzle board that reveals one tile each evening. Each evening for 14 days they make one diary entry recalling whether their expectation about that day's tile came to mind during the day, rating how intense it felt (1–7), and answering "Which came first: the feeling or the expectation?"
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The legitimate claim is usually much weaker than the one made."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A self-critique naming four genuine failures.
-
-| Step | What I write |
+| | Ashcombe claim |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A | "Intensity is registered before the simulation forms": 78% of entries said "the feeling came first" |
+| B | Expectations rated more intense in an evening entry were more often reported as having come back that day |
+| C | Expectations "recur within minutes of being formed" |
+| D | Expectations were reported on more days in week 1 (mean 4.6 of 7) than in week 2 (mean 2.9 of 7) |
 
-Why this is a valid example:
+**Follow-up proposal.** A 20-minute lab session after the tile is revealed: filler task, probes every 120 seconds (a study convention), 10 probes.
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+- **Observation scale:** the time between successive observations in a study.
+- **Claim scale:** the timescale a claim is about.
+- **Resolution declaration:** a statement of which claims a design can and cannot address, given its observation scale.
 
-### Example one
+> **Detection probability (classroom model).** An episode lasting d seconds, probes every k seconds, onset equally likely at any moment. Probability that at least one probe falls inside the episode = d/k if d < k, and 1 if d ≥ k.
+> The model applies to momentary probes, not to recall of a whole day. Probabilities to two decimal places.
 
-The case: A failure the student had not previously noticed.
+| How often the study looks (observation scale) | How long the thing in the claim lasts (claim scale) |
+|---|---|
+| | |
 
-What was there before: ____________________________________________________________
+## Worked example — probes every 120 s
 
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A self-critique concluding the protocol is sound.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Self-critique naming at least four failures in their own protocol.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Episode d | d < k? | Probability | Reported |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 30 s | yes | 30/120 | 0.25 |
+| 90 s | yes | 90/120 | 0.75 |
+| 150 s | no | 1 | 1 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not a repair:** *"To test claim A properly we will probe every 2 seconds."* Why not? ______________________________________________
 
-____________________________________________________________
+## Practice — declaration for the follow-up (together)
 
-____________________________________________________________
+| Template line | Ashcombe follow-up |
+|---|---|
+| Observation scale | |
+| Claims this design can address | |
+| Claims it can address only partly | |
+| Claims it cannot address | |
+| What a null result would not show | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — the diary
 
-____________________________________________________________
+1. For each claim, can the diary address it? Give one reason.
 
-### My work is complete when
+| Claim | Can address? | Reason |
+|---|---|---|
+| A | | |
+| B | | |
+| C | | |
+| D | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+2. Write a three-sentence resolution declaration for the diary.
 
-## Compare with a partner
+   ______________________________________________
+   ______________________________________________
+   ______________________________________________
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+3. Which edition's timescale claim does claim D speak to? Give the section. ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Finding them yourself is cheaper than a reviewer finding them."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 18 | Student Printout
+1. Probes every 90 seconds. Probability of catching an episode of 54 seconds? ______ Of 120 seconds? ______
+2. In a design with one probe every 5 minutes, the authors claim that "the simulation fades within 20 seconds of contradiction". Observation scale: ______ Claim scale: ______ Can the design address the claim? ______

@@ -1,79 +1,27 @@
-# Session 12 Homework — The Midterm Review
+# Session 12 Homework — Auditing the Postal Sorter Proposal (PS-12)
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
-**Follows:** Session 12 — The Midterm Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Proposal PS-12** (Postal Sorter Task; a study team; invented). Stated aim: *PS-12 will show that affect, not uncertainty, arousal or habit, keeps chute predictions alive, and will identify the chemistry of E(t).*
 
-Name: ______________________   Date set: ________   Due: ________
+- **Arm 1** (N = 120, 30 per cell): stakes (1 or 10 tokens) × label (sharp or blurred), between participants. Checks after the sealed prediction: rated intensity (2.0 points higher at 10 tokens in the pilot) and rated arousal (pilot 90% CI for the high-minus-low difference [0.1, 0.6]). The proposal adopts the rule: "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)."
+- **Arm 2** (N = 30): crossover (10 tokens then 1, or 1 then 10, at random); every trial in both periods uses the training parcel practised before the study; the second period starts straight after the first.
+- **Arm 3** (N = 20): a saliva-marker measure taken before and after the task, 'to identify the neurotransmitter that carries E(t)'.
+- Analysis plan: participants who show no recurrence on the practice parcels are excluded, 'since the loop is not running for them'.
 
----
+## Task 1 — The identification table (4 points)
 
-## 1. Recall *(1 point)*
+Write PS-12's identification table for the uncertainty-only, arousal-only and habit-based accounts: for each, its prediction, the design feature (if any) that separates it from TFL, the identifying assumption, and the remaining threat. Include the analysis plan's exclusion rule where it belongs.
 
-Write the sentence Session 12 ended on, from memory:
+## Task 2 — The Core 4.6 check (2 points)
 
-> "The examination covers everything up to here."
+Does PS-12 keep everything Core 4.6 says an adaptation may not eliminate? Quote the clause you rely on.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Scope of Arm 3 (2 points)
 
-____________________________________________________________
+Say which edition's claim Arm 3 tests, quoting the passages that decide it, and what any result of Arm 3 could show about TFL.
 
-____________________________________________________________
+## Task 4 — One repair (2 points)
 
-## 2. The task *(2 points)*
-
-Review covering the constraint, the instruments, the plan, and scope.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the cohort identifies its own weakest area
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 13 is **The Operationalisation Examination**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Redesign one failing arm so that it separates TFL from the rival it now leaves standing, and state the identifying assumption your repair relies on.

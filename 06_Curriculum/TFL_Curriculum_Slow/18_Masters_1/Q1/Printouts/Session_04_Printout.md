@@ -1,228 +1,96 @@
-# Session 4 Student Printout — Persistence Criterion And Sampling
+# Session 4 Printout — The Choices the Core Leaves Open
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: list every parameter Core 2.5 names and the value each edition gives.
 
----
+| Parameter named in Core 2.5 | Value in the Core Edition | Value in the Exploratory Edition |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
 
-## Today's question
+## Reanalysis LC-G (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-**Persistence Criterion And Sampling: students fix the criterion and interval before data exist?**
+An archived Lantern Corridor dataset, N = 64, in which every spoken probe answer was time-stamped, so the same recordings can be re-scored under different settings. Stakes 1 or 10 points within person. Probes every 20 seconds — a study convention — four per trial. Effect = high-minus-low-stakes mean persistence run, in probes.
 
-## What I think before the session
+Choices varied: answer window (2, 4 or 8 seconds of speech after each probe tone); partial-match rule (strict, lenient); run threshold (≥ 2, ≥ 3).
 
-Answer this **before** your teacher explains anything.
+Three choices LC-G did **not** vary: ______________ · ______________ · ______________
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+- **open operational choice** — a decision a study must make that the manuscripts leave open (window length, persistence threshold, partial-match rule), Core 4.6 "parameter values … coding labels".
+- **robustness grid** — the table of results under every combination of the open operational choices a study names.
+- **decisive choice** — the open choice whose setting changes the conclusion in the robustness grid.
 
-____________________________________________________________
+**Convention 2:** "The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Convention 4:** "Strict: only a probe naming the same predicted outcome counts as a match. Lenient: a probe naming the same event with a different or unspecified outcome also counts. Both are study conventions." Persistence run = consecutive matched probes from the first; threshold ‘≥ 2’ or ‘≥ 3’ as stated (study convention). In LC-G a run below the threshold scores 0; a run at or above it scores its length.
 
-Why:
+**Convention 7:** "Significant" means p < .05 two-sided in that cell; the conclusion is stated conditioned on the decisive choice.
 
-____________________________________________________________
+**Source tension 2.** Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle." — no value. Its compact form "is offered only as a notational summary of what the preceding subsections already state in full." Core 4.6 forbids eliminating "fixed temporal windows" but gives no length. Neither edition gives a value for any of these.
 
-## Words I need today
+**How to find a decisive choice:** compare cells that differ in one choice only. If switching that choice moves a cell across p < .05, the choice is decisive.
 
-**executable** — runnable by a competent stranger with no clarification.
+## Worked example — the 2-second row
 
-My own example: ____________________________________________________________
+| Window 2 s | Strict, ≥ 2 | Strict, ≥ 3 | Lenient, ≥ 2 | Lenient, ≥ 3 |
+|---|---|---|---|---|
+| Effect (probes) | .21 | .14 | .48 | .39 |
+| p | .19 | .31 | .004 | .02 |
+| Significant? | no | no | yes | yes |
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+Rule switched (threshold fixed): flips in both pairs. Threshold switched (rule fixed): no flip. **Decisive in this row: the partial-match rule.** *With a 2-second window, higher stakes lengthened persistence runs under the lenient rule (.48 and .39 probes) but not under the strict rule (.21 and .14).*
 
-My own example: ____________________________________________________________
+**Non-example.** "The threshold is decisive, because raising it cuts .48 to .39 and .21 to .14." It changes the size, but no cell crosses the line — not decisive.
 
-**resolution declaration** — a statement matching claim scale to observation scale.
+## Practice — the full LC-G grid
 
-My own example: ____________________________________________________________
+All twelve results (effect in probes, p):
 
+- 2 s: strict ≥ 2 .21 (.19); strict ≥ 3 .14 (.31); lenient ≥ 2 .48 (.004); lenient ≥ 3 .39 (.02)
+- 4 s: strict ≥ 2 .26 (.11); strict ≥ 3 .18 (.24); lenient ≥ 2 .52 (.002); lenient ≥ 3 .44 (.008)
+- 8 s: strict ≥ 2 .30 (.07); strict ≥ 3 .22 (.16); lenient ≥ 2 .55 (.001); lenient ≥ 3 .47 (.005)
 
-## Follow-along notes
+| Window | Strict, ≥ 2 | Strict, ≥ 3 | Lenient, ≥ 2 | Lenient, ≥ 3 |
+|---|---|---|---|---|
+| 2 s | | | | |
+| 4 s | | | | |
+| 8 s | | | | |
 
-Last session ended on this sentence: "A student who cannot produce one has built the circle in."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A criterion with an explicit partial-match rule.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named vulnerability and the prespecification that closes it.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A criterion leaving borderline responses to judgement.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete both specifications and name one way the criterion could be adjusted post hoc.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Choice switched | Pairs compared | Pairs that flip | Decisive? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Rule (strict → lenient) | | | |
+| Threshold (≥ 2 → ≥ 3) | | | |
+| Window (2 → 4, 4 → 8, 2 → 8) | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Conditioned claim: The stakes effect appears only when ______________; under ______________ it does not reach p < .05.
 
-____________________________________________________________
+(a) Which setting of the decisive choice is closer to the claim that the *predicted content* persists, and what warrant could the other setting have?
 
-____________________________________________________________
+(b) What had to be fixed before data, and why?
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — Reanalysis LC-G2 (Tarnwick; invented)
 
-____________________________________________________________
+A smaller archived Lantern Corridor dataset, N = 40, re-scored with the run threshold fixed at ≥ 2.
 
-### My work is complete when
+| Window | Strict, ≥ 2 | Lenient, ≥ 2 |
+|---|---|---|
+| 2 s | .08 (p .61) | .19 (p .21) |
+| 4 s | .12 (p .44) | .41 (p .01) |
+| 8 s | .15 (p .33) | .45 (p .006) |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Mark the significant cells. (b) Run the decisive-choice check for the rule and for the window. (c) Write the conditioned claim. (d) What would the team have reported if it had analysed only 4 s strict, or only 4 s lenient? (e) Which choice did LC-G2 not vary that the claim must also be conditioned on?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your sampling interval sets a floor on what you can see."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 4 | Student Printout
+1. A grid gives: window 3 s — strict .10 (p .40), lenient .12 (p .33); window 6 s — strict .35 (p .01), lenient .38 (p .008). Which choice is decisive?
+2. Why can neither edition settle LC-G's decisive choice?
+3. Write LC-G's conditioned claim in one sentence.

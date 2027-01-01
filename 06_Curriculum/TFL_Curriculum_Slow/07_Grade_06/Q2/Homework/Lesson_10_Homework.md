@@ -1,79 +1,38 @@
-# Lesson 10 Homework — Update Rate Is Not Duration
+# Lesson 10 Homework — Classroom Conventions
+**Grade 6** · Naming The System · **Quarter 2** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 2**
-**Follows:** Lesson 10 — Update Rate Is Not Duration · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Nico moved to Harbourtown at the start of the school year. These are four of his revision notes:
 
-Name: ______________________   Date set: ________   Due: ________
+1. *TFL windows last 200 ms.*
+2. *Core 2.2 lists the steps inside one cycle.*
+3. *Pia's E(t) was medium.*
+4. *Classroom convention, not a manuscript value: 200 ms per window.*
 
----
+## Task 1 — Sort the notes (2 points)
 
-## 1. Recall *(1 point)*
+Write **manuscript statement**, **labelled convention** or **unlabelled convention** for each note.
 
-Write the sentence Lesson 10 ended on, from memory:
-
-> "Update rate is not content duration."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Identify which of six statements confuse the two, and correct each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies at least five correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Counting Windows**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Note | Kind |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
 
-You may revise and resubmit this once.
+## Task 2 — Repair two notes (2 points)
+
+Rewrite notes 1 and 3 so they pass the label test (number stated · our choice · no source claim).
+
+Note 1: ______________________________________________________________
+
+Note 3: ______________________________________________________________
+
+## Task 3 — Honest is not the same as true (1 point)
+
+Nico asks: *If I add the label, does that make 200 ms correct?* Answer him in one or two sentences.
+
+______________________________________________________________________
+
+______________________________________________________________________

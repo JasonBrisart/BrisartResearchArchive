@@ -1,79 +1,30 @@
-# Lesson 1 Homework — The Two Gates
+# Lesson 1 Homework — The Strathy Book Club Newsletter
+**Grade 12** · Falsification and Scope · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 1**
-**Follows:** Lesson 1 — The Two Gates · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Strathy Book Club (invented) read both editions of TFL and printed some statements about them in its newsletter. The manuscript words you need are printed here.
 
-Name: ______________________   Date set: ________   Due: ________
+- **Core 4.1, second sentence:** "In this view, stronger affective support produces greater continuity of active content and stronger bias under ambiguity."
+- **Core 4.1, *Persistence* bullet:** "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+- **Core 4.4, first and last sentences:** "Any later empirical translation of TFL would need some way of making visible three broad functional tendencies: the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation." … "These are described here as interpretive contours rather than as a fixed observational scheme."
+- **Core 4.6, first sentence:** "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
+- **Exploratory 6.0, end of the last sentence:** "a constrained, falsifiable architecture intended to be tested, refined, and built upon."
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+For each newsletter statement, write true or false and quote the words, with their section, that decide it.
 
-Write the sentence Lesson 1 ended on, from memory:
+(a) ‘The Core tells researchers exactly which measurements a test of TFL must use.’
 
-> "Argue against it as well as you argue for it. That is the year."
+(b) ‘Neither edition reports the result of any test of TFL.’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+(a) Which is the better starting point for a falsification condition — the second sentence of Core 4.1 or the *Persistence* bullet? Give the reason, using the words of the sentence you choose.
 
-____________________________________________________________
+(b) Under its own stated conditions, what does the *Persistence* bullet forbid?
 
-## 2. The task *(2 points)*
+## Task 3 (1 point)
 
-Record both gates in the front of the lab book and sign underneath.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has recorded both gates
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 2 is **What Falsification Requires**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The newsletter ends: ‘If TFL were really falsifiable, its authors would have listed what would refute it.’ Is this reasoning sound? Explain in two or three sentences, using the definition of *falsifiable* from Lesson 1.

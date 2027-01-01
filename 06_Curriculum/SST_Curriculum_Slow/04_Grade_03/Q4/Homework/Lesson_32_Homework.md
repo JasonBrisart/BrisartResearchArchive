@@ -1,37 +1,57 @@
-# Lesson 32 Homework: Possible Role Revision - Review
+# Lesson 32 Homework — A Note Home: The 3:00 Train
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **10 minutes** · optional, not scored
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult at home.* Today the class sat the Grade 3 Final. Nothing on this sheet is scored, and nothing needs to come back to school. If you would like to, read the short story below together and try the four puzzles. Every puzzle is about the story's characters, and the answers are at the foot of the page.
 
-## 1. Recall *(1 point)*
+**The 3:00 Train from Rowan Halt**
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+1. At 2:55 Mira the meerkat waited on the platform at Rowan Halt with her picnic basket.
+2. Mira said, "I think the train will get to Daisy Bank by 3:20."
+3. Mira said, "I hope I get a seat by the window."
+4. At 3:00 Teddy the tapir, the guard, blew his whistle, and the train left.
+5. At 3:10 a family of sheep walked across the line. The train stopped and waited for them.
+6. The train got to Daisy Bank at 3:25.
+7. Teddy said, "We were late because the driver is slow."
 
-## 2. The task *(2 points)*
+**Class rules (classroom conventions, not from SST)**
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+- An expectation says what someone thinks will happen. A hope is what someone wants to happen.
+- **Marking rule:** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
+- **Not told rule:** "If the record does not say, write 'not told'. Never write 'no' and never guess."
+- **Another-reason frame:** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Puzzle 1
 
-## 3. Explain it *(1 point)*
+Which line is Mira's expectation, and which line is her hope?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Expectation: line ______   Hope: line ______
 
-## 4. Carry forward *(1 point)*
+## Puzzle 2
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Mark Mira's expectation ✓, ✗ or ?. ______
 
-## How this is marked
+Why? ____________________________________________________________
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Puzzle 3
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Did Mira get a seat by the window? Write what the story tells us.
 
+____________________________________________________________________
+
+## Puzzle 4
+
+Teddy says the train was late "because the driver is slow". Give another reason, using the frame.
+
+Another reason could be ____________________________. The story gives this line: ______ / The story doesn't say.
+
+---
+
+**Answers, for the adult at home**
+
+1. Expectation: line 2 — Mira says what she thinks will happen. Hope: line 3 — she says what she wants.
+2. ✗. The train did get to Daisy Bank, but at 3:25, after 3:20: the same thing happened differently.
+3. Not told. The story never says where Mira sat, so we write "not told", not "no".
+4. Another reason could be the sheep on the line. The story gives this line: line 5. ("The driver is slow" is a word about the whole driver; no line in the story shows how the driver drove.) Any other reason the story allows, written with "The story doesn't say", is also right.

@@ -1,83 +1,74 @@
-# Lesson 22 Student Printout: Sampling External Feedback - Repair
+# Lesson 22 Printout — Summing Up Many Rounds
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What reaches the learner’s record?
+Row 1: difference **+2**. Row 2: difference **−2**.
+Ezra says: "Add them and divide by 2: the average difference is 0. So on average the expectations were exactly right."
 
-## What I think before the lesson
+Do you agree? Why? _____________________________________________
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Size of mismatch:** the difference without its sign. **Average size:** total size ÷ number of comparable rows.
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+The summary box (classroom conventions, not values from the manuscript):
+- **Comparable rows** — rows with a difference (not "cannot tell")
+- **Matches** — rows with difference 0, written "__ out of __ comparable rows"
+- **Total size** — the sizes added up
+- **Average size** — total size ÷ comparable rows
+- **Above / below** — rows with positive / negative differences
 
-## Follow-along notes
+Pluses and minuses cancel if you average signed differences. Sizes don't.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## Worked example : we do this together
+## Worked example — Mesa, Week 2
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Round | Expected | Observed | Difference | Size |
+|---|---|---|---|---|
+| 1 | 3 | 3 | 0 | 0 |
+| 2 | 4 | 3 | −1 | 1 |
+| 3 | 3 | 3 | 0 | 0 |
+| 4 | 3 | 5 | +2 | 2 |
+| 5 | 4 | 4 | 0 | 0 |
+| 6 | 2 | 3 | +1 | |
+| 7 | 3 | 3 | 0 | |
+| 8 | 4 | 2 | −2 | |
+| 9 | 3 | 3 | 0 | |
+| 10 | 3 | 4 | +1 | |
 
-## Guided practice
+**Matches (worked):** zeros in rows 1, 3, 5, 7, 9 → **5 out of 10** comparable rows.
 
+**Not like this:** Ezra adds the signed differences: 0 − 1 + 0 + 2 + 0 + 1 + 0 − 2 + 0 + 1 = +1, and 1 ÷ 10 = 0.1. He writes: *Mesa's expectations were off by only 0.1 on average.* Why is that misleading? ______________________________
 
+## Practice — total size
 
-### Example one
+Finish the size column (rows 6–10). Size strip — draw one box per step of size:
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Row 2 ▢ · Row 4 ▢▢ · Row 6 ____ · Row 8 ____ · Row 10 ____
 
-### Example two : this one is different
+Total size = ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own — the summary box
 
-## My own work
+| | |
+|---|---|
+| Comparable rows | |
+| Matches | ___ out of ___ |
+| Total size | |
+| Average size (total size ÷ comparable rows) | |
+| Above (positive), which rows | |
+| Below (negative), which rows | |
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+*In Week 2, Mesa's expected score matched in __ of __ comparable rounds; the average size of mismatch was __; observed was above expected in __ rounds and below in __.*
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A 4-row ledger has differences +1, 0, −3, 0.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Matches: ___ out of ___
+2. Total size: ___ Average size: ___
+3. Ezra's signed average: ___ Why is it misleading here? ______________________________

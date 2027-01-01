@@ -1,82 +1,77 @@
-# Lesson 30 Student Printout: A Careful Story Ending - Repair
+# Lesson 30 Printout — Writing a Careful Ending
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+The adult reads every line aloud. The child points, circles or says; the adult scribes anything said.
 
-## What I think before the lesson
+## Opening problem — "The Puppet Show Tickets"
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+| Page | Adult reads | Picture |
+|---|---|---|
+| 1 | "Benny has four tickets for the puppet show." | [Picture: Benny the bear holding four paper tickets with stars] |
+| 2 | "He gives one to Pip, one to Zara and one to Lulu. He keeps one." | [Picture: Benny holding out tickets; three hands reaching] |
+| 3 | "Pip and Zara take their tickets. Lulu's ticket is on her chair. She has not picked it up yet." | [Picture: Pip and Zara holding tickets; a ticket lying on an empty small chair] |
+| 4 | "The show has not started." (The story stops.) | [Picture: a puppet theatre with the curtain closed] |
 
-## Words I need today
+Adult reads Benny's endings, then asks: "Does any of these say more than the story told?"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+- (a) "Everyone loved the show forever."
+- (b) "Lulu didn't want to come."
+- (c) "Benny is the best ticket-giver."
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Check an ending **one part at a time**. Keep each part the story tells. Cut each part that says too much, and say why.
 
-## Worked example : we do this together
+| Card | Kind | Fix |
+|---|---|---|
+| [Picture: a pencil adding a squiggle] | **Made up** — no page shows it | Cut it. Say what the story showed. |
+| [Picture: a name badge] | **Judging** — good, bad, best, silly | Say what the character did. |
+| [Picture: a thought cloud] | **Thinks it means** — not what was seen or heard | Say what was seen. Keep "no answer yet". |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Then: **"The story tells us ___. The story does not tell us ___."**
 
-## Guided practice
+## Worked example
 
+(a) "Everyone loved the show" ✂ "forever" → both parts made up: the show never starts.
+Careful ending: "The story tells us Pip and Zara took their tickets. The story does not tell us whether Lulu will come."
 
+## Practice
 
-### Example one
+For each part, the child holds up the open book ("keep": the story tells it) or a too-much card, and says the reason.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Ending | Part | Keep or cut? | Kind |
+|---|---|---|---|
+| (b) | "Lulu didn't want to come." | keep · cut | made up · judging · thinks it means |
+| (c) | "Benny is the best ticket-giver." | keep · cut | made up · judging · thinks it means |
+| (h) | "Pip and Zara took their tickets," | keep · cut | made up · judging · thinks it means |
+| (h) | "and Lulu didn't want to come." | keep · cut | made up · judging · thinks it means |
 
-### Example two : this one is different
+## On your own — "The Paint Pots"
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Page | Adult reads | Picture |
+|---|---|---|
+| 1 | "Zara pours blue paint and yellow paint into one pot." | [Picture: Zara the zebra pouring from a blue pot and a yellow pot into one pot] |
+| 2 | "She stirs, and it turns green." | [Picture: green paint in the pot, a stick] |
+| 3 | "Pip asks, 'Can I have some green?'" | [Picture: Pip the penguin with an empty paint pot, speech bubble] |
+| 4 | "Zara is still stirring." (The story stops.) | [Picture: Zara stirring; Pip waiting] |
 
-## My own work
+| Ending | Part | Keep or cut? | Kind |
+|---|---|---|---|
+| (d) | "Zara never shares." | keep · cut | made up · judging · thinks it means |
+| (e) | "Pip painted a beautiful tree." | keep · cut | made up · judging · thinks it means |
+| (f) | "Zara is the best painter." | keep · cut | made up · judging · thinks it means |
+| (g) | "Zara mixed green," | keep · cut | made up · judging · thinks it means |
+| (g) | "Pip painted a tree," | keep · cut | made up · judging · thinks it means |
+| (g) | "and Zara never shares." | keep · cut | made up · judging · thinks it means |
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+At the adult's table: the reason for each cut in (g), and a careful ending (adult scribes):
+The story tells us ______________________.
+The story does not tell us ______________________.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Adult reads: "Which part of 'Zara mixed green, and Pip painted a tree' says too much?" Child points: [Zara mixed green] [and Pip painted a tree]
+2. Adult reads: "Which kind of too much is it?" Child points: [a pencil adding a squiggle] [a name badge] [a thought cloud]

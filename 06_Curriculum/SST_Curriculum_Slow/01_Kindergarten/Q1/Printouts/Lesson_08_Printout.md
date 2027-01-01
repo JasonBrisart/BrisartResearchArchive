@@ -1,82 +1,59 @@
-# Lesson 8 Student Printout: Before the Reveal - Review
+# Lesson 8 Printout — A Guess at the Pond
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+> **For the adult.** You tell the story and move the boats; the child places cards and says the frames with your help. "Guesses first, then the boat goes." The cards mean the same here as at the playground.
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+Gus says: "Momo guessed the low swing, and Pip picked the low swing." What did Gus mix up?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+The adult says: "Same cards, new place. Cloud: someone's guess. Eye: the story showed it. Question: we don't know yet."
 
-## Follow-along notes
+## The pond
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: the Puddle Lane pond seen from above — reeds at the far end, a green lily pad in the middle, the near bank where the boats start.]
 
-## Worked example : we do this together
+## Worked example — Tavi's boat
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Tavi: "I think my boat will reach the reeds." [Picture: a boat at the reeds] | ⚪🔺 different | [Picture: Tavi's boat stopped at the lily pad] |
 
-## Guided practice
+"Tavi guessed the reeds. It was different."
 
+## Practice — Rosa's boat (together)
 
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Rosa: "I think my boat will reach the reeds." [Picture: a boat at the reeds] | [card] | [Picture: Rosa's boat at the reeds] |
 
-### Example one
+## On your own — Momo's boat and the end of the story
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Guess ☁ | Shape | What happened 👁 |
+|---|---|---|
+| Momo: "I think my boat will stop at the lily pad." [Picture: a boat stopped on the lily pad] | [card] | [Picture: Momo's boat at the reeds, past the lily pad] |
 
-### Example two : this one is different
+[Picture: Pip the penguin at the edge of the pond. Words: "Can I sail next?" The story ends.]
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Sentence (adult reads) | Card |
+|---|---|
+| "Pip sailed next." | [card] |
 
-## My own work
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Say the whole story (adult gives each frame): "Tavi guessed ___. It was ___. Rosa guessed ___. It was ___. Momo guessed ___. It was ___. Pip asked to sail. We don't know yet."
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Guess | Shape | What happened |
+|---|---|---|
+| Tavi: "I think the duck will swim to the reeds." [Picture: a duck at the reeds] | [card] | [Picture: the duck sitting on the lily pad] |
 
-## Carry forward
+"Which card goes on Tavi's words?" "Same or different?"
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Momo's strip: cloud ____ eye ____ shape card ____  "Pip sailed next": ____  Whole story said with frames? ____
+> Exit ticket: 1 ____ 2 ____

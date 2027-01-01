@@ -1,25 +1,70 @@
-# Quarter 1 Project: The SST Proposal
+# Quarter 1 Project — An Annotated Map of the SST Loop
+**Grade 9** · The SST Proposal · **Quarter 1** · **25 points**
 
-**Target outcome:** Reconstruct the proposed loop and identify its evidential gaps.
+Name: ______________________  Date: ______________
 
-## The task
-Create a new fictional case or hypothetical design integrating **Affective Role Simulation** and **Sampling External Feedback**. Do not collect real-person information.
+**Set:** Lesson 1. **Due:** after Lesson 8, before the Q1 Test.
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Create a fictional case with these three fields. Separate explicit information from theoretical interpretation.
-3. Apply the second distinction: Build an available/sampled/interpreted table for four invented comments, one unread.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+## The task in plain words
 
-## Product
-A five-stage mechanism map with explicit unknowns.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+Make a one-page map of the loop that SST proposes in Sections 2.1–2.5. The map must show what the manuscript says, mark clearly which connections are the manuscript's and which are yours, line up the three ways the manuscript names its loop, and end with an honest statement of what the manuscript says about its own evidence. Then use your map to read a short invented story and say which parts of the loop the story does and does not show.
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+Each part of the task matches a lesson, so you can build the map as the quarter goes on: quotations (Lessons 1–5), arrows (Lesson 6), crosswalk (Lesson 7), status statement (Lesson 8), story trace (Lessons 2–5).
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+## What you are given
+
+- The manuscript sections 2.0–2.5, the Abstract, Appendix A, Appendix B.1, 5.0, 5.1 and Appendix C (from your teacher and your printouts).
+- The blank map template below.
+- The invented story *Pell's second show* below.
+
+### Map template
+
+```
+ ┌──────────────────────┐        ┌──────────────────────┐
+ │ 2.1 Affective         │        │ 2.2 Real-Time         │
+ │ Simulation Engine     │        │ Feedback Sampling     │
+ │ quote: …              │        │ quote: …              │
+ └──────────────────────┘        └──────────────────────┘
+            ┌──────────────────────┐
+            │ 2.3 Prediction Error  │
+            │ Detection   quote: …  │
+            └──────────────────────┘
+ ┌──────────────────────┐        ┌──────────────────────┐
+ │ 2.4 Role Recalibration│        │ 2.5 Synchronization   │
+ │ quote: …              │        │ Stabilization quote: …│
+ └──────────────────────┘        └──────────────────────┘
+
+ Crosswalk box: Abstract | Sections 2.1–2.5 | Appendix B.1 | mark
+ Status statement (three sentences):
+```
+
+Draw the arrows yourself. Label each arrow *stated (section, words)* or *inferred*.
+
+### The story: *Pell's second show* (invented; Radio Kestrel, a fictional community radio station)
+
+1. Before his second Saturday request show, Pell wrote in the station's host notebook: ‘Tonight they'll be happier if I get to the requests early.’
+2. He felt jittery while the opening jingle played.
+3. At 19:10 he read the first three requests straight away.
+4. Four messages reached his on-air screen before 19:30; two thanked him for the early requests, and the narrator says Pell grinned at the screen.
+5. Eleven more messages arrived after he signed off; he read them on Monday.
+6. In the station newsletter the following week, the station manager called Pell ‘our requests man’.
+
+## Steps
+
+1. **Components.** In each of the five boxes, write one exact quotation from that section of the manuscript (2.1, 2.2, 2.3, 2.4 or 2.5) that says what the component does, with its section number. Each quotation must be a mechanism claim.
+2. **Links.** Draw every arrow your loop needs. Label each one *stated*, with the section and the exact connecting words, or *inferred*. You must include at least four stated links and you may include inferred ones, as long as they are labelled.
+3. **Crosswalk.** In the crosswalk box, line up the Abstract's five symbols, the five Section 2 headings and the six Appendix B.1 symbols. Mark each row as a stated match, a possible match or a gap (and say between which lists). Include the F row and say what F means in the Abstract and in B.1.
+4. **Story trace.** Under the map, make a table with one row per component. For each, write whether *Pell's second show* shows it, and the sentence number(s) that do, or write *not shown* and why. Where the story shows only something outward (a statement, an action, a message on a screen), say so.
+5. **Status statement.** At the bottom of the page, write three sentences on SST's evidence status. Quote SST 5.0 and SST 5.1 exactly, and say what Appendix C contains.
+
+## What to hand in
+
+One page (both sides allowed): the map with five quotations and labelled arrows, the crosswalk box, the story-trace table and the three-sentence status statement.
+
+## What is never scored
+
+- How neat or artistic the drawing is.
+- Whether you agree with SST, or think it is right or wrong.
+- Any opinion about Pell as a person. Write only about what the story records.
+
+Use nothing personal and nothing about any real person: only the manuscript and the invented story.

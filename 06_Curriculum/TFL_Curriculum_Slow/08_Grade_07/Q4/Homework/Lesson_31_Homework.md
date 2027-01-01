@@ -1,79 +1,27 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — Four Labels At The Library
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Start with the task for your most frequent error label from the practice paper. Do all four. Bertram Shaw is the librarian at Fernmouth Library; everything here is invented.
 
-Name: ______________________   Date set: ________   Due: ________
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value)
+- With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. (classroom convention, not a manuscript value)
 
----
+## Task 1 — C: the study room (2 points)
 
-## 1. Recall *(1 point)*
+Bertram's Sim(t): *the study room will be full by 10:00.* E(1) = 9, fading rate 2, window 2 reinforced to 10, θ = 5.
+Give E(t) in each active window and the run.
 
-Write the sentence Lesson 31 ended on, from memory:
+## Task 2 — S: the cut-off (1 point)
 
-> "Now you know what to review."
+Correct this sentence: *"The Core says a long-running simulation is one that lasts 4 windows or more."*
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — J and R: the overdue atlas (1 point)
 
-____________________________________________________________
+Correct this sentence: *"In my Reading Room Deck 2 of 4 long-running cards were accurate, so today's long-running card about the overdue atlas has a 50% chance of being accurate."*
 
-____________________________________________________________
+## Task 4 — P: a persistent person? (1 point)
 
-## 2. The task *(2 points)*
-
-A full practice final, self-marked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies one area to review
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Correct this sentence: *"Bertram's 5-window run shows he is a persistent person."*

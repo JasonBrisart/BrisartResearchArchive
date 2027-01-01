@@ -1,37 +1,35 @@
-# Lesson 2 Homework: State the Prediction - Explain
+# Lesson 2 Homework — The Model Railway Show
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+The invented Millbrook Model Railway Show runs on Saturday from 10 am to 4 pm. It has three layouts (Harbour, Mountain, City). A volunteer clicks a counter for every visitor who comes through the door. The Mountain layout has a whistle button visitors can press; it counts the presses.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Use the frame: **who · what · when · what counts**.
 
-## 1. Recall *(1 point)*
+## Task 1 — Repair Jo's card (2 points)
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Jo (door volunteer): *Lots of people will come.*
 
-## 2. The task *(2 points)*
+| Who | What | When | What counts |
+|---|---|---|---|
+| | | | |
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Rewrite: ____________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Repair Sam's card (2 points)
 
-## 3. Explain it *(1 point)*
+Sam (Mountain layout builder): *Kids will love the mountain layout.*
+"Love" cannot be seen directly. Choose something a record could show.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+| Who | What | When | What counts |
+|---|---|---|---|
+| | | | |
 
-## 4. Carry forward *(1 point)*
+Rewrite: ____________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Find the gap (1 point)
 
-## How this is marked
+Priya (City layout): *The train will go round 50 times.* Which of the four parts is missing, and why does it matter?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________

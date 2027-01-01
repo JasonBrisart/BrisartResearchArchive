@@ -1,82 +1,74 @@
-# Lesson 2 Student Printout: What the Story Says - Explain
+# Lesson 2 Printout — A Guess Comes Before
 
-**01_Kindergarten** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 1** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What words did the second puppet say? Do we know whether the turn will happen?
+> **For the adult.** The child does not read or write. You read and act every line with the puppets. Rule for the curtain game (classroom convention): "Guesses first, then the cloth comes up." A guess said after the cloth is up is not a guess. Children may call out fun guesses; do not write them down.
 
-## What I think before the lesson
+## Card templates (cut out; keep all year)
 
-Read: “The puppet asks for a turn. The other puppet says, after this round.” Do not add facial expressions or motives.
-My first answer, before explanation: __________________________________
+- **Cloud card** — a white cloud shape, about the size of a child's palm, with nothing inside. Says: "Cloud card: someone's guess."
+- **Eye card** — a circle with one large open eye drawn in it. Says: "Eye card: the story showed it."
 
-## Words I need today
+Make one of each per child. (The question card comes in Lesson 3.)
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Opening problem
 
-## Follow-along notes
+Momo's toy box is under the cloth. "Can anybody see inside?"
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+[Picture: a box covered by a cloth; nothing of the inside showing.]
 
-## Worked example : we do this together
+## Key idea
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The adult says: "A **guess** is what a character says will happen, before it happens. The **reveal** is the moment the story shows what happened."
 
-## Guided practice
+## Worked example — Momo's toy box
 
+- **Picture 1:** a red ball. **Picture 2:** a blue toy truck.
+- Pip said, cloth down: "I think Momo will take out the red ball." → cloud card on Picture 1, in box 1.
+- Cloth up: a blue truck. → eye card on Picture 2, in box 2.
 
+| Box 1 | Box 2 |
+|---|---|
+| ☁ on the red ball | 👁 on the blue truck |
 
-### Example one
+"Pip guessed the red ball. The reveal showed a blue truck."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice — Rosa's basket (together)
 
-### Example two : this one is different
+- **Picture 3:** a bunch of yellow bananas. **Picture 4:** two oranges.
+- Momo says, cloth down: "I think Rosa has bananas in the basket." Cloth up: two oranges.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Box 1 | Box 2 |
+|---|---|
+| [place a card here] | [place a card here] |
 
-## My own work
+Frame (adult says): "Momo guessed ___. The reveal showed ___."
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — the drum box
 
-### My work is complete when
+- **Picture 5:** a drum. **Picture 6:** a drum (the same picture again). **Picture 7:** a spoon.
+- Tavi says, cloth down: "I think there's a drum in the box." Cloth up: a drum.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Box 1 | Box 2 |
+|---|---|
+| [place a card here] | [place a card here] |
 
-## Compare with a partner
+## Talk — one more line (together)
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+- **Picture 10:** a teddy bear.
+- Cloth back over Momo's box. Rosa says: "Momo's box has a teddy in it." (No "I think" — but the cloth is down, so it is a guess.) → cloud card on Picture 10. Cloth up: the blue truck again.
 
-## What my work showed
+## Exit ticket — the cup
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+- **Picture 8:** a spoon. **Picture 9:** a yellow toy duck.
+- Momo says "I think there's a spoon under the cup." The cup comes up: the toy duck.
+- "Point to Momo's guess." "Point to what the reveal showed."
 
-## Check myself
+[Pointing space]
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Drum box: cloud placed? ____  eye placed? ____  Put only the eye card down? ____
+> Exit ticket: guess ____  reveal ____
+> Anything the child said: ________________________________

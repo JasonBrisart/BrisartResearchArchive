@@ -1,79 +1,19 @@
-# Lesson 22 Homework — Reconciling Conflicting Evidence
+# Lesson 22 Homework — Answering the Audit
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
-**Follows:** Lesson 22 — Reconciling Conflicting Evidence · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Thistlemoor Coin Drop study (invented design summary).** Participants predict which of five slots a coin will drop into. The coin is first seen falling through a smoked tube (smoke level 0–10), then lands in view. Rounds are worth 1 bead or 5 beads, set by the program from a schedule fixed before the session (participants never choose it), crossed with smoke 2 and smoke 6, in counterbalanced block orders. The same five slots are used all session. The study records how many times each participant has predicted each slot before every round, and its analysis plan already says: *rounds in which the predicted slot has fewer than 3 earlier predictions are analysed separately.* Control trials (name the slot from the smoked view only) are scheduled for next week but have not been run. Persistence rule: *to be chosen after the first week's data.*
 
-Name: ______________________   Date set: ________   Due: ________
+Three audit points have arrived:
+- **(a)** *The persistence rule will be chosen after seeing data.*
+- **(b)** Habit side: *With only five slots reused all session, prior predictions pile up and habit will explain your repetition.*
+- **(c)** Uncertainty side: *Is smoke 6 really ambiguous in your tube? If not, you have no high-ambiguity condition.*
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+For each point, give the category (accept and change / answer with reason / cannot yet answer) and the change, reason or plan.
 
-Write the sentence Lesson 22 ended on, from memory:
+## Task 2 (2 points)
 
-> "You do not pick the one you like."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Reconcile two conflicting results and name a resolving observation.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names a resolving observation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 23 is **The Adjudicating Design**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+For the point you accepted, write the new design line exactly as it would appear in the revised design, labelled with the point.

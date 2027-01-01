@@ -1,82 +1,81 @@
-# Lesson 24 Student Printout: A Job for This Game - Review
+# Lesson 24 Printout — A Trying-Again Story Strip
 
-**02_Grade_01** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 3** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+For the adult: read everything aloud. The child places or points to picture cards, puts pictures in order and retells; you write anything that needs writing.
 
-## What I think before the lesson
+## Opening problem — Pip and the Kite (sentences 1–2)
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+| Adult reads | Child does |
+|---|---|
+| "Pip has a new kite. Before he asks Benny to fly it with him, Pip puts up a card: 'Benny will say yes.' Pip asks, 'Will you fly my kite with me?' Benny says, 'After my snack.' Is that a match? What does the story say Pip does next?" | Points to a mark; then listens for the story's next sentence. |
 
-## Words I need today
+## The story — "Pip and the Kite"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+| | Adult reads | Picture |
+|---|---|---|
+| 1 | "Pip has a new kite. Before he asks Benny to fly it with him, Pip puts up a card: 'Benny will say yes.'" | [Pip the penguin puppet holding a red kite beside a Guess Board with one card] |
+| 2 | "Pip asks, 'Will you fly my kite with me?' Benny says, 'After my snack.'" | [Benny the bear puppet at a snack plate, holding up one paw] |
+| 3 | "Pip puts a next card beside the first: 'Benny will say yes after snack.'" | [the Guess Board with two cards side by side] |
+| 4 | "After snack, Pip asks again. Benny says, 'Yes!' They fly the kite." | [Pip and Benny running with the kite in the air] |
+| 5 | "The next day, after snack, Pip puts up another card: 'Benny will say yes after snack.'" | [the Guess Board with three cards in a row; a sun showing a new day] |
+| 6 | "Pip goes to find Benny, but Benny is not in the playroom today. The story ends." | [Pip holding the kite in an empty playroom] |
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**story strip** — boxes in a row that show a story's guess, what happened, and match, in order.
 
-## Worked example : we do this together
+Today: one column for each try. In each column: **guess · reply · mark · next guess**.
+- Keep every try. We never rub out a guess.
+- No answer yet → **can't tell yet**.
+- The strip stops where the story stops.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example — Try 1
 
-## Guided practice
+| | Try 1 |
+|---|---|
+| Guess | Benny will say yes. |
+| Reply | "After my snack." |
+| Mark | not a match |
+| Next guess | changed ("yes after snack") |
 
+## Practice (together) — Try 2
 
+| Adult reads | Child does |
+|---|---|
+| "Which sentence tells Try 2's guess? What did Benny reply? Match or not a match? Look at sentence 5: did the next guess change or stay?" | Places or points to a card in each box. |
 
-### Example one
+| | Try 2 |
+|---|---|
+| Guess | |
+| Reply | |
+| Mark | |
+| Next guess | [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed · [red stop sign] the story ends |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Try 3, then the whole story
 
-### Example two : this one is different
+| Adult reads | Child does |
+|---|---|
+| "Fill Try 3. Then put the six story pictures in order. Then tell the whole story from the strip." | 1. Points to a card in each box. 2. Orders the pictures 1–6. 3. Retells. |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| | Try 3 |
+|---|---|
+| Guess | |
+| Reply | [nodding puppet] yes · [head-shaking puppet] no · [sealed envelope with a question mark] no answer yet |
+| Mark | [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet |
+| Next guess | [two different guess cards, arrow] changed · [two same guess cards, arrow] stayed · [red stop sign] the story ends |
 
-## My own work
+Picture order (adult writes the numbers the child gives): ___ ___ ___ ___ ___ ___
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Retelling — adult ticks what the child includes: Try 1 ☐ · Try 2 ☐ · Try 3 ☐ · in order ☐
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Adult reads | Child does |
+|---|---|
+| "1. Which try is 'can't tell yet'? Why? 2. After which try did Pip's next guess change?" | Points to the strip; says why. Adult writes. |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. TRY 1 · TRY 2 · TRY 3 · Why: ______________________
+2. TRY 1 · TRY 2 · TRY 3

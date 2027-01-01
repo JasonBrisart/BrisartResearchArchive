@@ -1,79 +1,33 @@
-# Session 4 Homework — Prespecification
+# Session 4 Homework — Writing the Elicitation Prompt
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 4 — Prespecification · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Eskdale level-crossing clips (invented).** 20 clips of a rural level crossing. A tractor approaches as the barrier lights begin to flash; somewhere out of shot a train sounds its horn. Each clip stops 2 seconds before the tractor reaches the barrier, and the screen turns white.
 
-Name: ______________________   Date set: ________   Due: ________
+Scoreability rule: *A response is scoreable if it names a specific expected outcome — who or what does what — that a coder could check a later response or event against. It is unscoreable if it names no specific outcome, or names incompatible outcomes without committing to one.*
 
----
+## Task 1 — Diagnose three drafts (3 points)
 
-## 1. Recall *(1 point)*
+For each draft, say whether it is leading, too open, or scoreable, and give the reason. If it is scoreable, say what it still lacks.
 
-Write the sentence Session 4 ended on, from memory:
+- **D1.** "Will the tractor wait for the train?"
+- **D2.** "What are you thinking about?"
+- **D3.** "When the screen turns white, say in one sentence what happens next at the crossing. You have four seconds."
 
-> "Content plus prespecification. Either missing and it is not a framework claim."
+## Task 2 — Classify eight responses (4 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| # | Response | Scoreable / unscoreable | Reason |
+|---|---|---|---|
+| 1 | "The tractor stops at the barrier." | | |
+| 2 | "Nothing much." | | |
+| 3 | "The train goes through first, then the tractor crosses." | | |
+| 4 | "The barrier stays up and the tractor drives over." | | |
+| 5 | "It'll be dramatic." | | |
+| 6 | "Either the tractor stops or it doesn't." | | |
+| 7 | "A dog runs across." | | |
+| 8 | "Whatever usually happens there." | | |
 
-____________________________________________________________
+## Task 3 — Write the prompt (3 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Rebuild one dataset under prespecification rules and compute the survival rate.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student quantifies how much of their old data survives
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 5 is **Capturing Sim(t)**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a complete elicitation prompt for the Eskdale clips: the verbatim words, the start signal and window (with the declaration sentence for the window length), and what happens to a late answer or no answer.

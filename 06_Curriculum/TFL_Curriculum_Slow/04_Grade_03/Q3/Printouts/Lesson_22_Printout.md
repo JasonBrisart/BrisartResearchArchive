@@ -1,214 +1,88 @@
-# Lesson 22 Student Printout — Repairing A Reconstruction
+# Lesson 22 Printout — Repairing A Card
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **3 Remembered: Mei's chess clock is set to ten minutes.** Support: (empty)
 
----
+Ways to fix this hidden gap:
 
-## Today's question
-
-**Repairing A Reconstruction: students repair a reconstruction after audit?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The unmarked ones are the ones to watch."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A line repaired by adding pointable evidence.
-
-| Step | What I write |
+| Allowed | Not allowed |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| | |
+| | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Repair:** fix a line by finding its support or changing it to a question mark, then doing the forward check again.
 
-## Guided practice
+- **Move 1 — find it.** Search the **whole** story, start to end. Copy the words in.
+- **Move 2 — ?** Nothing says or hints at the line? Write ? on the line. Never a guess.
+- **Then the forward check:** "Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong." If one of lines 2–4 is ?, write: **forward check: not complete — line n is ?**
+- Swapping in a different sentence just because it has support is **not** a repair.
 
-### Example one
+## Worked example
 
-The case: A line repaired by adding a question mark.
+> Sunday, 9:00. Lily is drying the breakfast bowls when a bark comes from the direction of Brookfield Park: a high yap, then another. Lily stops, a bowl in her hand. "That's Biscuit — he's got out!" she thinks. At 9:01 she looks at Biscuit's basket by the back door. It is empty. She remembers that last month Biscuit got out through the garden gate. "Where is he?" Lily whispers. She puts down the bowl. Lily knows that bark well: a high double yap is what Biscuit always does at the postman.
 
-What was there before: ____________________________________________________________
+**Jonah's card 1** (before repair):
 
-What happened: ____________________________________________________________
+| Moment card | Line | Support |
+|---|---|---|
+| 1 Who and when | Lily, Sunday 9:00, in the kitchen, when she hears a bark from the park | "Sunday, 9:00. Lily is drying the breakfast bowls when a bark comes from the direction of Brookfield Park" |
+| 2 Noticed | a high yap, then another, from the park | "a high yap, then another" (strong) |
+| 3 Remembered | Biscuit does a high double yap at the postman | (empty) **hidden gap** |
+| 4 Expected | Biscuit will not be in his basket | "At 9:01 she looks at Biscuit's basket" (weak) |
+| 5 Right now | "That's Biscuit — he's got out!" | "That's Biscuit — he's got out!" she thinks. (strong) |
 
-How they relate: ____________________________________________________________
+Repair, move 1: the last sentence says it. Line 3 support: "Lily knows that bark well: a high double yap is what Biscuit always does at the postman." (strong)
 
-### Example two — this one is different
+Forward check: a high yap, then another + Biscuit does a high double yap + he won't be in his basket → "That's Biscuit — he's got out!" **Pass.**
 
-The case: A line defended on the grounds that the student remembers it clearly.
+**Not like this:** line 3 changed to "Lily is drying the breakfast bowls" with that sentence as support. It has words behind it, but the forward check **fails**: drying bowls does not tell Lily the bark is Biscuit's.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+**Jonah's card 2** (before repair). Same story.
 
-____________________________________________________________
+| Moment card | Line | Support |
+|---|---|---|
+| 1 Who and when | Lily, Sunday 9:01, by the back door, when she looks at Biscuit's basket | "At 9:01 she looks at Biscuit's basket by the back door." |
+| 2 Noticed | the basket is empty | "It is empty." (strong) |
+| 3 Remembered | last month Biscuit got out through the garden gate | "She remembers that last month Biscuit got out through the garden gate." (strong) |
+| 4 Expected | Lily will find Biscuit in the park | (empty) **hidden gap** |
+| 5 Right now | "Where is he?" | "Where is he?" Lily whispers. (strong) |
 
-What would have to change for it to count:
+Move 1 or move 2 for line 4? ______  Repaired line 4: ______________________
 
-____________________________________________________________
+Forward check: ______________________________________________
 
-## My own work
+## On your own
 
-**Instructions.** Repair every marked line, either with evidence or a question mark.
+> At 4:00 on Friday Kenji is sweeping the floor at Crumb & Co. The phone on the counter starts to ring. Kenji leans the broom against the wall and picks up the order pad. "An order's coming — pad ready," he thinks. On his first day Mr Okafor had told him that the big cake orders always come by phone on Fridays, and Kenji remembered it the moment the phone rang.
 
-Use your own material. Do not use my examples or your teacher's.
+**Jonah's card 3.** Repair every hidden gap, then write the forward check.
 
-| # | What I observed | My reasoning | What it shows |
+| Moment card | Line | Support | Your repair |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2 Noticed | the phone on the counter ringing | "The phone on the counter starts to ring." | |
+| 3 Remembered | the big cake orders come by phone on Fridays | (empty) **hidden gap** | |
+| 4 Expected | a big cake order will come in | "Kenji leans the broom against the wall and picks up the order pad." | |
+| 5 Right now | "An order's coming — pad ready." | (empty) **hidden gap** | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Forward check: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> At 3:30 on Tuesday Ava waits at the school gate. She sees the art-room door open. "Art club finishes at 3:30 on Tuesdays," she remembers.
 
-____________________________________________________________
+| Line | Support |
+|---|---|
+| 3 Remembered: art club finishes at 3:30 on Tuesdays | (empty) |
+| 4 Expected: a friend will come out carrying a painting | (empty) |
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A question mark is a legitimate repair."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 22 | Student Printout
+1. Repair line 3. ______________________________________________
+2. Repair line 4. ______________________________________________
+3. Write the forward check. ______________________________________________

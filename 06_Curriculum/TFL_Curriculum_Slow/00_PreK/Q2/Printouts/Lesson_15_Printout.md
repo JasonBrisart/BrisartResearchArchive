@@ -1,81 +1,59 @@
-# Lesson 15 Activity Sheet — Surprise At Home
+# Lesson 15 Printout — Surprise Or No Surprise
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Print the two mats on large paper. "Surprise" mat: two hands held up. "No surprise" mat: two hands lying flat. The mats are a classroom convention.
+2. Cut out each card pair: a thought-bubble card (Bumble's guess) and a what-happened card. The thought-bubble card is our classroom way of showing a puppet's guess.
+3. The only question for sorting: did the guess and what happened match?
 
-## Today's question
+## Opening problem
 
-Surprise At Home?
+"Dot opened her lunch tin with a surprised face. It was full of buttons. What did Dot guess?" (her lunch).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Your face does that when something different happened than you guessed.)
+Same: no surprise. Different: surprise. Both are guesses.
 
-Draw what they say:
+## The card pairs
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Pair | Thought-bubble card (Bumble's guess) | What-happened card | Mat |
+|---|---|---|---|
+| 1 | [honey in a jar] | [honey in the jar] | no surprise |
+| 2 | [honey in a pot] | [crayons in the pot] | surprise |
+| 3 | [red door swinging open] | [red door open] | no surprise |
+| 4 | [rain; Bumble in boots] | [rain falling] | no surprise |
+| 5 | [bubbles in a bath] | [bath overflowing with huge bubbles] | no surprise |
+| 6 | [toys in a toy box] | [empty toy box] | surprise |
+| 7 | [a soft cushion] | [Bumble sinking into the soft cushion] | no surprise |
+| 8 | [a pear in a fruit bowl] | [a pine cone in the fruit bowl] | surprise |
+| 9 | [Dot at the pond] | [Dot at the pond] | no surprise |
 
-## Our word today
+## Worked example
 
-**guess** — saying what you think happens next.
+Pairs 1 and 2. Non-example: pair 5 (exciting, but it matches).
 
-Ask for one example. Draw it:
+## Practice
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Pairs 3 and 4. "What did Bumble guess? What happened? Same or different?"
 
-## Do this together
+## On your own
 
-Today in class: each child shares one home surprise and says what they expected instead.
+Pairs 6, 7, 8 and 9: one per child.
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+1. [lamp lighting up] — [lamp lit].
+2. [hat in a hat box] — [teaspoon in the hat box].
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Surprises happen everywhere, not only here."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 15 | Activity Sheet
+| Child | Pair | Mat chosen | Reason given (same / different, or matched with a finger) | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |

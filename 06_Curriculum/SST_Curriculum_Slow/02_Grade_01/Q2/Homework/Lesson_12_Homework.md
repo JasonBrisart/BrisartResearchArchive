@@ -1,37 +1,29 @@
-# Lesson 12 Homework: What the Story Says - Transfer
+# Lesson 12 Homework — Pepper's Kite Notes
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child circles. The rule from class: **No answer yet is not a yes and not a no. We write "no answer yet".**
 
-## 1. Recall *(1 point)*
+**Story.** Pepper the Parrot wants to fly kites. She sends four notes: "Come and fly kites?"
 
-Recall the distinction from memory: Ask: What words did the second puppet say? Do we know whether the turn will happen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a heron holding a note that says "Yes!"] The heron writes back, "Yes!"
+[Picture: a magpie holding a note that says "No, it's too windy."] The magpie writes back, "No, it's too windy."
+[Picture: a bat asleep upside down; a closed note under her] The bat is asleep all day. She has not read her note.
+[Picture: a note stuck in a hedge; the crow on a fence far away] The crow's note blew into the hedge before the crow saw it.
 
-## 2. The task *(2 points)*
+## Task 1 (4 points)
 
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child circles |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| a. "The heron." | yes / no / no answer yet |
+| b. "The magpie." | yes / no / no answer yet |
+| c. "The bat." | yes / no / no answer yet |
+| d. "The crow." | yes / no / no answer yet |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 (1 point)
 
+| Adult reads | Child circles |
+|---|---|
+| "Pepper's chart says '3 said no.' How many really said no?" | 1 / 2 / 3 |

@@ -1,82 +1,76 @@
-# Lesson 29 Student Printout: A Careful Story Ending - Audit
+# Lesson 29 Printout — A Careful Ending From a Record
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+*The adult reads every line aloud. You add, circle and tell.*
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+Pip said, "I think I'll find 4 conkers." He found 2. The story stops. Say the Grade 1 frame: "The story tells us ___. The story does not tell us ___."
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **careful ending** is an ending that says only what the story showed: what matched, what did not match, and what we still don't know.
 
-## Follow-along notes
+Class rule (careful-ending frame): This matched: ___. This did not match: ___. We still don't know: ___.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+1. Add up the record first.
+2. Put the numbers in "did not match".
+3. "We still don't know" names something the story did **not** show.
 
-## Worked example : we do this together
+## Worked example — Moss's lemonade stand
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Moss expected: "My stand will open after lunch" and "I will sell 10 cups."
 
-## Guided practice
+| 1 o'clock | 2 o'clock | 3 o'clock |
+|---|---|---|
+| 2 cups | 3 cups | 1 cup |
 
+2 + 3 + 1 = 6 cups.
 
+This matched: the stand opened after lunch. This did not match: Moss expected to sell 10 cups; she sold 6. We still don't know: whether she sells more tomorrow with a sign.
 
-### Example one
+## Practice — Pip's paper-boat race
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Pip expected: "My boat will float" and "My boat will win."
 
-### Example two : this one is different
+| 1st | 2nd | 3rd | 4th |
+|---|---|---|---|
+| Hazel's boat | Pip's boat | Moss's boat | the leaf boat |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Pip's boat floated all the way. The story stops as everyone dries their paws.
 
-## My own work
+| Expectation | What the record shows | matched · did not match |
+|---|---|---|
+| my boat will float | | |
+| my boat will win | | |
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Say it: "This did not match: ___ expected ___; the record shows ___."
 
-### My work is complete when
+## On your own — Hazel's seed tray
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Hazel said: "I think 8 seeds will sprout, and the first sprout will come by Friday."
 
-## Compare with a partner
+| Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|
+| 0 | 0 | 2 | 2 | 1 |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+On Friday Hazel said, "Next week I'll plant 4 more seeds." The story stops.
 
-## What my work showed
+Total sprouts: ___ + ___ + ___ + ___ + ___ = ___
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Expectation | matched · did not match |
+|---|---|
+| 8 seeds will sprout | |
+| the first sprout will come by Friday | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Tell the adult your careful ending. (The adult may write it.)
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Pip expected to read 3 library books this week. Monday 1 book, Wednesday 1 book. On Friday he said, "I'll finish the third one on Saturday." The story stops.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "This did not match": (a) Pip read some books. (b) Pip expected 3 books; he read 2.
+2. "We still don't know": (a) how many books he read. (b) whether he finishes the third book on Saturday.

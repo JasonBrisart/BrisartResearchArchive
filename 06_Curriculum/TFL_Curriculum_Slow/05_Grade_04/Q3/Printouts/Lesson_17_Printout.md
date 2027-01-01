@@ -1,214 +1,93 @@
-# Lesson 17 Student Printout — The Eight Row Trace
+# Lesson 17 Printout — Eight Genuine Moments
+**Grade 4** · Carry Forward · **Quarter 3** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## The story: "The Puppet Show Rehearsal"
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+On Thursday afternoon Class 4C are rehearsing their puppet show, *The Castle in the Forest*, on the little stage in the Fernhill village hall. Lottie's job is the curtain. She stands at the side of the stage beside the curtain rope, which runs up to a small wheel near the ceiling called a pulley. Before the rehearsal the class teacher reminded her: "When the narrator says 'And so the story begins', open the curtain. When she says 'And that is the end of scene one', close it."
 
----
+**¶1** The hall goes quiet. The narrator says, "And so the story begins." Lottie reaches up for the rope. She grips it with both hands. She pulls it down, just as she practised.
 
-## Today's question
+**¶2** The curtain slides open halfway — then stops with a loud clunk.
 
-**The Eight Row Trace: students produce an eight-row chain?**
+**¶3** Lottie looks up. The rope has jumped off the pulley wheel and is hanging slack beside it.
 
-## What I think before the lesson
+**¶4** From the front row, the class teacher whispers, "Use the step stool, Lottie."
 
-Answer this **before** your teacher explains anything.
+**¶5** Lottie drags the step stool over and climbs up. Now she can see that the rope is caught in a narrow gap between the wheel and the wall.
 
-My first answer to today's question:
+**¶6** She lifts the rope out of the gap and hooks it back over the wheel. When she tugs gently, the wheel turns with a squeak.
 
-____________________________________________________________
+**¶7** The curtain slides the rest of the way open. The cardboard castle is in full view, and the puppets begin to move.
 
-____________________________________________________________
+**¶8** A little later, the narrator says, "And that is the end of scene one." Lottie holds the rope ready, keeping it on the wheel with one hand.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Opening problem
 
-Why:
+Pat made paragraph 1 into three rows: reaching, gripping, pulling. Dev made it into one row. Who is right? How could we decide?
 
-____________________________________________________________
+______________________________________________________________
 
-## Words I need today
+## Key idea
 
-**carry forward** — the moment you just had becomes the start of the next.
+- **Our class rule (genuine moment):** "Start a new row only when the story gives the character something new to notice. Smaller steps of the same noticing stay in one row."
+- **genuine moment:** a moment in which the story gives the character something new to notice.
+- The rule does not cut by sentences, by actions or by seconds. The story never tells us how long a moment lasts.
 
-My own example: ____________________________________________________________
+## Worked example
 
-**inherit** — what the new moment receives from the one before it.
+Ask of each candidate: *Does the story give Lottie something new to notice here?*
 
-My own example: ____________________________________________________________
+| Candidate | Something new to notice? | Genuine moment? |
+|---|---|---|
+| A. The narrator says, "And so the story begins." | Yes: the cue words. | Yes — row 1 |
+| B. Lottie grips the rope with both hands. | No: the same step she started in A. | No — stays in row 1 |
+| C. Lottie pulls the rope down. | No: still the same step. | No — stays in row 1 |
+| D. The curtain stops halfway with a clunk. | Yes: the curtain stopping, the clunk. | Yes — row 2 |
 
-**chain** — a run of moments each beginning from the one before.
+**Not a good cut:** a row for "the rope in her hands" and a row for "the rope going down". Nothing new is noticed in them, so they stay in row 1.
 
-My own example: ____________________________________________________________
+## Practice
 
+Pat's candidate row-starts E, F, G and H. Ask: *Does the story give Lottie something new to notice here?*
 
-## Follow-along notes
+Frames: "The new thing is ___." · "Nothing new: this is still the same noticing as ___."
 
-Last lesson ended on this sentence: "Next time: two chains that touch, and what that does."
+| Candidate | What is new for Lottie to notice? | Genuine moment? (yes / no) |
+|---|---|---|
+| E. Lottie sees the rope has jumped off the pulley wheel. | | |
+| F. The class teacher whispers, "Use the step stool, Lottie." | | |
+| G. Lottie drags the step stool over and climbs up. | | |
+| H. From the stool, Lottie sees the rope caught in the gap by the wall. | | |
 
-Today's idea, in my teacher's words:
+## On your own
 
-____________________________________________________________
+**1.** Sort Pat's last four candidate row-starts.
 
-____________________________________________________________
+| Candidate | What is new for Lottie to notice? | Genuine moment? (yes / no) |
+|---|---|---|
+| I. Lottie lifts the rope out of the gap and hooks it back over the wheel. | | |
+| J. The wheel turns with a squeak when she tugs. | | |
+| K. The castle comes into full view. | | |
+| L. The narrator says, "And that is the end of scene one." | | |
 
-Today's idea, in my own words:
+**2.** Write the Notices entry for each of your eight genuine moments.
 
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Eight distinct moments with distinct inheritance.
-
-| Step | What I write |
+| Moment | Notices |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A trace where rows seven and eight are marked faint.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Eight rows where rows three and four describe the same moment.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** An eight-row trace on one real episode.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
+| 5 | |
+| 6 | |
+| 7 | |
+| 8 | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Scene two: *The narrator says, "Scene two: the forest." Lottie pulls the rope. She pulls a little harder. She sees the curtain's hem has caught on a nail at the edge of the stage.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Eight rows is a long way to carry something honestly."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 4 | Lesson 17 | Student Printout
+1. How many genuine moments are in this passage? ______
+2. One sentence that does **not** start a new row: ______________________ Why? ______________________________

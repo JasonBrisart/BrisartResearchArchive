@@ -1,228 +1,60 @@
-# Session 12 Student Printout — The Measurement Map
+# Session 12 Printout — Making Belief-Congruent Bias Visible
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The strong-prior group answered "west" on 34/48 = 70.8% of ambiguous trials. A draft says: *The strong group showed 20.8 points of belief-congruent bias (70.8% against chance at 50%).* What would you need to know before accepting 20.8?
 
----
+______________________________________________________________
 
-## Today's question
+## Key idea
 
-**The Measurement Map: students assemble all instruments into a seven-line map?**
+Core 2.4: "Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity." Core 2.1 table: "Cross-cycle constraint, not a momentary variable". Core 4.2: "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
 
-## What I think before the session
+- **ambiguous trial / clear trial** — a test trial whose input supports two outcomes equally / a trial whose input supports one outcome; clear trials measure response preference that is not bias under ambiguity.
+- **induced prior** — a prior set up by a training phase inside the study, so the study never needs to ask anyone what they believe.
+- **bias index** — (classroom convention) percentage of ambiguous trials resolved toward the induced outcome minus percentage of clear trials given that same response, in percentage points.
 
-Answer this **before** your teacher explains anything.
+**Convention:** "Bias index (classroom convention) = percentage of ambiguous trials resolved toward the induced outcome minus percentage of clear trials given that same response, in percentage points." Percentages to one decimal place; compute the index from unrounded percentages, then round.
 
-My first answer to today's question:
+## Signal Hill lantern task (invented)
 
-____________________________________________________________
+A three-lantern sequence; the participant says whether a cart will arrive at the east or west gate. Training: strong-prior group, west on 80% of training trials; weak-prior group, 50%. Test, no feedback: 6 participants per group × (8 ambiguous + 8 clear) = 48 ambiguous and 48 clear trials per group; clear trials are 24 east-signalling and 24 west-signalling.
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Naming how it could be gamed is what stops you gaming it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A map returning zero questions from one of two markers.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A map revised after the first marker found three gaps.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A map declared executable after one reader had no questions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Build the map and have two classmates mark unrunnable lines independently.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Group | Ambiguous answered "west" | Clear answered "west" | Bias index |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Strong prior (80% west) | 34/48 | 26/48 | |
+| Weak prior (50% west) | 25/48 | 24/48 | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Worked example — strong-prior group
 
-____________________________________________________________
+1. 34/48 = 70.83% → 70.8%. 2. 26/48 = 54.17% → 54.2%. 3. 70.83 − 54.17 = 16.67 → **16.7 points**.
 
-____________________________________________________________
+Non-examples: (i) 70.8 − 50 = 20.8 (assumed 50% instead of the measured clear-trial rate); (ii) dropping training and asking at the end *Which gate do carts usually use?*
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice — weak-prior group
 
-____________________________________________________________
+| Step | Weak-prior group |
+|---|---|
+| Ambiguous answered "west" | 25/48 = ____% |
+| Clear answered "west" | 24/48 = ____% |
+| Bias index (unrounded difference, then rounded) | ____ points |
 
-### My work is complete when
+Frame: *The strong-prior group's index is … points and the weak-prior group's is … points; this is consistent with / not consistent with Core 4.2's expectation that …; it does not show … .*
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — the strong group, half by half
 
-## Compare with a partner
+| Strong-prior group | Ambiguous answered "west" | Clear answered "west" | Bias index |
+|---|---|---|---|
+| First half of test | 19/24 | 13/24 | |
+| Second half of test | 15/24 | 13/24 | |
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Compute each index. (b) Check that the halves add up to 34/48 and 26/48. (c) Bounded conclusion, three to four lines. (d) The split was done after the whole-group result was seen. What must the report say about it?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is what executable means."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 12 | Student Printout
+1. A group answers "west" on 30/48 ambiguous and 28/48 clear trials after west-heavy training. Compute the bias index.
+2. What does an induced prior let a study avoid?
+3. Name one thing the Signal Hill design cannot show about the Core's belief prior.

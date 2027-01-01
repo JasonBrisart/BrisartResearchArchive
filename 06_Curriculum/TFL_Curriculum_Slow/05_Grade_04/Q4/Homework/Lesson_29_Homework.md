@@ -1,79 +1,26 @@
-# Lesson 29 Homework — Explaining The Loop
+# Lesson 29 Homework — Three Summaries
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 29 — Explaining The Loop · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Three fictional pupils, Tobin, Ula and Vic, each wrote one sentence to sum up the year.
 
-Name: ______________________   Date set: ________   Due: ________
+- **Tobin:** "Each moment, in TFL's idea, hands something specific on to the next moment, so none starts from nothing."
+- **Ula:** "Handed on, brought back, wrong, broken."
+- **Vic:** "Our traces prove that TFL is right about every mind."
 
----
+The labels: **list** — names parts but does not say how one moment connects to the next. **Overclaim** — says more than a trace of a story character can show ("proves", "everybody", "real brains", "always"). **Accurate** — says how one moment connects to the next, as TFL's idea, and claims no more than that.
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 29 ended on, from memory:
+Label each sentence.
 
-> "You taught it. That means you have it."
+Tobin: ______________  Ula: ______________  Vic: ______________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Rewrite the overclaim so that it is accurate. Say how moments connect, and say one thing a trace does not show.
 
-____________________________________________________________
+_______________________________________________________________
 
-## 2. The task *(2 points)*
-
-Explain the loop to a visiting adult; record the hardest question.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student records the hardest question asked
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 30 is **The Year In Chains**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

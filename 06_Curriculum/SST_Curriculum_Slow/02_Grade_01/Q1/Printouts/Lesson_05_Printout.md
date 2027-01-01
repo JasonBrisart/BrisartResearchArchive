@@ -1,82 +1,67 @@
-# Lesson 5 Student Printout: Before the Reveal - Audit
+# Lesson 5 Printout — Check at the Right Time
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What did the puppet guess? What card was actually inside?
+*The adult reads every line aloud. The child places cards, circles, points or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet guesses that a story box contains a blue card. Keep the box closed while the child points to the blue prediction card. Reveal a red card.
-My first answer, before explanation: __________________________________
+[Picture: Zara the zebra's painting propped up to dry; Pip's card with an apple (snack time) and Lulu's card with an empty plate (after lunch). Second picture: at snack time, Benny the bear touching the painting — it is still wet.]
 
-## Words I need today
+Adult reads: "Is Lulu's card a match or not a match?"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: holds up a mark card when the adult says "Show me".
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**If a guess names a time, we check it at that time. Before that time, it is can't tell yet.**
 
-## Worked example : we do this together
+1. Find the time in the guess. 2. Find that time on the timeline. 3. Check what happened at that time.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+The timeline: [morning: a sun rising] → [snack time: an apple] → [lunch: a plate] → [after lunch: an empty plate] → [tidy-up: the bell] → [home time: a coat on a peg] → [night: a moon] → [tomorrow: a sun with a 1]
 
-## Guided practice
+[stop sign: the story stops here] — anything after the stop sign: [closed box] can't tell yet.
 
+## Worked example — Zara's painting
 
+| Card | Time it names | What happened then | Mark |
+|---|---|---|---|
+| Pip: "dry at snack time" [apple] | snack time | wet | [two different socks] not a match |
+| Lulu: "dry after lunch" [empty plate] | after lunch | dry | [two socks the same] match |
+| Benny: "dry tomorrow" [sun with a 1] | tomorrow | the story stops at home time | [closed box] can't tell yet |
 
-### Example one
+## Practice — the windowsill tomato
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+[Picture: a tomato plant on a windowsill. Day cards: Monday (green tomato), Wednesday (green tomato), Friday (red tomato); a stop sign after Friday.]
 
-### Example two : this one is different
+Adult reads: Benny's card, "It will be red on Wednesday." Zara's card, "It will be red on Friday." Pip's card, "It will be red on Monday next week."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Child does: puts each card's day under the right day, then places a mark card on each.
 
-## My own work
+| Card | Day it names | What happened that day | Mark |
+|---|---|---|---|
+| Benny | | | |
+| Zara | | | |
+| Pip | | | |
 
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Lulu's sandcastle
 
-### My work is complete when
+[Picture: Lulu the llama's sandcastle in the sand tray. Snack time: still standing. Lunch: fallen down. A stop sign before tidy-up.]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Adult reads: Pip's card, "It will still be standing at snack time." Benny's card, "It will fall down before snack time." Zara's card, "Lulu will build a second castle after tidy-up."
 
-## Compare with a partner
+Child does: circles a mark for each card, then tells the adult the time they checked for Benny's card.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Circle the mark |
+|---|---|
+| Pip [apple] | [two socks the same] [two different socks] [closed box] |
+| Benny [apple] | [two socks the same] [two different socks] [closed box] |
+| Zara [tidy-up bell] | [two socks the same] [two different socks] [closed box] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: 1. "Zara's card: 'The puddle will be gone at lunch.' At lunch the puddle is still there." 2. "Pip's card: 'The rain will stop at home time.' The story stops at lunch."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: holds up a mark card for each when the adult says "Show me".

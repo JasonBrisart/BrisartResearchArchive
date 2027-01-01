@@ -1,19 +1,39 @@
-# Scoring Guide — Quarter 3 Project
+# Quarter 3 Project — Rubric
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Build an E(t) instrument independent of the outcome
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students write a referee report (1,500–2,000 words) on the invented Thornbury Lane study by Dr Ruth Calloway (set Session 15, due after Session 21). The report has real strengths (sealed, time-stamped predictions; blind coders with κ = 0.68; a preregistered persistence criterion; clear clips in the bias test) and five substantive problems: an E(t) indicator with poor discriminant evidence (¶5); analysis paths left open and the best chosen (¶10); a once-a-day observation scale for a persistence claim (¶6); a causal bias claim from groups the study did not assign (¶8–¶9); and an identity claim beyond the Core's scope (¶11). Marks go to the reasoning. The recommendation, minor concerns and requested analyses (parts 3–5 of the brief) are scored in the last criterion; no mark depends on which recommendation is chosen, only on whether it follows from the concerns.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Fair summary in the author's terms | 3 | 3: design, strengths (sealed records, blind coding with κ, preregistered C1-style criterion, clear clips) and all main claims (¶1, ¶9, ¶11) stated accurately, without evaluation, in terms Dr Calloway would accept | 2: accurate but omits the strengths or one main claim, or lets evaluation into one sentence | 1: misstates the design (e.g. says expectations were reported after outcomes, or that the coders knew the EII) or the summary is mostly critique | 0: no summary |
+| Construct–operation chain for Sim(t), E(t), persistence and bias | 5 | 5: all four chains; Sim(t) reached (sealed, content-identifiable predictions, blind coding, κ above the 0.60 convention); E(t) not reached (EII tracks the arousal index at .66 more than the encoding rating at .30, so discriminant evidence is poor, Session 10); persistence reached only at day scale; bias index computed (persistent 12.0, not persistent 1.8 points) and the clear-clip control credited | 3–4: three chains correct, or four with one misjudged (e.g. E(t) judged adequate because .66 is "high") | 1–2: chains asserted without reasons, or bias read from the ambiguous percentages alone with the clear clips ignored | 0: no construct–operation analysis |
+| Major concerns: threats, consequences and repairs, prioritised | 6 | 6: at least four of the five problems, each with consequence and specific repair; forking paths computed (2 × 3 = 6; 1 − 0.95⁶ = 0.26); the bias claim identified as correlational (persistence not assigned); the threats ranked with a reason, the E(t) discriminant failure or the forking paths placed first | 4–5: three or four problems with consequences and repairs, ranking absent or unexplained | 1–3: problems listed without consequences or repairs, or a sound feature attacked as a threat (sealing, blind coding, the preregistered criterion) | 0: no threats discussed |
+| Licensed claim and resolution declaration | 4 | 4: licensed claim on the claim ladder's lowest rungs naming sample, operations as recorded and figures, and what the results cannot be attributed to (intensity; persistence as a cause of bias); declaration states the observation scale (one reply per day), that the design addresses day-scale recurrence only, that short-timescale persistence (Core 5.4) and within-day episodes are not addressed, and that a run's end does not show resolution | 2–3: licensed claim correct but declaration missing one element, or the reverse | 1: "consistent with" or "supports" retained for intensity driving persistence, or declaration treats daily replies as able to address short-timescale claims | 0: neither attempted |
+| Sources quoted exactly; Core and Exploratory claims kept separate | 3 | 3: quotations verbatim with sections (e.g. Core 5.4 on *identity formation*; Exploratory 4.3; Core 4.1 or 4.5; Core 6.1 on *falsifiable*); ¶11 identified as presenting an Exploratory-only claim (Exploratory 4.3) as a TFL result, with Core 5.4 as the authority; day-scale persistence linked, if mentioned, to Exploratory 3.2 as that edition's claim | 2: one or two quotations inexact or unsectioned, or the identity claim criticised without stating the edition difference | 1: Exploratory claims presented as the Core's, or a quotation invented | 0: no manuscript sources used |
+| Recommendation, minor concerns and requested analyses | 4 | 4: a recommendation (accept, minor revision, major revision or reject) whose reasons are the student's own major concerns, saying which concern decides it and what a revision must contain; at least two minor concerns correctly kept minor (for example: the 6-second window and the 09:00–21:00 message window not labelled as study conventions; the arousal index taken in a separate noise block rather than during the clips; the "confirmed" wording of ¶1 and ¶9 against Core 6.1's "falsifiable"; no participant flow line for 52 → 48); at least two requested analyses the author can run on data she already holds (all six ¶10 combinations reported; the bias index by group with the clear clips; EII discriminant correlations by condition; the C1 runs with the excluded participants restored) | 2–3: recommendation follows from the concerns but minor concerns or requested analyses are missing or are not runnable on existing data; or both lists are good but the recommendation's reasons are generic | 1: a recommendation that contradicts the student's own concerns (e.g. accept or minor revision after naming a major concern that removes the main claim), or requested analyses that need new data presented as reanalysis | 0: no recommendation |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+## Reference values
+
+- **Forking paths (¶10):** 2 windows × 3 exclusion rules = 6 paths; 1 − 0.95⁶ = 0.2649, reported **0.26** (classroom convention; overstates the risk because the paths share data). A student who also counts the persistence criterion as open has misread ¶6 (it was preregistered); deduct only within the threats criterion, and only if the error changes the reasoning.
+- **Bias index (¶8):** persistent 68.0 − 56.0 = **12.0** points; not persistent 53.9 − 52.1 = **1.8** points (from 151/280 = 53.93% and 146/280 = 52.14%; accept 1.7 or 1.8 depending on rounding order).
+- **E(t) evidence (¶5):** EII–arousal index r = .66; EII–encoding rating r = .30. Discriminant evidence is poor: the EII tracks the generic arousal index more than an independent intensity indicator. The author's reading ("closely related to arousal as expected") reverses what discriminant evidence asks for. Excluding participants more than two standard deviations above the mean arousal index (¶10) does not repair this and was chosen after the data.
+- **Observation scale (¶6):** one reply per day; a recurrence lasting d seconds is caught by a given day's message only with probability d/43,200 within the 12-hour window (classroom detection model), so the runs record day-to-day presence, not short-timescale persistence (Core 5.4 "short-timescale"). Exploratory 3.2's "reactivation that surfaces only after days or longer" is that edition's claim.
+- **Bias claim (¶9):** persistence was not assigned; persistent and non-persistent participants may differ in other ways, so "persistence causes bias" is not licensed; the licensed form is an association between groups.
+- **Identity claim (¶11):** Core 5.4 says TFL does not "on its own explain ... identity formation"; Exploratory 4.3: "Identity is the convergence of recursively reinforced self-referential simulation." Barrier predictions are not self-referential simulations, and nothing in the design measured identity.
+- **Model licensed claim:** *In 48 invented participants, a skin-conductance encoding index correlated .41 with day-scale persistence runs, but because the index tracked a generic arousal index (.66) more than an independent intensity rating (.30), and the scoring window and exclusion rule were chosen from six combinations after the data, the association cannot be attributed to affective intensity. Participants classified as persistent had a larger bias index (12.0 against 1.8 points); persistence was not assigned, so this is an association between groups.*
+- **Recommendation:** major revision expected (remove or relabel ¶11; report all six ¶10 analyses with one declared primary, or rerun with a prespecified window and rule; restrict the E(t) and causal bias claims; add a resolution declaration). **Reject** earns full credit if justified by the E(t) discriminant failure (no claim about intensity survives and the fix needs a new indicator and new data). Accept or minor revision earns the recommendation criterion's full cell only if the student's own concerns are all minor, which would itself lose marks in the threats criterion; otherwise it is the substantive-error cell (1).
+
+## Use of results
+
+- Weak summaries (critique leaking in, strengths omitted): practise with Session 21's worked example and Non-example before the Quarter 4 repair sessions.
+- E(t) judged adequate because r = .66 is "strong": reteach discriminant evidence (Session 10) with the Reteaching routine for misconception 3.
+- Bias read from ambiguous percentages alone: return to Session 12 and the bias-index convention.
+- Daily replies treated as short-timescale evidence: Session 18 and its resolution template.
+- Identity claim criticised without the edition difference, or Exploratory claims cited as the Core's: Session 21 Discussion prompt 2.
+- Sound features attacked as threats: Session 16 rule that a threat must offer another explanation of the result.
+- Students who scored low on prioritisation are flagged for Session 28 (threat triage).
+- Recommendations that do not follow from the student's own concerns, or requested analyses that need new data: Session 21's recommendation logic and the Session 22 question-log repair (what can be fixed from material already held).

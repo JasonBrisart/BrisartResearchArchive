@@ -1,32 +1,15 @@
-# Lesson 3 Home Activity — Finish It
+# Lesson 3 Home Play — Clang Or Thump?
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **Optional · Not marked**
+**Pre-Kindergarten** · Guessing Games · **Quarter 1** · **About 5 minutes** · **Not scored**
 
-> **For a grown-up to read aloud.** Under five minutes, spoken only. Nothing
-> comes back to school.
+Optional. Not scored. Nothing to return.
 
-## 1. Remember together
+**For a grown-up at home.** A soft toy is "the guesser". You need a pan lid and a cushion.
 
-Ask: "What did we say at the end last time?" The answer was: "Your guesses are already in there, even when nobody asks."
+1. Show the child the two sounds first: tap the pan lid with a spoon (clang), pat the cushion (soft thump).
+2. Go behind a door and make one of the sounds.
+3. The child holds the soft toy up to the door: "What did the toy hear? What does the toy guess?"
+4. Open the door to find out.
+5. Once, make no sound at all. Ask: "Did the toy get a clue?" (No — there was nothing to hear.)
 
-## 2. Do this together
-
-Today in class: circle game: each child offers a phrase the others finish.
-
-At home, do the same thing once, using something you have at home.
-
-## 3. Tell somebody
-
-Ask your child to explain it to another grown-up. Then ask that grown-up to ask
-**one question**.
-
-## 4. Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Your guesses come from things that already happened to you."
-
----
-
-**There are no right answers here.** A child who guesses wrong has done the task
-correctly. Guessing wrong is the interesting part.
+Nothing to write and nothing to return.

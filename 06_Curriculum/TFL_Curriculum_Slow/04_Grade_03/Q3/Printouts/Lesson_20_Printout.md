@@ -1,214 +1,81 @@
-# Lesson 20 Student Printout — When Accounts Disagree
+# Lesson 20 Printout — Two Accounts
+**Grade 3** · Right Now · **Quarter 3** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Mr Dunn, the park keeper:** "On Saturday at 11:00 Milo was flying his red kite on the hill by the pond. Milo noticed the string snap. He knew the pond is deep near the reeds, and he expected the kite to come down in the deep part. 'It's going in the water!' he shouted. It landed by the reeds."
+>
+> **Kayla, Milo's friend:** "We were on the hill at 11:00 and Milo was flying his kite. Milo noticed the wind drop and the kite dip. He knew the pond is deep near the reeds, and he expected the kite to come down in the deep part. 'It's going in the water!' he shouted. Down it went, by the reeds."
 
----
+What did Milo notice? ______________________________
 
-## Today's question
+## Key idea
 
-**When Accounts Disagree: students handle two accounts that conflict?**
+- **Account:** one teller's telling of what happened.
+- **Settling clue:** an observation that would show which of two accounts is right.
+- **Two-accounts rule** (our class rule): "Keep both accounts. Find the one line they disagree on. Put '?' on that line and write a settling clue."
 
-## What I think before the lesson
+A good settling clue is something you could look at or check, **and** the two accounts say different things about it.
 
-Answer this **before** your teacher explains anything.
+## Worked example
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Another person's account is evidence you did not have."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Both accounts written, with a named observation that would settle it.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A conflict left unresolved with the resolver named.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Keeping the account that matches the student's own.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Reconcile the conflict: state both, explain it, and name what would resolve it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Line | Mr Dunn says | Kayla says | Same? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 Who and when | Milo, Saturday 11:00, on the hill, when the kite starts to fall | the same | yes |
+| 2 Noticed | the string snap | the wind drop and the kite dip | **no** |
+| 3 Remembered | the pond is deep near the reeds | the same | yes |
+| 4 Expected | the kite will come down in the deep part | the same | yes |
+| 5 Right now | "It's going in the water!" | the same | yes |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+| Moment card | Line | Support |
+|---|---|---|
+| 2 Noticed | ? | Mr Dunn: "Milo noticed the string snap." Kayla: "Milo noticed the wind drop and the kite dip." |
 
-____________________________________________________________
+Settling clue: When the kite was fished out of the pond, was the string still tied to it? If it was still tied, that fits Kayla's account. If it had a snapped end, that fits Mr Dunn's.
 
-____________________________________________________________
+**Not settling clues:** "Mr Dunn is the park keeper, so he knows." (not something to check) · "Check whether the pond is deep near the reeds." (both accounts agree on it) · "Ask Milo whether he was upset." (about a feeling, not what he noticed)
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice
 
-____________________________________________________________
+> **Mr Okafor:** "At 11:45 on Saturday Nora came into the shop. She noticed the 'Sold out' sign on the brown-loaf shelf. She remembered we sell out of brown loaves by noon on Saturdays. 'No brown loaf today — I'll take rolls,' she said."
+>
+> **Kenji:** "Nora came in at 11:45. She noticed me putting the last brown loaf into a bag for the man in front of her. She remembered we sell out of brown loaves by noon on Saturdays. 'No brown loaf today — I'll take rolls,' she said."
 
-### My work is complete when
+| Line | Mr Okafor says | Kenji says | Same? |
+|---|---|---|---|
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 5 Right now | | | |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Line they disagree on: ______  Write it on the card: ______
 
-## Compare with a partner
+Settling clue: If ______________________, that fits Mr Okafor's account. If ______________________, that fits Kenji's account.
 
-My partner's idea:
+## On your own
 
-____________________________________________________________
+> **Mr Dunn, walking past the fence:** "On Saturday afternoon Hazel was weeding bed 2. Hazel noticed hailstones bouncing on the path. She remembered that last spring hail flattened the seedlings in bed 2. 'Hail — cover the seedlings!' she shouted."
+>
+> **Rafi, helping at bed 6:** "Hazel was weeding bed 2 on Saturday afternoon. Hazel noticed the sky go black over the hill, before any hail came. She remembered that last spring hail flattened the seedlings in bed 2. 'Hail — cover the seedlings!' she shouted."
 
-The strongest difference between our answers:
+| Line | Mr Dunn says | Rafi says | Same? |
+|---|---|---|---|
+| 2 Noticed | | | |
+| 3 Remembered | | | |
+| 5 Right now | | | |
 
-____________________________________________________________
+| Moment card | Line | Support |
+|---|---|---|
+| 2 Noticed | | |
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Settling clue: If ______________________, that fits Mr Dunn's account. If ______________________, that fits Rafi's account.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> **Mei:** "At Tuesday chess club, Dev noticed my queen land next to his king, and he stopped the clock."
+> **Ava, who was watching:** "Dev noticed his clock had run out, and he stopped it. Mei hadn't moved her queen yet."
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You do not pick the one you like."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 20 | Student Printout
+1. Which line do they disagree on? ______
+2. What do we write on that line? ______
+3. Write a settling clue. ______________________________________________

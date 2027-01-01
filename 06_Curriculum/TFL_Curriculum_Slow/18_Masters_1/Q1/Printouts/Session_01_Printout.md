@@ -1,228 +1,88 @@
-# Session 1 Student Printout — Most Uses Are Not Tests
+# Session 1 Printout — The Validity Argument
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 1** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question: which Core 1.0 commitment does a persistence score serve, and which Core 4.1 bullet?
 
----
+______________________________________________________________
 
-## Today's question
+## Entry check — the Rookery Steps card
 
-**Most Uses Are Not Tests: students apply the testability constraint to their own intended study?**
+**Rookery Steps (invented study summary)**
 
-## What I think before the session
+1. 30 participants watch a wind-up toy rook climb a flight of five steps; the film stops before the rook halts, and each participant types the step on which it will stop.
+2. After the rook stops and the outcome is shown, the participant rates "How intense was that prediction?" from 1 to 7.
+3. During a two-minute filler task after each trial, four probes ask what is on the participant's mind; a probe is "matched" if it names the predicted step. Persistence = matched probes (0–4), averaged over 10 trials.
+4. Two coders agreed on 94% of probes.
+5. Plan filed before data: the correlation across participants of mean intensity with mean persistence. Added after the data were seen: the same correlation in the 12 participants with the highest mean intensity (r = .52).
+6. Result: r = .31 for all 30. There was no manipulation, no ambiguity control, no generic-arousal condition and no practised-response condition.
 
-Answer this **before** your teacher explains anything.
+**College Year 4's ladders, for reference.** Positive results — rung 1: consistent with the prediction in this task; rung 2: not explained by the named rival(s) whose control is satisfied; rung 3: all three Core 4.5 rivals' controls satisfied in this task; rung 4: rung 3 in at least two independent tasks; rung 5: never licensed. Null results — R1: the groups did not differ by M in this design; R2: P1–P3 held, so any true difference is probably smaller than the SDD; R3: the prespecified condition fired; R4: R3 in at least two independent tasks; R5: never licensed by results alone.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-This is the first session of the year.
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A line marked because the prompt was described rather than stated.
-
-| Step | What I write |
+| Item | Your answer |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. The inference ceiling of the Rookery Steps result, and of a null result from the same design | |
+| 2. One prediction each about r for TFL, uncertainty-only, arousal-only and habit-based accounts | |
+| 3. One listed analysis labelled confirmatory or exploratory, with the reason | |
+| 4. (Problem Lab) Why 94% coder agreement would not show the probe code measures `Sim(t)` | |
+| 5. (Problem Lab) Sort: (a) "affective intensity governs whether simulations persist across windows" (Core 1.0); (b) a probe every 20 seconds; (c) "Repeated, affectively supported self-referential simulation converges into identity." (Exploratory Abstract) — Core claim / Exploratory-only claim / study convention | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+- **validity argument** — the chain of inferences that must each hold for a score to bear on a claim: scoring → generalisation → extrapolation → explanation, each with a stated warrant.
+- **scoring inference** — the step from a participant's response to a score: is the rule applied correctly and the same way every time?
+- **generalisation inference** — the step from the score on these trials to the score on the whole set of trials the study could have used.
+- **extrapolation inference** — the step from the task score to the construct outside the task conditions the claim names.
+- **explanation inference** — the step from the construct score to the mechanism the claim names (here, a TFL mechanism rather than a rival).
+- **warrant** — the stated reason an inference is allowed, which evidence can support or undercut.
+- **weakest link** — the inference in a validity argument with the least support; it caps the whole argument.
 
-## Guided practice
+Core 4.4: the manuscript's demands are "described here as interpretive contours rather than as a fixed observational scheme." Every operation in a TFL study is the study's choice, and each choice needs a warrant.
 
-### Example one
+## Worked example — Proposal LC-1 (Tarnwick Cognition Lab, Dr Tamsin Okoro; invented)
 
-The case: A line marked because the scoring rule was left implicit.
+Lantern Corridor Task. On each trial a courier walks a corridor with red, green and blue doors; the lanterns dim at the 4 s mark of the walk; the participant types a sealed prediction of the exit door. A correct prediction earns 1 or 10 points (stakes, varied within person). N = 48; 12 trials, 6 at each stake. After each trial comes a filler card sort. Probes every 20 seconds — a study convention — ask "What is on your mind?" (4 probes per trial). The answer spoken in the 4 seconds after each probe tone is coded. The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length. Two coders, blind to stakes and to the sealed prediction, code each answer M (names the predicted door), P (names the corridor event with a different door or no door) or N (anything else); κ = .88. Persistence score = matched (M) probes per trial, 0–4. Claim: "affective intensity governs whether simulations persist across windows" (Core 1.0), tested through Core 4.1's ‘Persistence’ bullet. There is no intensity measure; stakes are the only manipulation.
 
-What was there before: ____________________________________________________________
+| Inference | Warrant | Evidence that supports it | Evidence that undercuts it, or is missing | Support |
+|---|---|---|---|---|
+| Scoring | The M/P/N code identifies the sealed prediction in a probe answer and is applied the same way to every answer | Coders blind to stakes and prediction; κ = .88 | Counting M only is one choice among several | strong |
+| Generalisation | Six trials per stake represent the corridor trials the study could have run | Several corridor layouts | No reliability reported for a six-trial score | unknown |
+| Extrapolation | Moving from 1 to 10 points raises "the felt intensity attached to the current cycle" (Core 2.1), not just the incentive | None: no intensity measure, no manipulation check | Points may raise effort, rehearsal or generic activation without changing felt intensity | weak |
+| Explanation | Longer persistence under higher intensity reflects affect governing persistence, not a simpler account | Same dimming at both stakes answers part of the uncertainty-only account | Arousal-only untouched: stakes can raise generic activation | weak |
 
-What happened: ____________________________________________________________
+**Weakest link: extrapolation.** Nothing shows the manipulation changed the construct the claim names; explanation presupposes it. **Capped claim:** higher point stakes lengthened persistence in the Lantern Corridor Task — with no mention of affective intensity.
 
-How they relate: ____________________________________________________________
+**Non-example.** "Scoring is the weakest link because the coders were not blind." Wrong for LC-1: the proposal states both coders were blind, and κ = .88. Read the proposal for the link it leaves without evidence.
 
-### Example two — this one is different
+## Practice — improving LC-1
 
-The case: A line defended by the author explaining their intention.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Draft a measurement map, swap, and have a partner mark every unexecutable line.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Inference | What LC-1 lacks | Design change that adds evidence for the warrant | What the claim could then say |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Scoring | | | |
+| Generalisation | | | |
+| Extrapolation | | | |
+| Explanation | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+After these changes the argument would be capped at ______________ because ______________________________.
 
-____________________________________________________________
+## On your own — Proposal LC-1b (Tarnwick; invented)
 
-____________________________________________________________
+Dr Okoro's team pilots a shortened version for a field site: the same corridor animation, blind coding, probe schedule and 4-second answer window, but **one corridor layout** only and **2 trials at each stake** (4 trials per participant), N = 48. Unlike LC-1, each participant rates "How much does this prediction matter to you right now?" (1–7) after typing the sealed prediction and before the outcome. Mean rating: 5.6 at 10 points, 3.1 at 1 point.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Inference | Warrant | Evidence for | Evidence against or missing | Support |
+|---|---|---|---|---|
+| Scoring | | | | |
+| Generalisation | | | | |
+| Extrapolation | | | | |
+| Explanation | | | | |
 
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Weakest link, and what it caps: ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "I will keep your marked draft until Session 16."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 1 | Student Printout
+1. Name the inference that coder agreement supports, and one it cannot support.
+2. In LC-1, which link is weakest, and why, in one sentence?
+3. Write the capped claim LC-1 may make if 10-point trials show longer persistence.

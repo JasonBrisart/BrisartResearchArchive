@@ -1,41 +1,29 @@
-# Portfolio Guide — Grade 1
+# Portfolio Guide
 
-The portfolio is **cumulative and selective**. You do not keep everything. You
-keep enough to compare your early work with your later work.
+**Grade 1** · Where Guesses Come From · **Quarters 1–4** · **four pieces a year**
 
-## What to keep
+For the adult: each child keeps a folder with one piece of work per quarter. Every piece is about a puppet or story character from a lesson; nothing in the folder is about the child's own expectations, memories, feelings, home or family. A child may choose which piece goes in from the options below. The folder is reviewed for reasoning only: neatness, spelling and drawing skill are never judged, and a piece the adult scribed counts exactly like a piece the child drew or wrote. The folder is not given a grade.
 
-| Item | How many | When |
-|---|---|---|
-| Lesson printouts | 1 per quarter | Your strongest, chosen by you |
-| Homework | 1 per quarter | The one you learned most from |
-| Quiz reflection | 1 per quarter | After each quiz |
-| Quarter project | All 4 | At the end of each quarter |
-| A corrected test item | 1 per quarter | The one you got wrong and fixed |
-| Your strongest example | 1 for the year | Any time |
-| A result that did not fit | 1 for the year | When it happens |
-| A corrected misconception | 1 for the year | When you correct it |
-| Reflection journal | 4 entries plus the year entry | End of each quarter |
+## What goes in
 
-## What not to keep
+| Quarter | Piece | Choose from | What the adult checks |
+|---|---|---|---|
+| 1 | One expect strip | Lesson 2 (Bruno and the kettle), Lesson 6 (one stop in "Mr Fennel's Busy Morning") or Lesson 8 (Nia's mended strip 3) | The cards are in Notice → Remember → Expect order; the Remember card helps the expectation; the Expect card is about what happens next, not a wish |
+| 2 | One backward trace | Lesson 12 (Mr Fennel and the door bell) or Lesson 15 (Lulu and the watering can) | The trace starts at Expect and goes back with arrows; each source is noticed or remembered, given by the story, and from before; a because sentence joins it |
+| 3 | One surprise grid with its surprise frame, and one stick/fade day grid | Surprise grid and frame: Lesson 17 (the sandpit cover). Day grid: Lesson 20 (Nia's week) | Each grid cell follows that puppet's source; the first blank of the frame is what the puppet expected, the second what happened; each clue sits under the expectation it belongs to, and "sticks" is never used to mean "right" |
+| 4 | One three-round chain | Lesson 27 (Mr Fennel's trays) or Lesson 28 (Bruno's mended beanbag chain) | Each Remember card after the first comes from the round before's find-out; both joins are marked |
 
-Everything else. A portfolio that keeps every page cannot be compared against
-itself.
+## How to review a piece
 
-## The comparison that matters
+With the child, the adult asks one question about the piece and writes the answer on a sticky note attached to it:
 
-At the end of the year, put your Quarter 1 printout next to your Quarter 4
-printout and write what changed. That comparison is the portfolio's purpose.
+- Quarter 1: "Which card helps the puppet expect this?"
+- Quarter 2: "Where did this expectation come from? Show me with your finger, going backwards."
+- Quarter 3: "How do we know this expectation stuck? Was it right?"
+- Quarter 4: "Where did this Remember card come from?"
 
-_______________________________________________________
+A clear answer pointing to the right card or clue is recorded as "shows the idea". An answer that does not yet show it is recorded as "try again with…" and names one routine from [Reteaching](Reteaching.md) (for example "Before Line" for a trace that goes forward). Nothing else is recorded.
 
-_______________________________________________________
+## End of year
 
-## This grade's outcomes
-
-Your portfolio should show evidence of each:
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Trace an expectation backwards to a plausible source
-- [ ] Apply the break test to prove an unnoticed expectation was there
+At the end of Quarter 4 the folder holds four pieces. The adult may send a one-line note to the Grade 2 teacher listing which pieces show the idea; the pieces themselves go home with the child.

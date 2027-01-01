@@ -1,79 +1,36 @@
-# Lesson 5 Homework — Expecting At Home
+# Lesson 5 Homework — The Muddy Path
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
-**Follows:** Lesson 5 — Expecting At Home · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+For the adult reading this sheet: two characters can notice the same thing and expect different things because they remember different things. Read aloud; the child points, draws lines or says, and you may write the words.
 
----
+"Freya the fox and Olive the otter stand at the start of the muddy path to the duck pond. Freya says, 'I will slip.' Olive says, 'My boots will stick.'"
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 5 ended on, from memory:
-
-> "It runs at home too."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Five home expectations written up, then compared in pairs.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student writes five home expectations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 6 is **Expectations You Never Made**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Here are two Remember cards. Draw a line from each character to the card that helps her expectation." | Draws two lines. |
 
-You may revise and resubmit this once.
+| Character | | Remember card |
+|---|---|---|
+| Freya: "I will slip." | | **A.** Olive's boots stuck in the soft mud last time. |
+| Olive: "My boots will stick." | | **B.** Freya slipped on the muddy path last time. |
+
+## Task 2 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Which box is the same for Freya and Olive: Notice, Remember or Expect?" | Circles one. |
+
+NOTICE &nbsp; REMEMBER &nbsp; EXPECT
+
+## Task 3 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "Is one of them silly? Why?" | Says yes or no and why. |
+
+Child's answer (adult writes): ______________________________

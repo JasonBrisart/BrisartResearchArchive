@@ -1,79 +1,36 @@
-# Lesson 7 Homework — Improving The Sampling
+# Lesson 7 Homework — Reading a Sampled Log
+**Grade 8** · Contradiction and Limits · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 1**
-**Follows:** Lesson 7 — Improving The Sampling · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Corran Hale is the night porter at the Larkfield Hotel. Sim A: ‘the lift will stick between floors before midnight’. Only this sampled log exists: every 4 windows from window 4.
 
-Name: ______________________   Date set: ________   Due: ________
+| Sampled window | 4 | 8 | 12 | 16 | 20 | 24 | 28 | 32 | 36 |
+|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) | A | A | — | A | A | — | — | A | A |
 
----
+Reading rules (classroom conventions, not manuscript values): a gap seen at one sample between two A samples at windows p and q lies within windows p + 1 to q − 1; each time the log shows A, then samples without A, then A again, the record has at least one recurrence; between neighbouring samples, a missed gap of up to 3 windows could hide.
 
-## 1. Recall *(1 point)*
+## Task 1 — Where are the gaps? (2 points)
 
-Write the sentence Lesson 7 ended on, from memory:
+For the sample at window 12, and for the samples at windows 24 and 28, give the range of windows in which the gap (or gaps) must lie.
 
-> "Better resolution costs something. Always."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+## Task 2 — Returns (1 point)
 
-____________________________________________________________
+What is the fewest number of recurrences the full record must contain?
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Design a higher-rate schedule and state what it would cost to run.
+## Task 3 — Rewrite an overclaim (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+A visitor writes: ‘Corran's simulation went away exactly twice, for 4 windows each time.’ Rewrite this as a bounded statement that the log can support.
 
-**Your teacher is looking for:** every student states both the rate and the cost
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Sampling Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

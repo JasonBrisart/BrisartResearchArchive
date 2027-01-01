@@ -1,228 +1,73 @@
-# Session 24 Student Printout — Measurement In Your Own Field
+# Session 24 Printout — What Resists Measurement
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+List each open problem that the first paragraph of Exploratory 5.0 names.
 
----
+1. ________________________________________________
+2. ________________________________________________
+3. ________________________________________________
+4. ________________________________________________
 
-## Today's question
+## Key idea
 
-**Measurement In Your Own Field: students compare measurement standards with their own discipline?**
+| Bin | Meaning | What to do |
+|---|---|---|
+| Measurable with design | A design of the kind built this year can record it now, with conventions declared. | Build it; declare conventions. |
+| Measurement limit | A construct the account includes but that current designs cannot yet observe cleanly. | Say what would be needed; keep claims inside what is observed. |
+| Scope limit | A topic the Core says it does not explain (Core 5.4), so no measurement can test TFL on it. | Stop claiming; if testing an Exploratory claim, say so. |
 
-## What I think before the session
+## Source extracts
 
-Answer this **before** your teacher explains anything.
+- Exploratory 5.0: "distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem"
+- Exploratory 5.0: E(t) "is described conceptually rather than computationally, and turning E(t) into something measurable across contexts as different as a fleeting irritation and a years-long grief is a substantial undertaking."
+- Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle." (No value is given in either edition.)
+- Core 2.2: "At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state."
+- Core 2.1 table, belief prior: "Cross-cycle constraint, not a momentary variable"
+- Exploratory Abstract: "TFL treats this recursive integration as the generative substrate of felt experience itself."
+- Exploratory 5.0: "It does not explain why awareness exists or how subjectivity arises"
+- Core 5.4: "It does not explain what consciousness is, why awareness exists, or how subjectivity arises"
 
-My first answer to today's question:
+## The six construct cards
 
-____________________________________________________________
+1. **Dormant versus resolved loop.** A participant's identified simulation does not recur in six probes over three minutes. Did the loop resolve?
+2. **The persistence threshold's value.** At what value of affective support does a simulation carry into the next cycle?
+3. **Belief prior strength.** How strongly does a stabilized prior pull interpretation under ambiguity?
+4. **E(t) across very different contexts.** Is the intensity behind a brief mix-up at a ticket barrier the same kind of quantity, on the same scale, as the intensity behind a long-running worry about a family business?
+5. **Within-cycle order.** Within one cycle, is intensity registered before the simulation is formed?
+6. **Felt experience.** *The loop is what makes a clip feel like anything at all.*
 
-____________________________________________________________
+## Worked example — the record behind card 1 (invented)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Probe | 1 | 2 | 3 | 4 | 5 | 6 | Day 3: test scene sharing 5 of 6 encoding features |
+|---|---|---|---|---|---|---|---|
+| Code (blind coder) | N | N | N | N | N | N | M |
 
-Why:
+- Card 1: **measurement limit**. The day-3 M shows the loop was not resolved at probe 6. If the day-3 code had been N, the loop might still be dormant. Absence never shows resolution.
+- Card 6: **scope limit** (Core 5.4). The Exploratory Abstract's claim is that edition's; Exploratory 5.0 disclaims explaining awareness and subjectivity.
 
-____________________________________________________________
+**Non-example.** *E(t) is unmeasurable: Exploratory 5.0 says so.* What does Exploratory 5.0 actually say? ____________________
 
-## Words I need today
+## Practice (cards 2 and 3)
 
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Naming what resisted is part of the result."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A construct from the student's field with a contested measure.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A comparison on blinding, prespecification, and reliability.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An assumption that the student's field has solved the problem.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare three measurement practices from their own field against this course's standard.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Construct | Bin | Section (quoted) | What it would need, or how a design records it |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2. Threshold value | | | |
+| 3. Belief prior strength | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own (cards 4 and 5)
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Construct | Bin | Section (quoted) | What it would need, or why nothing would |
+|---|---|---|---|
+| 4. E(t) across contexts | | | |
+| 5. Within-cycle order | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Every field has this problem. Some handle it better."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 24 | Student Printout
+Classify each and give the section.
+1. Whether 0, 1 or 3 disconfirming cues change how often a simulation is released at the next probe.
+2. Why awareness exists.
+3. The values of the relative integration weights.

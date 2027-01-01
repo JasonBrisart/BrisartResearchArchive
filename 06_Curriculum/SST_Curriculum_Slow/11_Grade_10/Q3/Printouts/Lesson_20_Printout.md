@@ -1,83 +1,70 @@
-# Lesson 20 Student Printout: Repeated Congruence and Proposed Stabilization - Transfer
+# Lesson 20 Printout — Adding a Decay Term
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **50 minutes**
 
-**11_Grade_10** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-When might a pattern count as stable?
+Lesson 18's invented record: Tavi's state was 4, an update took it to 6, then three cancelled rehearsals. Record: 5.6, 5.28, 5.024.
 
-## What I think before the lesson
+| Round | start | 1 | 2 | 3 |
+|---|---|---|---|---|
+| State | 6 | 5.6 | 5.28 | 5.024 |
+| Gap to 4 | | | | |
+| Gap ÷ previous gap | — | | | |
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+Each round, what fraction of the gap to 4 disappears? ______
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **Decay term** (C9, classroom convention, not a manuscript value): on a round with **no** feedback, S_{t+1} = S_t − d·(S_t − B). B is a declared baseline; d is the declared share of the gap lost each round.
+- C9 replaces C5 on no-feedback rounds only when a case declares it. On rounds with feedback, B.2 runs as before.
+- SST gives no decay, no baseline, no d. The term is our addition.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Tavi, S = 6, B = 4, three rounds with no feedback.
 
-## Worked example : we do this together
+| Round | d = 0.2 | d = 0.5 | Record |
+|---|---|---|---|
+| start | 6 | 6 | 6 |
+| 1 | 6 − 0.4 = 5.6 | 6 − 1 = 5 | 5.6 |
+| 2 | 5.6 − 0.32 = 5.28 | 5 − 0.5 = 4.5 | 5.28 |
+| 3 | 5.28 − 0.256 = 5.024 | 4.5 − 0.25 = 4.25 | 5.024 |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+d = 0.2 matches this invented record. Correct wording: *In a classroom model that adds a decay term to B.2 (C9), d = 0.2 reproduces this invented record.* Wrong wording: *SST says an update fades by 0.2 each rehearsal.*
 
-## Guided practice
+## Practice
 
+Intensity-dependent version (one reading of the Abstract's claim): an H-caused change decays with d_H = 0.1, an L-caused change with d_L = 0.4 (classroom conventions). Tavi's state is 8 after an update, B = 5, three rounds with no feedback.
 
+| Round | H-caused (d_H = 0.1) | L-caused (d_L = 0.4) |
+|---|---|---|
+| start | 8 | 8 |
+| 1 | | |
+| 2 | | |
+| 3 | | |
 
-### Example one
+| Buys | Costs |
+|---|---|
+| | |
+| | |
+| | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+Tavi's state is 6 after an update made on an **L** round; B = 2; two rounds with no feedback. This case uses d_H = 0.25 and d_L = 0.5 (classroom conventions).
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+(a) d = 0.25: ______, ______   d = 0.5: ______, ______
 
-## My own work
+(b) The invented record shows 5, 4.25. Which d fits? ______
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(c) What does that say about the intensity-dependent version, for this record?
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S = 7, B = 3, d = 0.5, two rounds with no feedback: ______, ______
+2. One thing the decay term buys: ______________________ One thing it costs: ______________________
+3. "The value d = 0.2 comes from …" ______________________________________________

@@ -1,79 +1,23 @@
-# Lesson 15 Homework — Guarantees Under Challenge
+# Lesson 15 Homework — Promises Not Made
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
-**Follows:** Lesson 15 — Guarantees Under Challenge · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented local radio programme, *Mind the Science*, ran a two-minute item on TFL. Four sentences from the script:
 
-Name: ______________________   Date set: ________   Due: ________
-
----
-
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 15 ended on, from memory:
-
-> "A guarantee you cannot defend is a slogan after all."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Defend two guarantees against written challenges.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student defends two specifically
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Guarantee Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| | Radio script sentence |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| (a) | TFL says a simulation needs an E(t) of at least 4 to be carried into the next cycle. |
+| (b) | TFL says loops can escalate when contradiction is left unresolved. |
+| (c) | TFL proves that our identity is built by the loop. |
+| (d) | TFL fixes the exact way to measure affective intensity. |
 
-You may revise and resubmit this once.
+Use the passages on your Lesson 15 printout.
+
+## Task 1 — Audit (4 points)
+
+For each sentence write: what the manuscripts say (with section) or "not in either edition"; then an accurate rewrite. If a sentence is accurate, say so and give the section.
+
+## Task 2 — Attribution, not truth (1 point)
+
+In one sentence, explain why marking a sentence "not in either edition" does not mean you have shown it is false.

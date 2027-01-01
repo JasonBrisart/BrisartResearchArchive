@@ -1,37 +1,22 @@
-# Lesson 13 Homework: What Remains Unknown? - Audit
+# Lesson 13 Homework — One Update Step
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Pinecrest Bowling League** (invented). Hollis is the league's new announcer. After each league night the league secretary codes the bowlers' response to his announcements. The record gives Hollis's simulation going into some league nights. Each league night is one time step.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Conventions box (each a classroom convention, not a manuscript value): feedback scale of whole numbers from −3 (strongly disapproving) to +3 (strongly approving); f(S) = S; α = 0.5. Feedback codes are whole numbers; a simulation S can be any number.
 
-## 1. Recall *(1 point)*
+Use the four lines for every update: predict, error, update, new simulation.
 
-Recall the distinction from memory: When is a loop incomplete? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Week 1 (2 points)
 
-## 2. The task *(2 points)*
+S_1 = 1.5 and F_1 = −1. Compute F̂_1, ε_1, ΔS_1 and S_2. Show each line.
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+## Task 2 — Week 5 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+S_5 = −2 and F_5 = 1. Compute F̂_5, ε_5, ΔS_5 and S_6. Show each line.
 
-## 3. Explain it *(1 point)*
+## Task 3 — Check the secretary (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The league secretary wrote S_6 = 1 for Task 2. What did the secretary do, and which value of α does that correspond to?

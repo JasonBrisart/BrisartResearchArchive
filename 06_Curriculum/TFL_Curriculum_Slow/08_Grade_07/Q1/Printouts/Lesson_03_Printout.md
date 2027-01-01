@@ -1,214 +1,93 @@
-# Lesson 3 Student Printout — Which Way The Threshold Goes
+# Lesson 3 Printout — Which Way The Threshold Goes
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Tick each score that passes under each pass mark.
 
----
-
-## Today's question
-
-**Which Way The Threshold Goes: students reason correctly about threshold direction?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "If it mattered enough, it carries over."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Threshold raised, fewer simulations persist.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: The passing-grade analogy: raising the pass mark means fewer pass.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A table row stating that a higher threshold produces more persistence.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete a six-row parameter table predicting the effect of each change.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Test score | Pass mark 40 | Pass mark 60 | Pass mark 80 |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 85 | | | |
+| 72 | | | |
+| 64 | | | |
+| 51 | | | |
+| 38 | | | |
+| **Number passing** | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+As the pass mark goes up, does the number passing go up or down? Could it ever go up? ______________________
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+θ is a pass mark for E(t). A simulation is carried into the next window when E(t) is at or above θ (classroom convention, not a manuscript value). The window that fails is still active; nothing is carried out of it.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+> **Direction rule.** With the same record, raising θ never makes a run longer: the run gets shorter or stays the same. Lowering θ never makes it shorter.
 
-____________________________________________________________
+Every θ on this page is a classroom convention, not a manuscript value. Core 2.5 names "A persistence threshold" but gives no value.
 
-### My work is complete when
+## Worked example — Nell
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Kittiwake will be first through the lock". E(1) = 9; E(t) falls by 1 each window.
 
-## Compare with a partner
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| E(t) | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 |
+| θ = 3: carried out? | yes | yes | yes | yes | yes | yes | yes | no |
+| θ = 5: carried out? | yes | yes | yes | yes | yes | no | — | — |
+| θ = 7: carried out? | yes | yes | yes | no | — | — | — | — |
 
-My partner's idea:
+Runs: **θ = 3 → 8 · θ = 5 → 6 · θ = 7 → 4.** Higher threshold, shorter run.
 
-____________________________________________________________
+**Jonah's note:** *To make Nell's simulation persist longer, raise the threshold to 7.*
+Wrong way round: at θ = 7 the run is 4, shorter than 6. To lengthen the run in this record, lower θ.
 
-The strongest difference between our answers:
+## Practice — Felix
 
-____________________________________________________________
+Felix Moreau at the chess club. `Sim(t)`: "my opponent will take my rook". E(1) = 8; E(t) falls by 2 each window.
 
-One question we still have:
+| Window | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| E(t) | 8 | 6 | 4 | 2 | 0 |
+| θ = 2: carried out? | | | | | |
+| θ = 4: carried out? | | | | | |
+| θ = 6: carried out? | | | | | |
+| θ = 8: carried out? | | | | | |
 
-____________________________________________________________
+*At θ = __ the first window that fails is window __ (E = __), so the run is __.*
 
-## What my work showed
+| θ | First failing window (E) | Run |
+|---|---|---|
+| 2 | | |
+| 4 | | |
+| 6 | | |
+| 8 | | |
 
-My evidence showed:
+## On your own — Otto
 
-____________________________________________________________
+Otto Lind on the Gull Island ferry. `Sim(t)`: "the passenger with the bicycle will get off first". E(1) = 9; E(t) falls by 3 each window (never below 0).
 
-The pattern I found was:
+| θ | E(t) while active | Run |
+|---|---|---|
+| 2 | | |
+| 4 | | |
+| 6 | | |
+| 8 | | |
 
-____________________________________________________________
+Did raising θ ever leave the run the same? Explain why from the E(t) values.
 
-One result that did not fit was:
+______________________________________________________________________
 
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. E(1) = 6, falling 1 each window. Find the run at θ = 2 and at θ = 5.
 
-____________________________________________________________
+   ______________________________________________________________________
 
-2. Give one example of your own.
+2. Complete: "Raising θ never makes the run ______; it makes it ______ or leaves it ______."
 
-____________________________________________________________
+3. Correct this: *A threshold of 8 keeps simulations going longer than a threshold of 4.*
 
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Two minutes here prevents six years of a predictable error."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 3 | Student Printout
+   ______________________________________________________________________

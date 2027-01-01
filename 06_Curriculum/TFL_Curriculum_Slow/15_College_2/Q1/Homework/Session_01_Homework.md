@@ -1,79 +1,29 @@
-# Session 1 Homework — The Constraint At Research Standard
+# Session 1 Homework — What the Core Asks to See
+**College Year 2** · Operationalisation and First Critique · **Quarter 1** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 1**
-**Follows:** Session 1 — The Constraint At Research Standard · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the invented proposal below and answer the three tasks. Use the demand map from Session 1 (T1 strengthening of affective support · T2 biasing force of prior interpretation · T3 role of contradiction in redirecting an active simulation · K1 recurrence of content · K2 ambiguity-sensitive response · K3 shifts in affective intensity).
 
-Name: ______________________   Date set: ________   Due: ________
+> *Birchwood Skating Club research proposal (invented).* Volunteers will watch one of two versions of a two-minute video of a skater approaching a triple jump. In version 1 she lands it; in version 2 she falls and the fall is replayed twice. One week later each volunteer is asked by email: "Did you find yourself thinking about whether she would land it? (yes / no)". The club will also count how many times each version of the video is re-watched on its website during that week. "If more volunteers say yes after the fall version, and the fall version is re-watched more, this will show that surprising outcomes keep simulations alive, as TFL says."
 
----
+## Task 1 — Demand map (4 points)
 
-## 1. Recall *(1 point)*
+For each of the six rows, name the operation in the proposal that makes it visible, or write "none". Say for each operation how fully it makes the row visible, and why.
 
-Write the sentence Session 1 ended on, from memory:
+| Row | Operation in the proposal | How fully visible, and why |
+|---|---|---|
+| T1 | | |
+| T2 | | |
+| T3 | | |
+| K1 | | |
+| K2 | | |
+| K3 | | |
 
-> "Most of you just discovered your first study idea is not a study of this framework."
+## Task 2 — The Core 3.3 floor (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Core 3.3 says "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle." For each of the three, say whether the Birchwood design could trace it, even in principle, and why.
 
-____________________________________________________________
+## Task 3 — One repair (3 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Apply the constraint to their own proposal and list the unmeasured variables.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists at least three unmeasured variables in their own proposal
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 2 is **Is The Constraint Too Demanding**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Choose one empty row. Write a repair line: what is recorded, when, and by whom. Then label it correctly as a manuscript requirement or a study choice, and give the reason with a section number.

@@ -1,214 +1,74 @@
-# Lesson 20 Student Printout — Change Is Not Failure
+# Lesson 20 Printout — Why Some Expectations Stick
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Hollis Bakery used to sell chocolate buns on Fridays. Pip and Dot went to the bakery every Friday.
 
-## Today's question
+| Friday | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Pip expected | chocolate buns | chocolate buns | chocolate buns | chocolate buns | none |
+| Dot expected | chocolate buns | none | none | none | none |
+| Happened | none | none | none | none | none |
 
-**Change Is Not Failure: students frame a changed expectation as an update?**
+**Adult reads:** "Did Pip and Dot see the same thing? What is different in their rows?"
+**Child does:** points to each character's change day.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Sticks:** an expectation sticks when it keeps coming back into someone's thinking later.
+- **Fades:** an expectation fades when it stops coming back.
 
-My first answer to today's question:
+**The idea we are learning says: an expectation that matters a lot to a character tends to stick longer.**
 
-____________________________________________________________
+It is an idea we are learning about. We wrote the stories to show it. You can say what the idea says even if you are not sure it is always true.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+> **Picture card D.** Pip holding a little purse of puppet coins, looking at an empty tray labelled "Chocolate buns" on the Hollis Bakery shelf. Dot beside him, looking at the jam buns.
 
-Why:
+- Pip saves his puppet coins for chocolate buns. They matter a lot to him. Dot does not mind which bun she gets.
+- Same for both: the bakery, the Fridays, the empty tray.
+- Pip: change day Friday 5, after 4 surprises. His expectation **stuck**.
+- Dot: change day Friday 2, after 1 surprise. Her expectation **faded**.
+- The idea says an expectation that matters a lot tends to stick longer. The buns matter a lot to Pip, so the idea fits Pip's chart.
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+The swings in Bramble Hill Park were closed for painting, with a "Wet paint" sign. Moss and Dot walk past every day and both see the sign. The swings are Moss's favourite thing in the park. Dot does not mind.
 
-**compare** — put two things side by side and say how they differ.
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Moss expected | open | open | open | closed | closed |
+| Dot expected | open | closed | closed | closed | closed |
+| Happened | closed | closed | closed | closed | closed |
 
-My own example: ____________________________________________________________
+1. Change days: Moss day ______   Dot day ______
+2. Whose expectation stuck? ______   Whose faded? ______
+3. What was the same for both? ______
+4. What was different? ______
+5. "The idea we are learning says an expectation that matters a lot tends to stick longer. The swings matter a lot to ______, so the idea fits ______'s chart."
 
-**evidence** — the thing you point at to show your answer is right.
+## On your own
 
-My own example: ____________________________________________________________
+Ms Ama moved the library garden bench from the sunny spot to the shady corner. Pip and Moss both expect it in the sunny spot. **Neither of them minds** where the bench is. Pip walks past the garden window every day and can see the bench. Moss comes in by the front door, where the garden cannot be seen. He goes into the garden for the first time on day 4.
 
-**change** — when an expectation is different the second time.
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Pip expected | sunny spot | shady corner | shady corner | shady corner | shady corner |
+| Moss expected | sunny spot | sunny spot | sunny spot | sunny spot | shady corner |
+| Happened | shady corner | shady corner | shady corner | shady corner | shady corner |
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "We cannot tell which. That is an honest answer."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Expected outdoor play, then it rained, and the expectation updated.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Expected a substitute teacher, then the regular one arrived.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Treating the original expectation as having been foolish.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** One of their own changed expectations, with why the first was reasonable.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Adult reads** each question. **Child does:** circles or says.
+1. Whose expectation stuck longer? **Pip / Moss**
+2. Does the story say the bench matters a lot to Moss? **yes / no**
+3. What different thing does the story tell us about Moss? ______
+4. Circle one: **"This chart shows the matters-a-lot idea."** / **"Something else explains this chart."**
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Changing is what is supposed to happen."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 20 | Student Printout
+1. **Adult reads:** "What does the idea we are learning say about an expectation that matters a lot to a character?" **Child does:** says it.
+2. **Adult reads:** "In the swings story, whose expectation faded faster?" **Child does:** circles **Moss / Dot**.

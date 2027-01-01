@@ -1,228 +1,103 @@
-# Session 15 Student Printout — Repairing A Protocol
+# Session 15 Printout — Analysis Plans and Forking Paths
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Reading Check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.6, first sentence: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
----
+Preparation question: list three analysis choices a TFL study would have to make that the Core leaves open.
 
-## Today's question
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
 
-**Repairing A Protocol: students revise against external-run feedback?**
+## Opening problem
 
-## What I think before the session
+**Brightwater replication (invented).** A team at Brightwater repeats the Wrenfield Tone Task persistence comparison (high-intensity versus low-intensity sequences) with new participants. Their draft methods leave three choices open.
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "The midterm covers everything up to here."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A second run producing two questions rather than six.
-
-| Step | What I write |
+| Decision | Options left open |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Response window after each probe tone | 3 s, 4 s or 5 s (study conventions) |
+| Persistence criterion | C1 (strict) or C2 (lenient) |
+| Exclusion rule | E1: exclude participants with more than 2 of 8 unscoreable probes; E2: no exclusions |
 
-Why this is a valid example:
+How many different analyses could the team run on the same data? ____________
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+- **Analysis plan:** the prespecified statement of which scores will be compared, by which test, with which exclusions, before data are seen.
+- **Exclusion rule:** a prespecified rule saying which participants or trials are removed from analysis and why.
+- **Forking paths:** the set of different analyses that could be chosen after seeing the data; each extra path raises the chance of a false positive.
 
-### Example one
+> **Forking-path calculation (classroom convention).** Using α = .05 and treating the analyses as independent — a simplification for this calculation — P(at least one false positive) = 1 − 0.95ⁿ.
+> Real analyses of the same data are correlated, so this overstates the figure; it still lies above 0.05.
 
-The case: A repair adding explicit timing to the prompt delivery.
+> **Window (study convention).** The [N]-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length.
 
-What was there before: ____________________________________________________________
+> **Persistence criteria (classroom convention).** C1 (strict): count consecutive probes coded M from probe 1, stopping at the first P or N. C2 (lenient): count consecutive probes coded M or P from probe 1, stopping at the first N. A participant is "persistent" if the run is 3 or more. These criteria and the cut are classroom conventions; Core 2.5 names a persistence threshold but gives no value.
 
-What happened: ____________________________________________________________
+**Rounding:** probabilities to two decimal places.
 
-How they relate: ____________________________________________________________
+## Worked example
 
-### Example two — this one is different
+Paths: 3 × 2 × 2 = 12. P(no false positive in all 12) = 0.95¹² = 0.5404. P(at least one) = 1 − 0.5404 = 0.4596 → **0.46**. One prespecified analysis: **0.05**.
 
-The case: A defence that the original wording was sufficiently clear.
+The Brightwater draft's twelve invented p-values (high- versus low-intensity comparison):
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Repair the protocol and run a second external test.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Window | Criterion | E1 (exclude > 2 unscoreable) | E2 (no exclusions) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 3 s | C1 | .21 | .34 |
+| 3 s | C2 | .09 | .17 |
+| 4 s | C1 | .12 | .26 |
+| 4 s | C2 | .04 | .11 |
+| 5 s | C1 | .38 | .47 |
+| 5 s | C2 | .07 | .15 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+The draft's results section reports only: *4-second window, C2, E1: p = .04.*
 
-____________________________________________________________
+What does a reader of that sentence not know? ________________________________________________
 
-____________________________________________________________
+**Not a plan:** *"Data will be analysed using the most appropriate window, criterion and exclusion rule."* Why not? ______________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice — the Brightwater analysis plan
 
-____________________________________________________________
+| Plan line | Your plan |
+|---|---|
+| Date fixed and where recorded | |
+| Primary score (state the criterion in full) | |
+| Window (label it as a study convention) | |
+| Primary comparison and test | |
+| Exclusion rule (participants), with reason | |
+| Exclusion rule (trials), with reason | |
+| Secondary analyses and how they are reported | |
 
-### My work is complete when
+Sentence starters: "Before data collection we fixed …" · "A participant is excluded if … because …" · "Any other analysis will be reported as secondary and shown in full."
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — Brightwater's bias analysis
 
-## Compare with a partner
+| Decision | Options left open |
+|---|---|
+| Which sequences count as ambiguous | (a) the 16 designed ambiguous sequences; (b) the sequences that pilot listeners split 40–60% on |
+| Exclusion rule | E1 or E2 as above |
+| Outcome | (i) bias index; (ii) ambiguous-trial percentage alone |
 
-My partner's idea:
+> **Bias index (classroom convention)** = percentage of ambiguous trials resolved toward the induced outcome minus percentage of clear trials given that same response, in percentage points.
 
-____________________________________________________________
+1. Count the paths and compute P(at least one false positive). ______________________
+2. Write a four-line analysis plan for this analysis.
 
-The strongest difference between our answers:
+   ______________________________________________
+   ______________________________________________
+   ______________________________________________
+   ______________________________________________
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+3. Which outcome would you make primary, and why? ______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A study leaves open 2 window lengths and 2 persistence criteria. How many paths, and what is P(at least one false positive) under the course convention? ______________
+2. Rewrite "Participants will be excluded where appropriate" as an exclusion rule.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If the second run matches the first, the repair missed."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 15 | Student Printout
+   ______________________________________________

@@ -1,228 +1,87 @@
-# Lesson 26 Student Printout — Estimating The Weights
+# Lesson 26 Printout — Can the Weights Be Recovered?
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two teams (invented) were given Dataset A and asked for the weights of the hidden weighted sum.
 
----
+> Team North: ‘0.5, 0.3, 0.2. Check row 1: 0.5×4 + 0.3×6 + 0.2×6 = 2.0 + 1.8 + 1.2 = 5.0. It fits.’
+> Team South: ‘0.5, 0.5, 0. Check row 1: 0.5×4 + 0.5×6 + 0 = 2.0 + 3.0 = 5.0. It fits.’
 
-## Today's question
+**Dataset A** (produced by a weighted sum with no constant term; weights hidden)
 
-**Estimating The Weights: students determine whether their design can recover parameters?**
+| Row | Input | Minfo | Sim | F |
+|---|---|---|---|---|
+| 1 | 4 | 6 | 6 | 5.0 |
+| 2 | 2 | 8 | 8 | 5.0 |
+| 3 | 6 | 2 | 2 | 4.0 |
+| 4 | 8 | 4 | 4 | 6.0 |
 
-## What I think before the lesson
+One team must be wrong. Which? Check both sets on all four rows.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- Classroom model (Convention 1 — a classroom convention, not a manuscript value): `F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t)`, 0–10 scales. Core 2.5 names "relative integration weights" but gives no numbers; its compact form "is offered only as a notational summary of what the preceding subsections already state in full."
+- **Identifiable (parameter):** a parameter is identifiable from a dataset if only one value of it fits the data.
+- If two inputs are equal in every row, the data see only the **sum** of their weights.
+- E(t) gets no weight in integration: "Affective state is deliberately absent from this relation" (Core 2.5); affect "does not alter integration weighting" (Core 2.3). But the second Core 2.1 table says "The current state reflects the best available integration of input, memory, simulation, and affect." (source tension 1; the course follows 2.3 and 2.5).
+- In the Lantern studies F(t) is never recorded. These datasets are model exercises.
 
-____________________________________________________________
+## Worked example — Dataset B
 
-____________________________________________________________
+| Row | Input | Minfo | Sim | F |
+|---|---|---|---|---|
+| 1 | 6 | 0 | 0 | 3.0 |
+| 2 | 0 | 0 | 5 | 1.0 |
+| 3 | 2 | 4 | 6 | 3.4 |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Row 1: 6·wI = 3.0 → wI = 0.5. Row 2: 5·wS = 1.0 → wS = 0.2. Row 3: 1.0 + 4·wM + 1.2 = 3.4 → wM = 0.3. Each weight has one value: all identifiable.
 
-Why:
+**Non-example:** ‘0.5/0.3/0.2 fits Dataset A, so those are the weights.’ One set fitting is not only one set fitting.
 
-____________________________________________________________
+## Practice — Dataset A
 
-## Words I need today
+| Candidate set (wI/wM/wS) | Row 1 | Row 2 | Row 3 | Row 4 | Fits? |
+|---|---|---|---|---|---|
+| 0.5 / 0.3 / 0.2 | | | | | |
+| 0.5 / 0.5 / 0 | | | | | |
+| 0.5 / 0.1 / 0.4 | | | | | |
 
-**testability constraint** — the framework applies only where all variables can be measured.
+Rewrite the model for these data: F = ____ · Input + ____ · Minfo
 
-My own example: ____________________________________________________________
+| What the data fix | What they cannot fix | One row that would fix it |
+|---|---|---|
+| | | |
 
-**operationalise** — specify how a variable will actually be measured.
+**Dataset C** (two more rows from the same hidden model, with E(t) added)
 
-My own example: ____________________________________________________________
+| Row | Input | Minfo | Sim | E | F |
+|---|---|---|---|---|---|
+| 1 | 6 | 2 | 2 | 1 | 4.0 |
+| 2 | 6 | 2 | 2 | 9 | 4.0 |
 
-**uncertainty-only** — persistence reflects unresolved ambiguity.
+What weight do these rows give E? Can they confirm Core 2.3? Why or why not?
 
-My own example: ____________________________________________________________
+________________________________________________
 
+## On your own — Dataset D (a different hidden weighted sum)
 
-## Follow-along notes
+| Row | Input | Minfo | Sim | F |
+|---|---|---|---|---|
+| 1 | 2 | 6 | 2 | 3.2 |
+| 2 | 8 | 0 | 8 | 5.6 |
+| 3 | 4 | 10 | 4 | 5.8 |
 
-Last lesson ended on this sentence: "Some of it is not testable yet. That is a real state of affairs."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A feasibility statement declaring estimation infeasible.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A statement naming which claims survive without the weights.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A proposal to estimate weights from collinear predictors.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write an estimation feasibility statement naming which claims survive without the weights.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(a) Which two columns move together? (b) What is identifiable? Show the working. (c) Give two weight sets that both fit all three rows. (d) Write one row that would make every weight identifiable.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Rows (Input, Minfo, Sim, F) = (10, 0, 0, 5.0) and (0, 4, 4, 2.0), from a hidden weighted sum. What is identifiable, and what is not?
 
-____________________________________________________________
+   ________________________________________________
 
-2. Give one example of your own.
+2. Finish the sentence: *A model that fits the data perfectly …*
 
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most designs cannot. Declaring that is the correct answer."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 26 | Student Printout
+   ________________________________________________

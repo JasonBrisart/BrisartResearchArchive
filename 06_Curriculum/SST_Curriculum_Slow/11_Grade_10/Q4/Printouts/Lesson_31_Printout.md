@@ -1,83 +1,73 @@
-# Lesson 31 Student Printout: Operationalize a Claim - Integrate
+# Lesson 31 Printout — Practice Final
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What could be measured?
+**Marking warm-up.** Item: *Tavi's state is S = 5; the section's feedback is F = 9; α = 0.25; f(S) = S and the warmth scale are classroom conventions. Compute ε, ΔS and the new state. (3 marks)*
 
-## What I think before the lesson
+Element table: ε = 4 (1) · ΔS = 1 (1) · new S = 6 (1).
 
-A hypothetical design records significance separately from immediate and delayed expectation ratings.
-My first answer, before explanation: __________________________________
+| Answer | Marks | Why |
+|---|---|---|
+| A: *S = 6.* | | |
+| B: *ε = 4, ΔS = 0.25 × 4 = 1.5, S = 6.5.* | | |
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- Marks are earned **by element**. A slip costs one element; later elements done correctly from your earlier number still earn marks (error carried forward).
+- Four error types: **arithmetic** (slip in a correct method) · **convention** (misapplied or undeclared) · **source** (quotation not word for word, or no section) · **reasoning** (overclaim, circular argument, change mistaken for weight).
+- No marks are ever given for agreeing or disagreeing with SST.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Item W.** Tobin's invented sailing-club record: two rounds with ε = 2 and ε = 6; recorded ΔS = 0.6 and 1.8. A club note says *the round with the bigger error got more weight.* Decide, with numbers. (4)
 
-## Worked example : we do this together
+1. Ratios: 0.6 ÷ 2 = 0.3 and 1.8 ÷ 6 = 0.3.
+2. Equal ratios: same weight; the second round changed more only because its error was bigger.
+3. This is what a fixed-α rule (B.2) produces; no support here for the weighting claim in SST 3.2.
+4. Limit: a confound such as who gave the feedback, or a record too short to show a difference.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Loses marks:** *The second round changed by 1.8, three times as much, so SST 3.2 is confirmed.* (compares ΔS, not ratios; overclaims; no limit)
 
-## Guided practice
+## Practice
 
+**P1 (5).** Corin, an invented astronomy-club member, expected 3 stars (1–5 scale) from the club's review; the review's warmth was recorded as 8 (0–10). Her state before the review was S = 5 (equal to the rescaled prediction). α = 0.4.
+(a) Rescale the prediction. (b) Compute ε, ΔS and the new state. (c) The next meeting was cancelled: what is the state after it, and why is it not computed with F = 0?
 
+Frame: *Declare: scale __, f __, α __, missing-round rule __. Then compute.*
 
-### Example one
+______________________________________________________________
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own
 
-### Example two : this one is different
+**Timed: 15 minutes.**
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**P2 (5).** Tobin: S_1 = 7; F_1 = 3 coded H; F_2 = 6 coded L.
+(a) Fixed α = 0.5: S_2 and S_3.
+(b) Intensity-weighted rule with α_H = 0.75 and α_L = 0.25 (classroom convention, not manuscript values): S_2 and S_3.
+(c) Quote SST 3.2 and SST Appendix B.1's description of α, with sections, and say in one sentence why the two rules are a tension.
 
-## My own work
+**P3 (5).** Corin: α = 0.5, S_1 = 8, F = 4, 2.
+(a) Stepwise S_2 and S_3.
+(b) Write S_3 as weights on S_1, F_1 and F_2, and check it.
+(c) Then two meetings with no feedback. What does B.2 with the missing-round rule (no update) predict? With a decay term d = 0.2 toward baseline B = 5 (classroom convention), what are the two states?
 
-Operationalize greater affective weight predicting persistence: predictor, outcome, interval, and two limitations. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**P4 (5).** Tobin, three rounds (ε, ΔS): (−2, −0.6), (5, 2.0), (3, 0.9).
+(a) SSE for α = 0.3 and for α = 0.4 (grid: classroom convention).
+(b) Which fits better? Note anything surprising.
+(c) One sentence on what this estimate does not show.
 
-### My work is complete when
+**Error analysis** (after marking)
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Item | Element lost | Error type | Fix |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. An invented answer to P3(c) reads: *B.2 predicts the state rises to 4.36.* Error type and fix: ______________________________
+2. The one element you will check first on every calculation item: ______________________________

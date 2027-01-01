@@ -1,39 +1,60 @@
-# Lesson 15 Activity Sheet: Changing a Guess - Integrate
+# Lesson 15 Printout — Two Ways to Ask
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+## For the adult
 
-## Before we start : ask this
+1. Cut out a set of four way cards (classroom convention) for the class and one for each pair:
+   - wave [Picture: an open hand waving]
+   - call [Picture: an open mouth with sound lines]
+   - ring a bell [Picture: a small hand bell]
+   - tap [Picture: one finger tapping]
+2. Lay the way cards in a row in the order Pip tries them.
+3. The child points and places. Nothing is read or written by the child.
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+The four way cards, acted with Pip; Bo facing away.
 
-## Our word today
+## Key idea
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+Adult says: "If one way gets no reply yet, Pip can try a different way."
 
-## Do this together
+## Worked example — Bo at the sandbox
 
-Draw the first guess, the new clue, and the next guess in order.
+| Way tried | What happened |
+|---|---|
+| wave | [Picture: Bo across the park, facing away] → grey not-yet card |
+| call | [Picture: Bo turning, waving and coming to the sandbox] |
 
-Before card: __________________  After card: __________________
+Non-example: wave, wave, wave — Bo still facing away (Gus).
 
-## Was it what you thought?
+## Practice — Dot in the back
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+[Picture: Dot's stall counter, empty; Dot in the back with a tray of buns, facing away]
 
-## Tell somebody
+Choice: [ring a bell] or [wave].
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+## On your own — Moss and the painting
 
-## Say it back
+[Picture: Moss close to Pip, eyes down, munching a leaf; Pip holding a painting]
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+| Way 1 | Way 2 (child places) |
+|---|---|
+| wave + grey not-yet card | [space for a way card] |
+
+## Exit ticket
+
+1. [Picture: Dot facing her oven, back to the counter] — wave card and grey card already down. Child points: wave or ring the bell.
+2. Thumbs up or down: is it a no?
+
+## Adult notes
+
+| Child | Way 2 chosen | Reason given (what Moss can feel or hear) | Exit 1 | Exit 2 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |

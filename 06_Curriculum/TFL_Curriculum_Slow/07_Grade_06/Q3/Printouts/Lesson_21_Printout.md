@@ -1,214 +1,77 @@
-# Lesson 21 Student Printout — Identifiability Elsewhere
+# Lesson 21 Printout — Checking Public Forecasts
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> A. *Harbourtown Gazette:* "70% chance of rain in Harbourtown on Saturday."
+> B. *School newsletter:* "The spring fair will be a big success."
 
----
+Which one sounds more sure of itself? ________ Which one could someone actually check? ________
 
-## Today's question
+## Key idea
 
-**Identifiability Elsewhere: students apply the rule to claims from outside school?**
+The identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement): a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true.
 
-## What I think before the lesson
+Today we ask the same question of statements written for the public.
 
-Answer this **before** your teacher explains anything.
+- **Checkable is not the same as certain.** "70% chance of rain" names an outcome (rain), a place and a day. It is checked over many Saturdays, not one.
+- **Confident is not the same as checkable.** "A big success" names nothing a reader could look for.
+- **Checkable is not the same as TFL.** A timetable can pass the rule, but it is not a character's Sim(t).
 
-My first answer to today's question:
+## Worked example
 
-____________________________________________________________
+Statement A: *70% chance of rain in Harbourtown on Saturday.*
+1. Outcome: rain in Harbourtown on Saturday.
+2. Enough said: place and day given.
+3. A reader can decide "rained / did not rain" each Saturday. Whether 70% was a good figure needs many Saturdays.
 
-____________________________________________________________
+**Invented Gazette record:** ten Saturdays, each with the forecast "70% chance of rain in Harbourtown".
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Saturday | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rained? | yes | yes | no | yes | no | yes | yes | no | yes | no |
 
-Why:
+Rainy Saturdays: ____ out of 10 = ____ ÷ 10 = ____ %. The forecast said 70%.
 
-____________________________________________________________
+**Pass.** One dry Saturday does not show the forecast was wrong.
 
-## Words I need today
+Statement B: *The spring fair will be a big success.* What would count as "big success"? The statement does not say. **Fail.**
 
-**Input(t)** — sensory evidence available in the current window.
+**Partly completed.** *Ferry notice: "Services may be affected this winter."*
+1. Outcome named: ______________________
+2. Is the problem the word "may", or something else? ______________________
+Pass / Fail: ______
 
-My own example: ____________________________________________________________
+## Practice
 
-**Minfo(t)** — retrieved memory content active in the window.
+Cut out the cards. Sort them into pass / fail. Write the reason on the back.
 
-My own example: ____________________________________________________________
+| Card | Source | Statement | Pass / Fail | Reason |
+|---|---|---|---|---|
+| A | Harbourtown Gazette | 70% chance of rain in Harbourtown on Saturday. | | |
+| B | School newsletter | The spring fair will be a big success. | | |
+| C | Ferry notice | Services may be affected this winter. | | |
+| D | Bus timetable | The 12 leaves Pier Road at 8:10 on weekdays. | | |
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+Frame: *Passes: a reader could check whether ___ on ___.* / *Fails: the statement does not say what would count as ___.*
 
-My own example: ____________________________________________________________
+Card D passes. Is the timetable a Sim(t)? Why or why not? ______________________________
 
+## On your own
 
-## Follow-along notes
+| # | Source | Statement | Pass / Fail | Reason |
+|---|---|---|---|---|
+| E | Harbourtown Under-12s programme | Harbourtown Under-12s will win more than half of their 14 league games this season. | | |
+| F | Lighthouse tour poster | Lighthouse tours: expect a great time! | | |
+| G | Gazette weather box | 30% chance of fog at Pier Road before 9 am on Monday. | | |
+| H | Market newsletter | Next year will be the market's best yet. | | |
 
-Last lesson ended on this sentence: "A feeling is E(t). A prediction is Sim(t). Different lines."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A weather prediction with a checkable threshold.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A sports prediction naming a specific outcome.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A prediction that things will improve, which nothing could check.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Five outside predictions tested for identifiability.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+For E: how many wins would count as "more than half"? ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Most public predictions fail this test."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 21 | Student Printout
+1. Pass or fail, with a reason: *Gazette: "Gusts over 60 km/h at the harbour mouth on Thursday afternoon."* ______________________
+2. Pass or fail, with a reason: *Council notice: "Mill Road works will cause some disruption."* ______________________
+3. True or false: "A forecast that gives a chance, like 40%, can never pass the identifiability rule." ________

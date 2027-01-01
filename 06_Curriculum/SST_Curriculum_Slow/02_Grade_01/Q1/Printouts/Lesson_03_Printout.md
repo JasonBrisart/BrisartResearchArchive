@@ -1,82 +1,75 @@
-# Lesson 3 Student Printout: Two Different Guesses - Compare
+# Lesson 3 Printout — Close Is Not a Match
 
-**02_Grade_01** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 1** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+*The adult reads every line aloud. The child lays cards, circles, points or says. No reading or writing is needed.*
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+[Picture: Ms Tully the tortoise holding a lucky-dip tub with a cloth over it; Zara the zebra says, "I think I'll pull out a mitten." Second picture: Zara holding up a glove.]
 
-## Words I need today
+Adult reads: "Match or not a match?"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Child does: holds up a mark card when the adult says "Show me".
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A match means **the same**. Close is not the same:
+- looks alike [a donkey and a horse]
+- does the same job [a mitten and a glove]
+- right next door [two cups side by side]
 
-## Worked example : we do this together
+Extra is fine: if the guess said "a ball" and out came a red ball, everything the guess said happened — **match**.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Marks: [two socks the same] match · [two different socks] not a match · [closed box] can't tell yet. There is no half mark.
 
-## Guided practice
+## Worked example — Zara's lucky dips
 
+| Dip | Zara's guess | What happened | Lay it on top: the same? | Mark |
+|---|---|---|---|---|
+| 1 | [a mitten] | [a glove] | no — a glove has fingers | [two different socks] |
+| 2 | [a ball] | [a red ball] | yes — red is extra | [two socks the same] |
+| 3 | [a donkey] | [a toy horse] | no — it is a horse | [two different socks] |
+| 4 | [a spoon] | [a spoon] | yes | [two socks the same] |
 
+## Practice — the cups game
 
-### Example one
+[Picture: three cups in a row, blue, yellow, green; Benny the bear holding a button behind a book.]
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Adult reads: each round — Zara's guess, then where the button was. "Lay Zara's cup card on the cup with the button. Same cup?"
 
-### Example two : this one is different
+Child does: lays the cup cards, then places a mark card on each round. At the end, says how many matches.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Round | Zara's guess | Button under | Mark |
+|---|---|---|---|
+| 1 | [yellow cup] | [green cup] | |
+| 2 | [blue cup] | [blue cup] | |
+| 3 | [green cup] | [green cup] | |
+| 4 | [green cup] | [yellow cup] | |
 
-## My own work
+Matches: [ ]
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own — Pip's toy box
 
-### My work is complete when
+[Picture: Pip the penguin with his toy box; Lulu the llama guessing.]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Adult reads: each dip — Lulu's guess, then what came out.
 
-## Compare with a partner
+Child does: circles a mark for each dip, then tells the adult the exact difference for one not-a-match dip.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Dip | Lulu's guess | What came out | Circle the mark |
+|---|---|---|---|
+| 1 | [a bus] | [a toy car] | [two socks the same] [two different socks] |
+| 2 | [a crayon] | [a green crayon] | [two socks the same] [two different socks] |
+| 3 | [a boot] | [a boot] | [two socks the same] [two different socks] |
+| 4 | [a cup] | [a jug] | [two socks the same] [two different socks] |
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Cards to cut out (for laying on top): [a mitten] [a glove] [a ball] [a red ball] [a donkey] [a toy horse] [a spoon] [a spoon] · cups: [blue] [yellow] [green] ×2 each
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: 1. "Pip guessed a train. Out came a toy bus." 2. "Zara guessed a hat. Out came a big blue hat."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Child does: holds up a mark card for each when the adult says "Show me".

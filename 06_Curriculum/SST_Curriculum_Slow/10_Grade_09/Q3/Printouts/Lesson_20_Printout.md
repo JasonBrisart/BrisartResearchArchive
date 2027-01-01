@@ -1,83 +1,67 @@
-# Lesson 20 Student Printout: Possible Role Revision - Transfer
+# Lesson 20 Printout — Branching Is a "May" Claim
+**Grade 9** · The SST Proposal · **Quarter 3** · **50 minutes**
 
-**10_Grade_09** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What would count as a changed expectation?
+Three invented sentences about the Brightwater weather station:
+- (i) "Heavy rain always floods the station car park."
+- (ii) "Heavy rain usually floods the car park."
+- (iii) "Heavy rain may flood the car park."
 
-## What I think before the lesson
+On Tuesday it rained heavily and the car park stayed dry. Which sentences does Tuesday count against? ______________________
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+SST 3.3: "When prediction error is high, the simulation engine may create multiple parallel role simulations to explore how different expressions, tones, or behaviors might produce better alignment."
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**simulation branching** — "The creation of multiple identity variants in anticipation of feedback" (SST Appendix A).
 
-## Follow-along notes
+- The verb is "may": one record cannot count against it, and one record cannot confirm it.
+- "High" has no number in SST. Any cut-off is a classroom convention.
+- Branches are internal. Drafts, plans and notes are outputs: at best indicators.
+- Appendix B.4 gives a symbolic version of branching, studied at later levels.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — Radio Kestrel, shows 6–8
 
-## Worked example : we do this together
+Codes on the feedback scale −3 to +3 (classroom convention, not a manuscript value); ε = archivist's code − stated expectation.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Show | Pell's stated expectation | Archivist's code | ε | Notebook |
+|---|---|---|---|---|
+| 6 | +1 | −1 | −2 | After the show Pell wrote three possible openings for show 7. |
+| 7 | +1 | 0 | −1 | No notebook entry. |
+| 8 | +1 | +2 | +1 | No notebook entry. |
 
-## Guided practice
+Bounded conclusion: "The record is compatible with SST 3.3: written alternatives followed the largest error and none followed smaller errors. It does not show internal branching, because drafts are outputs, and three shows cannot show a tendency."
 
+**Not a counter-example:** "After show 8 Pell wrote nothing, so the branching claim is wrong." Show 8's error was only +1, so the condition "When prediction error is high" was not clearly met; and one absence cannot count against "may".
 
+## Practice — claim strength
 
-### Example one
+| Version of the claim | Whose wording? | What would count against it? |
+|---|---|---|
+| "When prediction error is high, the simulation engine may create multiple parallel role simulations" | | |
+| "After high error, branching happens more often than after low error." | | |
+| "After every high error, the engine branches." | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+What would a study need to check the middle row? ______________________
 
-### Example two : this one is different
+## On your own — Harrow Point, the coach's notes
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+- After outing 1 (crew quiet after her loud start): no notes from Ilse.
+- After outing 2: Ilse told the coach, "I pictured three ways to run the start."
+- After outing 5: Ilse handed the coach two written warm-up plans. Club notice that week: "All captains: hand in two warm-up plans by Friday."
 
-## My own work
+(a) Which record bears most directly on SST 3.3, and how strongly?
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+(b) Which record is better explained by another cause?
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(c) What does the outing 1 record do to SST 3.3?
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. The verb SST 3.3 uses for what the engine does when error is high: ______
+2. Suppose that, after a later show with ε = −3, Pell writes two alternative closings. One sentence on what this shows, one on what it does not:
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________________________

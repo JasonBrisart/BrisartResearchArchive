@@ -1,79 +1,37 @@
-# Lesson 17 Homework — Designing An Investigation
+# Lesson 17 Homework — The Ember Wheel
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
-**Follows:** Lesson 17 — Designing An Investigation · **Points:** 5 · **Optional:** yes
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **about 25 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______  Date: ______
 
-Name: ______________________   Date set: ________   Due: ________
+The **Ember Wheel** is an invented classroom model. Its numbers are conventions chosen for practice.
 
----
+- A counter L starts at a stated value.
+- A spinner has four equal sectors. Red: L falls by 1. Blue: L falls by 1. Green: L falls by 2. Yellow: L rises by 1, never above 8.
+- A lamp stays lit while L is 3 or more. When L first falls below 3, the lamp goes out and the run is over.
 
-## 1. Recall *(1 point)*
+## Task 1 — Which questions can the model answer? (2 points)
 
-Write the sentence Lesson 17 ended on, from memory:
+For each question write *answerable as written*, *answerable once a word is defined* (name the word), or *not answerable by the model*, with a reason.
 
-> "Reproducible means runnable by somebody else."
+a) Which colour matters most for keeping the lamp lit?
+b) Starting at L = 7, what is the longest unbroken string of Yellows seen in any of 15 runs?
+c) Would the lamp stay lit longer if Green lowered L by only 1?
+d) Does the Ember Wheel show why some memories stay with us?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 — Write an outcome definition (1 point)
 
-____________________________________________________________
+Rewrite "Starting at L = 7, how long does the lamp stay lit?" so that any run gives exactly one count.
 
-____________________________________________________________
+## Task 3 — Use your definition (1 point)
 
-## 2. The task *(2 points)*
+Both runs start at L = 7.
 
-Design an investigation of one guarantee and complete the six-item checklist.
+| Run | Spins | L after each spin | Count under your Task 2 definition |
+|---|---|---|---|
+| 1 | Yellow, Red, Green, Green, Green | 8, 7, 5, 3, 1 | |
+| 2 | Green, Blue, Green | 5, 4, 2 | |
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 4 — What the wheel can never show (1 point)
 
-**Your teacher is looking for:** every student has a checklist with no item requiring clarification
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 18 is **The Peer Run**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Core 3.3 names three dimensions: "the point at which affective support is sufficient to carry a simulation forward, the pace at which unsupported continuity diminishes across windows, and the degree to which contradiction redirects the loop toward revision or release." Which part of the Ember Wheel renders each of the first two? Which dimension does the wheel leave out, and what kind of question can it therefore never answer?

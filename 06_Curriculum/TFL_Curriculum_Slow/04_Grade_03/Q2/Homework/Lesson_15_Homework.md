@@ -1,79 +1,37 @@
-# Lesson 15 Homework — When You Cannot Decompose
+# Lesson 15 Homework — Three Mini Moments
+**Grade 3** · Right Now · **Quarter 2** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 2**
-**Follows:** Lesson 15 — When You Cannot Decompose · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The rule:** if the noticing is a jumble (so many things at once that the story cannot say what was noticed) or the story says the character was expecting nothing, label the moment "does not fit". If the story simply does not mention a part, write "?" — that is not "does not fit".
 
-Name: ______________________   Date set: ________   Due: ________
+> **Lars.** At rush hour Lars stood in the middle of the big city station. Announcements, trains and voices came all at once, so many that Lars could not tell what he was hearing.
 
----
+> **Pippa.** Pippa sat at her desk, gazing out of the window and daydreaming about nothing in particular. She was not expecting anything at all.
 
-## 1. Recall *(1 point)*
+> **Ted.** At 3:15 on Thursday Ted heard the school bell ring. He remembered that the 3:15 bell means home time. He was sure his class would be let out. "Home time — coat on!"
 
-Write the sentence Lesson 15 ended on, from memory:
+## Task 1 (1 point)
 
-> "Marking one is honest. Inventing parts is not."
+Lars: fits, ? or does not fit? Give the reason.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+Pippa: fits, ? or does not fit? Give the reason.
 
-## 2. The task *(2 points)*
+______________________________________________________________
 
-Attempt five decompositions and mark any that resist, with why.
+## Task 3 (3 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Ted: fits, ? or does not fit? ____________
 
-**Your teacher is looking for:** every student marks at least one as resistant
+If his moment goes on a card, fill lines 2–4.
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Decomposition Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Line | |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+| 2 Noticed | |
+| 3 Remembered | |
+| 4 Expected | |
+| 5 Right now | "Home time — coat on!" |

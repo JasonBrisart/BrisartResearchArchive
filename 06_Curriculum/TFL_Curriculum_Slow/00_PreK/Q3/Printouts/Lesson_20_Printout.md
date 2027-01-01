@@ -1,81 +1,70 @@
-# Lesson 20 Activity Sheet — Right But Forgotten
+# Lesson 20 Printout — Stuck But Wrong
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the cards below. Have Pip's 4-cube kite tower and Dot's 1-cube kite tower ready from Lesson 19.
+2. Worked example: open the long thin parcel (an umbrella). Ask "Did it stick?" then "Was it right?"
+3. Practice: Bumble's cloud card, Pip "snow today!" on three turns, the window card shows sun.
+4. On your own: card A or card B per child.
+5. Always ask the two questions in the same order, and answer the second only by finding out.
 
-## Today's question
+## Opening problem
 
-Right But Forgotten?
+Pip said "kite!" on four turns. Now Bumble opens the parcel. Was Pip right?
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: It stuck because it mattered to you.)
+Two questions, two ways of finding the answer:
+- Did the guess **stick**? Look at the tower.
+- Was the guess **right**? Find out (open it, look).
 
-Draw what they say:
+A guess can stick and not be right. A guess can stick and be right. Sticking does not decide.
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Cards to cut out
 
-## Our word today
+| Card | Picture |
+|---|---|
+| Kite bubble | a bubble with a diamond-shaped kite |
+| Umbrella card | an open umbrella beside torn brown paper |
+| Cloud card | a big grey cloud |
+| Snow bubble | a bubble with falling snowflakes |
+| Window card (sun) | a window with a bright sun outside |
+| Puppy bubble | a bubble with a small puppy |
+| Door card (Dot) | an open door with Dot the duck standing in it |
+| Red apple bubble | a bubble with one red apple |
+| Bowl card (red apple) | a bowl with one red apple in it |
 
-**guess** — saying what you think happens next.
+## Worked example
 
-Ask for one example. Draw it:
+| Guess | Tower | What happened | Did it stick? | Was it right? |
+|---|---|---|---|---|
+| Pip: "a kite" (big heart) | 4 | an umbrella | yes | no |
+| Dot: "a kite" (small heart) | 1 | an umbrella | no (faded) | no |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Practice
 
-## Do this together
+| Guess | Tower | What happened | Did it stick? | Was it right? |
+|---|---|---|---|---|
+| Pip: "snow today!" (big heart) | 3 | sun at the window | [  ] | [  ] |
 
-Today in class: hunt for right-and-forgotten examples: doors, chairs, the bell.
+## On your own
 
-At home, do the same thing once, with something you have at home.
+| Card | Guess | Tower | What happened | Did it stick? | Was it right? |
+|---|---|---|---|---|---|
+| A | Bumble: "a puppy at the door!" (big heart) | 3 | Dot at the door | [  ] | [  ] |
+| B | Pip: "a red apple in the bowl" (big heart) | 2 | a red apple in the bowl | [  ] | [  ] |
 
-Draw what happened:
+## Exit ticket
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+1. Pip's kite guess: [ fist — stuck ] [ wiggle — faded ]
+2. What was in the parcel? [ kite bubble ] [ umbrella card ]
 
-## Was it what you thought?
+## Adult notes
 
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Being right did not make it stick."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 20 | Activity Sheet
+| Card used | Stick? (child's answer) | Right? (child's answer) | Pointed to the find-out card? | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |

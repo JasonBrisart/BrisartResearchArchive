@@ -1,79 +1,24 @@
-# Session 18 Homework — Critiquing Your Own Protocol
+# Session 18 Homework — Claim Scale and Resolution
+**College Year 2** · Operationalisation and First Critique · **Quarter 3** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 3**
-**Follows:** Session 18 — Critiquing Your Own Protocol · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Stainton hourly-probe study (invented).** Participants are told in the morning that a lift bridge over the Stainton canal will open at some point in the evening, and each forms an expectation about which of two boats will pass first. During a 10-hour day of ordinary office tasks, a phone alert sounds once every hour (probes every 3,600 seconds — a study convention) and the participant types what is in mind at that moment. Typed responses are coded blind for bridge content.
 
-Name: ______________________   Date set: ________   Due: ________
+> **Detection probability (classroom model).** An episode lasting d seconds, probes every k seconds, onset equally likely at any moment. Probability that at least one probe falls inside the episode = d/k if d < k, and 1 if d ≥ k. Give probabilities to two decimal places.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Compute the probability that at least one probe falls inside a bridge-content episode lasting (a) 1,200 seconds, (b) 2 hours, (c) 10 seconds.
 
-Write the sentence Session 18 ended on, from memory:
+## Task 2 (3 points)
 
-> "Finding them yourself is cheaper than a reviewer finding them."
+The Stainton report makes three claims. For each, say whether this design can address it, with the observation scale and claim scale in your reason.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(i) Expectations about the bridge return several times across the day.
+(ii) Each return of the bridge expectation lasts under a minute.
+(iii) The bridge expectation is integrated with memory before the simulation forms.
 
-____________________________________________________________
+## Task 3 (4 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Self-critique naming at least four failures in their own protocol.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names at least four failures in their own work
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 19 is **Resolution And Claim Scale**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a resolution declaration for the Stainton design (three to five sentences): its observation scale, one claim it can address, one it cannot and why, and what a probe with no bridge content does not show.

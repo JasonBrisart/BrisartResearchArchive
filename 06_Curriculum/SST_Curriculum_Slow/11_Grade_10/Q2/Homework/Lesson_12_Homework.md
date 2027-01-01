@@ -1,37 +1,29 @@
-# Lesson 12 Homework: Affectively Weighted Feedback - Transfer
+# Lesson 12 Homework — Juno's Debate Club
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Juno is an invented member of an invented debate club. After each practice round her state S_t is updated from the club's recorded response. You are given the error ε_t and the change ΔS_t for each round, from two different invented records. Use the update ratio ΔS_t ÷ ε_t (classroom convention C8, not a manuscript value).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Record A ratios (2 points)
 
-## 1. Recall *(1 point)*
+| Round | ε_t | ΔS_t | update ratio |
+|---|---|---|---|
+| 1 | 2 | 0.5 | |
+| 2 | −4 | −1.0 | |
+| 3 | 6 | 1.5 | |
+| 4 | 0 | 0 | |
 
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — Judge a claim (1 point)
 
-## 2. The task *(2 points)*
+The club captain says: *Every ratio in record A is the same, so Juno's α is 0.25, and SST 3.2 is false for her.* Say what record A does support, and what is wrong with each half of the captain's claim.
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+## Task 3 — Record B (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Round | ε_t | ΔS_t | update ratio |
+|---|---|---|---|
+| 1 | 1 | 0.2 | |
+| 2 | 3 | 0.9 | |
+| 3 | −5 | −2.5 | |
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Compute the ratios. Then write one or two sentences: what pattern do they show, and could one fixed α have produced record B?

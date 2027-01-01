@@ -1,82 +1,68 @@
-# Lesson 11 Student Printout: Two Different Guesses - Compare
+# Lesson 11 Printout — Nobody Knows Before the Show
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Did they make the same guess? Did either guess match the card?
+> **For the adult.** The child does not read or write. Story cards (classroom convention): "Cloud card: someone's guess. Eye card: the story showed it. Question card: we don't know yet — the story has not told us or shown us." Before every reveal, put a question card beside each cloud; take them away only when the reveal happens. Talk about the guess, never about the guesser: "Gus mixed it up; let's help."
 
-## What I think before the lesson
+## Opening problem
 
-Two puppets see the same closed box. One guesses a circle card; one guesses a square card. Reveal a triangle card.
-My first answer, before explanation: __________________________________
+[Picture: Pip the penguin at the edge of a big blue puddle; Momo and Tavi watching.]
 
-## Words I need today
+"Pip has to get past this puddle. What will he do?"
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The adult says: "Before the reveal, nobody knows. After the reveal, a guess is the same or different — that's about the guess, not about who said it."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — the Big Puddle
 
-## Worked example : we do this together
+Pictures: **J1** Pip jumping over the puddle · **W1** Pip walking round the puddle.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| | Momo (yellow) | Tavi (green) |
+|---|---|---|
+| Guess | ☁ on J1 "Pip will jump over it." | ☁ on W1 "Pip will walk around it." |
+| Before Pip moves | ❓ | ❓ |
+| Pip walks round (👁 on W1) | different | same |
 
-## Guided practice
+Gus said "Momo is a bad guesser." Careful: "Momo's guess was different."
 
+## Practice — the Second Puddle (together)
 
+Pictures: **J2** Pip jumping over the puddle · **W2** Pip walking round the puddle. Same guesses as before. Pip jumps over.
 
-### Example one
+| | Momo (yellow) | Tavi (green) |
+|---|---|---|
+| Guess | [cloud] | [cloud] |
+| Before Pip moves | [card] | [card] |
+| After Pip moves | [shape card] | [shape card] |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Tavi's tower
 
-### Example two : this one is different
+Pictures: **T1** the last block on top of the tower · **T2** the last block beside the tower. Tavi puts it beside.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Rosa says: "Tavi will put the last block on top." Pip says: "Tavi will put it beside the tower."
 
-## My own work
+| | Rosa (pink) | Pip (blue) |
+|---|---|---|
+| Guess | [cloud] | [cloud] |
+| Before Tavi moves | [card] | [card] |
+| After | [shape card] | [shape card] |
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Gus says: "Pip is the clever one and Rosa is silly." What can Gus say instead? (Adult scribes.)
 
-### My work is complete when
+______________________________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## Exit ticket — to the bench
 
-## Compare with a partner
+Pictures: **E1** Pip hopping to the bench (yellow cloud on it) · **E2** Pip running to the bench (pink cloud on it).
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+"Which card goes beside Momo's cloud now?" Then Pip hops: "Rosa's guess was different. Is Rosa a bad guesser?"
 
-## What my work showed
+[Pointing space]
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> Question cards placed before the reveal? ____
+> Tower: Rosa ____ Pip ____ What the child said to Gus: ______________________
+> Exit ticket: 1 ____ 2 ____

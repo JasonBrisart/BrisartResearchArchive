@@ -1,37 +1,29 @@
-# Lesson 25 Homework: Persistence Despite Contradiction - Record
+# Lesson 25 Homework — Rafe's Chess Club Record
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 4 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Rafe is an invented member of an invented school chess club. Over four club evenings, his simulation state and the club's feedback were recorded on the warmth scale 0–10 (classroom convention C1, not a manuscript value), with f(S) = S (classroom convention C3). The record gives each round's prediction error ε and the recorded update ΔS.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| Evening | ε | Recorded ΔS |
+|---|---|---|
+| 1 | 3 | 1.5 |
+| 2 | −6 | −2.4 |
+| 3 | 2 | 0.6 |
+| 4 | −1 | −0.5 |
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Recall the distinction from memory: What if feedback does not produce revision? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Compute the update ratio ΔS ÷ ε for each evening and the mean of the four ratios.
 
-## 2. The task *(2 points)*
+## Task 2 (2 points)
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Preserve a first response before discussion; mark the exact story statements used.
+Use the grid {0.3, 0.4, 0.5} (classroom convention C13). For each α, compute the residual ΔS − α·ε for every evening, then the SSE. Which α fits best on this grid? Show the work in a table.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 (2 points)
 
-## 3. Explain it *(1 point)*
+The club newsletter prints this line:
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+> *Rafe's learning rate is 0.4, so he is a medium-sensitivity player.*
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write two or three sentences explaining what the 0.4 does describe and what it does not. Refer to how SST Appendix B.1 describes α.

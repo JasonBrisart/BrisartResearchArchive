@@ -1,37 +1,30 @@
-# Lesson 4 Homework: Two Different Guesses - Transfer
+# Lesson 4 Homework — Nutmeg at the Cake Contest
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child points, colours or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Nutmeg the Mouse is at the village cake contest. There are two cakes on the table: a strawberry cake and a lemon cake. Mrs Whisk the baker chooses the winner. Before Mrs Whisk chooses, Nutmeg says, "I think Mrs Whisk will pick the strawberry cake." Mrs Whisk picks the lemon cake.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: a table with a pink strawberry cake and a yellow lemon cake; Nutmeg the Mouse watching; a blue ribbon on the lemon cake.]
 
-## 2. The task *(2 points)*
+## Task 1 — Describes or judges? (4 points)
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Adult reads: each sentence, then "Does it say what someone said or did? Or does it call the character a name?"
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Child does: points to DESCRIBES or JUDGES for each one.
 
-## 3. Explain it *(1 point)*
+| Sentence | DESCRIBES [picture frame] | JUDGES [name badge] |
+|---|---|---|
+| "Nutmeg guessed the strawberry cake." | | |
+| "Nutmeg is a silly mouse." | | |
+| "Mrs Whisk picked the lemon cake." | | |
+| "Nutmeg is the worst guesser at the contest." | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Say it with the frame (1 point)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "Nutmeg guessed ___. What happened was ___."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Child does: says the sentence with the missing words; the grown-up writes them.

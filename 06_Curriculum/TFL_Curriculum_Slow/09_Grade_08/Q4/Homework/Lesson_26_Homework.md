@@ -1,79 +1,41 @@
-# Lesson 26 Homework — The Clinical Boundary
+# Lesson 26 Homework — What TFL Does Not Explain
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 26 — The Clinical Boundary · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Fergus Lyle conducts the invented Ferrers Park Brass Band at the park bandstand. At Sunday's concert he expects: ‘the cornets will come in early at bar 17’. At bar 17 the cornets come in exactly on the beat. Everything here is invented.
 
-Name: ______________________   Date set: ________   Due: ________
+Core 5.4 (the phrases you may need):
+- "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures, nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience."
+- "It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes."
+- "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols."
 
----
+**Inside** = a question about one stated simulation persisting, coming back after an interval, being kept, revised or let go after a contradiction, or being shaped by a belief prior when input is unclear.
 
-## 1. Recall *(1 point)*
+## Task 1 — Sort four questions (4 points)
 
-Write the sentence Lesson 26 ended on, from memory:
+Write *inside* (and say which kind of question it is) or *scope limit* (and copy the exact Core 5.4 phrase).
 
-> "Not an extension. A misuse. Different category."
+(a) After the cornets came in on the beat, was Fergus's bar-17 simulation kept, revised or let go?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+(b) Which neurotransmitter systems were active when Fergus raised the baton?
 
-____________________________________________________________
+______________________________________________________________________
 
-## 2. The task *(2 points)*
+(c) What story does Fergus tell about his twenty years with the band?
 
-Write the standing refusal for a clinical proposal, verbatim.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+(d) Should Fergus learn a breathing routine to calm his nerves before concerts?
 
-**Your teacher is looking for:** every student has a written verbatim refusal
+______________________________________________________________________
 
-____________________________________________________________
+## Task 2 — Is TFL wrong? (1 point)
 
-____________________________________________________________
+A band member says: ‘TFL can't even tell us which neurotransmitters were active, so TFL must be wrong.’ Answer in one or two sentences.
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 27 is **Borderline Cases**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,23 +1,49 @@
-# Quarter 4 Quiz
+# Quarter 4 Quiz — Estimating and Measuring the Weight
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **15 minutes** · **20 points**
 
-**11_Grade_10** · SST: Affective Weight and Persistence · **Total: 20 points**
+Name: ______  Date: ______
 
-Learner code: __________  Date/order: __________
+Answer every item. Show your working; round only final answers to two decimals. All cases are invented.
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+**1.** *(6 points)* Ines is an invented cox in an invented rowing crew. Three rounds of her record (warmth scale 0–10 and f(S) = S, both classroom conventions, not manuscript values) give the prediction error ε and the recorded update ΔS:
 
-## Before you start
+| Round | ε | ΔS |
+|---|---|---|
+| 1 | 5 | 1.5 |
+| 2 | −4 | −1.2 |
+| 3 | 2 | 0.8 |
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+(a) Compute the update ratio for each round.
+(b) Compute the sum of squared errors (SSE) for α = 0.3 and for α = 0.5, using residual = ΔS − α·ε. (The two-value grid is a classroom convention.)
+(c) Which α fits better on this grid? In one sentence, say what this estimate describes.
 
-**1.** What if feedback does not produce revision? Use this invented case: Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured. *(4 points)*
+**2.** *(5 points)* Classify each statement about SST Appendix C.3 as **proposal** (accurately states what C.3 plans or predicts), **result** (reports something actually found or calculated), or **misreading** (says what the text does not say, or treats a plan or prediction as a finding).
 
-**2.** Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+(a) C.3 compares two groups of participants, one high and one low in emotional sensitivity.
+(b) C.3 predicts that a higher α would go with faster and more volatile simulation updates.
+(c) On an invented six-round record for Rafe, a member of an invented chess club, a grid search over α = 0.2, 0.4 and 0.6 gave the smallest sum of squared errors at α = 0.6.
+(d) C.3 measures how a participant's brain activity changes after each round of feedback.
 
-**3.** Create a contrasting non-example for persistence despite contradiction. Explain the decisive difference and what remains unknown. *(4 points)*
+(e) C.3's model gives each participant a single α. In one or two sentences, explain why fitting that model could not, on its own, test the SST 3.2 claim that intense feedback carries greater weight.
 
-**4.** What if feedback does not produce revision? Use this invented case: Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured. *(4 points)*
+**3.** *(5 points)* An invented student proposal for testing SST 3.2 on a crew's record says:
 
-**5.** Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+> *Feedback is salient if it produced recalibration. We will show that salient feedback produces more recalibration than other feedback.*
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+(a) Explain why this proposal cannot fail.
+(b) Repair it: propose an indicator of salience that does not have this problem, and say who records it and when.
+(c) Describe one result that would count against SST 3.2 under your repaired version.
+
+**4.** *(4 points)* Two coders, A and B, coded the intensity of five invented feedback events without seeing ΔS.
+
+| Event | ε | ΔS | Coder A | Coder B |
+|---|---|---|---|---|
+| 1 | 3 | 2.1 | H | H |
+| 2 | −5 | −0.5 | L | H |
+| 3 | 4 | 2.8 | H | L |
+| 4 | −2 | −0.2 | L | L |
+| 5 | 6 | 0.6 | L | L |
+
+(a) Compute the inter-rater agreement.
+(b) Compute α_H and α_L (mean update ratio of each coder's H rounds and L rounds) for Coder A and for Coder B.
+(c) In one sentence, state the consequence for what this record can say about SST 3.2.

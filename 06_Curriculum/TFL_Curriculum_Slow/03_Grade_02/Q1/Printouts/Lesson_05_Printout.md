@@ -1,214 +1,71 @@
-# Lesson 5 Student Printout — Both Reasonable
+# Lesson 5 Printout — Both Reasonable
 
-**Grade 2** · Comparing and Checking · **Quarter 1**
+**Grade 2** · Comparing and Checking · **Quarter 1** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> **Picture card L — Thursday story time.** Bramble Hill Library with its garden at the side. The clock on the wall says nearly 3 o'clock. The sky is grey, but no rain is falling. Pip's bubble: children on blankets in the garden. Dot's bubble: children on cushions inside.
 
-## Today's question
-
-**Both Reasonable: students accept that two differing expectations can both be reasonable?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**compare** — put two things side by side and say how they differ.
-
-My own example: ____________________________________________________________
-
-**evidence** — the thing you point at to show your answer is right.
-
-My own example: ____________________________________________________________
-
-**change** — when an expectation is different the second time.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Even your own expectations differ across a day."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two students expect different weather, both from real evidence.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "When it is dry, story time is in the library garden. Today the sky is grey, but it is not raining. Pip expects story time in the garden. Dot expects story time inside. Is one of them being silly?" | Says an idea. |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+**Reasonable** means it fits what that character noticed and remembered.
 
-## Guided practice
+Our class rule: **An expectation is reasonable if it fits what that character noticed and remembered.**
 
-### Example one
+Judge each character with their own hat: what *they* noticed and remembered.
 
-The case: Two students expect different lessons, both from the timetable.
+## Worked example — Thursday story time
 
-What was there before: ____________________________________________________________
+| | Noticed | Remembered | Expects | Fits? |
+|---|---|---|---|---|
+| Pip | grey clouds, no rain | last time there were grey clouds it stayed dry, and story time was in the garden | the garden | ✓ |
+| Dot | grey clouds, no rain | in Saltby grey clouds always meant rain | inside | ✓ |
 
-What happened: ____________________________________________________________
+Both are reasonable. They are different, and both fit their own hat.
 
-How they relate: ____________________________________________________________
+Not reasonable: Moss expects "story time will be in the swimming pool." That fits nothing he noticed or remembered.
 
-### Example two — this one is different
+## Practice (together) — PE morning
 
-The case: A case where one expectation ignored the available evidence.
+> **Picture card M — PE morning.** The classroom door is open onto the field. By the door stands a basket of coloured hoops. Outside, the grass is white with frost.
 
-Is this an example of today's idea?    YES  /  NO
+Mr Reyes says: "PE might be outside today."
 
-What is missing:
+| Adult reads | Child does |
+|---|---|
+| "For each row, is the expectation reasonable? Tick or cross. Then say why." | Ticks or crosses; says the reason. |
 
-____________________________________________________________
+| | Noticed | Remembered | Expects | ✓ or ✗ |
+|---|---|---|---|---|
+| Pip | the basket of hoops by the door | outdoor PE always uses the hoops | PE outside with hoops | |
+| Dot | frost on the grass | in Saltby they never went out on frosty days | PE inside | |
+| Moss | frost on the grass | last week, on a frosty day, PE was outside | PE inside | |
 
-What would have to change for it to count:
+___'s expectation is / is not reasonable because ___ noticed ______________ and remembered ______________.
 
-____________________________________________________________
+## On your own — Hollis Bakery on Sunday
 
-## My own work
+> **Picture card N — Hollis Bakery on Sunday.** Early morning. The bakery door is shut, but the lights are on inside.
 
-**Instructions.** Find one comparison where both sides were reasonable and say why.
+| Adult reads | Child does |
+|---|---|
+| "Pip remembers the bakery is shut on Sundays, and last Sunday the lights were on because Mr Hollis was cleaning. Pip expects the bakery will stay shut. Dot remembers that in Saltby, lights on in the bakery meant it was open. Dot expects the bakery will open. Moss notices the lights and remembers the bakery is shut on Sundays. Moss expects Mr Hollis will give everyone a free cake. Tick or cross each one and give a reason." | Ticks or crosses; writes or says a reason. |
 
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Expects | ✓ or ✗ | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Pip | the bakery will stay shut | | |
+| Dot | the bakery will open | | |
+| Moss | Mr Hollis will give everyone a free cake | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Different does not mean wrong."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 5 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Dot remembers grey clouds always meant rain in Saltby, and she sees grey clouds. She expects story time inside. Reasonable or not?" | Ticks or crosses. |
+| 2. "Moss expects story time in the swimming pool. Why is that not reasonable?" | Says why. |

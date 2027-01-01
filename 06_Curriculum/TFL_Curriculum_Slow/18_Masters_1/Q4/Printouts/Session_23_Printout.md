@@ -1,228 +1,109 @@
-# Session 23 Student Printout — Portfolio Submission
+# Session 23 Printout — Spending a Fixed Budget
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.5; the last sentence of Core 4.6. Which rival does each candidate study leave standing?
 
----
-
-## Today's question
-
-**Portfolio Submission: students submit and present the portfolio?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "That is the portfolio."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A portfolio passing blind execution before presentation.
-
-| Step | What I write |
+| Study | Rivals it leaves standing |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| A | |
+| B | |
+| C | |
+| D | |
+| E | |
+| F | |
 
-Why this is a valid example:
+## The Tarnwick programme (Dr Tamsin Okoro, Tarnwick Cognition Lab; invented)
 
-____________________________________________________________
+**Aim:** test Core 4.1's persistence prediction (the first Core 1.0 commitment) against the three Core 4.5 rivals and, if the budget allows, Core 2.3's claim that affective intensity "does not alter integration weighting". **Budget: 600 participant-sessions** (one participant in one session = one participant-session). Paradigm: the Lantern Corridor Task.
 
-## Guided practice
-
-### Example one
-
-The case: A six-minute presentation covering all nine components.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A portfolio presented before executability was tested.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Presentation and submission, with the gate checked by external execution first.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Study | Design | Participant-sessions | What it separates or tests |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | Robustness reanalysis of the lab's existing Lantern Corridor data under every combination of window, partial-match rule and threshold | 0 | the open choices; separates no rival |
+| B | 2 × 2 stakes (1 / 10 points) × ambiguity (lanterns dimmed / clear corridor), between person, 64 per cell, arousal check (Convention 8); the lab's eight corridor layouts repeat across trials | 256 | uncertainty-only; arousal-only |
+| C | Crossover (AB / BA), 128 participants, a new layout on every novel-content trial plus repeated-layout trials; dimming held constant; no arousal measure | 128 | habit-based |
+| D | Equivalence study of Core 2.3: E(t) manipulated with Input, Minfo and Sim held fixed; same-window interpretation; bounds ±6 points from the lab's prespecified SESOI | 336 | Core 2.3's null claim |
+| E | Synchronization study: groups of four at a shared ambiguous corridor against nominal groups | 240 | an Exploratory-only claim (Exploratory 4.6) |
+| F | Direct replication of B at a partner site | 256 | uncertainty-only; arousal-only; replication of B |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Convention 8 (manipulation check tolerance):** "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)."
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+- **programme allocation** — choosing which studies to fund under a fixed budget, justified by which rivals and claims each separates.
+- Core 4.6: adaptations are not permitted if they eliminate "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives". Read for a programme as Session 12 read it for a multi-arm proposal: each rival needs a funded study that separates it.
+- Three steps: **coverage table → every allocation that fits → a choice, an order and its gap.** Unspent sessions are not a defect if nothing that fits adds evidence for the aim.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Core 4.5: "TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts. Its explanatory value depends on whether persistence, recurrence, ambiguity-driven bias, and contradiction-driven updating remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives."
 
-____________________________________________________________
+## Worked example — coverage and the choice A + B + C
 
-### My work is complete when
+| Study | uncertainty-only | arousal-only | habit-based | Core 2.3 null | replication | Exploratory only | open choices | Cost |
+|---|---|---|---|---|---|---|---|---|
+| A | | | | | | | ✓ | 0 |
+| B | ✓ | ✓ | | | | | | 256 |
+| C | | | ✓ | | | | | 128 |
+| D | | | | ✓ | | | | 336 |
+| E | | | | | | ✓ | | 240 |
+| F | ✓ | ✓ | | | ✓ (of B) | | | 256 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+*Fund A, then B and C (384 sessions). This separates TFL's persistence prediction from all three Core 4.5 rivals; it leaves Core 2.3's null claim untested and B unreplicated. 216 sessions remain; no remaining study fits.*
 
-## Compare with a partner
+**Non-example.** *'Fund A, D and E (576 sessions). It uses 96% of the budget, tests two different claims, and opens the Exploratory Edition's primary empirical program.'* What exactly is wrong?
 
-My partner's idea:
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-The strongest difference between our answers:
+## Practice — every allocation that fits 600
 
-____________________________________________________________
+| Allocation (A always included) | Sessions | Rivals separated | Other claims | Gap |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 
-One question we still have:
+(Continue on the back: there are 15 in all.)
 
-____________________________________________________________
+Mark the allocations that separate all three rivals. Which two are twins, and why?
 
-## What my work showed
+______________________________________________________________
 
-My evidence showed:
+Under what stated condition is A + B + D defensible?
 
-____________________________________________________________
+______________________________________________________________
 
-The pattern I found was:
+## On your own — the revised call
 
-____________________________________________________________
+The budget is cut to **450** participant-sessions. A cheaper version of D is offered: **D2**, the same design with bounds of **±8 points**, costing **180** sessions. The lab's prespecified SESOI is still **6 points**. All other studies and costs are unchanged.
 
-One result that did not fit was:
+**Convention 13 (equivalence):** "Equivalent if the 90% CI lies wholly inside ±bound; different if the 95% CI excludes 0; otherwise inconclusive. Bounds come from the prespecified SESOI."
+**Convention 16 (SESOI):** "The SESOI is this study's choice; the manuscripts give no magnitudes (tension 2)."
 
-____________________________________________________________
+(a) Allocations that fit 450 and separate all three rivals:
 
-This supports the limited conclusion that:
+______________________________________________________________
 
-____________________________________________________________
+(b) Is A + B + D2 a better use of the budget than A + B + C? What can D2 show, and what can it not?
 
-This does **not** prove:
+______________________________________________________________
 
-____________________________________________________________
+______________________________________________________________
 
-## Limits of what I found
+(c) Your allocation sentence, with its gap:
 
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year you review each other to journal standard."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 23 | Student Printout
+1. Which rival does study B leave standing?
+2. Why does study E add nothing to a programme whose aim is Core 4.1 against the Core 4.5 rivals?
+3. A + B + C leaves 216 of 600 sessions unspent. Is that a defect?

@@ -1,83 +1,93 @@
-# Lesson 10 Student Printout: Predicted Versus Observed Feedback - Explain
+# Lesson 10 Printout — Computing Prediction Error
+**Grade 9** · The SST Proposal · **Quarter 2** · **50 minutes**
 
-**10_Grade_09** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What does an error score mean?
+> Before show 1, Pell expected the callers at +2. The archivist coded them at 0.
+> Before show 4, Pell expected +1. The archivist coded them at +2.
 
-## What I think before the lesson
+In which show was Pell further off? In which direction was he off each time?
 
-On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**Feedback scale card** (classroom convention, not a manuscript value)
 
-## Follow-along notes
+| −3 | −2 | −1 | 0 | +1 | +2 | +3 |
+|---|---|---|---|---|---|---|
+| strongly disapproving | | | neutral | | | strongly approving |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **ε_t (prediction error)** — ε_t = F_t − F̂_t: observed feedback minus predicted feedback at step t; on our scale it is positive when the feedback was more approving than predicted.
+- **feedback scale** — The classroom convention for coding feedback as a whole number from −3 (strongly disapproving) to +3 (strongly approving).
 
-## Worked example : we do this together
+SST Appendix B.1 fixes the order: **came in − expected**. The scale and its direction are ours. The sign of ε says which way the feedback lay from the prediction **under our coding**. It does not say "good" or "bad", and it says nothing about anyone's feelings.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+Radio Kestrel (invented), Pell's Saturday request show. F̂ = Pell's stated expectation; F = the station archivist's code.
 
+| t (show) | F̂_t | F_t | ε_t = F_t − F̂_t | In words |
+|---|---|---|---|---|
+| 1 | 2 | 0 | 0 − 2 = −2 | 2 points less approving than predicted |
+| 2 | 2 | 1 | 1 − 2 = −1 | 1 point less approving |
+| 3 | 1 | 1 | 1 − 1 = 0 | matched |
+| 4 | 1 | 2 | 2 − 1 = 1 | 1 point more approving |
+| 5 | 0 | 0 | 0 − 0 = 0 | matched |
+| 6 | 1 | −1 | −1 − 1 = −2 | 2 points less approving |
 
+Each code is the archivist's judgement of the callers' response across the whole show, not of one moment in it.
 
-### Example one
+**Not a fact about the shows:** the same six shows recoded with +3 = strongly disapproving.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| t (show) | F̂_t (reversed) | F_t (reversed) | ε_t |
+|---|---|---|---|
+| 1 | −2 | 0 | 2 |
+| 2 | −2 | −1 | 1 |
+| 3 | −1 | −1 | 0 |
+| 4 | −1 | −2 | −1 |
+| 5 | 0 | 0 | 0 |
+| 6 | −1 | 1 | 2 |
 
-### Example two : this one is different
+Every nonzero sign flipped. Nothing about the shows changed.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+Harrow Point Rowing Club (invented), Ilse's May outings 1–4. F̂ = Ilse's stated expectation; F = the club coach's code. Write F_t first, then subtract F̂_t.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| t (outing) | F̂_t | F_t | ε_t = F_t − F̂_t | In words |
+|---|---|---|---|---|
+| 1 | 1 | 1 | | |
+| 2 | 0 | −1 | | |
+| 3 | 2 | 0 | | |
+| 4 | 1 | 3 | | |
 
-### My work is complete when
+Frame: "At outing ___ the crew's coded response was ___ point(s) [more / less] approving than Ilse predicted."
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Saltgate Lighthouse Museum (invented), Nadia's June tours 1–5. F̂ = Nadia's stated expectation; F = the volunteer coordinator's code.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| t (tour) | F̂_t | F_t | ε_t |
+|---|---|---|---|
+| 1 | −1 | 1 | |
+| 2 | 0 | 0 | |
+| 3 | 1 | 0 | |
+| 4 | 1 | 2 | |
+| 5 | 2 | 2 | |
 
-## What my work showed
+(b) At which tour was the visitors' response furthest from Nadia's prediction, and in which direction?
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________
 
-## Check myself
+(c) A volunteer writes: "Tour 1 had ε = 2, so tour 1 was Nadia's best tour." What does ε = 2 tell us, and what does it not tell us?
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. F̂_t = −1, F_t = 2. ε_t = ______
+2. F̂_t = 3, F_t = 1. ε_t = ______ It means: ______________________
+3. True or false: if the scale were reversed, the error in item 2 would become +2. ______

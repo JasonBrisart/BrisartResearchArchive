@@ -1,83 +1,78 @@
-# Lesson 16 Student Printout: Carrying a Revised Expectation Forward - Review
+# Lesson 16 Printout — Same Rule, Different Story
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **50 minutes**
 
-**11_Grade_10** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+| Table 1 | S_t | observed | ε_t | ΔS_t (rate 0.25) | S_{t+1} |
+|---|---|---|---|---|---|
+| step 1 | 6 | 10 | 4 | 1 | 7 |
+| step 2 | 7 | 4 | −3 | −0.75 | 6.25 |
 
-## What I think before the lesson
+| Table 2 | S_t | observed | ε_t | ΔS_t (rate 0.25) | S_{t+1} |
+|---|---|---|---|---|---|
+| step 1 | 20 | 24 | 4 | 1 | 21 |
+| step 2 | 21 | 18 | −3 | −0.75 | 20.25 |
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+One table is Tavi's warmth expectation; the other is a weather app's temperature estimate in °C. Which is which? Can you tell from the arithmetic?
 
-## Words I need today
+______________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+**delta rule**: Any update of the form new estimate = old estimate + rate × (observed − predicted); C.3's proposed measures include fitting a delta-rule learning model to estimate each participant's α (paraphrased).
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Two separate questions about any fit:
+1. **Does it fit?** Arithmetic: compute and compare.
+2. **What does the fit show?** Argument: what else could produce the same numbers?
 
-## Worked example : we do this together
+A good delta-rule fit shows that the record changes by a fixed share of each error. By itself it does not show what the numbers are about, that the rate is an "affective sensitivity", that SST's mechanism produced them, or anything about a real person.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**SST Appendix C.3 (summary).** Goal: "Quantify the affective learning rate" (α). Design (paraphrased): participants get feedback on performance or likability over repeated rounds, skewed positive, negative or neutral. Measures (paraphrased): trial-by-trial changes in self-evaluation scores; a fitted delta-rule model giving each participant's α. Hypothesis ends: "leading to faster and more volatile simulation updates". C.3 is a proposal; the manuscript reports no results from it.
 
-## Guided practice
+## Worked example
 
+Brightcast weather app (invented), rate 0.25:
+1. Estimate 20 °C; observed 24 °C; ε = 4; ΔS = 1; new estimate 21 °C.
+2. Observed 18 °C; ε = −3; ΔS = −0.75; new estimate 20.25 °C.
 
+Tavi, α = 0.25 (classroom convention): S 6, F 10 → ε 4, ΔS 1, S 7; F 4 → ε −3, ΔS −0.75, S 6.25.
 
-### Example one
+Same errors, same updates, same ratios.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+Brightcast after storm warnings: rate 0.75 on storm-warning readings, 0.25 on ordinary readings.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Step | estimate S | observed | reading type | ε | rate | ΔS | new estimate | ratio |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 15 | 19 | ordinary | | | | | |
+| 2 | | 8 | storm warning | | | | | |
 
-## My own work
+What is the same as Lesson 11's intensity-weighted rule? ______________________
+Frame: *A good fit of this rule shows ______. It does not show ______, because ______.*
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Part 1.** An invented game bot estimates a player's puzzle score with rate 0.25. Estimate 50; the player scores 62, then 45.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Step | estimate | score | ε | ΔS | new estimate |
+|---|---|---|---|---|---|
+| 1 | 50 | 62 | | | |
+| 2 | | 45 | | | |
 
-## Compare with a partner
+**Part 2.** Suppose a study run to C.3's design found that a delta rule fitted well.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| A good fit would show | A good fit would not show by itself |
+|---|---|
+| 1. | 1. |
+| 2. | 2. |
+| 3. | 3. |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Show that *new = 0.7 × old + 0.3 × observed* is a delta rule, and give its rate.
+   ______________________________________________
+2. A Brightcast log is fitted perfectly with rate 0.3. What does that show about α as "affective sensitivity"?
+   ______________________________________________

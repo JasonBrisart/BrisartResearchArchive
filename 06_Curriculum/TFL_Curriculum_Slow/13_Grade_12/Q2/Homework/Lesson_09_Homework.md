@@ -1,79 +1,33 @@
-# Lesson 9 Homework — The Exclusion Set
+# Lesson 9 Homework — The Mossley Aquarium Question Board
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 9 — The Exclusion Set · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Mossley Aquarium (invented) has a board where visitors pin questions about how minds handle what they see in the tanks. Use the four Core bins from Lesson 9 (course tool, not in either edition):
 
-Name: ______________________   Date set: ________   Due: ________
+- **in scope** — a Core section addresses the question (yes or no); name the section.
+- **excluded** — the topic is a Core 5.4 item; name the item in Core 5.4's words.
+- **reach-limited** — the topic is in scope, but the case's conditions remove a Core 3.4 requirement; name the condition in Core 3.4's words.
+- **silent** — no passage states anything about it; say what the nearest passage does say.
 
----
+You may use the Core 5.4 and Core 3.4 passages on your Lesson 9 printout and any Core section you have studied.
 
-## 1. Recall *(1 point)*
+## Task 1 (3 points)
 
-Write the sentence Lesson 9 ended on, from memory:
+Bin each question and give the words or section that decide it.
 
-> "These are not disclaimers. They are part of the framework."
+(a) ‘Why does a visitor's guess that the sea lion will dive again come back ten minutes later, the moment a keeper lifts the fish bucket?’
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(b) ‘How does the whole brain switch from one large network state to another when a visitor steps out of the dark shark tunnel into daylight?’
 
-____________________________________________________________
+(c) ‘What exact weight does a visitor's memory of the last feeding get, compared with what she sees now, when her current state is formed?’
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+Start from this in-scope question:
 
-Write the exclusion set from memory and group eight proposals within it.
+> ‘Why does a diver's guess about where the turtle will surface keep returning while the water is murky?’
 
-Use material nobody chose for you. Not the example worked through in class.
+(i) Write a twin that changes **only the case's conditions**, so that it becomes reach-limited. Name the Core 3.4 words that decide it.
 
-**Your teacher is looking for:** every student produces all five groups and six correct markings
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Simulations Are Not Wishes**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(ii) Write a twin that changes **only the topic**, so that it becomes excluded. Name the Core 5.4 item.

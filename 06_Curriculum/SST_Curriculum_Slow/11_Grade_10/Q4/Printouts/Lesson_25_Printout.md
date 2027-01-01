@@ -1,83 +1,105 @@
-# Lesson 25 Student Printout: Persistence Despite Contradiction - Record
+# Lesson 25 Printout — Estimating Alpha from a Record
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What if feedback does not produce revision?
+**Table A — Tavi, five rehearsals (invented record).** Warmth scale 0–10 (classroom convention C1, not a manuscript value).
 
-## What I think before the lesson
+| Round t | Recorded S_t | F_t | ε_t = F_t − S_t | ΔS_t = S_{t+1} − S_t | Ratio ΔS_t ÷ ε_t |
+|---|---|---|---|---|---|
+| 1 | 2 | 6 | | | |
+| 2 | 3.5 | 8 | | | |
+| 3 | 5.5 | 4 | | | |
+| 4 | 5.0 | 8 | | | |
+| 5 | 6.0 | — | | | |
 
-Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured.
-My first answer, before explanation: __________________________________
+If Tavi's simulation followed B.2 with one α and f(S) = S (classroom convention C3), what was α? ______________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- B.2 update: S_{t+1} = S_t + α·ε_t, with ε_t = F_t − F̂_t and, in our classroom model, F̂_t = S_t.
+- Each round's **update ratio** ΔS_t ÷ ε_t is that round's own estimate of α.
+- **Sum of squared errors (SSE):** the total of (recorded − model-predicted)² over the rounds used to compare models.
+- **Grid search:** trying a short declared list of parameter values and keeping the one with the smallest SSE. The grid is a classroom convention (C13), not a manuscript value.
+- Short cut: residual = recorded ΔS − α·ε (the same as recorded S_{t+1} − predicted S_{t+1}).
+- An estimated α describes *this record under these choices*. SST Appendix B gives α no value.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Table A with α = 0.4.
 
-## Worked example : we do this together
+| t | S_t | F_t | ε_t | Predicted S_{t+1} | Recorded S_{t+1} | Residual | Residual² |
+|---|---|---|---|---|---|---|---|
+| 1 | 2 | 6 | 4 | 3.6 | 3.5 | −0.1 | 0.01 |
+| 2 | 3.5 | 8 | 4.5 | 5.3 | 5.5 | 0.2 | 0.04 |
+| 3 | 5.5 | 4 | −1.5 | 4.9 | 5.0 | 0.1 | 0.01 |
+| 4 | 5.0 | 8 | 3.0 | 6.2 | 6.0 | −0.2 | 0.04 |
+| | | | | | | **SSE** | **0.10** |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| α (grid, classroom convention) | Predicted S_2 … S_5 | SSE |
+|---|---|---|
+| 0.2 | 2.8, 4.4, 5.2, 5.6 | 1.9 |
+| 0.4 | 3.6, 5.3, 4.9, 6.2 | 0.10 |
+| 0.6 | 4.4, 6.2, 4.6, 6.8 | 2.1 |
 
-## Guided practice
+Best on this grid: α = 0.4.
 
+**Watch out:** adding the residuals without squaring gives −0.1 + 0.2 + 0.1 − 0.2 = 0, which looks perfect but hides four misses.
 
+## Practice
 
-### Example one
+**Table B — three more Tavi rounds (invented).** Grid {0.2, 0.3, 0.4} (classroom convention).
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Round | ε | Recorded ΔS |
+|---|---|---|
+| 1 | 6 | 1.8 |
+| 2 | −2 | −0.8 |
+| 3 | 4 | 1.4 |
 
-### Example two : this one is different
+| α | Round | α·ε | Residual (ΔS − α·ε) | Residual² |
+|---|---|---|---|---|
+| 0.2 | 1 | | | |
+| 0.2 | 2 | | | |
+| 0.2 | 3 | | | |
+| | | | **SSE** | |
+| 0.3 | 1 | | | |
+| 0.3 | 2 | | | |
+| 0.3 | 3 | | | |
+| | | | **SSE** | |
+| 0.4 | 1 | | | |
+| 0.4 | 2 | | | |
+| 0.4 | 3 | | | |
+| | | | **SSE** | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Sentence starter: *For α = __, the model predicts ΔS = __ × __ = __; the record shows __; the miss is __.*
 
-## My own work
+Best α on this grid: ______
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Table C — Tavi, later in the season (invented).** Grid {0.2, 0.25, 0.3} (classroom convention).
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Round t | Recorded S_t | F_t |
+|---|---|---|
+| 1 | 8 | 2 |
+| 2 | 6.4 | 9 |
+| 3 | 7.1 | 3 |
+| 4 | 5.9 | — |
 
-## Compare with a partner
+(a) Compute ε, ΔS and the ratio for rounds 1–3.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+(b) Compute the SSE for each α on the grid.
 
-## What my work showed
+(c) Which α fits best? In one sentence, say how decisive the choice is.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________________________
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Two rounds (ε, ΔS): (2, 0.6), (−4, −1.0). SSE for α = 0.25: ______ SSE for α = 0.3: ______
+2. Better fit on this grid: ______
+3. Finish: *This estimate describes …, not …* ______________________________________

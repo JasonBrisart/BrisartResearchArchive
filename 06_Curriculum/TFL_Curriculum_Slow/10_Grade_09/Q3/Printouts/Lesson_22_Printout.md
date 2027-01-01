@@ -1,214 +1,78 @@
-# Lesson 22 Student Printout — Parameters In Other Models
+# Lesson 22 Printout — Denial, Exclusion, Silence
+**Grade 9** · The Formal System · **Quarter 3** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## 1. Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+An invented study note says: *TFL says identity has nothing to do with the loop.*
 
----
+**Core 5.4 (exact text)**
 
-## Today's question
+> TFL is a local mechanistic framework describing short-timescale recursive integration across sensory input, retrieved memory content, predictive simulation, affective persistence, and the integrated current state. By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures, nor does it on its own explain large-scale network transitions, long-term memory consolidation, identity formation, narrative construction, developmental trajectories, collective cognition, or the full richness of emotional experience. Affective intensity is modeled here only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology.
+>
+> TFL should be read as a structural account of recursive, affect-modulated simulation. It does not explain what consciousness is, why awareness exists, or how subjectivity arises, and it does not attribute agency, volition, goals, or selfhood to internal processes. Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols. Its role is mechanistic and explanatory, and it may be situated within broader predictive, global workspace, temporospatial, identity-related, or social-simulation accounts.
 
-**Parameters In Other Models: students compare parameter practice with another subject?**
+Is the study note what Core 5.4 says? **Yes / no.** Reason:
 
-## What I think before the lesson
+______________________________________________________________________
 
-Answer this **before** your teacher explains anything.
+**Exploratory 4.3, first sentence (exact text):** "Identity is the convergence of recursively reinforced self-referential simulation."
 
-My first answer to today's question:
+## 2. Key idea
 
-____________________________________________________________
+**denial** — A passage states that something is not so (e.g. affect "is not an argument of integration", Core 2.5).
 
-____________________________________________________________
+**scope exclusion** — A passage states that the framework does not explain or cover something (e.g. Core 5.4).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**silence** — A manuscript is silent on a point when no passage states anything about it.
 
-Why:
+**Flow:** Is there a passage? **No** → silence. **Yes** → is it about how the loop works (→ denial) or how far TFL reaches (→ scope exclusion)?
 
-____________________________________________________________
+## 3. Claim cards (cut out)
 
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Silence is not denial. Different thing entirely."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A physics parameter with a well-established measurement route.
-
-| Step | What I write |
+| Card | Claim |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Affect is an argument of integration. |
+| 2 | TFL explains identity formation. |
+| 3 | TFL prescribes therapy. |
+| 4 | A cycle lasts 200 ms. |
+| 5 | The belief prior is recomputed every cycle. |
+| 6 | E(t) changes the integration weights. |
+| 7 | TFL specifies which neural circuits run the loop. |
+| 8 | TFL explains what consciousness is. |
+| 9 | The persistence threshold equals 5. |
+| 10 | The compact relation commits TFL to more than the prose says. |
 
-Why this is a valid example:
+**Passages you may need (exact text):**
+- Core 2.1: the belief prior operates "across cycles rather than within any single one".
+- Core 2.3: affect "does not alter integration weighting".
+- Core 2.4: belief "does not function as an independent stage within each cycle".
+- Core 2.5: "It is not an argument of integration"; "It commits the framework to nothing beyond what has already been described".
 
-____________________________________________________________
+**Worked example.** Card 1 → **denial** ("It is not an argument of integration", Core 2.5). Card 3 → **scope exclusion** ("Nor does it prescribe therapeutic methods", Core 5.4). Card 4 → **silence** (no passage gives a length).
 
-## Guided practice
+**Non-example.** ‘Core 5.4 says TFL does not explain what consciousness is. So according to TFL, consciousness isn't real.’ — turns an exclusion into a denial.
 
-### Example one
+## 4. Practice and on your own — sorting sheet
 
-The case: A parameter in another model that is currently unmeasured.
+| Denial | Scope exclusion | Silence |
+|---|---|---|
+| Card 1 — Core 2.5 | Card 3 — Core 5.4 | Card 4 — none |
+| | | |
+| | | |
+| | | |
+| | | |
 
-What was there before: ____________________________________________________________
+Card 2, edition frame: ‘The Core ___ (Core 5.4: '___'). The Exploratory Edition claims ___ (Exploratory 4.3: '___').’
 
-What happened: ____________________________________________________________
+______________________________________________________________________
 
-How they relate: ____________________________________________________________
+______________________________________________________________________
 
-### Example two — this one is different
+## 5. Exit ticket
 
-The case: An assumption that established models have no free parameters.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare three outside parameters against the observable requirement.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Every serious model has this problem. Some solve it better."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 22 | Student Printout
+Sort and give the passage words (or "none").
+1. ‘TFL gives a full theory of emotion.’ ______________________
+2. ‘Affect contributes representational content to F(t).’ ______________________
+3. ‘The fading rate is 1 per cycle.’ ______________________

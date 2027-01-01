@@ -1,214 +1,72 @@
-# Lesson 7 Student Printout — Comparing Maps
+# Lesson 7 Printout — Only What The Account Gives
 
-**Grade 6** · Naming The System · **Quarter 1**
+**Grade 6** · Naming The System · **Quarter 1** · **45 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+> *5:45 a.m. at the Harbour Square dawn market. Pia lifts the last fish tray onto her stall, and the ice crunches under it. Gulls shriek overhead and the lamp above the stall buzzes. A customer is already at the counter, tapping a coin on the wood. Pia is in a great hurry; her hands are moving fast. All she has in mind is getting the price board up, and she slides it into place.*
 
-## Today's question
+What did Pia expect would happen next? Where does the account say so?
 
-**Comparing Maps: students compare two maps of the same event?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**not given** — the entry written when the account does not supply a variable.
 
-My first answer to today's question:
+- *Not given* is about the **account**, not about the character. "Sim(t): not given" does **not** mean "Pia expected nothing".
+- **Highlighter proof:** for every entry, highlight the words in the account it comes from. Nothing to highlight → *not given*.
+- Do not over-strike: if the account gives the words, keep the entry.
+- **F test with a gap:** F(t) must contain something from every integration input that is filled in. A row marked *not given* is the only row F(t) may leave out.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+**Map — Pia, setting out the stall.** Belief prior: *none shown.*
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Variable | Entry | Words in the account |
+|---|---|---|
+| Input(t) | ice crunching under the tray; gulls shrieking; lamp buzzing; customer tapping a coin | "the ice crunches"; "Gulls shriek"; "the lamp… buzzes"; "tapping a coin on the wood" |
+| Minfo(t) | **not given** | nothing remembered |
+| Sim(t) | **not given** | nothing expected |
+| F(t) | last tray out, customer waiting — get the price board up now | "All she has in mind is getting the price board up" |
+| E(t) (persistence only) | high (classroom convention, not a manuscript value) | "in a great hurry; her hands are moving fast" |
 
-Why:
+Not an example: "E(t): not given" — the account does give intensity words. Also not an example: "Sim(t): none" — that turns silence into a claim about Pia.
 
-____________________________________________________________
+## Practice
 
-## Words I need today
+A fictional classmate's map of Pia. Apply the highlighter proof.
 
-**Input(t)** — sensory evidence available in the current window.
-
-My own example: ____________________________________________________________
-
-**Minfo(t)** — retrieved memory content active in the window.
-
-My own example: ____________________________________________________________
-
-**Sim(t)** — the predictive simulation; the specific expected outcome.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Marking one is honest. Inventing a Sim(t) is not."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two maps differing on Minfo(t) but agreeing on Input(t).
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Two maps differing on E(t) for the same Sim(t).
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Two maps assumed to conflict because they differ.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare two maps of a shared event and name every differing line.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Variable | Fictional classmate's entry | Words in the account? | Keep / strike / change — and what to write |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Belief prior line | Pia believes customers are always late | | |
+| Input(t) | ice crunching; gulls; lamp buzzing; customer tapping a coin; the smell of fresh fish | | |
+| Minfo(t) | she remembered the stall flooding last winter | | |
+| Sim(t) | she expected customers to be late | | |
+| F(t) | last tray out, customer waiting — get the price board up | | |
+| E(t) | high | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Frame: "I struck ______ because the account does not say ______. I kept ______ because the account says ______."
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+> *The ferry Marigold pulls away from the dock at 7:10. Down in the galley, Hal is slicing bread when the deck tilts and a pan slides along the counter toward the edge. He expects the pan to fall to the floor. He feels a sharp jolt. All at once: knife down, hand out to catch the pan.*
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Variable | Fictional classmate's entry | Keep / strike → not given / change — reason |
+|---|---|---|
+| Belief prior line | Hal believes the sea is always rough at 7:10 | |
+| Input(t) | deck tilts; pan slides toward the edge of the counter | |
+| Minfo(t) | he remembered the pan fell last week | |
+| Sim(t) | the pan will fall to the floor | |
+| F(t) | deck tilting, pan sliding, fall expected — knife down, hand out to catch it | |
+| E(t) | low | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+*Lena hears the quizmaster say "Round four." She grips the buzzer tightly.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Same event, different maps, and the difference is traceable."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 7 | Student Printout
+1. What goes in Input(t)? ______________________________
+2. What goes in Sim(t)? ______________________________
+3. True or false: "Minfo(t): not given" means Lena remembered nothing. ______

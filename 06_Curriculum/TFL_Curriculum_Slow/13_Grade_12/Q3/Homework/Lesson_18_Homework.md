@@ -1,79 +1,30 @@
-# Lesson 18 Homework — Choosing The Capstone Claim
+# Lesson 18 Homework — Declaring Every Choice
+**Grade 12** · Falsification and Scope · **Quarter 3** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
-**Follows:** Lesson 18 — Choosing The Capstone Claim · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 is the reading for Lesson 19.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+Read Core 4.5 Distinguishing Criteria and Exploratory 3.7 Distinguishing the Loop from Simpler Accounts. Exploratory 3.7 describes three kinds of system that "can each mimic persistence, bias, and even something resembling reentry without any recursive simulation doing the work."
 
-## 1. Recall *(1 point)*
+Copy the phrase from Exploratory 3.7 that describes each kind of system, and match each to one of the three accounts named in Core 4.5.
 
-Write the sentence Lesson 18 ended on, from memory:
+## The Rossby dial task (invented)
 
-> "Not testing the framework. One claim and the rival it is hardest to separate from."
+Coded participants predict whether the needle of a heavily shaded dial will next point *high* or *low*. The shading is heavy for both groups. A correct prediction earns 1 credit or 8 credits. Ten windows follow the first prediction, so a persistence run (counted by the course rule C3) is 0–10. An intensity trace (0–10) is rated in each window. The team's draft sheet:
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+1. Persistence: the C3 run, 0–10; group value is the mean run.
+2. Check: the test is entered only if the 8-credit group's mean trace is at least 2.0 above the 1-credit group's.
+3. Decision rule: the condition is met if the 8-credit mean run is no more than 1.0 above the 1-credit mean (equal counts as met).
+4. Exclusions: ‘Participants whose runs look unusual, including any who reach 10, will be removed after we see the data.’
+5. Missing traces: ‘We'll decide case by case.’
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+For lines 4 and 5, say what is wrong and how each could change the verdict.
 
-## 2. The task *(2 points)*
+## Task 3 (2 points)
 
-Select a claim, name its least-separable rival, and justify the pairing.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every claim is narrow enough for one project
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **The Capstone Falsification Condition**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Rewrite lines 4 and 5 as rules someone could apply without seeing any results. Label each as a classroom convention, and justify your ceiling choice in one sentence.

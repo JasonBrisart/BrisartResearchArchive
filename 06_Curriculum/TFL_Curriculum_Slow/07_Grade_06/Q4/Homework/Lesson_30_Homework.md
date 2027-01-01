@@ -1,79 +1,27 @@
-# Lesson 30 Homework — Everything Named
+# Lesson 30 Homework — Explaining To A Newcomer
+**Grade 6** · Naming The System · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 4**
-**Follows:** Lesson 30 — Everything Named · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Nico has written a second note, this time about a new case.
 
-Name: ______________________   Date set: ________   Due: ________
+> **The case.** Ida delivers post in Harbourtown. As she walks up the path of number 9, she hears a dog barking behind the side gate. She remembers that last week the dog there pushed the gate open. She expects the gate to swing open as she reaches the door. She is moderately worried. She holds the letters out at arm's length, ready to post them quickly.
+>
+> **Nico's note.**
+> (1) "Ida's worry was mixed into F(t), so F(t) was 'barking + memory + expectation + worry'."
+> (2) "Ida's memory of last week's gate is Minfo(t)."
+> (3) "The Core says Ida's windows lasted 200 ms."
 
----
+## Task 1 — The two errors (2 points)
 
-## 1. Recall *(1 point)*
+Two of Nico's statements are wrong. For each, say what is wrong and write the correction with a Core section.
 
-Write the sentence Lesson 30 ended on, from memory:
+## Task 2 — The correct statement (1 point)
 
-> "Next year: persistence and being right are completely different things."
+Which statement is correct? Say why in one sentence.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Explain it (2 points)
 
-____________________________________________________________
+Write an explanation of TFL for Nico using Ida's case, in at most 80 words. Name all five declared variables with an example of each from the case, and say what E(t) does. If you use any number, label it as a classroom convention.
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A four-row trace, audited, repaired, with one row explained aloud.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student explains a row without reverting to plain language
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Word count: ______

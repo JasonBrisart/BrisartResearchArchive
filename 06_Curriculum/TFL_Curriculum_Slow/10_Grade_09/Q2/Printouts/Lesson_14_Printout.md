@@ -1,214 +1,95 @@
-# Lesson 14 Student Printout — Breaking A Trace
+# Lesson 14 Printout — Find the Broken Rule
+**Grade 9** · The Formal System · **Quarter 2** · **50 minutes**
 
-**Grade 9** · The Formal System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+One row of a trace (weights 0.5, 0.3, 0.2; threshold 5; classroom conventions):
+`Input` = 6, `Minfo` = 4, `Sim` = 5, `E` = 9.
+The student wrote: F = 3.0 + 1.2 + 1.0 + 0.9 = 6.1, so `Sim(t+1)` = 5.
 
----
+Is anything wrong? If so, which rule?
 
-## Today's question
+_______________________________________________________________
 
-**Breaking A Trace: students identify architectural violations in a trace?**
+## Key idea
 
-## What I think before the lesson
+**Tracing rules card**
 
-Answer this **before** your teacher explains anything.
+- **T1 — Integration.** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)` (classroom model; classroom convention). `E(t)` never appears in this line (Core 2.5: "Affective state is deliberately absent from this relation.").
+- **T2 — Persistence and release.** If `E(t)` ≥ 5, `Sim(t+1)` = `Sim(t)`. If `E(t)` < 5, `Sim(t+1)` = F(t) rounded to the nearest whole number, halves rounding up. (Threshold 5, release rule and rounding: classroom conventions, not manuscript values.)
+- **T3 — Closure.** No other term may be added to any line (Core 3.4).
 
-My first answer to today's question:
+Audit each row in three moves: recompute F from the row's own `Sim(t)` (T1); check the persist-or-release decision (T2); look for any extra term (T3).
 
-____________________________________________________________
+Two kinds of wrong cell:
+- **rule break**: the row does something T1, T2 or T3 forbids (mark in colour 1);
+- **follows from an earlier error**: the row applied the rules correctly to a number that was already wrong (mark in colour 2).
 
-____________________________________________________________
+| Rule | Passage behind it | Core commitment or classroom convention? |
+|---|---|---|
+| T1 | Core 2.5 (and Core 2.3: affect "does not contribute representational content to the integrated state and does not alter integration weighting") | Leaving `E(t)` out is Core; the weighted-sum form is a convention |
+| T2 | Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)" | Dependence on `E(t)` is Core; the value 5, release and rounding are conventions |
+| T3 | Core 3.4 (closure) | Core commitment |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+Ines's trace (invented). Pier 3 scale: 0 = "the ferry is certainly not leaving now", 10 = "the ferry is certainly leaving now". Weights (0.5, 0.3, 0.2), threshold 5, `Sim(1)` = 5 (classroom conventions).
 
-____________________________________________________________
+| Cycle | Input | Minfo | Sim | E | Ines's working | Ines's F | Ines's decision | Ines's Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 4 | 6 | 5 | 8 | 2.0 + 1.8 + 1.0 | 4.8 | persist | 5 |
+| 2 | 5 | 6 | 5 | 4 | 2.5 + 1.8 + 1.0 + 0.1·4 | 5.7 | release | 6 |
+| 3 | 8 | 6 | 6 | 6 | 4.0 + 1.8 + 1.2 | 7.0 | release | 7 |
+| 4 | 8 | 5 | 7 | 2 | 4.0 + 1.5 + 1.4 + 0.5 (for luck) | 7.4 | — | — |
 
-## Words I need today
+- **Row 1.** F = 2.0 + 1.8 + 1.0 = 4.8. `E(1)` = 8 ≥ 5, persist. No break.
+- **Row 2.** Correct F = 2.5 + 1.8 + 1.0 = 5.3. Ines added 0.1·`E(2)`: **T1 break** (Core 2.5). Her release decision is right, but she rounded her wrong F; correct `Sim(3)` = 5. Her `Sim(3)` = 6 follows from the T1 break.
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+Not an audit entry: *7.4 looks too high, so something's wrong here.* (No rule, no passage, no way to tell a break from an inherited value.)
 
-My own example: ____________________________________________________________
+## Practice
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
+Audit rows 3 and 4 of Ines's trace.
 
-My own example: ____________________________________________________________
+| Row | Recomputed F from the row's own Sim | Rule break? (T1/T2/T3) | Passage | Values that follow from an earlier error |
+|---|---|---|---|---|
+| 3 | | | | |
+| 4 | | | | |
 
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
+Which of Ines's breaks go against a Core statement, and which against a classroom convention?
 
-My own example: ____________________________________________________________
+_______________________________________________________________
 
+## On your own
 
-## Follow-along notes
+Kit's trace (invented), Pier 3 scale. Weights (0.4, 0.3, 0.3), threshold 5, `Sim(1)` = 3 (classroom conventions).
 
-Last lesson ended on this sentence: "Propagation is explicit. Nothing arrives from outside the cycle."
+| Cycle | Input | Minfo | Sim | E | Kit's working | Kit's F | Kit's decision | Kit's Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 6 | 4 | 3 | 6 | 2.4 + 1.2 + 0.9 | 4.5 | persist | 3 |
+| 2 | 7 | 5 | 3 | 5 | 2.8 + 1.5 + 0.9 | 5.2 | release (5 is not above 5) | 5 |
+| 3 | 9 | 5 | 5 | 2 | 3.6 + 1.5 + 1.5 | 6.6 | release | 7 |
+| 4 | 9 | 6 | 7 | 2 | 3.6 + 1.8 + 2.1 + 0.4 (ferry company's reputation) | 7.9 | — | — |
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An audit citing the propagation requirement.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An audit citing the closure constraint.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An audit noting only that row four looks incomplete.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit four traces, citing the specific rule each violation breaks.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Row | Rule break? (T1/T2/T3 or none) | Passage | Follows from an earlier error |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| 4 | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. A row has `E(t)` = 5 and the student wrote "release". Rule broken? Correct decision?
 
-____________________________________________________________
+   _______________________________________________________________
 
-2. Give one example of your own.
+2. A row's working is 1.5 + 2.4 + 1.2 + 0.7, where 0.7 = 0.1·`E(t)`. Rule broken and passage?
 
-____________________________________________________________
+   _______________________________________________________________
 
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
+3. A row's F is wrong, but recomputing from the row's own `Sim(t)` gives the same F the student wrote. Is this row's F a T1 break?
 
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Cite the rule, not the gap."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 14 | Student Printout
+   _______________________________________________________________

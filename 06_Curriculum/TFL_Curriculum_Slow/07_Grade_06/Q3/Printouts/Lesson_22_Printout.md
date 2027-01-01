@@ -1,214 +1,75 @@
-# Lesson 22 Student Printout — The Boundary List
+# Lesson 22 Printout — Where The Model Stops
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Scene 1.** Bram faces the final penalty. He is very tense. He expects the ball to go to his left.
+> **Scene 2.** In the school hall, every alarm sounds and every light flashes at once; people shout; the doors bang. Juno, in the crowd, turns one way and then another.
 
----
+TFL has rules about when it applies. Which scene do you think it fits better, and why?
 
-## Today's question
+______________________________________________________________________
 
-**The Boundary List: students catalogue what the rule excludes?**
+## Key idea
 
-## What I think before the lesson
+Core 3.4: "TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop." … "Where these conditions fall away, including under chaotic input, absent simulation content, or extreme physiological disruption, the framework's explanatory reach becomes limited."
 
-Answer this **before** your teacher explains anything.
+**boundary condition** — a condition Core 3.4 says must hold for TFL to apply.
 
-My first answer to today's question:
+| | Condition (plain words) | Holds? |
+|---|---|---|
+| 1 | there is a particular expectation, and it can be told apart from others | |
+| 2 | how intense the window is can sensibly be what decides whether the expectation carries on | |
+| 3 | news that clashes with the expectation can change what happens next in the loop | |
 
-____________________________________________________________
+Core 3.4's three examples: **chaotic input** · **absent simulation content** · **extreme physiological disruption**.
+The Core does not say which example removes which condition. Your pairing needs a reason.
 
-____________________________________________________________
+- Limited reach does **not** mean TFL is wrong.
+- A silent account ("not given") is **not** a boundary case.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+Scene 1, Bram.
+1. Particular expectation (ball to the left), distinguishable from right or top corner. ✓
+2. His tension can sensibly bear on whether "left" stays active. ✓
+3. Clashing evidence (hips turning right) could change the loop. ✓
 
-____________________________________________________________
+**TFL applies.** Tension is E(t), not a boundary.
 
-## Words I need today
+Not acceptable: *Scene 1 is outside TFL because Bram is so tense his feelings take over.*
 
-**Input(t)** — sensory evidence available in the current window.
+**Partly completed.** Scene 2, Juno in the hall.
+1. Particular expectation? ______________________
+3. Can a particular piece of news clash with it? ______________________
+Which Core 3.4 example? ______________________ Applies / limited: ________
 
-My own example: ____________________________________________________________
+## Practice
 
-**Minfo(t)** — retrieved memory content active in the window.
+| # | Scenario | Applies / limited | Core 3.4 example | Condition that falls away | Reason |
+|---|---|---|---|---|---|
+| 1 | Juno is in the school-hall crowd as every alarm sounds and every light flashes at once, people shout, and the doors bang. | | | | |
+| 2 | In a story, Olu sits on the harbour wall. The story says he was "drifting, thinking of nothing". | | | | |
+| 3 | In an adventure novel from the Harbourtown Library, a hiker named Captain Orla faints in extreme heat on a desert trail. | | | | |
+| 4 | Bram faces the final penalty, very tense, expecting the ball to go to his left. | | | | |
 
-My own example: ____________________________________________________________
+Frame: *Condition ___ falls away because in this scenario ___. This matches Core 3.4's example "___".*
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+## On your own
 
-My own example: ____________________________________________________________
+Careful — two of these are traps.
 
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Most public predictions fail this test."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Moods excluded because they name no outcome.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: General optimism excluded for the same reason.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Treating the exclusions as gaps the framework should fill.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Build a list of five categories the identifiability rule excludes.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| # | Scenario | Applies / limited | Core 3.4 example (if limited) | Reason |
+|---|---|---|---|---|
+| a | Hal is very frightened as the deck tilts sharply; he expects the soup pot to slide off the stove. | | | |
+| b | An account of Kofi at the tennis final says where the ball went and that he ran after it, but says nothing about what he expected. | | | |
+| c | At the quiz bowl, a power surge sets off the fire alarm, flashes the lights and sounds every buzzer at once while everyone shouts. Lena is at her desk. | | | |
+| d | The story says Pia "was not expecting anything in particular; she watched the gulls and let her mind drift". | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Knowing what is excluded is knowing the model."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 22 | Student Printout
+1. Name the three Core 3.4 examples of where the conditions fall away. ______________________________
+2. Tam is so nervous before opening night that Tam's hands shake; Tam expects the follow-spot to fail in act two. Applies or limited? One reason. ______________________________
+3. A story says Wren "rode home thinking of nothing at all". Applies or limited? Which condition? ______________________________

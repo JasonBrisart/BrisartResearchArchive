@@ -1,81 +1,61 @@
-# Lesson 13 Activity Sheet — The Counting Skip
+# Lesson 13 Printout — Guess Again
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the turn cards and the guess cards. The thought-bubble card is our classroom way of showing a puppet's guess.
+2. The rule we use (a classroom convention): after a surprise, the next guess changes to fit what was found out. A child who links a different choice to what just happened ("he'll look under both now") has given a reason.
+3. Lay turn cards left to right as each turn is played.
 
-## Today's question
+## Opening problem
 
-The Counting Skip?
+"On the bead lace, Pip thought green, but… what came?" (another red bead).
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Your hands knew what was coming. That was a guess too.)
+After a surprise, Pip guesses again. His new guess uses what he just found out.
 
-Draw what they say:
+## Worked example
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Bumble's Hiding Hats.
 
-## Our word today
+| Turn | Pip's guess | Where the sticker was |
+|---|---|---|
+| 1 | [red hat] | [sticker under red hat] |
+| 2 | [red hat] | [sticker under red hat] |
+| 3 | [red hat] | [sticker under red hat] |
+| 4 | [red hat] | [sticker under green hat] — surprise |
+| 5 | Guess cards: [red hat] [green hat] — Pip picks green | |
 
-**guess** — saying what you think happens next.
+Non-example: Pip says "red, red, red" on turn 5 without looking at turn 4. Not guessing again.
 
-Ask for one example. Draw it:
+## Practice
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+Pillows: [key under blue pillow] ×3, then [key under yellow pillow].
+Guess cards for turn 5: [blue pillow] [yellow pillow].
+Starter: "Dot found out it was under… So now Dot guesses…"
 
-## Do this together
+## On your own
 
-Today in class: four counting skips of increasing subtlety.
+| Hiding set | Turn cards 1–3 | Turn card 4 | Guess cards for turn 5 |
+|---|---|---|---|
+| Hiding Hats | [sticker under green hat] ×3 | [sticker under red hat] | [red hat] [green hat] |
+| Boxes | [button in square box] ×3 | [button in round box] | [round box] [square box] |
+| Pillows | [key under yellow pillow] ×3 | [key under blue pillow] | [blue pillow] [yellow pillow] |
 
-At home, do the same thing once, with something you have at home.
+## Exit ticket
 
-Draw what happened:
+A new mini-game with real objects: two folded face flannels (spotty, plain) and a bean bag. Dot finds the bean bag under the spotty flannel on turns 1–3; on turn 4 it is under the plain flannel.
+1. "Point to Dot's next guess." [ spotty flannel ] [ plain flannel ]
+2. "Why did Dot's guess change?"
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Adult notes
 
-## Was it what you thought?
-
-Circle one:
-
-     YES  /  NO  /  NOT SURE
-
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "You knew what number was coming before I said it."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 13 | Activity Sheet
+| Child | Hiding set | Turn-5 card chosen | Reason linked to turn 4 | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |

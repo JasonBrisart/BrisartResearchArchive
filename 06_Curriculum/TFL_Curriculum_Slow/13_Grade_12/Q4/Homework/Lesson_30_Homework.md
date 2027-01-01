@@ -1,79 +1,22 @@
-# Lesson 30 Homework — The Capstone Defence
+# Lesson 30 Homework — A Status Table for Core 4.4
+**Grade 12** · Falsification and Scope · **Quarter 4** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 4**
-**Follows:** Lesson 30 — The Capstone Defence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Read the section below alone, as you did in Lesson 30. You met two of its sentences in Lesson 29; this time classify the whole section. Use the status-table card from the Lesson 30 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+**Core 4.4 Minimal Empirical Outline**
 
----
+> Any later empirical translation of TFL would need some way of making visible three broad functional tendencies: the strengthening of affective support, the biasing force of prior interpretation, and the role of contradiction in redirecting an active simulation. By the same token, any observational rendering would need some way of keeping recurrence of content, ambiguity-sensitive response, and shifts in affective intensity conceptually in view. These are described here as interpretive contours rather than as a fixed observational scheme.
 
-## 1. Recall *(1 point)*
+## Task 1 (1 point)
 
-Write the sentence Lesson 30 ended on, from memory:
+List the section's claims, one per row, and give the type of each (commitment, prediction or limit), with a one-line reason.
 
-> "You are leaving school able to specify a claim, measure it, and say what would refute it."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For the section as a whole: give its edition status with at least one Core counterpart (with section) and one Exploratory counterpart (with section), and state its scope.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Eight minutes presenting, eight defending, against four challengers.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** both gates are satisfied and all four roles answered
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 31 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(a) Write a falsification condition for one claim that passes the four tests, or explain why none can be written from this section alone. (b) Name one tension or gap — with another Core section, with the Exploratory Edition, or with the declared variables — or say why there is none.

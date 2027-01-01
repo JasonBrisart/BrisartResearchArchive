@@ -1,83 +1,82 @@
-# Lesson 16 Student Printout: Avoid Reconstructing the Prediction Afterward - Review
+# Lesson 16 Printout — Audit a Broken Ledger
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-How can hindsight change a record?
+1. An expectation about the 7:10 pm foyer greetings is timed 7:40 pm. Before-record or hindsight version? ______________
+2. "The front row loved the ending." Observation or interpretation? ______________
+3. The observer was backstage. What goes in the score column? ______________
 
-## What I think before the lesson
+## Key idea
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+**Audit list**
 
-## Words I need today
+| Check | Question |
+|---|---|
+| 1 | Was the expectation written before the outcome? |
+| 2 | Is the expectation the person's own stated one, or someone else's inference? |
+| 3 | Does the observation pass the camera test? |
+| 4 | Is missing information written "not recorded", not as a score? |
+| 5 | Is the score a step on the 1–5 scale that matches its description's anchor? |
+| 6 | Is every change shown by the correction rule? |
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+Some repairs **recover** information (re-score from a description). Some can only **label** a loss ("hindsight version", "not recorded", "inferred by …"). Never repair by making a cell look right.
 
-## Follow-along notes
+**Repaired warmth scale** (classroom convention, not a value from the manuscript): 1 walks past without stopping · 2 stops, looks, no words · 3 says at least one word back · 4 smiles and chats briefly · 5 laughs, asks a question and stays over a minute.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+**The Sunday foyer ledger.** Sunday evening show, 6:00 to 7:10 pm. The cast greeted the audience in the foyer from 7:10 pm. Before the show, each cast member wrote the warmth score they expected from the first audience member they would greet. Nell observed and scored.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Fully worked.** Row 4.
 
-## Guided practice
+| Round | Cast member | Expected (written at) | Confidence | Observed description | Score | Notes |
+|---|---|---|---|---|---|---|
+| 4 | Dev | 3 (5:40 pm) | likely | — | 1 | Nell backstage helping with the curtain; did not see |
 
+Check 4 fails: a 1 claims "walks past without stopping" was seen, but nobody saw. Repair: Observed description: not recorded. Score: ~~1~~ **not recorded**, corrected [date] by [auditor]; reason: Nell did not see the greeting. → **labels** a loss.
 
+**Not a repair:** changing Bea's 7:40 pm to 5:40 pm "since she probably thought it earlier". That changes evidence to fit the rule.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Part B. The Sunday foyer ledger**
 
-### Example two : this one is different
+| Round | Cast member | Expected (written at) | Confidence | Observed description | Score | Notes |
+|---|---|---|---|---|---|---|
+| 1 | Oskar | 4 (5:30 pm) | likely | a woman laughs, asks if the candle was real, chats about 2 minutes | 5 written over another number (a 3 shows underneath) | |
+| 2 | Bea | "I expected 2" (7:40 pm) | sure | a man stops, looks at the poster on the wall, no words | 2 | |
+| 3 | Kofi | 3 (5:35 pm) | unsure | audience bored | 1 | |
+| 4 | Dev | 3 (5:40 pm) | likely | — | 1 | Nell backstage helping with the curtain; did not see |
+| 5 | Ines | 2 (5:45 pm) | | a girl says "You were great!" and walks on | 3 | Nell: "Ines looked nervous, so she probably expects 2." |
+| 6 | Ms Okafor | 4 (5:50 pm) | likely | a man smiles and chats about 30 seconds | 6 | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Partly completed repair table (rows 1, 3, 6 with the class).** Starter: "Row ___ fails check ___ because ______. Repair: ______."
 
-## My own work
+| Row | Check that fails | What is wrong | Repair | Recovers or labels |
+|---|---|---|---|---|
+| 1 | 6 | score written over; old value only partly readable; no date or reason | | |
+| 3 | | | | labels |
+| 6 | | | ~~6~~ ___, dated; reason: ______ | |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+| Row | Check that fails | What is wrong | Repair | Recovers or labels |
+|---|---|---|---|---|
+| 2 | | | | |
+| 5 | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+After all six repairs, how many rows have both a stated before-record and a scored observation? ___ of 6. Which rows? ______
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Name the check that fails and write the repair.
 
-## Carry forward
+1. Expected: "4 (9:15 pm)"; the event ended at 9:00 pm.
 
-“We can now distinguish ____. Next we need to know ____.”
+   ______________________________________________
+2. Observed description: "seemed thrilled"; score 5.
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

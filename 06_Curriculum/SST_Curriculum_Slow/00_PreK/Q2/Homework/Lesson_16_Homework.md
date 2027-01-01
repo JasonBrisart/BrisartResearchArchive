@@ -1,19 +1,15 @@
-# Lesson 16 Home Activity: Changing a Guess - Review
+# Home Play 16 — Fix the Muddle
 
-**00_PreK** · Quarter 2 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What new clue changed the guess? Was changing the guess allowed?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy, a sock to wear as a hand puppet, a folded tea towel with two rows, a cup and three buttons.
 
-## 2. Do this together
-Draw the first guess, the new clue, and the next guess in order. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+**Play.**
+1. Tell a little story: the toy guesses the sock will bring a cup; the sock brings a button. Next time the toy guesses a button; the sock brings a button.
+2. Lay the rows muddled: put the cup (the first guess) behind your back, and put a button that the sock brought on the "guess" side of row two.
+3. Say: "I'm a bit muddled. Can you help me fix my rows?" Let the child bring the cup back to row one ("we keep the first guess") and move the button to the "what happened" side.
+4. Ask the child to point to each object and say what it shows: a guess, or what happened.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+That is all. Nothing is written down and nothing comes back to school.

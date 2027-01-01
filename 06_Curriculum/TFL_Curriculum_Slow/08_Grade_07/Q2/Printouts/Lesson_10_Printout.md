@@ -1,214 +1,71 @@
-# Lesson 10 Student Printout — The Four Box Study
+# Lesson 10 Printout — Written Before The Outcome
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 2** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Marisol Reyes's gauge notebook, Beacon Hill weather station, one Tuesday. Entry M3, written at 12:40: 'wind from the south-west at 12:00'. The 12:00 reading: wind from the south-west.
 
----
+Does M3 show that Marisol expected a south-west wind at 12:00? Why or why not?
 
-## Today's question
+____________________________________________________________________
 
-**The Four Box Study: students test the independence claim on their own prospective data?**
+## Key idea
 
-## What I think before the lesson
+An expectation is only tested if it was written down before the answer arrived.
 
-Answer this **before** your teacher explains anything.
+- **Prospective entry:** an entry written before the outcome was known.
+- **Back-filled entry:** an entry written at or after the time the outcome was known.
 
-My first answer to today's question:
+**Prospective rule** (classroom convention, not a manuscript value): "An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted."
 
-____________________________________________________________
+Compare the two times: **earlier** → prospective. **Same** or **later** → back-filled.
 
-____________________________________________________________
+## Marisol's gauge notebook (all eight entries)
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Entry | Written at | `Sim(t)` | Outcome known at | Outcome |
+|---|---|---|---|---|
+| M1 | 08:50 | gauge above 2 mm at 12:00 | 12:00 | 3.1 mm |
+| M2 | 09:10 | temperature above 14 °C at 15:00 | 15:00 | 12.5 °C |
+| M3 | 12:40 | wind from the south-west at 12:00 | 12:00 | south-west |
+| M4 | 07:30 | fog cleared by 10:00 | 10:00 | still foggy |
+| M5 | 16:20 | pressure falling between 13:00 and 16:00 | 16:00 | falling |
+| M6 | 10:05 | gauge above 5 mm by 18:00 | 18:00 | 6.2 mm |
+| M7 | 14:00 | hail at 14:00 | 14:00 | hail |
+| M8 | 11:15 | wind vane north-east at 18:00 | 18:00 | north-east |
 
-Why:
+## Worked example
 
-____________________________________________________________
-
-## Words I need today
-
-**theta_persistence** — the persistence threshold required for carry-over.
-
-My own example: ____________________________________________________________
-
-**accuracy** — whether Sim(t) matched what actually happened.
-
-My own example: ____________________________________________________________
-
-**decay** — a simulation weakening and not carrying forward.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Tomorrow you test this on your own data."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Eight entries sorted with all four cells occupied.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student sorting from the log rather than from memory.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Entries sorted from recollection with the log left in the bag.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sort at least eight logged predictions into the matrix and answer three questions.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Entry | Compare the times | Status | Accuracy |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| M1 | 08:50 is earlier than 12:00 | prospective | accurate |
+| M3 | 12:40 is later than 12:00 | back-filled | accurate — set aside |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Not this: "M7 is prospective — she wrote it at 14:00, not after." Same time counts as back-filled.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+| Entry | Earlier / same / later? | Status | Accuracy |
+|---|---|---|---|
+| M2 | earlier | prospective | inaccurate |
+| M4 | | | |
+| M5 | | | |
+| M6 | | | |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own
 
-____________________________________________________________
+1. M8: status ____________ accuracy ____________
+2. Back-filled entries: ____________________
+3. Share accurate, prospective entries only: ____ of ____ = ____%
+4. Share accurate if back-filled entries were wrongly included: ____ of ____ = ____%
+5. Which share belongs in a report, and what goes with it?
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+____________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Being right does not make it stick. Mattering does."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 10 | Student Printout
+Prospective or back-filled?
+1. Felix, written 19:02: 'she will take my rook on move 14'; outcome known 19:10. ____________
+2. Nell, written 16:45: 'the 16:30 barge will use the lower gate'; outcome known 16:30. ____________
+3. Arlo, written 07:58: 'the 8:00 inspector will board at the depot'; outcome known 07:58. ____________

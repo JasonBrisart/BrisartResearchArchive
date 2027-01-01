@@ -1,19 +1,17 @@
-# Lesson 27 Home Activity: Another Setting - Compare
+# Lesson 27 Home Play — Three Endings at the Door
 
-**00_PreK** · Quarter 4 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored; nothing to return.
 
-## 1. Remember together
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+**You need:** a soft toy and any door.
 
-## 2. Do this together
-Make two setting cards and place a stated expectation beneath each. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+**Play.**
+1. A grown-up at home walks the toy to the door. The toy knocks: "knock, knock". Stop there.
+2. The grown-up says three endings, in any order:
+   - "The toy knocked. We don't know yet who opens it."
+   - "The toy knocked and a dragon opened it."
+   - "The toy knocked and a big bear opened it."
+3. "Which ending says only what we saw?" The child points (one, two or three fingers) or says it back.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
-
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+The careful one is the first: we saw a knock, and nobody opened the door yet.

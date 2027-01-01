@@ -1,228 +1,84 @@
-# Session 23 Student Printout — What I Could Not Measure
+# Session 23 Printout — Defending a Measure
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **75 minutes**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Core 4.5 and Exploratory 3.7. For each rival account, one sentence: what would it predict for a neutral control content held under the same conditions as the target content?
 
----
-
-## Today's question
-
-**What I Could Not Measure: students catalogue what resisted measurement this year?**
-
-## What I think before the session
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**confabulation** — constructing the expectation after the outcome.
-
-My own example: ____________________________________________________________
-
-**prespecification** — recording what will be measured before the data exist.
-
-My own example: ____________________________________________________________
-
-**blind coding** — scoring by somebody who does not know the condition.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Intent is not validity. What else could it be picking up?"
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Within-window content listed as unmeasurable with current means.
-
-| Step | What I write |
+| Rival | Prediction for the control content |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Arousal-only | |
+| Uncertainty-only | |
+| Habit-based | |
 
-Why this is a valid example:
+## Key idea
 
-____________________________________________________________
+A good answer to "your measure captures something else" makes three moves:
 
-## Guided practice
+1. **Concede** what the measure might also capture, and how.
+2. **Separating evidence:** an observation that would come out one way if the challenge is right and another way if the measure tracks what it was built for. Does that evidence already exist?
+3. **Claim change:** if the readings are not separated, what the claim becomes.
 
-### Example one
+| Rival (Core 4.5 names it) | Exploratory 3.7's description (that edition's wording) |
+|---|---|
+| Uncertainty-only account | a system that "simply carries generic uncertainty forward" |
+| Arousal-only account | "a system that is merely aroused without any content-specific memory" |
+| Habit-based account | "a system that is only repeating a habituated response" |
 
-The case: A requirement naming the resolution that would be needed.
+Exploratory 3.7: "Wherever these phenomena are fully explained by uncertainty alone, by arousal alone, or by habit alone, the loop architecture is not the operative explanation in that instance."
 
-What was there before: ____________________________________________________________
+## The Wrenfield E(t) indicator file (invented)
 
-What happened: ____________________________________________________________
+- **What it is:** an encoding rating (1–7) plus a pupil index. Intensity rated at encoding on a 1–7 scale (study convention), recorded before any probe by someone other than the probe coder. The pupil index is recorded during the same response window.
+- **Used with:** Wrenfield clip tasks; 24 clips, played in the same fixed order for every participant.
+- **Done so far:** rating and pupil index taken before the outcome clip and before any probe; probe coders do not see either score; heart-rate change recorded as a generic arousal index.
+- **Not yet done:** no matched neutral control content; ambiguity not matched across high- and low-rated clips; no first-exposure analysis; no check on what participants think the study is about; clip difficulty not rated.
 
-How they relate: ____________________________________________________________
+## The six challenge cards
 
-### Example two — this one is different
+| Card | Challenge |
+|---|---|
+| 1 | *Your indicator is just arousal. Anything that wakes people up would raise it.* |
+| 2 | *It's uncertainty about the clip. Ambiguous clips feel stronger and also keep people thinking.* |
+| 3 | *It's a practised response. By clip 15 people rate everything 5 and say the same thing every time.* |
+| 4 | *Participants rate what they think the lab wants.* |
+| 5 | *The rating comes after the content is formed, so it cannot show intensity governing anything.* |
+| 6 | *It reflects effort. Harder clips make pupils widen and make people think longer.* |
 
-The case: A claim that all five variables were successfully measured.
+## Worked example (card 1)
 
-Is this an example of today's idea?    YES  /  NO
+| Move | Answer |
+|---|---|
+| Rival | Arousal-only |
+| Concede | Both parts could rise with general activation; aroused participants might report more of whatever they hold. |
+| Separating evidence | Matched neutral control content under the same arousal: intensity attached to the target predicts more target than control recurrence on high-indicator trials; arousal-only predicts both rise together. Also: indicator should correlate more with a second intensity indicator than with heart-rate change. **Exists?** No control content yet. |
+| Claim change | Higher indicator scores were followed by more recurrence of the reported content; this may reflect general arousal rather than intensity attached to that content. |
 
-What is missing:
+**Non-example.** *The encoding rating was designed to measure the intensity attached to the expected outcome, and participants were told to rate exactly that.* Which of the three moves does it make? ____________
 
-____________________________________________________________
+## Practice (cards 2 and 3, in your group)
 
-What would have to change for it to count:
+| Move | Card 2 | Card 3 |
+|---|---|---|
+| Rival | | |
+| Concede | | |
+| Separating evidence (exists?) | | |
+| Claim change | | |
 
-____________________________________________________________
+## On your own (cards 4 and 6)
 
-## My own work
+Frame: *"This measure could also be tracking … because …" / "If the challenge were right, we would see …; if the measure tracks intensity, we would see …" / "Until that is checked, the claim is only …"*
 
-**Instructions.** List four things that resisted measurement and what each would require.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Move | Card 4 | Card 6 |
+|---|---|---|
+| Concede | | |
+| Separating evidence (exists?) | | |
+| Claim change | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report cannot access a 100 ms process, so it is worthless" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Naming what resisted is part of the result."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] State the confabulation objection and answer it with prespecification
-- [ ] Write a Sim(t) protocol resistant to all four failure modes
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | College Year 2 | Session 23 | Student Printout
+1. Which rival does this challenge voice? *People just keep answering 'left gate' because they answered it on the last six trials.*
+2. Give the separating evidence for that challenge in one sentence.
+3. Why does "the rating was designed to measure intensity" fail as a defence?

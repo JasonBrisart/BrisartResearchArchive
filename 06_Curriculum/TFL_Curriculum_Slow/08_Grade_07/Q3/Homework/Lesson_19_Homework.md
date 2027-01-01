@@ -1,79 +1,37 @@
-# Lesson 19 Homework — When My Data Disagrees
+# Lesson 19 Homework — Lulu's Hive Deck
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 3**
-**Follows:** Lesson 19 — When My Data Disagrees · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Lulu Okafor keeps bees at the Fernmouth Allotments. Her invented Hive Deck has 12 cards. Every card is prospective; runs were counted with θ = 5 (a classroom convention, not a manuscript value). Long-running means a run of 4 windows or more; short-lived means 3 or fewer.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Scheduled hive-weight checks: accurate / cards | Other hive events: accurate / cards | Row total: accurate / cards |
+|---|---|---|---|
+| Long-running | 4 / 4 | 1 / 1 | 5 / 5 |
+| Short-lived | 1 / 1 | 1 / 6 | 2 / 7 |
 
----
+*Selection note:* only cards written on days when the allotment club's hive scale was working were kept.
 
-## 1. Recall *(1 point)*
+An **alternative explanation** is another explanation that would produce the same result. **Selection** is which episodes got into a record, and why.
 
-Write the sentence Lesson 19 ended on, from memory:
+## Task 1 (2 points)
 
-> "Reporting the awkward case is the job."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Identify and describe one poorly fitting entry without explaining it away.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student describes a poorly fitting case precisely
+Write one honest report sentence about the Hive Deck. Give both row rates (fraction and percent) and keep every card.
 
 ____________________________________________________________
 
 ____________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
+
+Give an alternative explanation for the difference between the rows. Use numbers from the table.
 
 ____________________________________________________________
 
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
 ____________________________________________________________
 
-3. What you would need to know to answer it:
+## Task 3 (1 point)
+
+What does the selection note mean for what the Hive Deck can show?
 
 ____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **Persistence Is Mechanical**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.

@@ -1,214 +1,124 @@
-# Lesson 27 Student Printout — Longer Traces
+# Lesson 27 Printout — Same Content, Different Persistence
+**Grade 6** · Naming The System · **Quarter 4** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bram faced the same striker twice: a practice kick in the warm-up before the final, and the final penalty itself. Same run-up, same memory, same expectation ("the ball will go to my left"). In practice, E(t) was low. In the final, E(t) was high.
 
----
+One thing I expect to be **different** in a trace of the final: ______________________________
 
-## Today's question
+One thing I expect to be the **same**: ______________________________
 
-**Longer Traces: students extend the notated trace to six windows?**
+## Key idea
 
-## What I think before the lesson
+- Core 4.1 (Persistence): when affective support for an active simulation increases "while ambiguity is held constant", the simulation is expected to stay active across more successive windows.
+- Core 2.3: affective intensity "does not contribute representational content". So E(t) can change **how long** Sim(t) stays active, not **what it says**.
+- A **fair pair** differs in E(t) only. If the input differs too, the pair cannot show what E(t) does.
 
-Answer this **before** your teacher explains anything.
+Fair-pair checklist: ☐ Input(t) the same in every window ☐ Minfo(t) the same ☐ Sim(t) content the same wherever it is active ☐ only E(t) differs
 
-My first answer to today's question:
+Conventions (not manuscript values): 200 ms windows; E(t) low / medium / high.
 
-____________________________________________________________
+## Worked example — Bram's two kicks
 
-____________________________________________________________
+The six windows of the striker's run-up, before she plants her standing foot. Belief prior: not given in either account.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Trace P — practice kick.** After two windows Bram "lets the thought go and waits to see the kick".
 
-Why:
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 (0.0–0.2 s) | striker starts her run-up, hips square | she shot left in both her semi-final penalties | the ball will go to my left | run-up starting, hips square, she shot left in both semi-final penalties, ball coming left: weight edging left | low |
+| 2 (0.2–0.4 s) | hips start to open toward his left | not given | the ball will go to my left | hips opening, ball coming left: weight on left foot | low |
+| 3 (0.4–0.6 s) | hips open toward his left | not given | no simulation active (he lets it go) | hips open, waiting to see the kick: balanced | low |
+| 4 (0.6–0.8 s) | head down over the ball | not given | no simulation active | head down, waiting: balanced | low |
+| 5 (0.8–1.0 s) | shoulders turn slightly left | not given | no simulation active | shoulders turning, waiting: balanced | low |
+| 6 (1.0–1.2 s) | last stride before the plant | not given | no simulation active | last stride, waiting: balanced, on toes | low |
 
-____________________________________________________________
+**Trace F — final penalty.** Fold the Sim(t) and F(t) columns under. Predict first: Sim(t) will be active in windows ______ and will say ______________________.
 
-## Words I need today
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 (0.0–0.2 s) | striker starts her run-up, hips square | she shot left in both her semi-final penalties | the ball will go to my left | run-up starting, hips square, she shot left in both semi-final penalties, ball coming left: weight edging left | high |
+| 2 (0.2–0.4 s) | hips start to open toward his left | not given | the ball will go to my left | hips opening, ball coming left: weight on left foot | high |
+| 3 (0.4–0.6 s) | hips open toward his left | not given | the ball will go to my left | hips open, ball coming left: left knee bending | high |
+| 4 (0.6–0.8 s) | head down over the ball | not given | the ball will go to my left | head down, ball coming left: left knee bent | high |
+| 5 (0.8–1.0 s) | shoulders turn slightly left | not given | the ball will go to my left | shoulders turning left, ball coming left: ready to push left | high |
+| 6 (1.0–1.2 s) | last stride before the plant | not given | the ball will go to my left | last stride, ball coming left: set to dive left | high |
 
-**Input(t)** — sensory evidence available in the current window.
+| | Trace P | Trace F |
+|---|---|---|
+| Sim(t) content | the ball will go to my left | the ball will go to my left |
+| Run | windows 1–2 = 2 windows | windows 1–6 = 6 windows (at least) |
+| At 200 ms (classroom convention) | 0.4 s | 1.2 s |
 
-My own example: ____________________________________________________________
+**Not like this** (Rory's Trace F, windows 3–4):
 
-**Minfo(t)** — retrieved memory content active in the window.
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 3 | hips open toward his left | not given | the ball will go into the top-left corner | hips open, top corner coming: get high | high |
+| 4 | head down over the ball | not given | the ball will go into the top-left corner | head down, top corner coming: arms up | high |
 
-My own example: ____________________________________________________________
+Rory: "In the final the pressure made his expectation more extreme." Only E(t) differs from Trace P, and E(t) adds no content (Core 2.3), so "top-left corner" has no source in the trace.
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+## Practice — Ansel's two foggy evenings
 
-My own example: ____________________________________________________________
+> Ansel keeps the lock on the Harbourtown canal. On two foggy evenings he hears, for five windows, a low horn that could be the coal barge or the lighthouse foghorn. In window 1 he remembers that yesterday the barge reached the lock at twenty past six. He expects the barge to reach the lock gate before half past six. On Evening A he feels only a little on edge; on Evening B his unease is moderate.
 
+**Evening A**
 
-## Follow-along notes
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | a low horn note somewhere in the fog | yesterday the barge reached the lock at twenty past six | the barge will reach the lock gate before half past six | horn in the fog, barge came at twenty past six yesterday, barge at the gate before half past: hand on the gate wheel | low |
+| 2 | the horn again, a little louder | not given | the barge will reach the lock gate before half past six | louder horn, barge at the gate before half past: unhook the gate chain | low |
+| 3 | horn, direction unclear | not given | no simulation active | horn from somewhere: coiling ropes | low |
+| 4 | a slap of water: a wash or the tide | not given | no simulation active | slap of water: coiling ropes | low |
+| 5 | horn, same distance | not given | no simulation active | horn at the same distance: coiling ropes | low |
 
-Last lesson ended on this sentence: "The trace is the tool for the next six years."
+**Evening B**
 
-Today's idea, in my teacher's words:
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
+|---|---|---|---|---|---|
+| 1 | a low horn note somewhere in the fog | yesterday the barge reached the lock at twenty past six | the barge will reach the lock gate before half past six | horn in the fog, barge came at twenty past six yesterday, barge at the gate before half past: hand on the gate wheel | medium |
+| 2 | the horn again, a little louder | not given | the barge will reach the lock gate before half past six | louder horn, barge at the gate before half past: unhook the gate chain | medium |
+| 3 | horn, direction unclear | not given | the barge will reach the lock gate before half past six | horn from somewhere, barge at the gate before half past: watching the canal bend | medium |
+| 4 | a slap of water: a wash or the tide | not given | the barge will reach the lock gate before half past six | slap of water, barge at the gate before half past: watching the canal bend | medium |
+| 5 | horn, same distance | not given | no simulation active | horn at the same distance: coiling ropes | medium |
 
-____________________________________________________________
+Fair-pair checklist: ☐ Input(t) ☐ Minfo(t) ☐ Sim(t) content ☐ only E(t) differs
 
-____________________________________________________________
+| | Evening A | Evening B |
+|---|---|---|
+| Run (windows) | | |
+| Length in windows | | |
+| At 200 ms | | |
 
-Today's idea, in my own words:
+## On your own — Jory in the skate-park bowl on two different days
 
-____________________________________________________________
+| | Day A | Day B |
+|---|---|---|
+| The bowl as Jory drops in | dry | a puddle across the bottom after rain |
+| E(t) (all windows) | medium | high |
+| Sim(t) | "my wheels will grip all the way round the turn" | "my back wheels will slide out on the wet patch" |
+| Run | windows 1–6 | windows 1–3 |
 
-____________________________________________________________
+Anya says: "Day B had higher E(t) but a shorter run, so this proves Core 4.1 is wrong."
 
-One thing this idea does **not** cover:
+Use the fair-pair checklist. Reply to Anya in three sentences.
 
-____________________________________________________________
+______________________________________________________________________
 
-## Worked example — we do this together
+______________________________________________________________________
 
-The case: A six-row trace with rows five and six marked faint.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A marked-faint row scored at full credit.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A six-row trace with invented content in the later rows.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A six-row five-column trace with honest marking where it fades.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Two traces of Hal on the ferry are identical except that E(t) is high in one and low in the other. Name one column that may differ in run length and one column whose content must not differ because of E(t).
 
-____________________________________________________________
+   ____________________________________________________________________
 
-2. Give one example of your own.
+2. A second pair differs in E(t) **and** in Input(t). Can it show what E(t) does to persistence? One sentence.
 
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "It gets harder. Marking it is the honest move."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 27 | Student Printout
+   ____________________________________________________________________

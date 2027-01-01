@@ -1,83 +1,76 @@
-# Lesson 27 Student Printout: More Than One Interpretation - Compare
+# Lesson 27 Printout — Can't Decide Yet
 
-**04_Grade_03** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 4** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What else could explain the response?
+## Opening problem
 
-## What I think before the lesson
+| Day | What happened |
+|---|---|
+| Saturday 2, 12:00 | Marisol rang the noon bell. The pigeons flew up. |
+| Saturday 8 (cold and rainy), 12:05 | Marisol rang the noon bell late. The pigeons did not fly up; they stayed under the bakery roof. |
 
-An unanswered invitation could reflect non-delivery, a busy recipient, or a declined invitation. No delivery receipt is supplied.
-My first answer, before explanation: __________________________________
+Why didn't the pigeons fly up on Saturday 8?
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Can't decide yet**: an answer that says the record does not yet show which reason is right, and names the clue that would be needed.
+- **Can't-decide frame (classroom convention, not from SST):** "Can't decide yet. We would need ___."
+- Fill the blank with a telling clue: a day that keeps one reason and takes the other away.
+- **can't tell ?** is a mark on one comparison. **Can't decide yet** is about two reasons. Don't swap them.
+- A reason that sounds sensible is not supported until a clue tells.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Reasons: A — the bell was late. B — the rain.
 
-## Worked example : we do this together
+1. Telling clue on the page? No. Saturday 2 and Saturday 8 differ in *both* things.
+2. Answer: "Can't decide yet. We would need a day with a late bell and no rain, or a day with rain and an on-time bell."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Not acceptable: "It was the rain, because pigeons hate rain." No line shows it, and the bell was late too.
 
-## Guided practice
+## Practice
 
+**Saturday 9 (sunny)**
 
+1. Tobias brought new purple stones for the first time.
+2. He put them on the back row of his table, behind the blue and green ones.
+3. Customers stopped at his table all morning.
+4. By 12:00 nobody had picked up a purple stone.
 
-### Example one
+Reasons: A — purple is a new colour customers don't want. B — the stones were on the back row, hard to reach.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| We know | Is there a telling clue on the page? | We would need |
+|---|---|---|
+| | | |
 
-### Example two : this one is different
+Can't decide yet. We would need __________________________________________.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+**Friday, Kettle Square School gate, 8:20 am**
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+1. Marisol was the crossing helper.
+2. Mrs Oakes was away; Marisol was alone at the gate.
+3. Leaves covered the white waiting line on the path.
+4. Marisol held up her red and white sign.
+5. The young rabbits did not wait at the white line. They waited by the lamp post instead.
 
-### My work is complete when
+Reasons: A — Mrs Oakes was not there. B — the young rabbits could not see the white line.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+____________________________________________________________________
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+____________________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+For each, write the reason that fits better, or "Can't decide yet. We would need ___."
 
-## Carry forward
+1. On a wet morning Tobias sold no blue stones. Reasons: the stones were wet / the blue paint was a new shade. Story line: "At 11:00, when the stones had dried, he sold four blue stones."
 
-“We can now distinguish ____. Next we need to know ____.”
+____________________________________________________________________
 
-## After this lesson, I can
+2. On Wednesday 2 Mr Lark's goodbye bell did not ring at 4:00. Reasons: the bell was on a high shelf / the library clock was new and showed the wrong time. There is no other line.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+____________________________________________________________________

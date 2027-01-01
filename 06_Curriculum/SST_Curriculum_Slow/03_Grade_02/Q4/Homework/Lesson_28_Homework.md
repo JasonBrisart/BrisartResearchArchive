@@ -1,37 +1,29 @@
-# Lesson 28 Homework: A Job for This Game - Transfer
+# Lesson 28 Homework — Dara's Kite
 
-**03_Grade_02** · Quarter 4 · **Points: 5**
+**Grade 2** · Trying Again · **Quarter 4** · **10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*For the adult at home: read each part aloud. The child circles, points or says; you may write what the child says.*
 
-## 1. Recall *(1 point)*
+Dara the dolphin flew her kite on four days.
 
-Recall the distinction from memory: Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Monday | Tuesday | Wednesday | Thursday |
+|---|---|---|---|
+| [kite up high] flew | [kite on the ground] fell down | [kite up high] flew | [kite on the ground] fell down |
 
-## 2. The task *(2 points)*
+Milo the mole says: **"Dara's kite always flies."**
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Class rule: circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 (1 point)
 
-## 3. Explain it *(1 point)*
+Circle the too-big word in Milo's sentence: Dara's kite always flies.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 (2 points)
 
-## 4. Carry forward *(1 point)*
+What does the record show? ______________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 (2 points)
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Say a sentence that tells only what the record showed. ______________________________

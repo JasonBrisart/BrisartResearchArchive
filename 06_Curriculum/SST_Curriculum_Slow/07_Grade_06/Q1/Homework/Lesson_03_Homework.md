@@ -1,37 +1,24 @@
-# Lesson 3 Homework: State the Prediction - Compare
+# Lesson 3 Homework — The Science Fair Notebook
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **20 minutes** · **5 points**
 
-**07_Grade_06** · Quarter 1 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+At the invented Westfield School Science Fair, the judges walk round the tables from 1:00 pm to 2:00 pm. The winners are announced at 2:00 pm. A helper's notebook holds these entries.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Audit four entries (4 points)
 
-## 1. Recall *(1 point)*
+For each: mark it before-record / hindsight version / cannot tell, and give a reason that uses both times (when written; when its outcome was known). Half a point for the mark, half a point for the reason.
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| | Written | Entry | Mark | Reason |
+|---|---|---|---|---|
+| a | 11:30 am | *Team Comet's volcano will win.* | | |
+| b | 2:25 pm | *I expected the robot arm to win.* | | |
+| c | 1:20 pm | *The judges will spend over 5 minutes at the water filter table.* | | |
+| d | (no time) | *The hall will be too hot.* | | |
 
-## 2. The task *(2 points)*
+## Task 2 — A changed card (1 point)
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Leo wrote at 10:00 am: *Our bridge will come 3rd.* At 2:10 pm he crossed out "3rd" and wrote "2nd".
+Which part is the before-record, and what is the changed card? Explain using the times.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________

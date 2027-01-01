@@ -1,228 +1,77 @@
-# Lesson 19 Student Printout — The Capstone Falsification Condition
+# Lesson 19 Printout — The Prediction Table
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Team Wren's draft prediction:
 
----
+> ‘TFL predicts longer runs at 10 tokens. Arousal-only predicts longer runs at 10 tokens. Uncertainty-only predicts longer runs in heavy fog. So if we find longer runs at 10 tokens, TFL wins.’
 
-## Today's question
+What is wrong with the last sentence? Use the Exploratory 3.7 phrase that fits arousal-only.
 
-**The Capstone Falsification Condition: students write the condition their capstone could trigger?**
+## The Watchtower task (Team Wren; invented)
 
-## What I think before the lesson
+- 40 coded participants, V01–V40, 10 in each of four groups: stake **1 or 10 tokens** per correct prediction × fog on the tower **light or heavy**.
+- A 10-round warm-up with the same tower lamp; then a first prediction and **12 windows** (C2: one round is one window).
+- Every window, two predictions: the colour the **tower lamp** will show next (red or white; the **target**, which carries the stake) and the colour the **side lamp** on the near shore will show next (amber or blue; seen clearly by everyone; never the target; worth nothing).
+- Records: target run (C3, course tool: count the immediately following windows with the identical prediction, stopping at the first different one; 0–12), side-lamp run (C3 applied to side-lamp predictions), intensity trace (C4: invented 0–10 index; classroom convention).
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- **Prediction table:** A table giving, for each cell of a design, the pattern TFL predicts and the pattern each named rival predicts.
+- **Discriminating condition** (recalled from Grade 11): "a set of circumstances under which two accounts predict different results; a design must include it to tell them apart". In a prediction table: the rows where TFL's entry differs from the rival's.
 
-____________________________________________________________
+**Rule cards** (Grade 11 Convention 8; classroom statements, not manuscript rules)
 
-____________________________________________________________
+| Card | Target prediction recurs next window if … | Side item |
+|---|---|---|
+| TFL | E ≥ 4 | never recurs because of E |
+| uncertainty-only | ambiguity ≥ 5; E plays no role | never recurs |
+| arousal-only | E ≥ 4 (and if E < 4, it does not) | recurs whenever the target does: both recur if E ≥ 4, neither if E < 4 |
+| habit-based | the target has been written in 3 or more earlier rounds; E and ambiguity play no role | never recurs |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Watchtower mapping** (classroom convention, not a manuscript value): 1 token → E = 2; 10 tokens → E = 7; light fog → ambiguity 2; heavy fog → ambiguity 8.
 
-Why:
+From cards to groups: "recurs" in every window → long runs; "does not recur" → short runs; a factor with no role on a card → no difference across that factor.
 
-____________________________________________________________
+Core 4.1, after its three bullets: "The model is intended to be read in a way that keeps content-specific recurrence distinct from generic autonomic activation. Its interpretive value therefore depends on whether recurrence and bias remain tied to the simulation itself rather than collapsing into a purely physiological account."
 
-## Words I need today
+## Worked example: TFL against uncertainty-only
 
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Not testing the framework. One claim and the rival it is hardest to separate from."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A condition with the triggering observations written out.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A condition revised after the pathway failed.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A condition asserted to be checkable with no pathway.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write the condition and demonstrate a producible result that triggers it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Cell | E, ambiguity | TFL card | Uncertainty-only card |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Light fog, 1 token | 2, 2 | short | short |
+| Light fog, 10 tokens | 7, 2 | long | short |
+| Heavy fog, 1 token | 2, 8 | short | long |
+| Heavy fog, 10 tokens | 7, 8 | long | long |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Discriminating conditions: the stakes contrast within light fog; the stakes contrast within heavy fog (both rest on the Core's sentence); the fog contrast at 1 token (rests on the TFL card only).
 
-____________________________________________________________
+Not discriminating: heavy fog with 10 tokens against light fog with 1 token. Both cards predict long against short.
 
-____________________________________________________________
+## Practice: the prediction table
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+Criteria: each entry comes from running the card on the cell's E and ambiguity; a discriminating condition is a row where two columns differ; it counts only if the design records that row.
 
-____________________________________________________________
+| Cell or comparison | TFL card | Uncertainty-only card | Arousal-only card | Habit-based card |
+|---|---|---|---|---|
+| Light fog, 1 token: target runs | short | short | | |
+| Light fog, 10 tokens: target runs | long | short | | |
+| Heavy fog, 1 token: target runs | short | long | | |
+| Heavy fog, 10 tokens: target runs | long | long | | |
+| Side-lamp runs, 10 tokens against 1 token | | | | |
 
-### My work is complete when
+Discriminating condition, TFL against arousal-only:
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Fill the habit-based column. Wren's warm-up uses the same red and white tower lamp for 10 rounds, and nothing records what each participant predicted during it. What can the habit-based card predict for each cell?
+2. Add one design feature that lets the habit-based card make a definite prediction for every cell. Rewrite the habit-based column for your redesigned task and name the discriminating condition between TFL and habit-based.
+3. Mark every entry in the TFL column that the Core 4.1 persistence bullet itself states. For each other TFL entry, say where it comes from.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A condition that cannot fire under your own analysis is decorative."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 19 | Student Printout
+1. In a design that crosses the stake with ambiguity, which comparison separates TFL from uncertainty-only, and does the Core 4.1 persistence bullet itself speak to it?
+2. What must a design record to separate TFL from arousal-only, and what does the arousal-only card predict for it?

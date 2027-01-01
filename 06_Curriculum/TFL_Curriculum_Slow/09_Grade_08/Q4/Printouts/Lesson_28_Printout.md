@@ -1,214 +1,94 @@
-# Lesson 28 Student Printout — Defending A Rejection
+# Lesson 28 Printout — Borderline Cases
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Larkfield Halt fare rule: *Child fare: a passenger under 12 on the day of travel.*
 
----
+Who pays the child fare? Circle each one that does.
 
-## Today's question
+(a) a 9-year-old · (b) a passenger who turned 12 yesterday · (c) a passenger who turns 12 tomorrow · (d) a tall 11-year-old whom the guard thinks ‘looks about 14’
 
-**Defending A Rejection: students defend a scope rejection against a challenge?**
+Which cases needed arguing, and what settled them? ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **borderline case** — A case where one part of the scope rule is in doubt, so the decision must be argued from the rule.
 
-My first answer to today's question:
+> **Scope rule** (classroom convention, not a manuscript value). A case is inside TFL's reach only if: S1 — one system's specific, identifiable simulation can be stated; S2 — the Core 3.4 conditions hold (predictive content distinguishable, affective intensity can plausibly govern persistence, contradiction can meaningfully alter the loop); S3 — the question asked is not one Core 5.4 says TFL does not on its own answer. How long ago something happened does not by itself decide scope.
+>
+> A failed S1 or S2 → *reach limited (Core 3.4)*; a failed S3 → *scope limit (Core 5.4)*.
 
-____________________________________________________________
+**Every time:** check S1, S2, S3 in order and name every part that fails. If S1 fails, write *S2: cannot be checked* (there is no single stated simulation to check it on), and still check S3. If parts of both kinds fail, give both labels. The rule is used only on invented cases; for a real person we stop (person rule).
 
-____________________________________________________________
+**Where the parts come from**
+- S1: Core 3.4, Simulation coding row: "The active simulation must remain identifiable so later cycles can be compared against it."
+- S2: Core 3.4: "TFL applies only where predictive content remains distinguishable, affective intensity can plausibly govern persistence, and contradiction can meaningfully alter the course of the loop." Named ways these "fall away": "chaotic input, absent simulation content, or extreme physiological disruption".
+- S3: Core 5.4's list (Lesson 26), for example "long-term memory consolidation", "identity formation", "developmental trajectories", "collective cognition", "does not specify exact neural circuits".
+- Time: Core 3.2: "Delayed reentry refers to the reappearance of a previously identified simulation after an interval in which it was not active." It sets no longest interval. Reentry "is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+**Fully worked.** Three weeks after the first frost night, on a still evening, Elif Sander smells woodsmoke drifting from the cottages; the account says woodsmoke was in the air on the first frost night too. She again expects: ‘frost will form on the low rows before dawn’. She had not expected frost on any evening in between. **Question asked:** Why did the frost simulation come back when she smelled the woodsmoke?
 
-____________________________________________________________
+| Part | Decision | Reason |
+|---|---|---|
+| S1 | met | One system (Elif); a specific simulation a later window could be checked against. |
+| S2 | met | Distinguishable content; E(t) could govern whether it carries on; the morning could contradict it. |
+| S3 | met | Why it came back is Core 3.2's delayed-reentry question, not a Core 5.4 question. |
+| In doubt | time | Three weeks feels long, but time alone does not decide scope; Core 3.2 sets no longest interval. The woodsmoke is cue overlap. |
+| **Decision** | **inside** | |
 
-## Words I need today
+Same case, different question: *How was the frost simulation stored in memory for three weeks?* → S3 fails, "long-term memory consolidation" → **scope limit (Core 5.4)**.
 
-**revision** — a simulation being modified after contradiction.
+**Not a reason:** ‘Outside — she isn't real.’ In the invented novel *The Salt Road*, the innkeeper Clemency expects ‘the carrier's letter will come on Friday’. The person rule is about real people; every case here is invented. S1, S2, S3 are all met → **inside**.
 
-My own example: ____________________________________________________________
+**Partly completed.** In the Clock Tower square before the summer concert, the Larkfield Choir stands silent, every singer watching the conductor's raised hands. The concert programme says: ‘The choir expected the downbeat to come after the long breath.’ **Question asked:** Did the choir's expectation persist through the long pause?
 
-**suppression** — a simulation being pushed aside rather than deleted.
+| Part | Decision | Reason |
+|---|---|---|
+| S1 | fails | No single system's simulation is stated: the programme gives the choir's. |
+| S2 | ______ | ______ |
+| S3 | ______ | Core 5.4: "______" |
+| In doubt | ______ | ______ |
+| **Decision** | ______ | |
 
-My own example: ____________________________________________________________
+## Practice
 
-**recurrence** — previously identified content reappearing after absence.
+Decision frame:
 
-My own example: ____________________________________________________________
+> S1: met / fails, because ______.
+> S2: met / fails / cannot be checked, because ______.
+> S3: met / fails, because ______ (Core 5.4: "______").
+> In doubt: ______; the rule says ______.
+> Decision: ______ (label).
 
+**Case 3.** At the robotics club Tobi Fenwick watches a test run and says only: ‘something's off with the robot’. Nothing else he says or does in the account gives a specific expectation. **Question asked:** Did Tobi's simulation persist through the run?
 
-## Follow-along notes
+______________________________________________________________________
 
-Last lesson ended on this sentence: "Borderline cases are decided by identifiability, not the clock."
+______________________________________________________________________
 
-Today's idea, in my teacher's words:
+## On your own
 
-____________________________________________________________
+Use the frame for each case.
 
-____________________________________________________________
+**Case 4.** At 14:59 Hester Vale expects: ‘the 3 o'clock chime will stick on the second stroke’. As the hammer lifts, the tower's fire alarm goes off: bells ring on every floor, strobe lights flash, a recorded voice repeats ‘Leave the building now’ and the library below empties with shouts — window after window, all at once. **Question asked:** Was Hester's chime simulation kept, revised or let go?
 
-Today's idea, in my own words:
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+**Case 6.** Quinn Abara has worked at Larkfield Halt for years, often waiting for a late 07:52. A visitor asks: **How has all that waiting shaped Quinn's personality over the years?**
 
-One thing this idea does **not** cover:
+______________________________________________________________________
 
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A defence engaging with the specific boundary challenged.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A defence conceding that a case is genuinely borderline.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A defence repeating the original rejection.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student defends one rejection against two written challenges.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A rejection you cannot defend is just an opinion."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 28 | Student Printout
+1. Quinn says only: ‘something's not right this morning’. Question: did her simulation persist? Which part fails, and what is the label? ______________________
+2. Question: ‘Which brain area held Tobi's blue-marker simulation?’ Which part fails, and what is the label? ______________________
+3. True or false, with a reason: ‘A simulation that comes back after a year is outside TFL because a year is too long.’ ______________________

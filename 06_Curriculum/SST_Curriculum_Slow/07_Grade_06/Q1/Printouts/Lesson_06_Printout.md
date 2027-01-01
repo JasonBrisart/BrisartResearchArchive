@@ -1,83 +1,80 @@
-# Lesson 6 Student Printout: Record What Happened - Repair
+# Lesson 6 Printout — What SST Calls a Simulation
+**Grade 6** · Expectations Meet Feedback · **Quarter 1** · **45 minutes**
 
-**07_Grade_06** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What information is actually available?
+- Ines: *Ms Okafor will look pleased when I hit my mark.*
+- Nell: *The curtain rope will stick.*
 
-## What I think before the lesson
+Both are expectations. What is different about what they are **about**? ____________________________________________
 
-The organizer says, “Thanks; we will discuss it tomorrow.” This supports acknowledgment and deferred discussion, not adoption or enthusiasm.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+**Simulation Synchronization Theory (SST)** is a manuscript published by the Brisart Research Archive in June 2025. It proposes an idea about expectations and the responses people get. Its exact words:
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+> people "internally generate simulations—predictions about how others will perceive, react to, or emotionally respond to their actions" (SST 2.0)
 
-## Follow-along notes
+> "The individual generates a forward-facing simulation of expected emotional outcomes based on context." (SST 2.1)
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **simulation (SST)** is SST's word for a forward-looking expectation of how others will respond emotionally.
 
-## Worked example : we do this together
+Sort in two steps:
+1. Is it an expectation (Lesson 1)? If not, stop.
+2. Is it about how **others** will respond to **the character's own action**?
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Pass both → the kind of expectation SST calls a simulation. In our records we still write *expected*.
 
-## Guided practice
+## Worked example
 
+**Fully worked.** Ines: *Ms Okafor will look pleased when I hit my mark.*
+Step 1: yes, "will look pleased". Step 2: yes — Ms Okafor (another person) · "look pleased" (a response) · "when I hit my mark" (Ines's action). → **others' responses**.
 
+**Not this:** Nell: *The curtain rope will stick.* Step 1: yes. Step 2: no — a rope. → **things or events**.
+**Not this either:** Oskar: *I hope nobody notices if I forget a line.* About other people, but step 1 fails: a hope.
 
-### Example one
+**Partly completed.** Kofi: *The front row will groan at the pun.*
+Step 1: ______ Step 2: who responds? ______ to whose action? ______ → ______
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+| Card | Text | Step 1: expectation? | Step 2: others' response to the character's action? | Result and deciding words |
+|---|---|---|---|---|
+| 1 | Nell: *We'll sell about 30 of the 40 tickets.* | | | |
+| 4 | Dev: *The new spotlight bulb will last all three shows.* | | | |
+| 6 | Kofi: *I really want the front row to laugh at my pun, but I think they'll just groan.* | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Starter: Step 2: this card is / is not about how ______ will respond to ______'s action, because ______.
 
-## My own work
+## On your own
 
-For “Your suggestion is on the agenda,” write one observation, two interpretations, and one unanswered question. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Text | Result (others' responses / things or events / not an expectation) | Deciding words |
+|---|---|---|---|
+| 2 | Oskar: *I hope nobody notices if I forget a line.* | | |
+| 3 | Bea: *I wish the poster were bigger.* | | |
+| 5 | Ines: *Opening night will be fun.* | | |
+| 7 | Ms Okafor: *The set was painted last Saturday.* | | |
+| 8 | Bea: *If only we had a real fog machine.* | | |
+| 10 | Nell: *The curtain rope will stick.* | | |
+| 11 | Ines: *Ms Okafor will look pleased when I hit my mark.* | | |
+| 12 | Dev: *The fuse will hold.* | | |
+| A | Oskar: *When I take my bow on Saturday, the children in the front rows will wave.* | | |
+| B | Dev: *The smoke machine will set off the hall's fire alarm.* | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Sort with the two steps and give the deciding words.
 
-## Carry forward
+1. Nell: *The fog will drift into the front row during the storm.* ______
+2. Kofi: *The crew will clap when I finally get the cartwheel right.* ______
+3. Bea: *I hope the audience likes my programme cover.* ______
 
-“We can now distinguish ____. Next we need to know ____.”
+---
 
-## After this lesson, I can
+## New cards to cut out
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| | |
+|---|---|
+| **9** Kofi: *The front row will groan at the pun.* | **10** Nell: *The curtain rope will stick.* |
+| **11** Ines: *Ms Okafor will look pleased when I hit my mark.* | **12** Dev: *The fuse will hold.* |

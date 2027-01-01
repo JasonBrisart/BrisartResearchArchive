@@ -1,37 +1,33 @@
-# Lesson 31 Homework: A Careful Story Ending - Integrate
+# Lesson 31 Homework — Hazel's Seed Tubes
 
-**02_Grade_01** · Quarter 4 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 4** · **About 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the family adult: read everything aloud. Your child circles or says; you may write down what your child says. The story is about an invented hamster. This mixes checks from the whole year.
 
-## 1. Recall *(1 point)*
+[Picture: Hazel the Hamster beside two cardboard tubes, one red and one blue; a small bowl on the floor]
 
-Recall the distinction from memory: Ask: What matched? What do we still not know? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (2 points)
 
-## 2. The task *(2 points)*
+Adult reads: "Hazel drops a seed in the top. Before each roll, she guesses which tube it will come out of."
+Child circles one mark for each roll.
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+| Roll | Hazel's guess | What happened | Mark |
+|---|---|---|---|
+| 1 | red tube | The seed rolls out of the red tube. | match · not a match · can't tell yet |
+| 2 | blue tube | The seed gets stuck inside and never comes out. | match · not a match · can't tell yet |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 (2 points)
 
-## 3. Explain it *(1 point)*
+Adult reads: "Hazel's card says: 'The seed will roll out fast and land in my bowl.' The seed rolls out fast and lands on the floor."
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+- a. Child circles: match · not a match
+- b. Which part did not happen? Child circles: [roll out fast] · [land in my bowl]
 
-## 4. Carry forward *(1 point)*
+## Task 3 (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Adult reads: "In the Wheel game, Hazel is the driver. Then the game ends." Which sentence is right now? Child circles one.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+- A. "Hazel is the driver."
+- B. "Hazel was the driver in the Wheel game."

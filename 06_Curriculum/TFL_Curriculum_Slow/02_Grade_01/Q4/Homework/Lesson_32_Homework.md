@@ -1,79 +1,19 @@
-# Lesson 32 Homework — Final Assessment
+# Lesson 32 Homework — Freya's Summer Picnic
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
-**Follows:** Lesson 32 — Final Assessment · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **10 minutes** · optional, not scored
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: this is an optional read-aloud for the summer. It is not scored and nothing comes back to school. Read the story, then use the talk prompts if the child wants to. Suggested answers are below each prompt.
 
-Name: ______________________   Date set: ________   Due: ________
+## The story
 
----
+"Freya the fox packed a picnic for Bramble Hill: two jam sandwiches and a bottle of apple juice. Olive the otter said, 'The ants always come to the top of the hill.' Freya put the basket down and looked at the grass. No ants. 'They'll come when we open the jam,' thought Freya. She opened the jam sandwiches. Still no ants! Freya blinked and looked under the blanket. Then a ladybird landed on the bottle. The next week, Freya packed the picnic again and said, 'Last time no ants came, so maybe we can open the jam straight away.'"
 
-## 1. Recall *(1 point)*
+## Talk prompts
 
-Write the sentence Lesson 32 ended on, from memory:
-
-> "Next year: comparing two of these side by side."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-The final: a complete trace, the break test, the sticking question, and a second cycle.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** all four outcomes are demonstrated
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last lesson of the year, so this prepares you for the final rather than for a new lesson.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| 1. "What did Freya expect when she opened the jam?" | Says. |
+| 2. "Was Freya surprised? How can you tell?" | Says. |
+| 3. "The next week, what did Freya remember? Where did it come from?" | Says. |
 
-You may revise and resubmit this once.
+Suggested answers: (1) That the ants would come. (2) Yes: she blinked and looked under the blanket. (3) That last time no ants came; it came from what she found out the week before.

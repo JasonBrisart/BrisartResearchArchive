@@ -1,214 +1,85 @@
-# Lesson 29 Student Printout — Explaining The Distinction
+# Lesson 29 Printout — Explaining The Distinction
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 4** · **45 minutes**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Saskia is new to the class. This is her first explanation of the year's idea:
 
----
+> *(1) A higher threshold keeps simulations going longer. (2) E(t) shows how sure someone is. (3) Simulations that last are the correct ones. (4) You can test this by timing your own thoughts with an app.*
 
-## Today's question
+Underline every part that is wrong. How many errors are there? ______
 
-**Explaining The Distinction: students explain persistence versus accuracy to somebody else?**
+## Key idea
 
-## What I think before the lesson
+A correction has four parts: what the sentence says · what the source or rule says instead, with its section · the corrected sentence · a check that the corrected sentence has not made a new error.
 
-Answer this **before** your teacher explains anything.
+**Frame:** *Saskia says ___. But ___ (section or lesson rule). So the sentence should read: ___. Check: does my sentence say anything the source does not?*
 
-My first answer to today's question:
+Source sentences you may need:
+- Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle."
+- Core 2.1: E(t) is "the felt intensity attached to the current cycle".
+- Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
+- Core 5.2: introspective report "cannot bear the full interpretive weight of the model on its own".
+- Core 5.4: TFL is "a local mechanistic framework describing short-timescale recursive integration".
 
-____________________________________________________________
+Conventions:
+- The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
+- With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). (classroom convention, not a manuscript value)
 
-____________________________________________________________
+## Felix's record
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Felix Moreau (Junior Chess Club). Sim(t): *my opponent will offer a draw before move 30.* E(1) = 9, fading rate 1, no reinforcement, θ = 5.
 
-Why:
+| Window | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| E(t) | 9 | 8 | 7 | 6 | 5 | 4 |
+| Carried into next window? | yes | yes | yes | yes | yes | no |
 
-____________________________________________________________
+Run: 6 windows. Outcome record: no draw was offered; the game ended on move 41. Accuracy: inaccurate.
 
-## Words I need today
+## Worked example — sentence 1
 
-**theta_persistence** — the persistence threshold required for carry-over.
+- *Saskia says* raising the threshold makes runs longer.
+- *But* Core 2.5 names "A persistence threshold"; a simulation is carried only when E(t) is at or above θ. Felix's E(t): at θ = 5, windows 1–5 carry → run 6; at θ = 7, windows 1–3 carry → run 4.
+- *So the sentence should read:* A higher threshold makes a simulation stop sooner or at the same time, never later, because E(t) has to reach the threshold for the simulation to carry into the next window. The Core names a threshold but gives it no number; the numbers we use are classroom conventions.
+- *Check:* no number is given as the Core's; nothing is said about what sets the threshold.
 
-My own example: ____________________________________________________________
+**Not a good correction:** *A higher threshold keeps simulations going shorter, because E(t) falls faster when the threshold is higher.* (The threshold does not change how fast E(t) falls — the fading rate does. A new error.)
 
-**accuracy** — whether Sim(t) matched what actually happened.
+## Worked example — partly completed: sentence 2
 
-My own example: ____________________________________________________________
+*Saskia says* E(t) shows how sure someone is. *But* Core 2.1 describes E(t) as "______________________" and confidence is ______________________. *So the sentence should read:* ______________________.
 
-**decay** — a simulation weakening and not carrying forward.
+## Practice — sentences 3 and 4
 
-My own example: ____________________________________________________________
+**Sentence 3.** *Saskia says* ______. *But* ______. *So the sentence should read:* ______. *Check:* ______.
 
+**Sentence 4.** *Saskia says* ______. *But* ______. *So the sentence should read:* ______. *Check:* ______.
 
-## Follow-along notes
+## On your own — an explanation for a Grade 5 reader
 
-Last lesson ended on this sentence: "That one is still open. You are allowed to know that."
+Write at most 120 words. Tick each line when your explanation does it.
 
-Today's idea, in my teacher's words:
+| # | My explanation… | ✓ |
+|---|---|---|
+| 1 | says in plain words what keeps a simulation going (how intense the moment feels, E(t)) | |
+| 2 | says in plain words what makes it right (what actually happens) | |
+| 3 | uses Felix's draw-offer record as the example | |
+| 4 | gives a non-example: a sentence that sounds right but is wrong, and says why | |
+| 5 | says nothing about real people's minds and uses no number as if the Core gave it | |
 
-____________________________________________________________
+________________________________________________
 
-____________________________________________________________
+________________________________________________
 
-Today's idea, in my own words:
+________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An explanation stating both halves clearly.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A listener asking whether that means feelings are unreliable.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An explanation reducing to emotions make things memorable.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Explain to a buddy or adult; record the hardest question.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Word count: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "If I felt strongly about it, I was probably right" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "If they got it, you have it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the persistence condition and define every term in it
-- [ ] State that raising the threshold decreases persistence, with reasoning
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 7 | Lesson 29 | Student Printout
+Correct each sentence and give the section or lesson rule.
+1. *E(t) decides what Felix expects his opponent to do.*
+2. *Felix's run of 6 windows lasted 6 seconds.*

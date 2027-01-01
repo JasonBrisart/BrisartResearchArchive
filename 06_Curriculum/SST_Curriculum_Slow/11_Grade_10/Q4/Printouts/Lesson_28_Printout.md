@@ -1,83 +1,80 @@
-# Lesson 28 Student Printout: Persistence Despite Contradiction - Transfer
+# Lesson 28 Printout — Two Coders, Two Answers
+**Grade 10** · Affective Weight and Persistence · **Quarter 4** · **50 minutes**
 
-**11_Grade_10** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-What if feedback does not produce revision?
+**Table E — six Tavi rehearsal events (invented).** Coder X coded intensity from the delivery notes without seeing ΔS.
 
-## What I think before the lesson
+| Event | ε | ΔS | Ratio ΔS ÷ ε | Coder X | Coder Y (revealed later) | Same? |
+|---|---|---|---|---|---|---|
+| 1 | 4 | 2.4 | | H | | |
+| 2 | −2 | −0.4 | | L | | |
+| 3 | 5 | 3.0 | | H | | |
+| 4 | 3 | 0.6 | | L | | |
+| 5 | −4 | −2.4 | | H | | |
+| 6 | 2 | 0.4 | | L | | |
 
-Ari expects rejection, receives acceptance, and retains the rejection expectation. Credibility is not measured.
-My first answer, before explanation: __________________________________
+Coder X: α_H = ______ α_L = ______ Contrast α_H − α_L = ______
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **Inter-rater agreement:** the share of items on which two coders give the same code.
+- α_H = mean ratio of the rounds a coder marked H; α_L = mean ratio of the rounds marked L (classroom convention, not a manuscript value).
+- SST 5.3: SST "does not predict the valence or intensity of emotional responses in a universal way". Intensity codes are declared choices.
+- SST 5.2: "Identity simulations unfold rapidly, often below conscious awareness."
+- What matters is not only how often coders agree, but whether their disagreements change the estimate.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Coder Y coded H on events 1, 3 and 4.
 
-## Worked example : we do this together
+| | Agreement | α_H | α_L | Contrast |
+|---|---|---|---|---|
+| Coder X | 4 of 6 ≈ 0.667 (differ on 4 and 5) | 0.6 | 0.2 | 0.4 |
+| Coder Y | | 1.4 ÷ 3 ≈ 0.467 | 1.0 ÷ 3 ≈ 0.333 | ≈ 0.133 |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Same record, two coders: the contrast drops to a third.
 
-## Guided practice
+**Not a good argument:** *They agreed on 4 of 6, a majority, so we use Coder X.* Agreement does not say which coder is right, and picking the coder whose result is stronger is choosing by the outcome.
 
+## Practice
 
+**Table F — five more Tavi events (invented).**
 
-### Example one
+| Event | ε | ΔS | Ratio | M | N | Same? |
+|---|---|---|---|---|---|---|
+| 1 | −3 | −1.8 | 0.6 | H | H | |
+| 2 | 4 | 0.8 | 0.2 | L | L | |
+| 3 | 2 | 1.2 | 0.6 | H | L | |
+| 4 | −5 | −1.0 | 0.2 | L | L | |
+| 5 | 1 | 0.6 | 0.6 | H | H | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Agreement: ______
 
-### Example two : this one is different
+Frame: *Coder __ gives α_H = (__ + __ …) ÷ __ = __ and α_L = (__ + __ …) ÷ __ = __.*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+**Table G — six Tavi events from a later week (invented).**
 
-Write one revision hypothesis and one persistence hypothesis, with a separately measured moderator. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Event | ε | ΔS | Ratio | P | Q |
+|---|---|---|---|---|---|
+| 1 | 2 | 0.8 | | L | L |
+| 2 | −6 | −1.8 | | L | H |
+| 3 | 3 | 1.5 | | H | H |
+| 4 | −1 | −0.3 | | L | L |
+| 5 | 4 | 2.0 | | H | H |
+| 6 | −2 | −0.8 | | H | L |
 
-### My work is complete when
+(a) Ratios. (b) Agreement. (c) α_H and α_L for P and for Q. (d) Two sentences: what can this record say about SST 3.2?
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+______________________________________________________________
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Two coders code four events: H, L, L, H and H, L, H, H. Agreement: ______
+2. Why can a modest disagreement change a weighting result a lot? ______________________________________________

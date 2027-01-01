@@ -1,79 +1,33 @@
-# Lesson 6 Homework — Intensity At The Time
+# Lesson 6 Homework — A Fair Comparison
+**Grade 7** · Persistence Is Not Accuracy · **Quarter 1** · **20 minutes** · **5 points**
 
-**Grade 7** · Persistence Is Not Accuracy · **Quarter 1**
-**Follows:** Lesson 6 — Intensity At The Time · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> *Dov Brenner drives the Fernmouth library van along Fern Road twice in one week. Both times, as he nears the bridge, his `Sim(t)` is "the bridge on Fern Road will be closed for repairs".*
+> *Trip 1: E(1) = 9, fading rate 3. A "Road works" sign stood near the bridge, but it was hidden behind a parked lorry, so Dov could not read it.*
+> *Trip 2: E(1) = 6, fading rate 3. The "Road works" sign was clearly visible.*
 
-Name: ______________________   Date set: ________   Due: ________
+Rules (classroom conventions, not manuscript values): θ = 5; carried into the next window when E(t) is at or above θ; with no reinforcement, E(t) falls by the fading rate each window.
 
----
+## Task 1 — The two runs (1 point)
 
-## 1. Recall *(1 point)*
+| Trip | E(t) while active | Run |
+|---|---|---|
+| 1 | | |
+| 2 | | |
 
-Write the sentence Lesson 6 ended on, from memory:
+## Task 2 — Is it fair? (2 points)
 
-> "Rated afterwards, it is contaminated by knowing the outcome."
+A library volunteer says: *Trip 1 lasted longer because E(1) was higher.* Is this a fair comparison? Name every difference between the trips besides E(1).
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+______________________________________________________________________
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 — Redesign it (2 points)
 
-## 2. The task *(2 points)*
+Describe two trips that would make a fair comparison of E(1). Then copy the phrase from Core 4.1's Persistence bullet that says what the Core holds constant.
 
-Add four entries with intensity rated at writing and timestamped.
+______________________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has four timestamped, contemporaneously rated entries
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **What Makes A Good Entry**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

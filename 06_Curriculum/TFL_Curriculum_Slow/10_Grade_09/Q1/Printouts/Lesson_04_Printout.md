@@ -1,214 +1,84 @@
-# Lesson 4 Student Printout — Weight Cases In Depth
+# Lesson 4 Printout — Which Term Dominates
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Weights (0.6, 0.2, 0.2) (classroom convention, not a manuscript value). Which input will `F(t)` mostly reflect? My guess: ____________
 
-## Today's question
+Now the values: Tamsin's cycle `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 6.
 
-**Weight Cases In Depth: students reason about extreme and balanced weight configurations?**
+0.6 × 2 = ______   0.2 × 8 = ______   0.2 × 6 = ______   `F(t)` = ______
 
-## What I think before the lesson
+Which product is largest? ______________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- **contribution**: in the classroom model, weight × value for one integration input in one cycle.
+- **dominant contribution**: the largest contribution in a cycle. (If two tie for largest, write "tied".)
 
-____________________________________________________________
+Compare the **contributions**, not the weights. Weights are fixed for a run; values change every cycle.
 
-____________________________________________________________
+Weights are classroom numbers in a calculation. They do not describe anyone's character.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+Same inputs (2, 8, 6); four weight sets (classroom conventions, not manuscript values).
 
-____________________________________________________________
+| Set | Weights (w1, w2, w3) | `Input(t)` contribution | `Minfo(t)` contribution | `Sim(t)` contribution | `F(t)` | Largest weight | Dominant contribution |
+|---|---|---|---|---|---|---|---|
+| A | (0.5, 0.3, 0.2) | 1.0 | 2.4 | 1.2 | 4.6 | w1 | `Minfo(t)` |
+| B | (0.2, 0.3, 0.5) | 0.4 | 2.4 | 3.0 | 5.8 | w3 | `Sim(t)` |
+| C | (0.2, 0.6, 0.2) | 0.4 | 4.8 | 1.2 | 6.4 | w2 | `Minfo(t)` |
+| D | (0.6, 0.2, 0.2) | 1.2 | 1.6 | 1.2 | 4.0 | w1 | `Minfo(t)` |
 
-## Words I need today
+**Extreme weights (thought experiments)**
 
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
+| Weights | `F(t)` for (2, 8, 6) | What the current state ignores |
+|---|---|---|
+| (1, 0, 0) | 2 | memory and expectation |
+| (0, 0, 1) | 6 | evidence and memory |
 
-My own example: ____________________________________________________________
+**Non-example:** *"Under weights B, Tamsin is a dreamy kind of person."* Weights B are a chosen convention. Accurate version: *"Under classroom weights B, the `Sim(t)` contribution (3.0) is the dominant contribution in this cycle."*
 
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
+## Practice (with the class)
 
-My own example: ____________________________________________________________
+Harbour Town ticket office. `Input(t)` = 8 (the board shows "BOARDING"), `Minfo(t)` = 6, `Sim(t)` = 2. Weights (0.3, 0.3, 0.4). Shade the largest number in the **contribution** column.
 
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "These are parameters of a model, not quantities anybody has."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A zero-w1 system failing to update on new input.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A zero-w3 system failing to anticipate anything.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Dismissing a zero-weight case as unrealistic and not analysing it.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four extreme cases analysed, with what each would fail at.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Input | Value | Weight | Contribution |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| `Input(t)` | 8 | 0.3 | |
+| `Minfo(t)` | 6 | 0.3 | |
+| `Sim(t)` | 2 | 0.4 | |
+| `F(t)` | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+*The largest weight is ___ (on ___), but the dominant contribution is ___ (___), because ___________________.*
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+Platform 2. Odile (invented) hears an announcement too muffled to make out. `Input(t)` = 1, `Minfo(t)` = 3, `Sim(t)` = 9. Weights (0.5, 0.3, 0.2).
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+(a)
 
-____________________________________________________________
+| Input | Value | Weight | Contribution |
+|---|---|---|---|
+| `Input(t)` | 1 | 0.5 | |
+| `Minfo(t)` | 3 | 0.3 | |
+| `Sim(t)` | 9 | 0.2 | |
+| `F(t)` | | | |
 
-### My work is complete when
+(b) Dominant contribution: ______________
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+(c) Why is "w1 is biggest, so the announcement dominates" wrong? ____________________________________
 
-## Compare with a partner
+(d) Give a valid weight set (each at least 0, sum 1) for which `Input(t)` would dominate in this cycle. Show the check.
 
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Extremes tell you what each term is doing."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 4 | Student Printout
+1. Weights (0.2, 0.2, 0.6), values `Input(t)` = 9, `Minfo(t)` = 5, `Sim(t)` = 2. Contributions: ______ ______ ______  `F(t)` = ______
+2. Dominant contribution: ________ Is it on the largest weight? ________
+3. Define *contribution* in one line. ________________________________________

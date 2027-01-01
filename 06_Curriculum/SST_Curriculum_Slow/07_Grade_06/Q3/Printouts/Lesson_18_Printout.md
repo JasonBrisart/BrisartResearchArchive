@@ -1,83 +1,69 @@
-# Lesson 18 Student Printout: Affective Role Simulation - Explain
+# Lesson 18 Printout — Match, Mismatch, or Cannot Tell
+**Grade 6** · Expectations Meet Feedback · **Quarter 3** · **45 minutes**
 
-**07_Grade_06** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What does SST propose is being predicted?
+Mesa's program expected warmth **2** for a school group. The volunteer's column says: *not recorded — volunteer helping a lost child.*
 
-## What I think before the lesson
+- Isla: *mismatch, because nothing was recorded and 2 was expected.*
+- Rhys: *match, because nothing bad was recorded.*
+- Cal: *we can't say.*
 
-Ari says, “If I coordinate, I expect requests for plans; the response matters to me.” Role, prediction, and stated significance are explicit.
-My first answer, before explanation: __________________________________
+Who is right? Why? ___________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+- **match:** same score on the same scale
+- **mismatch:** different scores on the same scale
+- **cannot tell:** an observation is missing or the two are on different dimensions or scales
 
-## Follow-along notes
+These labels are a classroom convention, not a value from the manuscript. *Match* means exactly the same score — there is no *close enough*.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**The three rules, in order**
+1. Is there an observation? No → cannot tell (missing).
+2. Is it on the same dimension and the same scale as the expectation? No → cannot tell (different dimension or scale).
+3. Same score → match. Different score → mismatch.
 
-## Worked example : we do this together
+Flow strip: **Observation there?** ☐ yes ☐ no → **Same dimension and scale?** ☐ yes ☐ no → **Same score?** ☐ yes ☐ no
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-## Guided practice
+## Worked example — Mesa's ledger
 
+| Round | Expected warmth (before) | Observed (volunteer's record) | Label | Rule that decided it |
+|---|---|---|---|---|
+| 1 | 3 | 3 | match | 3 |
+| 2 | 4 | 3 | mismatch | 3 |
+| 3 | 3 | 3 | | |
+| 4 | 2 | not recorded (volunteer at the ticket desk) | | |
+| 5 | 4 | 4 | | |
+| 6 | 3 | stayed 3 minutes | cannot tell (different dimension) | 2 |
+| 7 | 3 | 2 | | |
+| 8 | 4 | 4 | | |
 
+Row 6 looks like a match (3 and 3). Why is it not? ____________________________
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Fill in rows 3, 4 and 5 with the class. Colour each label: match, mismatch, cannot tell.
 
-### Example two : this one is different
+## On your own
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Fill in rows 7 and 8. Then count all 8 rows.
 
-## My own work
+Matches: ____  Mismatches: ____  Cannot tell: ____  Total: ____
 
-Create a fictional case with these three fields. Separate explicit information from theoretical interpretation. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+*Of the 8 rounds, ___ were matches, ___ were mismatches, and in ___ we cannot tell, because ______________________________.*
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Label each row and name the rule (1, 2 or 3).
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Row | Expected | Observed | Label | Rule |
+|---|---|---|---|---|
+| 1 | 5 | 5 | | |
+| 2 | 2 | not recorded | | |
+| 3 | 4 | the group was 6 people | | |
+| 4 | 3 | 4 | | |

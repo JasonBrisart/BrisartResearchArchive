@@ -1,228 +1,72 @@
-# Lesson 24 Student Printout — The Capstone Review
+# Lesson 24 Printout — Responding to Review
+**Grade 12** · Falsification and Scope · **Quarter 3** · **50 minutes**
 
-**Grade 12** · Falsification and Scope · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> **Team Wren — Watchtower 2 — plan dated 2 April** (invented; no data exist yet; data collection starts 20 April)
+> 1. Target claim (Core 4.1, Persistence): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+> 2. Design: 48 invented participants, X01–X48; stake 1 or 10 tokens × fog light, medium or heavy; 8 per group. A 10-round warm-up with red and white; the main block uses a colour pair never predicted before; every prediction logged with its count of earlier writes.
+> 3. Records: target run (C3, 0–12); side-lamp run (C3 applied to side-lamp predictions; the side lamp is seen clearly by all and carries no tokens); intensity trace (C4).
+> 4. Check (C5), on all 48 participants: the 10-token groups' mean trace at least 2.0 above the 1-token groups'.
+> 5. Decision rule (C6), at each fog level: condition met if the 10-token mean target run is no more than 1.0 window above the 1-token mean (equal counts as met).
+> 6. Rival (arousal-only): at a fog level, if the mean side-lamp run is at least 1.0 window longer at 10 tokens than at 1 token, the target difference there is recorded as "not separable from arousal-only".
+> 7. Exclusions: missing trace (C12; fewer than 9 of 12 windows rated); runs of 12 kept.
+> 8. Verdict words: C7.
 
----
+**Reviewer A, point 1 (6 April):** ‘Ambiguity is not held constant: participants see three different fog levels. Run everyone at medium fog.’
 
-## Today's question
+Is Reviewer A right? Answer from Core 4.1's wording and line 5 of the plan.
 
-**The Capstone Review: students consolidate capstone construction?**
+## Key idea
 
-## What I think before the lesson
+- **Accept:** the point is sound; make the change requested.
+- **Accept in part:** the point identifies a real problem, but a different or smaller change fixes it; say why.
+- **Rebut:** the point is unsound; say why, from the text or the design. "We disagree" is not a reason.
+- Dishonest even when polite: **capitulating** to a wrong point; **changing something silently**.
+- **Before results:** any change may be made, dated and recorded. **After results:** nothing in the confirmatory analysis changes; requested analyses are exploratory.
 
-Answer this **before** your teacher explains anything.
+**Revision log:** A dated record of every change made after review, with the reason and whether it affects the confirmatory analysis.
 
-My first answer to today's question:
+## The review and Wren's draft responses
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**falsification condition** — a result that would be inconsistent with the claim.
-
-My own example: ____________________________________________________________
-
-**circularity** — a claim built so that no result could contradict it.
-
-My own example: ____________________________________________________________
-
-**invalid application** — a use of the framework outside what it models.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Prespecify the confirmatory test, label everything else, report both."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A capstone audited with both gates present.
-
-| Step | What I write |
+| Point (6 April) | Wren's draft response (9 April) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| **P1** ‘Ambiguity is not held constant: participants see three different fog levels. Run everyone at medium fog.’ | **R1** ‘Accepted. All participants will now see medium fog.’ |
+| **P2** ‘Line 4 applies the check to all 48 participants together. If it passes overall but fails at one fog level, you would enter a test at a level where the stake did not raise the trace.’ | **R2** ‘Our plan already includes a manipulation check (C5), so this is covered.’ |
+| **P3** ‘Line 5 gives a verdict at each fog level but none for the study. What is the study's verdict if the condition is met at one level and not at the others?’ | **R3** ‘Accepted. New line 5b: the study's verdict is "condition met" if the condition is met at any fog level; otherwise "condition not met". Added 9 April, before any data exist.’ |
+| **P4** ‘It would be informative to know whether participants with longer side-lamp runs also had longer target runs.’ | **R4** ‘Added as an exploratory analysis. It is not part of the locked plan, will be reported and labelled exploratory, and plays no part in the verdict.’ |
+| **P5** ‘Line 6 uses 1.0 window as the threshold for side-lamp runs, which are usually short. Explain why 1.0 is sensible there.’ | **R5** ‘Thank you; noted.’ |
 
-Why this is a valid example:
+**Wren's draft revision log (9 April):** 9 April — line 2: fog medium for all participants (P1). 9 April — line 5b added (P3). 9 April — exploratory analysis added (P4).
 
-____________________________________________________________
+**Wren's revised plan, dated 9 April, line 5:** ‘Decision rule (C6), at each fog level: condition met if the 10-token mean target run is no more than 1.5 windows above the 1-token mean (equal counts as met).’
 
-## Guided practice
+## Worked example: R2 rewritten
 
-### Example one
+P2 is sound: pooled across three fog levels, the check can pass while the stake failed at one level. R2 only restates that a check exists.
 
-The case: A capstone returned for a missing gate.
+> **R2 (accept).** ‘Agreed. Line 4 now reads: the check (C5) is applied separately at each fog level; at a level, the test is entered only if the 10-token group's mean trace is at least 2.0 above the 1-token group's; a level whose check fails receives "test not entered" and contributes no verdict. Changed 9 April, before any data exist.’
 
-What was there before: ____________________________________________________________
+Log line: 9 April · line 4 · check on all 48 → check at each fog level · P2 · affects the confirmatory analysis: yes · before results.
 
-What happened: ____________________________________________________________
+Not acceptable: R1. It accepts a wrong point and gives up two of the three tests.
 
-How they relate: ____________________________________________________________
+## Practice
 
-### Example two — this one is different
+Criteria: Is the point sound (from the text or the design)? Which response type fits? Before or after results? What goes in the log?
 
-The case: A capstone with seven parts and a gate deferred.
+1. Rewrite R1.
+2. Judge R3 and R4, and write their log lines.
 
-Is this an example of today's idea?    YES  /  NO
+## On your own
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with the capstone audited against all eight parts.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Compare line 5 of the 2 April plan with line 5 of the 9 April plan. Which part of the line is different? Which response or log entry records it? Is the change acceptable as made?
+2. Write a proper response to P5.
+3. Write the complete revision log for 9 April: one line for every change actually made, each giving the date, the line, before → after, the reason (review point), whether it affects the confirmatory analysis, and whether it was made before or after results.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "'We found no support' is a falsification condition" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time you assemble and defend it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the four requirements of a falsification condition
-- [ ] Explain why absence of support is not falsification
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 12 | Lesson 24 | Student Printout
+1. A response to a sound review point says only: ‘We disagree.’ What is missing, and which response types could it become?
+2. After the results, a team runs an analysis a reviewer requested and labels it exploratory. Is that acceptable? What goes in the log's last two columns?

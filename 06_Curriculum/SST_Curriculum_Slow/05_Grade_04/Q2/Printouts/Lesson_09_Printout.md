@@ -1,83 +1,82 @@
-# Lesson 9 Student Printout: Avoid Reconstructing the Prediction Afterward - Record
+# Lesson 9 Printout — Two Meanings for One Response
 
-**05_Grade_04** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+Juniper left a sticky note on Felix's camera bag. It said: "Ask me about Friday."
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+What could the note mean? ______________________________________________
 
-## Words I need today
+What in the note makes you think so? ______________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+A **possible meaning** is a meaning that fits the response and is backed by a clue in the story.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Possible-meaning rule (classroom convention):** "Every possible meaning needs a 'because' that points to a clue in the story."
 
-## Worked example : we do this together
+Three steps:
+1. Record the response first.
+2. Find the clues in the story around it.
+3. Write two different meanings. Give each one a "because".
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+> **Wednesday morning.** On Tuesday after school, Theo left his draft interview with Ms Varga on Rosa's desk. On Wednesday morning it was back on his chair. Rosa had drawn two question marks beside paragraph 2. At the bottom she had written: "Hmm. Let's talk tomorrow."
 
+**Step 1 — the record**
 
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| not recorded exactly | Rosa | Theo's draft interview | "Hmm. Let's talk tomorrow." | actions: drew two question marks beside paragraph 2; put the draft back on Theo's chair |
 
-### Example one
+**Step 2 — the clues:** the two question marks beside paragraph 2; the words "Let's talk".
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Step 3 — two meanings**
+- **Meaning A:** Rosa has a question about paragraph 2, **because** she drew two question marks beside paragraph 2.
+- **Meaning B:** Rosa wants to talk about bigger changes, **because** she wrote "Let's talk tomorrow" instead of a quick fix.
 
-### Example two : this one is different
+**Not a possible meaning:** "Rosa is angry with Theo." There is no clue in the story for it.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+> **Thursday, 12:40, the newsroom table.** The lunchtime planning meeting must finish at 12:55, when the bell rings. Juniper had been explaining her new crossword for five minutes. Rosa's list on the board still had two items left: "Photos" and "Letters". Earlier, at 12:35, Felix had said, "That clock has stopped again." Mr Lindqvist looked up at the wall clock. He tapped it twice with his pen. He did not say anything.
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Record the response first.
 
-### My work is complete when
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Meaning A:** Mr Lindqvist ______________________________________________
 
-## Compare with a partner
+because the story says ______________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Meaning B:** Mr Lindqvist ______________________________________________
 
-## What my work showed
+because the story says ______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## On your own
 
-## Check myself
+> **Friday, 10:15, Room 4B.** Felix was across the room, pinning his new photo of the school garden on the class board. Amara was at the corner table with Rosa. A minute before, Rosa had asked her, "Is the cartoon finished?" Amara looked across the room, towards the board, and gave a thumbs-up.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Time | Who | To what | Exact words | Voice, face, actions, timing |
+|---|---|---|---|---|
+| | | | | |
+
+**Meaning A:** ______________________________________________ because ______________________________
+
+**Meaning B:** ______________________________________________ because ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Two weeks before the interview, Ms Varga read Theo's list of questions. She smiled and said, "Well, well." Then she circled question 4.
 
-## Carry forward
+1. Her exact words: ______________________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. Meaning A: ______________________________ because ______________________________
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   Meaning B: ______________________________ because ______________________________

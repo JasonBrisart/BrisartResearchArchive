@@ -1,79 +1,52 @@
-# Lesson 31 Homework — Practice Final
+# Lesson 31 Homework — Marisol at the Bus Depot
+**Grade 4** · Carry Forward · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 4**
-**Follows:** Lesson 31 — Practice Final · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Do all four tasks. Spend longest on the task that matches the routine you wrote down in class. All cases are at the Fernhill bus depot, where Marisol is watching the buses.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (1 point)
 
----
+| | Version A | Version B |
+|---|---|---|
+| Moment 1 | The depot screen says "Route 9: driver change at 8:30". | The depot screen says "Route 9: bus out of service". |
+| Moment 2 (the same in both) | At 8:30 the route 9 bus pulls into the depot. | At 8:30 the route 9 bus pulls into the depot. |
 
-## 1. Recall *(1 point)*
+What does Marisol expect in each version? _______________________________________________
 
-Write the sentence Lesson 31 ended on, from memory:
+## Task 2 (1 point)
 
-> "Now you know what to review."
+Lou's trace:
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the depot clock says 8:50 | ? (the story does not say) | the 9:00 bus will leave on time | "8:50 — ten minutes until the 9:00 leaves." |
+| 2 | ten minutes until the 9:00 | a mechanic opens the engine flap of the 9:00 bus | ? (the story does not say) | the 9:00 bus will leave late | "The engine flap is open — the 9:00 will be late." |
+| 3 | what happened | the mechanic shuts the flap at 8:58 and the bus leaves at 9:00 | ? (the story does not say) | ? (the story does not say) | "Flap shut, and it left at 9:00 after all." |
 
-____________________________________________________________
+Which row has a wrong expectation? ______ Which row is broken? ______
 
-____________________________________________________________
+## Task 3 (2 points)
 
-## 2. The task *(2 points)*
+Story: Marisol watches the bus wash. A bus drives into the wash. The brushes start spinning. One brush stops with a clunk. A worker presses a red button and the brush starts again. The bus comes out shining.
 
-A full practice final, self-marked.
+Lou's trace:
 
-Use material nobody chose for you. Not the example worked through in class.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | a bus drives into the wash | ? (the story does not say) | ? (the story does not say) | "A bus is going into the wash." |
+| 2 | a bus going into the wash | the brushes start spinning | ? (the story does not say) | ? (the story does not say) | "The brushes are spinning on the bus." |
+| 3 | the brush stopped with a clunk | a worker presses a red button and the brush starts again | ? (the story does not say) | ? (the story does not say) | "The worker's button started the brush again." |
+| 4 | started the brush again | the bus comes out shining | ? (the story does not say) | ? (the story does not say) | "All clean and shining." |
 
-**Your teacher is looking for:** every student identifies one area to review
+Our class repair rule: if a Handed on names something that is not in the row above, look in the story. If the story describes a moment in between where that thing happened, repair by inserting (add it as a "b" row and keep the entry). If not, repair by naming.
 
-____________________________________________________________
+Which row is broken, and why? ______________________________________________
 
-____________________________________________________________
+Repair it: _______________________________________________________________
 
-____________________________________________________________
+## Task 4 (1 point)
 
-____________________________________________________________
+Write one bounded statement about Lou's bus-wash trace in Task 3: "The trace shows … It does not show …".
 
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 32 is **Final Assessment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

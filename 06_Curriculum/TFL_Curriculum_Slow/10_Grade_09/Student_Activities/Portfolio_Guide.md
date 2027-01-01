@@ -1,41 +1,36 @@
-# Portfolio Guide — Grade 9
+# Portfolio Guide
+**Grade 9** · The Formal System · **Student Activities** · **Quarters 1–4**
 
-The portfolio is **cumulative and selective**. You do not keep everything. You
-keep enough to compare your early work with your later work.
+Name: ______________________  Date: ______________
 
-## What to keep
+Your portfolio shows how your reasoning with the formal system developed over the year. It holds eight pieces: the product of each quarter's project and one repaired item from each quarter's test. It is reviewed for reasoning only — correct use of the relation and the rules, sources in their places, conventions labelled, conclusions bounded. It is not marked again, and nothing in it is about you: every case is invented, and you never add your own expectations, feelings or experiences.
 
-| Item | How many | When |
+## What goes in
+
+| Quarter | Project piece | Repaired item |
 |---|---|---|
-| Lesson printouts | 1 per quarter | Your strongest, chosen by you |
-| Homework | 1 per quarter | The one you learned most from |
-| Quiz reflection | 1 per quarter | After each quiz |
-| Quarter project | All 4 | At the end of each quarter |
-| A corrected test item | 1 per quarter | The one you got wrong and fixed |
-| Your strongest example | 1 for the year | Any time |
-| A result that did not fit | 1 for the year | When it happens |
-| A corrected misconception | 1 for the year | When you correct it |
-| Reflection journal | 4 entries plus the year entry | End of each quarter |
+| 1 | Your Kestrel Valley model card: F tables for weight sets X and Y with contributions, the manuscript–model–silence table, the tension 1 paragraph, and what the six snapshots cannot show. | One Q1 Test item you lost marks on, redone in full. |
+| 2 | Your Saltgate Platform 5 traces at θ = 5 and θ = 6, the repaired Rui trace with the carried error marked, and your bounded conclusion. | One Q2 Test item, redone — a trace or a broken-rule item if you lost marks on one. |
+| 3 | Your Mill Steps estimation: the weights, the checks of records R and S, the fading estimate and release cycle, and "What these estimates show and do not show". | One Q3 Test item, redone. |
+| 4 | Your structural argument, steelman and two challenge replies for the proposal you chose. | One Q4 Test item, redone — the structural argument item if you lost marks on it. |
 
-## What not to keep
+## How to present a repaired item
 
-Everything else. A portfolio that keeps every page cannot be compared against
-itself.
+For each repaired item, on one page:
+1. Copy the item and your original answer (or attach the marked page).
+2. Name the error pattern in one line, using the pattern names in the Lesson 31 routing table (for example ‘dominance judged by the largest weight’).
+3. Write the repaired answer in full, with every number labelled as a classroom convention and every quote given its section.
+4. Write one sentence: the rule you now check on every item of this type.
 
-## The comparison that matters
+## How it is reviewed
 
-At the end of the year, put your Quarter 1 printout next to your Quarter 4
-printout and write what changed. That comparison is the portfolio's purpose.
+The teacher reads each piece once, at the end of each quarter, and writes one comment on reasoning (for example ‘contributions compared, not weights’ or ‘conclusion now says what the run does not show’). Agreement or disagreement with TFL plays no part. The review checks four things across the eight pieces:
 
-_______________________________________________________
+- `E(t)` never appears inside an integration calculation.
+- Every number is labelled as a classroom convention unless it is quoted with a section.
+- Core, Exploratory Edition and classroom-model statements are kept apart.
+- Conclusions say what was shown, under which conventions, and what was not shown — and never describe a real person.
 
-_______________________________________________________
+## What never goes in
 
-## This grade's outcomes
-
-Your portfolio should show evidence of each:
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Explain conditional determinism including its condition
-- [ ] Write a structural argument costing a proposed modification
+Anything personal about you or about people you know; any record of your own expectations or feelings; any case about a real person. If a piece accidentally contains something like this, remove it before handing in.

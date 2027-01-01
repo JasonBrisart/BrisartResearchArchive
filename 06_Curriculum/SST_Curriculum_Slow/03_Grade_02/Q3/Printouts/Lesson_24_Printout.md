@@ -1,82 +1,64 @@
-# Lesson 24 Student Printout: Another Setting - Review
+# Lesson 24 Printout — The Story Map
 
-**03_Grade_02** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 3** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What does the puppet expect in each setting? Must both settings work the same way?
+*The adult reads every story aloud and pauses after each sentence. You write or draw cards, place them and circle marks.*
 
-## What I think before the lesson
+## Opening problem
 
-A puppet expects quiet listening during a story and questions during a guessing game. The story explicitly states these expectations.
-My first answer, before explanation: __________________________________
+Expect: "Moss will share her paints." Two rows are filled in. Where does a third try go? Do we write the expectation again?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+A **story map** is one Expect box, then a row for each try: try, response, match?
 
-## Follow-along notes
+- 🟨 The Expect box is written **once**.
+- 🟩 A response box holds only what was **shown** (words, face, doing, waiting).
+- **Match?** asks: does the response show the expected thing? **Match** — yes. **Not a match** — it shows something different, even if we don't know why. **Can't tell yet** — the story has not shown it yet: no answer yet, or an answer that could mean yes or no.
+- Every row stays.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example — the green paint
 
-## Worked example : we do this together
+| | Try | 🟩 Response | Match? |
+|---|---|---|---|
+| 🟨 **Expect:** Pip will pass me the green paint. | | | |
+| 1 | pointed and said, "Green!" | "I'm using it!" | not a match |
+| 2 | "Can I have it when you've finished?" | "Mm," and kept painting | can't tell yet |
+| 3 | when he put his brush down: "Have you finished with the green?" | "Yes — here you go," and passed it | match |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice — the drinking fountain
 
-## Guided practice
+Moss thought, "Pip will let me go first at the fountain."
 
+| | Try | 🟩 Response | Match? |
+|---|---|---|---|
+| 🟨 **Expect:** | | | |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
 
+Say it: "___ expected ___. First ___ tried ___ and the response was ___: ___."
 
-### Example one
+## On your own — Pip and the ball
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| | Try | 🟩 Response | Match? (circle) |
+|---|---|---|---|
+| 🟨 **Expect:** | | | |
+| 1 | | | match · not a match · can't tell yet |
+| 2 | | | match · not a match · can't tell yet |
+| 3 | | | match · not a match · can't tell yet |
 
-### Example two : this one is different
+Tell the adult the story from your map.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Exit ticket — the broken map
 
-## My own work
+| | Try | Response | Match? |
+|---|---|---|---|
+| 🟨 **Expect:** Hazel will lend me her notebook. | | | |
+| 1 | asked | "Not today." | not a match |
+| 2 — 🟨 *Expect: Hazel will say no again.* | asked again | "OK, just for today." | not a match |
 
-Make two setting cards and place a stated expectation beneath each. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
-
-## Exit ticket
-
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Circle the box that breaks a rule.
+2. What should row 2's Match? be? match · not a match · can't tell yet

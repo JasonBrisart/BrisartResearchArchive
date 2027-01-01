@@ -1,214 +1,102 @@
-# Lesson 30 Student Printout — The Year In Designs
+# Lesson 30 Printout — The Year in One Case
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## The case — Orchard Street bakery (invented)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Theo, the counter assistant, is a model character. At cycle 1 a simulation forms: *the 8:00 queue will be long* (8 on a 0–10 *long queue expected* scale). E(t) is given.
 
----
+| Cycle | Input(t) | Minfo(t) | Fresh Sim | E(t) | Mismatch |
+|---|---|---|---|---|---|
+| 1 | 3 | 6 | 8 (forms) | 5 | high |
+| 2 | 2 | 6 | 4 | 6 | high |
+| 3 | 3 | 5 | 3 | 6 | high |
+| 4 | 2 | 5 | 3 | 7 | high |
+| 5 | 2 | 4 | 2 | 8 | high |
+| 6 | 3 | 4 | 3 | 9 | high |
 
-## Today's question
+## Conventions card (classroom convention, not a manuscript value)
 
-**The Year In Designs: students review the year through their own designs?**
+- F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t), all on 0–10 scales.
+- Sim(t) is carried into cycle t+1 if and only if E(t) ≥ 4; otherwise cycle t+1 uses the fresh simulation in the table.
+- The Core's own relations: "F(t) = Integration[Input(t), Minfo(t), Sim(t)]" and "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5).
 
-## What I think before the lesson
+## Opening problem
 
-Answer this **before** your teacher explains anything.
+The window keeps showing short queues. Why is the simulation still there at cycle 6? ______________________________
 
-My first answer to today's question:
+## Key idea — six tools, in order
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The refusals surprise people more than the promises."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Lesson 17 design beside a Lesson 28 one.
-
-| Step | What I write |
+| Tool | Uses |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1. Compute F | conventions card; carry-over decisions from E(t) |
+| 2. Persistence route | tool 1: compare carried with fresh |
+| 3. Regime (Core 3.1) | recurrence from tool 1; E column; mismatch column |
+| 4. Adaptation ruling (Core 4.6) | permitted: task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, signal-processing settings; not permitted: eliminating fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or comparison against simpler alternatives |
+| 5. Counter-observation (Core 4.1 persistence) | the prediction's held-constant condition: ambiguity |
+| 6. Bounded conclusion | everything above, plus which numbers were ours |
 
-Why this is a valid example:
+## Worked example — tools 1 and 2, cycles 1–2
 
-____________________________________________________________
+| Step | Working | Result |
+|---|---|---|
+| F(1) | 0.5×3 + 0.3×6 + 0.2×8 = 1.5 + 1.8 + 1.6 | 4.9 |
+| Carry-over | E(1) = 5 ≥ 4 | Sim(1) = 8 carried |
+| F(2), carried | 0.5×2 + 0.3×6 + 0.2×8 = 1.0 + 1.8 + 1.6 | 4.4 |
+| F(2), if not carried | 0.5×2 + 0.3×6 + 0.2×4 = 1.0 + 1.8 + 0.8 | 3.6 |
+| Route | 0.8 = 0.2 × (8 − 4), through the Sim term only | persistence route |
 
-## Guided practice
+**Not right:** *E rose from 5 to 9, so affect pushed F up.* E is in no F calculation; only the carried simulation moved F.
 
-### Example one
+## Working grid — tool 1 for cycles 3–6
 
-The case: A student noticing their early designs had no blind spots stated.
+| Cycle | E(t−1) ≥ 4? | Sim used | 0.5·Input | 0.3·Minfo | 0.2·Sim | F(t) | F if fresh |
+|---|---|---|---|---|---|---|---|
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
+| 6 | | | | | | | |
 
-What was there before: ____________________________________________________________
+## Practice — tools 3 and 4
 
-What happened: ____________________________________________________________
+Regime grid:
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reviewing only the most recent designs.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare an early and a late design and write what improved.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Cycle | Sim recurs? | E change | Mismatch |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+*Across the six windows the simulation …, E …, and the mismatch … ; this matches … because …*
+
+____________________________________________________________
+
+Proposals from an invented school team:
+
+- **A1.** Measure the queue with a tally counter at the door and map the count onto the 0–10 scale.
+- **A2.** The queue is always short, so drop the rule that a mismatch can lead Theo to revise or let go of his expectation.
+
+| Proposal | Permitted? | Core 4.6 category or what it eliminates |
+|---|---|---|
+| A1 | | |
+| A2 | | |
+
+## On your own — tools 5 and 6, and one more ruling
+
+1. **A3.** Change the persistence threshold from 4 to 6. Rule on it and recompute F(2). ______________________________
+2. Counter-observation for the Core 4.1 persistence prediction in a version of this case. State what is held constant. ______________________________
+3. Bounded conclusion for the six-cycle trace (what it shows, under which conventions, what it does not show).
 
 ____________________________________________________________
 
 ____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: measurement properly, and three rivals by name."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 30 | Student Printout
+1. If E(3) had been 2 instead of 6, which cycle would first use a fresh simulation, and what would F be in that cycle? ______________________
+2. Name the regime of the six-cycle trace and the two columns that decide it. ______________________
+3. One proposal Core 4.6 would not permit in this case, with its reason. ______________________

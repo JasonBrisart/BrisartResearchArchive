@@ -1,214 +1,75 @@
-# Lesson 12 Student Printout — Inside One Window
+# Lesson 12 Printout — Update Rate Is Not Duration
+**Grade 6** · Naming The System · **Quarter 2** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 2**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Bram, the final penalty. Windows 1 to 12. The shaded cells (■) show where his Sim(t) ‘the ball will go to my left’ is active.
 
----
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) ‘ball to my left’ | | | | ■ | ■ | ■ | ■ | ■ | ■ | ■ | | |
 
-## Today's question
+(a) How often does this record update? ______________________________
 
-**Inside One Window: students state the order of operations within a window?**
+(b) How long did Bram's expectation last? ___________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Update rate:** how many windows happen in one second under the stated convention.
+- **Content duration:** how long one particular simulation stays active, counted in windows (or in seconds under a stated convention).
+- Count windows **inclusively**: windows 4 to 10 = 10 − 4 + 1 = 7 windows.
+- Seconds = windows × window length.
+- Core 2.3 speaks of content that "remains active across temporal windows" — content can last across many windows.
 
-My first answer to today's question:
+**Film strip:** a cartoon runs at 30 frames per second. A ball rolls across the screen for 4 seconds, so it appears in 4 × 30 = 120 frames. Each frame lasts 1/30 s; the roll lasts 4 s.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+Bram's strip, one window = 200 ms (classroom convention, not a manuscript value).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Question | Working | Answer |
+|---|---|---|
+| Update rate | 1 ÷ 0.2 | 5 windows per second |
+| Content duration in windows | 10 − 4 + 1 | 7 windows |
+| Content duration in seconds at 200 ms | 7 × 0.2 | 1.4 s |
+| At 250 ms (classroom convention, not a manuscript value) | 1 ÷ 0.25 and 7 × 0.25 | 4 per second; 1.75 s |
 
-Why:
+**Not like this:** *A window is 200 ms, so Bram's expectation lasted 200 ms.* The expectation was active across 7 windows. 200 ms is the length of one update, not of the expectation.
 
-____________________________________________________________
+## Practice (partly completed)
 
-## Words I need today
+Lena at the quiz bowl. Sim(t) ‘Saturn will be the answer’.
 
-**Input(t)** — sensory evidence available in the current window.
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sim(t) ‘Saturn’ | | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | |
 
-My own example: ____________________________________________________________
+| Question | Working | Answer |
+|---|---|---|
+| Update rate at 200 ms | 1 ÷ 0.2 | |
+| Content duration in windows | 9 − 2 + 1 | |
+| Content duration in seconds at 200 ms | ___ × 0.2 | |
+| Content duration in seconds at 250 ms | ___ × 0.25 | |
 
-**Minfo(t)** — retrieved memory content active in the window.
+## On your own
 
-My own example: ____________________________________________________________
+Ines at the Corner Loaf. A strip of 45 windows. Her Sim(t) ‘the loaf will burn if left past 34 minutes’ is active from **window 15 to window 40**. Use 200 ms (classroom convention, not a manuscript value) unless told otherwise.
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+1. Update rate at 200 ms: ______________
+2. Content duration in windows: ______________
+3. Content duration in seconds: at 200 ms ______  at 250 ms ______
+4. A classmate says: *The update rate tells us how long Ines kept expecting the loaf to burn.* Why is that wrong?
 
-My own example: ____________________________________________________________
+   ______________________________________________________________
 
+5. Core 4.1 says more affective support is expected to keep a simulation active "across more successive windows". If Ines's E(t) had been higher, which of your answers might change, and which could not?
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "The numbers get large very fast."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An annotation showing Sim(t) generated after Minfo(t).
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student explaining what reversal would break.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An annotation treating the order as a matter of preference.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Annotate a Lesson 2 map with the order and state what would break if reversed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+   ______________________________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Everything in that order, every window."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 12 | Student Printout
+1. A Sim(t) is active from window 6 to window 9. How many windows is that? ______
+2. How many seconds is that at 200 ms (classroom convention, not a manuscript value)? ______
+3. The ______________ is the same for every simulation in a record; the ______________ can differ.

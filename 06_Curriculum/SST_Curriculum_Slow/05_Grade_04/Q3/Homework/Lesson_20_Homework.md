@@ -1,37 +1,32 @@
-# Lesson 20 Homework: More Than One Interpretation - Transfer
+# Lesson 20 Homework — The Bean Rows
 
-**05_Grade_04** · Quarter 3 · **Points: 5**
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n"; a match has no gap; a not-enough-information row has no gap. No plus or minus signs.
 
-## 1. Recall *(1 point)*
+Fern planted beans in four rows of the school garden. Before they came up, she wrote how many plants she expected in each row. Two weeks later she counted.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Row | Expected | Counted |
+|---|---|---|
+| A | 10 | 7 |
+| B | 10 | 12 |
+| C | 8 | 8 |
+| D | 8 | not recorded — the row label fell off, and nobody knew which row it was |
 
-## 2. The task *(2 points)*
+## Task 1 — Gaps for Rows A and B (4 points)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Write each gap in words. Say which way and how many.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Row A: ______________________________________________
 
-## 3. Explain it *(1 point)*
+Row B: ______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Rows C and D (1 point)
 
-## 4. Carry forward *(1 point)*
+What should Fern write for Row C and for Row D?
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Row C: ______________________
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Row D: ______________________

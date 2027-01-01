@@ -1,214 +1,61 @@
-# Lesson 5 Student Printout — The Mediation Defence
+# Lesson 5 Printout — Within or Across?
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Tiller Lab set-up** (invented; results invented). Each trial shows an ambiguous harbour display three times (cycles 1, 2, 3). Just before cycle 1 an expectation ("the ferry will be late") is introduced for the first time. The lab records affective intensity separately and sorts trials into high-E and low-E conditions. Outcome: shift score (0–10), how far the reading of the display moved toward the expectation.
 
----
-
-## Today's question
-
-**The Mediation Defence: students evaluate whether the mediation defence is principled?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Write that observation down. It returns in Grade 12 and in college."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A statement of what within-window evidence would settle it.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: An honest conclusion that the defence is currently unfalsifiable.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Accepting the defence because the framework offers it.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Assess the defence against the unfalsifiability charge and state what would settle it.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Run 1 | Cycle 1 high / low | Cycle 2 high / low | Cycle 3 high / low |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Pattern A | 3.0 / 3.0 | 5.0 / 3.2 | 5.5 / 3.1 |
+| Pattern B | 5.0 / 3.0 | 5.2 / 3.1 | 5.3 / 3.0 |
+| Pattern C | 3.0 / 3.0 | 3.1 / 3.0 | 3.0 / 3.1 |
+| Pattern D | 3.0 / 3.0 | 4.0 / 3.1 | 5.5 / 3.0 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Which pattern would worry a defender of Core 2.3 most? Why? ______
 
-____________________________________________________________
+## Key idea
 
-____________________________________________________________
+**Discriminating observation:** an observation that one account predicts and the other forbids, so finding it counts against one of them.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+At cycle 1 nothing can yet have been carried, so the gate forbids a high/low gap there. Classroom conventions, not manuscript values: one showing of the display = one cycle; a gap of 1.0 or more counts as a difference.
 
-____________________________________________________________
+| Pattern | Gap c1 | Gap c2 | Gap c3 |
+|---|---|---|---|
+| A | | | |
+| B | | | |
+| C | | | |
+| D | | | |
 
-### My work is complete when
+## Worked example
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+**Pattern B:** gap at cycle 1 = 2.0 ≥ 1.0, before carry-over is possible → counts against Core 2.3.
+**Not this:** Pattern C has no gap anywhere. That counts against the Core 4.1 bias prediction (or the sorting failed), not against Core 2.3.
 
-## Compare with a partner
+## Practice
 
-My partner's idea:
+| Pattern | Gap at cycle 1 ≥ 1.0? | First cycle with gap ≥ 1.0 | Consistent with Core 2.3? | Consistent with Core 4.1 bias prediction? |
+|---|---|---|---|---|
+| A | | | | |
+| D | | | | |
 
-____________________________________________________________
+Do A and D confirm the gate? ______
 
-The strongest difference between our answers:
+## On your own
 
-____________________________________________________________
+| Run 2 | Cycle 1 high / low | Cycle 2 high / low | Cycle 3 high / low | Lab note |
+|---|---|---|---|---|
+| Pattern E | 4.6 / 3.0 | 4.8 / 3.1 | 5.0 / 3.0 | In this run the same expectation was shown in a warm-up block immediately before cycle 1. |
+| Pattern F | 3.4 / 3.0 | 5.0 / 3.0 | 5.2 / 3.1 | No warm-up. |
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Cycle-1 gap for each pattern. ______
+2. Does Pattern E count against Core 2.3? Use the lab note. ______
+3. Does Pattern F count against Core 2.3 under the 1.0 cut-off? Under a 0.3 cut-off? When must a cut-off be chosen? ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Either principled or a rescue. Specifying the evidence decides which."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 5 | Student Printout
+1. Define discriminating observation.
+2. Cycle-1 gap 1.5, no warm-up. Against Core 2.3, Core 4.1's bias prediction, or neither?
+3. No gap at any cycle. Against Core 2.3, Core 4.1's bias prediction, or neither?

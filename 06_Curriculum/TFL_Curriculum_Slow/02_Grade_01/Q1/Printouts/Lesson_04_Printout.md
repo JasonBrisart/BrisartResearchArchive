@@ -1,210 +1,55 @@
-# Lesson 4 Student Printout — Expecting At School
+# Lesson 4 Printout — Surprise Shows The Expectation
 
-**Grade 1** · Where Guesses Come From · **Quarter 1**
+**Grade 1** · Where Guesses Come From · **Quarter 1** · **25 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
-
-## Today's question
-
-**Expecting At School: students map expectations onto the school day?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You expect hundreds of things a day without noticing."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: At 9am I expect the register to be called.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Tess says: 'My mystery box always has my 6 crayons.' She opens it, gasps and drops the lid. Why did Tess gasp?" | Says why. |
 
-Why this is a valid example:
+Picture: a tortoise puppet with her mouth open; a shoebox lid falling; a pinecone inside the box.
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Surprise** — when what happens is not what someone expected.
 
-### Example one
+Surprise frame:
 
-The case: At lunch I expect the hall to be loud.
+> **___ expected ___. Then ___.**
+> (what they thought would happen) · (what happened instead)
 
-What was there before: ____________________________________________________________
+## Worked example — Tess's mystery box
 
-What happened: ____________________________________________________________
+"**Tess** expected **6 crayons**. Then **a pinecone was there**."
 
-How they relate: ____________________________________________________________
+Not this: "Tess expected a pinecone." If she had expected a pinecone, she would not have gasped.
 
-### Example two — this one is different
+## Practice (together) — Pip's button tin
 
-The case: Writing assembly on the line, which names an event, not an expectation.
+| Adult reads | Child does |
+|---|---|
+| "Pip says, 'Time to count my 12 buttons!' He opens the tin, freezes and blinks. Inside are marbles. Who was surprised? What did he expect? What was there?" | Says each part of the frame. |
 
-Is this an example of today's idea?    YES  /  NO
+"___ expected ___. Then ___."
 
-What is missing:
+## On your own — Bruno's bread bin
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Bruno opens the bread bin. A bread roll is inside, as always. Bruno eats it. He does not gasp. 1. Was Bruno surprised? 2. Did Bruno expect anything? Use the break test." | Circles yes or no for 1. Says or draws the answer to 2. |
 
-What would have to change for it to count:
+1. Was Bruno surprised? &nbsp; YES &nbsp; NO
 
-____________________________________________________________
+2. Did Bruno expect anything? &nbsp; YES &nbsp; NO &nbsp; What? ______________________
 
-## My own work
-
-**Instructions.** Each student marks three points on their own day line and writes the expectation at each.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Break test reminder: "If the opposite happened, would Bruno be surprised?"
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your whole day is full of them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 4 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "Mr Fennel opens the flour sack and finds it full of sand. He stares. Finish: Mr Fennel expected ___. Then ___." | Says the frame. |
+| 2. "Nia turns the key and her bus starts, as always. She does not jump. Did Nia expect anything?" | Says yes or no and why. |

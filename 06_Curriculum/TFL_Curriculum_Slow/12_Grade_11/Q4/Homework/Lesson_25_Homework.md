@@ -1,79 +1,28 @@
-# Lesson 25 Homework — What Cannot Be Measured
+# Lesson 25 Homework — The Ferncombe Lamp Game
+**Grade 11** · Measurement and Rivals · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 4**
-**Follows:** Lesson 25 — What Cannot Be Measured · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Ferncombe Lamp Game is invented. Players F01–F14 (codes only) sit in front of a lamp that will light in one of six colours. Each round: the stake is shown (1 or 5 points, set by the game from a schedule fixed before play; players never choose it); the player writes the colour they expect; the lamp lights behind a haze screen (haze level 0–10, set by the game) and the player picks one of two readings offered (for example "amber" or "red"); then the screen lifts and the colour is clear. The game keeps the written colour, the stake, the haze level and the reading picked for every round. It records nothing else.
 
-Name: ______________________   Date set: ________   Due: ________
+Use the three bins from Lesson 25: **traced now** · **traceable in principle only** · **no route given**.
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+For each claim, give the bin and the passage that decides it (Core or Exploratory, with the section number).
 
-Write the sentence Lesson 25 ended on, from memory:
+(a) A lamp colour predicted at a 5-point round is repeated in more following rounds than one predicted at a 1-point round, with the haze held constant.
 
-> "Some of it is not testable yet. That is a real state of affairs."
+(b) The players' integrated state gives more weight to the lamp they see than to what they remember.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+(c) Player F12 has stopped predicting amber, so that simulation has resolved for good.
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+For claim (a), write the three kinds of record Core 3.3 names and, beside each, the Ferncombe record that traces it.
 
-## 2. The task *(2 points)*
-
-List four currently untestable claims and say what would be needed for each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student lists four with requirements
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Estimating The Weights**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Core 3.3 record | Ferncombe record |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+| | |
+| | |
+| | |

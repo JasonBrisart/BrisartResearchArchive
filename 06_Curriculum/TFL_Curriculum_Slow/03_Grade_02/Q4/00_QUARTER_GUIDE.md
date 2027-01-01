@@ -1,110 +1,72 @@
-# Quarter 4 — Consolidate
+# Quarter 4 — The Comparison Chart
 
-**Grade 2** · Comparing and Checking
-**Lessons 25–32** · **8 lessons**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **8 lessons of 30 minutes**
 
-## What is in this folder
+## What this quarter teaches
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_25_The_Comparison_Table.md` | Lesson 25 — The Comparison Table |
-| `Lesson_26_Checking_A_Table.md` | Lesson 26 — Checking A Table |
-| `Lesson_27_Fixing_A_Table.md` | Lesson 27 — Fixing A Table |
-| `Lesson_28_Tables_From_Other_Subjects.md` | Lesson 28 — Tables From Other Subjects |
-| `Lesson_29_Explaining_The_Table.md` | Lesson 29 — Explaining The Table |
-| `Lesson_30_The_Whole_Comparison.md` | Lesson 30 — The Whole Comparison |
-| `Lesson_31_Practice_Final.md` | Lesson 31 — Practice Final |
-| `Lesson_32_Final_Assessment.md` | Lesson 32 — Final Assessment |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+Everything from the year comes together in one tool, the comparison chart: one row for each character, four columns (Noticed, Remembered, Expected, Evidence), and a Difference line and a Cause line underneath. Children build it from a story (Lesson 25), check a fictional classmate's chart and write notes that say exactly where it is wrong (Lesson 26), and repair charts from the story, writing "?" where the story is silent (Lesson 27). They take the chart into science and maths, where an estimate is an expectation and what happened belongs in the check (Lesson 28), and tell a chart aloud in a fixed order to a puppet who was not there (Lesson 29). Lesson 30 adds a Before and After block, so one chart shows who updated after a new clue and whose expectation stuck. The test follows Lesson 30 in its own period; Lesson 31 is the Practice Final and Lesson 32 is the Final.
 
-## The lessons
+## Lessons
 
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 25 | `Lesson_25_The_Comparison_Table.md` | The Comparison Table | `Printouts/Lesson_25_Printout.md` | `Homework/Lesson_25_Homework.md` |
-| 26 | `Lesson_26_Checking_A_Table.md` | Checking A Table | `Printouts/Lesson_26_Printout.md` | `Homework/Lesson_26_Homework.md` |
-| 27 | `Lesson_27_Fixing_A_Table.md` | Fixing A Table | `Printouts/Lesson_27_Printout.md` | `Homework/Lesson_27_Homework.md` |
-| 28 | `Lesson_28_Tables_From_Other_Subjects.md` | Tables From Other Subjects | `Printouts/Lesson_28_Printout.md` | `Homework/Lesson_28_Homework.md` |
-| 29 | `Lesson_29_Explaining_The_Table.md` | Explaining The Table | `Printouts/Lesson_29_Printout.md` | `Homework/Lesson_29_Homework.md` |
-| 30 | `Lesson_30_The_Whole_Comparison.md` | The Whole Comparison | `Printouts/Lesson_30_Printout.md` | `Homework/Lesson_30_Homework.md` |
-| 31 | `Lesson_31_Practice_Final.md` | Practice Final | `Printouts/Lesson_31_Printout.md` | `Homework/Lesson_31_Homework.md` |
-| 32 | `Lesson_32_Final_Assessment.md` | Final Assessment | `Printouts/Lesson_32_Printout.md` | `Homework/Lesson_32_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q4_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_25_Printout.md` |
-| 3 | Teach Lesson 25: The Comparison Table | `Lesson_25_The_Comparison_Table.md` |
-| 4 | Decide on homework | `Homework/Lesson_25_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_26_Printout.md` |
-| 6 | Teach Lesson 26: Checking A Table | `Lesson_26_Checking_A_Table.md` |
-| 7 | Decide on homework | `Homework/Lesson_26_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_27_Printout.md` |
-| 9 | Teach Lesson 27: Fixing A Table | `Lesson_27_Fixing_A_Table.md` |
-| 10 | Decide on homework | `Homework/Lesson_27_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_28_Printout.md` |
-| 12 | Teach Lesson 28: Tables From Other Subjects | `Lesson_28_Tables_From_Other_Subjects.md` |
-| 13 | Decide on homework | `Homework/Lesson_28_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q4_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_29_Printout.md` |
-| 16 | Teach Lesson 29: Explaining The Table | `Lesson_29_Explaining_The_Table.md` |
-| 17 | Decide on homework | `Homework/Lesson_29_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_30_Printout.md` |
-| 19 | Teach Lesson 30: The Whole Comparison | `Lesson_30_The_Whole_Comparison.md` |
-| 20 | Decide on homework | `Homework/Lesson_30_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_31_Printout.md` |
-| 22 | Teach Lesson 31: Practice Final | `Lesson_31_Practice_Final.md` |
-| 23 | Decide on homework | `Homework/Lesson_31_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_32_Printout.md` |
-| 25 | Teach Lesson 32: Final Assessment | `Lesson_32_Final_Assessment.md` |
-| 26 | Decide on homework | `Homework/Lesson_32_Homework.md` |
-| 27 | Collect the project | `Project/Q4_Project.md` |
-| 28 | **Quarter 4 test** | `Test/Q4_Test.md` |
-| 29 | **Final examination** | `../Final/Final_Exam.md` |
-| 30 | Next grade's entry check | `../../04_Grade_03/00_GRADE_OVERVIEW.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [25 — The Comparison Chart](Lesson_25_The_Comparison_Chart.md) | How do we put a whole comparison in one chart? | The four-column chart, one kind of thing per box; a usually idea goes in Remembered (Kite Day; Biscuit's tunnel; the book-return box) |
+| [26 — Checking A Chart](Lesson_26_Checking_A_Chart.md) | Where exactly is this chart wrong? | The checking note: row, column, reason; a correct "?" gets no note (Bea's School Trip Coach chart; Kit's Pencil Sharpener chart) |
+| [27 — Fixing A Chart](Lesson_27_Fixing_A_Chart.md) | How do we repair a checked chart without inventing anything? | The fixing rule; faults the story can fill versus faults that can only be marked "?" (Kit's Paint Pots chart; Sami's Puddle Walk chart) |
+| [28 — Charts In Science And Maths](Lesson_28_Charts_In_Science_And_Maths.md) | Does the comparison chart work outside puppet stories? | An estimate is an expectation; what happened goes in the check; a closer estimate does not make the other unreasonable (the snowman; the conker jar; the two ramps) |
+| [29 — Telling The Chart](Lesson_29_Telling_The_Chart.md) | Can you tell a chart so someone who was not there understands it? | The telling order Who → Difference → Cause → Evidence → Check; answering a listener's question from the chart (the Sandpit Lid; the Music Room Door) |
+| [30 — Before And After](Lesson_30_Before_And_After.md) | How does a chart show who updated and whose expectation stuck? | Before and After blocks; reading the Expected column for change and the Noticed column for the new clue (the ice-cream van; the bakery door; PE day) |
+| [31 — Practice Final](Lesson_31_Practice_Final.md) | Where are the gaps before the final? | A 10-point practice paper behind folder screens at the final's pace, self-marking items 1–3, error analysis by rule, a conference shown with Moss, final setup (Gus and Lily at the garden gate) |
+| [32 — Final Assessment](Lesson_32_Final_Assessment.md) | Can each child show, on new cases read aloud, the year's comparing and checking? | The 39-point paper part of the final in four timed sections matching the lesson segments; the 11-point conference part follows one-to-one in the final week |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quiz | Own short period after Lesson 28 | 15 minutes, own sheet behind a folder screen, every item read aloud twice; items 1(b), 2(b), 3(b) one-to-one at the conference table, about 4½ minutes per child, 113 adult minutes over 3 days | 20 | [Q4 Quiz](Quiz/Q4_Quiz.md) | [Q4 Quiz Key](Quiz/Q4_Quiz_KEY.md) |
+| Test | Own period after Lesson 30 | 30 minutes, own sheet behind a folder screen, every item read aloud twice; items 2(c), 5(c), 6(e)–(f) one-to-one at the conference table, about 6½ minutes per child, 163 adult minutes over 5 days | 46 | [Q4 Test](Test/Q4_Test.md) | [Q4 Test Key](Test/Q4_Test_KEY.md) |
+| Project — Fair Day at Bramble Green | Set in Lesson 25; due at the test | Class centre time across Lessons 25–30 | 25 | [Q4 Project](Project/Q4_Project.md) | [Q4 Project Rubric](Project/Q4_Project_RUBRIC.md) |
+| Final | Lesson 32 (practice paper in Lesson 31) | paper part in Lesson 32's 30 minutes, four sections, own paper behind a folder screen, every item read aloud twice (39 points); conference items 11–13 one-to-one in the final week, about 7 minutes per child, about 175 adult minutes over five days (11 points) | 50 | [Final Exam](../Final/Final_Exam.md) | [Final Exam Key](../Final/Final_Exam_KEY.md) |
 
-**Lesson 29 — Explaining The Table.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+Homework every lesson: about 10 minutes, 5 points, on a new invented case; answers are in each lesson's Homework notes.
 
-## Do not move on until
+## Reading
 
-- **Lesson 25:** every student has four rows with evidence throughout
-- **Lesson 26:** every student receives a checked table with a specific note
-- **Lesson 27:** every student repairs and crosses out at least one
-- **Lesson 28:** every student completes four rows on outside material
-- **Lesson 29:** every student records a question they could not answer
-- **Lesson 30:** every student reads a finding naming a cause
-- **Lesson 31:** every student identifies one area to review
-- **Lesson 32:** all four outcomes are demonstrated
+Teacher background only; children never hear manuscript terms. All from the Core Edition.
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Section | Used in | Why |
 |---|---|---|
-| 25 | leave the evidence column blank | Refuse the row: point at something or cross it out. |
-| 26 | write this is good | Require a located note: name the row and the column. |
-| 27 | argue instead of repairing | Allow one defence if they can point at the evidence now. |
-| 28 | think it only works here | Build the first row together from the other subject. |
-| 29 | report no question | Brief the listener to ask one. |
-| 30 | read a finding with no cause | Ask the one question in front of the class. |
-| 31 | panic | Say clearly this one does not count. |
-| 32 | run out of time | The cause item is the Grade 3 prerequisite. Flag it first. |
+| Core 2.1 Core Variables | Lessons 25–30 | Keeps what is taken in, what is brought back from memory and the expectation as separate kinds of information; the chart's first three columns are the plain-words version. Its illustrative table describes an expectation being maintained when information aligns and revised when it diverges (Lesson 30). |
+| Core 2.2 Loop Structure | Lessons 29, 30 | The loop summary includes "update" (Lesson 30). The telling order in Lesson 29 is a classroom routine, not this sequence. |
+| Core 2.3 Affective Salience as Gain Control | Lesson 30 | Affective intensity as a persistence condition that adds no content: why a stuck expectation is not thereby right. |
+| Core 3.4 Variable Closure and Boundary Conditions | Lesson 27 | The requirement that active content stay identifiable so later cycles can be compared against it; the class habit of recording only what the story gives. |
+| Core 4.1 Affective Salience and Persistent Thought | Lesson 30 | The idea, shown to children as "the idea we are learning says", that what matters a lot tends to stick longer. |
 
-## Honest data rule
+## Materials to prepare
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+- Pip, Dot and Moss puppets (every lesson).
+- A large blank comparison chart on chart paper (two rows, four columns, Difference and Cause strips), reused all quarter; a second block headed "After the surprise" for Lesson 30.
+- Four column header cards (eye, thought cloud, forward arrow, pointing hand) and five telling cards (Who, Difference, Cause, Evidence, Check), large for the board and small sets for pairs.
+- Lesson 25: eight sticky notes; a kitchen-roll tube; a library book.
+- Lesson 26: the checking-note frame on a long strip; Bea's chart enlarged.
+- Lesson 27: one highlighter per child; small "?" cards.
+- Lesson 28: a clear jar with exactly 38 conkers (or counters) in about four layers of ten; a small jar; two card ramps (one on three books with a carpet strip, one on one book) and a ball, shown only.
+- Lesson 30: a toy van or picture; a "Thursdays from now on" card; Thursday and Friday envelopes and a play coin.
+- Lesson 31: a visible timer; green pencils; read-again cards; four coloured section cards A–D.
+- Lesson 32: final papers and adult script from the Final folder; the same section cards and read-again cards.
+- Project: one copy of "Fair Day at Bramble Green" per child, or the booklet version.
+
+## Printing
+
+| Lesson | Print per child | Print for the teacher |
+|---|---|---|
+| 25 | [Printout](Printouts/Lesson_25_Printout.md) (Story cards A–C and charts); [Homework](Homework/Lesson_25_Homework.md); [Project](Project/Q4_Project.md) | Story card A enlarged |
+| 26 | [Printout](Printouts/Lesson_26_Printout.md); [Homework](Homework/Lesson_26_Homework.md) | Bea's chart enlarged |
+| 27 | [Printout](Printouts/Lesson_27_Printout.md); [Homework](Homework/Lesson_27_Homework.md) | Kit's Paint Pots chart enlarged; the three notes on strips |
+| 28 | [Printout](Printouts/Lesson_28_Printout.md); [Homework](Homework/Lesson_28_Homework.md) | — |
+| Quiz | [Q4 Quiz](Quiz/Q4_Quiz.md) | [Q4 Quiz Key](Quiz/Q4_Quiz_KEY.md) |
+| 29 | [Printout](Printouts/Lesson_29_Printout.md); [Homework](Homework/Lesson_29_Homework.md) | The Moss question card (in the lesson) |
+| 30 | [Printout](Printouts/Lesson_30_Printout.md); [Homework](Homework/Lesson_30_Homework.md) | — |
+| Test | [Q4 Test](Test/Q4_Test.md) | [Q4 Test Key](Test/Q4_Test_KEY.md); [Q4 Project Rubric](Project/Q4_Project_RUBRIC.md) |
+| 31 | [Printout](Printouts/Lesson_31_Printout.md) (practice paper; cut off the answer card); [Homework](Homework/Lesson_31_Homework.md) | — |
+| 32 | [Printout](Printouts/Lesson_32_Printout.md) (final-day card); [Homework](Homework/Lesson_32_Homework.md); the final paper | Final adult script and key |

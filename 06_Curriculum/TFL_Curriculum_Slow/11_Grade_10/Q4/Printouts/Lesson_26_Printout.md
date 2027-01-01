@@ -1,214 +1,101 @@
-# Lesson 26 Student Printout — Consistency Is Not Evidence
+# Lesson 26 Printout — Two Factors, One Table
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Fernhill design card (invented study, no real participants)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+- Invented readers each read one short story. The ending was written **intense** (a rowing boat nearly overturns in a squall) or **mild** (the boat drifts gently back to shore). Intensity is a property of the story text; nobody was asked how they felt.
+- A week later each reader completes an unfinished passage. It opens with a cue sentence of **high overlap** (repeats the squall, the boat and the shoreline) or **low overlap** (mentions only a shoreline).
+- Outcome: does the completion mention the original ending?
 
----
+## Opening problem
 
-## Today's question
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 26 of 40 | 10 of 40 |
+| Mild ending | *(covered)* | *(covered)* |
 
-**Consistency Is Not Evidence: students discover their result fits alternatives equally well?**
+Does cue overlap matter for reentry in this table? ______________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- Turn counts into percentages first.
+- For each factor, find its difference **at each level of the other factor**.
+- **Interaction (two factors):** when the effect of one factor differs depending on the level of the other. Size = difference of the two differences.
+- Core 3.2: reentry "is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation." No form is given, so a table can be *consistent with* dependence on both but cannot confirm *how* they combine.
+- A story's intensity label is a stand-in, not E(t) measured.
+- **Bounded conclusion:** what was found, under which conditions, and what it does not show.
 
-My first answer to today's question:
+## Worked example — Fernhill (n = 40 per cell)
 
-____________________________________________________________
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 26 of 40 | 10 of 40 |
+| Mild ending | 14 of 40 | 4 of 40 |
 
-____________________________________________________________
+| Step | Working | Result |
+|---|---|---|
+| Percentages | 26/40, 10/40, 14/40, 4/40 | 65%, 25%, 35%, 10% |
+| Cue difference, intense | 65 − 25 | +40 points |
+| Cue difference, mild | 35 − 10 | +25 points |
+| Intensity difference, high cue | 65 − 35 | +30 points |
+| Intensity difference, low cue | 25 − 10 | +15 points |
+| Interaction | 40 − 25 (or 30 − 15) | 15 points |
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+*In this invented Fernhill table, the original ending was mentioned more often after a high-overlap cue at both intensity levels (by 40 points for intense endings, 25 for mild), and more often after intense endings at both cue levels (by 30 and 15 points). The cue difference was 15 points larger for intense endings. This is consistent with Core 3.2's expectation that reentry depends on both factors. It does not show the form of that dependence, it does not measure E(t), and, the data being invented, it says nothing about real readers.*
 
-Why:
+## Practice — Fernhill pilot (invented, n = 24 per cell)
 
-____________________________________________________________
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 18 of 24 | 9 of 24 |
+| Mild ending | 12 of 24 | 6 of 24 |
 
-## Words I need today
+| Step | Working | Result |
+|---|---|---|
+| Percentages | | |
+| Cue difference, intense (row 1 left − row 1 right) | | |
+| Cue difference, mild (row 2 left − row 2 right) | | |
+| Intensity difference, high cue (column 1 top − column 1 bottom) | | |
+| Intensity difference, low cue (column 2 top − column 2 bottom) | | |
+| Interaction | | |
 
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Your result is consistent with things other than the framework."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A result equally predicted by two alternatives.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student concluding their result discriminates nothing.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: An argument that the alternatives are less likely.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Show how each alternative explains three of their own results equally well.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Conclusion frame: *In this invented table, … was more common when … at both levels of …; the difference was … points larger when … . This is consistent with … . It does not show … .*
 
 ____________________________________________________________
 
 ____________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — Fernhill-B (invented, n = 32 per cell, same design)
 
-____________________________________________________________
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 20 of 32 | 12 of 32 |
+| Mild ending | 8 of 32 | 6 of 32 |
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
+Compute the percentages, both differences for each factor, and the interaction. Then write a bounded conclusion.
 
 ____________________________________________________________
 
 ____________________________________________________________
 
-## Carry forward
-
-> "Fitting is not supporting."
-
-In the next lesson I will need this because:
-
 ____________________________________________________________
 
-## After this lesson, I can
+## For discussion — Fernhill-C (invented, n = 40 per cell)
 
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 20 of 40 | 12 of 40 |
+| Mild ending | 16 of 40 | 8 of 40 |
 
----
+## Exit ticket (invented, n = 20 per cell)
 
-TFL Curriculum | Grade 10 | Lesson 26 | Student Printout
+| | High cue overlap | Low cue overlap |
+|---|---|---|
+| Intense ending | 12 of 20 | 8 of 20 |
+| Mild ending | 6 of 20 | 4 of 20 |
+
+1. The four percentages: ______________________
+2. Cue difference at each intensity, and the interaction: ______________________
+3. Finish: *This table cannot confirm the form of the Core 3.2 dependence because* ______________________

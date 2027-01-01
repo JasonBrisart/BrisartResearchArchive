@@ -1,228 +1,99 @@
-# Session 7 Student Printout — The Map Assembled
+# Session 7 Printout — When the Data Cannot Choose
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 2** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem (Reading Check)
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Preparation question (Core 4.5; Exploratory 3.7): rewrite each rival as a one-line mechanism.
 
----
+| Rival | Exploratory 3.7 phrase | Your one-line mechanism |
+|---|---|---|
+| Uncertainty-only | "simply carries generic uncertainty forward" | |
+| Arousal-only | "merely aroused without any content-specific memory" | |
+| Habit-based | "only repeating a habituated response" | |
 
-## Today's question
+Test each line: *does it produce recurrence of the predicted row without any content-specific simulation being kept alive by affect?*
 
-**The Map Assembled: students assemble all instruments into one executable map?**
+## Key idea
 
-## What I think before the session
+Core 4.5: "TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts." Its value depends on whether persistence and its relatives "remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives." The target is an attribution.
 
-Answer this **before** your teacher explains anything.
+- **Identification**: a design and its stated assumptions identify an attribution when different accounts predict different data from it.
+- **Observational equivalence**: two accounts predict the same data from a design, so no amount of that data separates them.
+- **Identifying assumption**: an assumption that, if true, makes the accounts' predictions differ (e.g. 'stakes do not change arousal').
 
-My first answer to today's question:
+Neither edition gives magnitudes, so the accounts predict directions and patterns. A rival that predicts the same direction is not beaten by a large effect. Give each rival its strongest reasonable mechanism before judging it.
 
-____________________________________________________________
+## The Orchard Gate Task (used in Sessions 7–11)
 
-____________________________________________________________
+A cart approaches an orchard gate and will enter one of three rows: east, middle or west. The participant types a sealed prediction of the row. Stakes are 1 or 10 points for a correct prediction; the cart is seen through fog or in a clear view.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+- The 4-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.
+- After each trial: a filler card sort with six probes asking what is on the participant's mind. Probes every 20 seconds — a study convention.
+- Coders blind to stakes code each probe M (names the predicted row), P (names the cart or gate with a different or no row) or N (anything else).
+- Strict: only a probe naming the same predicted outcome counts as a match. Lenient: a probe naming the same event with a different or unspecified outcome also counts. Both are study conventions. Orchard Gate studies use the strict rule.
+- **Recurrence count** = the number of the six probes coded M.
 
-Why:
+## Worked example — Study OG-O (invented)
 
-____________________________________________________________
+Dr Elias Fenmore, Halden Methods Unit. Observational: nothing is manipulated. N = 150; every participant sees the same 12 scenes (6 foggy, 6 clear) in one fixed order, all at 10 points. After typing each prediction and before the outcome, the participant rates the intensity of the prediction from 1 to 7. Across participants, mean rated intensity and mean recurrence count correlate **r = .34** (95% CI [.19, .47]).
 
-## Words I need today
+**Account table** (rows 1–2 worked in the lecture; rows 3–4 are your guided practice)
 
-**executable** — runnable by a competent stranger with no clarification.
+| Account | Mechanism (one line) | Route to a high intensity rating | Route to a high recurrence count | Predicted sign of r |
+|---|---|---|---|---|
+| TFL | affective support keeps the simulation active across more windows (Core 4.1, first bullet) | affective support attached to the prediction | the supported simulation persists and is named in later probes | positive |
+| Uncertainty-only | unresolved uncertainty is carried forward | participants who find the carts harder to read feel more intensely about each guess | unresolved trials are returned to in the filler sort | positive |
+| Arousal-only | | | | |
+| Habit-based | | | | |
 
-My own example: ____________________________________________________________
+**Verdict on OG-O.** If every row predicts a positive r and no row gives a size, OG-O is observationally equivalent across the four accounts and identifies no attribution. Licensed sentence: *In the Orchard Gate Task, rated intensity and recurrence were positively correlated (r = .34); TFL and each of the three Core 4.5 rivals predict this.*
 
-**collinearity** — predictors covarying so closely their effects cannot be separated.
+**Identifying-assumption table** (arousal-only row modelled in the lecture)
 
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "Most course designs cannot. Declaring it is the correct answer."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A map returning zero questions from one of two markers.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A map revised after the first marker found four gaps.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A map declared complete after one reader had no questions.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Rebuild the map and have two people mark it independently.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Rival | Identifying assumption | Design change that uses it | How the assumption could fail |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Arousal-only | stakes do not change arousal | manipulate stakes and check arousal | the points screen may itself be activating; the arousal measure may be noisy |
+| Uncertainty-only | | | |
+| Habit-based | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Non-example
 
-____________________________________________________________
+Same study, one change: suppose OG-O had found **r = .61**, and the abstract says *a correlation this strong favours TFL over the simpler accounts.* Write one sentence saying why the verdict on OG-O does not change.
 
-____________________________________________________________
+______________________________________________________________
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice — starters for the guided rows
 
-____________________________________________________________
+- *Under the ___ account, a high intensity rating comes from ___ and a high recurrence count from ___, so r is ___.*
+- *OG-O cannot separate TFL from ___ because ___.*
+- *If we assume ___, then ___ predicts ___ while TFL predicts ___.*
 
-### My work is complete when
+Check every rival row: is the rival given its strongest mechanism? Check every assumption: is it something that, if true, makes the predictions differ, and could it be checked?
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## On your own — Study OG-O2 (invented)
 
-## Compare with a partner
+Same 150 participants and scenes as OG-O. The team recomputes the correlation separately within the foggy scenes and within the clear scenes:
 
-My partner's idea:
+| Scenes | r (rated intensity × recurrence count, across participants) |
+|---|---|
+| All 12 scenes (OG-O) | .34 |
+| 6 foggy scenes | .31 |
+| 6 clear scenes | .33 |
 
-____________________________________________________________
+Their draft says: *Because the correlation survives within each level of fog, uncertainty is ruled out, and only TFL remains.*
 
-The strongest difference between our answers:
+(a) Which rival is the stratification aimed at? State the identifying assumption that would make that rival predict r ≈ 0 within a fog level.
 
-____________________________________________________________
+(b) Is the assumption plausible for a correlation computed across participants? Why?
 
-One question we still have:
+(c) Which accounts remain observationally equivalent to TFL, and why?
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) Rewrite the draft sentence so it claims no more than the data allow.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "That is what executable means."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 7 | Student Printout
+1. In one sentence, why is OG-O observationally equivalent across TFL and the arousal-only account?
+2. Name one identifying assumption that would make TFL and the habit-based account predict different data, and the design change it needs.
+3. True or false, with a reason: *a larger correlation would favour TFL.*

@@ -1,79 +1,30 @@
-# Lesson 23 Homework — Auditing For Identifiability
+# Lesson 23 Homework — Auditing A Trace
+**Grade 6** · Naming The System · **Quarter 3** · **20 minutes** · **5 points**
 
-**Grade 6** · Naming The System · **Quarter 3**
-**Follows:** Lesson 23 — Auditing For Identifiability · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Audit rules: **R1** only what the account gives, otherwise "not given" · **R2** each entry in its own column (memory in Minfo(t), feeling in E(t), expectation in Sim(t)) · **R3** the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement) · **R4** E(t) is never written as the reason for what Sim(t) or F(t) contains.
 
-Name: ______________________   Date set: ________   Due: ________
+**The account.** *Window 1. Nell turns the book van into Ropewalk Lane and sees a lorry parked across the library stop. She remembers that the Ropewalk Lane stop is the only space wide enough for the van. She expects to have to wait until the lorry moves. She is irritated. She stops behind the lorry. Window 2. The lorry driver waves and starts the engine. Nell expects the lorry to pull away within a minute. She is calmer. She keeps the engine running.*
 
----
+**A fictional classmate's trace** (E(t) levels are a classroom convention, not a manuscript value):
 
-## 1. Recall *(1 point)*
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) |
+|---|---|---|---|---|---|
+| 1 | lorry parked across the library stop | the Ropewalk Lane stop is the only space wide enough for the van | irritated | stop blocked, no other space, must wait until the lorry moves — stop behind the lorry | irritated (medium) |
+| 2 | lorry driver waves and starts the engine | she remembered the lorry had parked there last week too | the lorry will pull away within a minute | driver waving, engine started, lorry pulling away within a minute — keep the engine running | calmer (low) |
 
-Write the sentence Lesson 23 ended on, from memory:
+## Task 1 — Two faults (4 points)
 
-> "The failing ones are easy to spot in somebody else's work."
+The trace has two faults. For each: give the window and column, name the rule it breaks, and write the fix from the account.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Window and column | Rule broken | Fix |
+|---|---|---|
+| | | |
+| | | |
 
-____________________________________________________________
+## Task 2 — A wrong flag (1 point)
 
-____________________________________________________________
+Another classmate flagged Minfo(1) as invented. Explain why it is correct.
 
-## 2. The task *(2 points)*
-
-Audit a partner's five maps and mark every failing Sim(t).
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student receives an audit marking at least one failure
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Identifiability Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

@@ -1,37 +1,28 @@
-# Lesson 10 Homework: What the Story Says - Explain
+# Lesson 10 Homework — Doodle Borrows Chalk
 
-**02_Grade_01** · Quarter 2 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 2** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+For the adult reading this sheet: read the story aloud, then each task. The child draws a line, circles or points. A reply can come in four ways: **words** (speech bubble), **face** (face outline), **doing** (hand), **waiting** (clock: "waited" or "at once").
 
-## 1. Recall *(1 point)*
+**Story.** Doodle the Dragon is drawing on the playground. He asks the turtle, "Can I borrow your chalk?" The turtle waits a moment. She says, "Only the blue one." She pushes the blue chalk across the table, and she raises her eyebrows.
 
-Recall the distinction from memory: Ask: What words did the second puppet say? Do we know whether the turn will happen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 (4 points)
 
-## 2. The task *(2 points)*
-
-Sort three cards: words actually read; a possible ending; something the story does not tell us. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| "Draw a line from each picture of the turtle's reply to its icon." | Draws four lines. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+| Picture | | Icon |
+|---|---|---|
+| [Picture: the turtle pausing, a small clock above her head] | | [hand] doing |
+| [Picture: a speech bubble: "Only the blue one."] | | [face outline] face |
+| [Picture: the turtle's flipper pushing the blue chalk across the table] | | [clock] waiting |
+| [Picture: the turtle's face with raised eyebrows] | | [speech bubble] words |
 
+## Task 2 (1 point)
+
+| Adult reads | Child circles |
+|---|---|
+| "Was the turtle's reply a plain yes, a plain no, or a mixed reply?" | yes / no / a mixed reply |

@@ -1,37 +1,28 @@
-# Lesson 27 Homework: More Than One Interpretation - Compare
+# Lesson 27 Homework — Rocket Did Not Fetch
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Can't-decide frame (classroom convention, not from SST):** "Can't decide yet. We would need ___."
 
-## 1. Recall *(1 point)*
+Rocket is a robot dog. On Tuesday, Rocket did not fetch the ball. That day Rocket's battery light was orange (not green), and the ball was a new squeaky ball. The story has no other line about it.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+- Reason A: the battery was low.
+- Reason B: the new squeaky ball.
 
-## 2. The task *(2 points)*
+## Task 1 — Can't decide yet (3 points)
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Write your answer with the frame. Name a day that would keep one reason and take the other away.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+____________________________________________________________________
 
-## 3. Explain it *(1 point)*
+____________________________________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Fix a sentence (2 points)
 
-## 4. Carry forward *(1 point)*
+A reader writes: "It was the battery, because robots always need charging."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+What is wrong with it? (1 point) ______________________________________
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write a better answer. (1 point) ______________________________________

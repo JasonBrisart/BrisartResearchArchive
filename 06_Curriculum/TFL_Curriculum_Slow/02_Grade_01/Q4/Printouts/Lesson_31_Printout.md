@@ -1,210 +1,108 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
 
-**Grade 1** · Where Guesses Come From · **Quarter 4**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes** · **practice paper: 7 items, about 2 minutes each, not recorded**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult: this sheet is the practice paper. Read every item aloud twice, then wait. The child answers on this sheet behind a folder screen: tick, circle, draw a line, draw or write a word. Nobody says answers aloud. Wilbur the walrus (he) and Hester the heron (she) are at the Seaside Ferry.
 
----
+## Opening problem — practice item 1
 
-## Today's question
-
-**Practice Final: students rehearse the final under conditions?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**expect** — the proper word for a guess about what happens next.
-
-My own example: ____________________________________________________________
-
-**because** — the word that joins a guess to where it came from.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Look at the difference between the first and the last."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student identifies the because half as their weak point.
-
-| Step | What I write |
+| Adult reads | Child does |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Wilbur says four things. For each one, tick one box: notice, remember, expect or wish." (a) "Last time, the ferry bell rang before the ferry left." (b) "I hope I see a seal." (c) "The ferry will rock when the waves come." (d) "I can see the ferry man untying the rope." | Ticks one box in each row. Then ticks each answer that matches when the adult reads the answers. |
 
-Why this is a valid example:
+| Wilbur says | Notice | Remember | Expect | Wish |
+|---|---|---|---|---|
+| (a) | ☐ | ☐ | ☐ | ☐ |
+| (b) | ☐ | ☐ | ☐ | ☐ |
+| (c) | ☐ | ☐ | ☐ | ☐ |
+| (d) | ☐ | ☐ | ☐ | ☐ |
 
-____________________________________________________________
+## Key idea — how the final works
 
-## Guided practice
+| Paper part (Lesson 32) | Conference part (the final week) |
+|---|---|
+| Your own paper, behind your screen. | You and the adult at the conference table. |
+| The adult reads every question twice. | The adult reads every question twice. |
+| You tick, circle, draw a line, draw or write a word. | You say your thinking. The adult writes your words exactly. |
+| Nobody says answers out loud. | You can ask to hear it again. |
 
-### Example one
+## Worked example — practice item 2 (the teacher shows how)
 
-The case: A student finds they cannot produce a second cycle.
+Every morning the ferry leaves at 9 o'clock. Wilbur remembers this. This morning Hester read a note on the ferry hut: "Ferry at 10 today." Wilbur did not see the note.
 
-What was there before: ____________________________________________________________
+| Possible result | Would Wilbur be surprised? | Would Hester be surprised? |
+|---|---|---|
+| The ferry leaves at 9 o'clock | no | **yes** |
+| The ferry leaves at 10 o'clock | **yes** | no |
 
-What happened: ____________________________________________________________
+The ferry leaves at 10. **Wilbur expected the ferry at 9 o'clock. Then it left at 10.**
 
-How they relate: ____________________________________________________________
+Not this: "no" in every box. The grid is about what each one expected, not what is nice.
 
-### Example two — this one is different
+## Practice (together) — practice item 3
 
-The case: Treating the practice score as the final grade.
+| Adult reads | Child does |
+|---|---|
+| "Wilbur expects to get splashed on the ferry. **A.** Wilbur sees big waves by the jetty. **B.** On the last windy trip, the spray splashed the whole bench. **C.** Wilbur got splashed on the way across. **D.** Wilbur's hat is red. (i) Cross out the card from after. (ii) Circle the card that is not a source. (iii) Write the letters of the Remember card and the Notice card, and draw the back-arrows." | Crosses out one card; circles one card; writes two letters; draws two arrows. Then ticks each answer that matches. |
 
-Is this an example of today's idea?    YES  /  NO
+| Notice | | Remember | | Expect |
+|---|---|---|---|---|
+| | | | | Wilbur will get splashed. |
 
-What is missing:
+## On your own — practice items 4 to 7
 
-____________________________________________________________
+**4.**
 
-What would have to change for it to count:
+| Adult reads | Child does |
+|---|---|
+| "Wilbur sees a sign on the jetty: 'Ice-cream boat today.' He expects the ice-cream boat. It does not come. Wilbur never thinks about it again." Then: "Hester expects to catch a fish, 'because my beak is big'. She catches a fish. She never thinks about it again." | Circles in the table. |
 
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked against the key.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Came true? | Because good? | Sticks or fades? |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Wilbur: the ice-cream boat | yes / no | good / not good | sticks / fades |
+| Hester: a fish | yes / no | good / not good | sticks / fades |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**5.**
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "On Monday Wilbur expects two things: a boat race on Saturday, and a new life jacket on Thursday. On Tuesday he does not think about either. On Wednesday he notices **A** an orange jacket hanging on a hook, **B** a crab on the sand, **C** a toy sailing boat in a shop window. When he sees the toy boat, he says, 'The boat race is on Saturday!' Draw a line from each thing to the old expectation it is like, or to 'neither'. Then circle the thing that brought an expectation back." | Draws three lines; circles one letter. |
 
-____________________________________________________________
+| Wednesday | | |
+|---|---|---|
+| A — orange jacket | | neither |
+| B — crab | | boat race |
+| C — toy sailing boat | | new life jacket |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**6.**
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Wilbur ties the ferry rope three times. Walk the wool. For each join, circle holds or broken. Then write or draw the card that mends the broken join." | Circles one word for each join; writes or draws the mending card. |
 
-### My work is complete when
+| | Notice | Remember | Expect | Find out |
+|---|---|---|---|---|
+| Try 1 | The rope is wet. | A dry rope knot held last week. | The knot will hold. | The knot slips. |
+| Try 2 | Wilbur ties a double knot. | Last try, the knot slipped. | The double knot will hold. | The double knot holds. |
+| Try 3 | Wilbur ties a double knot again. | A dry rope knot held last week. | It will hold. | It holds. |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+Try 1 to try 2: **holds** / **broken** · Try 2 to try 3: **holds** / **broken**
 
-## Compare with a partner
+Mending card: ______________________________
 
-My partner's idea:
+**7.**
 
-____________________________________________________________
+| Adult reads | Child does |
+|---|---|
+| "Every trip, Wilbur finds a cushion on the ferry bench. Does Wilbur expect the cushion? **A.** Take the cushion away. **B.** Take the cushion away and paint the bench blue. **C.** Leave the cushion. Circle the change that would show it. Put a cross on the change that could not show it." | Circles one letter; crosses one letter. |
 
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+A · B · C
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Predicting means guessing on purpose" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to look at before next time."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name notice, remember, and expect in order
-- [ ] Write a complete expectation with a connected because
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 1 | Lesson 31 | Student Printout
+| Adult reads | Child does |
+|---|---|
+| 1. "On the final's paper part, do you say your answers out loud?" | Ticks yes or no. |
+| 2. "At the conference table, does the adult write your words down exactly?" | Ticks yes or no. |

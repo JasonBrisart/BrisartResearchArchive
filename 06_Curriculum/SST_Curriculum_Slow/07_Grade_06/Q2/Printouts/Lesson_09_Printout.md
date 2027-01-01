@@ -1,83 +1,93 @@
-# Lesson 9 Student Printout: Match, Mismatch, or Insufficient Information - Record
+# Lesson 9 Printout — What Happened and What It Meant
+**Grade 6** · Expectations Meet Feedback · **Quarter 2** · **45 minutes**
 
-**07_Grade_06** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-Can the outcome be compared with the prediction?
+Nell wrote two sentences about the same moment on Friday night.
 
-## What I think before the lesson
+> A. "The front row went quiet for about 5 seconds after the candle line."
+> B. "The front row didn't get the joke."
 
-“Thanks” matches predicted acknowledgment but does not resolve predicted adoption.
-My first answer, before explanation: __________________________________
+Ines missed Friday, but she has the club's video. Which sentence can she check? A / B / both
 
-## Words I need today
+Because: ______________________________________________
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+## Key idea
 
-## Follow-along notes
+- **Feedback**: the responses that actually happen after an action.
+- **Observation**: what was seen or heard, recorded so another observer could check it.
+- **Interpretation**: what someone thinks the observation means.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Camera test:** could a camera with a microphone record it? If someone could check it on a video, it is an observation. If they would have to share your opinion of the video, it is an interpretation.
 
-## Worked example : we do this together
+Interpretations are allowed in a record, but only in the notes, with the name of the person who made them.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+**Fully worked.** "Row B hated Act 1."
 
+1. Camera test: "hated" is a feeling given to row B. A camera cannot see it. → **Interpretation**.
+2. What could it rest on? "3 people in row B left at the interval." A camera can record that. → **Observation**.
+3. Record: Observation: *3 people in row B left at the interval.* Notes: *Nell's interpretation: row B hated Act 1.*
 
+**Partly completed.** Dev wrote: "The ending moved the audience." Dev's cue sheet has this note for the same moment: *After the final line, about 3 seconds of silence; a woman in row C wiped her eyes; then clapping.*
 
-### Example one
+1. Camera test: "moved" is ______________________. → Interpretation
+2. What could it rest on? Dev's note: "______________________________"
+3. Record: Observation: ______________________________ Notes: ______________________________
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not an observation, even though it sounds like one:** "Two children in row A looked bored during the storm scene." *Bored* is a meaning. What would a camera have seen? If the report does not say, write "not recorded". Do not invent it.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Part B. Nell's report on Friday's show.** Mark O or I and finish the camera test.
 
-## My own work
+| # | Sentence | O or I | A camera could / could not record this because… |
+|---|---|---|---|
+| 1 | 3 people in row B left at the interval. | | |
+| 2 | Row B hated Act 1. | | |
+| 3 | Clapping lasted about 8 seconds after Act 1. | | |
+| 4 | The applause was polite. | | |
+| 5 | Two children in row A laughed out loud at the candle line. | | |
+| 6 | Oskar's candle line was the funniest moment of the night. | | |
+| 7 | Nobody spoke during the lighthouse-storm scene. | | |
+| 8 | The audience was gripped by the storm scene. | | |
+| 9 | Ms Okafor wrote "pace!" twice in her notebook during Act 2. | | |
+| 10 | Ms Okafor was annoyed with the cast. | | |
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Pair each interpretation with the observation it seems to rest on: 2 → ___  4 → ___  6 → ___  8 → ___  10 → ___
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Part C. Kofi's report on the Saturday matinee**
 
-## Compare with a partner
+(a) The kids loved the lighthouse.
+(b) About 12 children pointed at the lighthouse when its light came on.
+(c) The ending confused people.
+(d) The interval was 15 minutes.
+(e) The parents were bored.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**The club's video log for the same show**
 
-## What my work showed
+| Time | What the camera recorded |
+|---|---|
+| 2:25 pm | Lighthouse light comes on. About 12 children point at it; several call out "Look!" |
+| 2:35 pm – 2:50 pm | Interval |
+| 3:08 pm | Final line. 4 seconds of silence, then clapping for about 10 seconds. Two adults ask the child beside them, "Did you like it?" |
+| Act 2 | Camera pointed at the stage the whole act. No faces in the parents' rows are visible. |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Mark each sentence O or I: (a) ___ (b) ___ (c) ___ (d) ___ (e) ___
+2. Rewrite (a) as an observation, using only the video log: ______________________________________________
+3. Rewrite (c) as an observation, using only the video log: ______________________________________________
+4. What can the record show about (e)? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Mark O or I.
+   "Ms Okafor smiled twice during the curtain call." ___
+   "Ms Okafor was proud of the cast." ___
+2. Video note: *8:09 pm, 5 people in the back row stand up and clap.* Rewrite this interpretation as an observation: "The back row thought it was the best show ever."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________

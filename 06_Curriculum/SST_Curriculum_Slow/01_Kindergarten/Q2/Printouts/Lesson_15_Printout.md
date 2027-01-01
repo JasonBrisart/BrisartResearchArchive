@@ -1,82 +1,56 @@
-# Lesson 15 Student Printout: A Reply Is Not an Ending - Integrate
+# Lesson 15 Printout — Answers We Can See
 
-**01_Kindergarten** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Kindergarten** · What Happened? · **Quarter 2** · **20 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+> **For the adult.** The child does not read or write. Act every scene with the puppets; say the ask aloud, then do the action without words. Cards (classroom convention): an action that gives or does what was asked = nodding-head card; a look alone = question card; ear card = words that do not say yes or no yet. Ask the same two questions each time: "What was asked? Does the doing give it?"
 
-## What I think before the lesson
+## Opening problem
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-My first answer, before explanation: __________________________________
+[Picture: Rosa the rabbit sitting in the middle of a bench; Tavi the tortoise standing beside it, speaking.]
 
-## Words I need today
+Tavi asks Rosa: "Can I sit on the bench?" "Watch with your eyes."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The adult says: "An **answer by doing** is an action that says yes or no without words. A look alone doesn't say yes or no."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example and non-example — the bench
 
-## Worked example : we do this together
+| Picture | What happened | Card |
+|---|---|---|
+| B1 | Tavi asks: "Can I sit on the bench?" | (the ask) |
+| B2 | Rosa slides along to make room. | nodding head — yes, by doing |
+| B3 | (replay) Rosa only looks at the bench, then at her snack. | ❓ question card — we don't know yet |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Practice (together) — a cup of water
 
-## Guided practice
+| Picture | What happened | Card |
+|---|---|---|
+| W1 | Pip asks Rosa: "Can I have a cup of water?" | (the ask) |
+| W2 | Rosa pours water into a cup and holds it out to Pip. | [card] |
+| W3 | (replay) Rosa only looks at the jug. | [card] |
 
+## On your own — Momo's bucket
 
-
-### Example one
-
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
-
-### Example two : this one is different
-
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
-
-## My own work
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Picture | What happened | Card |
+|---|---|---|
+| U1 | Momo asks Pip: "Do you want to share my bucket?" | (the ask) |
+| U2 | Pip holds out both hands and takes hold of the bucket handle beside Momo's paw. | [card] |
+| — | Momo asks Pip: "Will you fill it with sand?" | (the ask) |
+| U3 | Pip looks at the sand. | [card] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+| Picture | What happened | Card |
+|---|---|---|
+| — | Rosa asks Tavi: "Will you pass me the spoon?" | (the ask) |
+| X1 | Tavi passes Rosa the spoon. | [card] |
+| — | Momo asks Pip: "Can I see your shell?" | (the ask) |
+| X2 | Pip looks at his shell. | [card] |
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+> **Adult notes**
+> On your own: U2 ____ U3 ____  Put a nod card on a look? ____
+> What the child said about the action: ______________________
+> Exit ticket: 1 ____ 2 ____

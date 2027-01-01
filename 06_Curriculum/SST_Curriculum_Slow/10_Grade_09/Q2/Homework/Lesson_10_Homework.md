@@ -1,37 +1,25 @@
-# Lesson 10 Homework: Predicted Versus Observed Feedback - Explain
+# Lesson 10 Homework — Computing Prediction Error
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Kettle Row Farmers' Market** (invented). Osei is the market's new stall-row announcer. Before each market day he writes the response he expects from shoppers to his announcements; after each market day the market steward codes the shoppers' actual response. Both use the feedback scale: −3 strongly disapproving to +3 strongly approving, 0 neutral (classroom convention, not a manuscript value). Each market day is one time step.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| t (market day) | F̂_t | F_t | ε_t |
+|---|---|---|---|
+| 1 | 1 | 1 | |
+| 2 | 0 | 2 | |
+| 3 | 2 | 0 | |
+| 4 | −1 | −2 | |
 
-## 1. Recall *(1 point)*
+## Task 1 — Compute (2 points)
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Complete the ε_t column using ε_t = F_t − F̂_t. Show the subtraction for market day 4.
 
-## 2. The task *(2 points)*
+## Task 2 — Read the largest positive error (1 point)
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+On which market day was the shoppers' coded response more approving than Osei predicted, and by how much?
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 3 — Reverse the coding (2 points)
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+The steward decides to recode everything with +3 = strongly disapproving. Rewrite F̂_2 and F_2 on the reversed scale and compute the new ε_2. Then write one sentence explaining why the sign changed.

@@ -1,23 +1,90 @@
-# Quarter 3 Quiz
+# Quarter 3 Quiz — Pepper and Sol at the Sandpit
 
-**03_Grade_02** · SST: Trying Again · **Total: 20 points**
+**Grade 2** · Trying Again · **Quarter 3** · **15 minutes** · **20 points**
 
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+The adult reads every item aloud twice; the child answers only on this sheet (Part A) or, for item 5, quietly to the adult at the conference table (Part B).
 
-## Before you start
+**How this quiz runs (for the adult).**
+- **Part A — the child's own sheet (items 1–4, 16 points), whole class, in the 15-minute quiz period after Lesson 20.** Each child sits behind a standing folder screen with this sheet and a pencil. Read each item aloud twice and wait; children circle or tick on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 1 minute · items 1–4 about 2½ minutes each · collect 2 minutes (about 13 minutes).
+- **Part B — conference table, one child at a time (item 5, 4 points, about 1 minute per child).** Taken during work time on the day of the quiz and the next school day, out of earshot of the others. Read the item twice; you may say "Tell me again" once and nothing else; write the child's words exactly in the box.
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+**Class rules for this quiz (the adult reads each one when its item comes):**
+- **Check words:** Match — every part of the guess or expectation is what the story showed. Not a match — one part or more is different from what the story showed. Can't tell yet — the story has not shown it yet. Check the shown parts first.
+- **Try frame:** ___ expected ___. ___ tried ___. The response was ___. That was (a match / not a match / can't tell yet).
+- **Which page?** An expectation about what someone will say is checked by the response. An expectation about what someone will do is checked by the page that shows the doing.
 
-**1.** Ask: Was the idea heard? Do we know which game was chosen? Use this invented case: A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen. *(4 points)*
+---
 
-**2.** Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+## Part A — on your own sheet
 
-**3.** Create a contrasting non-example for a reply is not an ending. Explain the decisive difference and what remains unknown. *(4 points)*
+**1.** The expect line. *(2 points)*
 
-**4.** Ask: Was the idea heard? Do we know which game was chosen? Use this invented case: A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen. *(4 points)*
+**Adult reads (twice):** "Line 1: Pepper the puppy picked up her bucket. Line 2: Pepper said, *I think Sol will let me dig next to him and share his spade.* Line 3: Pepper asked, *Sol, can I dig next to you?* Line 4: Sol the cat said, *Yes, dig here,* and kept his spade in his paw." Then: "(a) Circle the number of the expect line. (b) Circle the number of the asking line."
 
-**5.** Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+(a) expect line: 1 · 2 · 3 · 4    (b) asking line: 1 · 2 · 3 · 4
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+---
+
+**2.** Part by part. *(4 points)*
+
+**Adult reads (twice):** "Pepper expected: *Sol will let me dig next to him and share his spade.* Sol said, *Yes, dig here,* and kept his spade in his paw. (a) For each part, circle same or different. (b) Circle the mark. (c) Tick the sentence that belongs on the record."
+
+| (a) Part of Pepper's expectation | Circle |
+|---|---|
+| Sol will let me dig next to him | same · different |
+| Sol will share his spade | same · different |
+
+(b) match · not a match · can't tell yet
+
+(c) ☐ "Sol kept his spade in his paw."  ☐ "Sol is greedy."
+
+---
+
+**3.** Which page checks it? *(4 points)*
+
+**Adult reads (twice):** "Pepper thought two things. Card A: *Sol will say yes to building a castle.* Card B: *Sol will build a castle with me.* Page 1: Pepper asked, *Shall we build a castle?* Sol said, *Good idea!* Page 2: Sol dug a moat by himself until the whistle blew. For each card, circle the page that checks it and the mark."
+
+| Card | Page | Mark |
+|---|---|---|
+| A — Sol will say yes to building a castle. | page 1 · page 2 | match · not a match · can't tell yet |
+| B — Sol will build a castle with me. | page 1 · page 2 | match · not a match · can't tell yet |
+
+---
+
+**4.** Three tries. *(6 points)*
+
+**Adult reads (twice):** "Pepper expected: *Sol will lend me his red bucket.* Try 1: Pepper asked, *Can I have your bucket?* Sol said, *I'm filling my moat with it.* Try 2: Pepper said, *You can use my spade if I use your bucket.* Sol said, *My spade is fine.* Try 3: Pepper said, *I'll fill your moat for you with it!* Sol said, *OK — fill it to the top!* and gave her the bucket." Then: "(a) Circle a mark for each try. (b) From try 1 to try 2, what changed? (c) Circle the words in try 1's response that try 3 answered. (d) Tick how many times the expectation is written on a try record."
+
+| Try | Response | (a) Mark |
+|---|---|---|
+| 1 | "I'm filling my moat with it." | match · not a match · can't tell yet |
+| 2 | "My spade is fine." | match · not a match · can't tell yet |
+| 3 | "OK — fill it to the top!" and gave her the bucket | match · not a match · can't tell yet |
+
+(b) the expectation · the try
+
+(c) Try 1's response: "I'm filling my moat with it."
+
+(d) ☐ once, at the top  ☐ again in every row
+
+---
+
+## Part B — at the conference table
+
+**5.** Asking nicely. *(4 points)*
+
+**Adult reads (twice), one-to-one:** "Later at the sandpit, Sol expected: *Pepper will give me a turn with her digger.* Sol said, *Please, please, may I have a turn with your digger?* Pepper said, *No — I need it for my tunnel,* and kept digging. A friend says, *Sol said please, so it was a match.* Is that right? Tell me why."
+
+| Adult writes the child's words exactly |
+|---|
+| |
+
+---
+
+## Score (adult, after marking)
+
+| Item | 1 | 2 | 3 | 4 | 5 | Total |
+|---|---|---|---|---|---|---|
+| Points | /2 | /4 | /4 | /6 | /4 | /20 |

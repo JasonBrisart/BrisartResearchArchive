@@ -1,79 +1,37 @@
-# Session 25 Homework — The Year In Protocols
+# Session 25 Homework — The Abbotsford Reentry Table
+**College Year 2** · Operationalisation and First Critique · **Quarter 4** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 4**
-**Follows:** Session 25 — The Year In Protocols · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Abbotsford study (invented) uses clips of a village-fete tombola stall. Each of 100 invented participants watches one clip that stops at an ambiguous moment and gives a sealed expectation (for example, *"The tombola drum will roll off the trestle."*). The high-intensity clip shows the drum wobbling at the trestle's edge beside a crowd of children; the low-intensity clip shows the stallholder refilling the drum. After a 20-minute unrelated task, each participant describes a later fete picture that shares many or few of the encoding scene's listed features. A blind coder marks a reentry episode when the sealed expected outcome reappears, unprompted, in the description.
 
-Name: ______________________   Date set: ________   Due: ________
+**Cue overlap score (Convention 12):** "Number of the six listed scene features shared between encoding and test scenes (study convention): high 4–6, low 0–2; 3 is not used in designs."
 
----
+**The six listed features of the encoding scene:** (1) red-and-white bunting; (2) tombola drum on a trestle; (3) brass hand bell; (4) a dog on a lead; (5) a stack of jam jars; (6) a green gazebo.
 
-## 1. Recall *(1 point)*
+**Results (reentry episodes, 25 participants per cell):**
 
-Write the sentence Session 25 ended on, from memory:
+| | High overlap | Low overlap |
+|---|---|---|
+| High intensity | 15 | 8 |
+| Low intensity | 9 | 3 |
 
-> "Next year: three accounts that explain your data as well as this one."
+## Task 1 (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Give each cell as a percentage (one decimal place). Then give the high- and low-intensity row percentages and the high- and low-overlap column percentages.
 
-____________________________________________________________
+## Task 2 (3 points)
 
-____________________________________________________________
+Score each test scene and say whether it can be used, and as which level.
 
-## 2. The task *(2 points)*
+- **Scene X:** red-and-white bunting, a tombola drum on a trestle, a brass hand bell, a stack of jam jars, a green gazebo.
+- **Scene Y:** a cake stall under a blue umbrella, a dog on a lead, a stack of jam jars, a man with a megaphone.
+- **Scene Z:** red-and-white bunting, a brass hand bell, a green gazebo, a coconut shy.
 
-Compare the first draft with the final and write what changed.
+## Task 3 (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Write a bounded conclusion for the table in two or three sentences. It must say what the table does not show about the 3 low/low participants with reentry and the 22 without.
 
-**Your teacher is looking for:** every student compares first and final
+## Task 4 (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 26 is **Practice Final**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+A second team proposes the test prompt: "Think back to the tombola: what happened next?" Explain what is wrong with it for a reentry study, and write a replacement prompt.

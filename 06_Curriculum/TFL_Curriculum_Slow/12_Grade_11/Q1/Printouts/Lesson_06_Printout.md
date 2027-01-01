@@ -1,228 +1,66 @@
-# Lesson 6 Student Printout — Measuring Persistence
+# Lesson 6 Printout — A Persistence Rule Fixed First
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+L09's first 12 rounds:
 
----
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Code | red 7 | red 7 | red 8 | red 7 | red 7 | blue 2 | red 7 | red 7 | green 5 | green 5 | red 7 | gold 1 |
 
-## Today's question
+How much did red 7 persist? One number: ____ How I counted: ______________________
 
-**Measuring Persistence: students prespecify a persistence criterion and a sampling interval?**
+## Key idea
 
-## What I think before the lesson
+Core 3.1: the regimes are defined by "changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input". Core 4.6: "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
-Answer this **before** your teacher explains anything.
+- **Prespecified** — written down, with its exact rule, before any data are seen.
+- **Persistence run** — the course rule for counting persistence (Convention 7): from the round where a coded prediction first appears, the number of immediately following rounds in which the identical code is written.
 
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A student who cannot name one has built the circle into the measurement."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A criterion with an explicit partial-match rule.
-
-| Step | What I write |
+| Course rule, classroom convention, not a manuscript value | Rule |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Convention 7 — Persistence run | From the round where a coded prediction first appears, count the immediately following rounds in which the identical code is written; stop at the first round with a different code. A partial match (same colour, different number; same shape, different number) counts as different. "Uncodeable" ends a run. Only the run that begins at the code's first appearance is counted; a later reappearance after a break does not start a new run (total recurrence is counted only when an item asks for it, and is then named "total recurrences"). |
 
-Why this is a valid example:
+## Worked example
 
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A named vulnerability in one's own criterion.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A criterion with no rule for borderline cases.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Complete both specifications and identify a post-hoc vulnerability in their own criterion.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Rule | Wording | Count for red 7 | Working |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A — course rule | Immediately following rounds with the identical code, from first appearance | 1 | Round 2 red 7; round 3 red 8 is different → stop |
+| B — same colour | Immediately following rounds with the same colour, from first appearance | 4 | Rounds 2–5 red; round 6 blue → stop |
+| C — total recurrences | Every later round with the identical code | 6 | Appears in rounds 1, 2, 4, 5, 7, 8, 11 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Non-example.** "After examining all 24 records, we adopted the counting rule that best captured persistence." Exact, but chosen after looking.
 
-____________________________________________________________
+## Practice
 
-____________________________________________________________
+Apply Convention 7 to L09's record.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Code | Round of first appearance | Following rounds with identical code | Run | Clause that decides it |
+|---|---|---|---|---|
+| red 7 | | | | |
+| red 8 | | | | |
+| blue 2 | | | | |
+| green 5 | | | | |
 
-____________________________________________________________
+## On your own
 
-### My work is complete when
+L20's first eight rounds:
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Round | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Code | green 3 | green 3 | green 3 | gold 3 | green 3 | green 3 | blue 8 | blue 8 |
 
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Course-rule run for green 3: ____
+2. Course-rule run for blue 8: ____
+3. Total recurrences of green 3: ____
+4. Which clause of Convention 7 decides answer 1?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Naming how your criterion could be gamed is what stops you gaming it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 6 | Student Printout
+Record: blue 4, blue 4, uncodeable, blue 4, blue 4, blue 5, gold 2, gold 2.
+1. Course-rule run for blue 4.
+2. Course-rule run for gold 2.
+3. Total recurrences of blue 4.

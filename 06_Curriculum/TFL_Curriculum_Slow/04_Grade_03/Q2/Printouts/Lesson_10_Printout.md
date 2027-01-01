@@ -1,214 +1,82 @@
-# Lesson 10 Student Printout — Checking Forwards
+# Lesson 10 Printout — Checking Forwards
+**Grade 3** · Right Now · **Quarter 2** · **35 minutes**
 
-**Grade 3** · Right Now · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+> At 7:15 on Tuesday morning the door of Crumb & Co. on Mill Lane stood open, and the first customers were coming in. Tuesdays were always busy. Mr Okafor was at the counter when he smelt burning. Through the oven glass he could see dark edges on the rolls. The tray had gone in at 7:00, and he knew ordinary rolls take 12 minutes — he had forgotten to set the oven timer. He was sure that if he left them they would come out black. "The rolls are burning — get them out now!"
 
----
+Decomposition B:
 
-## Today's question
-
-**Checking Forwards: students verify a decomposition by running it forwards?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**right now** — everything combined into the moment you are actually having.
-
-My own example: ____________________________________________________________
-
-**combine** — three things arriving together as one.
-
-My own example: ____________________________________________________________
-
-**decompose** — taking a moment apart to see what built it.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You can work backwards to the three things that built it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A decomposition that produces the described moment when run forwards.
-
-| Step | What I write |
+| Line | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 2 Noticed | the shop door is open and customers are coming in |
+| 3 Remembered | Tuesdays are always busy |
+| 4 Expected | more customers will come |
 
-Why this is a valid example:
+Is each line true in the story? ______ Is B a good decomposition of "The rolls are burning — get them out now!"? ______
 
-____________________________________________________________
+## Key idea
 
-## Guided practice
+**Forward check:** reading lines 2, 3 and 4 in order and asking whether they would build line 5; if they would not, the card or decomposition is wrong.
 
-### Example one
+Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
 
-The case: A decomposition marked because it would produce something else.
+A fail has a reason: **a line does not match the story**, or **the lines would not build line 5**.
 
-What was there before: ____________________________________________________________
+## Worked example
 
-What happened: ____________________________________________________________
+Decomposition A:
 
-How they relate: ____________________________________________________________
+| Line | |
+|---|---|
+| 1 Who and when | Mr Okafor at the counter of Crumb & Co., Tuesday, 7:15 |
+| 2 Noticed | a burning smell; dark edges on the rolls through the oven glass; the clock says 7:15 |
+| 3 Remembered | the tray went in at 7:00; ordinary rolls take 12 minutes |
+| 4 Expected | the rolls will come out black if he leaves them |
+| 5 Right now | "The rolls are burning — get them out now!" |
 
-### Example two — this one is different
+Read forwards: in at 7:00 + 12 minutes = done at 7:12. The clock says 7:15: 3 minutes too long. Black if left. So: burning — out now! **Forward check: pass.**
 
-The case: Accepting a decomposition because it sounds reasonable.
+Decomposition B read forwards: door open … Tuesdays busy … more customers … so "the rolls are burning"? It does not follow. **Forward check: fail — the lines would not build line 5.** All true, still wrong.
 
-Is this an example of today's idea?    YES  /  NO
+## Practice
 
-What is missing:
+> On Monday afternoon Nora was stamping books at the Brookfield Library desk when the returns-chute bell rang, and rang again, and again. Through the little window in the chute box she could see books piled right up to the top. A man was waiting at the desk to ask for a library card. Nora knew the chute box holds about 30 books and spills onto the floor if nobody empties it. She was sure the next book would land on the floor. "The chute box is full — empty it before books fall out!"
 
-____________________________________________________________
+| | Decomposition C | Decomposition D |
+|---|---|---|
+| 2 Noticed | the bell ringing again and again; books piled to the top of the chute-box window | a man waiting at the desk |
+| 3 Remembered | the box holds about 30 books and spills over if nobody empties it | library cards need a form |
+| 4 Expected | the next book will land on the floor | he will ask for a library card |
 
-What would have to change for it to count:
+Read 2, then 3, then 4. Do they build line 5? Does each line match the story?
 
-____________________________________________________________
+C: pass / fail. Reason: ______________________________
 
-## My own work
+D: pass / fail. Reason: ______________________________
 
-**Instructions.** Check a partner's six decompositions forwards and mark those that fail.
+## On your own
 
-Use your own material. Do not use my examples or your teacher's.
+> On a Sunday in June, Kayla walked down to the ice-cream kiosk in Brookfield Park. The kiosk was open, and there were six people in the queue. A dog was drinking from the pond nearby. Kayla remembered that the kiosk lady takes about a minute to serve each person. She was sure she would be waiting about six minutes. "Six people in front — about six minutes' wait."
 
-| # | What I observed | My reasoning | What it shows |
+| | E | F | G |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 2 Noticed | six people in the queue | the kiosk shutters are down | a dog drinking from the pond |
+| 3 Remembered | about a minute to serve each person | about a minute to serve each person | dogs must be kept on leads in the park |
+| 4 Expected | she will wait about six minutes | she will wait about six minutes | the keeper will tell the owner off |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+E: pass / fail. Reason: ______________________________
 
-____________________________________________________________
+F: pass / fail. Reason: ______________________________
 
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+G: pass / fail. Reason: ______________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+> Ivy's right now: "Wet seat — I'll wipe it with my glove first."
+> Decomposition: Noticed "the slide is tall" · Remembered "she is 7" · Expected "she will go down fast".
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Right now is just what I am seeing" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Backwards to find them, forwards to check them."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that the three parts combine into one experienced moment
-- [ ] Build a five-line reconstruction ending in a single combined statement
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 3 | Lesson 10 | Student Printout
+1. Read it forwards. Pass or fail? ______
+2. Reason: ______________________________

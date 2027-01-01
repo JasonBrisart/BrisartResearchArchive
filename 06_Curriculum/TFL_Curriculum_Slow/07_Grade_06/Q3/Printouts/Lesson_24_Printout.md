@@ -1,214 +1,89 @@
-# Lesson 24 Student Printout — The Identifiability Review
+# Lesson 24 Printout — Why Identifiability Matters
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Two traces of the same four windows: Ines at the Corner Loaf oven.
 
----
+| Window | Trace A — Sim(t) | Trace B — Sim(t) |
+|---|---|---|
+| 1 | the loaf will burn if left in past 34 minutes | something about the bread |
+| 2 | the loaf will burn if left in past 34 minutes | something about the bread |
+| 3 | the loaf will burn if left in past 34 minutes | something about the bread |
+| 4 | the loaf will be cooked through when it is cut | something about the bread |
 
-## Today's question
+In which trace did Ines's expectation change? In which did it stay the same all four windows? How do you know?
 
-**The Identifiability Review: students consolidate identifiability?**
+______________________________________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **persistence** — a simulation staying active from one window into the next.
+- Core 3.4: "The active simulation must remain identifiable so later cycles can be compared against it."
+- Core 5.1: "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior."
 
-My first answer to today's question:
+To say "the same expectation stayed active", you must be able to say **what** it was in each window. Same vague words ≠ same content.
 
-____________________________________________________________
+Inclusive count: windows 1 to 3 = 3 − 1 + 1 = 3 windows.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Trace A** (E(t) levels low / medium / high are a classroom convention, not a manuscript value)
 
-Why:
+| Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) |
+|---|---|---|---|---|---|
+| 1 | through the oven glass: crust golden; timer at 33 minutes | last Tuesday's batch burned at 35 minutes | the loaf will burn if left in past 34 minutes | golden at 33 minutes, last batch burned at 35, will burn past 34 — get the oven glove | alert (medium) |
+| 2 | glove on; crust edges darkening | the recipe card says 32–34 minutes | the loaf will burn if left in past 34 minutes | edges darkening, card says 32–34 minutes, will burn past 34 — open the door | alert (medium) |
+| 3 | door open; smell of toasting | not given | the loaf will burn if left in past 34 minutes | door open, toasting smell, will burn past 34 — lift the loaf out | alert (medium) |
+| 4 | loaf on the rack; tapping the base gives a hollow sound | the recipe card says a hollow sound means baked through | the loaf will be cooked through when it is cut | hollow sound, card says hollow means baked, will be cooked through — set it to cool | calm (low) |
 
-____________________________________________________________
+**Trace B** is identical, except every Sim(t) cell reads *something about the bread*.
 
-## Words I need today
+Trace A: windows 1→2 same ✓ · 2→3 same ✓ · 3→4 different. The burning expectation stayed active for windows 1–3 = **3 windows**, then was replaced.
 
-**Input(t)** — sensory evidence available in the current window.
+Trace B: *persisted for all 4 windows because the Sim(t) is the same in every row* — **not acceptable**. The entries cannot be identified, so no window can be compared with the next. **Persistence cannot be judged.**
 
-My own example: ____________________________________________________________
+**Partly completed.** Neve, keeper of the Harbourtown sea lock, watches a yacht nose in toward the closed lock gate: two traces of the same four windows.
 
-**Minfo(t)** — retrieved memory content active in the window.
+| Window | Trace C — Sim(t) | Trace D — Sim(t) |
+|---|---|---|
+| 1 | the yacht's bow will touch the lock gate | something with the yacht |
+| 2 | the yacht's bow will touch the lock gate | something with the yacht |
+| 3 | the yacht's bow will touch the lock gate | something with the yacht |
+| 4 | the yacht will stop a metre short of the gate | something with the yacht |
 
-My own example: ____________________________________________________________
+## Practice
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+| Question | Trace C | Trace D |
+|---|---|---|
+| Does each Sim(t) pass the identifiability rule? | | |
+| Can window 1 be compared with window 2? | | |
+| Where does the content change? | | |
+| Windows the first simulation stayed active | | |
 
-My own example: ____________________________________________________________
+Frame: *In Trace ___, persistence can be judged because each Sim(t) names ___. In Trace ___, it cannot, because ___.*
 
+## On your own
 
-## Follow-along notes
+Tam waits on the lighting desk for the "lights down" cue.
 
-Last lesson ended on this sentence: "The failing ones are easy to spot in somebody else's work."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A statement correctly marked invalid.
-
-| Step | What I write |
+| Window | Sim(t) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | the stage manager will call "lights down" within 10 seconds |
+| 2 | the stage manager will call "lights down" within 10 seconds |
+| 3 | the cue thing |
+| 4 | the stage manager will call "lights down" within 10 seconds |
 
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A statement correctly marked valid.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Marking by whether the statement sounds confident.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Review with ten statements marked valid or invalid Sim(t).
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Across which windows can we judge that the same simulation stayed active? How many windows? ______________________
+2. Can we say it stayed active from window 1 to window 4? Why or why not? ______________________
+3. What would a reader need in window 3 to decide? ______________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Hal, four windows. Sim(t): (1) *the pot will slide when the ferry hits the swell* (2) *the pot will slide when the ferry hits the swell* (3) *the pot will slide when the ferry hits the swell* (4) *the next swell will tilt the deck again within a few seconds*.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time: what decides whether a simulation survives."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 24 | Student Printout
+1. Across which windows did the same simulation stay active, and for how many windows? ______________________
+2. If every entry had been *pot stuff*, what could you say about persistence? ______________________
+3. Finish: Core 3.4 says the active simulation must remain identifiable so that ______________________.

@@ -1,37 +1,34 @@
-# Lesson 26 Homework: More Than One Interpretation - Explain
+# Lesson 26 Homework — Wanda's Carrot Cake
 
-**04_Grade_03** · Quarter 4 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Telling-clue test (classroom convention, not from SST):** "If reason A is right, the clue would come out ___. If reason B is right, it would come out ___. If both blanks are the same, the clue is not telling."
 
-## 1. Recall *(1 point)*
+At the Dingle Lane bake sale, Wanda the wombat sold only 3 slices of her new carrot cake with raisins. Her table was behind the hall door, where you can't see it from the path.
 
-Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+- Reason A: the raisins.
+- Reason B: the table behind the door.
 
-## 2. The task *(2 points)*
+Clues:
+- (a) At the next sale: cake with raisins, table moved out to the path.
+- (b) The cake had orange icing.
+- (c) At the next sale: cake without raisins, table moved out to the path.
+- (d) At the next sale: cake without raisins, table still behind the door.
 
-Write three explanations for a delayed fictional reply and an observation that could distinguish two. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+## Task 1 — Choose (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Write one clue that is telling: ______
 
-## 3. Explain it *(1 point)*
+## Task 2 — Both blanks (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+For your clue: If A is right, ________________________________.
 
-## 4. Carry forward *(1 point)*
+If B is right, ________________________________.
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Not telling (1 point)
 
-## How this is marked
+Choose one other clue and say why it is not telling.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+____________________________________________________________________

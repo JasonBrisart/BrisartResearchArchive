@@ -1,82 +1,92 @@
-# Lesson 31 Student Printout: A Careful Story Ending - Integrate
+# Lesson 31 Printout — Practice Final: Lighthouse Island
 
-**02_Grade_01** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 4** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What matched? What do we still not know?
+The adult reads every item aloud, two times. You answer on your own sheet, behind your folder screen; nobody says an answer out loud. This practice paper is not scored.
 
-## What I think before the lesson
+## Opening problem
 
-Read: “The puppet expected a reply. A reply arrived. The story stops.”
-My first answer, before explanation: __________________________________
+The adult shows three picture cards. Draw your answer on your whiteboard and hold it up only when the adult says "Show me".
 
-## Words I need today
+1. [Picture: a postbox on the harbour wall; Gull's card beside it: "The post boat will come tomorrow." A red stop sign under today's sunset.] Draw the mark.
+2. [Picture: Barnacle's card in two boxes, "Gull will bring a shell" · "and sing"; Gull arriving with a shell, beak shut.] Draw the mark.
+3. [Picture: the keeper's cap on a hook; Barnacle eating supper.] One finger: "Barnacle is the keeper." Two fingers: "Barnacle was the keeper in the game."
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+The rules box, with the same pictures as the Final's rules box:
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+| Picture | Means |
+|---|---|
+| [a card in a bin] | not a guess on our record: it was not on the Guess Board before anyone found out |
+| [two socks the same] · [two different socks] · [closed box] | match · not a match · can't tell yet. Close is not the same. Every part of the guess must happen. |
+| [two different guess cards with an arrow] · [two same guess cards with an arrow] | changed · stayed. Keep both: we never rub out a guess. |
+| [camera and microphone] · [thought cloud] · [sealed envelope with a question mark] | saw or heard · thinks it means · no answer yet |
+| [party hat] · [bare puppet head] · [closed book] | in the game · outside the game · the story doesn't say |
+| [open book] · [an apron on a hook] | after the game: right · not right now |
+| [open book] · [a pencil adding a squiggle] · [closed box] | told · made up · can't tell |
+| [a picture frame] · [a name badge] | describe · judge |
+| Job table | In the ___ game, ___ is the ___. |
+| First half and last half | Count the matches in each half. The story does not tell us about next time. |
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Sample row (not about Lighthouse Island): "Which is a hat?" [Picture: a hat] [Picture: a kettle]. Circle one picture. To change your answer, cross it out and circle again.
 
-## Guided practice
+## Practice — Lighthouse Island (practice paper, 10 points, 8 minutes)
 
+[Picture: a small island with a red-and-white lighthouse; Gull the Seagull on a rock; Barnacle the Turtle on the sand.]
 
+**1.** The tide *(2 points)*
 
-### Example one
+Adult reads (two times): "In the morning, two cards go on the Guess Board. Gull's card: 'The tide will cover the flat rock by lunch.' Barnacle's card: 'The tide will cover the tall rock by lunch.' At lunch, the flat rock is under the water. The tall rock, right next to it, is dry. Circle a mark under each card."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Card | At lunch | Circle the mark |
+|---|---|---|
+| Gull: [flat rock under water] | [Picture: flat rock under water; tall rock dry beside it] | [two socks the same] [two different socks] [closed box] |
+| Barnacle: [tall rock under water] | [the same picture] | [two socks the same] [two different socks] [closed box] |
 
-### Example two : this one is different
+**2.** A fish and a flight *(3 points)*
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Adult reads (two times): "Barnacle's card says, 'Gull will catch a fish and fly to the lighthouse.' Gull catches a fish. Then she sits on her rock and eats it. Circle the mark. Then circle the part of the card that did not happen."
 
-## My own work
+Barnacle's card: [Picture: Gull with a fish — "catch a fish"] [Picture: Gull flying to the lighthouse — "fly to the lighthouse"]
 
-Tell a three-sentence fictional story with an expectation, an event, and one unanswered question. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+What happened: [Picture: Gull on her rock eating a fish]
 
-### My work is complete when
+Mark: [two socks the same] [two different socks] [closed box]
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**3.** Two games *(2 points)*
 
-## Compare with a partner
+Adult reads (two times): "In the Lighthouse game, Barnacle turns the big lamp and Gull knocks on the door to visit. In the Boat game, Gull steers the boat and Barnacle pulls the ropes. Draw a line from each job picture to its box."
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Game | Barnacle's job | Gull's job |
+|---|---|---|
+| [lighthouse] Lighthouse game | [ ] | [ ] |
+| [boat] Boat game | [ ] | [ ] |
 
-## What my work showed
+Job pictures, in this order: [a rope — sailor] [a lamp — keeper] [a captain's hat — captain] [a knocking hand — visitor]
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+**4.** The flag *(3 points)*
 
-## Check myself
+Adult reads (two times): "Six times, Gull guesses which way the wind will blow the lighthouse flag. Here are her marks. Write how many matched in the first three tries and in the last three. Then circle the number of the careful sentence. One: 'Gull will always be right now.' Two: 'In the last three tries, more matched. The story does not tell us about tomorrow.'"
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Try | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Mark | [two different socks] | [two different socks] | [two socks the same] | [two socks the same] | [two socks the same] | [closed box] |
+
+First three matched: [ ] · Last three matched: [ ] · Careful sentence: [1] [2]
+
+## On your own
+
+Items 2, 3 and 4 are answered on your own, behind your folder screen.
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Draw the mark for a guess about a time the story never reaches.
 
-## Carry forward
+[Box for the drawing]
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+My seat for the Final is ready. My conference time is on the classroom door.

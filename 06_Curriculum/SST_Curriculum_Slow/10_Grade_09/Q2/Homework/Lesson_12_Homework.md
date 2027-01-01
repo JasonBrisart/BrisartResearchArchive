@@ -1,37 +1,32 @@
-# Lesson 12 Homework: Predicted Versus Observed Feedback - Transfer
+# Lesson 12 Homework — The Function Nobody Specified
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Copperleaf Museum Café** (invented). Ansel is the café's new host. After each busy visit (a coach party arriving), the café supervisor codes the customers' response to his welcome on the feedback scale: −3 strongly disapproving to +3 strongly approving (classroom convention, not a manuscript value). The record also gives Ansel's simulation before each visit. Each visit is one time step.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+| t (visit) | S_t | F_t |
+|---|---|---|
+| 1 | 1 | 2 |
+| 2 | −0.5 | 0 |
 
-## 1. Recall *(1 point)*
+Two rules for the predictive function f (both classroom conventions, not manuscript values):
+- Rule A: f(S) = S
+- Rule C: f(S) = S + 1 ("always expects a little better than the simulation")
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Compute under both rules (2 points)
 
-## 2. The task *(2 points)*
+Copy and complete.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+| t | Rule A: F̂_t | Rule A: ε_t | Rule C: F̂_t | Rule C: ε_t |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Which rule is right? (2 points)
 
-## 3. Explain it *(1 point)*
+A café regular writes: "Rule C is the correct SST rule, because at visit 1 it gives ε = 0." In two or three sentences, say what SST Appendix B.2 does and does not tell us about f, and why the record cannot decide between the two rules.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — Declare the convention (1 point)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Write the conventions box line for f that the class uses from now on, with its label.

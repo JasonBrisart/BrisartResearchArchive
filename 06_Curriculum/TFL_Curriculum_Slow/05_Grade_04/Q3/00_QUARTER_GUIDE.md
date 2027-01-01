@@ -1,108 +1,70 @@
-# Quarter 3 — Apply
+# Quarter 3 — Testing The Chain
+**Grade 4** · Carry Forward · **Quarter 3** · **8 lessons of 40 minutes**
 
-**Grade 4** · Carry Forward
-**Lessons 17–24** · **8 lessons**
+## What this quarter teaches
 
-## What is in this folder
+Pupils now work at the full length of eight rows and begin to test the idea from outside. They learn where one moment ends and the next begins (the genuine-moment rule), audit long traces and trace a "not in the row above" break back to a skipped moment, and repair long traces from the first break down with a recheck after every repair. Then they step back: they test everyday analogies for carrying forward with a four-question table, learn to write bounded statements about what a trace of a story character can and cannot show, and answer a classmate's argument that moments start fresh with a claim, an example and a reason that stops where the example stops. The quarter closes with the whole produce–audit–repair cycle done with a partner, and with a new kind of story — a picture strip — where the gaps between panels hide moments.
 
-| File or folder | What it is |
-|---|---|
-| `00_QUARTER_GUIDE.md` | You are here |
-| `Lesson_17_The_Eight_Row_Trace.md` | Lesson 17 — The Eight Row Trace |
-| `Lesson_18_Auditing_Eight_Rows.md` | Lesson 18 — Auditing Eight Rows |
-| `Lesson_19_Repairing_Eight_Rows.md` | Lesson 19 — Repairing Eight Rows |
-| `Lesson_20_Chains_In_Other_Subjects.md` | Lesson 20 — Chains In Other Subjects |
-| `Lesson_21_The_Chain_With_A_Gap.md` | Lesson 21 — The Chain With A Gap |
-| `Lesson_22_Explaining_Carry_Forward.md` | Lesson 22 — Explaining Carry Forward |
-| `Lesson_23_The_Audited_Chain.md` | Lesson 23 — The Audited Chain |
-| `Lesson_24_The_Chain_Review.md` | Lesson 24 — The Chain Review |
-| `Printouts/` | One student printout per lesson, plus the printout guide |
-| `Homework/` | One homework per lesson |
-| `Quiz/` | The quarter quiz and its key |
-| `Test/` | The quarter test and its key |
-| `Project/` | The project brief and its rubric |
+## Lessons
 
-## The lessons
-
-| # | Teacher lesson | Title | Student printout | Homework |
-|---|---|---|---|---|
-| 17 | `Lesson_17_The_Eight_Row_Trace.md` | The Eight Row Trace | `Printouts/Lesson_17_Printout.md` | `Homework/Lesson_17_Homework.md` |
-| 18 | `Lesson_18_Auditing_Eight_Rows.md` | Auditing Eight Rows | `Printouts/Lesson_18_Printout.md` | `Homework/Lesson_18_Homework.md` |
-| 19 | `Lesson_19_Repairing_Eight_Rows.md` | Repairing Eight Rows | `Printouts/Lesson_19_Printout.md` | `Homework/Lesson_19_Homework.md` |
-| 20 | `Lesson_20_Chains_In_Other_Subjects.md` | Chains In Other Subjects | `Printouts/Lesson_20_Printout.md` | `Homework/Lesson_20_Homework.md` |
-| 21 | `Lesson_21_The_Chain_With_A_Gap.md` | The Chain With A Gap | `Printouts/Lesson_21_Printout.md` | `Homework/Lesson_21_Homework.md` |
-| 22 | `Lesson_22_Explaining_Carry_Forward.md` | Explaining Carry Forward | `Printouts/Lesson_22_Printout.md` | `Homework/Lesson_22_Homework.md` |
-| 23 | `Lesson_23_The_Audited_Chain.md` | The Audited Chain | `Printouts/Lesson_23_Printout.md` | `Homework/Lesson_23_Homework.md` |
-| 24 | `Lesson_24_The_Chain_Review.md` | The Chain Review | `Printouts/Lesson_24_Printout.md` | `Homework/Lesson_24_Homework.md` |
-
-## Run it in this order
-
-| Step | Do this | Open |
+| Lesson | Question | What is new in this lesson |
 |---|---|---|
-| 1 | Set the quarter project | `Project/Q3_Project.md` |
-| 2 | Print and distribute the printout | `Printouts/Lesson_17_Printout.md` |
-| 3 | Teach Lesson 17: The Eight Row Trace | `Lesson_17_The_Eight_Row_Trace.md` |
-| 4 | Decide on homework | `Homework/Lesson_17_Homework.md` |
-| 5 | Print and distribute the printout | `Printouts/Lesson_18_Printout.md` |
-| 6 | Teach Lesson 18: Auditing Eight Rows | `Lesson_18_Auditing_Eight_Rows.md` |
-| 7 | Decide on homework | `Homework/Lesson_18_Homework.md` |
-| 8 | Print and distribute the printout | `Printouts/Lesson_19_Printout.md` |
-| 9 | Teach Lesson 19: Repairing Eight Rows | `Lesson_19_Repairing_Eight_Rows.md` |
-| 10 | Decide on homework | `Homework/Lesson_19_Homework.md` |
-| 11 | Print and distribute the printout | `Printouts/Lesson_20_Printout.md` |
-| 12 | Teach Lesson 20: Chains In Other Subjects | `Lesson_20_Chains_In_Other_Subjects.md` |
-| 13 | Decide on homework | `Homework/Lesson_20_Homework.md` |
-| 14 | **Quiz** | `Quiz/Q3_Quiz.md` |
-| 15 | Print and distribute the printout | `Printouts/Lesson_21_Printout.md` |
-| 16 | Teach Lesson 21: The Chain With A Gap | `Lesson_21_The_Chain_With_A_Gap.md` |
-| 17 | Decide on homework | `Homework/Lesson_21_Homework.md` |
-| 18 | Print and distribute the printout | `Printouts/Lesson_22_Printout.md` |
-| 19 | Teach Lesson 22: Explaining Carry Forward | `Lesson_22_Explaining_Carry_Forward.md` |
-| 20 | Decide on homework | `Homework/Lesson_22_Homework.md` |
-| 21 | Print and distribute the printout | `Printouts/Lesson_23_Printout.md` |
-| 22 | Teach Lesson 23: The Audited Chain | `Lesson_23_The_Audited_Chain.md` |
-| 23 | Decide on homework | `Homework/Lesson_23_Homework.md` |
-| 24 | Print and distribute the printout | `Printouts/Lesson_24_Printout.md` |
-| 25 | Teach Lesson 24: The Chain Review | `Lesson_24_The_Chain_Review.md` |
-| 26 | Decide on homework | `Homework/Lesson_24_Homework.md` |
-| 27 | Collect the project | `Project/Q3_Project.md` |
-| 28 | **Quarter 3 test** | `Test/Q3_Test.md` |
-| — | Reteach anything below standard | before the next quarter |
+| [17 — Eight Genuine Moments](Lesson_17_Eight_Genuine_Moments.md) | Where does one moment end and the next begin? | The genuine-moment rule; cutting a 300-word story into eight rows; rows that only split one noticing are not moments; no moment has a clock length. |
+| [18 — Auditing Eight Rows](Lesson_18_Auditing_Eight_Rows.md) | How does one skipped moment show up in a long trace? | Auditing eight rows; a skipped moment shows up as one "not in the row above" break in the row just after it; telling a skipped moment from an invented entry by looking in the story; a row that is both wrong and broken. |
+| [19 — Repair From The Top](Lesson_19_Repair_From_The_Top.md) | Why repair the first break first, and why recheck? | Order of repair; the recheck rule; an inserted row must itself be linked; a recheck finds the break the first repair did not mend. |
+| [20 — Is It Like A Relay?](Lesson_20_Is_It_Like_A_Relay.md) | Which everyday things that pass something on are like TFL's idea, and where do they stop being like it? | Analogies tested with a four-question table (relay baton, cricket scoreboard, dominoes, cake recipe); fits and fails; "Is it chosen?" |
+| [21 — What A Trace Can Show](Lesson_21_What_A_Trace_Can_Show.md) | What can a trace of a story character tell us, and what can it not? | Sorting claims into shows / does not show; the bounded-statement frame and the three things no trace of a story character can show. |
+| [22 — Answering Max](Lesson_22_Answering_Max.md) | How do you answer someone who says every moment starts fresh? | A three-part reply (claim, example, reason) to a flawed argument; revising a reply that claims more than its example shows. |
+| [23 — Produce, Audit, Repair](Lesson_23_Produce_Audit_Repair.md) | Can you build a trace, check someone else's, and fix your own after it is checked? | The full cycle with a partner on a new story; fair audit notes (row, reason, what the row above says); more than one honest trace of a story. |
+| [24 — A Chain In Pictures](Lesson_24_A_Chain_In_Pictures.md) | How do we trace a story told in pictures, where the gaps between panels can hide moments? | A picture strip as the story; "?" wherever no picture shows a memory or expectation; finding a hidden moment between panels from a picture clue. |
 
+## Assessments
 
-## The pivot lesson of this quarter
+| Assessment | When | Length | Points | Paper | Key or rubric |
+|---|---|---|---|---|---|
+| Quarter 3 quiz | Its own short period after Lesson 20 | 15 minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Q3 Quiz key](Quiz/Q3_Quiz_KEY.md) |
+| Quarter 3 test | Its own period after Lesson 24 | 40 minutes | 46 | [Q3 Test](Test/Q3_Test.md) | [Q3 Test key](Test/Q3_Test_KEY.md) |
+| Project: "The Snow Day Sledge Report" | Set in Lesson 17; due at the Quarter 3 test | worked on at home and in spare lesson time over Lessons 17–24 | 25 | [Q3 Project](Project/Q3_Project.md) | [Q3 Project rubric](Project/Q3_Project_RUBRIC.md) |
 
-**Lesson 21 — The Chain With A Gap.** If you set homework only once this
-quarter, set it after this one. If you are short of time, cut anything before
-cutting this.
+Homework: one sheet per lesson, about 15 minutes, 5 points; answers are in each lesson's Homework notes.
 
-## Do not move on until
+## Reading
 
-- **Lesson 17:** every student has eight rows with inheritance in rows two to eight
-- **Lesson 18:** every student receives an audited eight-row trace
-- **Lesson 19:** every student repairs from the first break downward
-- **Lesson 20:** every student produces six rows on outside material
-- **Lesson 21:** every student handles the gap rather than ignoring it
-- **Lesson 22:** every student records an unanswered question
-- **Lesson 23:** every student has an audited and repaired eight-row trace
-- **Lesson 24:** the class classifies at least six breaks correctly
+Pupils do not read or quote the manuscript. The Core is teacher background only; each lesson quotes the exact words it rests on.
 
-## Errors to expect this quarter
-
-| Lesson | Students will | Correct it by |
+| Core section (exact title) | Lessons | What the teacher takes from it |
 |---|---|---|
-| 17 | split four moments in half to reach eight | Check the content: rows three and four say the same thing. |
-| 18 | audit the whole thing rather than finding the first break | One break. After that the trace is unreliable anyway. |
-| 19 | repair only the marked row | Ask them to re-read from the repair down. |
-| 20 | think it only applies here | Build the first two rows together from the other subject. |
-| 21 | treat the gap as a reset | Ask what they woke up already thinking about. |
-| 22 | report no question | Brief the listener to ask one. |
-| 23 | run out of time before repairing | Time-box the produce step hard. The repair is the assessed part. |
-| 24 | confuse wrong with broken | Re-run the distinction on every disputed row. |
+| 2.1 Core Variables | 17, 20, 22 | The opening sentence ("discrete temporal windows that may be understood as bounded cycles of updating") — cycles are bounded, but no length is given; the integrated current state is "carried forward to influence what happens next"; the predictive simulation arises "from current input, retrieved memory, and the system's prior condition". |
+| 2.2 Loop Structure | 18, 19, 20, 22, 23, 24 | The integrated state "is then propagated forward as a prior that conditions subsequent simulation and updating": the handing on is part of every cycle, and a trace records only some of it. |
+| 3.4 Variable Closure and Boundary Conditions | 17, 18, 23 | Temporal cycle row: "Processing unfolds in repeatable bounded cycles." Simulation coding row: "The active simulation must remain identifiable so later cycles can be compared against it." — the background to the class's insistence on specific, checkable entries. |
+| 4.4 Minimal Empirical Outline | 21 | Describes what "Any later empirical translation of TFL would need"; it reports no results. |
+| 4.6 Scope of Empirical Specification | 21, 22 | Any rendering is "one illustrative expression of the framework rather than as the framework itself" — our trace tables are a classroom rendering, not TFL. |
+| 5.2 Limits of Introspective Report | 21 | Report "cannot bear the full interpretive weight of the model on its own"; a trace of an invented character is further away still. |
 
-## Honest data rule
+The classroom conventions used this quarter (each labelled in its lesson): the trace table, the specific test, the link test, wrong vs broken, the question mark, the audit, the repair rule, the recheck (new, Lesson 19), the genuine-moment rule (new, Lesson 17) and the bounded-statement frame (new, Lesson 21). None of them is a manuscript rule. No lesson gives a moment a length in time.
 
-If a classroom activity does not produce the expected pattern, preserve the
-result. Do not re-run it to get a tidier outcome, and do not change any student's
-classification. Ask instead whether the method could have detected the pattern at
-all, and record the answer. A result that does not fit is a result.
+## Materials to prepare
+
+- **Lesson 17:** a rope or string about 1 m long; copies of the Q3 project sheet to hand out.
+- **Lesson 18:** red pencils; a ruler per pupil.
+- **Lesson 19:** scissors and glue sticks (or sticky notes) for inserted row strips. The printout carries three new stories and their audited traces.
+- **Lesson 20:** a relay baton or rolled newspaper; ten dominoes or small books; a mixing bowl and spoon.
+- **Lesson 21:** claim cards S1–S8 cut out, one set per pair, with SHOWS / DOES NOT SHOW labels; a poster of the three things no trace of a story character can show (kept up for the rest of the year).
+- **Lesson 22:** the three-limits poster from Lesson 21; strips of card headed CLAIM, EXAMPLE, REASON for pupils who need them.
+- **Lesson 23:** a visible timer; a second-colour pencil per pupil for audit marks.
+- **Lesson 24:** the six "Rain at the Fernhill Fete" panels and the four "Zara's Prize Box" panels drawn on A3 card or projected, from the exact descriptions in the lesson (the wet tickets in panel 3 and the box on its side in panel 3 must be clearly drawn); scissors and glue.
+
+## Printing
+
+| Lesson | Print per pupil | Print per pair or class |
+|---|---|---|
+| 17 | [Printout](Printouts/Lesson_17_Printout.md); [Homework](Homework/Lesson_17_Homework.md); [Q3 Project](Project/Q3_Project.md) | — |
+| 18 | [Printout](Printouts/Lesson_18_Printout.md); [Homework](Homework/Lesson_18_Homework.md) | — |
+| 19 | [Printout](Printouts/Lesson_19_Printout.md); [Homework](Homework/Lesson_19_Homework.md) | — |
+| 20 | [Printout](Printouts/Lesson_20_Printout.md); [Homework](Homework/Lesson_20_Homework.md) | — |
+| 21 | [Printout](Printouts/Lesson_21_Printout.md); [Homework](Homework/Lesson_21_Homework.md) | one set of claim cards S1–S8 per pair (cut from a spare printout) |
+| 22 | [Printout](Printouts/Lesson_22_Printout.md); [Homework](Homework/Lesson_22_Homework.md) | — |
+| 23 | [Printout](Printouts/Lesson_23_Printout.md); [Homework](Homework/Lesson_23_Homework.md) | — |
+| 24 | [Printout](Printouts/Lesson_24_Printout.md); [Homework](Homework/Lesson_24_Homework.md) | one set of panels for display (from the lesson's descriptions) |
+| Quiz | [Q3 Quiz](Quiz/Q3_Quiz.md) | — |
+| Test | [Q3 Test](Test/Q3_Test.md) | — |

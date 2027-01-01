@@ -1,19 +1,48 @@
-# Scoring Guide — Quarter 4 Project
+# Quarter 4 Project — Rubric
+**Grade 9** · The Formal System · **Quarter 4** · **set in Lesson 25, due after Lesson 30** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Write a structural argument costing a proposed modification
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Each student chooses one of three invented proposals that no lesson argued — (A) let the fading rate depend on Input(t); (B) add a cue-overlap code for delayed reentry; (C) compute E(t) from the mismatch |Input(t) − Sim(t)| — and writes a five-part structural argument, a steelman of the opposite conclusion, and replies to the two challenges supplied with that proposal. Each proposal comes with its own invented data (Ramsay at Brannock Lock; Ewan at the Inchmore pontoon; Bryony at Kettlewell weir). The verdict reached earns nothing by itself; a well-argued verdict different from the reference values below can earn full marks. The testability criterion has two clauses, each worth 2 points: the testability cost, and the bounded conclusion.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Change stated precisely | 4 | 4: says exactly what changes and where, with every added number labelled a convention — A: C5's single d replaced by a rate set by Input(t) (1 at Input 5 or more, 3 below), θ and T2 unchanged; B: a per-cycle code C(t), a cut-off of 7, and re-entry of the earlier value overriding T2; C: E(t) no longer coded but computed as the size of the gap between Input(t) and Sim(t), T1–T3 unchanged | 2–3: the change is named but one of its parts (the cut-off, what is overridden, what stays the same) is missing or unclear | 1: the change is misdescribed (e.g. A described as a change to θ; C described as putting E(t) into the bracket) | 0: no change stated |
+| Manuscript position with exact quotes | 5 | 5: at least two exact quotes with correct sections that bear on the exact point (A: Core 2.5 "Conditions of fading…", Core 2.3 "exclusively"; B: Core 3.2 on reentry, Core 3.4 closure; C: Core 2.1's E(t) definition, Core 3.4 contradiction handling); and source tension 2 is disclosed — the Core gives no value for the rates and cut-off (A), the overlap scale and cut-off (B), or θ and the weights (C), so each is a classroom convention | 3–4: quotes exact but one is off-point, or tension 2 not disclosed | 1–2: a quote is inexact, attributed to the wrong section, or a classroom number is attributed to the Core | 0: no manuscript position, or an invented quote |
+| Permitted-adaptation and defining-condition analysis | 4 | 4: verdict uses a Core 4.6 level or the not-permitted list and checks the Core 3.4 defining conditions, with the reason tied to the change (see reference values) | 2–3: correct verdict with a thin reason, or defining conditions not checked | 1: verdict rests on silence ("never mentioned, so forbidden") or on realism rather than the Core 4.6 test | 0: no verdict |
+| Testability cost and bounded conclusion | 4 | 4: *testability (2)* — says what records could still contradict the changed model, or why none could, using the proposal's data; *bounded conclusion (2)* — one conclusion that gives the verdict, names the conventions it depends on and says what it does not show | 2–3: one clause full and the other thin — testability addressed without the data or without saying how it changes, or a conclusion that gives the verdict but omits the conventions or what is not shown | 1: claims no cost where there is one, or the conclusion is about a person or calls a classroom number the Core's | 0: neither testability nor conclusion |
+| Steelman a supporter would sign | 4 | 4: most defensible form, best sourced reasons, the obvious objection answered; no sentence a supporter would refuse | 2–3: a fair case missing one of the three checks | 1: a strawman (attributes a view supporters do not hold, or rests on "everyone knows") | 0: no steelman |
+| Challenge replies engage | 4 | 4: both replies answer the specific point raised (engaging, or conceding and bounding), each with its point and type named | 2–3: one reply engages, the other restates or answers a different point | 1: both replies restate the original argument | 0: no replies |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+## Reference values
+
+**Proposal A (Ramsay, Brannock Lock).** E(1) = 9; Input 7, 6, 2, 3.
+- Proposal: d(1) = 1 (Input 7), d(2) = 1 (Input 6), d(3) = 3 (Input 2): E = 9, 8, 7, **4**. E(1)–E(3) ≥ 5 persist; E(4) = 4 < 5 → **released after cycle 4**.
+- Fixed d = 1 (C5): 9, 8, 7, 6, 5, 4 → released after cycle 6 (E(5) = 5 still persists).
+- Fixed d = 3 (C5): 9, 6, 3 → released after cycle 3.
+
+Position: Core 2.5 names "Conditions of fading" as a dimension but gives no rate and says nothing about what sets it (silence, and tension 2). Core 2.3's "exclusively" restricts what affect does — it governs persistence and nothing else — not what may change affect; under the proposal E(t) still alone decides persist or release. A strong argument also notes Core 5.3's "how quickly they fade" as a place where the Core expects rates to differ, without saying how. Permitted? Not as a plain change of "parameter values" (Core 4.6): on the course's reading (Lesson 25), a parameter value is a number set for a run, and here d moves with Input(t) inside the run — a new rule, not a value. The defensible route is that Core 2.5 names "Conditions of fading" as a controllable dimension and is silent on what sets them, so the rule may be argued as a classroom specification of a fading condition: permitted only as a labelled classroom choice, never as something the Core states. Nothing on Core 4.6's not-permitted list is eliminated and no Core 3.4 defining condition is removed — affective persistence remains, since E(t) alone still decides persist or release. A careful student adds that Input(t) now influences persistence indirectly, which the Core neither states nor forbids. Accept either verdict — ‘a labelled specification of the fading dimension the Core names’ or ‘not a permitted adaptation, because it sits at none of Core 4.6's levels’ — when the argument engages with the difference between a value and a rule and with the Core's silence on what sets fading; a verdict of ‘permitted: parameter values’ that does neither earns at most 2 of the 4 points for this criterion. Testability: with the two rates and the cut-off fixed before the run, these data predict release after cycle 4, so a record showing persistence through cycle 5 contradicts the run; chosen after seeing the record, the three numbers could fit almost any release cycle. Challenge A1: engaging — "exclusively" limits affect's role, not the causes of its change; persistence is still decided by E(t) against θ (Core 2.5 persistence rule); or conceding and bounding — the rule gives Input(t) an indirect say the Core does not state, so the conclusion holds only as a labelled classroom choice. Challenge A2: engaging — only if the numbers are chosen after the record; fixed in advance they make one prediction per record (cycle 4 here), and the data show that prediction differs from both fixed-d rules (cycles 6 and 3), so records can tell them apart.
+
+**Proposal B (Ewan, Inchmore pontoon).** C(3) = 3 and C(4) = 5 are below 7: no re-entry. C(5) = 8: under the proposal **Sim(6) = 8** (the earlier simulation re-enters), whatever E(5) is. Under T2 alone, E(5) = 2 < 5 → release, Sim(6) = F(5) rounded = **5**.
+
+Position: Core 3.2 names cue overlap, but says reentry depends on "the affective intensity attached to the earlier simulation together with the degree of cue overlap"; the proposal keeps the overlap and drops the affective part ("whatever E(t) is"). C(t) is not in Core 3.4's closure list. The Core gives no overlap scale or cut-off (tension 2). Permitted: not as stated — a free per-cycle code is an undeclared variable (closure, Core 2.1, 3.4), and the rule cuts affect out of reentry. A defensible variant: compute overlap from declared variables (how far Input(t) matches the stored content of the earlier simulation) as one of the "retrieval functions" or "feature mappings" that Core 4.6 permits, and let re-entry also depend on how strongly affect supported the earlier simulation; "content-identifiable simulation" (Core 4.6) is needed for any reentry rule, since the earlier simulation must be identified. Testability: a C(t) chosen after seeing whether reentry happened fits any record (Lesson 11); an overlap rule fixed before the run can be contradicted (here it predicts Sim(6) = 8 against T2's 5). Challenge B1: engaging — naming a factor in 3.2 is not declaring a variable, and 3.2 ties reentry to affect as well; the Core-faithful move is to build overlap from declared variables. Challenge B2: conceding and bounding — agreed for a judgement made after the fact; the conclusion holds only for an overlap rule stated before the run.
+
+**Proposal C (Bryony, Kettlewell weir).** Weights (0.5, 0.3, 0.2), θ = 5, Sim(1) = 2.
+- Cycle 1: E(1) = |9 − 2| = 7 → persist; F(1) = 4.5 + 1.8 + 0.4 = **6.7**; Sim(2) = 2.
+- Cycle 2: E(2) = |9 − 2| = 7 → persist; F(2) = 4.5 + 2.1 + 0.4 = **7.0**; Sim(3) = 2.
+- Cycle 3: E(3) = |3 − 2| = 1 → release; F(3) = 1.5 + 1.2 + 0.4 = **3.1**; Sim(4) = 3.
+
+The simulation is held while the evidence contradicts it most (Input 9 against Sim 2) and released only once the evidence agrees with it. Position: Core 2.1 defines E(t) as "The affective intensity associated with the present cycle", not as a mismatch; Core 3.4's contradiction-handling row says that "As contradiction intensifies, the active simulation becomes more likely to be revised or let go" — the rule does the reverse. The weights and θ are classroom conventions (tension 2). Permitted: not permitted — it eliminates "contradiction-driven updating or suppression" (Core 4.6) and works against the Core 3.4 defining condition "the possibility of contradiction-driven revision or release"; it also replaces affect's own definition. No new variable is added, which a strong answer notes in the steelman. Testability: nothing is fitted after the record, so a run can still be contradicted; the cost is that E(t) is no longer an independent record — any E column must equal |Input − Sim| — so a record of affect cannot test anything separately. Challenge C1: engaging — a feature mapping maps features of a case onto a variable's coding; this rule fixes E(t) by a formula of two other variables, and with it large contradiction always keeps the simulation, against Core 3.4. Challenge C2: engaging — the release in cycle 3 comes from agreement (E(3) = 1), not contradiction; had Input stayed at 9, E would have stayed at 7 and the simulation would never have been released.
+
+## Use of results
+
+| Pattern | Send back to |
+|---|---|
+| Change stated vaguely, or a classroom number left unlabelled | Lesson 25 guided frame, part 1 starter |
+| Classroom number attributed to the Core, or tension 2 undisclosed | Lesson 29 three-band map; Reteaching M2 |
+| Verdict from silence or realism | Lesson 25 non-example (Kit); Reteaching M8 |
+| Testability missing or without the data, or conclusion about a person | Lesson 11; Lesson 16; Reteaching M7 |
+| Strawman steelman | Lesson 26 partner test |
+| Replies restate | Lesson 28 two-step check |

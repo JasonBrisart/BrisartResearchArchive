@@ -1,82 +1,61 @@
-# Lesson 27 Student Printout: A Job for This Game - Compare
+# Lesson 27 Printout — Swapping Jobs
 
-**03_Grade_02** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 4** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
+*For the adult: read every part aloud. The child says, points or draws; you write the child's words in the table.*
 
-## What I think before the lesson
+## Opening problem
 
-In one story game, a puppet hands out cards. In the next game, the same puppet collects counters.
-My first answer, before explanation: __________________________________
+[picture: the Bramble Lane playground — a shed on the left, a slide on the right. Moss the turtle (yellow boots) wears a "seeker" badge. Pip the fox (green cap) wears a "hider" badge.]
 
-## Words I need today
+Adult asks: Round 1 — what does Moss expect? Round 2 — the badges swap. What does Pip expect?
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+## Key idea
 
-## Follow-along notes
+When the jobs swap, what each character expects swaps too.
+Check the badge first.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Starter: **In round ___, ___ is the ___, so ___ expects ___.**
 
-## Worked example : we do this together
+## Worked example — Part A: hide-and-seek
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| | Round 1 | Round 2 |
+|---|---|---|
+| **Moss** | seeker — expects to find Pip behind the shed | hider (under the slide) — expects Pip will not find her |
+| **Pip** | hider (behind the shed) — expects Moss will not find him | seeker — expects to find Moss behind the shed |
 
-## Guided practice
+## Practice — Part B: fill it in together
 
+| | Round 1 [badge: seeker / hider] | Round 2 [badge: hider / seeker] |
+|---|---|---|
+| **Moss** | seeker — expects to find Pip behind the shed | |
+| **Pip** | | |
 
+What is different? ______________________________
 
-### Example one
+## On your own — Part C: ring toss
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Round 1: Pip is the **tosser**. Hazel is the **scorekeeper**. Round 2: they swap.
 
-### Example two : this one is different
+Picture cards: [counting the rings — 1, 2, 3]  [standing behind the line]
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+- The tosser expects the scorekeeper to count the rings.
+- The scorekeeper expects the tosser to stand behind the line.
 
-## My own work
+| | Round 1 | Round 2 |
+|---|---|---|
+| **Pip** | | |
+| **Hazel** | | |
 
-Assign one fictional character two game jobs. Draw the game label beside each job. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+What is different? ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Round 2 of hide-and-seek. Which job does Moss have? seeker / hider
+2. Ring toss round 2. Hazel is the tosser. What does she expect Pip to do? (say)
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult notes | |
+|---|---|
+| What the child said or did | |

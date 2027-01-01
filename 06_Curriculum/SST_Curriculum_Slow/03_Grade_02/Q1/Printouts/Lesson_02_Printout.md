@@ -1,82 +1,68 @@
-# Lesson 2 Student Printout: Changing a Guess - Explain
+# Lesson 2 Printout — The Clue Ladder
 
-**03_Grade_02** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 2** · Trying Again · **Quarter 1** · **30 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+*The adult reads every line aloud. You glue cards, tick and point.*
 
-## What I think before the lesson
+## Opening problem
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+Pip's record: ~~[smudge]~~ **block**. Pip changed his guess twice before the tin was opened. What was Pip's first guess? Which clue made him say "block"?
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+Class rule (Keep-it rule): We never rub out a guess. Each new guess goes below the clue that came just before it.
 
-## Follow-along notes
+A **clue ladder** is a record that keeps every guess, in order, with the clue that came between them. Read it from the top.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A ladder can tell us: the first guess · how many times the guess changed · which clue came just before a guess.
 
-## Worked example : we do this together
+## Worked example — Pip's blue tin
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Pip's clue ladder |
+|---|
+| 🟨 a ball |
+| 🟦 "It is not round." |
+| 🟨 a dice |
+| 🟦 "It has no dots and it is made of wood." |
+| 🟨 a wooden block |
+| 🟩 reveal: a wooden block |
 
-## Guided practice
+## Practice — Hazel's three records
 
+| Record A | Record B | Record C |
+|---|---|---|
+| ~~[smudge]~~ | mitten | 🟨 a mitten |
+| ~~[smudge]~~ | sock | 🟦 "You wear it on your feet." |
+| slipper | slipper | 🟨 a sock |
+| | | 🟦 "It has a hard bottom." |
+| | | 🟨 a slipper |
 
+Tick the records that can answer each question.
 
-### Example one
+| Question | A | B | C |
+|---|---|---|---|
+| What was Hazel's first guess? | | | |
+| How many times did her guess change? | | | |
+| Which clue came just before "a slipper"? | | | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Say it: "Record ___ cannot tell us ___, because ___ is missing."
 
-### Example two : this one is different
+## On your own — Moss's box
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Cut out the cards. Glue them on your strip as a clue ladder.
 
-## My own work
+| | | | | |
+|---|---|---|---|---|
+| 🟨 a pencil | 🟨 a ribbon | 🟨 a scarf | 🟦 "It is soft." | 🟦 "You wear it round your neck in winter." |
 
-Draw the first guess, the new clue, and the next guess in order. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Which clue came just before "a ribbon"? ______________
+2. How many times did Moss's guess change? Circle: 1 · 2 · 3
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+a cup / "It is made of glass." / a jar / "It has flowers in it." / a vase
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which clue came just before "a vase"? ______________
+2. How many times did the guess change? Circle: 1 · 2 · 3

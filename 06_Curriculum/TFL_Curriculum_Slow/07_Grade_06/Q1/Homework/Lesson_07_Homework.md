@@ -1,79 +1,34 @@
-# Lesson 7 Homework — Comparing Maps
+# Lesson 7 Homework — Only What The Account Gives
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 7 — Comparing Maps · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+> *At 7 a.m. the bell over the Corner Loaf door rings. Ines sees a delivery driver carrying in three sacks of flour, one on each shoulder and one on a trolley. She feels calm. It all comes together: she points the driver to the storeroom.*
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Two rows of a map of this moment must be "not given". Name each row and say why. One point each.
 
-Write the sentence Lesson 7 ended on, from memory:
-
-> "Same event, different maps, and the difference is traceable."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare two maps of a shared event and name every differing line.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student names at least two differing lines
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 8 is **The Five Names Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Row | Why it is not given |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| | |
+| | |
 
-You may revise and resubmit this once.
+## Task 2 (2 points)
+
+A classmate's map says: **Sim(t): she expected the flour to be damp.**
+
+a. What should happen to this entry, and why? *(1 point)*
+
+______________________________________________________________________
+
+b. The classmate says, "If I write not given, I'm saying Ines expected nothing." Explain why that is wrong. *(1 point)*
+
+______________________________________________________________________
+
+## Task 3 (1 point)
+
+Write **one** sentence that could be added to the account so that the Sim(t) row could be filled honestly. (It must say something Ines expects — something that could turn out true or false.)
+
+______________________________________________________________________

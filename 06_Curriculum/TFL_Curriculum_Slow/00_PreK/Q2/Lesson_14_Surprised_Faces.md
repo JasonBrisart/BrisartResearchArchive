@@ -2,599 +2,101 @@
 
 **Pre-Kindergarten** · Guessing Games · **Quarter 2** · **15 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Surprised Faces: children recognise surprise as a feeling they can name? |
-| **Core concept** | Surprise has an outward sign and an inward cause. |
-| **Student outcome** | Children recognise surprise as a feeling they can name. |
-| **Previous lesson** | Lesson 13 — The Counting Skip |
-| **Next lesson** | Lesson 15 — Surprise At Home |
-| **Materials** | A cloth or bag to hide objects; familiar picture books |
-| **Preparation** | about two minutes |
-| **Student printout** | `Printouts/Lesson_14_Printout.md` |
-| **Homework** | `Homework/Lesson_14_Homework.md` |
+| **Question** | What does a surprised face tell us, and what does it not tell us? |
+| **By the end** | Children match a puppet's surprised face to what happened and say what the puppet guessed; they say that the face alone does not tell us the guess. |
+| **Source** | Teacher background: Core 2.1 Core Variables (Predictive simulation bullet); Core 3.4 Variable Closure and Boundary Conditions (Contradiction handling row) |
+| **Before** | [Lesson 13 — Guess Again](Lesson_13_Guess_Again.md) |
+| **After** | [Lesson 15 — Surprise Or No Surprise](Lesson_15_Surprise_Or_No_Surprise.md) |
+| **Student material** | [Printout](Printouts/Lesson_14_Printout.md) · [Homework](Homework/Lesson_14_Homework.md) |
+| **Materials** | Dot; three identical surprised-Dot face cards; event cards (a) jug, (b) lunch tin, (c) umbrella, plus (d) bow box and (e) picture book for Play; the thought-bubble card and the guess pictures (water, lunch, umbrella opening, bow, pictures in a book); a small jug and a closed umbrella as props if available |
+| **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Surprise has an outward sign and an inward cause. Connecting the two is what makes surprise usable as evidence.
+Children learn "surprised" as a face: wide eyes, open mouth. In this course a surprise is a guess and what happened not matching (Lesson 10). A surprised face is a sign that there was a surprise, but the face is the same whatever the puppet guessed. Three identical surprised-Dot cards go with three different guesses. To say what Dot guessed, we need the event: what happened, and what Dot must have thought would happen instead.
 
-**Why students need it now.** This grade owns one idea: that a guess exists at all, and that surprise is what a wrong guess feels like.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+Teacher background. Core 2.1 describes predictive simulation as "the internally generated expectation of what may happen next" (Core 2.1), and the Contradiction handling row says: "Mismatch can trigger revision or release of the active simulation." (Core 3.4). The Core's account of mismatch is about the guess and what comes in, not about facial expression; the Core says nothing about faces. Using a face card only as a pointer to a mismatch, never as the mismatch itself, keeps the classroom language in line with that. Nothing here asks a child how they feel or when they were surprised: the faces belong to Dot.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that guessing means saying something silly. That belief is corrected here and nowhere else in the
-quarter.
+The thought-bubble card is our classroom way of showing a puppet's guess (a classroom convention).
 
-**Where it sits in the curve.** Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+The misunderstanding this lesson exists to prevent: "surprise is just a face" (M5), with no link to a guess.
 
-**What depends on it.** Lesson 15 — Surprise At Home — opens by assuming this lesson's closing sentence is already held.
+## Gather (2 minutes)
 
-## Teacher concept guide
+Greeting song.
 
-### Plain-language explanation
+Link question: "Pip's sticker was under red three times, then under green. What did Pip guess next?" (green).
 
-Surprise has an outward sign and an inward cause. Connecting the two is what makes surprise usable as evidence.
+## Show (3 minutes)
 
-### How this is stated at this grade
+### Worked example
 
-Entirely oral and physical. No reading, no writing, no counting. A child answers by speaking, pointing, moving, or drawing. One idea per session.
+Lay down the three surprised-Dot cards side by side. "Look: Dot's face is the same on all three."
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
+Put event card (a) under the first face: Dot tips her jug, and no water comes out. Ask: "What did Dot think would happen when she tipped the jug?" Put the water picture on the thought-bubble card. Model the frame: "Dot thought water would come out, but nothing came." Say: "Now we know why this face is surprised: because of her guess and what happened."
 
-### Why the concept matters
+### Non-example
 
-The whole grade rests on that a guess exists at all, and that surprise is what a wrong guess feels like. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+Hold up a surprised-Dot card with no event card. Bumble says: "I know what Dot guessed: she guessed a surprise!" Ask: "Can we tell what Dot guessed from her face?" Answer: "No. The face tells us something did not match, but not what she guessed. 'She guessed a surprise' is not a guess about anything. We need to see what happened."
 
-### Two concrete examples
+## Play (6 minutes)
 
-1. A child draws a wide-eyed face and a broken toy.
-2. A child draws the face and a dog appearing.
+### Guided practice
 
-### One non-example
+Put event card (b) under the second face: Dot opens her lunch tin, and it is full of buttons. Together: "Dot opened her lunch tin. She thought… (her lunch would be inside), but… (it was buttons)." A child places the lunch picture on the thought-bubble card.
 
-A child who draws a happy face with no event attached.
+### Independent application
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+Each child gets one event card to place under a surprised-Dot face and says what Dot guessed:
 
-### What this activity is intended to show
+| Event card | What happened | What Dot guessed (expected) |
+|---|---|---|
+| (c) umbrella | Dot opens her umbrella; confetti falls out | the umbrella would just open (and keep her dry) |
+| (d) bow box | Dot opens her bow box; there is a shoelace inside | her blue bow would be inside |
+| (e) picture book | Dot opens a picture book; the pages are all blank | there would be pictures |
 
-That surprise has a nameable cause.
+Accept any guess that fits the event and is not what happened (for (c): "nothing would fall out", "it would keep the rain off"). Note in the Adult notes box whether the child named a guess or only described the face. Unscored.
 
-### What this activity does not establish
+## Talk (2 minutes)
 
-That the facial expression is the important part.
+**Prompt 1.** "All three faces are the same. Did Dot guess the same thing every time?"
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+*Expected reasoning:* No: she guessed water, then lunch, then that the umbrella would just open. The same face goes with different guesses.
 
-### Scope boundary for this lesson
+*Common wrong answer:* "Yes, she guessed a surprise every time."
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+*Response:* "Let's say each one." Point to each pair and say the frame. "Three different guesses, one face. The face tells us there was a surprise; the event tells us the guess."
 
-### Epistemic status reminder
+**Prompt 2.** Hold up event card (a) with no face card. "Dot's face is hidden. Was this a surprise for Dot?"
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+*Expected reasoning:* Yes: she tipped the jug to pour water and none came; her guess and what happened don't match, even without the face.
 
-### Framework doctrine versus teaching inference
+*Common wrong answer:* "We can't tell without her face."
 
-| Statement | Status |
-|---|---|
-| Surprise has an outward sign and an inward cause. | Framework-derived, appropriate at this grade |
-| That surprise has a nameable cause. | What this specific activity can show |
-| That the facial expression is the important part. | Explicitly outside what this activity establishes |
+*Response:* "What did she tip the jug for? Water. Did water come? No. Then it was a surprise, face or no face. The face just helps us look."
 
-## What students should already know
+## Goodbye (2 minutes)
 
-**Prerequisite.** The content of Lesson 13 — The Counting Skip — specifically: children notice a break in a number sequence.
+**Exit ticket** (each child in turn)
 
-**How it was taught.** Through the activity: four counting skips of increasing subtlety
+1. Show a surprised-Dot card and event card (a). "What did Dot guess?"
+2. Show a surprised-Dot card alone. "Can you tell what Dot guessed?" Thumbs up for yes, thumbs down for no.
 
-**Quick check.** Ask for the closing sentence of Lesson 13. An adequate response carries the idea in any wording.
+**Answers**
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 13: four counting skips of increasing subtlety, in miniature, using one example only. Then ask for the sentence again.
+1. Water would come out (any guess about water pouring).
+2. Thumbs down: the face alone does not show the guess.
 
-## Vocabulary and notation
+Closing sentence: "A surprised face tells us something did not match. To know the guess, we look at what happened. Next time we sort guesses that match from guesses that don't."
 
-### guess
+## Support and extension
 
-| | |
-|---|---|
-| **Teacher definition** | saying what you think happens next. |
-| **Student wording** | Saying what you think happens next. |
-| **Correct example** | A child draws a wide-eyed face and a broken toy. |
-| **Non-example** | A child who draws a happy face with no event attached. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for saying what you think happens next." |
+**Support.** For a child who describes the face ("her eyes are big"), cover the face card and leave only the event card. Ask: "What was Dot doing? What did she want to happen?"
 
-### surprise
+**Extension.** Show one event card with two different guess pictures that would both make it a surprise (event (e): blank pages; guesses: pictures, or words). Ask whether we can be sure which one Dot guessed (not from the face; both fit). This anticipates the two-puppet reasoning in Lesson 16.
 
-| | |
-|---|---|
-| **Teacher definition** | when something different happened than you guessed. |
-| **Student wording** | When something different happened than you guessed. |
-| **Correct example** | A child draws a wide-eyed face and a broken toy. |
-| **Non-example** | A child who draws a happy face with no event attached. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for when something different happened than you guessed." |
+## Homework notes
 
-### again
-
-| | |
-|---|---|
-| **Teacher definition** | it happens over and over and does not stop. |
-| **Student wording** | It happens over and over and does not stop. |
-| **Correct example** | A child draws a wide-eyed face and a broken toy. |
-| **Non-example** | A child who draws a happy face with no event attached. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for it happens over and over and does not stop." |
-
-
-Do not introduce terminology from later grades. Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
-
-## Materials and preparation
-
-**Teacher materials.** A cloth or bag to hide objects; Familiar picture books; A noisemaker or audio source; Drawing paper and crayons; One small object to pass around.
-
-**Student materials.** One copy of `Printouts/Lesson_14_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 13, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Circle or carpet space for the whole session.
-
-**Timing.** Hook 3 minutes · Explain 3 minutes ·
-Work 6 minutes · Check and discussion 2 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_14_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** No — this is an adult-led sheet and stays with the family.
-
-**Portfolio.** Teacher keeps a sample for the observation record.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "You knew what number was coming before I said it."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Make an exaggerated surprised face and ask when their face does this."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Two to three minutes.
-
-**Target observation.** That surprise has a nameable cause.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Surprise has an outward sign and an inward cause. You just saw that when make an exaggerated surprised face and ask when their face does this.
-> Last time we said: You knew what number was coming before I said it. This is the next part of that.
-> It matters because your brain is already guessing what happens next"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** guess, surprise, again.
-
-**What students must not infer.** That the facial expression is the important part.
-
-### 4. Worked example
-
-**The example.** A child draws a wide-eyed face and a broken toy.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** A child draws a wide-eyed face and a broken toy. — which demonstrates that surprise has a nameable cause.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** That the facial expression is the important part.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A child draws the face and a dog appearing. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. A child who draws a happy face with no event attached. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Children draw their own surprised face, then draw what surprised them.
-
-**Required amount.** One completed item, spoken or drawn.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Six minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That surprise has a nameable cause.
-- *Not licensed.* That the facial expression is the important part.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That surprise has a nameable cause.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That surprise has a nameable cause.
-- *Not licensed.* That the facial expression is the important part.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** Say back today's word.
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Guessing means saying something silly" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Surprise has an outward sign and an inward cause`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: See? That was a guess too. A good one.
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Your face does that when something different happened than you guessed."
-
-**Why this sentence matters.** It is the opening question of Lesson 15, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-**At this grade** student work is spoken, drawn, or physically demonstrated rather than written. Record what the child says.
-
-## Misconceptions and corrections
-
-### 1. "Guessing means saying something silly"
-
-**What the student says or does.** Guessing means saying something silly — usually while otherwise engaging well.
-
-**Why it is understandable.** Nobody has told them a guess is real, so they treat it as a joke answer.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask about something they will certainly get right. 'What happens if I let go of this?'
-
-**Say this.** "See? That was a guess too. A good one."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Being wrong means I did something bad"
-
-**What the student says or does.** Being wrong means I did something bad — usually while otherwise engaging well.
-
-**Why it is understandable.** At this age a wrong answer reads as a rule broken.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Model it. Guess aloud, be wrong on purpose, be delighted.
-
-**Say this.** "I was wrong! That is my favourite part."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "I only guess when you ask me to"
-
-**What the student says or does.** I only guess when you ask me to — usually while otherwise engaging well.
-
-**Why it is understandable.** A correct guess is invisible, so guessing feels like it happens on request.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Stop mid-activity and ask what is behind them. They answer without looking.
-
-**Say this.** "Nobody looked. Everybody knew. It was already in there."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Offer a choice of two rather than an open question.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the child to set up the guessing game for a partner.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Notice, remember, expect, prediction, memory, brain, emotion. None of these yet.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_14_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 13 — The Counting Skip |
-| **Leads to** | Lesson 15 — Surprise At Home |
-
-**Transition in.** Lesson 13 established children notice a break in a number sequence. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes children recognise surprise as a feeling they can name. Lesson 15 assumes it and builds children report a surprise from outside the classroom.
+Home play (optional, about 5 minutes, nothing to mark): a grown-up draws a surprised face on a paper plate for a soft toy, sets up a small event for the toy (its "bowl of breakfast" turns out to hold a toy brick), and the child says what the toy guessed. Nothing is written, recorded or returned.

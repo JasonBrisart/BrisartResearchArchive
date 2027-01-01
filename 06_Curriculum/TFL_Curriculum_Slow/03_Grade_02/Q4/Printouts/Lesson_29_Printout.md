@@ -1,214 +1,79 @@
-# Lesson 29 Student Printout — Explaining The Table
+# Lesson 29 Printout — Telling The Chart
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads** (as a muddled teller): "Dot fetched the moulds. It was wet. Pip had a sieve. There was a lid."
 
-## Today's question
+Moss says: "I was not there. I don't understand. Who thought what?"
 
-**Explaining The Table: students explain the table to somebody who was not there?**
+**Child does:** Say what Moss needs to hear first.
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+Our class rule for telling a chart:
 
-My first answer to today's question:
+**Who → Difference → Cause → Evidence → Check**
 
-____________________________________________________________
+| Card | What you say | Starter |
+|---|---|---|
+| Who | the characters and the event | "This is about ___ and ___ and ___." |
+| Difference | the Difference line | "___ expects ___, but ___ expects ___." |
+| Cause | the Cause line | "They expect different things because ___." |
+| Evidence | what each one did | "___ did ___. ___ did ___." |
+| Check | what happened, and did each one match? | "What happened was ___. ___'s matched. ___'s did not match, but it was still reasonable." |
 
-____________________________________________________________
+If a box says **?**, say: "The story does not tell us."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Worked example
 
-Why:
+> **Story card L — The Sandpit Lid.**
+> Before playtime, Pip looks at the sandpit. The lid is on, and the top of the lid is dry. He remembers the sand under the lid was dry last week. Pip thinks, "The sand will be dry." He fetches the sieve. Dot looks at the side of the sandpit. Rain water is running in under the edge of the lid. Dot thinks, "The sand will be wet." She fetches the castle moulds.
+> *What happened:* The teacher lifts the lid. The sand is wet.
 
-____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the lid is on and the top is dry | the sand under the lid was dry last week | "The sand will be dry." | he fetches the sieve |
+| **Dot** | rain water running in under the edge of the lid | ? | "The sand will be wet." | she fetches the castle moulds |
 
-## Words I need today
+The telling:
+- **Who:** This is about Pip and Dot and the sandpit before playtime.
+- **Difference:** Pip expects the sand will be dry, but Dot expects the sand will be wet.
+- **Cause:** They expect different things because Pip noticed the dry lid and remembered dry sand last week, and Dot noticed rain water running in under the lid.
+- **Evidence:** Pip fetched the sieve. Dot fetched the castle moulds.
+- **Check:** The sand was wet. Dot's matched. Pip's did not match, but it was still reasonable.
 
-**compare** — put two things side by side and say how they differ.
+## Practice
 
-My own example: ____________________________________________________________
+**Adult reads:** "Tell the Sandpit Lid chart to your partner. Your partner is Moss and slides up each card as you tell it. Then swap."
 
-**evidence** — the thing you point at to show your answer is right.
+**Child does:** Tell it aloud, touching each card.
 
-My own example: ____________________________________________________________
+Who ☐   Difference ☐   Cause ☐   Evidence ☐   Check ☐
 
-**change** — when an expectation is different the second time.
+## On your own
 
-My own example: ____________________________________________________________
+**Adult reads:** Story card M twice.
 
+> **Story card M — The Music Room Door.**
+> After school, Pip and Dot walk to the music room for music club. Pip sees that the music room light is off. He remembers that club was cancelled last time the light was off. Pip thinks, "No music club today." He goes to the reading corner. Dot hears drums playing behind the door. Dot thinks, "Music club is on." She takes out her recorder.
+> *What happened:* Mr Reyes opens the door. Music club is on.
 
-## Follow-along notes
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the music room light is off | club was cancelled last time the light was off | "No music club today." | he goes to the reading corner |
+| **Dot** | drums playing behind the door | ? | "Music club is on." | she takes out her recorder |
 
-Last lesson ended on this sentence: "The tool works on anything with two accounts."
+**Child does:** Tell this chart to Moss in the telling order. Then answer Moss's one question.
 
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A listener asks why the evidence column exists.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A listener asks what to do with a blank column.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reporting that the listener followed it perfectly.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each student explains the four columns to a buddy and records one question asked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Adult ticks: Who ☐   Difference ☐   Cause ☐   Evidence ☐   Check ☐   in order ☐   Moss's question answered ☐
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The question is the useful bit."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 29 | Student Printout
+1. Number the cards in the telling order: Cause ___  Who ___  Check ___  Difference ___  Evidence ___
+2. "It is about Pip and Dot. Pip fetched the sieve and Dot fetched the moulds. The sand was wet." Which two parts are missing? ______ and ______

@@ -1,19 +1,41 @@
-# Scoring Guide — Quarter 2 Project
+# Quarter 2 Project — Rubric: The Cliff Lift Window Report
+**Grade 6** · Naming The System · **Quarter 2** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** State that E(t) gates persistence and does not build the prediction
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Students analyse a supplied 5-second invented timeline of Merryn running for the Harbourtown Cliff Lift as the departure chime sounds: window counts under the 200 ms and 250 ms classroom conventions; the content duration of one Sim(t) versus the update rate; five cards for the chime window put in Core 2.2's order with E(t) marked as registered but not integrated; a paragraph on F(t) in the chime window as the prior for the next window; and a source-checked correction of the claim ‘Merryn's expectation lasted 3 seconds, so TFL's window must be 3 seconds long: one expectation, one window’. Set in Lesson 9, built part by part through Lessons 11–15, due at the Q2 test. Agreement with TFL earns nothing; a student who argues the manuscripts *should* give a window length can earn full marks if the report still states correctly that they do not.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Window arithmetic under both conventions (Part A, and the window figures in Part B) | 6 | 1 point for each of six elements: (1) 5 ÷ 0.2 = 25 windows, with working; (2) 5 ÷ 0.25 = 20 windows, with working; (3) the chime in window 8 by the edge rule (1.4 ÷ 0.2 = 7 → add 1); (4) last active window 22 by the edge rule (4.4 ÷ 0.2 = 22, the window that finishes at 4.4 s); (5) Sim(t) = windows 8–22, 22 − 8 + 1 = 15 windows, inclusive count shown; (6) 3.0 ÷ 0.25 = 12 windows' worth at 250 ms (6) | 1 point for each of the six elements that is present and correct (1–5); a value with no working anywhere in the report does not earn its element | units mixed throughout (for example 5 ÷ 200), or the 5-second count and the Sim(t) count swapped: only elements that are separately correct earn (0–1) | no calculations (0) |
+| Update rate and content duration distinguished (Part B) | 5 | 1 point for each of five elements: (1) content duration 4.4 − 1.4 = 3.0 s; (2) update rate 5 per second at 200 ms; (3) update rate 4 per second at 250 ms; (4) the explanation says the update rate is how often the record updates and is the same for every expectation in it; (5) the explanation uses Merryn's numbers to show the expectation stayed active through many updates (for example 3.0 s across 15 windows at 5 per second) (5) | 1 point for each element present (1–4); the window count of the Sim(t) is scored only in the first criterion and is not scored again here | the expectation is said to last one window or 200 ms, or the update rate is called the duration: elements (4) and (5) earn 0; elements (1)–(3) are marked as they stand | Part B absent (0) |
+| Order within one window per Core 2.2 (Part C) | 4 | 1 point for each of four elements: (1) M first and K second; (2) L third; (3) N fourth and J fifth; (4) L marked as registered but not integrated, with Core 2.5 or 2.3 (4) | 1 point for each element present (1–3); each step label must match its card for the order elements to earn | L treated as an integration input, or L given as the cause of N or J: element (4) earns 0; order elements are marked as they stand | Part C absent (0) |
+| F(t) as the prior for the next window (Part D) | 4 | 1 point for each of four elements: (1) quotes words from F(t) in the chime window (‘ready to give up the run’ or ‘doors expected to shut before I get there’); (2) names an entry in the next window that shows it (Sim(t), F(t) or Minfo(t)); (3) quotes that entry's words (‘the doors will close before I reach them’, ‘ease off soon’ or ‘the next car leaves about ten minutes after this one’); (4) cites Core 2.2 or the Core 2.1 F(t) row (4) | 1 point for each element present (1–3) | the belief prior or E(t) named as what is carried forward, or the arrow runs from the next window back to the chime window: elements (1)–(3) earn 0; (4) is marked as it stands | Part D absent (0) |
+| Claim corrected with sections (Part E) | 4 | 1 point for each of four elements: (1) states that neither edition gives a window length, citing Core 2.1 (with any of 2.2, 3.4, 4.6); (2) states that an expectation can stay active across many windows, citing Core 2.3; (3) the correction is no stronger than the sources (no new length presented as TFL's); (4) any number in the correction is labelled as a classroom convention (4) | 1 point for each element present (1–3) | replaces 3 s with another length presented as a manuscript value, or accepts that a window is 3 s: elements (1), (3) and (4) earn 0 | Part E absent (0) |
+| Conventions labelled throughout | 2 | every number the manuscripts do not give (200 ms, 250 ms, the E(t) scale) carries the label at its first use in the report (2) | labelled in some parts and not others (1) | a convention is attributed to a manuscript anywhere in the report (0 for this criterion, even if labelled elsewhere) | no labels at all (0) |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+**Acceptable alternative (edge rule).** A student who places 1.4 s in window 7 (reading the edge as the end of window 7, the old ‘round up’ habit) and says so loses only element (3) of the first criterion. If the student then keeps the count consistent with the 3.0 s on the timeline (windows 7–21 = 15 windows, or a stated part-window), award elements (4) and (5) by carry-forward. A count of 16 windows (7–22) contradicts 3.0 s and does not earn element (5).
+
+## Reference values
+
+All values checked by calculation.
+
+- **Whole timeline (5.0 s).** At 200 ms: 5 ÷ 0.2 = **25 windows**. At 250 ms: 5 ÷ 0.25 = **20 windows**.
+- **Window numbers at 200 ms (Lesson 11 edge rule).** The chime sounds at 1.4 s: 1.4 ÷ 0.2 = 7 → add 1 → **window 8** (1.4–1.6 s); 1.4 s is the start of window 8. The Sim(t) is active until 4.4 s, an edge, so it ends in the window that finishes there: 4.4 ÷ 0.2 = **22** (4.2–4.4 s). Merryn slows at 2.6 s: 2.6 ÷ 0.2 = 13 → add 1 → window 14. She stops at 5.0 s, the end of window 25.
+- **Content duration.** 4.4 − 1.4 = **3.0 s**. At 200 ms: windows 8 to 22, 22 − 8 + 1 = **15 windows**. At 250 ms: 3.0 ÷ 0.25 = **12 windows' worth** of time.
+- **A note on 250 ms window numbers.** At 250 ms the edge rule puts 1.4 s inside window 6 (1.4 ÷ 0.25 = 5.6 → 5 → add 1; 1.25–1.5 s) and 4.4 s inside window 18 (4.4 ÷ 0.25 = 17.6 → 17 → add 1; 4.25–4.5 s), since neither time is on a 250 ms edge, so the expectation touches 13 numbered windows without filling the first and last. Part B asks only for time ÷ window length (12). A student who notices the edge problem and explains it should be praised in feedback; it is not required and earns no extra points beyond the criterion maximum.
+- **Update rate.** 1 ÷ 0.2 = **5 per second**; 1 ÷ 0.25 = **4 per second**.
+- **Core 2.2 order.** **M** (sensory evidence is sampled) → **K** (relevant memory is brought forward) → **L** (affective intensity is registered) → **N** (a predictive simulation is formed) → **J** (these elements are integrated into the current state). L is registered but not integrated: Core 2.5 gives `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` and says "Affective state is deliberately absent from this relation."
+- **Part D model paragraph.** *In the chime window, F(t) is ‘chime now, the doors shut about 4 s after the chime, still about 30 m to run, doors expected to shut before I get there — ready to give up the run’. Core 2.2 says the resulting state is "propagated forward as a prior that conditions subsequent simulation and updating". In the next window, the Sim(t) ‘the doors will close before I reach them’ carries on from F(t)'s ‘doors expected to shut before I get there’, and the new F(t) ‘ease off soon’ follows from ‘ready to give up the run’. The memory brought forward — ‘the next car leaves about ten minutes after this one’ — is relevant because the last window's outcome was about giving up the run.* (A student may also note that whether the Sim(t) carries on depends on E(t), Core 2.5; that is correct but not required.)
+- **Part E.** The claim makes two mistakes. (1) *TFL's window must be 3 seconds long* — not made: neither edition gives a window length (Core 2.1 "bounded cycles of updating"; nothing in Core 2.2, 3.4, 4.6 or Exploratory 3.2 gives one). (2) *One expectation, one window* — this treats how long one expectation lasted (its content duration) as if it were the window length; Core 2.3 speaks of content that "remains active across temporal windows". Strong reports also notice that even with 3-second windows chosen as a convention (0–3 s, 3–6 s), an expectation running from 1.4 s to 4.4 s would cross the 3.0 s edge and span two windows. Model correction: *Neither TFL edition gives a window length (Core 2.1), so ‘3 seconds’ could only be a classroom convention and would need a label. Merryn's expectation lasted 3.0 s, which is 15 windows under our 200 ms convention (classroom convention, not a manuscript value): an expectation can stay active across many windows (Core 2.3).*
+
+## Use of results
+
+- Low scores on **window arithmetic**: Lesson 11 units strip; Practice_Sets Q2 ‘Signal Box’ counts.
+- **Update rate called duration** (the expectation ‘lasted 200 ms’ or ‘one window’): Lesson 12 non-example; Reteaching ‘Frames and scenes’ (M2).
+- **E(t) treated as an integration input** in Part C or as the carried-forward state in Part D: Lesson 13 card set B; Reteaching ‘Same cards, different dial’ (M1).
+- **Belief prior named in Part D**: Lesson 14 prior / belief prior table.
+- **Part E replaces 3 s with 200 ms as ‘the real length’**, or a convention attributed to a manuscript anywhere: Lesson 15 non-example; Reteaching ‘Find the sentence’ (M3).
+- Keep one marked report per student in the portfolio as the Q2 entry (Portfolio_Guide), reviewed for reasoning only.

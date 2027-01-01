@@ -1,39 +1,78 @@
-# Lesson 23 Activity Sheet: A Reply Is Not an Ending - Integrate
+# Lesson 23 Printout — Counting Replies
 
-Learner code: __________  Date or order: __________
-An adult may read and write the learner’s exact words. Do not supply an answer before recording the first attempt.
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **15 minutes**
 
-## Today's question
+Child: ______  Adult: ______
 
-Ask: Was the idea heard? Do we know which game was chosen?
+## For the adult
 
-## Before we start : ask this
+1. Cut out the cup pictures and tape each one to a paper cup. Colour one cup grey for "not yet".
+2. Act the bugs one at a time. After each bug, the child drops one counter in the cup for what that bug did.
+3. Count by touching each counter. Most = more than any other cup. All = every one.
+4. The child points, places, counts aloud or says. No reading or writing.
 
-A puppet proposes a game. Another says, “I heard your idea.” The story ends before a game is chosen.
-What does the story say first? Show or say your first answer.
+## Opening problem
 
-Drawing or scribed response: __________________________________
+Pip sings to five bugs. Did everyone clap?
 
-## Our word today
+[Picture: Pip the penguin on a little stage; five finger-puppet bugs in front; three clapping, one waving, one with its head down asleep.]
 
-**guess:** what the story character says before finding out.
-Point to the part of the story that fits the word.
+## Key idea
 
-## Do this together
+We count every friend, and we keep the not-yets apart.
 
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees.
+## Cup pictures (cut out and tape on cups)
 
-Before card: __________________  After card: __________________
+| Cup | Picture |
+|---|---|
+| Clap | two hands clapping |
+| Wave | one hand waving |
+| Point | a pointing finger |
+| Nod | a head with up-and-down lines |
+| Come | footprints walking towards a stall |
+| Not yet | a grey cup with a big question mark |
 
-## Was it what you thought?
+## "Most" and "all" cards (cut out)
 
-Show what matched, what differed, or what the story has not told us. A different guess is not a mistake about your worth.
+| Card | Picture |
+|---|---|
+| Most | five bugs: four with a tick above them, one without |
+| All | five bugs, every one with a tick above it |
 
-## Tell somebody
+## Worked example — Pip's song
 
-Point to the story detail supporting your answer. Then show one thing we do not know.
+| Bug | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Did | claps | claps | waves | claps | asleep |
 
-## Say it back
+Cups: clap 3 · wave 1 · not yet 1. Most clapped — not all.
 
-“The story says ____. It has not told us ____.”
-Keep this page for the next story. No real person’s private experiences are needed.
+## Practice — Bo's drawing
+
+| Bug | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Did | points | nods | points | looking away | nods |
+
+Cups: point [  ] · nod [  ] · not yet [  ]
+
+## On your own — Dot's stall bell (pairs)
+
+| Bug | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Did | comes | comes | asleep | comes | comes |
+
+Cups: come [  ] · not yet [  ]   Card: [most] [all]
+
+**Then the muddle:** Gus says all the bugs came. Why not? Point to the grey cup: one bug is asleep. Four came: most, not all.
+
+## Exit ticket
+
+1. Point to the cup with most (wave 4, clap 0, not yet 1).
+2. Did all of the bugs wave? [most] [all]
+
+## Adult notes
+
+| Pair / child | Come count | Not-yet count | Card chosen | Exit 1 | Exit 2 |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |

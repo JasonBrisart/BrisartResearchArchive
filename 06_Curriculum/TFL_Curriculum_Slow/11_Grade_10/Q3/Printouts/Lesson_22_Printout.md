@@ -1,214 +1,131 @@
-# Lesson 22 Student Printout — What My Design Cannot See
+# Lesson 22 Printout — Two Runs Disagree
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 3**
+**Grade 10** · The Gate and the Commitments · **Quarter 3** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+| | Class 10C | Class 10F |
+|---|---|---|
+| Start-5 mean (20 runs) | 2.2 rolls | 1.3 rolls |
+| Start-8 mean (20 runs) | 5.3 rolls | 4.1 rolls |
+| Method statement | "Gate Box rules card" | "Gate Box rules card" |
 
-## Today's question
+Every reason you can think of for the difference:
 
-**What My Design Cannot See: students state the limits of their own investigation?**
+| | | |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+- **Replication** is running the same method again, by other people or at another time, to see whether the results agree.
+- Check in this order: **1** compare protocols (especially the outcome definition) → **2** check records against the rules → **3** re-score on a common definition if needed → **4** compare what remains with chance variation.
+- Yardstick for chance: 10C's start-5 runs in blocks of five have means **2.0, 2.2, 1.8, 2.8**.
+- This order of checks is our **comparison procedure**: Core 4.6 says the account "does not fix a single observational scheme, exclusion logic, or comparison procedure", so we fix one and use it every time.
 
-My first answer to today's question:
+## The Class 10F dataset (invented)
 
-____________________________________________________________
+10F used the Gate Box rules card. No run reached the 30-roll stop.
 
-____________________________________________________________
+**Start 5**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A reader must be able to disagree with your conclusion from your results."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A blind spot naming sub-minute changes as undetectable.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A conclusion the design does not license, named specifically.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A limitation stating the sample was small.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** List three blind spots and one conclusion they are not entitled to draw.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Run | Faces in order | E after each roll | Count recorded by 10F |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 1, 1 | 4, 3 | 1 |
+| 2 | 4 | 3 | 0 |
+| 3 | 4 | 3 | 0 |
+| 4 | 5 | 3 | 0 |
+| 5 | 6, 2, 6, 6, 1, 1, 1, 2 | 6, 5, 6, 7, 6, 5, 4, 3 | 7 |
+| 6 | 4 | 3 | 0 |
+| 7 | 4 | 3 | 0 |
+| 8 | 4 | 3 | 0 |
+| 9 | 6, 6, 3, 3, 6, 1, 1, 3 | 6, 7, 6, 5, 6, 5, 4, 3 | 7 |
+| 10 | 5 | 3 | 0 |
+| 11 | 5 | 3 | 0 |
+| 12 | 3, 3 | 4, 3 | 1 |
+| 13 | 6, 4, 3 | 6, 4, 3 | 2 |
+| 14 | 3, 3 | 4, 3 | 1 |
+| 15 | 3, 5 | 4, 2 | 1 |
+| 16 | 1, 6, 3, 6, 5 | 4, 5, 4, 5, 3 | 4 |
+| 17 | 1, 4 | 4, 2 | 1 |
+| 18 | 2, 2 | 4, 3 | 1 |
+| 19 | 4 | 3 | 0 |
+| 20 | 4 | 3 | 0 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Start 8**
 
-____________________________________________________________
+| Run | Faces in order | E after each roll | Count recorded by 10F |
+|---|---|---|---|
+| 1 | 4, 1, 6, 2, 5 | 6, 5, 6, 5, 3 | 4 |
+| 2 | 3, 2, 1, 6, 5, 1 | 7, 6, 5, 6, 4, 3 | 5 |
+| 3 | 3, 5, 3, 2 | 7, 5, 4, 3 | 3 |
+| 4 | 6, 1, 3, 1, 4, 1 | 9, 8, 7, 6, 4, 3 | 5 |
+| 5 | 5, 6, 4, 1, 4 | 6, 7, 5, 4, 2 | 4 |
+| 6 | 1, 4, 1, 1 | 7, 5, 4, 3 | 3 |
+| 7 | 1, 1, 2, 1, 3 | 7, 6, 5, 4, 3 | 4 |
+| 8 | 6, 2, 5, 5, 1 | 9, 8, 6, 4, 3 | 4 |
+| 9 | 4, 1, 4 | 6, 5, 3 | 2 |
+| 10 | 3, 6, 2, 3, 4, 1 | 7, 8, 7, 6, 4, 3 | 5 |
+| 11 | 3, 6, 1, 6, 5, 5, 2 | 7, 8, 7, 8, 6, 4, 3 | 6 |
+| 12 | 4, 1, 1, 6, 3, 3 | 6, 5, 4, 5, 4, 3 | 5 |
+| 13 | 4, 3, 2, 3 | 6, 5, 4, 3 | 3 |
+| 14 | 3, 6, 5, 3, 4 | 7, 8, 6, 5, 3 | 4 |
+| 15 | 1, 5, 1, 3 | 7, 5, 4, 3 | 3 |
+| 16 | 2, 6, 2, 3, 2, 6, 2, 1, 4 | 7, 8, 7, 6, 5, 6, 5, 4, 2 | 8 |
+| 17 | 5, 1, 6, 3, 3, 3 | 6, 5, 6, 5, 4, 3 | 5 |
+| 18 | 3, 2, 3, 4 | 7, 6, 5, 3 | 3 |
+| 19 | 3, 5, 5 | 7, 5, 3 | 2 |
+| 20 | 5, 1, 6, 4, 1 | 6, 5, 6, 4, 3 | 4 |
 
-____________________________________________________________
+**Class 10C summaries (from Lesson 21):** start 5 — mean 2.2, median 2, range 1 to 7; start 8 — mean 5.3, median 5, range 3 to 10. Crossing roll counted.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Worked example — 10F, start 5
 
-____________________________________________________________
+| 10F run | Faces | E after each roll | 10F's count | Count on 10C's definition |
+|---|---|---|---|---|
+| 2 | 4 | 3 | 0 | 1 |
+| 12 | 3, 3 | 4, 3 | 1 | 2 |
+| 13 | 6, 4, 3 | 6, 4, 3 | 2 | 3 |
 
-### My work is complete when
+10F counted the rolls before the crossing roll. Re-scored (add 1 to every count): mean 46 ÷ 20 = 2.3; median 1.5; range 1 to 8. Remaining difference from 10C: 0.1 roll.
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+## Practice — 10F, start 8
 
-## Compare with a partner
+| Step | Start 8 |
+|---|---|
+| Protocol check: what did 10F count? | |
+| Record check: recompute two runs from their faces | |
+| Re-score: sum, mean, median, range | |
+| What remains: difference from 10C | |
+| Diagnosis (one sentence) | |
 
-My partner's idea:
+## On your own — Team Plover (invented)
 
-____________________________________________________________
+10C's protocol: start 5, crossing roll counted. Five runs only.
 
-The strongest difference between our answers:
+| Run | Faces | E after each roll | Count |
+|---|---|---|---|
+| 1 | 3, 5 | 4, 2 | 2 |
+| 2 | 6, 1, 6, 2, 6, 3, 5 | 6, 5, 6, 5, 6, 5, 3 | 7 |
+| 3 | 4 | 3 | 1 |
+| 4 | 2, 6, 2, 4 | 4, 5, 4, 2 | 4 |
+| 5 | 6, 3, 1, 2 | 6, 5, 4, 3 | 4 |
 
-____________________________________________________________
+Mean = 18 ÷ 5 = 3.6 (10C: 2.2).
 
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Check | What I found |
+|---|---|
+| 1 Protocols | |
+| 2 Records | |
+| 3 Re-score needed? | |
+| 4 Chance (compare with 1.8–2.8) | |
+| Diagnosis | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Naming what you cannot see makes what you can see interpretable."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 22 | Student Printout
+1. Class 10J: 20 start-6 runs, crossing roll not counted, no run stopped, mean 2.4. Mean on the crossing-roll-counts definition: ______
+2. Two classes' means disagree. What do you check first, and why first? ______________________

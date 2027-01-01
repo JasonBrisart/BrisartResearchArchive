@@ -1,83 +1,81 @@
-# Lesson 8 Student Printout: Sampling External Feedback - Review
+# Lesson 8 Printout — Grounded or Validated?
+**Grade 9** · The SST Proposal · **Quarter 1** · **50 minutes**
 
-**10_Grade_09** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What reaches the learner’s record?
+> "presents a coherent and empirically grounded model of identity formation through affective feedback loops" (SST 5.0)
+>
+> "it has not yet been validated through direct neural tracing studies" (SST 5.1)
 
-## What I think before the lesson
+These are one paragraph apart. Do they contradict each other? ______________________________________________
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+| Term | Definition |
+|---|---|
+| evidence status | What kind of support a claim has, as the source itself reports it: no test reported, a test proposed, or a result reported. |
+| bounded conclusion | A conclusion that says what the record or source supports, names its limit, and claims nothing more. |
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+**The ladder**
 
-## Follow-along notes
+| Rung | Means |
+|---|---|
+| result reported | the source reports what a test of the claim found |
+| test proposed | the source describes how the claim could be tested but reports no outcome |
+| no test reported | the source describes no test of the claim |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+*Grounded* = where the ideas came from. *Validated* = tested and borne out. The manuscript's references (for example, Millidge et al., 2021) were not supplied; they are not evidence we have checked.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Blurb 1 (invented museum leaflet): *SST, proven by brain scans, shows how identity forms.*
 
-## Guided practice
+- Claims a result reported (brain scans proved it).
+- The manuscript: "it has not yet been validated through direct neural tracing studies" and "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" (SST 5.1). Appendix C proposes imaging designs; no results.
+- Rung actually reached: test proposed.
+- Repair: *SST proposes an account of how identity forms through feedback loops. Its author calls it "empirically grounded" (SST 5.0), but also says it "has not yet been validated through direct neural tracing studies" (SST 5.1); Appendix C proposes brain-imaging tests and reports no results.*
 
+**Not like this:** *SST is an empirically grounded theory of identity (SST 5.0).* Accurate words, but it leaves out 5.1 and the missing results — not bounded.
 
+## Practice
 
-### Example one
+**Part 1 — place each quotation on the ladder** (or write *describes origins / the manuscript itself*).
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| # | Quotation | Section | Placement |
+|---|---|---|---|
+| Q1 | "a neurocognitively grounded model of interpersonal interaction" | Abstract | |
+| Q2 | "SST outlines structured observational cases and offers testable predictions across social behavior and identity dynamics" | Abstract | |
+| Q3 | "presents a coherent and empirically grounded model of identity formation through affective feedback loops" | 5.0 | |
+| Q4 | "it has not yet been validated through direct neural tracing studies" | 5.1 | |
+| Q5 | "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" | 5.1 | |
+| Q6 | "This appendix outlines experimental designs to empirically test the predictions of Simulation Synchronization Theory (SST)." | Appendix C | |
+| Q7 | "These paradigms provide a foundation for empirical validation of SST" | Appendix C | |
 
-### Example two : this one is different
+Which rung is empty? ______________
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Part 2 — repair blurb 2** (invented club newsletter): *Scientists have confirmed that our identities come from feedback loops (SST).*
 
-## My own work
+*SST is presented as ________________ (SST __: ‘________________’). The manuscript also says ________________ (SST 5.1: ‘________________’). Appendix C ________________. The manuscript's references were not supplied to us, so ________________.*
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+**Blurb 3 (invented quiz-show card).** Q: Which theory of identity was validated by neuroscience in 2025? A: Simulation Synchronization Theory.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Repair (frame above may be used): ______________________________________________________________
 
-## Compare with a partner
+______________________________________________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Blurb 4 (invented book jacket).** Grounded in decades of experiments, SST is the tested theory of the social self.
 
-## What my work showed
+Repair (no frame): ______________________________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Which rung does SST reach, according to the manuscript? Section that shows it: ______________________________
+2. One bounded sentence about SST's evidence status that quotes SST 5.1:
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+   ______________________________________________________________________________

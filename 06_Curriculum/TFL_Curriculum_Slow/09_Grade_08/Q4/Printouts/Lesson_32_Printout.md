@@ -1,214 +1,53 @@
-# Lesson 32 Student Printout — Final Assessment
+# Lesson 32 Printout — Final Exam Cover Sheet
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **45 minutes** · **50 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+Read this sheet in Lesson 31. On the day a fresh copy will be on your desk, on top of the paper.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## How the final runs
 
----
+- The paper is face down on your desk. At minute 0 you read this sheet; at minute 1 the teacher says "Begin" and you turn the paper over. Papers are collected at minute 45.
+- No talking. Hand up for questions about instructions only.
+- Bring two pens and a pencil. Nothing else on the desk.
+- Every rule an item needs is printed on the paper. You do not need to memorise any rule card.
+- Every case on the paper is invented.
 
-## Today's question
+## Pacing checkpoints
 
-**Final Assessment: students demonstrate the year's outcomes?**
+The teacher calls each checkpoint. If you are behind, move on and come back at the end.
 
-## What I think before the lesson
+| By minute | You should be through | Points so far |
+|---|---|---|
+| 1 | this sheet (then begin Section A) | 0 |
+| 13 | Section A, items 1–3 | 15 |
+| 25 | Section B, items 4–6 | 30 |
+| 41 | Section C, items 7–10 | 50 |
+| 45 | checking (the list below) | 50 |
 
-Answer this **before** your teacher explains anything.
+Section C is worth 20 points and gets the most time: 16 minutes.
 
-My first answer to today's question:
+## How items are marked
 
-____________________________________________________________
+Each item shows its points. The points are split into elements: separate things that each earn a point. A later step that is right for your own earlier wrong number still earns its point. No point is given for agreeing with TFL or for a record coming out one way; a well-argued disagreement that uses the records and sections correctly can earn full marks.
 
-____________________________________________________________
+**Sample (not scored, 2 points).** To catch every gap of at least 4 windows in a 20-window record, what is the largest sampling interval you can use (1), and how many samples does it take, starting at window 4 (1)?
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Model answer.** Interval 4 (sampling rule i: a gap of k or more windows is always caught). Samples at windows 4, 8, 12, 16 and 20: 5 samples.
 
-Why:
+**Reading the points.** "(1)" after each part means one element. The second point is earned by a count that is right for your own interval, even if the interval is wrong.
 
-____________________________________________________________
+**Non-example (earns 0):** *The interval has to be small enough to catch the gaps that matter, so you need enough samples.* — true, but it repeats the question. No interval, no count. Answer with the numbers, labels, sections and reasons the item asks for.
 
-## Words I need today
+## End-of-paper check list
 
-**revision** — a simulation being modified after contradiction.
+Tick before minute 45:
 
-My own example: ____________________________________________________________
-
-**suppression** — a simulation being pushed aside rather than deleted.
-
-My own example: ____________________________________________________________
-
-**recurrence** — previously identified content reappearing after absence.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Now you know what to review."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A student completes all four items.
-
-| Step | What I write |
+| | ✓ |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A student produces a genuine assumption audit with ranking.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A student whose assumptions are restatements of the claim.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** The final: contradiction effects, persistence versus recurrence with the measurement, an assumption audit, a scope rejection.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Contradiction deletes the simulation" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next year: the two relations, written down properly."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Define contradiction and name revision and suppression as its effects
-- [ ] Distinguish persistence from recurrence and state the measurement needed
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 8 | Lesson 32 | Student Printout
+| Name and date on the paper | |
+| Every item attempted (write ‘not attempted’ rather than leave a blank) | |
+| Every rule-card step shown where an item asks for steps | |
+| Every classroom convention (E(t) codes, cut-offs, intervals) labelled as one | |
+| Every quotation exact, with its section beside it | |
+| No sentence describes a person: regime words describe records | |

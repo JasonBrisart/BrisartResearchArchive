@@ -1,37 +1,15 @@
-# Lesson 19 Homework: Changing a Guess - Compare
+# Lesson 19 Home Play — Sam's Cup Tower
 
-**01_Kindergarten** · Quarter 3 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, 3 plastic cups, a small bowl and up to 5 buttons.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Sam tries to stack the 3 cups into a tower. Let it fall the first time (or twice).
+2. For every go Sam has, the child puts one button in the bowl.
+3. When the tower stands, take that go's button out and set it beside the bowl.
+4. Count together: "How many tries? How many fell? Which one stood?"
 
-Recall the distinction from memory: Ask: What new clue changed the guess? Was changing the guess allowed? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Draw the first guess, the new clue, and the next guess in order. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **try** is one go at doing something. Every go counts, even the ones that did not work.

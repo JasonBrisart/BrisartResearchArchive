@@ -1,19 +1,16 @@
-# Lesson 17 Home Activity: A Job for This Game - Record
+# Lesson 17 Home Play — The Café Apron
 
-**00_PreK** · Quarter 3 · SST
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **About 5 minutes** · **Optional, not scored**
 
-Use a fictional story. A willing adult may read or scribe; no personal disclosure is needed. Keep the first response before revising it.
+Optional, not scored. Nothing to return.
 
-## 1. Remember together
-Ask: What job did the puppet have in each game? Does one job tell us everything about the puppet?
-Say or draw the distinction before looking at the class record. Then compare your answer with the record and mark any revision.
+## One play idea
 
-## 2. Do this together
-Assign one fictional character two game jobs. Draw the game label beside each job. Preserve a first response before discussion; mark the exact story statements used.
-Use a different invented case from the classroom example. Record what is stated, your reasoning, and what remains unknown. For an early learner, use two picture cards and spoken responses.
+You need: a soft toy, a tea towel and a spoon.
 
-## 3. Tell somebody
-Explain which story detail supports your answer. Ask the listener to identify one statement the story does not establish. If working alone, write the question and a possible answer instead.
+1. A grown-up at home says: "Let's play a pretend café." Tie the tea towel round the soft toy like an apron and put the spoon by its paw.
+2. Ask the child: "What job does the toy have in the café game?" (Any café job is fine: waiter, the one who brings the food.)
+3. Ask: "What told you?" (The apron or the spoon.)
+4. Play a little: the toy brings the spoon to the grown-up as if it were a cup of tea. Then ask once more, "How do we know the toy is the waiter?" (The apron, or the spoon it carries — not how big or soft it is.)
 
-## 4. Say it back
-Complete: “The record shows ____. It does not show ____. My next question is ____.” Bring the record back for retrieval. A correct guess is not worth more than an incorrect guess; reasoning and completeness are assessed.
+Talk only about the toy and its pretend game.

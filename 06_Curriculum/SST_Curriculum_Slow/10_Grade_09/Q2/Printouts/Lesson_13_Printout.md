@@ -1,83 +1,88 @@
-# Lesson 13 Student Printout: What Remains Unknown? - Audit
+# Lesson 13 Printout — One Update Step
+**Grade 9** · The SST Proposal · **Quarter 2** · **50 minutes**
 
-**10_Grade_09** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-## Today's question
+## Opening problem
 
-When is a loop incomplete?
+> Radio Kestrel, Pell's Sunday request show (invented). Going into week 1 the record gives Pell's simulation as S_1 = 2. The archivist codes week 1 at F_1 = 0.
 
-## What I think before the lesson
+Under our conventions, what was the error? If the simulation "moves toward" the feedback, where might it be going into week 2? Give a number and a reason.
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+______________________________________________
 
-## Words I need today
+## Key idea
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+SST Appendix B.2, step 3 (Simulation Update Rule): **S_{t+1} = S_t + α·ε_t**. "The internal simulation is updated to reduce future error" (SST Appendix B.2).
 
-## Follow-along notes
+- **learning rate α** — The number in S_{t+1} = S_t + α·ε_t that sets what fraction of the error is added to the simulation; B.1 glosses it as "affective sensitivity or emotional weighting factor".
+- **update ΔS_t** — The change made to the simulation at step t: ΔS_t = α·ε_t, so S_{t+1} = S_t + ΔS_t.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Conventions box**
 
-## Worked example : we do this together
+| Convention | Value | Label |
+|---|---|---|
+| Feedback scale | whole numbers −3 (strongly disapproving) to +3 (strongly approving) | classroom convention, not a manuscript value |
+| Predictive function | f(S) = S | classroom convention, not a manuscript value |
+| Learning rate | α = 0.5 | classroom convention, not a manuscript value |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Four lines, always in this order**
 
-## Guided practice
+1. Predict: F̂_t = f(S_t) = S_t
+2. Error: ε_t = F_t − F̂_t
+3. Update: ΔS_t = α·ε_t = 0.5 × ε_t
+4. New simulation: S_{t+1} = S_t + ΔS_t
 
+Sign check: ε and ΔS have the same sign; S moves toward F_t.
 
+## Worked example
 
-### Example one
+Pell, Sunday show, week 1.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 2 | 2 | 0 | −2 | −1 | 1 |
 
-### Example two : this one is different
+1. F̂_1 = 2  2. ε_1 = 0 − 2 = −2  3. ΔS_1 = 0.5 × (−2) = −1  4. S_2 = 2 + (−1) = 1
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Not this:** "S_2 = S_1 + ε_1 = 0. This is the B.2 update." That is the update with α = 1, a different convention, presented as if it were the manuscript's rule.
 
-## My own work
+## Practice
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Fenwick Chess Club (invented): S_8 = −1 (Teodor, going into tournament 8 of his first season); the secretary codes tournament 8 at F_8 = 1.
 
-### My work is complete when
+| Line | Write | Teodor |
+|---|---|---|
+| 1. Predict | F̂_8 = f(S_8) = | |
+| 2. Error | ε_8 = F_8 − F̂_8 = | |
+| 3. Update | ΔS_8 = α·ε_8 = | |
+| 4. New simulation | S_9 = S_8 + ΔS_8 = | |
+| Sign check | ε and ΔS same sign? S moved toward F_8? | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Number line: −3  −2  −1  0  +1  +2  +3
 
-## Compare with a partner
+## On your own
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Harrow Point (invented): S_6 = 0.5 (Ilse, going into her sixth August outing, outing 6); the coach codes outing 6 at F_6 = 2.
 
-## What my work showed
+(a) Conventions box (write all three lines with labels):
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________
 
-## Check myself
+(b)
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 6 | 0.5 | | 2 | | | |
+
+Sign check: ______________________________________________
+
+(c) The coach's notebook says: "S_7 = 2.5, because she was 2 points out." Find the two things wrong.
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. S_t = 0, F_t = −2, α = 0.5 (classroom convention). ε_t = ___ ΔS_t = ___ S_{t+1} = ___
+2. S_t = −1.5, F_t = 1, α = 0.5. ε_t = ___ ΔS_t = ___ S_{t+1} = ___
+3. Which value in item 1 came from a classroom convention rather than from B.2? ______

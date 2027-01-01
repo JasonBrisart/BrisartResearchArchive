@@ -1,214 +1,89 @@
-# Lesson 3 Student Printout — Weights And Behaviour
+# Lesson 3 Printout — A Classroom Model with Weights
 
-**Grade 9** · The Formal System · **Quarter 1**
+**Grade 9** · The Formal System · **Quarter 1** · **50 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Pier 3, 8:04. Scale: 0 = "the ferry is certainly not leaving now", 10 = "the ferry is certainly leaving now".
 
-## Today's question
+Tamsin's cycle is coded `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 6.
 
-**Weights And Behaviour: students predict system behaviour from weight configurations?**
+Using only Core 2.5, calculate `F(t)`.
 
-## What I think before the lesson
+______________________________________________________________________
 
-Answer this **before** your teacher explains anything.
+What did you have to add that Core 2.5 does not give? ______________________________
 
-My first answer to today's question:
+## Key idea
 
-____________________________________________________________
+Core 2.5 names "relative integration weights" but gives no values, no scale and no formula. To calculate, we add **classroom conventions** and label them every time.
 
-____________________________________________________________
+**Conventions box (classroom conventions, not manuscript values)**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**integration function** — F(t) = w1 Input(t) + w2 Minfo(t) + w3 Sim(t).
-
-My own example: ____________________________________________________________
-
-**integration weights** — w1, w2, w3; relative contribution of the three inputs.
-
-My own example: ____________________________________________________________
-
-**conditional determinism** — fixed inputs and parameters yield a unique F(t).
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The integrated state is the weighted combination of input, memory, and simulation."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A high-w1 case dominated by incoming input.
-
-| Step | What I write |
+| Code | Convention |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| C1 | `Input(t)`, `Minfo(t)`, `Sim(t)` and `F(t)` are coded 0–10; the meaning of 0 and 10 is stated for each case. |
+| C2 | `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)`; each weight at least 0; `w1 + w2 + w3 = 1`; weights fixed for the calculation. |
 
-Why this is a valid example:
+- **classroom convention**: a number or rule the course adds so that calculation is possible, which the manuscripts do not give; it is always labelled.
+- **classroom model**: the weighted-sum version `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)` on a 0–10 scale, with weights that are at least 0 and add to 1 (classroom conventions).
+- **integration weight**: in the classroom model, the number w1, w2 or w3 that multiplies one integration input; the Core names "relative integration weights" but gives no values (Core 2.5).
 
-____________________________________________________________
+Four steps: **1** check the weights (each at least 0, sum 1) · **2** multiply · **3** add · **4** label.
 
-## Guided practice
+## Worked example
 
-### Example one
+Tamsin: `Input(t)` = 2, `Minfo(t)` = 8, `Sim(t)` = 6.
 
-The case: A high-w3 case dominated by the simulation.
+| Input | Value | Weights A | A: weight × value | Weights B | B: weight × value |
+|---|---|---|---|---|---|
+| `Input(t)` | 2 | 0.5 | 1.0 | 0.2 | 0.4 |
+| `Minfo(t)` | 8 | 0.3 | 2.4 | 0.3 | 2.4 |
+| `Sim(t)` | 6 | 0.2 | 1.2 | 0.5 | 3.0 |
+| **F(t)** | | sum 1 | **4.6** | sum 1 | **5.8** |
 
-What was there before: ____________________________________________________________
+Label: *`F(t)` is formed from `Input(t)`, `Minfo(t)` and `Sim(t)` only (Core 2.5); the 0–10 coding, the weighted sum and the weights are classroom conventions, not manuscript values.*
 
-What happened: ____________________________________________________________
+**Non-example:** *"Core 2.5: w1 = 0.5, w2 = 0.3, w3 = 0.2, so Tamsin's state is 4.6."* The arithmetic is right; the attribution is false. Core 2.5 gives no weight values.
 
-How they relate: ____________________________________________________________
+## Practice (with the class)
 
-### Example two — this one is different
+Two minutes later the horn sounds again, louder. `Input(t)` = 5, `Minfo(t)` = 8, `Sim(t)` = 7.
 
-The case: A high-w3 case described as an imaginative personality.
+| Input | Value | Weights A (0.5, 0.3, 0.2) | weight × value | Dev's weights (0.5, 0.4, 0.3) | weight × value |
+|---|---|---|---|---|---|
+| `Input(t)` | 5 | 0.5 | | 0.5 | |
+| `Minfo(t)` | 8 | 0.3 | | 0.4 | |
+| `Sim(t)` | 7 | 0.2 | | 0.3 | |
+| **F(t)** | | sum = | | sum = | |
 
-Is this an example of today's idea?    YES  /  NO
+Is Dev's weight set valid? Why? ______________________________________________
 
-What is missing:
+Label sentence: *Formed from ___ (Core 2.5); ___, ___ and ___ are classroom conventions, not manuscript values.*
 
-____________________________________________________________
+## On your own
 
-What would have to change for it to count:
+Platform 2, Harbour Town station. Odile (invented) expects the 7:40 train. Scale: 0 = "the train is certainly not departing now", 10 = "certainly departing now". `Input(t)` = 9, `Minfo(t)` = 4, `Sim(t)` = 3. Weights (0.3, 0.5, 0.2).
 
-____________________________________________________________
+(a) Check the weights: ______________________
 
-## My own work
+(b) Compute `F(t)`:
 
-**Instructions.** Complete a six-case table with the dominant term and expected behaviour.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Input | Value | Weight | weight × value |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| `Input(t)` | 9 | 0.3 | |
+| `Minfo(t)` | 4 | 0.5 | |
+| `Sim(t)` | 3 | 0.2 | |
+| **F(t)** | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+(c) Label sentence: ____________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+(d) Underline the one part of your label that comes from the Core.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The weights are real numbers in my head" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "These are parameters of a model, not quantities anybody has."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write the integration function and define every term
-- [ ] State variable closure and give its cost in falsifiability terms
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 9 | Lesson 3 | Student Printout
+1. Compute `F(t)` for `Input(t)` = 4, `Minfo(t)` = 6, `Sim(t)` = 10 with weights (0.5, 0.3, 0.2). ________
+2. Is (0.6, 0.6, −0.2) a valid classroom weight set? Why? ______________________
+3. Finish: "The weights in question 1 come from ____________________________."

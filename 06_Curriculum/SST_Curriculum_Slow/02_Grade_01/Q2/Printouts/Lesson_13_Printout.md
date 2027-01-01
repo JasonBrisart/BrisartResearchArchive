@@ -1,82 +1,70 @@
-# Lesson 13 Student Printout: Changing a Guess - Audit
+# Lesson 13 Printout — A Reply Is Not the Whole Story
 
-**02_Grade_01** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 1** · Different Guesses · **Quarter 2** · **25 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Ask: What new clue changed the guess? Was changing the guess allowed?
+The adult reads every line and acts the puppets. The child points, circles or says.
 
-## What I think before the lesson
+## Opening problem
 
-A story says the next card might be blue or green. The puppet first guesses blue. A new clue says the card is not blue. The puppet changes the guess to green.
-My first answer, before explanation: __________________________________
+| Picture | Adult reads | Child does |
+|---|---|---|
+| [Picture: Lulu the llama puppet looking up at Ms Tully the tortoise puppet; paint pots on a shelf behind them] | "Lulu asks, 'Can we paint today?' Ms Tully says, 'We'll see after snack.'" | Listens. |
+| [Picture: a red stop sign: "The story stops here."] | "The story stops. Did they paint?" | Says. |
 
-## Words I need today
+## Key idea
 
-- **guess:** what the story character says before finding out.
-- **shown:** what the story actually tells or reveals.
-- **unknown:** what this story has not told us.
+**The whole story:** everything that happens, including after the reply. One reply is only one part.
 
-## Follow-along notes
+| [open book] **told** | [closed book] **not told** |
+|---|---|
+| the story says it | the story stops before it, or it changes what was said |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Ask: **Did the story say it?** If not: **Past the end, or changed the words?**
 
-## Worked example : we do this together
+## Worked example — Lulu and the paints
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Sentence | Sort |
+|---|---|
+| "Lulu asked about painting." | told |
+| "Ms Tully said 'We'll see after snack.'" | told |
+| "They painted a rainbow." | not told (past the end) |
+| "Ms Tully said no." | not told (changed the words) |
 
-## Guided practice
+Not this: "Lulu asked to paint. Ms Tully said no, so there was no painting." Ms Tully did not say no, and the story stopped before snack was over.
 
+## Practice — Pip and Benny's hats
 
+[Picture: Pip the penguin puppet holding a hat with a feather; Benny the bear puppet wearing a striped hat; a red stop sign after Benny's speech bubble "Tomorrow."]
 
-### Example one
+Adult reads: "Pip asks, 'Benny, will you swap hats with me?' Benny says, 'Tomorrow.' The story stops."
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Adult reads | Child points |
+|---|---|
+| "Pip asked Benny to swap hats." | told / not told |
+| "Benny said 'Tomorrow.'" | told / not told |
+| "Pip and Benny swapped hats the next day." | told / not told |
+| "Benny said no." | told / not told |
 
-### Example two : this one is different
+## On your own — Zara and the scooter
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+[Picture: Lulu riding a toy scooter round the playroom; Zara the zebra puppet waiting by the rug; a red stop sign after Lulu's speech bubble "When I've done one more lap."]
 
-## My own work
+Adult reads: "Zara asks, 'Can I have a ride on your scooter?' Lulu, still riding, says, 'When I've done one more lap.' The story stops."
 
-Draw the first guess, the new clue, and the next guess in order. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
-
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Adult reads | Child circles |
+|---|---|
+| a. "Zara asked for a ride." | [open book] / [closed book] |
+| b. "Lulu said 'When I've done one more lap.'" | [open book] / [closed book] |
+| c. "Zara rode the scooter." | [open book] / [closed book] |
+| d. "Lulu said no." | [open book] / [closed book] |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Adult reads: "Ms Tully asks Pip, 'Will you feed the fish?' Pip says, 'After I finish my puzzle.' The story stops."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Adult reads | Child points |
+|---|---|
+| 1. "Pip said 'After I finish my puzzle.'" | told / not told |
+| 2. "Pip fed the fish." | told / not told |

@@ -1,214 +1,77 @@
-# Lesson 11 Student Printout — Violating A Guarantee
+# Lesson 11 Printout — Five Defining Conditions
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A recipe for bread lists: flour, water, yeast, salt, an oven.
+Baker 1 uses rye flour instead of wheat. Baker 2 leaves out the yeast. Baker 3 bakes for 40 minutes instead of 30.
 
----
+Which baker has stopped making the bread in the recipe? Why? ______________________________
 
-## Today's question
+## Key idea
 
-**Violating A Guarantee: students convert each guarantee into a violating observation?**
+> "The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release. If these conditions are removed, the resulting account no longer preserves TFL as described here." (Core 3.4)
 
-## What I think before the lesson
+A **defining condition** is one of the five conditions in Core 3.4 without which "the resulting account no longer preserves TFL".
 
-Answer this **before** your teacher explains anything.
+**Core 3.4 structural requirements:**
 
-My first answer to today's question:
+| Element | Conceptual requirement | Interpretive description |
+|---|---|---|
+| Temporal cycle | Processing unfolds in repeatable bounded cycles. | Each cycle moves through intake, interpretation, simulation, and updating. |
+| Simulation coding | Active content must remain distinguishable at the conceptual level. | The active simulation must remain identifiable so later cycles can be compared against it. |
+| Affective persistence | Intensity influences whether a simulation continues. | Strong affective support tends to keep a simulation active across cycles. |
+| Contradiction handling | Mismatch can trigger revision or release of the active simulation. | As contradiction intensifies, the active simulation becomes more likely to be revised or let go. |
 
-____________________________________________________________
+**Match the conditions to the requirements** (one condition has no row):
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A model guaranteeing universal resolution claims more and defends less."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A violating observation for threshold-gated persistence.
-
-| Step | What I write |
+| Defining condition | Structural requirement |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| bounded cycles | |
+| distinguishable simulation content | |
+| affective persistence | |
+| belief-constrained interpretation under ambiguity | |
+| the possibility of contradiction-driven revision or release | |
 
-Why this is a valid example:
+A changed number (threshold, weights, fading rate) is a parameter setting. Core 2.5 names these parameters but gives no values. Changing one is never, on its own, a missing condition.
 
-____________________________________________________________
+## Worked example
 
-## Guided practice
+**Variant P.** The dispatcher's expectation is updated as one continuous flow. There are no cycles: the expectation is adjusted smoothly from moment to moment.
 
-### Example one
-
-The case: A violating observation for conditional determinism.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A violation requiring measurement nobody could perform.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Map four guarantees to what would be observed if they hold and what would violate them.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Condition lost | Structural requirement | Still TFL? | Reason |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| bounded cycles | Temporal cycle | No | No cycles, so nothing can persist "into the next cycle"; Core 3.4 says removing a defining condition means the account no longer preserves TFL. |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+**Not a lost condition — Variant S.** Carry the simulation forward only if E(t) ≥ 6 instead of E(t) ≥ 4 (both classroom conventions).
 
-____________________________________________________________
+| Cycle | E(t) | Carried at threshold 4? | Carried at threshold 6? |
+|---|---|---|---|
+| 1 | 6 | yes | yes |
+| 2 | 5 | yes | no |
+| 3 | 4 | yes | no |
+| 4 | 3 | no | no |
+| 5 | 2 | no | no |
 
-____________________________________________________________
+Behaviour differs; all five conditions remain. **Still TFL.**
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## Practice
 
-____________________________________________________________
+| Variant | Condition lost | Structural requirement | Still TFL? | Reason (with section) |
+|---|---|---|---|---|
+| **Q.** Each simulation is recorded only as a readiness level from 0 to 10; what the simulation expects is not kept. | | | | |
+| **R.** There is no contradiction step: simulations only fade as E(t) falls, whatever the harbour board shows. | | | | |
 
-### My work is complete when
+## On your own
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Variant | Condition lost | Structural requirement | Still TFL? | Reason (with section) |
+|---|---|---|---|---|
+| **T.** The belief prior is replaced by a fixed rule: when input is unclear, always retrieve the most recent morning. | | | | |
+| **U.** A simulation is carried for exactly three cycles and then dropped; E(t) is still recorded but plays no part in carry-over. | | | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You have just written the beginnings of falsification tests."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 11 | Student Printout
+1. Variant: simulations are stored as one number, "how worried", with no record of what was expected. Which defining condition is lost? Is it still TFL? ______________________________
+2. E(t) over four cycles is 8, 6, 4, 2. Out of which cycles is the simulation carried at threshold 4? ______ At threshold 5? ______ (Both thresholds are classroom conventions.)

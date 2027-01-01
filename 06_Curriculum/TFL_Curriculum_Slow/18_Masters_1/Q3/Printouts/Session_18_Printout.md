@@ -1,228 +1,116 @@
-# Session 18 Student Printout — Human Subjects And Institutional Duty
+# Session 18 Printout — Deviations and Stopping
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 3** · **100 minutes**
 
-**Master's Year 1** · Executable Measurement · **Quarter 3**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Reading check and opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Preparation question.** Which deviations would Core 4.6 call adaptations, and does that make them harmless?
 
----
+______________________________________________________________
 
-## Today's question
+Core 4.6 (first paragraph): "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure."
 
-**Human Subjects And Institutional Duty: students state the obligations attached to running studies on people?**
+Core 4.6 (third paragraph): "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings."
 
-## What I think before the session
+**Opening problem.** Read the WV-D preregistration and report excerpts below. Mark every difference you can find.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+- **Optional stopping** — deciding whether to collect more data after looking at the result, which inflates false positives.
+- **Planned interim look** — a prespecified analysis part-way through data collection with its own α (Convention 11).
+- **Deviation** — any difference between the preregistration and what was done; classified disclosed/undisclosed and consequential/inconsequential.
+- **Confirmatory status** — a claim keeps it only if the test behind it ran as registered or every deviation is disclosed and inconsequential.
 
-____________________________________________________________
+Convention 11: *Two planned looks, each tested at α = .025 — a conservative classroom convention (an even split of .05).*
 
-____________________________________________________________
+**How this course applies the definition.** *Disclosed* = the report itself says what differed from the preregistration. *Consequential* = the deviation could change a verdict (moves a result across a threshold, changes which test carries a claim, or breaks the error control the decision rule assumed). An undisclosed deviation removes confirmatory status from the claims it touches *as reported*, even if it later proves inconsequential; disclosing it with a reanalysis showing the verdict unchanged restores the status. A disclosed consequential deviation still removes the status.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Stopping rules** (simulation: 200,000 studies with no true effect, normally distributed paired differences, z-tests on the cumulative data):
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**executable** — runnable by a competent stranger with no clarification.
-
-My own example: ____________________________________________________________
-
-**collinearity** — predictors covarying so closely their effects cannot be separated.
-
-My own example: ____________________________________________________________
-
-**resolution declaration** — a statement matching claim scale to observation scale.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last session ended on this sentence: "If the second matches the first, the repair missed."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A design correctly labelled hypothetical pending approval.
-
-| Step | What I write |
+| Stopping rule | Chance of at least one false positive |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| One test at n = 120, α = .05 | .05 |
+| Looks at n = 60 and n = 120, each at α = .025 | .043 |
+| Look at 60 (α = .025), unplanned look at 92 (stop if p < .05), otherwise 120 (α = .025) | .068 |
+| Peeking after every 10 participants from 20 to 120, stopping at the first p < .05 | .18 |
+| Test at 80; add 12 participants whenever .05 ≤ p < .10, then test again at α = .05 | .061 |
 
-Why this is a valid example:
+## WV-D preregistration (Dr Priya Saltmarsh, Corrie Vale Lab; invented; filed before data; excerpt)
 
-____________________________________________________________
+1. **H1 (primary, confirmatory).** Higher stakes (10 vs 1 point, program-set) lengthen persistence runs (Core 4.1, "Persistence"); fast flicker throughout; paired t-test on participant means, two-sided.
+2. **Secondary outcome.** Bias on later fast-flicker displays: reported descriptively with its 95% CI; not used for any confirmatory verdict.
+3. **Sample and looks.** N = 120. Planned looks at n = 60 and n = 120, each at α = .025 (Convention 11). Stop at 60 only if H1's p < .025.
+4. **Exclusions.** Participants whose mean persistence run lies more than 3 SD from the sample mean, decided before stakes are unblinded. *This value is a study convention, not a manuscript value: neither edition gives thresholds.*
+5. **Coding.** Two coders blind to stakes and to the sealed prediction; κ ≥ .80 on a 20% double-coded subset, otherwise recode. *This value is a study convention, not a manuscript value: neither edition gives thresholds.*
+6. **Analysis.** No covariates.
+7. **Deviations.** Every deviation will be listed in a deviations table.
 
-## Guided practice
+## WV-D report (written by Mira Castellan, analyst, Corrie Vale Lab; invented; excerpt)
 
-### Example one
+- 'Ninety-two participants completed the study. At n = 60 the interim analysis was run (persistence, p = .09) and recruitment continued. Recruitment was stopped at 92 because the effect was clear.'
+- 'Participants more than 2.5 SD from the mean were excluded (n = 4).'
+- 'Primary outcome: bias toward the sealed prediction on later fast-flicker displays was higher at 10 points, t(87) = 2.21, p = .03.'
+- 'Secondary outcome: persistence runs did not differ reliably, p = .21.'
+- 'Exploratory: with baseline vane-reading accuracy as a covariate, the stakes effect on bias was p = .02.'
+- 'Coder 2 was replaced after participant 50 (see Methods); κ on the double-coded subset = .86.'
+- 'An erratum posted on 9 June corrects a transposed value in Table 2's low-stakes column.'
 
-The case: A completed compliance checklist naming the approval route.
+**Reanalysis of the shared data under the registered rules**
 
-What was there before: ____________________________________________________________
+| Analysis | Bias | Persistence |
+|---|---|---|
+| Registered interim look, n = 60 (as registered) | — | p = .09 → continue |
+| n = 92, report's 2.5 SD rule (4 excluded) | p = .03 | p = .21 |
+| n = 92, registered 3 SD rule (2 excluded) | p = .07 | p = .24 |
 
-What happened: ____________________________________________________________
+## Worked example
 
-How they relate: ____________________________________________________________
+| # | Registered | Done | Disclosed? | Consequential? | Claims touched |
+|---|---|---|---|---|---|
+| 1 | exclude beyond 3 SD | excluded beyond 2.5 SD | no | yes: bias p .07 → .03 | bias claim; persistence claim touched, verdict unchanged |
+| 5 | persistence primary; bias descriptive | bias reported as primary with a test | no | yes: the headline rests on an outcome registered as descriptive | headline bias claim |
 
-### Example two — this one is different
+**Non-example.** 'They told us why they stopped at 92, so it is fine.' What does this reasoning miss? ______________________________________________
 
-The case: A design treated as ready to run without approval.
+## Practice — finish the audit
 
-Is this an example of today's idea?    YES  /  NO
+Starter: "This deviation touches ___; it is ___ and ___, so ___ keeps / loses confirmatory status."
 
-What is missing:
+| # | Registered | Done | Disclosed? | Consequential? | Claims touched |
+|---|---|---|---|---|---|
+| 2 | no covariates | | | | |
+| 3 | looks at 60 and 120 at α = .025 | | | | |
+| 4 | κ ≥ .80 on a double-coded subset | | | | |
+| 6 | — | | | | |
 
-____________________________________________________________
+| Claim in the report | Keeps confirmatory status? | Why |
+|---|---|---|
+| 'Higher stakes increased bias (p = .03)' | | |
+| 'Persistence runs did not differ (p = .21)' | | |
+| 'Exploratory: with the accuracy covariate, p = .02' | | |
+| 'Coding agreement κ = .86' | | |
 
-What would have to change for it to count:
+What, if anything, in WV-D ran exactly as registered? ______________________________________________
 
-____________________________________________________________
+## On your own — Report WV-Db (Corrie Vale Lab; invented)
 
-## My own work
+**Registered:** fixed N = 80, no interim looks; a confirmatory family of two, Holm at α = .05 (H1 stakes → bias; H2 stakes → persistence); paired tests.
 
-**Instructions.** Complete the compliance checklist and state whether the design is hypothetical.
+**Report:**
+- (a) 'After 80 participants the stakes effect on bias was p = .06; we tested 12 more participants to reach adequate power; with N = 92, p = .04.'
+- (b) 'The probe software was updated after participant 30; timing logs show the same 15-second spacing before and after.' (*Probes every 15 seconds — a study convention.*)
+- (c) The abstract: 'baseline accuracy moderated the stakes effect (p = .02)', with no mention that the analysis was unregistered.
+- H2 reported as p = .008 on all 92 participants.
 
-Use your own material. Do not use my examples or your teacher's.
+**Auditor's reanalysis of the first 80 participants with the registered tests:** H1 p = .06; H2 p = .011.
 
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Classify (a), (b) and (c) on both axes.
+2. Which claims keep confirmatory status? (Apply Holm to the registered analysis.)
+3. What must the report present as its confirmatory result?
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Self-report can carry a timing hypothesis" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "This is the difference between a design and a study."
-
-In the next session I will need this because:
-
-____________________________________________________________
-
-## After this session, I can
-
-- [ ] Write a Sim(t) protocol with blind coding and reported reliability
-- [ ] Build an E(t) instrument that cannot manufacture its own correlation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Master's Year 1 | Session 18 | Student Printout
+1. A preregistration says 'exclude beyond 2.5 SD', and the report excludes beyond 2.5 SD. Is that a deviation?
+2. Give the false-positive rates for two planned looks at α = .025 each and for peeking every 10 participants at α = .05.
+3. An undisclosed deviation turns out, on reanalysis, not to change any verdict. Does the claim keep confirmatory status as reported?

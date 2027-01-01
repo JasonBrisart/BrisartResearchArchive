@@ -1,83 +1,95 @@
-# Lesson 28 Student Printout: What Remains Unknown? - Transfer
+# Lesson 28 Printout — What We Know and What We Do Not
 
-**05_Grade_04** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When is a loop incomplete?
+## Opening problem
 
-## What I think before the lesson
+> On Monday the Post's pencil pot had 10 pencils. On Tuesday it had 7.
 
-A compliment precedes a new role choice, but no prior expectation is recorded.
-My first answer, before explanation: __________________________________
+What do we know? ______________________________________________
 
-## Words I need today
+What don't we know? ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Known:** a record in the story, or a character's own words, shows it.
+- **Unknown:** the story does not show it. A fair guess is still unknown.
+- Numbers that fit are **not** a record.
+- **Answerable question:** a question that a record, or a character's own words, could answer.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Three kinds of question (classroom convention):**
+- **Record question:** a count, a list, a time or a note could answer it.
+- **Ask-the-character question:** only that character's own words could answer it. We write it down. We never answer it for them.
+- **What-if question:** about something that did not happen. Nothing can answer it.
 
-## Worked example : we do this together
+## Worked example — The Missing Issue 6
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+> - **Thursday 3:00 pm** — 40 copies of Issue 6 are printed.
+> - **Friday 8:40 am** — Felix carries the box of copies to the Room 4B door.
+> - **Friday 8:45–8:55 am** — Rosa hands out copies. She counts 28.
+> - **Friday 8:55 am** — the bell rings.
+> - **Friday 8:56 am** — the box is left by the door.
+> - **Friday 3:00 pm** — Mr Pike says he moved "some boxes" to the music room.
+> - **Monday 9:10 am** — 12 copies of Issue 6 are found behind the drum in the music room.
 
-## Guided practice
+| Statement | Known or unknown? | Why |
+|---|---|---|
+| 40 copies were printed. | known | the Thursday record |
+| Rosa handed out 28 copies. | known | her count |
+| The box by the door had 12 copies in it at 8:56. | unknown | 40 − 28 = 12, but nobody counted the box |
+| Mr Pike moved the box with the copies in it. | unknown | he said "some boxes" |
+| 12 copies were found behind the drum on Monday. | known | the Monday record |
+| Mr Pike hid the copies behind the drum. | unknown | no record of who put them there; "hid" adds a meaning |
 
+**Not fair:** "We know the 12 copies found on Monday are the ones left at the door." The numbers fit, but no record links them.
 
+## Practice
 
-### Example one
+Question starters: How many …? · Who …? · Which …? · What time …? · "___, why did you …?"
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Unknown | A question that could find out | Kind |
+|---|---|---|
+| How many copies were in the box at 8:56 | | |
+| Whether Mr Pike moved the Post's box | | |
+| Who put the copies behind the drum | | |
 
-### Example two : this one is different
+Write R, A or W.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+- "Why did Mr Pike move the boxes?" ____
+- "Would all 40 copies have gone if the bell had rung later?" ____
+- "What time did Mr Pike move the boxes?" ____
 
-## My own work
+## On your own — The Post's stapler
 
-Audit the case for missing fields. Write one bounded conclusion and one overclaim. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> - **Tuesday 2:30 pm** — Rosa's planning sheet says: "stapler — on the newsroom table".
+> - **Tuesday 2:40 pm** — Rosa staples the Issue 6 drafts.
+> - **Wednesday 9:00 am** — Theo writes in the newsroom notebook: "No stapler on the table."
+> - **Wednesday 12:30 pm** — Juniper finds a stapler in the art cupboard.
 
-### My work is complete when
+1. Known or unknown? Give a reason.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Statement | Known or unknown? | Why |
+|---|---|---|
+| (a) The stapler was on the newsroom table at 2:30 pm on Tuesday. | | |
+| (b) Someone took the stapler to the art cupboard on purpose. | | |
+| (c) A stapler was found in the art cupboard at 12:30 pm on Wednesday. | | |
+| (d) The stapler in the art cupboard is the Post's stapler. | | |
 
-## Compare with a partner
+2. Write one record question. ______________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Write one ask-the-character question. ______________________________________________
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+3. Circle the what-if question.
+- "Who signed out the art cupboard key on Tuesday?"
+- "If the stapler had been in a drawer, would it have gone missing?"
+- "Juniper, does the stapler you found have the Post's name on it?"
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Write R (record question), A (ask-the-character question) or W (what-if question).
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. "How many copies did Rosa count at the door?" ____
+2. "Felix, why did you carry the box at 8:40?" ____
+3. "Would Issue 6 have been read more if it had a red cover?" ____

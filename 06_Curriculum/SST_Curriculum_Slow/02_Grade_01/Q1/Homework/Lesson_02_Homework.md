@@ -1,37 +1,35 @@
-# Lesson 2 Homework: Two Different Guesses - Explain
+# Lesson 2 Homework — Twinkle and Tock's Parcels
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child circles, points or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Twinkle and Tock are two clocks on a shelf. Twinkle is a starry clock; she rings. Tock is a big wooden clock; he bongs. Two parcels arrive for the shelf. Before the first parcel is opened, Twinkle says, "I think it's a cuckoo." Tock says, "I think it's a key." The parcel is opened. Inside is a key. Before the second parcel is opened, Twinkle says, "I think it's a battery." Tock says, "I think it's a battery." It is opened. Inside is a battery.
 
-Recall the distinction from memory: Ask: Did they make the same guess? Did either guess match the card? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+[Picture: two clocks with faces on a shelf; two small wrapped parcels between them. Second picture: parcel 1 open with a key inside; parcel 2 open with a battery inside.]
 
-## 2. The task *(2 points)*
+| | Parcel 1 | Parcel 2 |
+|---|---|---|
+| Twinkle's guess | [a cuckoo bird] | [a battery] |
+| Tock's guess | [a key] | [a battery] |
+| What happened | [a key] | [a battery] |
 
-Make two prediction cards for a new closed story box. Reveal its card and compare both guesses. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+## Task 1 — Parcel 1 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Adult reads: "Did Twinkle and Tock say the same thing or different things? Then: Twinkle guessed a cuckoo; what happened was a key. Tock guessed a key; what happened was a key. Which mark for each?"
 
-## 3. Explain it *(1 point)*
+Child does: says "same guess" or "different guess", then circles a mark for each: [two socks the same] [two different socks]
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — Parcel 2 (2 points)
 
-## 4. Carry forward *(1 point)*
+Adult reads: "Same guess or different guess? Then which mark for each?"
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Child does: says "same" or "different", then circles a mark for each: [two socks the same] [two different socks]
 
-## How this is marked
+## Task 3 — Count (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+Adult reads: "How many of Tock's guesses matched?"
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Child does: says the number or draws that many strokes: ______

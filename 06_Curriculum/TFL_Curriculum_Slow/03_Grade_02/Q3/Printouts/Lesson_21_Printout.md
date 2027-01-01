@@ -1,214 +1,81 @@
-# Lesson 21 Student Printout — Comparing Myself To Myself
+# Lesson 21 Printout — It Came Back
 
-**Grade 2** · Comparing and Checking · **Quarter 3**
+**Grade 2** · Comparing and Checking · **Quarter 3** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+The Number 5 bus, after the road works have gone.
 
-## Today's question
+| Day | 11 | 12 | 13 | 14 | 15 | (days 16–29) | 30 |
+|---|---|---|---|---|---|---|---|
+| Pip expected | late | late | on time | on time | on time | on time every day | late |
+| Happened | on time | on time | on time | on time | on time | on time every day | on time |
 
-**Comparing Myself To Myself: students compare their own expectation across time?**
+> **Picture card E.** The road outside the school window on day 30. A yellow sign stands by a lamp-post; a painter on a short ladder is painting the lamp-post. The Number 5 bus is passing.
 
-## What I think before the lesson
+**Adult reads:** "Find Pip's surprises on days 11–15 and his change day. Then look at day 30. Why might Pip expect late again?"
+**Child does:** points to the surprises, the change day, and the thing in the picture that looks like the road-works days.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+**Come back:** an old expectation that had gone appears again when a clue matches.
 
-____________________________________________________________
+**The idea we are learning says: an expectation that has faded can come back when a clue matches the old one.**
 
-____________________________________________________________
+Our class rule: **An old expectation came back if it appears again after at least one day of a different expectation. Name the clue that matches the old one.**
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Check:** look at the Happened boxes just before it. If things had already gone back to the old way, the character is following what happened: that is a change, not a come-back.
 
-Why:
+## Worked example
 
-____________________________________________________________
+| Question | Day 30 | Day 13 |
+|---|---|---|
+| Old expectation? | yes — "late" (days 7–12) | yes — "on time" (days 1–6) |
+| Gone for at least one day? | yes — "on time" on days 13–29 | yes — "late" on days 7–12 |
+| Check: had Happened already gone back to it? | no — the bus was on time | yes — on time on days 11 and 12 |
+| Came back? | **yes** | **no — a change** |
+| Matching clue | the yellow sign | — |
 
-## Words I need today
+## Practice
 
-**compare** — put two things side by side and say how they differ.
+Last week the bridge over Bramble Hill Park pond was being mended, with a red barrier across it. This week the bridge is open every day.
 
-My own example: ____________________________________________________________
+> **Picture card F.** The pond bridge on day 6: open, with people walking across. A red barrier lies flat on the grass beside the bridge, waiting to be collected.
 
-**evidence** — the thing you point at to show your answer is right.
+| Day | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Dot expected | closed | closed | open | open | open | closed |
+| Happened | open | open | open | open | open | open |
 
-My own example: ____________________________________________________________
+1. Which day might be a come-back? Day ______
+2. Check: were the Happened boxes just before it "closed"? **yes / no**
+3. Came back? **yes / no**
+4. "Dot's old expectation ______ came back on day ______. The clue that matched was ______."
 
-**change** — when an expectation is different the second time.
+## On your own
 
-My own example: ____________________________________________________________
+Story time is in the library garden when it is dry. Weeks 3 and 4 were rainy, so it was inside, and Ms Ama's big umbrella stand stood by the door full of wet umbrellas. In week 7 the umbrella stand is out by the door again, being dried after a wash. It is a dry day.
 
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Moss expected | garden | garden | garden | inside | inside | garden | inside |
+| Happened | garden | garden | inside | inside | garden | garden | garden |
 
-## Follow-along notes
-
-Last lesson ended on this sentence: "Changing is what is supposed to happen."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: The Lesson 1 expectation about the hidden object versus now.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: The early pattern expectation versus the late one.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Claiming the expectation never changed all year.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A two-point self-comparison with the cause of the change named.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+**Child does:**
+1. Week 6: came back or a change? **came back / a change** — because ______
+2. Week 7: came back or a change? **came back / a change** — because ______
+3. The clue that matched for the come-back: ______
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+On the days the school gate is kept shut, the caretaker's key ring hangs on the hook by the gate. On day 4 the key ring was hanging on the hook again.
 
-____________________________________________________________
+| Day | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Dot expected | shut | open | open | shut |
+| Happened | open | open | open | open |
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You are not the same as you were in Lesson 1."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 21 | Student Printout
+1. **Adult reads:** "On which day did an old expectation come back?" **Child does:** writes day ______
+2. **Adult reads:** "What clue matched the old one?" **Child does:** says or writes ______

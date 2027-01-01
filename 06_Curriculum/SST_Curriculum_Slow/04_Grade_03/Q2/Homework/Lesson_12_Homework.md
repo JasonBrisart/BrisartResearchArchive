@@ -1,37 +1,33 @@
-# Lesson 12 Homework: Match, Mismatch, or Insufficient Information - Transfer
+# Lesson 12 Homework — The Newspaper Round
 
-**04_Grade_03** · Quarter 2 · **Points: 5**
+**Grade 3** · Roles in Stories · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-## 1. Recall *(1 point)*
+**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Recall the distinction from memory: Can the outcome be compared with the prediction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Rufus the fox delivers newspapers. Every morning before he sets off, he writes the same card:
+**"When I bring the paper at 7:00, Mr Quayle will be waiting at his gate."**
 
-## 2. The task *(2 points)*
+## Task 1 — Mark each morning (2 points)
 
-Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+| Morning | Rufus's note | Mark |
+|---|---|---|
+| Monday | 7:00 Mr Quayle was waiting at his gate. | |
+| Tuesday | 7:00 The gate was empty. Mr Quayle's curtains were shut. | |
+| Wednesday | Rain smudged Rufus's note for Wednesday. | |
+| Thursday | 7:00 The gate was empty. At 7:20 Mr Quayle came out. | |
+| Friday | 7:00 Mr Quayle was waiting at his gate. | |
+| Saturday | 7:00 The gate was empty. | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — Count (1 point)
 
-## 3. Explain it *(1 point)*
+| ✓ | ✗ | ? | Tries that could be checked (✓ + ✗) |
+|---|---|---|---|
+| | | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 3 — The tally sentence (2 points)
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Mr Quayle matched ___ out of the ___ tries that could be checked; ___ try can't tell.

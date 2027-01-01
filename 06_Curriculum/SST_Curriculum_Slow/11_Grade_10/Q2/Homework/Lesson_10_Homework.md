@@ -1,37 +1,24 @@
-# Lesson 10 Homework: Affectively Weighted Feedback - Explain
+# Lesson 10 Homework — Oskar's Stage Crew
+**Grade 10** · Affective Weight and Persistence · **Quarter 2** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+Oskar is an invented member of a school stage crew. During a technical rehearsal he runs the sound cues, and before each cue he has an expected warmth F̂ for the response; F is the warmth recorded afterwards (0–10 warmth scale, classroom convention C1, not a manuscript value). Use the Lesson 10 coding rules: valence from F; intensity L or H from the description (classroom convention C6, not a manuscript value); surprise = |ε| = |F − F̂|.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 — Code five events (3 points)
 
-## 1. Recall *(1 point)*
+| Event | Description | F̂ | F | Valence | Intensity | Surprise |
+|---|---|---|---|---|---|---|
+| A | The crew chief yells 'Perfect cue!' over the headset. | 6 | 6 | | | |
+| B | The stage manager says calmly, 'that was late'. | 6 | 3 | | | |
+| C | A lighting tech mumbles 'fine'. | 3 | 5 | | | |
+| D | The director bangs the desk and shouts 'No!'. | 4 | 0 | | | |
+| E | The crew claps and whoops; Oskar expected a shrug. | 5 | 9 | | | |
 
-Recall the distinction from memory: Which feedback properties are distinct? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 2 — Separate two properties (1 point)
 
-## 2. The task *(2 points)*
+Choose two events that show intensity and surprise are separate properties. Explain your choice in one sentence.
 
-Vary significance while holding valence constant. Name two remaining confounds and a measured outcome. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+## Task 3 — Fix the reasoning (1 point)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A classmate codes Event C as unfavorable "because the tech only mumbled". What is wrong with this reasoning, and what are Event C's correct valence and intensity?

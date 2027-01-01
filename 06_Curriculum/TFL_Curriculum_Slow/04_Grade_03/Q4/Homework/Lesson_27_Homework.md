@@ -1,79 +1,33 @@
-# Lesson 27 Homework — Moments In A Row
+# Lesson 27 Homework — Rhea on the Swing
+**Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **5 points**
 
-**Grade 3** · Right Now · **Quarter 4**
-**Follows:** Lesson 27 — Moments In A Row · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Rhea, who is 8, is on a swing at the Brookfield Park playground on Sunday.
 
-Name: ______________________   Date set: ________   Due: ________
+| | Card 1 | Card 2 |
+|---|---|---|
+| 1 Who and when | Rhea, Sunday, on the swing, when the swing swings back towards the top | Rhea, a moment later, at the top of the next swing |
+| 2 Noticed | the swing rising back towards the top | the swing going higher than before and the ropes jerking |
+| 3 Remembered | a push with her legs at the top makes the swing go higher | the push at the top a moment ago; jerking ropes mean the swing is too high |
+| 4 Expected | the swing will go higher | the swing will tip her out if she goes higher |
+| 5 Right now | "Push at the top — up I go!" | "Too high — drag my feet and slow down." |
 
----
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+Name two things in card 2 that came from card 1. For each, write which line of card 1 it came from.
 
-Write the sentence Lesson 27 ended on, from memory:
+1. ______________________ from card 1, line ___
+2. ______________________ from card 1, line ___
 
-> "They happened one after the other. Something connects them."
+## Task 2 (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Name one thing in card 2 that is new. Why could it not be in card 1?
 
-____________________________________________________________
+______________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-## 2. The task *(2 points)*
+Did Rhea's card 1 expectation match what happened? How do you know from card 2?
 
-Two consecutive reconstructions from the same minute.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student has two reconstructions from consecutive moments
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **What Happens To The Moment**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

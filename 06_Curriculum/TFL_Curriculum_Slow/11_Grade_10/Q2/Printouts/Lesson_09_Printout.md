@@ -1,214 +1,69 @@
-# Lesson 9 Student Printout — The Guarantee Set
+# Lesson 9 Printout — Four Commitments
+**Grade 10** · The Gate and the Commitments · **Quarter 2** · **50 minutes**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 2**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+A harbour rule says: *Every ferry must carry one life jacket per passenger.*
 
----
+1. Describe a ferry this rule rules out. ______________________________
+2. A second rule says: *Ferries should be safe.* Describe a ferry this rule rules out. ______________________________
 
-## Today's question
+## Key idea
 
-**The Guarantee Set: students state what the architecture commits to?**
+The Core states what it is committed to in one sentence:
 
-## What I think before the lesson
+> "Its central commitments are fourfold: affective intensity governs whether simulations persist across windows, belief-conditioned retrieval constrains simulation content under ambiguity, contradiction redirects the loop through revision or suppression, and these dynamics arise from the structured interaction of the declared variables rather than from unspecified latent stages." (Core 1.0)
 
-Answer this **before** your teacher explains anything.
+A **central commitment** is one of the four statements Core 1.0 introduces with "Its central commitments are fourfold". We call them C1 to C4, in that order. A commitment is useful because it rules out some models.
 
-My first answer to today's question:
+The belief prior is a "Cross-cycle constraint, not a momentary variable" (Core 2.1 table). Belief "does not function as an independent stage within each cycle" (Core 2.4).
 
-____________________________________________________________
+**Declared elements (Core 2.1):** Input(t), Minfo(t), Sim(t), E(t), F(t), and the belief prior. Anything else a model uses is undeclared.
 
-____________________________________________________________
+## Worked example
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**C1:** "affective intensity governs whether simulations persist across windows" (Core 1.0)
 
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**exclusive gating** — E(t) governs persistence only and contributes to nothing else.
-
-My own example: ____________________________________________________________
-
-**bounded persistence** — E(t) is bounded and cannot escalate without limit.
-
-My own example: ____________________________________________________________
-
-**guarantee** — something the architecture commits to.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time: what the architecture actually promises."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Threshold-gated persistence recalled with its consequence.
-
-| Step | What I write |
+| Step | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Claim in plain words | Whether a simulation is carried into the next window is decided by E(t). |
+| It forbids a model in which … | … something else (recency, elapsed time, a fixed count) decides carry-over and E(t) plays no part. |
+| A line that breaks it | A simulation formed in either of the last two cycles is always kept; any older one is dropped. |
+| A line that keeps it | A simulation is carried into cycle t+1 if E(t) ≥ 4 (classroom convention). |
+| Verdict on the breaking line | Breaks C1: recency, not affective intensity, governs persistence. |
 
-Why this is a valid example:
+**Not a breach:** *The belief prior is strengthened a little each time a foggy morning brings a delay; it is not recalculated inside each cycle, and it shapes which past mornings are retrieved when the fog report is unclear.* This keeps C2. The belief prior is declared (Core 2.1) and this is its cross-cycle role (Core 2.4).
 
-____________________________________________________________
+## Practice
 
-## Guided practice
+Complete the table. Starter: *This commitment would be broken by a model in which …*
 
-### Example one
-
-The case: Conditional determinism recalled with its condition.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A guarantee recalled by wording with no consequence stated.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** List the guarantees from the chart, then close it and list from memory.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Commitment | Claim in plain words | It forbids a model in which … | A line that would break it |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| C2 | | | |
+| C3 | | | |
+| C4 | | | |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## On your own
 
-____________________________________________________________
+The invented **Quayside Model** was written by a harbour modelling club for Ines, the dispatcher at Harrow Quay, who forms expectations about whether the 9:40 ferry will be late. Weights and threshold are classroom conventions, not manuscript values.
 
-____________________________________________________________
+For each line write **consistent** or **breaks C1 / C2 / C3 / C4**, and one sentence of reason.
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Line | Quayside Model specification | Ruling | Reason |
+|---|---|---|---|
+| Q1 | Each cycle combines Input(t), Minfo(t) and Sim(t) into F(t) with weights 0.5, 0.3 and 0.2 (classroom convention). | | |
+| Q2 | A simulation is carried into the next cycle if E(t) ≥ 4 (classroom convention); otherwise a fresh simulation is formed. | | |
+| Q3 | Between integration and carry-over, a mood stage computes M(t), the dispatcher's overall mood over the last three cycles, and passes it to the next cycle. | | |
+| Q4 | When the fog report is unclear, Sim(t) is set to the average of all past mornings, the same whatever belief prior has been stabilized. | | |
+| Q5 | When the harbour board contradicts the active simulation, the simulation is revised or dropped depending on how much affective support it still has. | | |
+| Q6 | The belief prior is not recalculated inside each cycle; it shapes which past mornings are retrieved when the fog report is unclear. | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "E(t) colours everything" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Note what is missing. The framework does not promise resolution."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Write both relations and state which variables appear in each
-- [ ] State the exclusive gating claim with all three of its denials
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 10 | Lesson 9 | Student Printout
+1. Write the four commitments in key words.
+   C1 ______________ C2 ______________ C3 ______________ C4 ______________
+2. A specification line says: *After each cycle a worry counter adds up how many ferries were late this week and raises Sim(t) directly.* Which commitment does it break? Why? ______________________________
+3. True or false: the Core describes the belief prior as a step performed inside every cycle. ______

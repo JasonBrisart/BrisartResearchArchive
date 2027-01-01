@@ -1,83 +1,70 @@
-# Lesson 28 Student Printout: Carrying a Revised Expectation Forward - Transfer
+# Lesson 28 Printout — Rebuilding the Loop End to End
+**Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
-**10_Grade_09** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+Name: ______________________  Date: ______________
 
-## Today's question
+## Opening problem
 
-What persists into the next encounter?
+Read Nadia's log (On your own, below). Before you compute anything: what must you decide or declare that the log does not tell you?
 
-## What I think before the lesson
+____________________________________________________________
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+## Key idea
 
-## Words I need today
+A full rebuild of a record has six parts. Work in this order:
 
-- **role simulation:** SST’s proposed representation of a role and expected response.
-- **feedback:** response information; distinguish available, sampled, and interpreted.
-- **indicator:** a proposed measurement of a construct, not the construct itself.
-- **scope:** the conclusions a record can and cannot support.
+1. **Conventions box**: every number or rule the manuscript does not give, each labelled a classroom convention, plus who coded the feedback.
+2. **B.2 table** in the order t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1}.
+3. **Five-component account** (SST 2.1–2.5), each sentence pointing at a log line or a table row.
+4. **Audit**: each component observed, inferred or unmeasured.
+5. **One moment classified** as match, mismatch or indeterminate, with its line.
+6. **Bounded closing sentence**: what this rebuild shows and does not show.
 
-## Follow-along notes
+## Worked example
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Dov, Larch Hill Choir, two rehearsals in March. Before rehearsal 1 Dov tells the choir librarian he expects 'no particular reaction' to his new warm-up (librarian's code 0). Rehearsal 1: code −1. Rehearsal 2: Dov shortens the warm-up; code +1.
 
-## Worked example : we do this together
+*Conventions:* feedback scale −3 to +3, coded by the choir librarian; f(S) = S; α = 0.5 (all classroom conventions, not manuscript values).
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | −1 | −1 | −0.5 | −0.5 |
+| 2 | −0.5 | −0.5 | 1 | 1.5 | 0.75 | 0.25 |
 
-## Guided practice
+*Account and audit:* Engine (2.1): stated expectation, observed as a statement. Sampling (2.2): unmeasured. Error (2.3): mismatch at rehearsal 1, computed from the record; the encoding "in physiological and emotional responses" is unmeasured. Recalibration (2.4): shortened warm-up is an observed action; a changed internal model is inferred. Stabilization (2.5): unmeasured; two steps, no congruent run.
 
+*Closing:* Under our conventions the B.2 rule turns two coded responses into a falling then rising simulation value; the record shows a stated expectation, two codes and one changed action, and does not show what Dov sampled or whether his simulation changed.
 
+**Not like this** (same record): *‘S_1 = 0, ε_1 = −1, S_2 = −1, ε_2 = 2, S_3 = 1. Dov recalibrated his role after rehearsal 1 and is now synchronized.’* Find the three errors: ______________________________
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Tag each line of Nadia's log with the part(s) of the rebuild it feeds. Which line gives F̂ at tour 3?
 
-### Example two : this one is different
+Line 1: ______ Line 2: ______ Line 3: ______ Line 4: ______ Line 5: ______ Line 6: ______ Line 7: ______
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+Saltgate Lighthouse Museum, Nadia's first four weekend tours for adult visitors in the winter season (tours 1–4). The volunteer coordinator keeps this log and codes visitor response.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> Line 1. Before tour 1, Nadia tells the coordinator she expects visitors to be a little bored by the lamp-room talk. Coordinator's code for this stated expectation: −1.
+> Line 2. Tour 1. Visitors ask several questions in the lamp room. Coordinator's code for visitor response: +1.
+> Line 3. Five comment cards are left after tour 1. Nadia reads two of them before tour 2.
+> Line 4. Tour 2. Nadia moves the lamp-room talk to the start of the tour. Code: +1.
+> Line 5. Tour 3. Code: +2. Afterwards a visitor speaks to Nadia at the gift shop; the log does not say what was said or how Nadia took it.
+> Line 6. Tour 4. Code: +2.
+> Line 7. In the volunteer newsletter that week, Nadia describes herself as ‘the lamp-room guide’.
 
-### My work is complete when
+Produce all six parts for tours 1–4 on the blank pages that follow. Use α = 0.5.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+&nbsp;
 
-## Compare with a partner
+&nbsp;
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+&nbsp;
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
-
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Which line gives S_1, and what convention turns it into F̂_1? ______________________________
+2. One component the log leaves unmeasured, and why: ______________________________
+3. Line 5: match, mismatch or indeterminate? ______________

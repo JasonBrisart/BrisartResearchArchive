@@ -1,214 +1,90 @@
-# Lesson 28 Student Printout — Tables From Other Subjects
+# Lesson 28 Printout — Charts In Science And Maths
 
-**Grade 2** · Comparing and Checking · **Quarter 4**
+**Grade 2** · Comparing and Checking · **Quarter 4** · **30 minutes**
 
-Name: ______________________________    Date: ______________________
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+**Adult reads:** "How many conkers are in the jar? Pip wrote 20 on his card. Moss wrote 40 on his card. Can we put their guesses in a comparison chart?"
 
-## Today's question
+**Child does:** Say yes or no, and what would go in the Expected column.
 
-**Tables From Other Subjects: students build a comparison table on non-TFL material?**
+## Key idea
 
-## What I think before the lesson
+A guess about what will happen, or about how many, is an **expectation**. It goes in the **Expected** column.
 
-Answer this **before** your teacher explains anything.
+What really happened goes **after** the chart, in the **check**: checked — it matched / checked — it did not match / not checked yet.
 
-My first answer to today's question:
+Our class rule: an expectation is reasonable if it fits what that character noticed and remembered. A closer guess does not make the other one unreasonable.
 
-____________________________________________________________
+## Worked example
 
-____________________________________________________________
+> **Story card I — The Playground Snowman.**
+> On Monday morning, Class 2 builds a snowman by the playground wall. At 9 o'clock Pip stands in front. He sees the sun shining on the snowman's face. He remembers last week's snowman melted by lunch. Pip thinks, "It will melt by lunch." He takes the snowman's scarf inside. Dot stands behind. She sees the wall's shadow over most of the snowman. She remembers the ice by the wall lasted all day. Dot thinks, "It will still stand at home time." She leaves the scarf on.
+> *What happened:* At home time the snowman is still standing. Its face has dripped and its nose has fallen off.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | the sun shining on the snowman's face | last week's snowman melted by lunch | "It will melt by lunch." | he takes the snowman's scarf inside |
+| **Dot** | the wall's shadow over most of the snowman | the ice by the wall lasted all day | "It will still stand at home time." | she leaves the scarf on |
 
-Why:
+Difference: Pip expects the snowman will melt by lunch, but Dot expects it will still stand at home time.
 
-____________________________________________________________
+Cause: They expect different things because Pip noticed the sun on the snowman's face and remembered last week's snowman melting, and Dot noticed the wall's shadow and remembered the ice by the wall lasting all day.
 
-## Words I need today
+Check: Pip — checked, it did not match (still reasonable). Dot — checked, it matched.
 
-**compare** — put two things side by side and say how they differ.
+## Practice
 
-My own example: ____________________________________________________________
+**Adult reads:** Story card J. Count the layers together in tens.
 
-**evidence** — the thing you point at to show your answer is right.
+> **Story card J — The Conker Jar.**
+> The teacher puts a big jar of conkers on the table. "How many conkers?" Pip sees that the jar is full to the top. He remembers the small jar, full to the top, held 20 conkers. Pip writes "20" on his card. Moss counts 10 conkers in the top layer. He sees 4 layers. Moss writes "40" on his card.
 
-My own example: ____________________________________________________________
+Picture: the jar as 4 rows of 10.
 
-**change** — when an expectation is different the second time.
+```
+o o o o o o o o o o
+o o o o o o o o o o
+o o o o o o o o o o
+o o o o o o o o o o
+```
 
-My own example: ____________________________________________________________
+10, ____, ____, ____
 
+**Child does:** Fill the chart with the adult.
 
-## Follow-along notes
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Pip** | | | | |
+| **Moss** | | | | |
 
-Last lesson ended on this sentence: "Crossing out is a fix."
+Difference: ______ expects ______________________, but ______ expects ______________________.
 
-Today's idea, in my teacher's words:
+The class counts the jar: ______ conkers. Was Pip's guess reasonable? ______
 
-____________________________________________________________
+## On your own
 
-____________________________________________________________
+**Adult reads:** Story card K twice.
 
-Today's idea, in my own words:
+> **Story card K — The Two Ramps.**
+> Class 2 has two ramps and one ball. Dot sees that the blue ramp is propped on three books and the red ramp on one book. She remembers the ball rolled further when the slide was steep. Dot thinks, "The ball will roll further off the blue ramp." She puts the finish flag far from the blue ramp. Pip sees that the blue ramp has a carpet strip on it. Pip thinks, "The ball will roll further off the red ramp." He puts the flag far from the red ramp. The class will roll the ball tomorrow.
 
-____________________________________________________________
+**Child does:** Fill the chart and the Difference line. Write **?** if the story does not tell you.
 
-____________________________________________________________
+| | Noticed | Remembered | Expected | Evidence |
+|---|---|---|---|---|
+| **Dot** | | | | |
+| **Pip** | | | | |
 
-One thing this idea does **not** cover:
+Difference: ______________________________________________
 
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two accounts of an event from a story, compared.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Two reports of a science observation, compared.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A table built from this lesson's material in a different notebook.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A four-column table comparing two accounts from another subject.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Check (circle one): checked — it matched · checked — it did not match · not checked yet
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+**Adult reads** each item.
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "One of the two expectations must be wrong" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "The tool works on anything with two accounts."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Set two expectations side by side and state the difference
-- [ ] Name the differing memory that caused a difference in expectation
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 2 | Lesson 28 | Student Printout
+1. Which column for "about 40 conkers"? ______ Which column for "he writes 40 on his card"? ______
+2. "At home time the snowman was still standing." Circle: **in the chart** · **in the check**

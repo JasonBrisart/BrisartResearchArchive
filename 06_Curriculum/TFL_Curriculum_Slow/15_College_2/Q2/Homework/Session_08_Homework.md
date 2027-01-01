@@ -1,79 +1,25 @@
-# Session 8 Homework — Measuring Intensity
+# Session 8 Homework — Inchmore Drum-Signal Instruments
+**College Year 2** · Operationalisation and First Critique · **Quarter 2** · **about 60 minutes** · **10 points**
 
-**College Year 2** · Operationalisation and First Critique · **Quarter 2**
-**Follows:** Session 8 — Measuring Intensity · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented **Inchmore drum-signal study**: participants hear a drum pattern from a signal tower and say which of four patterns they expect next. Their expectation is sealed before the next pattern plays. Ten probes follow, one every 20 seconds (a study convention), coded M, P or N against the sealed expectation by a coder. The Inchmore team proposes three intensity instruments.
 
-Name: ______________________   Date set: ________   Due: ________
+- **I-1.** After the tenth probe, the participant rates "How strongly did that pattern stick with you?" (1–9).
+- **I-2.** E = the proportion of the ten probes on which the expected pattern was named.
+- **I-3.** Before the first probe, a recorder who never sees probe codes takes an intensity rating (1–7). The analysis then defines "signal state = pattern clarity (0–4) + intensity (1–7)" for each trial and reports how signal state relates to persistence.
 
----
+Use the four-question instrument check from your Session 8 printout (timing, source, construction, role).
 
-## 1. Recall *(1 point)*
+## Task 1 — Two circular instruments (4 points)
 
-Write the sentence Session 8 ended on, from memory:
+(a) Say which check(s) I-1 fails and what that does to the Core 4.1 persistence prediction. (2 points)
+(b) Say which check(s) I-2 fails and what that does to the same prediction. (2 points)
 
-> "A student who cannot produce one has built the circle in."
+## Task 2 — The third instrument (3 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Say which checks I-3 passes and which it fails. Quote the Core sentence its "signal state" contradicts, with the section, and name the Core passage it appears to follow.
 
-____________________________________________________________
+## Task 3 — Repair (3 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Build the instrument and run the three-question self-audit.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces a genuine alternative explanation for a correlation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Session 9 is **Arousal As A Rival In Disguise**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Write a replacement intensity instrument for the Inchmore study, in no more than five lines, that passes all four checks. You may use any recording channel; say when it is taken, who records it, and how it is used in the analysis.

@@ -1,79 +1,37 @@
-# Session 24 Homework — The Year In Designs
+# Session 24 Homework — Appraising a Weir Gauge Mini Dossier
+**Master's Year 1** · Validity, Identification and Replication · **Quarter 4** · **about 90 minutes** · **10 points**
 
-**Master's Year 1** · Executable Measurement · **Quarter 4**
-**Follows:** Session 24 — The Year In Designs · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Dataset WG-24 (a study team's two-study dossier; invented).** Weir Gauge Task: participants predict which band (green, white, red) the next surge will reach. *The 3-second window is a study convention; Core 4.6 requires fixed temporal windows but neither edition gives a length.*
 
-Name: ______________________   Date set: ________   Due: ________
+**WG-24a (correlational).** 80 participants. Intensity rating after each sealed prediction (reliability **.46** for the participant mean); persistence run, strict rule (reliability **.70**). **Result:** r = .21. **Headline:** 'After correction for attenuation, intensity and persistence correlate .37.'
 
----
+**WG-24b (factorial).** Between person, stakes (1 / 10 points) × mist (on / off), 36 per cell. The **same six gauge recordings** are used on every trial. Arousal check (1–7): high − low = 0.2, 90% CI [−0.1, 0.4]. Preregistered family of **six** tests; the report applies no correction.
 
-## 1. Recall *(1 point)*
-
-Write the sentence Session 24 ended on, from memory:
-
-> "Next year: judging somebody else's, which is a different skill."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare the Session 1 draft with the submitted portfolio and write what changed.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student compares first draft with final portfolio
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's session to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-This is the last session of the year, so this prepares you for the final rather than for a new session.
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Test | p |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| stakes on persistence | .006 |
+| mist on bias | .009 |
+| stakes on bias | .03 |
+| interaction on persistence | .04 |
+| mist on persistence | .11 |
+| interaction on bias | .47 |
 
-You may revise and resubmit this once.
+**Headline:** 'Four significant effects.' The discussion ends: 'the loop generates the felt experience of watching the weir'.
+
+**Rules you need.** **Convention 5:** ceiling √(rₓₓ·r_yy); corrected r = r/√(rₓₓ·r_yy), "an estimate that adds no data". **Convention 8:** "Arousal is treated as equated if the 90% CI for the high-minus-low difference lies inside ±0.5 scale points (study convention)." **Convention 12 (Holm):** α = .05; the family is the set of tests declared in the preregistration; sort p-values ascending, compare the i-th smallest with α/(m − i + 1), reject until the first failure, then stop.
+
+## Task 1 — The numbers and what they remove (4 points)
+
+(a) WG-24a: compute the ceiling and the corrected correlation, and say what the study's finding is. Which rivals does WG-24a separate?
+
+(b) WG-24b: apply Holm to the six tests. How many effects survive? Then say which rivals WG-24b separates for the stakes effect, and whether the mist effect on bias tests belief-conditioned retrieval.
+
+## Task 2 — Ranking (3 points)
+
+Rank the three most consequential problems in the dossier. For each, write the claim it removes. Say where the felt-experience sentence belongs in the ranking, and why, with sections.
+
+## Task 3 — Licence by commitment (3 points)
+
+Write what the dossier licenses for each of the four Core 1.0 commitments.

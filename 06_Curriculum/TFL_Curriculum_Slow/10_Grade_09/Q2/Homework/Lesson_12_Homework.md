@@ -1,79 +1,43 @@
-# Lesson 12 Homework — Closure Versus Convenience
+# Lesson 12 Homework — Principled or Convenient?
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 12 — Closure Versus Convenience · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented letter to the Harbour Town Debate Club.**
 
-Name: ______________________   Date set: ________   Due: ________
+> *TFL's boundary conditions are an escape hatch. Any time the model misses, its supporters just say "extreme disruption" and walk away. A theory that can always step outside its own limits can never be caught.*
 
----
+**Invented cases.** Marek is a volunteer at the Harbour Town lifeboat station, expecting the call-out pager to sound.
 
-## 1. Recall *(1 point)*
+- Case (i): Marek has just come back from a 30-hour rescue and is dozing in a chair, unable to respond when spoken to. Someone says TFL's reach is limited for Marek at this moment.
+- Case (ii): On an ordinary calm evening, a classroom-model run for Marek misses an invented coded record by 2 points. Someone says: *must have been extreme disruption.*
 
-Write the sentence Lesson 12 ended on, from memory:
+## Task 1 (1 point)
 
-> "Check whether the excluded ones are the threatening ones."
+Name the three situations Core 3.4 gives in which its conditions fall away.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+_______________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-____________________________________________________________
+For each case, say whether invoking the boundary is **principled** or **convenient**, using the three classroom criteria (stated in advance; checkable without the outcome; applied consistently). One or two sentences each.
 
-## 2. The task *(2 points)*
+Case (i): ______________________________________________________
 
-Test three excluded variables against the convenience challenge.
+_______________________________________________________________
 
-Use material nobody chose for you. Not the example worked through in class.
+Case (ii): _____________________________________________________
 
-**Your teacher is looking for:** every student tests three excluded variables
+_______________________________________________________________
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
+Write a bounded reply to the letter (three or four sentences). Say what the letter gets right and what it gets wrong, with reference to Core 3.4.
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+_______________________________________________________________
 
-## 3. Explain it *(1 point)*
+_______________________________________________________________
 
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **Tracing With The Relation**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

@@ -1,79 +1,36 @@
-# Lesson 27 Homework — Borderline Cases
+# Lesson 27 Homework — The Clinical Boundary
+**Grade 8** · Contradiction and Limits · **Quarter 4** · **20 minutes** · **5 points**
 
-**Grade 8** · Contradiction and Limits · **Quarter 4**
-**Follows:** Lesson 27 — Borderline Cases · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The invented Hilltop Running Club has put up this poster:
 
-Name: ______________________   Date set: ________   Due: ________
+> ‘RACE-DAY NERVES? Use TFL's regime card on yourself before every race. If your nerves loop is escalating, fix it with our five-minute TFL routine!’
 
----
+You may use:
+- Core 5.4: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols."
+- Person rule (course rule): We never apply TFL to a real person — not a student, a family member or a public figure — and never use it to diagnose, explain or treat anyone. Regime words describe records, not people.
+- Core 4.6: "Any public rendering of the loop should therefore be read only as one illustrative expression of the framework rather than as the framework itself."
+- Core 3.1 names the three regimes; it gives no numbers.
 
-## 1. Recall *(1 point)*
+## Task 1 — Two reasons (2 points)
 
-Write the sentence Lesson 27 ended on, from memory:
+Give two reasons the poster's use of TFL is ruled out. Name the source of each (the Core 5.4 sentence or the person rule).
 
-> "Borderline cases are decided by identifiability, not the clock."
+1. ______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+2. ______________________________________________________________________
 
-____________________________________________________________
+## Task 2 — What the card is (1 point)
 
-____________________________________________________________
+The poster calls the regime card "TFL's". In one sentence, say what the card really is.
 
-## 2. The task *(2 points)*
+______________________________________________________________________
 
-Resolve three borderline proposals by identifiability rather than duration.
+## Task 3 — An allowed rewrite (2 points)
 
-Use material nobody chose for you. Not the example worked through in class.
+Rewrite the poster as an allowed club activity that keeps the running topic.
 
-**Your teacher is looking for:** every student resolves at least two by identifiability
+______________________________________________________________________
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 28 is **Defending A Rejection**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

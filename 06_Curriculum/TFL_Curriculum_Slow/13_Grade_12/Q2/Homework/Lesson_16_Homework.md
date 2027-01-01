@@ -1,79 +1,38 @@
-# Lesson 16 Homework — The Scope Review
+# Lesson 16 Homework — Garreth and the Harbour Bar
+**Grade 12** · Falsification and Scope · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 12** · Falsification and Scope · **Quarter 2**
-**Follows:** Lesson 16 — The Scope Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Task 1 prepares Lesson 17, which opens with these passages. Task 2 uses the borderline rule from Lesson 16.
 
-Name: ______________________   Date set: ________   Due: ________
+## Task 1 (2 points)
 
----
+Read these passages.
 
-## 1. Recall *(1 point)*
+> **Core 4.1 Affective Salience and Persistent Thought** (the three bullets)
+> - **Persistence**. When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations.
+> - **Bias under ambiguity**. As simulation persistence increases, interpretation and behavioral selection are expected to drift more strongly toward outcomes that remain congruent with the active simulation.
+> - **Resolution through contradiction**. When contradiction intensifies, the model is expected to reduce the continuity of the active simulation unless belief and affective support maintain reinterpretation, in which case the loop shifts toward simulation revision rather than simple disappearance.
+>
+> **Core 4.5 Distinguishing Criteria**
+> TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts. Its explanatory value depends on whether persistence, recurrence, ambiguity-driven bias, and contradiction-driven updating remain attributable to the interaction of simulation continuity, affective persistence, and belief-constrained retrieval rather than to these simpler alternatives.
 
-Write the sentence Lesson 16 ended on, from memory:
+(a) Copy the label of each Core 4.1 bullet, and quote the clause in the Persistence bullet that says what must be held constant.
 
-> "Next time: falsification comes before advocacy. Always."
+(b) Name the three accounts Core 4.5 says TFL is intended to remain distinguishable from.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (3 points)
 
-____________________________________________________________
+From *Harbour Lights* (an invented collection of short stories):
 
-____________________________________________________________
+> Episode 1. On the morning he guessed ‘the harbour bar will be too rough to cross’, Garreth (he), a fisherman, smelled diesel smoke from the harbour master's launch. Six weeks later the same smell drifts across the quay, and the same guess — ‘the harbour bar will be too rough to cross’ — comes back to him.
+>
+> Episode 2. A year later, at the same smell, ‘the old unease came back, though he could not have said about what’.
 
-## 2. The task *(2 points)*
+The borderline rule (C8, course tool): decide by whether a specific simulation can be identified at each step (Core 3.4 'Simulation coding') and whether the question asks about a phenomenon Core 5.4 names. Interval length alone never decides a ruling.
 
-Review with ten proposals judged and boundaries named.
+(a) Give the value of a scope ruling on Episode 1, with the passage that decides it.
 
-Use material nobody chose for you. Not the example worked through in class.
+(b) Give the value of a scope ruling on Episode 2, with the passage that decides it.
 
-**Your teacher is looking for:** the class judges at least eight correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 17 is **Falsification Before Advocacy**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+(c) Explain in one or two sentences why your two rulings differ, and why the length of the interval is not the reason.

@@ -1,37 +1,26 @@
-# Lesson 17 Homework: Repeated Congruence and Proposed Stabilization - Record
+# Lesson 17 Homework — Two Jobs for Affect
+**Grade 10** · Affective Weight and Persistence · **Quarter 3** · **25 minutes** · **5 points**
 
-**11_Grade_10** · Quarter 3 · **Points: 5**
+Name: ______________________  Date: ______________
 
-Learner code: __________  Date set: ________  Due: ________
+Juno is an invented member of a school debate club. Her state S_t and the club's feedback F_t are on the warmth scale 0–10 (C1, classroom convention, not a manuscript value). Intensity is coded L or H from how the feedback was delivered (C6, classroom convention).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+## Task 1 (2 points)
 
-## 1. Recall *(1 point)*
+For each observation, write **weighting**, **persistence**, **both** or **neither**, and give a one-line reason.
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+(a) At one meeting a judge interrupted Juno loudly (H): error 5, update 3. At another meeting a teammate passed her a quiet note (L): error 5, update 0.5.
 
-## 2. The task *(2 points)*
+(b) At the regional round the audience applauded warmly and loudly.
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Preserve a first response before discussion; mark the exact story statements used.
+## Task 2 (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The club newsletter (invented) printed:
 
-## 3. Explain it *(1 point)*
+> *Juno's intense round made a change that stuck: her state rose by 3 that evening.*
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Name two things missing before this could count as evidence about persistence.
 
-## 4. Carry forward *(1 point)*
+## Task 3 (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+A teammate says that SST 3.2 and the SST Abstract make the same claim in different words. Quote the key words of each, with its section, and say in one sentence how the two claims differ.

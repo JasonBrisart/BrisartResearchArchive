@@ -1,25 +1,89 @@
-# Quarter 2 Project: Roles in Stories
+# Quarter 2 Project — Mr Crumb's Six Nights
 
-**Target outcome:** Tie a role to a named setting rather than a whole-person label.
+**Grade 3** · Roles in Stories · **Quarter 2** · **25 points**
+
+Name: ______  Date: ______
+
+**Set:** Lesson 9. **Due:** after Lesson 16.
 
 ## The task
-Create a new fictional case or hypothetical design integrating **Match, Mismatch, or Insufficient Information** and **A Role Is Not the Whole Person**. Do not collect real-person information.
 
-## Required work
-1. State the question and the context before revealing the outcome.
-2. Apply the first distinction: Classify acknowledgment/“received”; adoption/“received”; reply today/no delivery record. Explain each decision.
-3. Apply the second distinction: Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion.
-4. Preserve the first record and one labeled revision, or justify no revision.
-5. Include a contrasting case and an unresolved question.
-6. End with a bounded conclusion and a next discriminating observation.
+Mr Crumb the raccoon is the baker at the Moonlight Bakery. Every night at about 10:00 pm, Mrs Hoot the owl comes in. Before she comes, Mr Crumb writes a card about what he expects her to do. You will build the whole record of his six nights: his cards, the records, a mark for every part, a tally, whether each new card changed or stayed the same, and whether the story tells why.
 
-## Product
-A fictional role-and-setting atlas.
-Use drawings and scribed speech for early levels; use construct/indicator tables and explicit rival predictions for advanced levels. A project plan is not authorization for a human-subject study.
+You can do each step after the lesson that teaches it:
 
-## Assessment
-Use the paired 25-point rubric. Marks assess the record, application, reasoning, and scope, never agreement with SST or prediction accuracy.
+| Step | What you do | After lesson |
+|---|---|---|
+| 1 | For each night, find the record line that is about the **same thing** as the card | 9 |
+| 2 | Mark each card ✓, ✗ or ? | 10 |
+| 3 | Split the "and" card into two parts and mark each part | 11 |
+| 4 | Tally all the marks and write the tally sentence | 12 |
+| 5 | Say whether each night's card changed or stayed the same | 13 |
+| 6 | Say whether the reason for each change is told or not told | 14 |
+| 7 | Write your three-sentence summary | 16 |
 
-## Boundary
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+## Rules you need (classroom conventions, not from SST)
+
+- **Same thing:** the expectation and the record are about the same kind of action.
+- **Marking rule:** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
+- **Parts rule:** "If an expectation has two parts joined by 'and', give each part its own mark."
+- **Tally rule:** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
+- **Changed / stayed the same:** compare each card with the card from the night before. **Reason told:** the story says why. **Reason not told:** the story does not say why.
+
+## The story: six nights at the Moonlight Bakery
+
+**Night 1**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy a cherry pie."
+- 10:00 pm Mrs Hoot said, "What a bright moon!"
+- 10:02 pm Mrs Hoot bought an apple pie.
+
+**Before Night 2:** Mr Crumb read his Night 1 page. So he wrote a new card.
+
+**Night 2**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy an apple pie."
+- 10:00 pm Mrs Hoot bought an apple pie.
+- 10:05 pm The oven timer rang.
+
+**Night 3**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy an apple pie."
+- Flour was spilled on the page for 10:00 to 10:15 pm. It cannot be read.
+- 10:20 pm Mrs Hoot flew home.
+
+**Night 4**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy an apple pie."
+- 10:01 pm Mrs Hoot bought an apple pie and a bread roll.
+
+**Night 5**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy an apple pie and say 'Smells lovely!'"
+- 9:31 pm Mr Crumb said, "I hope she brings her cousin."
+- 10:00 pm Mrs Hoot bought an apple pie. She asked, "Is it fresh?"
+
+**Night 6**
+- 9:30 pm Mr Crumb's card: "Mrs Hoot will buy a pear pie."
+- 10:03 pm Mrs Hoot bought a pear pie.
+- 11:00 pm Mr Crumb said, "I knew she'd want pear."
+
+## What to hand in
+
+**1. The record table.** Use one row for each card, and one row for each part of the Night 5 card.
+
+| Night | Card (or part) in Mr Crumb's words | Record line about the same thing (or "not told") | Mark | Changed or stayed the same? (from Night 2) | Reason told or not told? (only if changed) |
+|---|---|---|---|---|---|
+| 1 | | | | — | — |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5, part 1 | | | | | |
+| 5, part 2 | | | | | |
+| 6 | | | | | |
+
+**2. The tally.** ✓ ___  ✗ ___  ? ___ · Tries that could be checked: ___
+
+**3. Your three-sentence summary.**
+- Sentence 1 (the tally): "Mr Crumb's cards matched ___ out of the ___ tries that could be checked; ___ try can't tell."
+- Sentence 2 (the cards): which nights' cards changed and which stayed the same.
+- Sentence 3 (the reasons): for which change the story tells the reason, and what that reason was.
+
+## Never scored
+
+Whether Mr Crumb's cards came true, whether you think he "should" have changed or kept a card, which pie you think is best, and anything about you. Only your record of the story is marked.

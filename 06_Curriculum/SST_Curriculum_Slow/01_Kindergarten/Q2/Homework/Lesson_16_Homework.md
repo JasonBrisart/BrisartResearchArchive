@@ -1,37 +1,15 @@
-# Lesson 16 Homework: A Reply Is Not an Ending - Review
+# Lesson 16 Home Play — Sam and Teddy Talk It Through
 
-**01_Kindergarten** · Quarter 2 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 2** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, Teddy, a toy car, three spoons (or any three small objects) to lay in a row.
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Act it: Sam asks, "Teddy, will you play cars with me?" Teddy says, "Let me find my car." Teddy pushes his car over to Sam.
+2. Lay one spoon down for each step, left to right: the ask, Teddy's words, Teddy pushing the car.
+3. Ask the child to point: "Where did Sam ask?" (first spoon) "Did Teddy say yes or no with his words?" (Not yet.) "Where did Teddy answer?" (last spoon — by pushing the car.)
+4. Act it again in a muddle (Teddy pushes the car *before* Sam asks). "Does that make sense?" Put it back in order.
 
-Recall the distinction from memory: Ask: Was the idea heard? Do we know which game was chosen? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Sort statements into SHOWN and NOT SHOWN: idea heard; game chosen; everyone agrees. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a conversation has an order. The ask comes first; a not-yet reply may come next; the answer comes when it comes — in words or by doing.

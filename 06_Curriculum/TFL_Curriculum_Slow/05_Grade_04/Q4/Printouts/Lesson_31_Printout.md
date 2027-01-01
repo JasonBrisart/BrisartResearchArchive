@@ -1,214 +1,155 @@
-# Lesson 31 Student Printout — Practice Final
+# Lesson 31 Printout — Practice Final
+**Grade 4** · Carry Forward · **Quarter 4** · **40 minutes**
 
-**Grade 4** · Carry Forward · **Quarter 4**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem — score these answers
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Item: "Row 3's Handed on is 'the thing from before'. Is row 3 linked or broken? Give the reason." *(2 points)*
+
+| Answer | Score out of 2 | Why |
+|---|---|---|
+| A: "Broken." | | |
+| B: "I think row 3 is probably broken because when you look at the Handed on column it doesn't look right and you have to be careful with Handed on entries because they have to be good." | | |
+| C: "Broken: 'the thing from before' is generic." | | |
+
+## Key idea
+
+- A minute a point. Stuck? Write what you can and move on.
+- Before you write any Handed on, put your finger on the row above.
+- "?" is honest and earns full credit where the story is silent. An invented entry earns nothing.
+- Each point is for one element. More words do not earn more points.
+
+## Worked example
+
+"A Handed on entry is 'still worried'. Specific or generic?" *(1 point)*
+
+Answer: "Generic: a feeling word alone." — 1 point.
 
 ---
 
-## Today's question
+## Practice paper — 15 points · 15 minutes
 
-**Practice Final: students rehearse the final under conditions?**
+Our class rules for this paper:
 
-## What I think before the lesson
+- **Link test:** "Ask two questions. (1) Is the Handed on entry specific? (2) Can you find that thing in the Right now of the row above? Two yeses: the row is linked. Any no: the row is broken."
+- **Wrong vs broken:** "A wrong expectation is about the story: the next row shows it did not happen. A broken row is about the trace: its Handed on fails the link test. A wrong expectation never makes a row broken."
+- **Repair rule:** "If the Handed on entry is empty or generic: repair by naming — write a specific thing from the Right now of the row above. If it names something that is not in the row above: look in the story. If the story describes a moment in between where that thing happened, repair by inserting — add that moment as a new row numbered with a b (for example, 2b) and keep the entry. If the story has no such moment, repair by naming (the entry is invented, or it belongs in this row's own Notices)."
+- **Bounded statement:** "The trace shows … It does not show …". A trace of a story character does not show what goes on inside a real person's head, that TFL is right, or how long a moment lasts.
 
-Answer this **before** your teacher explains anything.
+**Item 1. Jem (3 points)**
 
-My first answer to today's question:
+Jem's class is lined up at the classroom door, ready for PE.
 
-____________________________________________________________
+| | Version A | Version B |
+|---|---|---|
+| Moment 1 | The teacher says, "The fire drill is at 10:00 — when the bell rings, we walk out to the playground." | The teacher says, "The caretaker is testing the fire bell at 10:00 — when it rings, we stay right here." |
+| Moment 2 (the same in both) | At 10:00 the fire bell rings. | At 10:00 the fire bell rings. |
 
-____________________________________________________________
+In version A, Jem expects: _______________________________________________
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+In version B, Jem expects: _______________________________________________
 
-Why:
+What made the difference? _______________________________________________
 
-____________________________________________________________
+**Item 2. Sky (3 points)**
 
-## Words I need today
+Dev's trace of Sky on the Fernhill park swings:
 
-**carry forward** — the moment you just had becomes the start of the next.
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | the left chain of her swing squeaks every time she swings back | ? (the story does not say) | ? (the story does not say) | "The left chain squeaks every swing." |
+| 2 | the left chain squeaks | a park worker walks over carrying an oil can | ? (the story does not say) | the worker will oil the left chain | "He's got an oil can — he'll oil my squeaky chain." |
+| 3 | what happened before | the worker walks past the swings and oils the gate hinge | ? (the story does not say) | the chain will keep squeaking | "He oiled the gate, not the swing — the squeak will go on." |
+| 4 | the squeak will go on | the left chain squeaks on the next swing back | ? (the story does not say) | ? (the story does not say) | "Still squeaking, like I thought." |
 
-My own example: ____________________________________________________________
+Which row has a wrong expectation? ______ Which row is broken? ______ Why? ______________________
 
-**inherit** — what the new moment receives from the one before it.
+**Item 3. Odette (6 points)**
 
-My own example: ____________________________________________________________
+At 5:20 Odette looks at her watch. She is walking to the post box on the corner of the market square with a letter, and she remembers that the box's plate says "Last collection 5:30". She hurries. She reaches the box at 5:27. A red post van pulls up beside it. The driver unlocks the box and empties every letter into his sack. Odette holds out her letter to the driver. He takes it and drops it into his sack.
 
-**chain** — a run of moments each beginning from the one before.
+Dev's trace:
 
-My own example: ____________________________________________________________
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 | ? (the story does not say) | her watch says 5:20 | the box's plate: "Last collection 5:30" | she must hurry to get there by 5:30 | "5:20, and the last collection is 5:30 — hurry." |
+| 2 | stuff from before | she reaches the box at 5:27 | ? (the story does not say) | she will post the letter before the van comes | "5:27 — I'm in time to post it." |
+| 3 | 5:27 | a red post van pulls up beside the box | ? (the story does not say) | the driver will empty the box | "The van's here at 5:27 — the driver will empty the box." |
+| 4 | the box has been emptied | Odette holds out her letter to the driver | ? (the story does not say) | the driver will take it | "The box is empty — I'll hand my letter to the driver." |
+| 5 | hand my letter to the driver | he takes it and drops it into his sack | ? (the story does not say) | ? (the story does not say) | "It's in his sack — posted." |
 
+(a) Mark each broken row with ✗ and its reason.
 
-## Follow-along notes
+_______________________________________________________________
 
-Last lesson ended on this sentence: "Next year: why you cannot see the loop when it is working."
+(b) Repair each broken row. Say whether you repair by naming or by inserting, and write the new entry or the new row.
 
-Today's idea, in my teacher's words:
+_______________________________________________________________
 
-____________________________________________________________
+_______________________________________________________________
 
-____________________________________________________________
+**Item 4. Bounded statement (3 points)**
 
-Today's idea, in my own words:
+Write one bounded statement about Dev's trace of Odette, with a reason for the "does not show" half.
 
-____________________________________________________________
+The trace shows _______________________________________________
 
-____________________________________________________________
+It does not show _______________________________________________, because _______________________________________________
 
-One thing this idea does **not** cover:
+---
 
-____________________________________________________________
+## Final setup (read at the end of the lesson)
 
-## Worked example — we do this together
-
-The case: A student identifying the backward extension as their weak point.
-
-| Step | What I write |
+| | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| When | Lesson 32, the whole period, in our classroom. The paper is face down on your desk when you arrive. |
+| Section A | 5 minutes · items 1–2 · 6 points |
+| Section B | 8 minutes · items 3–5 · 10 points |
+| Section C | 15 minutes · items 6–8 · 22 points (the trace item) |
+| Section D | 9 minutes · items 9–11 · 12 points |
+| Checking | 3 minutes |
+| Bring | two pencils, an eraser, a ruler |
 
-Why this is a valid example:
+The teacher calls each section. If you finish a section early, you may go on.
 
-____________________________________________________________
+My practice paper: the item where I lost most points was item ______. The routine to use: ______________________
 
-## Guided practice
-
-### Example one
-
-The case: A student finding their inheritance entries are still generic.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Treating the practice score as the grade.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** A full practice final, self-marked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Item | Routine |
+|---|---|
+| 1 (twin story) | Reteaching: "Twin cards" |
+| 2 (wrong vs broken) | Reteaching: "Two stamps" |
+| 3 (audit and repair) | Reteaching: "Point to it" (generic entries); Practice set, Quarter 2: "The Fernhill Post Office" (audits) |
+| 4 (bounded statement) | Reteaching: "Shows / does not show cards" |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. Sample item: "A Handed on entry is 'the last bit'. Specific or generic? Give the reason."
 
-____________________________________________________________
+   _______________________________________________
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "The loop starts over each time" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Now you know what to review."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State that nothing starts from zero and explain what that means
-- [ ] Produce an eight-row trace with specific inheritance in every row
-- [ ] Say one thing this idea does not cover
+2. Which section of the final has the trace item, and how long does it get? ______________________
 
 ---
 
-TFL Curriculum | Grade 4 | Lesson 31 | Student Printout
+## Self-marking sheet — items 1 and 2 (handed out after the 15 minutes)
+
+Mark in your second colour. Tick each element you earned.
+
+**Item 1 (3 points)**
+
+| Element | Points |
+|---|---|
+| A: Jem expects to walk out to the playground (the drill is starting) | 1 |
+| B: Jem expects to stay where he is (it is only a test of the bell) | 1 |
+| The difference is what the teacher said in moment 1 (not the bell, which is the same in both) | 1 |
+
+**Item 2 (3 points)**
+
+| Element | Points |
+|---|---|
+| Wrong row: row 2 (expected the worker to oil the chain; row 3 shows he oiled the gate) | 1 |
+| Broken row: row 3 | 1 |
+| Reason: "what happened before" is generic | 1 |
+
+Items 1–2 score: ______ / 6

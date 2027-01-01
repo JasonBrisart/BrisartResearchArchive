@@ -1,79 +1,35 @@
-# Lesson 8 Homework — The Carry Forward Review
+# Lesson 8 Homework — The Duck Race
+**Grade 4** · Carry Forward · **Quarter 1** · **15 minutes** · **5 points**
 
-**Grade 4** · Carry Forward · **Quarter 1**
-**Follows:** Lesson 8 — The Carry Forward Review · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Duck Race**
 
-Name: ______________________   Date set: ________   Due: ________
+At the Fernhill duck race, two hundred plastic ducks are tipped into the mill stream. Gilbert's duck is number 12, with a blue spot on its head. At the first bend, number 12 gets caught in a clump of weeds. Gilbert remembers that last year a duck stuck in weeds stayed there for the whole race. He expects number 12 to lose. Then a dog splashes into the stream, a big ripple frees number 12, and it floats on towards the finish rope.
 
----
+Two traces of Gilbert agree on row 1. They disagree on row 2.
 
-## 1. Recall *(1 point)*
+| Moment | Handed on | Notices | Remembers | Expects next | Right now |
+|---|---|---|---|---|---|
+| 1 (both traces) | ? (the story does not say) | number 12 gets caught in weeds at the first bend | last year a duck stuck in weeds stayed there for the whole race | number 12 will lose | Number 12 is stuck in the weeds at the first bend — like last year's duck, it'll lose. |
+| 2, Trace X | number 12 is stuck in the weeds | a dog splashes in and a big ripple frees number 12 | ? (the story does not say) | ? (the story does not say) | The ripple has freed number 12 from the weeds — it's back in the race. |
+| 2, Trace Y | Gilbert felt sad | a dog splashes in and a big ripple frees number 12 | he once won the duck race himself | ? (the story does not say) | The ripple has freed number 12 from the weeds — it's back in the race. |
 
-Write the sentence Lesson 8 ended on, from memory:
+## Task 1 (2 points)
 
-> "Next time: following it further than four rows."
+Which row 2 Handed on entry is supported, Trace X's or Trace Y's? ______
+Quote the words in the story that show it: "______________________________________"
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 2 (2 points)
 
-____________________________________________________________
+Give two reasons why the other trace's Handed on entry is weaker.
 
-____________________________________________________________
+1. ______________________________________________
 
-## 2. The task *(2 points)*
+2. ______________________________________________
 
-Review with six traces audited for inheritance only.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Trace Y's Remembers cell says "he once won the duck race himself". What should that cell say instead, and why?
 
-**Your teacher is looking for:** the class audits at least four correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 9 is **Following It Further**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________

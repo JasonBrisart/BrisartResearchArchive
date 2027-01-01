@@ -1,79 +1,42 @@
-# Lesson 4 Homework — Mapping Other People's Moments
+# Lesson 4 Homework — What E Does Not Do
 
-**Grade 6** · Naming The System · **Quarter 1**
-**Follows:** Lesson 4 — Mapping Other People's Moments · **Points:** 5 · **Optional:** yes
+**Grade 6** · Naming The System · **Quarter 1** · **20 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Name: ______________________  Date: ______________
 
-Name: ______________________   Date set: ________   Due: ________
+Agnes Pell, the harbour master, watches a boat at the harbour mouth on two evenings.
 
----
+| | A calm evening | An evening with a storm warning |
+|---|---|---|
+| Input(t) | the boat slows and its bow swings toward the channel buoys | the boat slows and its bow swings toward the channel buoys |
+| Minfo(t) | the last boat that slowed here turned into the channel | the last boat that slowed here turned into the channel |
+| Sim(t) | the boat will turn into the channel | the boat will turn into the channel |
+| E(t) (classroom convention, not a manuscript value) | low | high |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 4 ended on, from memory:
+a. Which entries are the same on both evenings, and what does that mean for F(t)? *(1 point)*
 
-> "You can do it for other people, from what they tell you."
+______________________________________________________________________
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+b. What is different, and what can that difference affect? *(1 point)*
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 2 (2 points)
 
-## 2. The task *(2 points)*
+A classmate writes: *"Agnes was so worried on the storm evening that she expected the boat to turn into the channel."*
 
-Map four described moments to all five variables.
+a. What is wrong with this sentence? *(1 point)*
 
-Use material nobody chose for you. Not the example worked through in class.
+______________________________________________________________________
 
-**Your teacher is looking for:** every student maps four with specific Sim(t) lines
+b. Rewrite it so it is correct. *(1 point)*
 
-____________________________________________________________
+______________________________________________________________________
 
-____________________________________________________________
+## Task 3 (1 point)
 
-____________________________________________________________
+Another classmate says, "The Core says affect is integrated into the current state." Which row of which Core 2.1 table would this classmate point to?
 
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 5 is **Mapping Across A Lesson**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+______________________________________________________________________

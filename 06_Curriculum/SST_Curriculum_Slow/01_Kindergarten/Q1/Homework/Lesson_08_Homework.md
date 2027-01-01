@@ -1,37 +1,15 @@
-# Lesson 8 Homework: Before the Reveal - Review
+# Lesson 8 Home Play — Will It Float?
 
-**01_Kindergarten** · Quarter 1 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 1** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child, at a sink, bath or bowl of water (a grown-up stays with the child near water).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam and two or three small things that are safe to get wet (a plastic lid, a spoon, a cork, a bath toy).
 
-## 1. Recall *(1 point)*
+**Play:**
+1. Sam picks one thing and says his guess first: "I think the lid will float!"
+2. The child drops it in. Look together: does it float or sink?
+3. "Is that what Sam's guess said?" → "the same" or "different".
+4. Try another. If Sam's guess was the same, ask: "Did Sam's guess make it float?" (No — Sam only said it. The water and the lid did the rest.)
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class we took our three story cards to the Puddle Lane pond: they work in a new place, too.

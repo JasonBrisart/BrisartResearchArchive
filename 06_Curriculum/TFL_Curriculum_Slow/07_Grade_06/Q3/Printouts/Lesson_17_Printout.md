@@ -1,214 +1,89 @@
-# Lesson 17 Student Printout — Sim(t) Must Be Sayable
+# Lesson 17 Printout — The Identifiability Rule
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+At the final penalty, Bram set himself and dived. Two fictional classmates wrote his Sim(t).
 
----
+- Rory: *ball to my left*
+- Anya: *something will happen*
 
-## Today's question
+What happened next: the striker shot low to Bram's left and he saved it.
 
-**Sim(t) Must Be Sayable: students apply the identifiability rule?**
+Which entry could you check against what happened? Did both come true?
 
-## What I think before the lesson
+______________________________________________________________________
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+**Sim(t)** is the expectation, formed in the current window, of what may happen next.
 
-____________________________________________________________
+The Core says the active simulation must stay identifiable. Core 3.4, the "Simulation coding" row:
 
-____________________________________________________________
+> "Active content must remain distinguishable at the conceptual level." … "The active simulation must remain identifiable so later cycles can be compared against it."
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+The Core does not give a test for this, so our class uses one:
 
-Why:
+**identifiability rule** — our classroom rule: a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true. (A classroom test for Core 3.4's "Simulation coding" requirement — not a rule from the manuscripts.)
 
-____________________________________________________________
+Run it with three questions:
 
-## Words I need today
+1. What outcome does the entry name?
+2. Does it say enough for that outcome to be found in what happened next?
+3. Could a second reader decide "came true" or "did not come true"?
 
-**Input(t)** — sensory evidence available in the current window.
+An entry that turned out **wrong can still pass**. An entry that **cannot be wrong fails**.
 
-My own example: ____________________________________________________________
+## Worked example
 
-**Minfo(t)** — retrieved memory content active in the window.
+**Ines.** Entry: *the loaf will be burned if I wait past 34 minutes.* What happened next: the loaf stayed in until 36 minutes; the crust came out black at the edges.
 
-My own example: ____________________________________________________________
+1. Outcome: the loaf burned.
+2. Enough said: this loaf, if left past 34 minutes.
+3. Decide: it was left past 34 minutes and came out black at the edges — a reader can say "came true".
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+**Pass.** If the crust had come out golden, the entry would *still* pass: the reader would decide "did not come true".
 
-My own example: ____________________________________________________________
+**Partly completed.** Wren at amber. Entry: *it'll be fine.* What happened next: Wren stopped at the line as the light turned red.
 
+1. Outcome named: ______________________________
+2. Enough said? ______________________________
+3. Could a second reader decide? ______________________________
 
-## Follow-along notes
+Pass / Fail: ________ Reason: ______________________________________________
 
-Last lesson ended on this sentence: "Next time: the rule about what counts as a Sim(t)."
+## Practice
 
-Today's idea, in my teacher's words:
+| # | Character and moment | Sim(t) entry | What happened next | What outcome does it name? | Could a second reader decide? | Pass / Fail | Reason |
+|---|---|---|---|---|---|---|---|
+| 1 | Bram, final penalty | ball to my left | The striker shot low to Bram's left. | | | | |
+| 2 | Kofi, ball clips the net cord | something will happen | The ball dropped over onto the far side. | | | | |
+| 3 | Mara, fog at Pier Road, 8:04 | the 12 is coming | The shape was a delivery van; the 12 came at 8:10. | | | | |
+| 4 | Wren, amber at Mill Road | it'll be fine | Wren stopped at the line as the light turned red. | | | | |
 
-____________________________________________________________
+Reason starters: *"Passes: a reader could check whether ___ happened."* · *"Fails: the entry does not say ___, so a reader cannot decide."*
 
-____________________________________________________________
+## On your own
 
-Today's idea, in my own words:
+| # | Character and moment | Sim(t) entry | What happened next | Pass / Fail | Reason |
+|---|---|---|---|---|---|
+| 5 | Ines, the Corner Loaf oven | the loaf will be burned if I wait past 34 minutes | The loaf stayed in until 36 minutes; the crust was black at the edges. | | |
+| 6 | Tam, waiting for the "lights down" cue | the light will be bad | On the cue the stage lights dimmed to blue. | | |
+| 7 | Lena, quiz bowl, "Which planet…" | Saturn will be the answer | The answer was Saturn. | | |
+| 8 | Sol, lifeguard, a swimmer waves | the swimmer is… something | The swimmer was waving to a friend on the beach. | | |
 
-____________________________________________________________
+Help box — before you decide, write one event that would make the entry come true and one that would make it **not** come true. If you cannot fill the second box, the entry fails.
 
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: I expected question four to be fractions — checkable.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: I expected the bus at 8:10 — checkable.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: I had a bad feeling — nothing checkable, and it cannot be sharpened.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Write five vague expectations and attempt to sharpen each; mark the unsharpenable.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Entry | Would make it come true | Would make it not come true |
+|---|---|---|
+| | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "This is a boundary of the model, not a failing of you."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 17 | Student Printout
+1. Juno at the frisbee final: *the disc will land before the red cone.* Pass or fail? Why?
+   ______________________________________________
+2. Hal on the ferry: *today is going to be weird.* Pass or fail? Why?
+   ______________________________________________
+3. True or false: "An entry passes the identifiability rule only if it came true." ________

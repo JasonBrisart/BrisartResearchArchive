@@ -1,214 +1,100 @@
-# Lesson 18 Student Printout — The Third Party Test
+# Lesson 18 Printout — Sharpening A Vague Sim
+**Grade 6** · Naming The System · **Quarter 3** · **45 minutes**
 
-**Grade 6** · Naming The System · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Dale writes the weather column for the *Harbourtown Gazette*. Here is his Friday notebook page.
 
----
+> **Fri 6:40.** Barometer falling since midnight. Cloud bank coming in from the west over the headland. Rain likely at the harbour by 3 pm.
+> Draft Sim(t) entries in a fictional classmate's record of Dale: (A) *weather will turn* (B) *the weekend could be interesting*
 
-## Today's question
+Do A and B pass the identifiability rule? If not, could you fix them using only what is on this page?
 
-**The Third Party Test: students test whether somebody absent could check their Sim(t)?**
+A: ______________________________________________  B: ______________________________________________
 
-## What I think before the lesson
+## Key idea
 
-Answer this **before** your teacher explains anything.
+**sharpen** — rewrite a vague Sim(t) entry more specifically, using only details the account supplies.
 
-My first answer to today's question:
+The identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement): a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true.
 
-____________________________________________________________
+A vague entry ends one of three ways:
+1. the account supports a sharper version → rewrite it;
+2. the account gives nothing → write **not given**;
+3. it already passes → leave it alone.
 
-____________________________________________________________
+**The three-step frame**
+1. **What?** What outcome does the account say is expected?
+2. **Where / when?** What place or time does the account give?
+3. **What would count?** What would a second reader look for?
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+**Check:** highlight every detail of your new entry in the account. Anything you cannot highlight comes out.
 
-Why:
+**The sharpening rule.** Sharpen only to an outcome that the account gives as *this character's own expectation*, on the same topic as the draft entry, keeping only the details the account gives with it. If the account gives no such expectation, write **not given**.
+- **On the same topic.** The topic of a draft entry is the thing, place or event it is about (the weather, the sea, the pavements, a ferry crossing). The account's expectation must say what will happen to that same thing, place or event, in the direction the draft's words point. A stretch of time on its own ("the afternoon", "the weekend", "the day") is not a topic: sharpen it only if the account says what it expects of that stretch in the entry's own terms; otherwise **not given**, even if the account expects other events in that stretch.
+- A line credited to someone else ("Coastguard:", "Radio:", "Ferry office:") is something the character read or heard, not their Sim(t). Use it only if the character's own words take it up.
+- Working out what the character "must" expect from their readings is your expectation, not theirs: **not given**.
+- A changed entry that still fails the identifiability rule ("it will be very windy") has not been sharpened at all.
 
-____________________________________________________________
+## Worked example
 
-## Words I need today
+Friday, entry A: *weather will turn*
 
-**Input(t)** — sensory evidence available in the current window.
+1. What? "Rain likely" → rain
+2. Where / when? "at the harbour by 3 pm", Friday page → at the harbour, by 3 pm Friday
+3. What would count? Rain falling at the harbour before 3 pm on Friday
 
-My own example: ____________________________________________________________
+Sharpened: **Rain will fall at the harbour by 3 pm on Friday.** Every detail is on the page. ✓
 
-**Minfo(t)** — retrieved memory content active in the window.
+Friday, entry B: *the weekend could be interesting* → only a stretch of time, and the page says nothing it expects of the weekend → **Sim(t): not given.**
 
-My own example: ____________________________________________________________
+Not acceptable: *A thunderstorm will hit the harbour at 2:15 pm with 40 mm of rain.* It is checkable, but "thunderstorm", "2:15 pm" and "40 mm" are not on the page.
 
-**Sim(t)** — the predictive simulation; the specific expected outcome.
+**Partly completed.** Dale's Saturday page:
 
-My own example: ____________________________________________________________
+> **Sat 7:10.** High tide 11:20. Coastguard board: large swell this morning. My call: waves over the north pier wall around high tide. Wind easing after lunch.
 
+Entry (1): *the sea will be rough*
+1. What? "My call: waves over the north pier wall" (Dale's own words)
+2. Where / when? ______________________________
+3. What would count? ______________________________
 
-## Follow-along notes
+Sharpened: Waves will come over the north pier wall ______________________________
 
-Last lesson ended on this sentence: "This is a boundary of the model, not a failing of you."
+## Practice
 
-Today's idea, in my teacher's words:
+Saturday entries (2) and (3). Use the frame. Highlight what you use.
 
-____________________________________________________________
+| Draft entry | What? | Where / when? | Sharpened entry, or "not given" | Every detail highlighted? |
+|---|---|---|---|---|
+| (2) the afternoon will be calmer | | | | yes / no |
+| (3) people will talk about it | | | | yes / no |
 
-____________________________________________________________
+Frame: *The account says ___ (what) ___ (where/when). Sharpened entry: ___.*
 
-Today's idea, in my own words:
+## On your own
 
-____________________________________________________________
+Dale's Sunday page:
 
-____________________________________________________________
+> **Sun 6:55.** Fog on the water at dawn. Coastguard: fog clearing by 10 am. My call: it hangs on over the harbour until about noon. Ferry office: the 9:00 Marigold crossing held until the fog clears. Light winds all day.
 
-One thing this idea does **not** cover:
+For each draft entry, write the sharpened entry, **not given**, or **already passes — no change**.
 
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A Sim(t) a partner confirms is checkable.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A Sim(t) a partner rejects as too vague.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A Sim(t) accepted because the writer knows the intention.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Apply the third-party test to ten of their own Sim(t) statements.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Draft entry | Your decision and entry | Which words on the page did you use? |
+|---|---|---|
+| (1) the morning will be murky | | |
+| (2) the 9:00 Marigold crossing will not leave at 9:00 on Sunday | | |
+| (3) it'll be a strange day | | |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+Dale's Monday page: *Mon 6:30. Frost on the Mill Road pavements before 8 am.* Draft entry: *the pavements will be bad.*
 
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "100 to 300 ms is how long a thought lasts" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Checkable by somebody else is the standard."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name and define all five declared variables
-- [ ] State that E(t) gates persistence and does not build the prediction
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 6 | Lesson 18 | Student Printout
+1. Which sharpened version is acceptable? Circle one.
+   (A) *Mill Road will be closed all day because of ice.*
+   (B) *Mill Road will be not nice before 8 am.*
+   (C) *There will be frost on the Mill Road pavements before 8 am on Monday.*
+2. For one version you rejected, name the problem. ______________________________
+3. If Monday's page had said nothing about the morning at all, what would you write for Sim(t)? ____________

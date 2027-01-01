@@ -1,228 +1,88 @@
-# Lesson 22 Student Printout — Reconciling Conflicting Evidence
+# Lesson 22 Printout — Answering the Audit
+**Grade 11** · Measurement and Rivals · **Quarter 3** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 3**
+Name: ______________________  Date: ______________
 
-Name: ______________________________    Date: ______________________
+Keep your Lesson 21 printout (the Ashcombe design document, draft 1) beside this one.
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## Opening problem
 
----
+Late audit point **A10** (arousal-only side): *You have no pulse counter or any other record of general activation. The stake may simply raise arousal, and you would never know.*
 
-## Today's question
+Ashcombe has already accepted A6 (side card in every round). Does A10 need a further change? Why?
 
-**Reconciling Conflicting Evidence: students handle results that point in different directions?**
+______________________________________________
 
-## What I think before the lesson
+## The model set of audit points (from Lesson 21)
 
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A design that answers all three is worth running."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Both results written up with a resolving observation named.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A conflict left open with the resolver specified.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: The result matching the student's expectation retained alone.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Reconcile two conflicting results and name a resolving observation.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Label | Side | Feature (section of draft 1) | The point |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A1 | Uncertainty | Same block order for all; high-stake blocks first (5) | High-stake rounds come when card-reading is least practised, so effective ambiguity is higher there at the same setting |
+| A2 | Uncertainty | Blur copied, no control trials (8) | Blur 2 may not be low ambiguity on Ashcombe's screens, removing the high-stake, low-blur separating cell |
+| A3 | Habit | Practice deck in low-stake blocks, fresh cards in high-stake blocks (4, 6) | Familiarity moves with stake |
+| A4 | Habit | Warm-up not recorded (4) | Prior writes of practice-deck cards unknown; habit card cannot be run on low-stake rounds |
+| A5 | Habit | Runs counted in full (11, 12) | After 3 writes, the habit card also predicts recurrence; later rounds of long runs are habit-predicted |
+| A6 | Arousal | Side card only in low-stake blocks (7); claim of support (13) | No round separates arousal from TFL |
+| A7 | Any | High stake is 2 points versus 1 (3) | The stake may not raise intensity at all |
+| A8 | Any | Coders see block, stake and blur (10) | Unblinded coding can produce the gap |
+| A9 | Any | Persistence rule after the pilot (11) | A rule chosen after looking can be chosen to fit |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Key idea
 
-____________________________________________________________
+Three honest responses:
+- **Accept and change:** write the change into the design, labelled with the point.
+- **Answer with reason:** show from the design (or another change) why the point does not apply. "We disagree" is not a reason.
+- **Cannot yet answer:** say what will be collected and what result will settle it, written before the data.
 
-____________________________________________________________
+## Worked example
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Point | Category | Response |
+|---|---|---|
+| A6 | Accept and change | Side card in every round of every block; side-card recurrence recorded and coded blind; stated in advance: TFL card gives equal side-card recurrence at both stakes, arousal card gives more at high stake. (A6) |
+| A4 | Answer with reason | After A3's change, the warm-up uses grey symbol cards that never appear in the main session, so warm-up writes add nothing to any main-session card's prior writes. Prior writes counted from round 1. |
 
-____________________________________________________________
+Not an answer: *A9: Answer with reason. Our team has run many studies and will choose a sensible rule.*
 
-### My work is complete when
+## Practice
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Point | Category | Change, reason or plan | Section affected |
+|---|---|---|---|
+| A1 | | | |
+| A3 | | | |
+| A5 | | | |
+| A7 | | | |
+| A8 | | | |
+| A2 (if time allows) | | | |
 
-## Compare with a partner
+## On your own
 
-My partner's idea:
+**Fallowfield Lab, the Ribbon Draw (invented draft design).**
+1. Twelve participants (F01–F12) predict which ribbon will be pulled from a box next (five colours × widths 1–3, coded colour + width, for example "blue 2"), writing the prediction before each pull.
+2. The ribbon is first glimpsed through a slot behind a mesh (mesh level 0–10), then pulled out fully.
+3. Each pull is worth 1 or 4 points, set by the program from a schedule fixed before the session; participants never choose it.
+4. 32 pulls in four blocks of 8. Every participant plays the two 4-point blocks first and the two 1-point blocks second, all at mesh 6.
+5. A spare ribbon hangs beside the box on every pull and is never pulled. Whether it is written as a prediction is recorded on every pull and coded blind, with everything else.
+6. A 0–10 rating of "how much this pull matters" is taken after the points are shown and before the glimpse.
 
-____________________________________________________________
+Audit points:
+- **F-a** (arousal side): *A 4-point pull may only make people excited in general; you cannot tell that from support for a particular ribbon.*
+- **F-b** (any side): *The 4-point blocks always come first, while participants are fresh and not yet practised.*
+- **F-c** (uncertainty side): *Mesh 6 has never been tried with these ribbons. If they can be read easily at mesh 6, the study has no ambiguity in it at all.*
 
-The strongest difference between our answers:
+| Point | Category | Change, reason or plan | Section affected |
+|---|---|---|---|
+| F-a | | | |
+| F-b | | | |
+| F-c | | | |
 
-____________________________________________________________
+Revised design line for each change you accept, labelled with its point:
 
-One question we still have:
+______________________________________________
 
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+______________________________________________
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You do not pick the one you like."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 22 | Student Printout
+1. Name the three response categories.
+2. A point says: *Your blur 8 might be too hard: participants may stop predicting and write uncodeable responses.* Which category, and what is the response?
+3. Why is "our team is experienced" not an answer with reason?

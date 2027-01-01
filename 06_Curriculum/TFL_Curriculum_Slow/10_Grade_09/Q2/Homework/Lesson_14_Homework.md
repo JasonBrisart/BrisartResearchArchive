@@ -1,79 +1,39 @@
-# Lesson 14 Homework — Breaking A Trace
+# Lesson 14 Homework — Find the Broken Rule
+**Grade 9** · The Formal System · **Quarter 2** · **25 minutes** · **5 points**
 
-**Grade 9** · The Formal System · **Quarter 2**
-**Follows:** Lesson 14 — Breaking A Trace · **Points:** 5 · **Optional:** yes
+Name: ______________________  Date: ______________
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**Invented case.** Ansel is waiting at the Harbour Town tram stop. Scale: 0 = "the tram is certainly not arriving now", 10 = "the tram is certainly arriving now". Tove (an invented student) traced four cycles with weights (0.5, 0.3, 0.2), threshold 5, `Sim(1)` = 4. All of these are classroom conventions, not manuscript values.
 
-Name: ______________________   Date set: ________   Due: ________
+Tracing rules: **T1** `F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t)`, never with `E(t)`. **T2** if `E(t)` ≥ 5, `Sim(t+1)` = `Sim(t)`; if `E(t)` < 5, `Sim(t+1)` = F(t) rounded (halves up). **T3** add nothing else.
 
----
+Tove's trace:
 
-## 1. Recall *(1 point)*
+| Cycle | Input | Minfo | Sim | E | Tove's working | Tove's F | Tove's decision | Tove's Sim(t+1) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | 6 | 4 | 7 | 1.5 + 1.8 + 0.8 | 4.1 | persist | 4 |
+| 2 | 6 | 6 | 4 | 2 | 3.0 + 1.8 + 0.2·2 | 5.2 | release | 5 |
+| 3 | 7 | 7 | 5 | 3 | 3.5 + 2.1 + 1.0 | 6.6 | persist | 5 |
+| 4 | 8 | 7 | 5 | 6 | 4.0 + 2.1 + 1.0 + 0.3 (crowd at the stop) | 7.4 | — | — |
 
-Write the sentence Lesson 14 ended on, from memory:
+## Task 1 (3 points)
 
-> "Cite the rule, not the gap."
+Find the three rule breaks. For each, give the row, the rule (T1, T2 or T3) and what exactly was done wrong.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+| Row | Rule | What was done wrong |
+|---|---|---|
+| | | |
+| | | |
+| | | |
 
-____________________________________________________________
+## Task 2 (1 point)
 
-____________________________________________________________
+Name one value in rows 3 or 4 that is wrong only because of an earlier error, and give its correct value.
 
-## 2. The task *(2 points)*
+_______________________________________________________________
 
-Audit four traces, citing the specific rule each violation breaks.
+## Task 3 (1 point)
 
-Use material nobody chose for you. Not the example worked through in class.
+Tove says the crowd at the stop matters. Where in the model should the crowd go instead of an extra term? One sentence.
 
-**Your teacher is looking for:** every student cites the propagation rule rather than noting a gap
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Repairing A Trace**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+_______________________________________________________________

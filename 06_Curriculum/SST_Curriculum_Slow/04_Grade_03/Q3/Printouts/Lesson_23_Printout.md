@@ -1,83 +1,78 @@
-# Lesson 23 Student Printout: What Was Actually Communicated? - Integrate
+# Lesson 23 Printout — When a Role Changes
 
-**04_Grade_03** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 3** · Roles in Stories · **Quarter 3** · **35 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Which part of feedback is explicit?
+## Opening problem
 
-## What I think before the lesson
+Juniper's card every Sunday: "When the other team attacks, my teammates will pass the ball back to me."
 
-“Please revise the schedule” requests revision. A fictional recipient reports disappointment. The sender’s private evaluation remains unspecified.
-My first answer, before explanation: __________________________________
+| Sunday | Record | Mark |
+|---|---|---|
+| 1 | 10:20 — a teammate passed the ball back to Juniper. | ✓ |
+| 2 | 10:35 — two teammates passed the ball back to Juniper. | ✓ |
+| 3 | 10:25 — teammates passed the ball back to Hazel. | ✗ |
+| 4 | 10:40 — teammates passed the ball back to Hazel. | ✗ |
 
-## Words I need today
+Tally sentence: ______ out of the ______ tries that could be checked; ______ can't tell.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- A **role change** is when a character gets a new role in the same setting; we count records from before and after the change separately.
+- **Role-change rule (classroom convention, not from SST):** "When a character's role changes, count the tries before and after the change separately."
+- **Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
+- **Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Sunday 3, 10:00 — Mr Bramble: "From today, Hazel is goalkeeper and Juniper plays defender." → red line between Sunday 2 and Sunday 3.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- As goalkeeper (Sundays 1–2): **2 out of the 2 tries that could be checked; 0 can't tell.**
+- As defender (Sundays 3–4): **0 out of the 2 tries that could be checked; 0 can't tell.**
 
-## Guided practice
+Not fair: "Juniper's teammates stopped trusting her: 2 out of 4." (Pools across the change, and adds a meaning no line shows.)
 
+## Practice — which role does each card fit?
 
+This fits ______ because ______.
 
-### Example one
+| Expectation (Juniper) | Goalkeeper, defender or both? |
+|---|---|
+| a. "Mr Bramble will ask me to wear the gloves." | |
+| b. "Mr Bramble will ask me to run out and block the other team's forward." | |
+| c. "Mr Bramble will blow the whistle at 11:00." | |
+| d. "Hazel will throw the ball out to me after she catches it." | |
+| e. "The other team's shots will come straight at me in the goal." | |
+| f. "Dot will write the score on the board." | |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## On your own — Tobias at drum class
 
-### Example two : this one is different
+Tobias's card every Thursday: "Ms Quill will say 'Thank you, Tobias' before class starts at 4:00."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Thursday | Record | Mark |
+|---|---|---|
+| 1 | 3:58 — Ms Quill said, "Thank you, Tobias." | |
+| 2 | 3:58 — Ms Quill said, "Thank you, Tobias." | |
+| 3 | Ms Quill started the class at 4:00. She did not speak to Tobias before then. | |
+| 4 | 3:50 — Ms Quill said, "From today, Tobias plays the starting beat. I will set out the drums myself." The rest of the page is torn off. | |
+| 5 | At 4:00 Ms Quill nodded to Tobias and he played the starting beat. She did not say thank you before then. | |
+| 6 | 3:59 — Ms Quill said, "Thank you, Tobias." | |
 
-## My own work
+| | ✓ | ✗ | ? | Tally sentence |
+|---|---|---|---|---|
+| Set-up helper (Thursdays 1–3) | | | | |
+| Beat-keeper (Thursdays 4–6) | | | | |
+| Pooled | | | | |
 
-Create separate fields for an invented revision request, a fictional recipient’s stated reaction, and uncertainty. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Which tally sentence(s) belong in Tobias's record, and why?
 
-### My work is complete when
-
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Dot's card every Sunday: "Mr Bramble will hand me the score pencil at 10:00." S1 ✓ · S2 ✓ · S3 ✓. On Sunday 4 Mr Bramble says, "From today, Dot is ball-fetcher; Hazel's brother keeps the score." S4 ✗ · S5 ✗.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Tally as scorekeeper: ______________________________
+2. Tally as ball-fetcher: ______________________________
+3. Why split? ______________________________

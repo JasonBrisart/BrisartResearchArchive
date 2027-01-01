@@ -1,79 +1,22 @@
-# Lesson 15 Homework — Rivals From Elsewhere
+# Lesson 15 Homework — Which Explanation Here?
+**Grade 11** · Measurement and Rivals · **Quarter 2** · **about 25 minutes** · **5 points**
 
-**Grade 11** · Measurement and Rivals · **Quarter 2**
-**Follows:** Lesson 15 — Rivals From Elsewhere · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+**The Gannet Point Study (invented).** Participants predict which of five shapes comes next. Each shape is first seen through mist (mist level 0–10, used as the ambiguity level). Rounds are worth 1 or 5 points, set by the program from a schedule fixed before the session; players never choose it; on the rule cards a 1-point round is E = 2 and a 5-point round is E = 7. A small star shown in the corner every round is the side item.
 
-Name: ______________________   Date set: ________   Due: ________
+| Code | Points | Mist | Earlier writes of the target | Target recurred? | Star recurred? |
+|---|---|---|---|---|---|
+| G03 | 5 | 7 | 0 | yes | yes |
+| G08 | 1 | 1 | 4 | yes | no |
+| G11 | 5 | 7 | 0 | yes | no |
 
----
+Use the rule cards and the verdict rule from your Lesson 15 printout.
 
-## 1. Recall *(1 point)*
+## Task 1 — Three verdicts (3 points)
 
-Write the sentence Lesson 15 ended on, from memory:
+For each episode, write the four card outputs, the verdict, and the deciding column.
 
-> "The real competition is bigger than three."
+## Task 2 — The undecided episode (2 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Identify two outside accounts and state where each diverges from TFL.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student identifies two outside accounts with divergence lines
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 16 is **The Rivals Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+For the episode you marked *not decidable*: describe an episode that would separate the cards that matched it, and write one sentence saying what the episode as it stands does show.

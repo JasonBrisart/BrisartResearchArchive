@@ -1,79 +1,24 @@
-# Lesson 25 Homework — Somebody Else Explains It
+# Lesson 25 Homework — Delayed Reentry
+**Grade 10** · The Gate and the Commitments · **Quarter 4** · **about 25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 4**
-**Follows:** Lesson 25 — Somebody Else Explains It · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Brackley Market is an invented market. Oona runs the fish stall. An observer's log records which of her coded expectations were active each day, with the affective intensity E (0–10, given) on the first active day.
 
-Name: ______________________   Date set: ________   Due: ________
+| Expectation | Coded content | Log, Mon → Sat | Earlier E | Situation when it is active again |
+|---|---|---|---|---|
+| O1 | fish delivery will be short | active Mon; not active Tue, Wed, Thu; active Fri | 7 | Friday: the same van arrives 40 minutes late, as on Monday |
+| O2 | ice machine will fail | active Mon, Tue, Wed, Thu, Fri, Sat | 4 | — |
+| O3 | fish delivery will be early | first active Sat | 5 | — |
 
----
+## Task 1 (3 points)
 
-## 1. Recall *(1 point)*
+Classify O1, O2 and O3 as uninterrupted persistence, delayed reentry, new simulation, or not classifiable from this record. Give the test from the definition (Core 3.2) that decides each one.
 
-Write the sentence Lesson 25 ended on, from memory:
+## Task 2 (1 point)
 
-> "Your result is consistent with things other than the framework."
+For any episode you classified as delayed reentry, name both factors Core 3.2 says reentry is expected to depend on, and give the level of each from the log.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (1 point)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Produce two non-TFL explanations of their own investigation result.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student produces two genuine alternative explanations
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 26 is **Consistency Is Not Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+A market newsletter writes: *TFL says an unfinished expectation can keep circulating unnoticed for days before it surfaces again.* Rewrite the sentence so it is accurate about which edition makes this claim, and say what the Core says that bears on it. (You will need Exploratory 3.2, Propagation: "If the simulation remains unresolved, it continues to circulate. It may intensify, adapt, or lie dormant depending on ongoing input and internal shifts, and it does so across timescales ranging from sub-second micro-loops to reactivation that surfaces only after days or longer.")

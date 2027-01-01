@@ -1,79 +1,29 @@
-# Lesson 12 Homework — Tracing Backwards
+# Lesson 12 Homework — Freya And The Kettle
 
-**Grade 1** · Where Guesses Come From · **Quarter 2**
-**Follows:** Lesson 12 — Tracing Backwards · **Points:** 5 · **Optional:** yes
+**Grade 1** · Where Guesses Come From · **Quarter 2** · **10 minutes** · **5 points**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+For the adult reading this sheet: read the story aloud, then help the child trace backwards, starting at the Expect box. The child draws, says (you write the words down exactly) or writes a word in each box.
 
-Name: ______________________   Date set: ________   Due: ________
+**Story.** Freya the fox puts the kettle on the farm stove. She waits. She sees steam puffing out of the spout. Freya remembers that the kettle whistles after the steam puffs out. Freya says, "It's going to whistle!"
 
----
+| Notice | | Remember | | Expect |
+|---|---|---|---|---|
+| | | | | Freya expects the kettle to whistle |
 
-## 1. Recall *(1 point)*
+## Task 1 (2 points)
 
-Write the sentence Lesson 12 ended on, from memory:
-
-> "Start at the expectation and walk back."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Trace six of their own expectations from this week backwards.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student traces six of their own
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 13 is **Two Sources**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Adult reads | Child does |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| "Start at Expect. What does Freya remember that helps?" | Fills the Remember box. |
 
-You may revise and resubmit this once.
+## Task 2 (2 points)
+
+| Adult reads | Child does |
+|---|---|
+| "What does Freya notice right then?" | Fills the Notice box. |
+
+## Task 3 (1 point)
+
+| Adult reads | Child does |
+|---|---|
+| "Draw the arrows that walk backwards." | Draws two arrows in the empty columns. |

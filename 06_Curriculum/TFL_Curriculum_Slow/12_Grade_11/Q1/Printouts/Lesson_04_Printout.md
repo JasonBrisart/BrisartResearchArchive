@@ -1,228 +1,65 @@
-# Lesson 4 Student Printout — The Four Failure Modes
+# Lesson 4 Printout — Described or Inferred?
+**Grade 11** · Measurement and Rivals · **Quarter 1** · **50 minutes**
 
-**Grade 11** · Measurement and Rivals · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*L03's simulation strength was 8 out of 10.*
 
----
+Where could the 8 have come from? What would you need in order to check it?
 
-## Today's question
+## Key idea
 
-**The Four Failure Modes: students name the four ways Sim(t) capture goes wrong?**
-
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**testability constraint** — the framework applies only where all variables can be measured.
-
-My own example: ____________________________________________________________
-
-**operationalise** — specify how a variable will actually be measured.
-
-My own example: ____________________________________________________________
-
-**uncertainty-only** — persistence reflects unresolved ambiguity.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "The unscoreable example is the one everybody omits."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A protocol audited and found to collect retrospectively.
-
-| Step | What I write |
+| Core 5.1 | Exploratory 5.0 |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| "Simulation strength is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior." | "Simulation strength is, at present, inferred from recurrence and its influence on ambiguity-sensitive behavior rather than directly observed" |
+| "Where neither of these remains visible, the notion loses its interpretive footing within the present account." | |
 
-Why this is a valid example:
+| | Core 5.1 | Exploratory 5.0 |
+|---|---|---|
+| Key words | | |
+| Is there something beyond the two indicators? | | |
+| What a researcher may report | | |
+| What neither allows | | |
 
-____________________________________________________________
+- **Indicator** — an observable record used to stand for something a theory names but does not let us see directly.
+- **Simulation strength (Core sense)** — what Core 5.1 says it is "described only through": persistence of identifiable content across windows and its influence on ambiguity-sensitive behaviour.
 
-## Guided practice
+A **blurred trial** is a round where one of the two offered readings had the colour of the card written that round; a **congruent choice** picks that reading.
 
-### Example one
+## Worked example
 
-The case: A protocol audited and found to use a leading prompt.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Two distinct failure modes reported as one.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Audit four described protocols for the four failure modes.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| | Rounds 1–10, written predictions | Repetition after first appearance | Congruent choices on blurred trials |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| L03 | gold 4, gold 4, gold 4, gold 4, gold 4, gold 4, red 2, red 2, green 6, green 6 | gold 4 written again in the next 5 rounds | 4 of 5 |
+| L15 | blue 9, blue 9, blue 9, gold 2, gold 2, red 5, red 5, red 5, green 8, green 8 | blue 9 written again in the next 2 rounds | 2 of 5 |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+On both Core 5.1 indicators, L03's gold 4 simulation was stronger than L15's blue 9: more following rounds (5 against 2) and more congruent choices (4 of 5 against 2 of 5). No number for strength itself is given.
 
-____________________________________________________________
+**Non-example.** *L03's simulation strength was 8 out of 10.* The Core gives no scale for strength; rewrite with the two indicators.
 
-____________________________________________________________
+## Practice
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+| Sentence | What is wrong (with section) | Rewrite |
+|---|---|---|
+| *We measured simulation strength directly.* | | |
+| *Strength caused the persistence.* | | |
+| *The Core says simulation strength is inferred from recurrence.* | | |
 
-____________________________________________________________
+## On your own
 
-### My work is complete when
+| | Rounds 1–10, written predictions | Repetition after first appearance | Congruent choices on blurred trials |
+|---|---|---|---|
+| L13 | green 6, green 6, green 6, green 6, blue 1, blue 1, red 9, gold 3, gold 3, gold 3 | green 6 written again in the next 3 rounds | 1 of 5 |
+| L19 | red 2, red 2, blue 5, gold 7, gold 7, green 4, green 4, blue 6, red 8, red 8 | red 2 written again in the next 1 round | 4 of 5 |
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+1. Report each indicator for each participant.
+2. Whose simulation was stronger in the Core 5.1 sense? Explain.
+3. Write the sentence a careful report would use.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "My data fits the framework, so it supports it" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Knowing the four means you can spot them in anybody's work."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] State the testability constraint and apply it to reject a proposal
-- [ ] Build a seven-line measurement map another person could execute
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Grade 11 | Lesson 4 | Student Printout
+1. Complete the Core 5.1 sentence exactly: Simulation strength is described only through ______ and ______.
+2. Which edition says strength is "inferred from recurrence"?
+3. Rewrite: "Our study observed how strong each simulation was."

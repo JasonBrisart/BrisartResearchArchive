@@ -1,81 +1,77 @@
-# Lesson 22 Activity Sheet — The Sticking Sort
+# Lesson 22 Printout — The Two Sorts
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **15 minutes**
 
-Child's name: ______________________    Date: ______________
+Child: ______  Adult: ______
 
-> **For an adult to run.** This takes five minutes. Nothing is written by the
-> child and nothing is marked. There are no right answers.
+## For the adult
 
----
+1. Cut out the six guess cards. Fold the bottom of each card up to make a flap that hides the "what happened" picture.
+2. Make the two mats: stick/fade (fist | wiggle) and right/not right (tick | cross).
+3. Worked example: cards 3 and 2. Practice: cards 1 and 4. On your own: cards 5 and 6 (reuse 1–4 for more children).
+4. Sort 1 uses the tower only (flap closed). Sort 2 uses the flap only (cover the tower).
 
-## Today's question
+## Opening problem
 
-The Sticking Sort?
+Bumble has six guesses from his week. If we sort them by "did it stick?" and then by "was it right?", will the piles be the same?
 
-## Before we start — ask this
+## Key idea
 
-"What did we say at the end last time?" (The answer was: Wrong and stuck. That happens a lot.)
+Two questions, two sorts:
+- Sort 1 — **stick or fade?** Look at the tower. More than one cube = stick. One cube = fade.
+- Sort 2 — **right or not right?** Open the flap and look at what happened.
 
-Draw what they say:
+## The six guess cards (Bumble's Week)
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Card | Top: puppet and guess bubble | Middle: tower | Under the flap: what happened |
+|---|---|---|---|
+| 1 | Pip, bubble with rain clouds and drops | 3 cubes | rain falling on a path |
+| 2 | Dot, bubble with a stack of pancakes | 1 cube | a plate of pancakes |
+| 3 | Pip, bubble with a red bus | 4 cubes | a green lorry |
+| 4 | Dot, bubble with a frog | 1 cube | a grey stone |
+| 5 | Bumble, bubble with a honey jar | 2 cubes | a honey jar |
+| 6 | Pip, bubble with a red sock | 1 cube | a blue sock |
 
-## Our word today
+## Mats
 
-**guess** — saying what you think happens next.
+| Stick/fade mat | |
+|---|---|
+| fist picture (stick) | wiggle picture (fade) |
+| [ cards here ] | [ cards here ] |
 
-Ask for one example. Draw it:
+| Right/not-right mat | |
+|---|---|
+| tick (right) | cross (not right) |
+| [ cards here ] | [ cards here ] |
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+## Worked example
 
-## Do this together
+| Card | Sort 1 | Sort 2 |
+|---|---|---|
+| 3 Pip "a bus" | stick (4) | not right (a lorry) |
+| 2 Dot "pancakes" | fade (1) | right (pancakes) |
 
-Today in class: children physically place drawings of their guesses into the two hoops.
+## Practice
 
-At home, do the same thing once, with something you have at home.
+| Card | Sort 1 | Sort 2 |
+|---|---|---|
+| 1 Pip "rain" | [   ] | [   ] |
+| 4 Dot "a frog" | [   ] | [   ] |
 
-Draw what happened:
+## On your own
 
-+--------------------------------------------------+
-|                                                  |
-|                                                  |
-|                                                  |
-|                                                  |
-+--------------------------------------------------+
+| Card | Sort 1 | Sort 2 |
+|---|---|---|
+| 5 Bumble "honey" | [   ] | [   ] |
+| 6 Pip "a red sock" | [   ] | [   ] |
 
-## Was it what you thought?
+## Exit ticket
 
-Circle one:
+1. Place your card on the stick/fade mat.
+2. Place your card on the right/not-right mat.
 
-     YES  /  NO  /  NOT SURE
+## Adult notes
 
-**All three are fine.** Being wrong is the interesting part.
-
-## Tell somebody
-
-Ask the child to explain it to another adult.
-
-Then ask that adult to ask **one question**.
-
-What did they ask?
-
-____________________________________________________________
-
-## Say it back
-
-Ask: "What did we say at the end today?"
-
-> "Look how many are in each. It is not about being right."
-
----
-
-TFL Curriculum | Pre-Kindergarten | Lesson 22 | Activity Sheet
+| Card | Sort 1 placement | Sort 2 placement | Placements always matched each other? | Exit |
+|---|---|---|---|---|
+| | | | | |

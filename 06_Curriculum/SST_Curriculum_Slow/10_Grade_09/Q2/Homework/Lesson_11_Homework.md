@@ -1,37 +1,39 @@
-# Lesson 11 Homework: Predicted Versus Observed Feedback - Compare
+# Lesson 11 Homework — When Subtraction Is Not Allowed
+**Grade 9** · The SST Proposal · **Quarter 2** · **25 minutes** · **5 points**
 
-**10_Grade_09** · Quarter 2 · **Points: 5**
+Name: ______  Date: ______
 
-Learner code: __________  Date set: ________  Due: ________
+**Brackenfield Allotment Society** (invented). Maren is the society's new plot-allocation secretary. At each monthly meeting she announces plot changes. The society's treasurer keeps a record of members' response. Each meeting is one time step. Unless a record says otherwise, values are on the feedback scale: −3 strongly disapproving to +3 strongly approving (classroom convention, not a manuscript value).
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Run the pre-flight check (same thing? same scale and direction? both present?) on each record before you compute anything.
 
-## 1. Recall *(1 point)*
+## Task 1 — Record A (1 point)
 
-Recall the distinction from memory: What does an error score mean? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| t | Maren's expectation | Treasurer's code (−3..+3) |
+|---|---|---|
+| 1 | "about 5 thank-you notes" | 1 |
+| 2 | "about 2 thank-you notes" | −1 |
 
-## 2. The task *(2 points)*
+Compute, repair or refuse? Give the decision and the reason.
 
-Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 — Record B (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+The treasurer's sheet says at the top: "+3 = members strongly annoyed, −3 = members strongly pleased". Maren's expectations are on the usual scale (+3 = strongly approving).
 
-## 3. Explain it *(1 point)*
+| t | F̂_t | F_t as written (+3 = annoyed) |
+|---|---|---|
+| 1 | 1 | −2 |
+| 2 | 2 | 1 |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Repair the record, state the repair in one sentence, and compute ε_1 and ε_2.
 
-## 4. Carry forward *(1 point)*
+## Task 3 — Record C (2 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+| t | F̂_t | F_t |
+|---|---|---|
+| 1 | 0 | 1 |
+| 2 | 1 | — (treasurer's notes lost) |
+| 3 | 1 | 0 |
+| 4 | 2 | 2 |
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Compute every error that exists, then the mean of the existing errors. Say over how many meetings the mean is taken.

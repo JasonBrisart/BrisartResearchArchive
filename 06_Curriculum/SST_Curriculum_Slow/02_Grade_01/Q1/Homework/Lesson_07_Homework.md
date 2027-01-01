@@ -1,37 +1,36 @@
-# Lesson 7 Homework: Before the Reveal - Integrate
+# Lesson 7 Homework — Bolt and the Button Jar
 
-**02_Grade_01** · Quarter 1 · **Points: 5**
+**Grade 1** · Different Guesses · **Quarter 1** · **about 10 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+*A grown-up reads everything aloud. The child points or says. The grown-up may write down what the child says.*
 
-## 1. Recall *(1 point)*
+Adult reads the story: Bolt the robot dog lives on the toy shelf. The toys have a Guess Board. Before the button jar is tipped out, the rag doll pins up a card: "a gold button". The toy soldier pins up a card: "a silver button". Bolt does not put a card up. The jar is tipped out: a gold button. Then Bolt says, "I knew it was gold!"
 
-Recall the distinction from memory: Ask: What did the puppet guess? What card was actually inside? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Class rule: A guess goes on the Guess Board before anyone finds out. If it was not on the board before, it is not a guess on our record.
 
-## 2. The task *(2 points)*
-
-Draw or point to two boxes labeled BEFORE and AFTER. Place the prediction and revealed card in the correct boxes. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| BEFORE: the Guess Board | AFTER: the jar is tipped out |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| [pinned card: the rag doll — a gold button] | [a gold button on the shelf] |
+| [pinned card: the toy soldier — a silver button] | Bolt: "I knew it was gold!" |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+[Picture: a rag doll, a toy soldier and Bolt the robot dog on a toy shelf beside a glass jar of buttons.]
 
+## Task 1 — Who has a card up? (2 points)
+
+Adult reads: "Point to every toy that had a card on the board before the jar was tipped out."
+
+Child does: points to the toys.
+
+## Task 2 — Mark the cards (2 points)
+
+Adult reads: "The rag doll's card said a gold button. What happened was a gold button. Match or not a match?" Then: "The toy soldier's card said a silver button. What happened was a gold button. Match or not a match?"
+
+Child does: says "match" or "not a match" for each card.
+
+## Task 3 — Bolt's words (1 point)
+
+Adult reads: "Bolt said, 'I knew it was gold!' Is that a guess on our record?"
+
+Child does: says yes or no.

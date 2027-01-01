@@ -1,37 +1,14 @@
-# Lesson 25 Homework: Another Setting - Record
+# Lesson 25 Home Play — Sam's Story Moves to the Bath
 
-**01_Kindergarten** · Quarter 4 · **Points: 5**
+**Kindergarten** · What Happened? · **Quarter 4** · **About 5 minutes** · **Optional, not scored**
 
-Learner code: __________  Date set: ________  Due: ________
+Nothing to return. A play idea for a grown-up at home and a child.
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**You need:** Sock Puppet Sam, two cups and a spoon at a table; later, two bath toys at bath time (or a bowl of water).
 
-## 1. Recall *(1 point)*
+**Play:**
+1. At the table, Sam says: "I think the grown-up will pick the spoon!" The grown-up picks a cup. "Was it the same as Sam's guess, or different?" (Different.)
+2. Later, at the bath (or the bowl), the story moves. Sam says: "I think the grown-up will pick the duck!" The grown-up picks the boat. (Different again.)
+3. Ask: "What stayed the same?" (Sam guessed; it was different.) "Which things changed?" (The place — table, then bath — and the things.)
 
-Recall the distinction from memory: Ask: What does the puppet expect in each setting? Must both settings work the same way? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Make two setting cards and place a stated expectation beneath each. Preserve a first response before discussion; mark the exact story statements used.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+In class: a **place** is where the story happens. When a story moves, the place and the things change; who guessed, and whether it was the same or different, can stay.

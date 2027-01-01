@@ -1,79 +1,20 @@
-# Lesson 6 Homework — Designing The Deciding Test
+# Lesson 6 Homework — Is E(t) Bounded?
+**Grade 10** · The Gate and the Commitments · **Quarter 1** · **25 minutes** · **5 points**
 
-**Grade 10** · The Gate and the Guarantees · **Quarter 1**
-**Follows:** Lesson 6 — Designing The Deciding Test · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Classroom conventions, not manuscript values: carried if E ≥ 4; escalation +1 per cycle; fading −1 per cycle.
 
-Name: ______________________   Date set: ________   Due: ________
+**Kestrel Hill signal box** (invented). A modeller's note says: *Cap E at 8. This keeps Dov's loop from going on for ever.*
 
----
+## Task 1 — Escalation with and without the cap (2 points)
 
-## 1. Recall *(1 point)*
+E starts at 5 and escalates for 7 cycles. Write the series with no bound and with the cap at 8.
 
-Write the sentence Lesson 6 ended on, from memory:
+## Task 2 — Fading (1 point)
 
-> "That fourth line is the hard part and the important one."
+In a different trace E starts at 7 and fades by 1 per cycle. Into which cycles is the simulation carried, and at which cycle is it released?
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 — Answer the note (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-A four-line design sketch including how to distinguish within-window from propagation.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every student attempts the distinguishing line
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 7 is **Gating In Other Accounts**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Using your Task 1 series, explain whether the cap does what the note says. Then name one cost of adding the cap.

@@ -1,83 +1,78 @@
-# Lesson 23 Student Printout: Sampling External Feedback - Integrate
+# Lesson 23 Printout — Counting Over Several Weeks
 
-**05_Grade_04** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 4** · Responses and Interpretations · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What reaches the learner’s record?
+## Opening problem
 
-## What I think before the lesson
+> Friday 1: expected 5, recorded 2. Friday 2: expected 5, recorded 3. Friday 3: expected 5, not recorded (Felix was absent).
+> Theo says: "Felix's expectation matched 0 out of 3 Fridays."
 
-Ari receives three written comments but reads two before revising a plan. Available and sampled sets differ.
-My first answer, before explanation: __________________________________
+Is 0 out of 3 fair? Why? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Comparable row:** a row where the expectation and the response are both recorded and about the same question.
 
-## Follow-along notes
+**Counting rule (classroom convention):** "Count matches out of comparable rows. Not-enough-information rows are listed but left out of the 'out of' number."
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Three steps: label every row → count each label → write matches **out of** comparable rows.
 
-## Worked example : we do this together
+## Worked example
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Felix runs the photo wall outside Room 4B on Fridays, 12:15–12:45. Each Thursday he writes a number. It is how many people he expects to stop and look.
 
-## Guided practice
+| Friday | Expected | Recorded | Label | Gap |
+|---|---|---|---|---|
+| 1 | 5 | 2 | mismatch | fewer than expected by 3 |
+| 2 | 5 | 3 | mismatch | fewer than expected by 2 |
+| 3 | 5 | not recorded (Felix was absent) | not enough information | no gap |
+| 4 | 4 | 4 | match | no gap |
 
+After four Fridays: 1 match, 2 mismatch, 1 not enough information. Comparable rows: 3. **1 out of 3 comparable rows matched.**
 
+**Not right:** "Felix matched 1 out of 4 Fridays." Friday 3 is not comparable. And it was Felix's **expectation** that matched.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Friday | Expected | Recorded | Label | Gap |
+|---|---|---|---|---|
+| 5 | 4 | 6 | | |
+| 6 | 4 | 4 | | |
+| 7 | 4 | 3 | | |
+| 8 | 4 | 4 | | |
 
-### Example two : this one is different
+Count all eight Fridays.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Match | Mismatch | Not enough information | Rows in all |
+|---|---|---|---|
+| | | | |
 
-## My own work
+Frame: There were __ rows. __ were not enough information, so there are __ comparable rows. __ out of __ comparable rows matched.
 
-Build an available/sampled/interpreted table for four invented comments, one unread. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Every Monday, Rosa writes a number. It is how many drafts she expects in the tray by the Tuesday meeting at 2:30 pm. Four of the team hand in drafts.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Tuesday | Expected | Drafts in the tray | Label | Gap |
+|---|---|---|---|---|
+| 1 | 4 | 4 | | |
+| 2 | 4 | 2 | | |
+| 3 | 3 | 3 | | |
+| 4 | 3 | not recorded (Rosa was away; nobody counted the tray) | | |
+| 5 | 4 | 4 | | |
+| 6 | 4 | 4 | | |
 
-## Compare with a partner
+| Match | Mismatch | Not enough information | Comparable rows |
+|---|---|---|---|
+| | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+"Out of" sentence: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A table has 6 rows: 2 match, 3 mismatch, 1 not enough information.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. How many comparable rows are there? ______
+2. Write the "out of" sentence. ______________________________________________
