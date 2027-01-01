@@ -75,7 +75,10 @@ Setup...), and the picker for the person face unlock is set up for.
 tab: camera picture with a box on every face followed, in their profile's
 colour with name and match percentage, coloured boxes on the parts read
 (eye area, irises, ears; nose and mouth marked), one row per person, and
-"Scan for" ticks choosing which parts are identified and enrolled.
+"Scan for" ticks choosing which parts are identified and enrolled. With
+Hand shape or Palm print ticked it also finds each hand (a ring on the palm and
+a line to each fingertip), reads it, and names it by its own print or by the face
+beside it (see biometrics/README.md, "Hands in Live View").
 Enrolment is automatic while a vault is unlocked. Its
 FrameReader is the camera reader face unlock uses too.
 

@@ -6,7 +6,10 @@ Purpose
 Checks the Live View window's display helpers: the preview image is a valid
 binary PGM no wider than the preview, every identification decision reads
 as the right sentence, each profile always gets the same box colour, and
-unknown, unsure and repeated faces get their own colours and captions.
+unknown, unsure and repeated faces get their own colours and captions. A
+followed hand is captioned with whose it is and how that is known (its own
+print, or its place beside a face), coloured red, amber or grey when it is
+nobody's, not sure or not yet read, and listed in both right-hand tables.
 
 Communication / relationships
 -----------------------------
@@ -161,6 +164,102 @@ class SavingNeedsAVaultTests(unittest.TestCase):
             lines = view._enrol({}, person, records, b"k", None, ["face"])
         merge.assert_called_once_with("auto-0004", "jason", records, b"k", None)
         self.assertEqual((lines, view._owners[1]), (["merged"], "jason"))
+
+
+@unittest.skipIf(live_view is None, "requires tkinter")
+class HandDisplayTests(unittest.TestCase):
+    """How a followed hand is captioned, coloured and listed (live_view.hand_style and the hand rows)."""
+
+    ANA = {"identity_id": "id-a", "label": "Ana Lopez", "percent": 72, "score": 0.5, "threshold": 0.4}
+
+    def result(self, decision="match", owner="id-a", by="print", conflict=False, best=None, regions=(), reasons=None,
+               slot=None, owner_label=None):
+        return {"hand": 1, "decision": decision, "owner": owner, "by": by, "conflict": conflict,
+                "best": best if best is not None else dict(self.ANA), "results": [dict(self.ANA)],
+                "regions": list(regions), "reasons": reasons or {}, "slot": slot, "owner_label": owner_label}
+
+    def test_a_hand_that_matched_by_its_print_carries_the_profiles_name_colour_and_percentage(self):
+        colour, caption = live_view.hand_style(1, self.result(), False)
+        self.assertEqual((colour, caption), (live_view.colour_for("id-a"), "Ana Lopez's hand 72%"))
+
+    def test_a_hand_taken_to_be_someones_by_position_says_so(self):
+        result = self.result(decision="no_match", by="position", best=dict(self.ANA, percent=20), owner_label="Ana Lopez")
+        colour, caption = live_view.hand_style(1, result, False)
+        self.assertEqual(colour, live_view.colour_for("id-a"))
+        self.assertEqual(caption, "Ana Lopez's hand (by position)")
+        self.assertNotIn("%", caption)
+
+    def test_a_hand_whose_print_and_face_disagree_is_flagged(self):
+        self.assertIn("face says someone else", live_view.hand_style(1, self.result(conflict=True), False)[1])
+
+    def test_hands_nobody_matches_are_red_unsure_ones_amber_and_unread_ones_grey(self):
+        red = live_view.hand_style(2, self.result(decision="no_match", owner=None, by=None), False)
+        self.assertEqual(red[0], live_view.UNKNOWN)
+        self.assertEqual(red[1], "hand 2 -- unknown (closest Ana Lopez 72%)")
+        self.assertEqual(live_view.hand_style(2, self.result(decision="ambiguous", owner=None, by=None), False),
+                         (live_view.UNSURE, "hand 2 -- not sure"))
+        for decision, wanted in (("not_enrolled", "read, no hand enrolled yet"), ("no_reading", "no reading")):
+            with self.subTest(decision=decision):
+                colour, caption = live_view.hand_style(2, self.result(decision=decision, owner=None, by=None, best=None), False)
+                self.assertEqual(colour, live_view.HAND_GREY)
+                self.assertIn(wanted, caption)
+
+    def test_an_unreadable_hand_says_why(self):
+        result = self.result(decision="no_reading", owner=None, by=None, best=None,
+                             reasons={"palmprint": "palm too small to read its lines -- come closer"})
+        self.assertIn("come closer", live_view.hand_style(2, result, False)[1])
+
+    def test_a_hand_waiting_for_an_answer_or_blocked_or_out_of_view(self):
+        self.assertEqual(live_view.hand_style(3, None, False), (live_view.HAND_GREY, "hand 3 -- identifying..."))
+        self.assertEqual(live_view.hand_style(3, None, "keyring is locked"), (live_view.HAND_GREY, "hand 3 -- found, keyring locked"))
+        self.assertEqual(live_view.hand_style(3, self.result(), False, held=True), (live_view.HAND_GREY, "hand 3 -- out of view"))
+
+    def test_a_reading_is_captioned_like_a_face_part(self):
+        match = {"region": "palm print", "decision": "match", "best": {"label": "Ana", "percent": 70}}
+        self.assertEqual(live_view.hand_caption(match), "palm print: Ana 70%")
+        self.assertEqual(live_view.hand_caption(dict(match, decision="no_match")), "palm print: unknown 70%")
+        self.assertEqual(live_view.hand_caption({"region": "hand shape", "decision": "not_enrolled", "best": None}),
+                         "hand shape: none enrolled")
+        self.assertEqual(live_view.hand_caption({"region": "hand shape", "decision": "no_reading", "best": None,
+                                                 "reason": "thumb not showing -- spread the thumb out"}),
+                         "hand shape: thumb not showing -- spread the thumb out")
+        self.assertEqual(live_view.hand_caption({"region": "hand shape", "decision": "no_reading", "best": None}),
+                         "hand shape: no reading")
+
+    def test_the_profiles_table_has_a_row_per_hand_with_who_and_how(self):
+        hands = [(1, {}), (2, {}), (3, {"held": True})]
+        results = {1: self.result(), 2: self.result(decision="no_match", by="position", best=dict(self.ANA, percent=20))}
+        rows = live_view.hand_people_rows(hands, results, False)
+        self.assertEqual([r[:4] for r in rows], [("hand 1", "Ana Lopez", "72%", "match, by print"),
+                                                 ("hand 2", "Ana Lopez", "-", "no match, by position"),
+                                                 ("hand 3", "-", "-", "out of view")])
+        waiting = live_view.hand_people_rows([(4, {})], {}, False)
+        self.assertEqual(waiting[0][:4], ("hand 4", "-", "-", "identifying..."))
+        self.assertEqual(live_view.hand_people_rows([(4, {})], {}, "keyring is locked")[0][3], "keyring locked")
+        unknown = live_view.hand_people_rows([(5, {})], {5: self.result(decision="no_match", owner=None, by=None)}, False)
+        self.assertEqual(unknown[0][:4], ("hand 5", "unknown (closest Ana Lopez)", "72%", "no match"))
+
+    def test_the_picking_up_table_lists_the_hand_and_each_reading(self):
+        regions = [{"region": "hand shape", "modality": "hand_geometry", "decision": "match", "best": {"label": "Ana", "percent": 60}},
+                   {"region": "palm print", "modality": "palmprint", "decision": "no_reading", "best": None,
+                    "reason": "palm too small to read its lines -- come closer"}]
+        rows = live_view.hand_parts_rows([(1, {})], {1: self.result(regions=regions)}, False)
+        self.assertEqual(rows[0], ("hand 1", "hand", "hand", "Ana Lopez's hand 72%"))
+        self.assertEqual(rows[1], ("hand 1", "hand shape", "hand_geometry", "Ana 60%"))
+        self.assertEqual(rows[2], ("hand 1", "palm print", "palmprint", "palm too small to read its lines -- come closer"))
+        self.assertEqual(live_view.hand_parts_rows([(2, {})], {}, False), [("hand 2", "hand", "hand", "identifying...")])
+
+    def test_hands_near_faces_are_listed(self):
+        results = {1: self.result(slot=2), 2: self.result(slot=None)}
+        self.assertEqual(live_view.hand_face_pairs([(1, {}), (2, {}), (3, {})], results), [(1, 2)])
+
+    def test_the_camera_reads_the_hand_parts_and_they_are_the_ones_the_finder_supplies(self):
+        from biometrics.engine import hand_finder
+        self.assertEqual(set(live_view.HAND_PARTS), {"hand_geometry", "palmprint"})
+        self.assertTrue(set(live_view.HAND_PARTS) <= set(live_view.CAMERA_PARTS))
+        crops, _notes = hand_finder.hand_crops({"width": 1, "height": 1, "pixel_format": "gray8", "samples": b"\0"},
+                                               {"fingers": 1, "held": True})
+        self.assertEqual(set(live_view.HAND_PARTS), {"hand_geometry", "palmprint"} | set(crops))
 
 
 @unittest.skipIf(live_view is None, "requires tkinter")

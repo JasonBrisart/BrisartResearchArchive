@@ -40,8 +40,9 @@ Edge cases
 Known limitations
 -----------------
 - ``live`` marks what Live View reads from the camera picture today (face,
-  brows & eyelids, iris & pupil, ears). Everything else is read from a file
-  or a device recording.
+  brows & eyelids, iris & pupil, ears, and -- since 1.56.0, from a hand held
+  open to the camera -- hand shape and palm print). Everything else is read
+  from a file or a device recording.
 - EXPERIMENTAL readers have not been measured on real people. They are not
   fit for unlocking anything until a lab has measured their error rates.
 
@@ -50,7 +51,7 @@ Examples
 ::
 
     from biometrics.engine import catalogue
-    catalogue.view(show="camera")                     # ['ear', 'face', 'periocular', 'iris']
+    catalogue.view(show="camera")        # ['ear', 'face', 'hand_geometry', 'palmprint', 'periocular', 'iris']
     catalogue.view(category="Feet", sort="name")      # ['footprint', 'toe_print']
     catalogue.view(show="recording", text="pulse")    # ['pulse_wave']
     catalogue.grouped(catalogue.view(sort="kind"), "kind")   # [('Pictures', [...]), ...]
@@ -107,8 +108,8 @@ ENTRIES = {
     "fingerprint": _e("Fingerprint", "Hands & fingers", "image", "friction ridges of a finger",
                       "fingerprint reader", _S),
     "palmprint": _e("Palm print", "Hands & fingers", "image", "lines and ridges of the palm", "camera or scanner",
-                    _S),
-    "hand_geometry": _e("Hand shape", "Hands & fingers", "image", "finger lengths and widths", "camera", _S),
+                    _S, True),
+    "hand_geometry": _e("Hand shape", "Hands & fingers", "image", "finger lengths and widths", "camera", _S, True),
     "knuckle": _e("Knuckles", "Hands & fingers", "image", "creases over a finger's middle knuckle", "camera",
                   _S),
     "nail_bed": _e("Nail bed", "Hands & fingers", "image", "ridges under a fingernail", "macro camera"),

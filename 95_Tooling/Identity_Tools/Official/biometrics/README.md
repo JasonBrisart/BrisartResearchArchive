@@ -516,6 +516,57 @@ own colour. There is no face finder, so each face must fill one box; the
 percentage is the matcher's similarity, not a probability, and 1:N
 identification makes a wrong match more likely as more people are enrolled.
 
+## Hands in Live View
+
+With Hand shape or Palm print ticked under Scan for, Live View finds the hands
+in the camera picture as well as the faces (`engine/hand_finder.py`). A hand is
+skin colour round a palm with at least three separate fingers on one side; the
+faces being followed are left out first, so a face, neck or shoulder is never a
+hand, and a fist, a hand with the fingers together, an arm and a sleeve are not
+found. Each hand gets a number ("hand 1"), a thin ring on the palm, a line to
+each fingertip and a name tag, and is followed as it moves; a hand that leaves
+is held for a moment and then let go.
+
+Each hand is read two ways: its silhouette (turned so the fingers point up, and
+mirrored if the thumb is on the right, so a left and a right hand give the same
+shape) by the hand-shape reader, and the centre of its palm by the palm-print
+reader. The two readings for a profile are combined, so one good reading cannot
+carry a clearly wrong one. The tag then says "Ana Lopez's hand 72%" when a
+profile matches, red "unknown" when none does, amber "not sure" when two are
+about equally close, and grey while it waits or with the reason it cannot read
+the hand ("come closer", "spread the hand open", "thumb not showing").
+
+A hand also has a place: one beside a face (within about three face widths and
+clearly nearer it than any other face) is that face's hand. When a hand matches
+nobody but the face beside it matched a profile, the tag says "(by position)",
+with no percentage, because nothing about the hand itself said so. When the
+hand matches one profile and the face beside it another, the tag says so and
+nothing is saved from it.
+
+While a vault is open a hand is added to a profile that already exists -- never
+a new one: every reading if the hand matched by its print, and only the reading
+the profile does not have yet if it is only beside the face. Show an open hand,
+palm to the camera, fingers spread and thumb out, within about half a metre of a
+720p camera.
+
+On drawn hands (ten people, three turns, places and distances each) the finder
+read all 30 pictures with the fingers' direction right to within 1 degree; the
+palm print matched the same hand in 29 of 30 comparisons and a different hand in
+3 of 405; the hand shape matched the same hand in 30 of 30 and a different hand
+in none of 405; the two combined, as Live View decides, matched the same hand in
+29 of 30 and a different hand in none of 405. These are drawn hands from the same
+model the readers' own samples come from, never a real camera or a real hand
+(KI-060). Live View cannot tell a palm from the back of a hand (KI-061), and
+palm prints read from the camera were compared only with each other, not with
+palms from a scanner or file (KI-062).
+
+Live View no longer treats a face part whose features are merely very close to
+the stored capture's as a replay: the next frame of a still subject differs
+from the last only by sensor noise, and one such frame scored 0.9977 against the
+last, just under the 0.998 line `verify` uses (1.54.0 applied that line to Live
+View as well). A frame whose features are exactly the stored capture's is still
+refused; a hand is never checked for replays. `verify` itself is unchanged.
+
 ## Automatic profiles
 
 `engine/auto_profiles.py` sorts unlabelled captures into profiles. Which

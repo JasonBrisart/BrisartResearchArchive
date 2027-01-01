@@ -60,6 +60,9 @@ shows only what is still outstanding.
 | [KI-057](#ki-057-the-attack-screen-misses-faint-patterns-and-covers-eight-modalities-only) | The attack screen misses faint patterns and covers eight modalities only | Medium | Open: Official only |
 | [KI-058](#ki-058-a-profiles-pictures-live-inside-its-record-file) | A profile's pictures live inside its record file | Medium | Open: Official only |
 | [KI-059](#ki-059-camera-pictures-from-before-1550-are-not-in-exact-capture-order) | Camera pictures from before 1.55.0 are not in exact capture order | Low | Open: Official only |
+| [KI-060](#ki-060-the-hand-finder-has-only-ever-seen-drawn-hands) | The hand finder has only ever seen drawn hands | High | Open: Official only |
+| [KI-061](#ki-061-a-palm-print-is-cut-from-whichever-side-of-the-hand-faces-the-camera) | A palm print is cut from whichever side of the hand faces the camera | Medium | Open: Official only |
+| [KI-062](#ki-062-palm-prints-read-from-the-camera-were-compared-only-with-each-other) | Palm prints read from the camera were compared only with each other | Medium | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -1448,6 +1451,94 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Make Live View keep its pictures through
   `photo_library.keep_picture` in a step that cannot stop template
   strengthening, and test it on a machine with a display and a camera.
+
+## KI-060: The hand finder has only ever seen drawn hands
+
+- **Reported date:** 2027-01-01
+- **Severity:** High (for any claim about hands on a real camera)
+- **Environment:** Official 1.56.0; Live View with Hand shape or Palm print ticked.
+- **Component:** `biometrics/engine/hand_finder.py`, `gui/widgets/live_view.py`
+- **Steps to Reproduce:**
+  1. Tick Hand shape and Palm print under Scan for in Live View and hold an open
+     hand up to a real camera.
+- **Expected behavior:** The hand is boxed, followed and read every time.
+- **Actual behavior:** Not known. The finder picks out skin colour and then a
+  palm with three or more separate fingers on one side. It was built and tested
+  on synthetic pictures drawn from the same model as the readers' own samples,
+  with a flat skin colour, no shadows, rings, sleeves, creases of its own or
+  motion blur, and a forearm narrower than the palm. On those (ten people, three
+  turns, places and distances each) all 30 pictures were read and the fingers'
+  direction was right to within 1 degree; the palm print matched the same hand in
+  29 of 30 comparisons and a different hand in 3 of 405, the hand shape the same
+  hand in 30 of 30 and a different hand in none of 405, the two combined 29 of 30
+  and none of 405. A drawn silhouette is clean; a real hand's outline against a
+  real background is not, so the hand shape in particular is likely to do worse
+  on a camera than this. Whether a real webcam, real light, real skin tones and a
+  moving hand behave like that is unmeasured. Like the face finder (KI-053) it
+  will miss skin much darker or lighter than its colour range, coloured light and
+  skin-toned backgrounds. The Live View overlay, rows, enrolment and worker
+  thread were exercised against a stand-in for Tk and never on a display.
+- **Tried / Ruled out:** A trained detector: it needs model files and real
+  training data, and this tree carries neither. Raising `MIN_FINGERS` to four
+  would drop the thumb-and-three-fingers hands the finder reads now. Making the
+  gaps between the fingers in the silhouette end on one row, as on a flat scan:
+  it lowered the same hand's hand-shape score (matched 23 of 30, against 30 of
+  30 without it), so the reader was made tolerant of gaps that end a row or two
+  apart instead (`GAP_TOLERANCE`).
+- **Next step:** On a machine with a display and a camera, hold a hand at a
+  range of turns and distances with consent, note every miss, false box and
+  wrong name, and set the skin range, ring sizes and thresholds from those; add
+  a hand mode to the connection trials and the spoof trials.
+
+## KI-061: A palm print is cut from whichever side of the hand faces the camera
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.56.0; Live View hand enrolment and identification.
+- **Component:** `biometrics/engine/hand_finder.py` (`palm_crop`)
+- **Steps to Reproduce:**
+  1. Show the back of a hand to the camera with the fingers spread.
+- **Expected behavior:** No palm print is read, or the reading is marked as the
+  back of the hand.
+- **Actual behavior:** The hand is found and its palm print is cut and read like
+  any other. Nothing tells the palm from the back of the hand. If that is the
+  first palm print enrolled for a profile, later palm prints are compared with
+  the back of a hand. The hand shape is the same from either side (mirrored), so
+  it does not tell them apart either.
+- **Tried / Ruled out:** Telling by colour (palm skin is lighter than the back
+  of the hand on many people but not all) and by whether the thumb is on the left
+  or right (it flips with left versus right hand, not palm versus back): neither
+  is reliable alone.
+- **Next step:** Ask for the palm (a prompt the first time a hand is enrolled
+  and a confirmation before the first palm print is saved), and add a palm-side
+  check measured on real hands.
+
+## KI-062: Palm prints read from the camera were compared only with each other
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.56.0; a profile with a palm print enrolled from a
+  file or scanner and the same palm read by Live View.
+- **Component:** `biometrics/engine/hand_finder.py` (`palm_crop`),
+  `biometrics/features/palmprint_features.py`
+- **Steps to Reproduce:**
+  1. Enrol a palm print from a scanner picture, then show the same palm to
+     Live View.
+- **Expected behavior:** The camera's palm print matches the scanner's.
+- **Actual behavior:** Not shown to. On drawn palms the camera crops matched
+  other camera crops of the same hand in 29 of 30 comparisons (KI-060), but
+  scored only 0.15 to 0.30 against the palm image they were drawn from, under
+  the 0.42 threshold, and in 2 of 6 cases scored higher against the mirror image
+  of that palm than against the palm itself. The crop covers
+  the central 1.3 palm radii, turned upright and not mirrored, but how that
+  lines up with a scanner's framing, and whether it is mirrored the same way, is
+  unverified, so a palm enrolled one way and read the other may not match.
+- **Tried / Ruled out:** A test asserting the crop scores higher against the
+  source palm than against its mirror: it passed for four crops and failed for
+  two, so it was not kept. Because the crop comes out the same way every time,
+  camera palms still match camera palms.
+- **Next step:** Enrol and read the same real palm by scanner and by camera with
+  consent, and fix the crop's size, offset and handedness from those.
 
 ---
 

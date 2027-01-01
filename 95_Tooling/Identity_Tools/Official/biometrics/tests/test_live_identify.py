@@ -61,7 +61,7 @@ class LiveIdentifyTests(unittest.TestCase):
     def run_with(self, scores, records, threshold=0.6, attack=()):
         seen = []
 
-        def fake(rec, modality, probe, key, reject_replays=False):
+        def fake(rec, modality, probe, key, reject_replays=False, near_copies=True):
             seen.append(probe)
             self.assertTrue(os.path.exists(probe) and reject_replays and modality == "face")
             who = rec["identity_id"]
@@ -84,7 +84,7 @@ class LiveIdentifyTests(unittest.TestCase):
         jason = {"identity_id": "jason", "label": "Jason", "templates": {"face": {}, "periocular": {}, "ear": {}}}
         calls = []
 
-        def fake(rec, modality, probe, key, reject_replays=False):
+        def fake(rec, modality, probe, key, reject_replays=False, near_copies=True):
             calls.append(modality)
             score = {"face": 0.95, "periocular": 0.81, "ear": 0.7}[modality]
             return {"score": score, "threshold": 0.6, "matched": True}
@@ -109,7 +109,7 @@ class LiveIdentifyTests(unittest.TestCase):
     def test_a_region_the_reader_cannot_use_says_no_reading(self):
         jason = {"identity_id": "jason", "label": "Jason", "templates": {"face": {}, "iris": {}}}
 
-        def fake(rec, modality, probe, key, reject_replays=False):
+        def fake(rec, modality, probe, key, reject_replays=False, near_copies=True):
             if modality == "iris":
                 raise ValueError("no pupil found")
             return {"score": 0.9, "threshold": 0.6, "matched": True}
@@ -209,6 +209,14 @@ class LiveIdentifyTests(unittest.TestCase):
             result = li.identify(frame(), [record("ana")], b"k" * 32)
         self.assertEqual(result["decision"], "match")
         self.assertNotIn("presentation_attack", result["best"])
+
+    def test_live_identification_refuses_only_exact_copies_as_replays(self):
+        # a camera's next frame of a still subject is close to the last, not identical (1.56.0)
+        with mock.patch.object(li.verification, "verify_modality",
+                               return_value={"score": 0.95, "threshold": 0.6, "matched": True}) as verify:
+            li.identify(frame(), [record("ana")], b"k" * 32)
+        self.assertTrue(verify.call_args.kwargs["reject_replays"])
+        self.assertIs(verify.call_args.kwargs["near_copies"], False)
 
     def test_no_probe_left_behind_on_error(self):
         before = set(glob.glob(os.path.join(tempfile.gettempdir(), "brisart-live-*")))

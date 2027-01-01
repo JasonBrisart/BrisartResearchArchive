@@ -42,6 +42,12 @@ Public interface:
   in the middle and, where the frame is wide enough, one either side.
 - has_face(w, h, pixels) -> bool: whether a crop shows enough facial
   structure to be worth identifying (the face extractor accepts it).
+- identify_hands(frame, hands, records, master_key, parts=None, faces=None,
+  people=None) -> one result per hand seen: its hand shape and palm print
+  (from hand_finder's crops) identified against the profiles that have them,
+  combined by fusion.fuse, with ``owner``, ``owner_label`` and ``by`` ("print":
+  the hand itself matched; "position": it did not, but it is near a face that
+  matched). HAND_REGIONS, HAND_AMBIGUITY.
 - identify_people(frame, records, master_key, people=MAX_PEOPLE,
   regions=False, boxes=None) -- boxes from face_finder follow the faces;
   {"people": [...], "empty": [box, ...]}: one identify()-style result per
@@ -200,7 +206,7 @@ def eye_region_boxes(eyes, width: int, height: int) -> list:
 # nose and mouth can be told apart at a glance (the face box keeps the
 # profile's own colour).
 PART_COLOURS = {"periocular": "#a3e635", "iris": "#facc15", "ear": "#fb923c",
-                "nose": "#22d3ee", "mouth": "#e879f9"}
+                "nose": "#22d3ee", "mouth": "#e879f9", "palmprint": "#f87171", "hand_geometry": "#60a5fa"}
 
 _READERS = {"periocular": "periocular_features", "iris": "iris_features", "ear": "ear_features"}
 
@@ -314,6 +320,97 @@ def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, m
     return out
 
 
+HAND_REGIONS = {"hand_geometry": "hand shape", "palmprint": "palm print"}
+HAND_AMBIGUITY = 0.1          # two profiles whose combined hand evidence is this close are "ambiguous"
+
+
+def identify_hands(frame: dict, hands: list, records: list, master_key: bytes, parts=None, faces=None,
+                   people=None) -> list:
+    """Identify each hand of ``hands`` = [(hand number, hand)] from hand_finder, against the profiles that
+    have its readers enrolled, and say whose hand it is.
+
+    Each hand is read as a hand shape and a palm print (whichever of them ``parts`` allows and the hand can
+    supply); every reading goes through verification.verify_modality like a face's. The readings for one
+    profile are combined by fusion.fuse (standard clearance), so a hand matches a profile only when the
+    combined evidence does. A hand is never checked for replays: a hand held still gives the same
+    silhouette frame after frame.
+
+    Returns one dict per hand that was seen this time (a held hand is skipped): ``{"hand", "box", "slot",
+    "regions", "decision", "best", "owner", "owner_label", "by", "conflict", "reasons"}``. ``decision`` is
+    "match", "ambiguous", "no_match", "not_enrolled" (nobody has a hand reader enrolled) or "no_reading".
+    ``owner`` is the profile id the hand is taken to be, and ``by`` how: "print" (the hand's own
+    readings matched it) or "position" (the hand is near a face that matched that profile and the
+    hand itself matched nobody); ``conflict`` is True when the hand matched one profile and the face
+    it is near another, in which case the hand's own match stands. ``slot`` is the face the hand is
+    near (hand_finder.associate). ``people`` maps a face slot to its identification result.
+    """
+    from biometrics.engine import fusion, hand_finder
+    seen = [(number, hand) for number, hand in hands if not hand.get("held")]
+    near = hand_finder.associate(seen, faces or [])
+    out = []
+    for number, hand in seen:
+        crops, notes = hand_finder.hand_crops(frame, hand)
+        regions, candidates = [], {}
+        for modality, name in HAND_REGIONS.items():
+            if parts is not None and modality not in parts:
+                continue
+            base = {"region": name, "modality": modality, "box": hand["box"], "results": [], "best": None,
+                    "skipped": []}
+            if modality not in crops:
+                regions.append(dict(base, decision="no_reading", reason=notes.get(modality, "")))
+                continue
+            enrolled = [r for r in records if has_modality(r, modality)]
+            if not enrolled:
+                regions.append(dict(base, decision="not_enrolled"))
+                continue
+            w, h, pixels = crops[modality]
+            result = _identify_crop(hand["box"], w, h, pixels, enrolled, master_key, modality, replays="none")
+            if not result["results"]:
+                result["decision"] = "no_reading"
+            result.update(region=name, modality=modality)
+            regions.append(result)
+            for found in result["results"]:
+                entry = candidates.setdefault(found["identity_id"], {"label": found["label"], "readings": []})
+                entry["readings"].append({"modality": modality, "score": found["score"],
+                                          "threshold": found["threshold"]})
+        ranked = []
+        for identity_id, entry in candidates.items():
+            try:
+                combined = fusion.fuse(entry["readings"])
+            except fusion.FusionError:
+                continue
+            ranked.append({"identity_id": identity_id, "label": entry["label"], "score": combined["score"],
+                           "matched": combined["matched"],
+                           "percent": percent(max(r["score"] for r in entry["readings"])),
+                           "threshold": combined["threshold"], "regions": {}})
+        ranked.sort(key=lambda item: item["score"], reverse=True)
+        passing = [item for item in ranked if item["matched"]]
+        if not ranked:
+            decision = "not_enrolled" if any(r["decision"] == "not_enrolled" for r in regions) else "no_reading"
+        elif not passing:
+            decision = "no_match"
+        elif len(passing) > 1 and passing[0]["score"] - passing[1]["score"] < HAND_AMBIGUITY:
+            decision = "ambiguous"
+        else:
+            decision = "match"
+        slot = near.get(number)
+        face = (people or {}).get(slot) or {}
+        face_owner = (face.get("best") or {}).get("identity_id") if face.get("decision") == "match" else None
+        owner, by, conflict = None, None, False
+        if decision == "match":
+            owner, by = passing[0]["identity_id"], "print"
+            conflict = face_owner is not None and face_owner != owner
+        elif decision in ("no_match", "not_enrolled", "no_reading") and face_owner:
+            owner, by = face_owner, "position"
+        owner_label = next((r.get("label", r["identity_id"]) for r in records if r.get("identity_id") == owner), None)
+        if owner_label is None and owner is not None and owner == face_owner:
+            owner_label = (face.get("best") or {}).get("label")
+        out.append({"hand": number, "box": hand["box"], "slot": slot, "regions": regions, "decision": decision,
+                    "best": ranked[0] if ranked else None, "results": ranked, "owner": owner, "by": by,
+                    "owner_label": owner_label, "conflict": conflict, "reasons": notes, "_crops": crops})
+    return out
+
+
 def has_face(w: int, h: int, pixels: bytes) -> bool:
     from biometrics.features import face_features
     try:
@@ -360,7 +457,7 @@ def identify_people(frame: dict, records: list, master_key: bytes, people: int =
     return {"people": found, "empty": empty}
 
 
-def _identify_crop(box, w, h, pixels, records, master_key, modality="face") -> dict:
+def _identify_crop(box, w, h, pixels, records, master_key, modality="face", replays="exact") -> dict:
     folder = tempfile.mkdtemp(prefix="brisart-live-")
     results, skipped = [], []
     try:
@@ -373,7 +470,11 @@ def _identify_crop(box, w, h, pixels, records, master_key, modality="face") -> d
                 skipped.append({"identity_id": who, "reason": f"no {modality} enrolled"})
                 continue
             try:
-                outcome = verification.verify_modality(record, modality, probe, master_key, reject_replays=True)
+                # A camera's next frame of a still subject is close to the last: only a frame whose features
+                # are exactly a stored capture's is a replay here (near_copies=False), and hands, whose
+                # silhouette can repeat exactly from one frame to the next, are not checked at all.
+                outcome = verification.verify_modality(record, modality, probe, master_key,
+                                                       reject_replays=replays != "none", near_copies=False)
             except (verification.VerificationError, ValueError) as exc:
                 skipped.append({"identity_id": who, "reason": str(exc)})
                 continue

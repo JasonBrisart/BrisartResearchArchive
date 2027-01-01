@@ -108,7 +108,7 @@ def enroll_identity(identity_id, label, key, sources, **checks):
             "templates": {m: [modalities.extract_from_path(m, p) for p in paths] for m, paths in sources.items()}}
 
 
-def verify(record, modality, probe, key, reject_replays=False):
+def verify(record, modality, probe, key, reject_replays=False, near_copies=True):
     vector = modalities.extract_from_path(modality, probe)
     score = max(modalities.compare(modality, v, vector) for v in record["templates"][modality])
     threshold = modalities.default_threshold(modality)

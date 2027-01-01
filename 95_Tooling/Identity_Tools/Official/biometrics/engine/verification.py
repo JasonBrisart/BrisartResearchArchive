@@ -21,8 +21,9 @@ Public interface:
   identity over its limit is refused, and above standard clearance (or with
   reject_replays) a probe file presented before is refused without being
   compared. The one entry point the command line and the desktop use.
-- is_replay(modality, stored_vectors, probe_vector, scores) -- Whether a
-  probe is a stored capture or a copy altered too little to be a new one.
+- is_replay(modality, stored_vectors, probe_vector, scores, near_copies=True)
+  -- Whether a probe is a stored capture or (with near_copies) a copy altered
+  too little to be a new one.
 - REPLAY_SCORE, REPLAY_EXEMPT, NEAR_COPY_EXEMPT -- The score at or above which
   a probe counts as a replay, the modalities exempt from the check, and the
   modalities checked for an exact copy only.
@@ -113,6 +114,12 @@ Tunable defaults are exposed as keyword arguments:
 - verify_identity(clearance="standard") -- fusion.CLEARANCE_LEVELS name;
   any other level makes the combined decision decide.
 - verify_modality / verify_identity(skip_attack_check=False)
+- verify_modality(near_copies=True) -- with reject_replays, False refuses only a
+  probe whose features equal a stored capture's (the 1.53.1 rule). Live View
+  passes False: consecutive frames of a still subject differ by sensor noise
+  only, and one periocular frame of a still subject scored 0.9977 against
+  the last, 0.0003 under REPLAY_SCORE (1.54.0 made near copies a replay and
+  Live View did not opt out until 1.56.0).
 - verify_modality / verify_identity(reject_replays=False) -- refuse a probe
   whose features equal a stored capture's, or score REPLAY_SCORE (0.998) or
   more against it (``"replayed": True``, score 0). Always on above the
@@ -276,13 +283,16 @@ def _same_vector(a: list, b: list) -> bool:
         return False
 
 
-def is_replay(modality: str, stored_vectors: list, probe_vector: list, scores: list) -> bool:
-    """Whether the probe is a stored capture, or a copy of one altered too little to be a new capture."""
+def is_replay(modality: str, stored_vectors: list, probe_vector: list, scores: list,
+              near_copies: bool = True) -> bool:
+    """Whether the probe is a stored capture, or (with near_copies) a copy of one altered too little
+    to be a new capture. A live camera sees the same still scene again and again and its frames
+    differ only by sensor noise, so Live View asks for exact copies only (near_copies=False)."""
     if modality in REPLAY_EXEMPT:
         return False
     if any(_same_vector(vector, probe_vector) for vector in stored_vectors):
         return True
-    return modality not in NEAR_COPY_EXEMPT and max(scores) >= REPLAY_SCORE
+    return near_copies and modality not in NEAR_COPY_EXEMPT and max(scores) >= REPLAY_SCORE
 
 
 def _valid_scores(modality: str, identity_id: str, scores: list) -> None:
@@ -303,6 +313,7 @@ def verify_modality(
     allow_static: bool = False,
     skip_attack_check: bool = False,
     reject_replays: bool = False,
+    near_copies: bool = True,
 ) -> dict:
     """Verify a probe file against a record's stored template for ``modality``.
 
@@ -409,7 +420,7 @@ def verify_modality(
             f"probably created by an earlier version, so enrol {modality} again."
         ) from exc
     _valid_scores(modality, record["identity_id"], scores)
-    if reject_replays and is_replay(modality, stored_vectors, probe_vector, scores):
+    if reject_replays and is_replay(modality, stored_vectors, probe_vector, scores, near_copies):
         # Two real captures never extract to the same numbers or score this
         # high against each other; a probe that does is the enrolment file
         # (or a copy of it, even one altered slightly) presented again.

@@ -39,10 +39,10 @@ which are identified, drawn and enrolled. The catalogue filter bar
 what this camera reads, only what needs its own device, established or
 experimental readers, or one kind of file; one body Area; Sort by body
 area, name, file kind or established first; Search -- and "Tick shown" /
-"Untick shown" act on what is shown. Face, Brows & eyelids, Iris & pupil
-and Ears (CAMERA_PARTS) are read from the camera picture; the rest are read
-from their own devices or files on the Biometrics tab and stay ticked for
-them. Rows carry plain names; "Show: Experimental readers" lists the
+"Untick shown" act on what is shown. Face, Brows & eyelids, Iris & pupil,
+Ears, Hand shape and Palm print (CAMERA_PARTS) are read from the camera
+picture; the rest are read from their own devices or files on the Biometrics
+tab and stay ticked for them. Rows carry plain names; "Show: Experimental readers" lists the
 experimental ones.
 
 The overlay is thin lines, only where something was found this frame
@@ -62,6 +62,31 @@ being built, how many of its 5 captures each part holds (CAPTURE_NOTE). The pict
 dragged. Controls -- Scan for, and the Camera picture resolution and frame
 rate (remembered, applied by reopening the camera) -- are on the right.
 
+Hands. While Hand shape or Palm print is ticked, Live View also finds the
+hands in the picture (biometrics.engine.hand_finder: skin colour round a
+palm with at least three separate fingers on one side; the faces followed
+are left out), numbers them "hand 1", "hand 2" and follows them. A hand is
+drawn as a thin ring on the palm and a line to each fingertip with a name
+tag, and read two ways -- its silhouette by the hand-shape reader and the
+centre of its palm by the palm-print reader -- against the profiles that
+have them enrolled (live_identify.identify_hands). The two readings for a
+profile are combined by fusion; the hand is "<name>'s hand 72%" when they
+match a profile, red when they match nobody, amber when two profiles are about
+equally close. A hand that matched nobody but is beside (and clearly nearer
+to than any other face) a face that matched a profile is taken to be that
+profile's and says "(by position)", with no percentage, because nothing about
+the hand itself said so. Show an open hand, palm to the camera, fingers
+spread and thumb out, within about half a metre; a hand that cannot be read
+says why on its tag ("come closer", "spread the hand open").
+
+Hands are enrolled with the same rules as faces but never start a profile: a
+hand joins a profile that already exists, because its own readings matched it
+(every reading is added, as for a face) or because it is beside that profile's
+face and the profile does not have that reading yet (a first capture only, so a
+second person's hand near the same face is never mixed into a template that
+has one). A hand that matched one profile beside another's face is flagged and
+nothing is saved from it. Nothing of a hand is saved without an open vault.
+
 Right-hand side, top to bottom: controls; the decision line; "Profiles in
 view" (one row per face followed: profile, likelihood, result, in that
 person's box colour); "Picking up" (each face and face part -- eyes, irises,
@@ -72,6 +97,11 @@ profile name and percentage on top of the rectangle.
 Public interface:
 - colour_ppm(frame, max_width) -> colour preview for RGB/BGR(A) frames, or
   None; region_caption(region) -> a region box's label.
+- hand_style(number, result, locked, held=False) -> (colour, caption) for a
+  followed hand; hand_caption(region) -> one hand reading's label;
+  hand_people_rows(hands, results, locked), hand_parts_rows(hands, results,
+  locked) -> the hand rows of the two right-hand tables; hand_face_pairs(hands,
+  results) -> [(hand number, face number)]. HAND_PARTS, HAND_SECONDS.
 - class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source,
   main_store=None, vault_unlocked=None) -- main_store is where enrolled
   identities are saved back when strengthened; vault_unlocked() says
@@ -98,6 +128,8 @@ Public interface:
 Communication / relationships
 -----------------------------
 Depends on (project modules):
+- biometrics.engine.hand_finder (find_hands, HandTracker) and
+  live_identify.identify_hands (hands)
 - hardware.connectors.loader, contracts (reading frames)
 - biometrics.engine.live_identify (boxes, identification)
 - biometrics.engine.catalogue and gui.widgets.catalogue_filter ("Scan for")
@@ -122,6 +154,12 @@ Settings / parameters
   tables are refreshed at most this often. GRAY_SLOT -- the one middle box tried on
   cameras that send no colour; nothing is drawn there until a face is
   identified in it.
+- HAND_SECONDS = 0.3 -- a hand search (70 to 100 ms of pure Python on a 640 x 360
+  to 1920 x 1080 frame) is started
+  on a worker thread at most this often and only while a hand part is ticked;
+  its answer is taken up on the next frame (_follow_hands). HAND_GREY -- a hand
+  followed but not yet read. CAMERA_PARTS = face, brows & eyelids, iris, ears
+  and HAND_PARTS (hand shape, palm print).
 - MERGE_MARGIN = 0.15 -- a closest profile scoring this far under its
   threshold is taken as the same person (another view of them).
 - FACE_TALL = 1.3 -- a face box with no eyes found is cut to at most this
@@ -153,6 +191,15 @@ Settings / parameters
 
 Edge cases
 ----------
+- A hand is followed by hand_finder.HandTracker (numbers kept while it moves,
+  held for up to KEEP_SEARCHES searches when missed, drawn grey "out of view");
+  only hands seen in the latest search are read or enrolled. With no hand part
+  ticked no search runs and no hand is drawn. A camera with no colour finds no
+  hands. A hand problem (a reader error) is said once in the activity list and
+  the faces are still shown.
+- The hand searches and the identification share one frame dictionary; the
+  pictures made from it (gray, full colour) are cached on it, so a second
+  thread that needs one waits for nothing and at worst makes it twice.
 - Frames are read on one background thread and identification runs on
   another, so the window never waits for the camera or the matcher; only
   the newest frame is kept.
@@ -172,6 +219,25 @@ Edge cases
 
 Known limitations
 -----------------
+- The hand finder, the hand overlay, the hand rows and the hand enrolment here
+  have been run against drawn hands and a stand-in for Tk, never on a display
+  with a camera and a real hand (KI-060). The pure parts (hand_style, the rows,
+  live_identify.identify_hands, hand_finder) are tested.
+- A hand's palm print is cut from whichever side faces the camera: Live View
+  cannot tell a palm from the back of a hand (KI-061), so the first palm print
+  enrolled for a profile may be a back of hand if that is what was shown.
+- The figures for hand shape and palm print (same hand above the threshold in
+  30 of 30 and 29 of 30 comparisons of ten drawn hands; a different hand in 0
+  of 405 and 3 of 405) are for clean drawn silhouettes and palms. A real hand's
+  outline against a real background is less clean, so they say little about a
+  camera (KI-060).
+- Hand searches run on a worker thread but share the interpreter with the
+  window; on a slow computer the preview rate falls while a hand is in view.
+- Cutting out a hand's pictures reads every pixel of the frame in pure Python:
+  about 0.4 s per hand at 1280 x 720 and 0.8 s at 1920 x 1080, on the
+  identification thread, so an identification with several hands in view takes
+  correspondingly longer than one with faces alone (measured on one core of the
+  development machine; the preview itself is not held up).
 - Faces are found by skin colour (face_finder, KI-053); gray and infrared
   cameras are checked in the middle of the picture only.
 - Face parts are placed from the eyes (KI-051); with no eyes found, no
@@ -214,7 +280,10 @@ TABLE_SECONDS = 0.5
 GROW_SECONDS = 3           # a followed face adds a capture to its profile at most this often
 PHOTOS_PER_PART = 40       # sealed pictures kept per profile per part; the oldest is replaced
 MERGE_MARGIN = 0.15        # a closest profile this far under its threshold is taken as the same person
-CAMERA_PARTS = ("face", "periocular", "iris", "ear")   # read from the live picture today
+HAND_PARTS = ("hand_geometry", "palmprint")            # read from a hand the camera sees (hand_finder)
+CAMERA_PARTS = ("face", "periocular", "iris", "ear") + HAND_PARTS   # read from the live picture today
+HAND_SECONDS = 0.3         # hands are searched for at most this often, on a worker thread
+HAND_GREY = "#607d8b"      # a hand followed but not yet read
 CAPTURE_NOTE = ("A part joins a profile from its first readable picture. Each part's template holds up to "
                 "5 captures: the first stays as the anchor and the newest 4 rotate in, so new angles and light "
                 "keep it current. Matching is steadiest once a part has all 5.")
@@ -367,6 +436,90 @@ def parts_rows(tracked: list, results: dict, width: int, height: int, locked: bo
     return rows
 
 
+def hand_style(number: int, result, locked, held: bool = False) -> tuple:
+    """(colour, caption) for one followed hand. A hand that matched a profile by its own readings is
+    drawn in that profile's colour with "<name>'s hand <percent>%"; one taken to be a profile's because it
+    is beside that profile's face says "(by position)"; a hand nobody matches is red, too close to call
+    amber, and a hand not yet read grey with what it is waiting for or why it cannot be read."""
+    if held:
+        return HAND_GREY, f"hand {number} -- out of view"
+    if result is None:
+        return HAND_GREY, (f"hand {number} -- found, {blocked_text(locked)}" if locked
+                           else f"hand {number} -- identifying...")
+    best, owner, decision = result.get("best") or {}, result.get("owner"), result["decision"]
+    if decision == "match" and owner:
+        name = best.get("label", owner)
+        flag = " -- face says someone else" if result.get("conflict") else ""
+        return colour_for(owner), f"{name}'s hand {best.get('percent', 0)}%{flag}"
+    if owner and result.get("by") == "position":
+        label = next((r["label"] for r in result.get("results", []) if r["identity_id"] == owner), None)
+        return colour_for(owner), f"{label or result.get('owner_label') or owner}'s hand (by position)"
+    if decision == "ambiguous":
+        return UNSURE, f"hand {number} -- not sure"
+    if decision == "no_match":
+        return UNKNOWN, f"hand {number} -- unknown (closest {best.get('label', '?')} {best.get('percent', 0)}%)"
+    if decision == "not_enrolled":
+        return HAND_GREY, f"hand {number} -- read, no hand enrolled yet"
+    reasons = [v for v in (result.get("reasons") or {}).values() if v]
+    return HAND_GREY, f"hand {number} -- " + (reasons[0] if reasons else "no reading")
+
+
+def hand_caption(region: dict) -> str:
+    """One hand reading as "palm print: Ana 72%" (or why not), like region_caption for a face part."""
+    best = region.get("best") or {}
+    if region["decision"] == "not_enrolled":
+        return f"{region['region']}: none enrolled"
+    if region["decision"] == "no_reading":
+        return f"{region['region']}: {region.get('reason') or 'no reading'}"
+    if region["decision"] == "match":
+        return f"{region['region']}: {best['label']} {best['percent']}%"
+    return f"{region['region']}: unknown {best.get('percent', 0)}%"
+
+
+def hand_people_rows(hands: list, results: dict, locked) -> list:
+    """(hand, profile, likelihood, result, colour) rows for the "Profiles in view" table, one per hand
+    followed, after the faces' rows."""
+    rows = []
+    for number, hand in hands:
+        result = results.get(number)
+        colour, _caption = hand_style(number, result, locked, hand.get("held", False))
+        if result is None or hand.get("held"):
+            rows.append((f"hand {number}", "-", "-", "out of view" if hand.get("held") else
+                         (blocked_text(locked) if locked else "identifying..."), colour))
+            continue
+        best = result.get("best") or {}
+        if result.get("owner"):
+            label = next((r["label"] for r in result.get("results", []) if r["identity_id"] == result["owner"]),
+                         result["owner"])
+            note = "by print" if result.get("by") == "print" else "by position"
+            rows.append((f"hand {number}", label, f"{best['percent']}%" if best and result.get("by") == "print" else "-",
+                         f"{result['decision'].replace('_', ' ')}, {note}", colour))
+        else:
+            rows.append((f"hand {number}", f"unknown (closest {best['label']})" if best else "unknown",
+                         f"{best['percent']}%" if best else "-", result["decision"].replace("_", " "), colour))
+    return rows
+
+
+def hand_parts_rows(hands: list, results: dict, locked) -> list:
+    """(hand, part, modality, what it found) rows for the "Picking up" table: the hand and each reading
+    of it (hand shape, palm print)."""
+    rows = []
+    for number, hand in hands:
+        result = results.get(number)
+        _colour, caption = hand_style(number, result, locked, hand.get("held", False))
+        rows.append((f"hand {number}", "hand", "hand", caption.split(" -- ", 1)[-1] if " -- " in caption else caption))
+        for region in (result or {}).get("regions", []):
+            rows.append((f"hand {number}", region["region"], region["modality"], hand_caption(region).split(": ", 1)[1]))
+    return rows
+
+
+def hand_face_pairs(hands: list, results: dict) -> list:
+    """[(hand number, face number)] for hands read as near a face: what the right-hand tables and the
+    activity line can say about whose hand it is."""
+    return [(number, results[number]["slot"]) for number, _hand in hands
+            if results.get(number) and results[number].get("slot") is not None]
+
+
 class FrameReader:
     """Reads checked frames from a camera source on a background thread and
     keeps only the newest: .latest is (frame, time) or None, .error the
@@ -443,6 +596,10 @@ class LiveViewWindow(tk.Toplevel):
         from biometrics.engine.face_finder import Tracker
         self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
         self._results = {}                    # person number -> their latest identification, kept while followed
+        from biometrics.engine import hand_finder
+        self._hand_tracker, self._hands = hand_finder.HandTracker(), []     # [(hand number, hand)] followed
+        self._hand_results = {}               # hand number -> its latest identification, kept while followed
+        self._hands_found, self._hands_busy, self._hands_at = None, False, 0.0
         self._locked = None                   # why identification cannot run (keyring locked), or None
         self._table_at = 0.0
         self._build()
@@ -513,12 +670,15 @@ class LiveViewWindow(tk.Toplevel):
         self._table_at = time.monotonic()
         locked = self._locked or False
         self.table.delete(*self.table.get_children())
-        for person, profile, match, result, colour in people_rows(self._tracked, self._results, locked):
+        every = people_rows(self._tracked, self._results, locked) + hand_people_rows(
+            self._hands, self._hand_results, locked)
+        for person, profile, match, result, colour in every:
             self.table.tag_configure(f"c{colour}", foreground=colour)
             self.table.insert("", "end", values=(person, profile, match, result), tags=(f"c{colour}",))
         self.parts.delete(*self.parts.get_children())
         groups = {}                                          # one package per person, parts inside it
-        for row in parts_rows(self._tracked, self._results, frame["width"], frame["height"], locked):
+        for row in (parts_rows(self._tracked, self._results, frame["width"], frame["height"], locked)
+                    + hand_parts_rows(self._hands, self._hand_results, locked)):
             if row[0] not in groups:
                 groups[row[0]] = self.parts.insert("", "end", values=(row[0], "all parts", "", ""), open=True)
             self.parts.insert(groups[row[0]], "end", values=("",) + tuple(row[1:]))
@@ -665,7 +825,7 @@ class LiveViewWindow(tk.Toplevel):
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, boxes, parts, can_save=False):
+    def _identify(self, frame, boxes, parts, can_save=False, hands=()):
         """Identify every followed face, then -- while a vault is open --
         enrol it automatically. A face that matches a profile, or whose
         closest profile is within MERGE_MARGIN of a match, or that is still
@@ -685,9 +845,89 @@ class LiveViewWindow(tk.Toplevel):
                         owners.pop(slot)                     # left the picture: the tie ends
                 for person in result["people"]:
                     result["made"] += self._enrol(frame, person, records, key, store, parts)
+            result["hands"] = self._identify_hands(frame, boxes, parts, hands, records, key, store, result, can_save)
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
+
+    def _identify_hands(self, frame, boxes, parts, hands, records, key, store, result, can_save) -> list:
+        """Identify every hand followed and, while a vault is open, add what was read of each hand to the
+        profile it belongs to. A hand never starts a profile: it joins one that already exists, because
+        its own readings matched it or because it is beside that profile's face (_enrol_hands). A problem
+        with hands is said in the activity list and does not stop the faces being shown."""
+        if not hands or not any(m in parts for m in HAND_PARTS):
+            return []
+        try:
+            people = {p["slot"]: p for p in result["people"]}
+            found = live_identify.identify_hands(frame, hands, records, key, parts, faces=boxes, people=people)
+            if can_save:
+                result["made"] += self._enrol_hands(found, records, key, store, parts)
+            return found
+        except Exception as exc:                            # noqa: BLE001 - hands must not stop the faces
+            result.setdefault("hand_errors", []).append(f"hands: {exc}")
+            return []
+
+    def _enrol_hands(self, entries, records, key, store, parts) -> list:
+        """Each hand read this time is added to its owner's profile (never a new one): every reading when
+        the hand matched the owner by its print; when it is only beside the owner's face, just the readings
+        the owner's profile does not have yet (a first capture, never a second hand mixed into a template
+        that already has one). At most every GROW_SECONDS per profile."""
+        from biometrics.engine import attachments, enrollment
+        import os
+        import shutil
+        import tempfile
+        from biometrics.codecs import pgm
+        lines = []
+        for entry in entries:
+            who = entry.get("owner")
+            record = next((r for r in records if r["identity_id"] == who), None)
+            if record is None or entry.get("conflict") or entry.get("decision") == "ambiguous":
+                continue
+            if time.monotonic() - self._strengthened.get((who, "hand"), -1e9) < GROW_SECONDS:
+                continue
+            wanted = [m for m in entry.get("_crops", {}) if m in parts
+                      and (entry["decision"] == "match" or not live_identify.has_modality(record, m))]
+            if not wanted:
+                continue
+            self._strengthened[(who, "hand")] = time.monotonic()
+            label, folder, improved, photos = record.get("label", who), tempfile.mkdtemp(prefix="brisart-hand-"), [], 0
+            try:
+                os.chmod(folder, 0o700)
+                for modality in wanted:
+                    w, h, pixels = entry["_crops"][modality]
+                    path = os.path.join(folder, f"{modality}.pgm")
+                    pgm.write_pgm(path, w, h, pixels)
+                    try:
+                        with open(path, "rb") as handle:
+                            record = self._keep_photo(record, modality, handle.read(), key, attachments)
+                        photos += 1
+                        self._photo_times.append(time.monotonic())
+                        if not live_identify.has_modality(record, modality):
+                            record = enrollment.enroll_modality(record, modality, [path], key, allow_low_quality=True)
+                            improved.append(f"{modality} enrolled")
+                        else:
+                            record, count, _refused = enrollment.add_captures(
+                                record, modality, [path], key, allow_low_quality=True, margin=0.0)
+                            if count:
+                                improved.append(modality)
+                    except (enrollment.EnrollmentError, ValueError, OSError):
+                        continue
+            finally:
+                shutil.rmtree(folder, ignore_errors=True)
+            if photos:
+                counts = self._counts.get(who, (label, {}))[1]
+                for modality in wanted:
+                    try:
+                        counts[modality] = enrollment.capture_count(record, modality, key)
+                    except Exception:                       # noqa: BLE001 - the count is informational
+                        pass
+                self._counts[who] = (label, counts)
+                self._store_for(who, store).save(record)
+                records[:] = [record if r["identity_id"] == who else r for r in records]
+                how = "its print" if entry["decision"] == "match" else "its place beside the face"
+                lines.append(f"{label}'s hand (by {how}): {photos} picture(s) saved"
+                             + (f"; improved {', '.join(improved)}" if improved else ""))
+        return lines
 
     def _enrol(self, frame, person, records, key, store, parts) -> list:
         from biometrics.engine import auto_profiles, enrollment
@@ -859,6 +1099,8 @@ class LiveViewWindow(tk.Toplevel):
         self.canvas.create_image(0, 0, image=self._photo, anchor="nw")
         tracked = self._follow(frame)
         locked = self._locked or False
+        for number, hand in self._hands:
+            self._draw_hand(number, hand, self._hand_results.get(number), locked)
         for track_id, box in tracked:
             left, top, right, bottom = (v / self._scale for v in box)
             person = self._results.get(track_id)
@@ -933,6 +1175,57 @@ class LiveViewWindow(tk.Toplevel):
                 self.canvas.create_text(r_left / scale, r_top / scale - 1, text=label, fill=shade, anchor="sw",
                                         font=("TkDefaultFont", 7))
 
+    def _draw_hand(self, number, hand, result, locked):
+        """A thin ring on the palm, a line to each finger and thumb tip, and a name tag: in the colour of
+        the profile the hand is taken to be, red when it matched nobody, grey when not yet read. Each
+        reading (hand shape, palm print) that was made has its own short caption under the tag."""
+        scale = self._scale
+        colour, caption = hand_style(number, result, locked, hand.get("held", False))
+        cx, cy = hand["centre"]
+        radius = hand["radius"]
+        self._line(live_identify.oval_points((cx - radius, cy - radius, cx + radius, cy + radius), 0, 1, 40), colour)
+        for tip_x, tip_y in hand.get("tips", []):
+            self._line([cx, cy, tip_x, tip_y], colour)
+        left, top = hand["box"][0], hand["box"][1]
+        tag_x, tag_y = left / scale, top / scale
+        self.canvas.create_rectangle(tag_x, tag_y - 15, tag_x + 6 + 6 * len(caption), tag_y - 1, fill=colour, outline="")
+        self.canvas.create_text(tag_x + 3, tag_y - 2, text=caption, fill="white", anchor="sw",
+                                font=("TkDefaultFont", 8, "bold"))
+        for index, region in enumerate((result or {}).get("regions", [])):
+            shade = live_identify.PART_COLOURS.get(region["modality"], colour)
+            self.canvas.create_text(tag_x + 3, tag_y + 2 + 11 * index, text=hand_caption(region), fill=shade,
+                                    anchor="nw", font=("TkDefaultFont", 7))
+
+    def _search_hands(self, frame, faces):
+        """Worker thread: find the hands in a frame. The window takes the answer up in _follow_hands, so the
+        search (70 to 100 ms in pure Python) never holds up the picture."""
+        from biometrics.engine import hand_finder
+        try:
+            found = hand_finder.find_hands(frame, faces)
+        except Exception:                                   # noqa: BLE001 - a bad frame is no hands
+            found = None
+        self._hands_found = [] if found is None else found
+        self._hands_busy = False
+
+    def _follow_hands(self, frame):
+        """Follow the hands while a hand part is ticked under Scan for: take up a finished search, and start
+        the next one (HAND_SECONDS apart) with this frame and the faces followed, which are left out."""
+        if not any(m in self._scan_parts for m in HAND_PARTS):
+            if self._hands:
+                from biometrics.engine import hand_finder
+                self._hands, self._hand_results, self._hand_tracker = [], {}, hand_finder.HandTracker()
+            return
+        found, self._hands_found = self._hands_found, None
+        if found is not None:
+            self._hands = self._hand_tracker.update(found)
+            following = {number for number, _hand in self._hands}
+            self._hand_results = {n: r for n, r in self._hand_results.items() if n in following}
+        now = time.monotonic()
+        if not self._hands_busy and now - self._hands_at >= HAND_SECONDS:
+            self._hands_busy, self._hands_at = True, now
+            threading.Thread(target=self._search_hands, args=(frame, [box for _slot, box in self._tracked]),
+                             daemon=True).start()
+
     def _follow(self, frame) -> list:
         """[(person number, box)] for this frame: every face face_finder
         finds, numbered by the tracker so a box keeps its person as they
@@ -965,6 +1258,7 @@ class LiveViewWindow(tk.Toplevel):
             self._tracked = placed
             following = {slot for slot, _ in self._tracked}
             self._results = {slot: p for slot, p in self._results.items() if slot in following}
+        self._follow_hands(frame)
         return self._tracked
 
     def _find_marks(self, frame, slot, eyes):
@@ -999,7 +1293,8 @@ class LiveViewWindow(tk.Toplevel):
             self._said_locked = False
             self._log("vault open: enrolling and saving automatically")
         boxes = list(self._follow(latest[0]))
-        threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save),
+        hands = [(n, h) for n, h in self._hands if not h.get("held")]
+        threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save, hands),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -1023,6 +1318,14 @@ class LiveViewWindow(tk.Toplevel):
         for person in result["people"]:
             if person["slot"] in following:
                 self._results[person["slot"]] = person   # kept on its box until the next identification
+        hands_followed = {number for number, _hand in self._hands}
+        for entry in result.get("hands", []):
+            if entry["hand"] in hands_followed:
+                self._hand_results[entry["hand"]] = entry
+        for line in result.get("hand_errors", []):
+            if line != getattr(self, "_said_hand_error", None):
+                self._said_hand_error = line
+                self._log(line)
         if not result["people"] and self._tracked:
             text = (f"{len(self._tracked)} face(s) followed, but none could be read this time -- "
                     "face the camera, come a little closer, or add light.")
@@ -1033,6 +1336,9 @@ class LiveViewWindow(tk.Toplevel):
         else:
             known = sum(1 for p in result["people"] if p["decision"] == "match")
             text = f"{len(result['people'])} people in view: {known} identified."
+        hands = [entry for entry in result.get("hands", []) if entry["hand"] in hands_followed]
+        if hands:
+            text += "\n" + "; ".join(hand_style(e["hand"], e, False)[1] for e in hands)
         if result.get("made"):
             text += "\nSaved: " + "; ".join(result["made"])
         self.decision.configure(text=text)

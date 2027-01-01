@@ -16,6 +16,11 @@ Public interface:
 - find_faces(frame, max_faces=MAX_FACES) -> list of (left, top, right,
   bottom) in frame pixels, largest first; None when the frame is not 8-bit
   colour (the caller falls back to fixed boxes).
+- skin_mask(frame, work_width=WORK_WIDTH) -> (rows, step) or None: the
+  skin test find_faces uses, for a copy of any width (hand_finder uses 320);
+  skin_pixel(r, g, b) -> bool, the same test for one pixel; full_rgb(frame)
+  -> (w, h, RGB bytes) of every pixel, kept on the frame (hand_finder reads a
+  hand's silhouette from it at full resolution).
 - class Tracker -- update(boxes) -> [(track_id, box), ...] for every face
   still followed: a box near where a face was last time keeps that face's
   number and moves smoothly; a face missed by a search keeps its box for
@@ -103,10 +108,10 @@ KEEP_FRAMES = 10
 SMOOTHING = 0.85
 
 
-def _skin_mask(frame):
+def _skin_mask(frame, work_width=WORK_WIDTH):
     from hardware.connectors import pixel_formats
     width = frame.get("width", 0)
-    step = max(1, width // WORK_WIDTH)
+    step = max(1, width // work_width)
     sampled = pixel_formats.sample_rgb(frame, step)
     if sampled is None:
         return None
@@ -128,6 +133,33 @@ def _skin_mask(frame):
         luma.append(lum)
     _skin_mask.luma = luma
     return mask, step
+
+
+def skin_pixel(r: int, g: int, b: int) -> bool:
+    """Whether one RGB pixel is skin by the same test _skin_mask applies to every pixel (keep the two
+    in step; biometrics/tests/test_hand_finder.py checks they agree on a grid of colours)."""
+    if ((77 * r + 150 * g + 29 * b) >> 8) <= 40:
+        return False
+    cb = (-43 * r - 85 * g + 128 * b) // 256 + 128
+    cr = (128 * r - 107 * g - 21 * b) // 256 + 128
+    return 77 <= cb <= 127 and 133 <= cr <= 173 and (cr - 128) * 5 >= (128 - cb) * 4
+
+
+def full_rgb(frame: dict):
+    """(width, height, RGB bytes) of every pixel of a colour frame, made once and kept on the frame
+    (like gray_picture); None when the frame has no colour."""
+    if "_rgb" not in frame:
+        from hardware.connectors import pixel_formats
+        frame["_rgb"] = pixel_formats.sample_rgb(frame, 1)
+    return frame["_rgb"]
+
+
+def skin_mask(frame: dict, work_width: int = WORK_WIDTH):
+    """([rows of 0/1 bytes], step): the skin-coloured pixels of a colour frame, read every
+    ``step``-th pixel so the copy is about ``work_width`` wide (the same skin test the face
+    search uses); None for a frame with no colour. hand_finder searches a wider copy than
+    the face search does, because fingers are thin."""
+    return _skin_mask(frame, work_width)
 
 
 def _looks_like_a_face(mask, luma, x0, y0, x1, y1):

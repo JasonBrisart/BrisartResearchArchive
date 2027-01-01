@@ -94,8 +94,9 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual({e.kind for e in catalogue.ENTRIES.values()}, set(catalogue.KINDS))
 
     def test_show_filters(self):
-        self.assertEqual(sorted(catalogue.view(show="camera")), ["ear", "face", "iris", "periocular"])
-        self.assertEqual(len(catalogue.view(show="device")), 46)
+        self.assertEqual(sorted(catalogue.view(show="camera")),
+                         ["ear", "face", "hand_geometry", "iris", "palmprint", "periocular"])
+        self.assertEqual(len(catalogue.view(show="device")), 44)
         self.assertEqual(len(catalogue.view(show="experimental")), 31)
         self.assertEqual(len(catalogue.view(show="established")), 19)
         self.assertEqual(sorted(catalogue.view(show="sound")), ["ear_echo", "heart_sound", "voice"])

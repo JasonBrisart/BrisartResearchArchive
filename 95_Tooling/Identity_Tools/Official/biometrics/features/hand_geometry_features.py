@@ -50,6 +50,13 @@ Settings / parameters
 - MIN_CONTRAST = 40 -- Least brightness difference between hand and
   background.
 - PALM_SAMPLE = 0.2 / PALM_TOP_FRACTION = 0.8 / MIN_FINGER_FRACTION = 0.25.
+- GAP_TOLERANCE = 0.03 -- Share of the palm width above the palm top at which
+  the fingers must still be separate (at least one row). Before 1.56.0 they had
+  to be separate on the row directly above the palm top, so a silhouette whose
+  finger gaps close on rows a little apart, as one cut from a camera picture
+  does, read as one to three fingers (three of four drawn hands tried failed
+  this way). A silhouette whose gaps end on the palm top
+  exactly, as the synthetic samples do, gives the same template as before.
 - LENGTH_TOLERANCE = 0.006 / WIDTH_TOLERANCE = 0.003 -- Typical
   capture-to-capture spread of each measurement (as a share of palm width)
   on the synthetic benchmark; SCORE_SCALE = 0.5.
@@ -99,6 +106,7 @@ MIN_CONTRAST = 40
 PALM_SAMPLE = 0.2
 PALM_TOP_FRACTION = 0.8
 MIN_FINGER_FRACTION = 0.25
+GAP_TOLERANCE = 0.03
 LENGTH_TOLERANCE = 0.006
 WIDTH_TOLERANCE = 0.003
 SCORE_SCALE = 0.5
@@ -175,8 +183,9 @@ def measure(width: int, height: int, pixels: bytes) -> dict:
     if palm_top is None or palm_top - first < MIN_FINGER_FRACTION * palm_width:
         raise HandGeometryError("no fingers found above the palm; fingers must point up and be spread.")
     fingers = []
-    for pixels_set in _components(mask, width, palm_top):
-        if not any(py == palm_top - 1 for _px, py in pixels_set):
+    base = palm_top - max(1, int(round(GAP_TOLERANCE * palm_width)))
+    for pixels_set in _components(mask, width, base):
+        if not any(py == base - 1 for _px, py in pixels_set):
             continue
         top = min(py for _px, py in pixels_set)
         if palm_top - top < MIN_FINGER_FRACTION * palm_width:
