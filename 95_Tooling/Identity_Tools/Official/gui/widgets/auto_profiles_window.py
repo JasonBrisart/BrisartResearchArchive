@@ -28,9 +28,10 @@ Communication / relationships
 -----------------------------
 Depends on: biometrics.engine.profile_storage, auto_profiles;
 gui.core.busy.run_in_background; gui.widgets.dialogs (TextPromptDialog,
-TextViewDialog); gui.core.constants (APP_TITLE).
+TextViewDialog); gui.widgets.photo_library_window (open_photos: double-click a
+profile, or Photos..., to see its pictures); gui.core.constants (APP_TITLE).
 Uses from the Biometrics tab: identity_source(), main_store(),
-refresh_list().
+refresh_list(), unlocked_key() (through the Photos window).
 Imported by: gui/tabs/tab_biometrics.py, gui/widgets/live_view.py.
 Covered by tests: gui/tests/test_auto_profiles_window.py (plan_text and the
 enable/disable steps with message boxes replaced).
@@ -71,6 +72,7 @@ from biometrics.engine import auto_profiles, profile_storage
 from gui.core.busy import run_in_background
 from gui.core.constants import APP_TITLE
 from gui.widgets.dialogs import TextPromptDialog, TextViewDialog
+from gui.widgets.photo_library_window import open_photos
 
 NOTICE = (
     "Automatic profiles keep a sealed biometric template of every person Identity Tools does not "
@@ -200,7 +202,8 @@ class AutoProfilesWindow(tk.Toplevel):
                           ("ask_each", "Ask before creating or saving profiles"),
                           ("strengthen", "Add new matches to existing profiles to make them stronger"),
                           ("by_folder", "Each person has their own folder (links photos, voice, video, ...)"),
-                          ("sync_on_unlock", "Check linked folders each time the keyring is unlocked")):
+                          ("sync_on_unlock", "Check linked folders each time the keyring is unlocked"),
+                          ("keep_pictures", "Keep a sealed (encrypted) copy of each photo on its profile (also when enrolling)")):
             self.vars[key] = tk.BooleanVar(value=values[key])
             ttk.Checkbutton(switches, text=text, variable=self.vars[key],
                             command=lambda k=key: self._switch(k)).pack(anchor="w")
@@ -231,9 +234,11 @@ class AutoProfilesWindow(tk.Toplevel):
             self.table.heading(col, text=title)
             self.table.column(col, width=width, anchor="w")
         self.table.pack(fill="both", expand=True)
+        self.table.bind("<Double-1>", lambda _e: self._open_photos())
         row = ttk.Frame(people)
         row.pack(fill="x", pady=(4, 0))
-        ttk.Button(row, text="Storing On/Off", command=self._toggle_storing).pack(side="left")
+        ttk.Button(row, text="Photos...", command=self._open_photos).pack(side="left")
+        ttk.Button(row, text="Storing On/Off", command=self._toggle_storing).pack(side="left", padx=4)
         ttk.Button(row, text="Rename...", command=self._rename).pack(side="left", padx=4)
         ttk.Button(row, text="Delete", command=self._delete).pack(side="left")
         ttk.Button(row, text="Delete All Automatic", command=self._delete_all).pack(side="left", padx=4)
@@ -306,6 +311,12 @@ class AutoProfilesWindow(tk.Toplevel):
             values = profile_storage.load()
             profile_storage.update(folders=[f for i, f in enumerate(values["folders"]) if i != chosen[0]])
             self.refresh()
+
+    def _open_photos(self):
+        picked = self._selected()
+        if picked:
+            store, who = picked
+            open_photos(self, self.tab, store, who)
 
     def _toggle_storing(self):
         picked = self._selected()

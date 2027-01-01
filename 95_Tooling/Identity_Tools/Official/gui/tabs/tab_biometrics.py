@@ -17,6 +17,10 @@ Public interface:
     key, automatic-profile store) for Live View and automatic profiles;
     ValueError while the keyring is locked.
   - main_store() -> the enrolled-identities store; refresh_list().
+  - unlocked_key() -> the keyring's master key while it is unlocked, else
+    None; the Photos window opens pictures with it.
+  - Double-clicking an identity (or Photos...) opens its Photos window;
+    Inspect still shows the non-secret summary.
   - vault_unlocked() -> bool, replaced by app.py with the Vault tab's
     is_unlocked; automatic-profile syncs save only while it is True.
 
@@ -66,6 +70,11 @@ Depends on (project modules):
 - biometrics.engine.attempt_guard, verification (biometrics/engine/; Verify
   goes through verification.verify_guarded, so it is counted and locked out
   like the command line's)
+- biometrics.engine.photo_library (Enroll seals the pictures among its files
+  onto the profile when the keep_pictures setting is on; it is off until a lab
+  turns it on),
+  gui.widgets.photo_library_window (double-click an identity, or Photos...,
+  for its pictures)
 - biometrics.engine.attachments (biometrics/engine/attachments.py)
 - biometrics.engine.bulk_attachments (biometrics/engine/bulk_attachments.py)
 - biometrics.identity.keyring_access (biometrics/identity/keyring_access.py)
@@ -107,6 +116,10 @@ Known limitations
   the command line does by default, so it counts and locks out repeated
   failures but never refuses a repeated probe file (KI-031). Verify was not
   run on a display in 1.54.0.
+- The double-click that opens the Photos window (it used to open Inspect),
+  the Photos... button and the picture-keeping step of Enroll were not run on
+  a display in 1.55.0; the engine they call is tested
+  (biometrics/tests/test_photo_library.py).
 - The attachment list hides only the internal <bundle>.chunkN entries of a
   bundle that has a manifest (KI-007, fixed in 1.3.15, 1.4.6, and 1.10.6 as
   LTS-2028-1.3-COR-18). A plain attachment and a bundle that share a display
@@ -141,8 +154,10 @@ from gui.widgets.dialogs import (
     ModalityPathDialog, TextPromptDialog, TextViewDialog, migration_prompt, migration_summary,
 )
 from gui.widgets.path_panel import PathSelectionPanel
+from gui.widgets.photo_library_window import open_photos
 from biometrics.config import settings as biometrics_settings
 from biometrics.engine import attempt_guard
+from biometrics.engine import photo_library
 from biometrics.engine import enrollment as bio_enrollment
 from biometrics.engine import verification as bio_verification
 from biometrics.engine import attachments as bio_attachment_engine
@@ -237,12 +252,13 @@ class BiometricsTab(ttk.Frame):
             self.tree.heading(col, text=col.replace("_", " ").title())
             self.tree.column(col, width=width)
         self.tree.pack(fill="both", expand=True)
-        self.tree.bind("<Double-1>", lambda _e: self._inspect_selected())
+        self.tree.bind("<Double-1>", lambda _e: self._open_photos())
 
         record_actions = ttk.Frame(tab)
         record_actions.pack(fill="x", pady=(8, 0))
         ttk.Button(record_actions, text="Enroll...", command=self._enroll).pack(side="left")
         ttk.Button(record_actions, text="Verify...", command=self._verify).pack(side="left", padx=4)
+        ttk.Button(record_actions, text="Photos...", command=self._open_photos).pack(side="left", padx=4)
         ttk.Button(record_actions, text="Inspect", command=self._inspect_selected).pack(side="left", padx=4)
         ttk.Button(record_actions, text="Delete", command=self._delete_selected).pack(side="left", padx=4)
 
@@ -402,6 +418,20 @@ class BiometricsTab(ttk.Frame):
         typed = self._attach_identity_var.get().strip()
         return typed or self._selected_identity_id()
 
+    def unlocked_key(self):
+        """The keyring's master key while it is unlocked, else None (the Photos window opens pictures
+        with it)."""
+        if self._keyring is None or not self._keyring.is_unlocked:
+            return None
+        return self._keyring.master_key
+
+    def _open_photos(self):
+        identity_id = self._selected_identity_id()
+        if identity_id is None:
+            messagebox.showinfo(APP_TITLE, "Select an identity first.", parent=self)
+            return
+        open_photos(self, self, self._store_ref(), identity_id)
+
     def _inspect_selected(self):
         identity_id = self._selected_identity_id()
         if identity_id is None:
@@ -460,13 +490,20 @@ class BiometricsTab(ttk.Frame):
         store = self._store_ref()
 
         def work():
+            from biometrics.engine import profile_storage
             record = bio_enrollment.enroll_identity(identity_id, label, master_key, sources)
+            kept, notes = 0, []
+            if profile_storage.load().get("keep_pictures", False):
+                record, kept, notes = photo_library.keep_sources(record, sources, master_key)
             store.save(record)
-            return record
+            return record, kept, notes
 
-        def on_success(_record):
+        def on_success(result):
+            _record, kept, notes = result
             self._refresh_list()
-            messagebox.showinfo(APP_TITLE, f"Enrolled {identity_id!r}.", parent=self)
+            messagebox.showinfo(APP_TITLE, f"Enrolled {identity_id!r}."
+                                + (f" {kept} picture(s) sealed on the profile." if kept else "")
+                                + ("\n" + "\n".join(notes) if notes else ""), parent=self)
 
         def on_error(exc):
             messagebox.showerror(APP_TITLE, str(exc), parent=self)

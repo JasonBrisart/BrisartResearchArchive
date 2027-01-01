@@ -46,11 +46,13 @@ Public interface:
   "unmatched" (automatic profiles off), "unsure", "conflict" or
   "unreadable".
 - apply(plan_result, store, master_key, records, strengthen=False,
-  paused=()) -> list of report lines: new profiles are enrolled (up to
-  enrollment.MAX_CAPTURES captures per modality); a modality an existing
-  profile lacks is added to it; with strengthen, matched files are added to
-  existing templates through enrollment.add_captures; profiles whose id is
-  in paused are left exactly as they are.
+  paused=(), main_store=None, relaxed=False, keep_pictures=False) -> list of
+  report lines: new profiles are enrolled (up to enrollment.MAX_CAPTURES
+  captures per modality); a modality an existing profile lacks is added to
+  it; with strengthen, matched files are added to existing templates through
+  enrollment.add_captures; with keep_pictures, each photo among the files is
+  also sealed onto the profile it is filed under (photo_library); profiles
+  whose id is in paused are left exactly as they are.
 - is_auto(identity_id) -> bool; AUTO_PREFIX = "auto-".
 - class UnknownFaceCollector(captures=PROFILE_CAPTURES) -- offer(frame,
   result, existing_ids, box=None) after each live identification of one
@@ -59,8 +61,8 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: biometrics.engine.modalities, enrollment, live_identify
-(AMBIGUITY_MARGIN, guide_box, crop); hardware.connectors.contracts;
+Depends on: biometrics.engine.modalities, enrollment, photo_library,
+live_identify (AMBIGUITY_MARGIN, guide_box, crop); hardware.connectors.contracts;
 biometrics.codecs.pgm; biometrics.identity.identity_record; crypto.context,
 crypto.envelope (opening templates).
 Standard library: os, pathlib, shutil, tempfile.
@@ -131,7 +133,7 @@ Examples
 import os
 from pathlib import Path
 
-from biometrics.engine import catalogue, enrollment, modalities
+from biometrics.engine import catalogue, enrollment, modalities, photo_library
 from biometrics.engine.live_identify import AMBIGUITY_MARGIN
 from biometrics.identity.identity_record import has_modality
 
@@ -420,7 +422,7 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
 
 
 def apply(plan_result, store, master_key, records, strengthen=False, paused=(), main_store=None,
-          relaxed=False) -> list:
+          relaxed=False, keep_pictures=False) -> list:
     """Save a plan. New people are enrolled into store; an existing profile
     gains any modality it lacks and, with strengthen, its existing templates
     take the matched files as further captures (enrollment.add_captures).
@@ -428,7 +430,11 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=(), 
     when its id is there, else store. Profiles in paused get nothing new.
     relaxed (the camera path) skips the capture-quality check so any crop
     can start or grow a profile; the photo/screen screen and the match to a
-    profile's first capture still apply. Returns one report line per person."""
+    profile's first capture still apply. keep_pictures also seals each photo
+    among the files onto the profile it is filed under (photo_library; at most
+    photo_library.PHOTOS_PER_PART per part), so the profile keeps the pictures
+    as well as the templates; a paused profile keeps nothing. Returns one
+    report line per person, plus a line for each picture left out."""
     by_id = {}
     for r in records:
         by_id.setdefault(r["identity_id"], r)            # the first copy (enrolled identities) wins
@@ -455,9 +461,14 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=(), 
                 if record is None:
                     lines.append(f"{label}: not created -- {exc}")
                     continue
+            kept_line = ""
+            if keep_pictures:
+                record, kept, notes = photo_library.keep_sources(record, person["files"], master_key)
+                kept_line = f"; {kept} picture(s) sealed" if kept else ""
+                lines += [f"{label}: {note}" for note in notes]
             store.save(record)
             lines.append(f"{label}: new profile {person['identity_id']} with "
-                         + ", ".join(f"{len(p)} {m}" for m, p in sources.items()))
+                         + ", ".join(f"{len(p)} {m}" for m, p in sources.items()) + kept_line)
             continue
         record = by_id.get(person["identity_id"])
         if record is None:
@@ -483,10 +494,15 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=(), 
                         lines.append(f"{label}: {os.path.basename(path)} not added to {modality} -- {reason}")
             except (enrollment.EnrollmentError, ValueError, OSError) as exc:
                 lines.append(f"{label}: {modality} not added -- {exc}")
-        if added or stronger:
+        kept = 0
+        if keep_pictures:
+            record, kept, notes = photo_library.keep_sources(record, person["files"], master_key)
+            lines += [f"{label}: {note}" for note in notes]
+        if added or stronger or kept:
             (main_store if person["identity_id"] in main_ids else store).save(record)
         lines.append(f"{label}: {filed} file(s) matched" + (f"; added {', '.join(added)}" if added else "")
-                     + (f"; strengthened with {', '.join(stronger)}" if stronger else ""))
+                     + (f"; strengthened with {', '.join(stronger)}" if stronger else "")
+                     + (f"; {kept} picture(s) sealed" if kept else ""))
     return lines
 
 

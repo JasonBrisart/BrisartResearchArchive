@@ -48,6 +48,10 @@ Settings / parameters
   ask_each False, strengthen False, by_folder False, sync_on_unlock False
   -- kept for the command line (biometrics auto-profiles); the desktop no
   longer has these switches,
+  keep_pictures False (seal a copy of each photo onto the profile it is filed
+  under; off until a lab turns it on, like every other switch here; also read
+  by ``enroll`` and the desktop's Enroll; see
+  biometrics/engine/photo_library.py),
   location "" (DATA_DIR/auto_profiles), folders [], paused [].
 - MAX_FOLDERS = 50; MAX_SYNC_FILES = 2000 files per sync.
 - Ledger: <location>/ingested.json, SHA-256 digests of file contents only.
@@ -94,9 +98,9 @@ from common.atomic_io import atomic_write_json
 MAX_FOLDERS = 50
 MAX_SYNC_FILES = 2000
 MAX_TEXT = 1000
-FLAGS = ("enabled", "agreed", "ask_each", "strengthen", "by_folder", "sync_on_unlock")
+FLAGS = ("enabled", "agreed", "ask_each", "strengthen", "by_folder", "sync_on_unlock", "keep_pictures")
 DEFAULTS = {"enabled": False, "agreed": False, "ask_each": False, "strengthen": False, "by_folder": False,
-            "sync_on_unlock": False, "location": "", "folders": [], "paused": []}
+            "sync_on_unlock": False, "keep_pictures": False, "location": "", "folders": [], "paused": []}
 
 
 def path() -> Path:
@@ -242,7 +246,7 @@ def plan_sync(values, records, master_key, existing_ids, progress=None) -> tuple
 def apply_sync(values, plan_result, store, master_key, records, main_store=None) -> list:
     lines = auto_profiles.apply(plan_result, store, master_key, records,
                                 strengthen=values.get("strengthen", False), paused=values.get("paused", []),
-                                main_store=main_store)
+                                main_store=main_store, keep_pictures=values.get("keep_pictures", False))
     filed = [p for person in plan_result["people"] for paths in person["files"].values() for p in paths]
     remembered = _ledger(values)
     for file_path in filed:

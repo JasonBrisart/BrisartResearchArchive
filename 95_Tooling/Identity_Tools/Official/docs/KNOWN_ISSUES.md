@@ -58,6 +58,8 @@ shows only what is still outstanding.
 | [KI-055](#ki-055-the-replay-check-catches-a-stored-capture-and-slightly-altered-copies-only) | The replay check catches a stored capture and slightly altered copies only | Medium | Open: Official only |
 | [KI-056](#ki-056-the-spoof-trials-use-synthetic-people-and-synthetic-attacks-only) | The spoof trials use synthetic people and synthetic attacks only | Medium | Open: Official only |
 | [KI-057](#ki-057-the-attack-screen-misses-faint-patterns-and-covers-eight-modalities-only) | The attack screen misses faint patterns and covers eight modalities only | Medium | Open: Official only |
+| [KI-058](#ki-058-a-profiles-pictures-live-inside-its-record-file) | A profile's pictures live inside its record file | Medium | Open: Official only |
+| [KI-059](#ki-059-camera-pictures-from-before-1550-are-not-in-exact-capture-order) | Camera pictures from before 1.55.0 are not in exact capture order | Low | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -1390,6 +1392,62 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   genuine captures, choose a threshold from those, and add a second,
   independent check (for example a frequency-domain one) rather than lowering
   this one.
+
+## KI-058: A profile's pictures live inside its record file
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.55.0; all platforms; profiles that keep pictures
+  (`enroll`, automatic profiles, Live View).
+- **Component:** `biometrics/engine/photo_library.py`,
+  `biometrics/identity/identity_store.py`
+- **Steps to Reproduce:**
+  1. Import several hundred photos of one person into an automatic profile, or
+     enrol with many large pictures, with `keep_pictures` on.
+  2. Verify or identify that profile.
+- **Expected behavior:** Keeping pictures costs nothing when nothing looks at
+  them.
+- **Actual behavior:** A picture is an attachment inside the profile's JSON
+  record, and every load of the record (verify, identify, Live View, the
+  Photos window) reads and parses all of it. The limits (40 pictures per
+  part, 2 MiB each, 64 MiB per profile) bound this but do not remove it: a
+  profile at its limit is a record file larger than 64 MiB (sealing makes the
+  stored form larger than the picture), so opening it is slower than opening
+  a profile with templates only. Each picture is also sealed on its own, so
+  keeping many in one import adds time. Neither cost was measured in
+  development: the encryption library is not present there.
+- **Tried / Ruled out:** Smaller limits: they would refuse ordinary phone
+  photos. Converting to a smaller picture: the tool keeps pictures as they
+  were given.
+- **Next step:** Keep pictures in their own sealed files next to the record,
+  listed by name in the record, so loading a record does not read them; a
+  storage change that needs its own migration and release.
+
+## KI-059: Camera pictures from before 1.55.0 are not in exact capture order
+
+- **Reported date:** 2027-01-01
+- **Severity:** Low
+- **Environment:** Official 1.55.0; the Photos window and `photos list`.
+- **Component:** `gui/widgets/live_view.py` (`_keep_photo`),
+  `biometrics/engine/photo_library.py`
+- **Steps to Reproduce:**
+  1. Let Live View follow a face long enough to fill 40 pictures of a part.
+  2. Open the profile's Photos window.
+- **Expected behavior:** `ear-1` is the oldest picture and the last number the
+  newest.
+- **Actual behavior:** Live View names its pictures `live-<part>-<slot>` and
+  reuses the 40 slots in turn, so after the first 40 a picture's slot no
+  longer says how old it is. The library lists these first, in slot order,
+  then the pictures kept since 1.55.0 in time order. Live View's pictures are
+  also not limited by the 64 MiB profile limit or the 2 MiB picture limit
+  (its crops are small).
+- **Tried / Ruled out:** Renaming slots into time order: a name carries no
+  time. Switching Live View to timestamped names in 1.55.0: it could not be
+  run here (no display), and a full library would then interrupt the
+  template strengthening that runs in the same step.
+- **Next step:** Make Live View keep its pictures through
+  `photo_library.keep_picture` in a step that cannot stop template
+  strengthening, and test it on a machine with a display and a camera.
 
 ---
 

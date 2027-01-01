@@ -14,6 +14,7 @@ Public interface:
 - command_make_samples(args)
 - command_fuzz(args) -- Fuzz readers and matchers; exit 1 on findings.
 - command_spoof_trials(args) -- Try to fool each reader; exit 1 on defects.
+- command_photos(args) -- List or export a profile's sealed pictures.
 - command_unlock(args) -- Clear an identity's failed-attempt lockout.
 - command_make_dataset(args) / command_check_dataset(args) -- Write a
   synthetic data set, and check one against its manifest
@@ -92,7 +93,7 @@ Depends on (project modules):
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
 - biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing,
-  spoof_trials, verification (biometrics/engine/)
+  photo_library, spoof_trials, verification (biometrics/engine/)
 - biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
@@ -170,6 +171,12 @@ Commands (each takes the options listed under it):
     quality check.
   - --skip-attack-check (flag, off by default): do not screen camera
     captures for screen or print patterns.
+  - --keep-pictures / --no-keep-pictures (flags, neither by default): also
+    seal each picture among the captures onto the profile (up to 40 per
+    modality, 2 MiB each), or seal only the templates. With neither, the
+    keep_pictures setting (biometrics/engine/profile_storage.py) decides, and
+    it is off until a lab turns it on. The original files are left as they
+    are.
 - verify -- verify a probe against an enrolled identity.
   - identity_id: the identity's id.
   - --voice: path to a WAV file.
@@ -206,6 +213,14 @@ Commands (each takes the options listed under it):
   attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
   anything fails the wrong way. --modalities, --iterations (200), --seed,
   --time-limit (5 s), --workers (1; one modality per process), --report-json.
+- photos list [ID_OR_NAME] / photos export ID_OR_NAME OUTPUT_DIR [--part P ...]
+  -- a profile's sealed pictures (biometrics/engine/photo_library.py), for an
+  enrolled identity or an automatic profile, found by id or exact name.
+  list shows each part and its pictures numbered in the order taken
+  (ear-1, ear-2, ...); with no profile it shows which profiles have any.
+  export asks for the passphrase and writes the pictures, opened, to
+  OUTPUT_DIR/<profile name>/<part>/<part>-<n>.<ext>; it refuses a folder
+  that already holds something, and the files it writes are not encrypted.
 - spoof-trials -- try to fool every reader the way a person holding a
   captured sample would (biometrics/engine/spoof_trials.py): the enrolled
   capture and altered copies of it, blends of two people, empty and foreign
@@ -303,8 +318,11 @@ Commands (each takes the options listed under it):
   (auto_profiles.modality_for). With --create, people nobody enrolled get
   new numbered profiles in the automatic-profile store
   (profile_storage); --by-folder treats each person's folder as one person;
-  --strengthen adds matched files to existing templates; --dry-run shows the plan without saving; --purge
-  deletes every automatic profile (auto-NNNN) in both stores.
+  --strengthen adds matched files to existing templates; --dry-run shows the
+  plan without saving; --purge deletes every automatic profile (auto-NNNN) in
+  both stores; --keep-pictures / --no-keep-pictures seal, or do not seal, a
+  copy of each photo onto the profile it is filed under (with neither, the
+  keep_pictures setting decides, off until a lab turns it on).
 - attach -- attach an arbitrary file (any extension, or none) to an identity.
   - identity_id: the identity's id.
   - file_path (positional).
@@ -419,7 +437,7 @@ from pathlib import Path
 
 from biometrics.config import settings
 from biometrics.engine import (attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
-                               modalities, spoof_trials, verification)
+                               modalities, photo_library, spoof_trials, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.engine import catalogue
@@ -690,6 +708,67 @@ def command_spoof_trials(args) -> int:
     return 0 if not report["defects"] else 1
 
 
+def _keep_pictures_wanted(args) -> bool:
+    """Whether to seal the pictures being enrolled or filed onto the profile: --no-keep-pictures
+    says no, --keep-pictures says yes, and otherwise the keep_pictures setting decides (off until
+    a lab turns it on)."""
+    from biometrics.engine import profile_storage
+    if getattr(args, "no_keep_pictures", False):
+        return False
+    return bool(getattr(args, "keep_pictures", False) or profile_storage.load().get("keep_pictures", False))
+
+
+def _find_profile(name: str) -> tuple:
+    """(store, record) of the enrolled identity or automatic profile with this id or, failing that,
+    this exact name (case ignored)."""
+    from biometrics.engine import profile_storage
+    stores = (_store(), profile_storage.open_store(profile_storage.load()))
+    for store in stores:
+        try:
+            return store, store.load(name)
+        except IdentityStoreError:
+            continue
+    matches = [(store, record) for store in stores for record in store.list_records()
+               if str(record.get("label", "")).lower() == name.lower()]
+    if len(matches) == 1:
+        return matches[0]
+    if matches:
+        raise AppError(f"{name!r} is the name of {len(matches)} profiles; use one of their ids: "
+                       + ", ".join(record["identity_id"] for _store_, record in matches) + ".")
+    raise AppError(f"there is no profile with the id or name {name!r}.")
+
+
+def command_photos(args) -> int:
+    """List a profile's sealed pictures, or write them out opened (biometrics/engine/photo_library.py)."""
+    if args.photos_action == "list":
+        if args.identity_id:
+            for line in photo_library.summary_lines(_find_profile(args.identity_id)[1]):
+                print(line)
+            return 0
+        from biometrics.engine import profile_storage
+        shown = 0
+        for store in (_store(), profile_storage.open_store(profile_storage.load())):
+            for record in store.list_records():
+                count = photo_library.count_pictures(record)
+                if count:
+                    print(f"{record['identity_id']}: {record.get('label', '')} -- {count} picture(s)")
+                    shown += 1
+        if not shown:
+            print("no profile has pictures.")
+        return 0
+    _store_, record = _find_profile(args.identity_id)
+    keyring = _load_or_create_keyring()
+    master_key = _unlock_keyring(keyring)
+    try:
+        written = photo_library.export(record, master_key, args.output_dir, parts=args.part or None)
+    except photo_library.PhotoLibraryError as exc:
+        raise AppError(str(exc)) from exc
+    except OSError as exc:
+        raise AppError(f"cannot write the pictures: {exc}") from exc
+    print(photo_library.export_notice(written))
+    return 0
+
+
 def command_enroll(args) -> int:
     modality_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
@@ -709,6 +788,11 @@ def command_enroll(args) -> int:
         )
     except enrollment.EnrollmentError as exc:
         raise AppError(str(exc)) from exc
+    kept = 0
+    if _keep_pictures_wanted(args):
+        record, kept, notes = photo_library.keep_sources(record, modality_sources, master_key)
+        for note in notes:
+            print(note)
     store.save(record)
     report = report_writer.build_enrollment_report(
         args.identity_id, args.label, list(modality_sources.keys())
@@ -716,7 +800,8 @@ def command_enroll(args) -> int:
     report_writer.write_report(settings.REPORT_DIR, report)
     print(f"enrolled {args.identity_id!r} with modalities: " + ", ".join(
         f"{name} ({len(paths)} captures)" if len(paths) > 1 else name
-        for name, paths in sorted(modality_sources.items())))
+        for name, paths in sorted(modality_sources.items()))
+        + (f"; {kept} picture(s) sealed" if kept else ""))
     return 0
 
 
@@ -772,7 +857,8 @@ def command_auto_profiles(args) -> int:
     for person in result["people"]:                         # existing people stay in the store they are in
         target = store if person["identity_id"] in main_ids else auto_store
         lines += auto_profiles.apply({"people": [person], "rows": []}, target, master_key, records,
-                                     strengthen=args.strengthen, paused=values["paused"])
+                                     strengthen=args.strengthen, paused=values["paused"],
+                                     keep_pictures=_keep_pictures_wanted(args))
     for line in lines:
         print(line)
     return 0
@@ -1925,6 +2011,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--skip-attack-check", action="store_true",
         help="do not screen camera captures for screen-replay or print patterns.",
     )
+    enroll_keep = enroll.add_mutually_exclusive_group()
+    enroll_keep.add_argument(
+        "--keep-pictures", action="store_true",
+        help="also seal a copy of each picture among the captures onto the profile (up to 40 per "
+             "modality, 2 MiB each); otherwise the keep_pictures setting decides, off by default.",
+    )
+    enroll_keep.add_argument(
+        "--no-keep-pictures", action="store_true",
+        help="seal only the templates, even if the keep_pictures setting is on.",
+    )
     enroll.set_defaults(handler=command_enroll)
 
     verify = subparsers.add_parser("verify", help="verify a probe against an enrolled identity.")
@@ -2027,6 +2123,21 @@ def build_parser() -> argparse.ArgumentParser:
     list_command = subparsers.add_parser("list", help="list all enrolled identities.")
     list_command.set_defaults(handler=command_list)
 
+    photos = subparsers.add_parser(
+        "photos", help="a profile's sealed pictures, numbered per part (ear-1, ear-2, ...).")
+    photo_actions = photos.add_subparsers(dest="photos_action", required=True)
+    photos_list = photo_actions.add_parser(
+        "list", help="the pictures of one profile by part; with no profile, which profiles have any.")
+    photos_list.add_argument("identity_id", nargs="?", default=None, help="a profile's id or exact name.")
+    photos_export = photo_actions.add_parser(
+        "export", help="write a profile's pictures, opened, to <folder>/<name>/<part>/<part>-<n>.<ext> "
+                       "(needs the passphrase; the files are not encrypted).")
+    photos_export.add_argument("identity_id", help="a profile's id or exact name.")
+    photos_export.add_argument("output_dir")
+    photos_export.add_argument("--part", action="append", default=[], metavar="PART",
+                               help="only this part (repeat for more); default all.")
+    photos.set_defaults(handler=command_photos)
+
     auto = subparsers.add_parser("auto-profiles", help="sort unlabelled captures into profiles automatically.")
     auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV/CSV recordings and video clips.")
     auto.add_argument("--create", action="store_true",
@@ -2038,6 +2149,12 @@ def build_parser() -> argparse.ArgumentParser:
     auto.add_argument("--strengthen", action="store_true",
                       help="add matched files to the existing profiles' templates as further captures.")
     auto.add_argument("--purge", action="store_true", help="delete every automatic profile (auto-NNNN).")
+    auto_keep = auto.add_mutually_exclusive_group()
+    auto_keep.add_argument("--keep-pictures", action="store_true",
+                           help="keep a sealed copy of each photo on the profile it is filed under "
+                                "(otherwise the keep_pictures setting decides, off by default).")
+    auto_keep.add_argument("--no-keep-pictures", action="store_true",
+                           help="do not, even if the keep_pictures setting is on.")
     auto.set_defaults(handler=command_auto_profiles)
 
     delete = subparsers.add_parser("delete", help="delete an enrolled identity.")

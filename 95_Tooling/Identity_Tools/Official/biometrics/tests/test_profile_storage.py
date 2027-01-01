@@ -107,7 +107,8 @@ class ProfileStorageTests(unittest.TestCase):
                                "files": {"face": [self.files[0]]}}], "rows": []}
         with mock.patch.object(ps.auto_profiles, "apply", return_value=["saved"]) as apply:
             self.assertEqual(ps.apply_sync(values, planned, object(), b"k", []), ["saved"])
-        self.assertEqual(apply.call_args.kwargs, {"strengthen": False, "paused": [], "main_store": None})  # off until turned on
+        self.assertEqual(apply.call_args.kwargs, {"strengthen": False, "paused": [], "main_store": None,
+                                                  "keep_pictures": False})         # strengthen and keep_pictures off until turned on
         self.assertEqual(ps.new_files(values), [self.files[1]])                    # the WAV was not filed
         copy = os.path.join(self.linked, "Ana", "renamed.pgm")
         with open(copy, "wb") as handle:

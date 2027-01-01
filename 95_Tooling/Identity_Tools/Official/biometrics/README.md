@@ -572,6 +572,61 @@ been checked on real people. Automatic profiles store biometric templates of
 whoever is in the files or in front of the camera, so use them only where
 the people involved have agreed to it.
 
+## Pictures on a profile
+
+A profile can hold the pictures behind its templates, sealed with the same
+keyring master key as the templates, so they are encrypted on disk and open
+only while the keyring is unlocked. They are stored as attachments inside the
+profile's own record file: `data/identities/<id>.json` for an enrolled
+identity, `data/auto_profiles/profiles/<id>.json` (or the folder chosen for
+automatic profiles) for a "Profile N". `data` is relative to the folder the
+program is started from. Your original files are never moved, changed or
+deleted.
+
+What keeps a picture: **Live View** keeps the crops of every face it follows
+(it always has). Since 1.55.0 **`enroll`** (command line and desktop) can keep
+the pictures among the files it is given, and **automatic profiles** can keep
+the photos they file, whether the profile is new or existing (a paused
+profile keeps nothing). Like every switch in automatic profiles it is **off
+until a lab turns it on**: the `keep_pictures` setting, which is the "Keep a
+sealed copy of each photo" box in the Automatic Profiles window. It covers
+the desktop's Enroll and automatic profiles; on the command line
+`--keep-pictures` keeps them for one `enroll` or `auto-profiles` and
+`--no-keep-pictures` does not even when the setting is on. Turning it off
+stops new pictures being kept and deletes nothing. A profile keeps at most 40
+pictures per part (the oldest are dropped), a picture above 2 MiB is not
+kept, and one profile holds at most 64 MiB of pictures; the same picture is
+never kept twice for a part. What was left out is reported in words.
+
+What you see: the desktop's **Photos window**. Double-click a profile (on the
+Biometrics tab, or in the Automatic Profiles window) and it opens with the
+profile's name in its title. Each part the profile has pictures of is a
+folder with its count; double-click it to list its pictures numbered in the
+order they were taken -- `ear-1`, `ear-2`, `ear-3` -- and select one to see it
+(the keyring must be unlocked). Export writes the pictures, opened, as
+`<folder>/<profile name>/<part>/<part>-<n>.<ext>`, with nothing else beside
+them. Exported files are **not** encrypted; export refuses a folder that
+already holds the profile's folder with something in it. The same from the
+command line:
+
+    biometrics photos list Ana
+    biometrics photos export Ana pictures_out --part ear
+
+A profile is found by id or exact name. `photos list` does not need the
+passphrase; `photos export` does. The numbers are worked out from the order
+each time, so nothing is renamed and a number moves up when an older picture
+goes. When an automatic profile is merged into an enrolled person, its
+pictures go with it and fall into place by capture time.
+
+Limits worth knowing: the pictures live inside the record file, which every
+verify and identify loads whole, so a profile with many large pictures loads
+more slowly (KI-058); the part, the number of pictures and the time each was
+taken are stored in the clear, only the picture is encrypted; and the
+camera's own pictures from before 1.55.0, and those Live View still makes,
+are listed before the newer ones in slot order, which is not exact capture
+order (KI-059). Pictures of people are sensitive: keep them only where the
+people involved have agreed to it.
+
 ## Face unlock for the vault
 
 `engine/biometric_unlock.py` lets one enrolled person open a vault by
