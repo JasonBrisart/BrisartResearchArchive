@@ -84,6 +84,10 @@ def _window(parts=("face", "hand_geometry", "palmprint"), can_save=True):
     window._tracked, window._tracker = [], mock.Mock()
     window._hand_tracker, window._hands = hand_finder.HandTracker(), []
     window._hand_results, window._hands_found, window._hands_busy, window._hands_at = {}, None, False, 0.0
+    window._eyes, window._steady, window._marks, window._last_face = {}, {}, {}, {}
+    window._trait_results, window._trait_fits, window._trait_times = {}, {}, {}
+    window._trait_stamp, window._trait_fitted = None, None
+    window._faces_found, window._faces_busy, window._found_at, window._tracked_size = None, False, -1e9, None
     window._results, window._owners, window._strengthened, window._counts = {}, {}, {}, {}
     window._photo_times, window._locked, window._identifying = [], None, False
     window._stop = mock.Mock(is_set=mock.Mock(return_value=False))
@@ -165,8 +169,7 @@ class FollowingAndDrawingTests(unittest.TestCase):
         window._follow_hands(self.frame())
         self.assertEqual(sorted(window._hand_results), [1])
 
-    def test_drawing_a_hand_asks_for_a_ring_a_line_to_each_tip_a_tag_and_a_line_per_reading(self):
-        window = _window()
+    def test_a_hand_is_described_for_drawing_with_its_palm_fingertips_caption_and_readings(self):
         result = {"decision": "match", "owner": "id-a", "by": "print", "conflict": False, "slot": None,
                   "best": {"identity_id": "id-a", "label": "Ana Lopez", "percent": 72},
                   "results": [{"identity_id": "id-a", "label": "Ana Lopez"}], "reasons": {},
@@ -174,20 +177,44 @@ class FollowingAndDrawingTests(unittest.TestCase):
                                "best": {"label": "Ana", "percent": 60}},
                               {"region": "palm print", "modality": "palmprint", "decision": "no_reading", "best": None,
                                "reason": "come closer"}]}
-        window._draw_hand(1, _hand(), result, False)
-        lines = window.canvas.create_line.call_args_list
-        self.assertEqual(len(lines), 1 + 4)                           # the palm ring and four tips
-        colour = live_view.colour_for("id-a")
-        self.assertTrue(all(call.kwargs["fill"] == colour for call in lines))
-        texts = [call.kwargs["text"] for call in window.canvas.create_text.call_args_list]
-        self.assertEqual(texts, ["Ana Lopez's hand 72%", "hand shape: Ana 60%", "palm print: come closer"])
-        self.assertEqual(window.canvas.create_rectangle.call_count, 1)
+        scene = live_view.hand_scene(1, _hand(), result, False, 2.0)
+        self.assertEqual((scene["caption"], scene["state"], scene["percent"]), ("Ana Lopez's hand 72%", "match", 72))
+        self.assertEqual(scene["colour"], live_view.colour_for("id-a"))
+        self.assertEqual(len(scene["tips"]), 4)
+        self.assertEqual(scene["centre"], (150.0, 100.0))                  # frame pixels over the scale
+        self.assertEqual(scene["radius"], 25.0)
+        self.assertEqual([(r["name"], r["text"], r["state"]) for r in scene["readings"]],
+                         [("hand shape", "Ana 60%", "match"), ("palm print", "come closer", "wait")])
+        commands = live_view.overlay.build({"width": 400, "height": 300, "people": [], "hands": [scene], "status": None})
+        texts = [c["text"] for c in commands if c["op"] == "text"]
+        self.assertIn("Ana Lopez's hand 72%", texts)
+        self.assertIn("palm print come closer", texts)
 
-    def test_a_hand_not_yet_read_is_drawn_grey_with_what_it_waits_for(self):
+    def test_a_hand_not_yet_read_is_described_grey_with_what_it_waits_for(self):
+        scene = live_view.hand_scene(2, _hand(), None, False, 1.0)
+        self.assertEqual((scene["caption"], scene["state"], scene["colour"]), ("hand 2 -- identifying...", "wait", live_view.HAND_GREY))
+        self.assertIsNone(scene["percent"])
+
+    def test_a_hand_named_by_position_has_no_percentage_bar(self):
+        result = {"decision": "no_match", "owner": "id-a", "by": "position", "best": {"identity_id": "id-a", "label": "Ana", "percent": 20},
+                  "results": [{"identity_id": "id-a", "label": "Ana"}], "regions": [], "reasons": {}, "conflict": False, "slot": 1}
+        scene = live_view.hand_scene(1, _hand(), result, False, 1.0)
+        self.assertEqual(scene["caption"], "Ana's hand (by position)")
+        self.assertIsNone(scene["percent"])
+
+    def test_painting_replays_every_kind_of_command_on_the_canvas(self):
         window = _window()
-        window._draw_hand(2, _hand(), None, False)
-        self.assertEqual(window.canvas.create_text.call_args_list[0].kwargs["text"], "hand 2 -- identifying...")
-        self.assertEqual(window.canvas.create_rectangle.call_args.kwargs["fill"], live_view.HAND_GREY)
+        window._paint([{"op": "line", "points": [0, 0, 5, 5], "fill": "#fff", "width": 2, "smooth": False},
+                       {"op": "round", "box": [0, 0, 20, 10], "radius": 4, "fill": "#123456", "outline": "#000"},
+                       {"op": "rect", "box": [0, 0, 5, 5], "fill": "#111", "outline": None},
+                       {"op": "oval", "box": [0, 0, 5, 5], "fill": "#222", "outline": None, "width": 0},
+                       {"op": "text", "xy": (3, 4), "text": "hi", "fill": "#fff", "size": 9, "bold": True, "anchor": "w"}])
+        canvas = window.canvas
+        self.assertEqual(canvas.create_line.call_count, 1)
+        self.assertEqual(canvas.create_polygon.call_args.kwargs["smooth"], True)
+        self.assertEqual(len(canvas.create_polygon.call_args.args[0]), 24)
+        self.assertEqual(canvas.create_text.call_args.kwargs["font"], ("TkDefaultFont", 9, "bold"))
+        self.assertEqual(canvas.create_rectangle.call_count + canvas.create_oval.call_count, 2)
 
     def test_the_two_tables_get_the_hand_rows_after_the_faces(self):
         window = _window()

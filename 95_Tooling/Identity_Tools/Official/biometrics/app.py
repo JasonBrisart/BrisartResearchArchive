@@ -15,6 +15,7 @@ Public interface:
 - command_fuzz(args) -- Fuzz readers and matchers; exit 1 on findings.
 - command_spoof_trials(args) -- Try to fool each reader; exit 1 on defects.
 - command_photos(args) -- List or export a profile's sealed pictures.
+- command_typing(args) -- Learn a typing recording into a profile, say whose a recording is, or show a profile's typing.
 - command_traits(args) -- Calibrate the camera, switch trait reading on, show a profile's look history, tell it
   what is true, or fit the weight model from every profile.
 - command_unlock(args) -- Clear an identity's failed-attempt lockout.
@@ -95,7 +96,7 @@ Depends on (project modules):
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
 - biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing,
-  photo_library, spoof_trials, verification; appearance, trait_history (biometrics/engine/)
+  photo_library, spoof_trials, verification; appearance, trait_history, typing_profile (biometrics/engine/)
 - biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
@@ -215,6 +216,10 @@ Commands (each takes the options listed under it):
   attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
   anything fails the wrong way. --modalities, --iterations (200), --seed,
   --time-limit (5 s), --workers (1; one modality per process), --report-json.
+- typing learn ID_OR_NAME FILE / typing identify FILE / typing show ID_OR_NAME -- a person's typing rhythm from free text:
+  FILE is ``key,down_ms,up_ms`` lines (at most 1 MiB and 20000 events). learn adds at least 60 keystrokes to the profile's sealed
+  statistics; identify compares a recording with every profile that has learned 300 keystrokes and prints the posterior, the fit and
+  "Probably X", "Unsure" or "Not like any profile" (biometrics/engine/typing_profile.py). All three ask for the passphrase.
 - traits calibrate --camera-height-cm H --pitch-deg P --vfov-deg F | --clear; traits read on|off; traits show
   ID_OR_NAME; traits tell ID_OR_NAME [--weight-kg N] [--height-cm N] [--trait NAME=VALUE ...] [--forget NAME ...];
   traits learn -- the camera's look-readings of a profile (biometrics/engine/appearance.py, trait_history.py).
@@ -447,7 +452,7 @@ from pathlib import Path
 
 from biometrics.config import settings
 from biometrics.engine import (appearance, attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
-                               modalities, photo_library, spoof_trials, trait_history, verification)
+                               modalities, photo_library, spoof_trials, trait_history, typing_profile, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.engine import catalogue
@@ -879,6 +884,73 @@ def command_traits(args) -> int:
     print(f"{record.get('label', record['identity_id'])} (id {record['identity_id']})")
     for line in trait_history.summary_lines(doc, model):
         print(line)
+    return 0
+
+
+def _read_typing(path) -> list:
+    """The events of a ``key,down_ms,up_ms`` file of typing (a lab's own recording), with a note for any line that was skipped."""
+    target = Path(path)
+    if not target.is_file():
+        raise AppError(f"no such file: {path}")
+    if target.stat().st_size > typing_profile.MAX_FILE_BYTES:
+        raise AppError(f"{path} is larger than {typing_profile.MAX_FILE_BYTES} bytes.")
+    try:
+        events, problems = typing_profile.parse_csv(target.read_text(encoding="utf-8", errors="replace"))
+    except typing_profile.TypingError as exc:
+        raise AppError(str(exc)) from exc
+    for problem in problems[:5]:
+        print(f"note: {problem}")
+    if len(problems) > 5:
+        print(f"note: {len(problems) - 5} more lines were skipped")
+    return events
+
+
+def command_typing(args) -> int:
+    """Learn or recognise a person's typing from free text recorded as a ``key,down_ms,up_ms`` file
+    (biometrics/engine/typing_profile.py); the Live View typing window does the same from its own box."""
+    keyring = _load_or_create_keyring()
+    master_key = _unlock_keyring(keyring)
+    action = args.typing_action
+    if action in ("learn", "show"):
+        store, record = _find_profile(args.identity_id)
+        try:
+            doc = typing_profile.load(record, master_key)
+        except typing_profile.TypingError as exc:
+            raise AppError(str(exc)) from exc
+        if action == "show":
+            print(f"{record.get('label', record['identity_id'])} (id {record['identity_id']})")
+            for line in typing_profile.summary_lines(doc):
+                print(line)
+            return 0
+        summary = typing_profile.summarise(_read_typing(args.file))
+        if summary["keys"] < typing_profile.MIN_KEYS:
+            raise AppError(f"only {summary['keys']} usable keystrokes; at least {typing_profile.MIN_KEYS} are needed.")
+        doc = typing_profile.learn(doc, summary)
+        store.save(typing_profile.save(record, doc, master_key))
+        print(f"learned {summary['keys']} keystrokes into {record['identity_id']}; it now has {doc['keys']}"
+              + ("" if doc["keys"] >= typing_profile.IDENTIFY_KEYS
+                 else f" ({typing_profile.IDENTIFY_KEYS - doc['keys']} more before it can be recognised)") + ".")
+        return 0
+    summary = typing_profile.summarise(_read_typing(args.file))
+    docs, labels = {}, {}
+    for _store_, record in _every_profile():
+        try:
+            doc = typing_profile.load(record, master_key)
+        except typing_profile.TypingError:
+            continue
+        docs[record["identity_id"]] = doc
+        labels[record["identity_id"]] = record.get("label", record["identity_id"])
+    result = typing_profile.identify(summary, docs)
+    print(f"{summary['keys']} keystrokes from {args.file}; {sum(1 for d in docs.values() if d['keys'] >= typing_profile.IDENTIFY_KEYS)} "
+          "profile(s) can be recognised.")
+    if result["status"] == "collecting":
+        print(f"not enough yet: a file needs {typing_profile.MIN_KEYS} keystrokes and a profile {typing_profile.IDENTIFY_KEYS}.")
+        return 0
+    for identity_id, share in sorted(result["posterior"].items(), key=lambda item: -item[1])[:5]:
+        print(f"  {labels.get(identity_id, identity_id)}: {share * 100:.0f}%")
+    fit = "" if result["z"] is None else f" (fit {result['z']:.2f}; under {typing_profile.Z_UNKNOWN} is a typist like the profile)"
+    print({"unknown": "Not like any profile" + fit, "probably": "Probably " + labels.get(result["best"], result["best"]) + fit,
+           "unsure": "Unsure; the closest is " + labels.get(result["best"], result["best"]) + fit}[result["status"]] + ".")
     return 0
 
 
@@ -2277,6 +2349,18 @@ def build_parser() -> argparse.ArgumentParser:
         "learn", help="fit the weight model and the camera's height correction from every profile that has been told a "
                       "weight or a height (needs the passphrase).")
     traits.set_defaults(handler=command_traits)
+
+    typing = subparsers.add_parser(
+        "typing", help="learn or recognise a person's typing rhythm from free text (a key,down_ms,up_ms file).")
+    typing_actions = typing.add_subparsers(dest="typing_action", required=True)
+    t_learn = typing_actions.add_parser("learn", help="add a typing recording to a profile (needs the passphrase).")
+    t_learn.add_argument("identity_id", help="a profile's id or exact name.")
+    t_learn.add_argument("file", help="a CSV of key,down_ms,up_ms for free-typed text.")
+    t_identify = typing_actions.add_parser("identify", help="say whose typing a recording is (needs the passphrase).")
+    t_identify.add_argument("file", help="a CSV of key,down_ms,up_ms.")
+    t_show = typing_actions.add_parser("show", help="how much typing a profile has learned.")
+    t_show.add_argument("identity_id", help="a profile's id or exact name.")
+    typing.set_defaults(handler=command_typing)
 
     auto = subparsers.add_parser("auto-profiles", help="sort unlabelled captures into profiles automatically.")
     auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV/CSV recordings and video clips.")

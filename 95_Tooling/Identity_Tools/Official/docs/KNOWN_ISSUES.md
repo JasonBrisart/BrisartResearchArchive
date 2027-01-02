@@ -66,6 +66,9 @@ shows only what is still outstanding.
 | [KI-063](#ki-063-the-appearance-readings-have-only-ever-seen-drawn-heads) | The appearance readings have only ever seen drawn heads | High | Open: Official only |
 | [KI-064](#ki-064-the-weight-guess-is-a-statement-about-people-in-general-until-profiles-teach-it-otherwise) | The weight guess is a statement about people in general until profiles teach it otherwise | High | Open: Official only |
 | [KI-065](#ki-065-height-needs-a-calibrated-camera-a-standing-person-facing-it-and-enough-pixels-between-the-eyes) | Height needs a calibrated camera, a standing person facing it, and enough pixels between the eyes | Medium | Open: Official only |
+| [KI-066](#ki-066-the-face-detector-has-only-ever-seen-drawn-faces-and-reports-a-wrong-box-on-some-faces-it-misses) | The face detector has only ever seen drawn faces, and reports a wrong box on some faces it misses | High | Open: Official only |
+| [KI-067](#ki-067-the-overlay-has-only-been-drawn-in-previews-and-tested-for-geometry) | The overlay has only been drawn in previews and tested for geometry | Low | Open: Official only |
+| [KI-068](#ki-068-the-typing-profile-has-only-been-tried-on-simulated-typists) | The typing profile has only been tried on simulated typists | High | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -1271,6 +1274,7 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   extraction per position in pure Python, far too slow for live video.
 - **Next step:** Record misses and false boxes on the Surface camera in
   ordinary office light and with two or three people.
+- **Update (1.58.0):** Faces are no longer found by skin colour: see KI-066. The hand finder still uses the fixed skin-colour range (KI-060).
 
 ---
 
@@ -1622,6 +1626,98 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   from the feet: a clothed body cannot be found by skin colour, and no body finder is built.
 - **Next step:** Measure real people against the camera at known distances to see how far the typical gap and the three typed numbers are
   really out, and add a way to calibrate from a person of known height instead of typed numbers.
+
+## KI-066: The face detector has only ever seen drawn faces, and reports a wrong box on some faces it misses
+
+- **Reported date:** 2027-01-02
+- **Severity:** High (for any claim about a real camera); Medium for the wrong boxes
+- **Environment:** Official 1.58.0; Live View and `face_finder.find_faces()` / `find_people()`.
+- **Component:** `biometrics/engine/face_detector.py`
+- **Steps to Reproduce:**
+  1. Open Live View with a real camera and a person wearing glasses, sitting a little off centre, in ordinary light.
+- **Expected behavior:** One box on each face, with the eyes on the irises, for every skin tone.
+- **Actual behavior:** Not known on a real camera. 1.58.0 finds faces by their eyes instead of by a fixed skin-colour range, and on drawn
+  faces (flat colour, ellipse heads, no shadows, highlights or blur) it is much better than 1.57.0: on 150 drawn faces (six skin tones,
+  five hair colours, five backdrops, eye spacing 40 to 130 px) it found 146 with the eyes within 2 px of the irises (1.57.0: 77, and none of
+  the 50 faces of the two darkest tones; mean eye error 0.8 px against 2.1); every skin tone was found on every backdrop, including a
+  wood-coloured one. On a harder held-out set of 150 drawn people (eight backdrops, eight hair colours including platinum and white, random
+  skin tones, beards, glasses, bald heads, earrings, 1280 x 720 pictures and two people side by side) it found 100 (67%; 1.57.0: 66, 44%), with
+  the eyes 1.3 px out on average (2.3). It is not perfect and the cost is visible:
+  - **Wrong boxes.** The held-out set gave 80 extra boxes against 15 for 1.57.0. In 76 of the 80 the face had not been found and a wrong pair
+    was reported on it instead (the edge of the hair, a glasses frame, the nostrils); 4 were not near any face. A wrong box is identified like
+    a face, and with a vault open Live View starts an automatic profile for a face nobody matches, so wrong boxes can make phantom
+    profiles: watch the Automatic Profiles window while this is tried on real people.
+  - **Glasses.** 12 of 43 faces wearing glasses were found (1.57.0: 20). The rule that removes a glasses frame also removes the true eyes of
+    about 3 percent of plain faces (4 of 150 on the drawn set). Giving the rule an iris test cured those 3 percent and lost most glasses
+    (16 of 43 became 8), so it was not kept; the frame of glasses is darker than an iris, so no comparison of irises can tell them apart.
+  - **Small faces.** 13 of 22 faces with the eyes 40 px apart or less were found; between 16 and 24 px it is reliable on some drawings and
+    not on others, and under 16 it does not look.
+  - **False faces.** A cartoon of two dark dots on a skin-coloured oval, and a drawn, textured hand (the gaps between its fingers), are called
+    faces (the hand's irises score 4.2; the irises of very dark skin score 6 to 9, so no threshold separates them). The test for it is
+    recorded as an expected failure.
+  - **Darker skin** has weaker irises (about 120 on pale skin, 30 on dark, 6 to 9 on very dark), so the checks that depend on them work least
+    well where they matter most; the held-out set found 5 of 7 faces of the darkest tone and 8 of 12 of the next.
+  A real face has shadows, highlights on glasses, hair with a parting and fringe, beards that are not one colour, make-up, a hat, a mask and
+  the camera's own sharpening, none of which were tried. How often it finds or invents a face on real video is unmeasured.
+- **Tried / Ruled out:** A trained detector: no model files or real training pictures here. A fixed skin-colour range for the search (1.57.0):
+  it cannot cover every skin tone at once. An absolute iris-strength threshold for reporting a face: it lost 21 true faces to remove 17 false
+  ones. Requiring a face to persist for some frames before a profile is made from it: the wrong pair on a still face repeats identically, so it
+  would only remove flicker. Searching the whole picture in every frame: about 200 ms at 640 x 480, 350 ms at 1280 x 720 and 700 ms at 1920 x 1080 with a large face in it
+  (pure Python, one core), so Live View now searches in full about every 0.8 s, on a worker thread, and follows the known eyes (7 to 44 ms) in between.
+- **Next step:** With consent, read real people under real light with glasses, beards, hats and masks; record every miss and wrong box; add a
+  second, independent check on a reported face (for example the face reader's own score on its crop) before Live View may start a profile from it.
+
+## KI-067: The overlay has only been drawn in previews and tested for geometry
+
+- **Reported date:** 2027-01-02
+- **Severity:** Low
+- **Environment:** Official 1.58.0; Live View on a real display.
+- **Component:** `gui/widgets/overlay.py`, `gui/widgets/live_view.py` (`_paint`)
+- **Steps to Reproduce:**
+  1. Open Live View on a real display with two or three people, one holding up a hand, on a busy or very bright background.
+- **Expected behavior:** Every face and hand has corner brackets, a name chip and a short column of readings beside it; nothing is written over a
+  face; no two chips or columns overlap; colour means a state; and each column is clearly its own face's.
+- **Actual behavior:** The overlay is worked out as plain data with no window (`overlay.build`) and was developed on rasterised previews of drawn
+  faces and tested for geometry (no text on a face, no overlaps between chips, columns and brackets, everything inside the picture, a crowd still
+  laid out). It has never been drawn on a real display. Text is measured by an estimate unless Tk's own font measure is passed, so chips are a
+  little roomy; overlaps are avoided between the overlay's own rectangles, not against the picture's content, so a busy background can still make
+  a chip hard to read. A readings column that lands in the gap between two faces was read as belonging to the nearer one; 1.58.0 outlines each
+  column and gives it a strip in its owner's colour, but whether that is enough to read at a glance has not been tried by a person looking at it.
+- **Tried / Ruled out:** A caption written on every part (1.57.0): it put "brows & eyelids: Ana 80%" and "irises: Ana 71%" over the eyes and over
+  each other. One colour per kind of part: the picture read as a rainbow, so colour now means a state.
+- **Next step:** Look at it on the Surface with real people and a real hand and record what is hard to read.
+
+## KI-068: The typing profile has only been tried on simulated typists
+
+- **Reported date:** 2027-01-02
+- **Severity:** High (for any claim about people)
+- **Environment:** Official 1.58.0; the Typing profile window, `biometrics typing ...`.
+- **Component:** `biometrics/engine/typing_profile.py`, `gui/widgets/typing_window.py`
+- **Steps to Reproduce:**
+  1. Learn two real people's typing in the window (a few hundred keystrokes each), then let one of them type in it and watch who it says.
+- **Expected behavior:** Whoever types is named, the answer gets surer as they keep typing, and a stranger is called "not like any profile".
+- **Actual behavior:** Not known on people. The profile keeps, for each key, how long it is held, for common letter pairs and every pair of fingers
+  how long it takes to get from one key to the next, the overall speed and how often the person corrects, as running statistics -- never the text
+  or the order of keys. On simulated typists (each with their own speed, hold time, per-key and per-pair habits and noise, all drawn from one random
+  family) the answer was right for 96 to 100 percent of 100 to 1,600-key stretches with four or eight typists enrolled on 1,500 keys each, and
+  "probably" was right every time it was said but once (96 percent with four typists at 400 keys); it said "probably" for 75 to 83 percent of
+  100-key stretches and 92 to 100 percent from 200. Strangers were named in 0 percent of tries up to 800 keys and in 17 percent at 1,600 keys.
+  A change of typist was followed in 200 to 300 keys on average (1.58.0; before that the old leader's lead was not overturned even after
+  1,000), with no false change in 450 stretches of the same typist. Real typing depends on the text (common words are fast), the keyboard and
+  layout, posture, fatigue and whether the person is thinking; real people will be harder to tell apart than simulated ones, and the
+  confidence is not a measured error rate. The statistics are per keyboard layout and per keyboard: a laptop profile does not carry over to a
+  mechanical keyboard. It can be copied by a program that replays the timings: it is a soft signal, not a lock. Letter-pair timings say
+  something about which pairs a person types (their language) though not what they typed; the profile is sealed with the keyring like a
+  template.
+  "Leave it running in the background" means the window: it reads the keys of its own text box only. It does not listen to other programs, by
+  design -- reading every program's keys is an operating-system hook and turns a lab tool into something that watches everything a person
+  types; it has not been built.
+- **Tried / Ruled out:** Learning from a fixed phrase (the existing keystroke reader): two samples must be the same keys in the same order, which
+  free typing never is. Adding up the log-likelihoods without forgetting: the lead built on one typist is not overturned by another in any
+  reasonable time. Forgetting faster: it lets a run of unlucky stretches flip the answer for the same typist. A separate judgment of the last three
+  stretches, replacing the evidence only when they name someone else with at least 99 percent, followed real changes and produced no false ones.
+- **Next step:** With consent, record real typists over several days on real keyboards, measure the error rate of "probably", and set the
+  tempering and the forgetting from that.
 
 ---
 

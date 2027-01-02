@@ -85,6 +85,15 @@ traits, height and a weight guess").
 Enrolment is automatic while a vault is unlocked. Its
 FrameReader is the camera reader face unlock uses too.
 
+What Live View draws is worked out by `gui/widgets/overlay.py` as plain data (no window in it, so it is tested without a display): corner
+brackets round each face and hand, one name chip attached to each, small unlabelled markers on the parts that were read, and a short column
+of readings beside each face or hand, never on it. Colour means a state -- green matched, red matched nobody, amber too close to call, grey
+not read -- every stroke has a dark halo so it shows on a dark room and on a bright window, and a readings column is outlined in its owner's
+colour so one that lands in the gap between two faces is still read as that face's (KI-067). The faces are found by
+`biometrics/engine/face_detector.py` on a worker thread: a full search about every 0.8 s and a follow of the known eyes in between.
+`gui/widgets/typing_window.py` (Live View > Typing profile...) learns and recognises a person's typing from free text in its own box
+(biometrics/README.md, "Typing profile").
+
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.
 

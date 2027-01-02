@@ -295,7 +295,8 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-from biometrics.engine import appearance, catalogue, live_identify, trait_history
+from biometrics.engine import appearance, catalogue, face_detector, live_identify, trait_history
+from gui.widgets import overlay
 
 PREVIEW_WIDTH = 640
 IDENTIFY_SECONDS = 2.0
@@ -594,6 +595,122 @@ def trait_rows(tracked: list, measured: dict, fits: dict, locked) -> list:
     return rows
 
 
+def decision_state(decision) -> str:
+    """The overlay state ("match", "unknown", "unsure" or "wait") of an identification decision."""
+    return {"match": "match", "no_match": "unknown", "no_faces_enrolled": "unknown", "ambiguous": "unsure",
+            "duplicate": "unsure", "not_enrolled": "wait", "no_reading": "wait"}.get(decision, "wait")
+
+
+def reading_text(region: dict) -> str:
+    """The short text of one reading beside a face or hand: "Ana 71%", "unknown 30%", "none enrolled", or why not."""
+    best = region.get("best") or {}
+    decision = region["decision"]
+    if decision == "not_enrolled":
+        return "none enrolled"
+    if decision == "no_reading":
+        return region.get("reason") or "no reading"
+    if decision == "match":
+        return f"{best.get('label', '')} {best.get('percent', 0)}%".strip()
+    return f"unknown {best.get('percent', 0)}%"
+
+
+def part_reading(name: str, regions: list):
+    """One row for a kind of part that has several regions (two irises, two ears): the one with the highest percentage
+    among those that were read, or None when none was."""
+    read = [r for r in regions if r["decision"] != "no_reading"]
+    if not read:
+        return None
+    best = max(read, key=lambda r: (r["decision"] == "match", (r.get("best") or {}).get("percent", 0)))
+    return {"name": name, "text": reading_text(best), "state": decision_state(best["decision"])}
+
+
+def face_marks(frame, eyes) -> dict:
+    """What face_landmarks finds on one face in this frame: the pupils, brows, lids, nose and lips."""
+    from biometrics.engine import face_finder, face_landmarks
+    gray = face_finder.gray_picture(frame)
+    if gray is None:
+        return {}
+    w, h = frame["width"], frame["height"]
+    d = max(8.0, ((eyes[1][0] - eyes[0][0]) ** 2 + (eyes[1][1] - eyes[0][1]) ** 2) ** 0.5)
+    return {"pupils": [face_landmarks.find_pupil(gray, w, h, eye, d) for eye in eyes],
+            "brows": [face_landmarks.find_brow(gray, w, h, eye, d) for eye in eyes],
+            "lids": [face_landmarks.find_lid(gray, w, h, eye, d) for eye in eyes],
+            "nose": face_landmarks.find_nose(gray, w, h, eyes),
+            "mouth": face_landmarks.find_mouth(gray, w, h, eyes)}
+
+
+def person_scene(track_id, box, person, colour, caption, eyes, marks, scan_parts, scale, frame_size) -> dict:
+    """The overlay description of one face (see gui.widgets.overlay): its box and caption, a ring on each iris that was
+    read, lines for the brows and lids, ears, nose and lips, and one short reading per kind of part. Everything in screen
+    pixels (``scale`` frame pixels per screen pixel). A face not yet identified is "checking"."""
+    shrink = lambda flat: [v / scale for v in flat]
+    best = (person or {}).get("best") or {}
+    scene = {"id": track_id, "box": tuple(v / scale for v in box), "colour": colour, "caption": caption,
+             "percent": best.get("percent") if person else None,
+             "state": decision_state(person["decision"]) if person else "wait", "checking": person is None,
+             "rings": [], "lines": [], "readings": []}
+    if not eyes:
+        return scene                                        # parts are only drawn where the eyes were found
+    marks = marks or {}
+    regions = {r["region"]: r for r in (person or {}).get("regions", []) if r["decision"] != "no_reading"}
+    width, height = frame_size
+    if "face" in scan_parts:
+        if marks.get("nose"):
+            scene["lines"] += [{"points": shrink(f), "state": "tracking"} for f in live_identify.nose_lines(marks["nose"], eyes)]
+        if marks.get("mouth"):
+            scene["lines"] += [{"points": shrink(f), "state": "tracking"} for f in live_identify.lip_lines(marks["mouth"], eyes)]
+    if "periocular" in scan_parts:
+        state = decision_state(regions["brows & eyelids"]["decision"]) if "brows & eyelids" in regions else "wait"
+        for key in ("brows", "lids"):
+            scene["lines"] += [{"points": shrink([v for p in found for v in p]), "state": state}
+                               for found in (marks.get(key) or []) if found]
+    pupils = marks.get("pupils") or []
+    for name, part in ((n, b) for n, _m, b in live_identify.region_boxes(box, width, height, eyes)):
+        region = regions.get(name)
+        if region is None or region["modality"] not in scan_parts:
+            continue
+        state = decision_state(region["decision"])
+        left, top, right, bottom = part
+        if region["modality"] == "iris":
+            pupil = pupils[0 if name == "left iris" else -1] if pupils else None
+            cx, cy = pupil if pupil else ((left + right) / 2, (top + bottom) / 2)
+            scene["rings"].append({"cx": cx / scale, "cy": cy / scale, "r": min(right - left, bottom - top) / 2 / scale, "state": state})
+        elif region["modality"] == "ear":
+            outer = (0.75, 1.25) if name == "left ear" else (0.25, 0.75)
+            scene["lines"].append({"points": shrink(live_identify.oval_points(part, *outer, 24)), "state": state})
+    for label, modality in (("brows", "periocular"), ("irises", "iris"), ("ears", "ear")):
+        if modality in scan_parts:
+            row = part_reading(label, [r for r in (person or {}).get("regions", []) if r["modality"] == modality])
+            if row:
+                scene["readings"].append(row)
+    return scene
+
+
+def hand_scene(number, hand, result, locked, scale) -> dict:
+    """The overlay description of one followed hand: its box and caption (hand_style), the palm, each fingertip and one
+    short reading per reading made (or why it could not be). A hand missed this time is drawn held."""
+    colour, caption = hand_style(number, result, locked, hand.get("held", False))
+    state = "unknown" if colour == UNKNOWN else "unsure" if colour == UNSURE else "wait" if colour == HAND_GREY else "match"
+    best = (result or {}).get("best") or {}
+    readings = []
+    for region in (result or {}).get("regions", []):
+        readings.append({"name": region["region"], "text": reading_text(region), "state": decision_state(region["decision"])})
+    cx, cy = hand["centre"]
+    return {"id": number, "box": tuple(v / scale for v in hand["box"]), "colour": colour, "caption": caption,
+            "percent": best.get("percent") if state == "match" and (result or {}).get("by") == "print" else None,
+            "state": state, "centre": (cx / scale, cy / scale), "radius": hand["radius"] / scale,
+            "tips": [(x / scale, y / scale) for x, y in hand.get("tips", [])], "readings": readings,
+            "held": bool(hand.get("held"))}
+
+
+def _rounded(box, r):
+    """The points of a rounded rectangle, for a smoothed Tk polygon."""
+    x0, y0, x1, y1 = box
+    r = min(r, (x1 - x0) / 2.0, (y1 - y0) / 2.0)
+    return [x0 + r, y0, x1 - r, y0, x1, y0, x1, y0 + r, x1, y1 - r, x1, y1, x1 - r, y1, x0 + r, y1, x0, y1, x0, y1 - r,
+            x0, y0 + r, x0, y0]
+
+
 class FrameReader:
     """Reads checked frames from a camera source on a background thread and
     keeps only the newest: .latest is (frame, time) or None, .error the
@@ -669,6 +786,9 @@ class LiveViewWindow(tk.Toplevel):
         self._scan_parts = list(preferences.load()["scan_parts"])
         from biometrics.engine.face_finder import Tracker
         self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
+        self._face_detector, self._detector_size = face_detector.FaceDetector(), None    # the worker's searcher, new for each picture size
+        self._faces_found, self._faces_busy = None, False      # a finished face search waiting to be taken up / one running
+        self._eyes, self._steady = {}, {}                       # person number -> the steady eyes found on their face
         self._results = {}                    # person number -> their latest identification, kept while followed
         from biometrics.engine import hand_finder
         self._hand_tracker, self._hands = hand_finder.HandTracker(), []     # [(hand number, hand)] followed
@@ -829,6 +949,7 @@ class LiveViewWindow(tk.Toplevel):
         self._reader = FrameReader(self.source, max_fps=fps)
         self._reader.start()
         self._tracker, self._tracked, self._tracked_size = type(self._tracker)(), [], None
+        self._faces_found = None                            # a search of the old settings is no answer
         self._log(f"camera set to {choice}, {rate} frames per second; reopening")
 
     def save_allowed(self) -> bool:
@@ -874,6 +995,9 @@ class LiveViewWindow(tk.Toplevel):
                                  "Kept on the profile while a vault is open.",
                        variable=self._traits_var, command=self._traits_changed, wraplength=520, justify="left",
                        anchor="w").pack(fill="x", pady=(6, 0))
+        ttk.Button(box, text="Typing profile...", command=self._open_typing).pack(anchor="w", pady=(6, 0))
+        ttk.Label(box, text="Learns (or recognises) how you type from anything typed in its own box; it cannot see any other "
+                            "program.", wraplength=520, justify="left").pack(fill="x")
         self._show_scan_rows()
 
     def _show_scan_rows(self):
@@ -898,6 +1022,18 @@ class LiveViewWindow(tk.Toplevel):
                 lines.append(f"{label}: " + ", ".join(f"{catalogue.label(m)} {n} of 5"
                                                       for m, n in counts.items()))
         return "\n".join(lines + [CAPTURE_NOTE])
+
+    def _open_typing(self):
+        """Open the typing profile window (one at a time): learn or recognise a person's typing rhythm from free text."""
+        from gui.widgets.typing_window import TypingWindow
+        existing = self.__dict__.get("_typing")
+        try:
+            if existing is not None and existing.winfo_exists():
+                existing.lift()
+                return
+        except Exception:                                   # noqa: BLE001 - a closed window: open a new one
+            pass
+        self._typing = TypingWindow(self, self.identity_source)
 
     def _traits_changed(self):
         from biometrics.engine import profile_storage
@@ -1268,11 +1404,17 @@ class LiveViewWindow(tk.Toplevel):
         self.canvas.delete("all")
         self.canvas.create_image(0, 0, image=self._photo, anchor="nw")
         tracked = self._follow(frame)
-        locked = self._locked or False
+        self._paint(overlay.build(self._scene(frame, tracked), self._measure))
+        if time.monotonic() - self._table_at >= TABLE_SECONDS:
+            self._refresh_tables(frame)
+
+    def _scene(self, frame, tracked) -> dict:
+        """Everything on the picture as a gui.widgets.overlay scene: every hand, every face followed and a status chip."""
+        scale, locked = self._scale, self._locked or False
+        scene = {"width": frame["width"] / scale, "height": frame["height"] / scale, "people": [], "hands": [], "status": None}
         for number, hand in self._hands:
-            self._draw_hand(number, hand, self._hand_results.get(number), locked)
+            scene["hands"].append(hand_scene(number, hand, self._hand_results.get(number), locked, scale))
         for track_id, box in tracked:
-            left, top, right, bottom = (v / self._scale for v in box)
             person = self._results.get(track_id)
             if person is None and track_id == GRAY_SLOT:
                 continue                                    # nothing shown until a face is identified there
@@ -1280,91 +1422,207 @@ class LiveViewWindow(tk.Toplevel):
                 colour, caption = track_colour(track_id), waiting_caption(track_id, locked)
             else:
                 colour, caption = box_style(person)
-            self._draw_person(frame, track_id, box, person, colour, caption)
-        if time.monotonic() - self._table_at >= TABLE_SECONDS:
-            self._refresh_tables(frame)
+            scene["people"].append(person_scene(track_id, box, person, colour, caption, self._eyes.get(track_id),
+                                                self._marks.get(track_id), self._scan_parts, scale,
+                                                (frame["width"], frame["height"])))
+        if scene["people"] or scene["hands"]:
+            if locked:
+                scene["status"] = {"text": blocked_text(locked) + " - nothing is identified", "state": "warn"}
+            elif self.save_allowed():
+                scene["status"] = {"text": "vault open - saving what is seen", "state": "ok"}
+            else:
+                scene["status"] = {"text": "no vault open - nothing is saved", "state": "neutral"}
+        return scene
 
-    def _line(self, flat, shade, width=1):
-        """One thin, smoothed line in screen pixels (flat frame pixels in)."""
-        if len(flat) >= 4:
-            self.canvas.create_line([v / self._scale for v in flat], fill=shade, width=width, smooth=True)
+    def _measure(self, text, size, bold) -> float:
+        """The width in pixels of ``text`` in the window's own font (an estimate where Tk fonts are not available)."""
+        try:
+            from tkinter import font as tkfont
+            key = (size, bool(bold))
+            fonts = self.__dict__.setdefault("_fonts", {})
+            if key not in fonts:
+                fonts[key] = tkfont.Font(family="TkDefaultFont", size=size, weight="bold" if bold else "normal")
+            return float(fonts[key].measure(text))
+        except Exception:                                   # noqa: BLE001 - no Tk fonts: the estimate will do
+            return overlay.estimate_width(text, size, bold)
 
-    def _draw_person(self, frame, track_id, box, person, colour, caption):
-        """Thin lines on what was found on this face this frame: a fine face
-        outline in the profile's colour with a small name tag, each brow and
-        upper lid as found, a ring and dot on each iris and pupil, the curve
-        of each ear, the nose's bridge and nostrils, and the lips. Each kind
-        of part keeps its own colour (live_identify.PART_COLOURS); a part
-        that was not found has no line."""
-        scale, colours = self._scale, live_identify.PART_COLOURS
-        left, top, right, bottom = box
-        self._line(live_identify.oval_points(box, 0, 1, 48), colour)
-        tag_x, tag_y = left / scale, top / scale
-        self.canvas.create_rectangle(tag_x, tag_y - 15, tag_x + 6 + 6 * len(caption), tag_y - 1,
-                                     fill=colour, outline="")
-        self.canvas.create_text(tag_x + 3, tag_y - 2, text=caption, fill="white", anchor="sw",
-                                font=("TkDefaultFont", 8, "bold"))
-        eyes = getattr(self, "_eyes", {}).get(track_id)
-        if not eyes:
-            return                                          # parts are only drawn where the eyes were found
-        marks = self._marks.get(track_id, {})
-        regions = {r["region"]: r for r in (person or {}).get("regions", []) if r["decision"] != "no_reading"}
-        if "face" in self._scan_parts:
-            if marks.get("nose"):
-                for flat in live_identify.nose_lines(marks["nose"], eyes):
-                    self._line(flat, colours["nose"])
-            if marks.get("mouth"):
-                for flat in live_identify.lip_lines(marks["mouth"], eyes):
-                    self._line(flat, colours["mouth"])
-        if "periocular" in self._scan_parts:
-            for key in ("brows", "lids"):
-                for found in marks.get(key) or []:
-                    if found:
-                        self._line([v for p in found for v in p], colours["periocular"])
-        here = {n: b for n, _m, b in live_identify.region_boxes(box, frame["width"], frame["height"], eyes)}
-        pupils = marks.get("pupils") or []
-        for name, part in here.items():
-            region = regions.get(name)
-            modality = region["modality"] if region else None
-            if region is None or modality not in self._scan_parts:
-                continue
-            shade = colours[modality]
-            r_left, r_top, r_right, r_bottom = part
-            if modality == "iris":
-                pupil = pupils[0 if name == "left iris" else -1] if pupils else None
-                cx, cy = pupil if pupil else ((r_left + r_right) / 2, (r_top + r_bottom) / 2)
-                radius = min(r_right - r_left, r_bottom - r_top) / 2
-                self._line(live_identify.oval_points((cx - radius, cy - radius, cx + radius, cy + radius)), shade)
-                self.canvas.create_oval(cx / scale - 1.5, cy / scale - 1.5, cx / scale + 1.5, cy / scale + 1.5,
-                                        fill=shade, outline="")
-            elif modality == "ear":                         # the ear's outer curve only
-                outer = (0.75, 1.25) if name == "left ear" else (0.25, 0.75)
-                self._line(live_identify.oval_points(part, *outer, 24), shade)
-            if modality != "iris" or name == "left iris":   # one caption per kind of part is enough
-                label = part_caption(region if modality != "iris" else dict(region, region="irises"))
-                self.canvas.create_text(r_left / scale, r_top / scale - 1, text=label, fill=shade, anchor="sw",
-                                        font=("TkDefaultFont", 7))
+    def _paint(self, commands):
+        """Draw gui.widgets.overlay commands on the canvas."""
+        canvas = self.canvas
+        for command in commands:
+            op = command["op"]
+            if op == "line":
+                canvas.create_line(command["points"], fill=command["fill"], width=command["width"],
+                                   smooth=command.get("smooth", False), capstyle="round", joinstyle="round")
+            elif op == "round":
+                canvas.create_polygon(_rounded(command["box"], command["radius"]), smooth=True, fill=command["fill"],
+                                      outline=command.get("outline") or "")
+            elif op == "rect":
+                canvas.create_rectangle(*command["box"], fill=command.get("fill") or "", outline=command.get("outline") or "",
+                                        width=command.get("width", 1))
+            elif op == "oval":
+                canvas.create_oval(*command["box"], fill=command.get("fill") or "", outline=command.get("outline") or "",
+                                   width=command.get("width", 1))
+            elif op == "text":
+                canvas.create_text(*command["xy"], text=command["text"], fill=command["fill"], anchor=command["anchor"],
+                                   font=("TkDefaultFont", command["size"], "bold" if command["bold"] else "normal"))
 
-    def _draw_hand(self, number, hand, result, locked):
-        """A thin ring on the palm, a line to each finger and thumb tip, and a name tag: in the colour of
-        the profile the hand is taken to be, red when it matched nobody, grey when not yet read. Each
-        reading (hand shape, palm print) that was made has its own short caption under the tag."""
-        scale = self._scale
-        colour, caption = hand_style(number, result, locked, hand.get("held", False))
-        cx, cy = hand["centre"]
-        radius = hand["radius"]
-        self._line(live_identify.oval_points((cx - radius, cy - radius, cx + radius, cy + radius), 0, 1, 40), colour)
-        for tip_x, tip_y in hand.get("tips", []):
-            self._line([cx, cy, tip_x, tip_y], colour)
-        left, top = hand["box"][0], hand["box"][1]
-        tag_x, tag_y = left / scale, top / scale
-        self.canvas.create_rectangle(tag_x, tag_y - 15, tag_x + 6 + 6 * len(caption), tag_y - 1, fill=colour, outline="")
-        self.canvas.create_text(tag_x + 3, tag_y - 2, text=caption, fill="white", anchor="sw",
-                                font=("TkDefaultFont", 8, "bold"))
-        for index, region in enumerate((result or {}).get("regions", [])):
-            shade = live_identify.PART_COLOURS.get(region["modality"], colour)
-            self.canvas.create_text(tag_x + 3, tag_y + 2 + 11 * index, text=hand_caption(region), fill=shade,
-                                    anchor="nw", font=("TkDefaultFont", 7))
+    def _search_hands(self, frame, faces):
+        """Worker thread: find the hands in a frame. The window takes the answer up in _follow_hands, so the
+        search (70 to 100 ms in pure Python) never holds up the picture."""
+        from biometrics.engine import hand_finder
+        try:
+            found = hand_finder.find_hands(frame, faces)
+        except Exception:                                   # noqa: BLE001 - a bad frame is no hands
+            found = None
+        self._hands_found = [] if found is None else found
+        self._hands_busy = False
+
+    def _follow_hands(self, frame):
+        """Follow the hands while a hand part is ticked under Scan for: take up a finished search, and start
+        the next one (HAND_SECONDS apart) with this frame and the faces followed, which are left out."""
+        if not any(m in self._scan_parts for m in HAND_PARTS):
+            if self._hands:
+                from biometrics.engine import hand_finder
+                self._hands, self._hand_results, self._hand_tracker = [], {}, hand_finder.HandTracker()
+            return
+        found, self._hands_found = self._hands_found, None
+        if found is not None:
+            self._hands = self._hand_tracker.update(found)
+            following = {number for number, _hand in self._hands}
+            self._hand_results = {n: r for n, r in self._hand_results.items() if n in following}
+        now = time.monotonic()
+        if not self._hands_busy and now - self._hands_at >= HAND_SECONDS:
+            self._hands_busy, self._hands_at = True, now
+            threading.Thread(target=self._search_hands, args=(frame, [box for _slot, box in self._tracked]),
+                             daemon=True).start()
+
+    def _search_faces(self, frame):
+        """Worker thread: find the faces in a frame and what is on each (the eyes, the pupils, brows, nose and lips), so
+        the window -- which only tracks and smooths -- is never held up by a search of a few hundred milliseconds."""
+        from biometrics.engine import face_finder
+        try:
+            size = (frame["width"], frame["height"])
+            if getattr(self, "_detector_size", None) != size:
+                self._face_detector, self._detector_size = face_detector.FaceDetector(), size      # faces of another size are no help
+            people = face_finder.as_people(self._face_detector.update(frame))       # a full search now and then, a track in between
+            marks = None if people is None else [face_marks(frame, person["eyes"]) for person in people]
+        except Exception:                                   # noqa: BLE001 - a bad frame is no faces
+            people, marks = [], []
+        self._faces_found = (people, marks, (frame["width"], frame["height"]))
+        self._faces_busy = False
+
+    def _follow(self, frame) -> list:
+        """[(person number, box)] for this frame: every face face_detector finds, numbered by the tracker so a box keeps its
+        person as they move. The search runs on a worker thread, at most every FIND_SECONDS; the boxes in between are the
+        last ones. Frames with no gray picture use one fixed box."""
+        size = (frame["width"], frame["height"])
+        if self._tracked_size != size:
+            self._tracked_size = size
+            self._faces_found = None                        # a search of another picture size is no answer
+        taken, self._faces_found = self._faces_found, None
+        if taken is not None and taken[2] == size:
+            self._apply_faces(frame, *taken[:2])
+        now = time.monotonic()
+        if not self._faces_busy and now - self._found_at >= FIND_SECONDS:
+            self._faces_busy, self._found_at = True, now
+            threading.Thread(target=self._search_faces, args=(frame,), daemon=True).start()
+        self._follow_hands(frame)
+        return self._tracked
+
+    def _apply_faces(self, frame, people, marks):
+        """Take up a finished search: number the faces, hold their eyes steady, smooth what was found on them."""
+        from biometrics.engine import face_finder, face_landmarks
+        if people is None:                                  # no gray picture: try the middle of the picture only
+            self._tracked = [(GRAY_SLOT, live_identify.guide_box(frame["width"], frame["height"]))]
+        else:
+            self._tracked = self._tracker.update([person["box"] for person in people])
+        steady = self._steady
+        self._steady = {slot: steady.get(slot) or face_finder.SteadyEyes() for slot, _ in self._tracked}
+        self._eyes, placed = {}, []
+        for slot, box in self._tracked:
+            index = None
+            if people:
+                cx, cy, w = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, box[2] - box[0]
+                near = [(((p["box"][0] + p["box"][2]) / 2 - cx) ** 2 + ((p["box"][1] + p["box"][3]) / 2 - cy) ** 2, i)
+                        for i, p in enumerate(people)]
+                if near and min(near)[0] ** 0.5 <= w:
+                    index = min(near)[1]
+            eyes = self._steady[slot].update(people[index]["eyes"] if index is not None else None)
+            self._eyes[slot] = eyes
+            # face box and part boxes both come from the steady eyes, so they move together
+            if eyes:
+                box = face_finder.face_from_eyes(eyes, frame["width"], frame["height"])
+                self._last_face[slot] = box
+                found = marks[index] if index is not None and marks else {}
+                before = self._marks.get(slot, {})
+                self._marks[slot] = {k: face_landmarks.smooth(before.get(k), v) for k, v in found.items()}
+            else:
+                self._marks.pop(slot, None)
+                box = self._last_face.get(slot) or face_box_limit(box)
+            placed.append((slot, box))
+        self._tracked = placed
+        following = {slot for slot, _ in self._tracked}
+        self._results = {slot: p for slot, p in self._results.items() if slot in following}
+
+    def _scene(self, frame, tracked) -> dict:
+        """Everything on the picture as a gui.widgets.overlay scene: every hand, every face followed and a status chip."""
+        scale, locked = self._scale, self._locked or False
+        scene = {"width": frame["width"] / scale, "height": frame["height"] / scale, "people": [], "hands": [], "status": None}
+        for number, hand in self._hands:
+            scene["hands"].append(hand_scene(number, hand, self._hand_results.get(number), locked, scale))
+        for track_id, box in tracked:
+            person = self._results.get(track_id)
+            if person is None and track_id == GRAY_SLOT:
+                continue                                    # nothing shown until a face is identified there
+            if person is None:
+                colour, caption = track_colour(track_id), waiting_caption(track_id, locked)
+            else:
+                colour, caption = box_style(person)
+            scene["people"].append(person_scene(track_id, box, person, colour, caption, self._eyes.get(track_id),
+                                                self._marks.get(track_id), self._scan_parts, scale,
+                                                (frame["width"], frame["height"])))
+        if scene["people"] or scene["hands"]:
+            if locked:
+                scene["status"] = {"text": blocked_text(locked) + " - nothing is identified", "state": "warn"}
+            elif self.save_allowed():
+                scene["status"] = {"text": "vault open - saving what is seen", "state": "ok"}
+            else:
+                scene["status"] = {"text": "no vault open - nothing is saved", "state": "neutral"}
+        return scene
+
+    def _measure(self, text, size, bold) -> float:
+        """The width in pixels of ``text`` in the window's own font (an estimate where Tk fonts are not available)."""
+        try:
+            from tkinter import font as tkfont
+            key = (size, bool(bold))
+            fonts = self.__dict__.setdefault("_fonts", {})
+            if key not in fonts:
+                fonts[key] = tkfont.Font(family="TkDefaultFont", size=size, weight="bold" if bold else "normal")
+            return float(fonts[key].measure(text))
+        except Exception:                                   # noqa: BLE001 - no Tk fonts: the estimate will do
+            return overlay.estimate_width(text, size, bold)
+
+    def _paint(self, commands):
+        """Draw gui.widgets.overlay commands on the canvas."""
+        canvas = self.canvas
+        for command in commands:
+            op = command["op"]
+            if op == "line":
+                canvas.create_line(command["points"], fill=command["fill"], width=command["width"],
+                                   smooth=command.get("smooth", False), capstyle="round", joinstyle="round")
+            elif op == "round":
+                canvas.create_polygon(_rounded(command["box"], command["radius"]), smooth=True, fill=command["fill"],
+                                      outline=command.get("outline") or "")
+            elif op == "rect":
+                canvas.create_rectangle(*command["box"], fill=command.get("fill") or "", outline=command.get("outline") or "",
+                                        width=command.get("width", 1))
+            elif op == "oval":
+                canvas.create_oval(*command["box"], fill=command.get("fill") or "", outline=command.get("outline") or "",
+                                   width=command.get("width", 1))
+            elif op == "text":
+                canvas.create_text(*command["xy"], text=command["text"], fill=command["fill"], anchor=command["anchor"],
+                                   font=("TkDefaultFont", command["size"], "bold" if command["bold"] else "normal"))
 
     def _search_hands(self, frame, faces):
         """Worker thread: find the hands in a frame. The window takes the answer up in _follow_hands, so the
@@ -1431,24 +1689,6 @@ class LiveViewWindow(tk.Toplevel):
         self._follow_hands(frame)
         return self._tracked
 
-    def _find_marks(self, frame, slot, eyes):
-        """Find this person's pupils, nostrils and lip line in this frame
-        (face_landmarks) and move the drawn ones half way to them, so the
-        outlines follow the nose and lips without shaking."""
-        from biometrics.engine import face_finder, face_landmarks
-        gray = face_finder.gray_picture(frame)
-        if gray is None:
-            return
-        w, h = frame["width"], frame["height"]
-        d = max(8.0, ((eyes[1][0] - eyes[0][0]) ** 2 + (eyes[1][1] - eyes[0][1]) ** 2) ** 0.5)
-        found = {"pupils": [face_landmarks.find_pupil(gray, w, h, eye, d) for eye in eyes],
-                 "brows": [face_landmarks.find_brow(gray, w, h, eye, d) for eye in eyes],
-                 "lids": [face_landmarks.find_lid(gray, w, h, eye, d) for eye in eyes],
-                 "nose": face_landmarks.find_nose(gray, w, h, eyes),
-                 "mouth": face_landmarks.find_mouth(gray, w, h, eyes)}
-        before = self._marks.get(slot, {})
-        self._marks[slot] = {k: face_landmarks.smooth(before.get(k), v) for k, v in found.items()}
-
     def identify_now(self):
         latest = self._reader.latest
         if latest is None or self._identifying:
@@ -1464,7 +1704,7 @@ class LiveViewWindow(tk.Toplevel):
             self._log("vault open: enrolling and saving automatically")
         boxes = list(self._follow(latest[0]))
         hands = [(n, h) for n, h in self._hands if not h.get("held")]
-        looks = [(slot, eyes) for slot, eyes in getattr(self, "_eyes", {}).items() if eyes]
+        looks = [(slot, eyes) for slot, eyes in self._eyes.items() if eyes]
         threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save, hands, looks),
                          daemon=True).start()
 

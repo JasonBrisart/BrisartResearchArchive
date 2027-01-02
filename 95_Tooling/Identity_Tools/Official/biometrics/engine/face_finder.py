@@ -3,93 +3,68 @@ File: biometrics/engine/face_finder.py
 
 Purpose
 -------
-Finds the faces in a colour camera picture, wherever they are and however
-many there are, and keeps a steady number on each person from frame to
-frame so Live View's boxes follow the faces they belong to. Brisart Research
-Archive code with no outside library: skin-coloured regions are found on a
-small copy of the picture (YCbCr skin range), joined into blobs, and the
-blobs shaped like a head are kept as a box around the face. Colour is read
-from the camera's own samples (pixel_formats.sample_rgb), so RGB, BGRA and
-YUV cameras all work.
+The face-following half of Live View: finds the faces in a colour camera picture (by their eyes, through
+biometrics/engine/face_detector.py, so it does not depend on the skin tone), keeps a steady number on each person from frame to
+frame so Live View's boxes follow the faces they belong to, holds each face's eyes steady, and keeps the skin-colour test and the
+pixel readers the hand finder and the appearance readers share. Brisart Research Archive code with no outside library. Colour is read
+from the camera's own samples (pixel_formats.sample_rgb), so RGB, BGRA and YUV cameras all work.
+
+Until 1.58.0 the faces were found here by a fixed skin-colour range (blobs, then eyes inside them); that search found none of the two
+darkest drawn skin tones and lost faces against skin-coloured backdrops (KI-053), and is gone. The skin test stays, unchanged, because
+hand_finder was built and measured with it.
 
 Public interface:
-- find_faces(frame, max_faces=MAX_FACES) -> list of (left, top, right,
-  bottom) in frame pixels, largest first; None when the frame is not 8-bit
-  colour (the caller falls back to fixed boxes).
-- skin_mask(frame, work_width=WORK_WIDTH) -> (rows, step) or None: the
-  skin test find_faces uses, for a copy of any width (hand_finder uses 320);
-  skin_pixel(r, g, b) -> bool, the same test for one pixel; full_rgb(frame)
-  -> (w, h, RGB bytes) of every pixel, kept on the frame (hand_finder reads a
-  hand's silhouette from it at full resolution); rgb_window(frame, box) ->
-  (x0, y0, w, h, RGB bytes) of just one box at full resolution (appearance
-  reads the regions of a face from it).
-- class Tracker -- update(boxes) -> [(track_id, box), ...] for every face
-  still followed: a box near where a face was last time keeps that face's
-  number and moves smoothly; a face missed by a search keeps its box for
-  up to KEEP_FRAMES searches, so boxes stay on screen instead of blinking.
-- find_eyes(frame, box) -> ((x, y), (x, y)) or None; face_from_eyes(eyes,
-  width, height) -> face box; eyes_near(frame, box); class SteadyEyes;
-  gray_picture(frame) -> 8-bit gray bytes (checked frame's own, or made
-  from its colour), kept on the frame.
-- An eye is a dark iris-sized spot brighter on both sides and below; of
-  the eight strongest, the level, face-centred pair is taken -- shadows
-  and hair at the face's edge (bright on one side only) are not eyes.
+- find_people(frame, max_faces=MAX_FACES) -> list of {"eyes", "box", "d", "roll", "score", "cues"}, best first, or None when the frame is not
+  8-bit colour (the caller falls back to fixed boxes); the eyes found are kept on the frame for eyes_near(). as_people(found) -> the same
+  records for what face_detector.detect() or FaceDetector.update() returned.
+- find_faces(frame, max_faces=MAX_FACES) -> list of (left, top, right, bottom) in frame pixels, largest first: the boxes of find_people();
+  None when the frame is not 8-bit colour.
+- skin_mask(frame, work_width=WORK_WIDTH) -> (rows, step) or None: the fixed YCbCr skin test for a copy of any width (hand_finder uses 320);
+  skin_pixel(r, g, b) -> bool, the same test for one pixel; full_rgb(frame) -> (w, h, RGB bytes) of every pixel, kept on the frame
+  (hand_finder reads a hand's silhouette from it at full resolution); rgb_window(frame, box) -> (x0, y0, w, h, RGB bytes) of just one box at
+  full resolution (face_detector and appearance read the regions of a face from it).
+- class Tracker -- update(boxes) -> [(track_id, box), ...] for every face still followed: a box near where a face was last time keeps that
+  face's number and moves smoothly; a face missed by a search keeps its box for up to KEEP_FRAMES searches, so boxes stay on screen instead of
+  blinking.
+- find_eyes(frame, box) -> ((x, y), (x, y)) or None: the eyes inside a face box already found (live_identify uses it for a box it was given);
+  face_from_eyes(eyes, width, height) -> face box; eyes_near(frame, box); class SteadyEyes; gray_picture(frame) -> 8-bit gray bytes (checked
+  frame's own, or made from its colour), kept on the frame; one_box_per_face(boxes).
 
 Communication / relationships
 -----------------------------
-Depends on hardware.connectors.pixel_formats (sample_rgb). Standard
-library: collections. Imported by gui/widgets/live_view.py;
-the boxes go to biometrics.engine.live_identify.identify_people(boxes=...).
-Covered by tests: biometrics/tests/test_face_finder.py.
+Depends on hardware.connectors.pixel_formats (sample_rgb) and biometrics.engine.face_detector (find_people). Standard library: math.
+Imported by gui/widgets/live_view.py, biometrics/engine/hand_finder.py, face_detector.py, appearance.py, live_identify.py; the boxes go to
+biometrics.engine.live_identify.identify_people(boxes=...).
+Covered by tests: biometrics/tests/test_face_finder.py, test_face_detector.py, test_hand_finder.py.
 
 Settings / parameters
 ---------------------
-- WORK_WIDTH = 160 -- width of the copy searched (a 1080p frame is read
-  every 12th pixel).
-- Skin: Y > 40, 77 <= Cb <= 127, 133 <= Cr <= 173 (BT.601).
-- MIN_AREA = 0.002 of the picture; head shape: height/width 0.7-2.6, at
-  least 35% of its box skin-coloured.
-- MAX_FACES = 10. Tracker: MATCH_DISTANCE = 1.0 box widths; SMOOTHING =
-  0.85 (a box moves 85% of the way to the new face each search); a face
-  unseen for more than KEEP_FRAMES = 10 searches (1 second in Live View)
-  loses its box and number.
+- WORK_WIDTH = 160 -- width of the copy the skin test reads (a 1080p frame is read every 12th pixel).
+- Skin: Y > 40, 77 <= Cb <= 127, 133 <= Cr <= 173 (BT.601) and red at least 0.8x yellow.
+- MAX_FACES = 10. Tracker: MATCH_DISTANCE = 1.0 box widths; SMOOTHING = 0.85 (a box moves 85% of the way to the new face each search); a face
+  unseen for more than KEEP_FRAMES = 10 searches loses its box and number.
+- The search settings (sizes, gates, selection rules) are face_detector's.
 
 Edge cases
 ----------
-- Gray, infrared, depth, 16-bit, Bayer and compressed (MJPEG) frames give
-  None.
-- A blob taller than a head (face, neck, bare shoulders) is cut to 1.3 head
-  widths from its top, and its width is the head's, not the shoulders'.
-- Hair, ears and other small skin pieces beside or inside a face's box are
-  merged into that face (one_box_per_face), so one person gets one box; a
-  held box that now overlaps a seen one is dropped.
-- Cream, beige and wood (bedding, walls, furniture) are yellower than skin
-  and are not skin: a cell is skin only when its red (Cr) is at least 0.8x
-  its yellow (128 - Cb).
-- Each head row is its widest run of skin, so stray skin at the side
-  (a hand, a shoulder) does not widen the box.
-- Person numbers are the lowest free number; a face that comes back where
-  a face just left gets that number back (Tracker.lost).
-- A skin area is a face only when find_eyes finds two eye-like dark spots
-  at the same height in its upper part; the box is then built on the eyes
-  (face_from_eyes), so it sits on the face, not on hair, neck or chest.
-  Hands and arms have no eyes and are not boxed.
-- Eye readings are noisy from frame to frame. SteadyEyes (one per followed
-  face in Live View) follows the median of the last STEADY_WINDOW readings,
-  holds still while that median is within 6% of where the eyes are, then
-  moves 70% of the way and changes their spacing -- the size of every box -- by
-  15% of the difference; a
-  reading more than 1.0 eye distance away or 30% wider or narrower is set
-  aside unless STEADY_TRUST readings in a row agree.
-- Two faces touching become one blob and one box.
+- Gray, infrared, depth, 16-bit, Bayer and compressed (MJPEG) frames give None.
+- One person gets one box: boxes that overlap a better one's are the same face (face_detector), and Tracker drops a held box that now overlaps a
+  seen one.
+- Person numbers are the lowest free number; a face that comes back where a face just left gets that number back (Tracker.lost).
+- Eye readings are noisy from frame to frame. SteadyEyes (one per followed face in Live View) follows the median of the last STEADY_WINDOW
+  readings, holds still while that median is within 6% of where the eyes are, then moves 70% of the way and changes their spacing -- the size
+  of every box -- by 15% of the difference; a reading more than 1.0 eye distance away or 30% wider or narrower is set aside unless
+  STEADY_TRUST readings in a row agree.
+- A face box is always built on the eyes (face_from_eyes), so it sits on the face, not on hair, neck or chest; hands and arms have no eyes and
+  are not boxed (but see face_detector for a drawn textured hand that is).
 
 Known limitations
 -----------------
-- Skin colour depends on light and on the person; very dark or very
-  bright faces, coloured lighting and skin-toned backgrounds (wood, sand)
-  give misses or false boxes. A hand held up is found like a face; the
-  face matcher then scores it low. Faces turned sideways keep less skin.
-- Not a trained detector; see docs/KNOWN_ISSUES.md KI-053.
+- The skin test (skin_mask, skin_pixel) is a fixed range: it misses the darkest skin tones and coloured light. Faces no longer depend on it;
+  hands still do (KI-060).
+- Face finding is face_detector's and has its limits: drawn faces only, wrong boxes when a true face is missed, small faces unreliable below
+  24 px between the eyes (KI-066).
+- Not a trained detector; see docs/KNOWN_ISSUES.md KI-053 and KI-066.
 
 Examples
 --------
@@ -98,12 +73,11 @@ Examples
     tracker = Tracker()
     for track_id, box in tracker.update(find_faces(frame) or []):
         print(track_id, box)
+
 """
 
-from collections import deque
 
 WORK_WIDTH = 160
-MIN_AREA = 0.002
 MAX_FACES = 10
 MATCH_DISTANCE = 1.0
 KEEP_FRAMES = 10
@@ -118,28 +92,25 @@ def _skin_mask(frame, work_width=WORK_WIDTH):
     if sampled is None:
         return None
     w, h, rgb = sampled
-    mask, luma = [], []
+    mask = []
     for y in range(h):
         row = rgb[y * w * 3:(y + 1) * w * 3]
-        line, lum = bytearray(w), bytearray(w)
+        line = bytearray(w)
         for i, (r, g, b) in enumerate(zip(row[0::3], row[1::3], row[2::3])):
-            lum[i] = (77 * r + 150 * g + 29 * b) >> 8
-            if lum[i] <= 40:
+            if ((77 * r + 150 * g + 29 * b) >> 8) <= 40:
                 continue
             cb = (-43 * r - 85 * g + 128 * b) // 256 + 128
             cr = (128 * r - 107 * g - 21 * b) // 256 + 128
             if 77 <= cb <= 127 and 133 <= cr <= 173 and (cr - 128) * 5 >= (128 - cb) * 4:
-                # red more than yellow: skin, not cream, beige or wood
-                line[i] = 1
+                line[i] = 1                                  # red more than yellow: skin, not cream, beige or wood
         mask.append(line)
-        luma.append(lum)
-    _skin_mask.luma = luma
     return mask, step
 
 
 def skin_pixel(r: int, g: int, b: int) -> bool:
     """Whether one RGB pixel is skin by the same test _skin_mask applies to every pixel (keep the two
-    in step; biometrics/tests/test_hand_finder.py checks they agree on a grid of colours)."""
+    in step; biometrics/tests/test_hand_finder.py checks they agree on a grid of colours). This is the fixed
+    YCbCr range the hand finder was built and measured with; faces are no longer found by it (face_detector)."""
     if ((77 * r + 150 * g + 29 * b) >> 8) <= 40:
         return False
     cb = (-43 * r - 85 * g + 128 * b) // 256 + 128
@@ -199,42 +170,6 @@ def skin_mask(frame: dict, work_width: int = WORK_WIDTH):
     search uses); None for a frame with no colour. hand_finder searches a wider copy than
     the face search does, because fingers are thin."""
     return _skin_mask(frame, work_width)
-
-
-def _looks_like_a_face(mask, luma, x0, y0, x1, y1):
-    """A face has structure: darker eyes, brows and mouth inside the skin
-    region, and visible texture. A wall or door of skin colour is flat."""
-    skin = [luma[y][x] for y in range(y0, y1) for x in range(x0, x1) if mask[y][x]]
-    if len(skin) < 12:
-        return False
-    mean = sum(skin) / len(skin)
-    spread = (sum((v - mean) ** 2 for v in skin) / len(skin)) ** 0.5
-    upper = y0 + max(1, (y1 - y0) * 3 // 4)                 # eyes, brows, nose, mouth
-    inner = [(x, y) for y in range(y0, upper) for x in range(x0 + (x1 - x0) // 8, x1 - (x1 - x0) // 8)]
-    dark = sum(1 for x, y in inner if luma[y][x] < mean - 35)     # eyes, brows, mouth: much darker
-    return spread >= 9 and dark >= max(2, len(inner) * 0.02)
-
-
-def _blobs(mask):
-    h, w = len(mask), len(mask[0]) if mask else 0
-    seen = [bytearray(w) for _ in range(h)]
-    for y in range(h):
-        for x in range(w):
-            if not mask[y][x] or seen[y][x]:
-                continue
-            seen[y][x] = 1
-            queue, count = deque([(x, y)]), 0
-            x0 = x1 = x
-            y0 = y1 = y
-            while queue:
-                cx, cy = queue.popleft()
-                count += 1
-                x0, x1, y0, y1 = min(x0, cx), max(x1, cx), min(y0, cy), max(y1, cy)
-                for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
-                    if 0 <= nx < w and 0 <= ny < h and mask[ny][nx] and not seen[ny][nx]:
-                        seen[ny][nx] = 1
-                        queue.append((nx, ny))
-            yield count, x0, y0, x1 + 1, y1 + 1
 
 
 def eyes_near(frame: dict, box: tuple):
@@ -314,36 +249,40 @@ class SteadyEyes:
         return self.eyes
 
 
-def find_faces(frame: dict, max_faces: int = MAX_FACES):
-    found = _skin_mask(frame)
+def find_people(frame: dict, max_faces: int = MAX_FACES):
+    """Every face in a picture as {"eyes", "box", "d", "roll", "score", "cues"}, best first (see face_detector, which finds faces
+    by their eyes and does not depend on the skin tone), or None when the frame has no colour. ``d`` is the eye spacing in pixels,
+    ``roll`` the tilt of the eye line in degrees, ``cues`` the eye contrast and iris strength. The eyes found are kept on the frame for
+    eyes_near()."""
+    from biometrics.engine import face_detector
+    people = as_people(face_detector.detect(frame, max_faces))
+    if people is not None:
+        frame["_eyes_found"] = [person["eyes"] for person in people]
+    return people
+
+
+def as_people(found):
+    """The records of find_people() ({"eyes", "box", "d", "roll", "score", "cues"}) for the faces face_detector returned (None stays None)."""
+    import math
     if found is None:
         return None
-    mask, step = found
-    total = len(mask) * (len(mask[0]) if mask else 0)
-    boxes = []
-    for count, x0, y0, x1, y1 in _blobs(mask):
-        bw, bh = x1 - x0, y1 - y0
-        if count < MIN_AREA * total or bw < 3 or bh < 3:
-            continue
-        fl, ft, fr, fb = _face_extent(mask, x0, y0, x1, y1)  # the face itself, not neck and shoulders
-        fw, fh = fr - fl, fb - ft
-        if fw < 3 or fh < 3 or not 0.7 <= fh / fw <= 2.6:
-            continue
-        if sum(mask[y][x] for y in range(ft, fb) for x in range(fl, fr)) < 0.35 * fw * fh:
-            continue
-        if not _looks_like_a_face(mask, _skin_mask.luma, fl, ft, fr, fb):
-            continue                                         # flat skin-coloured background
-        left, top = int(max(0, fl * step)), int(max(0, ft * step))
-        right, bottom = int(min(frame["width"], fr * step)), int(min(frame["height"], fb * step))
-        if right - left < 16 or bottom - top < 16:
-            continue
-        eyes = find_eyes(frame, (left, top, right, bottom))
-        if eyes is None:
-            continue                                     # no pair of eyes: a hand, an arm, a cushion
-        frame.setdefault("_eyes_found", []).append(eyes)
-        boxes.append((count, face_from_eyes(eyes, frame["width"], frame["height"])))
-    boxes.sort(key=lambda item: -_area(item[1]))
-    return one_box_per_face([box for _, box in boxes])[:max_faces]
+    people = []
+    for face in found:
+        (ax, ay), (bx, by) = face["eyes"]
+        people.append({"eyes": face["eyes"], "box": face["box"], "d": math.hypot(bx - ax, by - ay),
+                       "roll": math.degrees(math.atan2(by - ay, bx - ax)), "score": face["score"],
+                       "cues": {"contrast": face["contrast"], "iris": face["iris"]}})
+    return people
+
+
+def find_faces(frame: dict, max_faces: int = MAX_FACES):
+    """(left, top, right, bottom) of every face in a picture, in frame pixels, largest first: the boxes of find_people(). None
+    when the frame has no usable gray picture (the caller falls back to fixed boxes)."""
+    people = find_people(frame, max_faces)
+    if people is None:
+        return None
+    boxes = sorted((person["box"] for person in people), key=lambda box: -_area(box))
+    return one_box_per_face(boxes)[:max_faces]
 
 
 def _area(box):
@@ -373,45 +312,6 @@ def one_box_per_face(boxes: list) -> list:
         if not part_of:
             kept.append(box)
     return kept
-
-
-def _row_run(line, x0, x1, gap=3):
-    """(left, right) of the widest run of skin in a row between x0 and x1,
-    bridging gaps of up to `gap` cells (eyes, brows, beard)."""
-    best, start, last = None, None, None
-    for x in range(x0, x1):
-        if not line[x]:
-            continue
-        if start is None or x - last > gap + 1:
-            start = x
-        last = x
-        if best is None or last + 1 - start > best[1] - best[0]:
-            best = (start, last + 1)
-    return best
-
-
-def _face_extent(mask, x0, y0, x1, y1):
-    """(left, top, right, bottom) of the head in a skin blob, in mask cells.
-    Each row is measured by its widest run of skin, so stray pixels at the
-    side do not widen it; rows from the first wide-enough row down to about
-    1.3 head widths are the head, so the neck, chest and shoulders below
-    are left out."""
-    rows = []
-    for y in range(y0, y1):
-        run = _row_run(mask[y], x0, x1)
-        if run and run[1] - run[0] >= 3:
-            rows.append((y, run[0], run[1]))
-    if not rows:
-        return x0, y0, x1, y1
-    widths = sorted(r - l for _, l, r in rows[: max(3, len(rows) // 2)])
-    face_w = max(3, widths[int(len(widths) * 0.8)])
-    top = next(y for y, l, r in rows if r - l >= face_w * 0.4)
-    bottom = min(y1, top + int(face_w * 1.35) + 1)
-    head = [(l, r) for y, l, r in rows if top <= y < bottom and r - l >= face_w * 0.5]
-    if not head:
-        return x0, top, x1, bottom
-    lefts, rights = sorted(l for l, _ in head), sorted(r for _, r in head)
-    return lefts[len(lefts) // 5], top, rights[-1 - len(rights) // 5], bottom
 
 
 def gray_picture(frame: dict):
@@ -483,6 +383,7 @@ def find_eyes(frame: dict, box: tuple):
             if lft is None or rgt is None or below is None:
                 continue
             score = min(lft, rgt) - inner + 0.5 * (below - inner)   # dark spot with brightness both sides
+            score *= 150.0 / max(40.0, (lft + rgt) / 2.0)            # relative to the brightness round it, so dim light and dark skin count the same
             cands.append((score, r + eh / 2, c + ew / 2))
     cands.sort(reverse=True)
     picked = []

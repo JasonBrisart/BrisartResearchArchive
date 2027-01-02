@@ -512,9 +512,49 @@ the higher-scoring box keeps it. Results come back best first with a
 whole-number percentage, and each box's decision is a match, no match, too
 close to call (two passing scores within 0.03), or nothing enrolled. The
 desktop's Hardware > Live View draws each person's box in that profile's
-own colour. There is no face finder, so each face must fill one box; the
+own colour. `identify_people` is given the boxes: Live View's own face finder
+supplies one per face (see "Finding faces by their eyes"), and called without
+boxes it uses the three fixed ones; the
 percentage is the matcher's similarity, not a probability, and 1:N
 identification makes a wrong match more likely as more people are enrolled.
+
+## Finding faces by their eyes
+
+Live View finds the faces in each picture with `engine/face_detector.py`. It replaces the search 1.57.0 and earlier used -- a fixed
+skin-colour range, then blobs, then eyes inside them -- which found none of the two darkest drawn skin tones and lost faces against wood- or
+sand-coloured backdrops (KI-053). The new one looks for what every face has, whatever its colour: two iris-sized spots on one level, with
+skin between and round them, cheeks and a forehead of one brightness, a nose bridge about the skin's own brightness, and, at a glance, a brow
+line and a mouth. It does this on a pyramid of reduced pictures, so a face of 16 to 300 px between the eyes is found at the size it is; it
+checks colour only on the candidate's own forehead and cheeks (skin-like, redder than yellow, one chromaticity -- true for every skin tone and
+not for a blue wall, cream bedding or blond hair); it checks the ring round each eye is skin or the white of the eye; and it puts each eye on
+its iris at full resolution, so the eyes are usually within a pixel or two and the box built on them sits on the face.
+
+One face can make several pairs -- its eyes, the two sides of its hair, the frame of its glasses, its nostrils, its mouth corners, one eye and
+a spot beside it -- so choosing among them is where most of the work is: a pair that encloses a narrower one is the hair (and is removed when it
+has no irises of its own); a small pair inside a strong bigger one is the frame of glasses; and where pairs share a feature, the one whose two
+irises are real and alike wins. Live View searches in full about every 0.8 s and follows the known eyes in between (7 to 44 ms; a full search is 200 to 700 ms), searching again at
+once when one is lost.
+
+On drawn faces it found 146 of 150 (1.57.0: 77, none of the two darkest tones) with the eyes 0.8 px out on average (2.1); on a harder set of
+150 drawn people (beards, glasses, bald heads, eight backdrops, two people side by side, 1280-wide pictures) it found 100 (67%; 1.57.0: 44%). It
+also gave more wrong boxes on that set (80 against 15), nearly all of them a wrong pair on a face it had missed, and a drawn textured hand is
+called a face: watch the Automatic Profiles window while trying it on real people. These are drawn faces, not a camera (KI-066).
+
+## Typing profile: whose typing is this, whatever they type
+
+The fixed-phrase keystroke reader (above) needs the same words every time. `engine/typing_profile.py` learns from free text, a few hundred
+keystrokes at a time, and gets surer the longer someone types. A profile keeps running statistics -- never the text and never the order of keys --
+of how long each key is held, how long it takes to get from one key to the next (for the commonest letter pairs and for every pair of fingers on
+a QWERTY keyboard), how fast and steadily a person types and how often they correct. Each stretch of 100 keystrokes is compared with every profile
+and the evidence adds up (older stretches count a little less); the answer is "probably Ana", "unsure", or "not like any profile" (a stranger's
+typing fits none of them well). If the last three stretches name a different profile with at least 99 percent, the old evidence is replaced by
+theirs, so a change of typist is followed in a few hundred keys instead of not at all.
+
+The Typing profile window (Hardware > Live View > Typing profile...) records the keys of its own text box only, says so on screen, and keeps no text;
+Learn adds to a chosen profile (or makes one from a name) and saves as it goes and when paused; Identify says whose it is. The same works on a
+recording a lab made: `biometrics typing learn ID FILE`, `typing identify FILE`, `typing show ID` (a `key,down_ms,up_ms` file; all ask for the
+passphrase). It does not listen to other programs, by design. On simulated typists the answer was right 96 to 100 percent of the time from 200
+keystrokes; it has never seen a person (KI-068), and it can be copied by a program that replays the timings: it is a soft signal, not a lock.
 
 ## Appearance traits, height and a weight guess
 
